@@ -39,3 +39,19 @@ Referències (no enllaçades des de la web): `../00_59_48_gr_osview.webp`,
   el segon. Edició no fixada.
 - Seqüència magic word: font C (recreació de fans), provisional.
 - Xifres dels pings: lectures A-/I, dubtoses.
+
+
+## Segona passada (després de comparar amb 00_59_48)
+
+Corregit: capçalera gr_osview en una sola línia (etiqueta + llegenda de
+colors), barres gruixudes a tota l'amplada, valors de la captura
+(CPU 0 blau dominant, CPU 1–3 verd idle, Real Memory cian+blau+verd,
+CPU Wait buit amb llegenda `io swap pio`, SysAct blava+cian, Gfx cian
+curta amb barra), finestra alta i enganxada al terminal, terminal
+21px Courier en negreta gris clar amb cursor de bloc verd visible a
+l'estat inicial, logotip SGI en SVG (cub de tres triangles), fons de
+soroll fi gris com a tele sense senyal.
+
+Provisional: paraules de la llegenda de Real Memory, SysAct i Gfx
+(il·legibles a la captura); seqüència magic word (font C); xifres dels
+pings (A-/I); blau `#082a84` vs `#031640`.

@@ -190,36 +190,57 @@ function fit() {
 window.addEventListener("resize", fit);
 fit();
 
-// gr_osview: stacked bars, IRIX-style. Biased like the still: CPU 0 mostly
-// user (blue), CPUs 1-3 mostly idle (green), CPU Wait mostly empty.
+// gr_osview (A, 0:59:48): label + colour legend on ONE line, thick bar
+// below, full window width. Values follow the still, with small jitter.
+// Legend words for Real Memory / SysAct / Gfx are illegible in the still
+// (provisional); CPU Wait legend is "io swap pio".
+const ROWS = [
+  { label: "CPU 0 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
+    segs: [["seg-user", .86, .04], ["seg-sys", 0, 0], ["seg-intr", .07, .03], ["seg-idle", .07, .03]] },
+  { label: "CPU 1 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
+    segs: [["seg-user", .05, .02], ["seg-sys", .09, .03], ["seg-intr", 0, 0], ["seg-idle", .86, .03]] },
+  { label: "CPU 2 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
+    segs: [["seg-user", .04, .02], ["seg-sys", .08, .03], ["seg-intr", .01, .02], ["seg-idle", .87, .03]] },
+  { label: "CPU 3 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
+    segs: [["seg-user", .05, .02], ["seg-sys", .09, .03], ["seg-intr", 0, 0], ["seg-idle", .86, .03]] },
+  { label: "Real Memory Pages:", legend: [["lg-cyan", "free"], ["lg-user", "used"], ["lg-idle", "idle"]],
+    segs: [["seg-cyan", .18, .03], ["seg-user", .25, .03], ["seg-idle", .57, .03]] },
+  { label: "CPU Wait:", legend: [["lg-user", "io"], ["lg-intr", "swap"], ["lg-idle", "pio"]],
+    segs: [["seg-user", 0, 0], ["seg-intr", 0, 0], ["seg-idle", 0, 0]] },
+  { label: "SysAct 0.2sec: syscall", legend: [["lg-user", "syscall"], ["lg-cyan", "intr"]],
+    segs: [["seg-user", .62, .04], ["seg-cyan", .18, .04]] },
+  { label: "Gfx 0.2sec: intr", legend: [["lg-intr", "intr"], ["lg-red", "swapbuf"]],
+    segs: [["seg-cyan", .10, .02]] },
+];
 const barsHost = document.getElementById("osview-bars");
-const rows = ["CPU 0 Usage", "CPU 1 Usage", "CPU 2 Usage", "CPU 3 Usage", "Real Memory Pages", "CPU Wait"];
-const rowSegs = rows.map((label) => {
+const rowSegs = ROWS.map((def) => {
   const row = document.createElement("div");
   row.className = "osview-row";
-  const lab = document.createElement("span"); lab.className = "label"; lab.textContent = label;
-  const strip = document.createElement("div"); strip.className = "legend-strip";
-  [["lu", "user"], ["ls", "sys"], ["li", "intr"], ["lid", "idle"]].forEach(([cls, txt]) => {
-    const s = document.createElement("span"); s.className = cls; s.textContent = txt; strip.appendChild(s);
+  const head = document.createElement("div");
+  head.className = "row-head";
+  const lab = document.createElement("span"); lab.textContent = def.label;
+  head.appendChild(lab);
+  def.legend.forEach(([cls, txt]) => {
+    const s = document.createElement("span"); s.className = "lg " + cls; s.textContent = txt;
+    head.appendChild(s);
   });
   const seg = document.createElement("div"); seg.className = "segments";
-  ["user", "sys", "intr", "idle"].forEach((kind) => {
-    const s = document.createElement("span"); s.className = "seg-" + kind; seg.appendChild(s);
+  def.segs.forEach(([cls]) => {
+    const s = document.createElement("span"); s.className = cls; seg.appendChild(s);
   });
-  row.append(lab, strip, seg);
+  row.append(head, seg);
   barsHost.appendChild(row);
   return seg.children;
 });
 function paintBars() {
-  rowSegs.forEach((segs, i) => {
-    let user, sys, intr;
-    if (i === 0) { user = 0.55 + Math.random() * 0.3; sys = Math.random() * 0.08; intr = Math.random() * 0.05; }
-    else if (i === 4) { user = 0.5 + Math.random() * 0.15; sys = Math.random() * 0.05; intr = Math.random() * 0.02; }
-    else if (i === 5) { user = 0.03 + Math.random() * 0.05; sys = Math.random() * 0.03; intr = Math.random() * 0.02; }
-    else { user = Math.random() * 0.12; sys = Math.random() * 0.12; intr = Math.random() * 0.06; }
-    // CPU 1-3 fill with idle; Real Memory / CPU Wait leave the track empty.
-    const idle = i <= 3 ? Math.max(0, 1 - user - sys - intr) : 0;
-    [user, sys, intr, idle].forEach((w, j) => { segs[j].style.width = (w * 100).toFixed(1) + "%"; });
+  ROWS.forEach((def, i) => {
+    const weights = def.segs.map(([, base, jitter]) => Math.max(0, base + (Math.random() * 2 - 1) * jitter));
+    if (i <= 4) { // CPU + Real Memory fill the whole bar, as in the still
+      const total = weights.reduce((a, b) => a + b, 0) || 1;
+      weights.forEach((w, j) => { rowSegs[i][j].style.width = ((w / total) * 100).toFixed(1) + "%"; });
+    } else { // CPU Wait empty; SysAct / Gfx leave the rest of the track empty
+      weights.forEach((w, j) => { rowSegs[i][j].style.width = (w * 100).toFixed(1) + "%"; });
+    }
   });
 }
 paintBars();
