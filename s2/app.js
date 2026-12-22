@@ -190,6 +190,23 @@ function fit() {
 window.addEventListener("resize", fit);
 fit();
 
+// Desktop grain: random dark/medium-grey static, painted once on a canvas
+// (no repeating pattern, as in the stills).
+function paintNoise() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext && c.getContext("2d");
+  if (!ctx) return;
+  const img = ctx.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 70 + Math.random() * 80; // dark/medium grey, high contrast
+    img.data[i] = v; img.data[i + 1] = v + 4; img.data[i + 2] = v + 10; img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  screen.style.backgroundImage = `url(${c.toDataURL()}), linear-gradient(160deg, #6e757f, #5f6671 60%, #565e69)`;
+}
+paintNoise();
+
 // gr_osview (A, 0:59:48): label + colour legend on ONE line, thick bar
 // below, full window width. Values follow the still, with small jitter.
 // Legend words for Real Memory / SysAct / Gfx are illegible in the still

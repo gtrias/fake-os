@@ -55,3 +55,15 @@ soroll fi gris com a tele sense senyal.
 Provisional: paraules de la llegenda de Real Memory, SysAct i Gfx
 (il·legibles a la captura); seqüència magic word (font C); xifres dels
 pings (A-/I); blau `#082a84` vs `#031640`.
+
+## Tercera passada (després de comparar amb 00_59_48, 0100 i 00_43_24)
+
+Corregit: gr_osview compacta (alçada al contingut, files juntes, sense
+franja buida sota la barra de títol); logotip SGI en SVG amb triangles
+blancs a les cares laterals del cub isomètric (vista a la part superior
+de 00_59_48); fons de soroll fi gris fosc/mitjà generat amb canvas
+(aleatori, sense repetició visible).
+
+Queda provisional: paraules de la llegenda de Real Memory, SysAct i Gfx;
+seqüència magic word (font C); xifres dels pings (A-/I); blau
+`#082a84` vs `#031640`.
