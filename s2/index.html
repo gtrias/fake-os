@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 — Terminal SGI · Jurassic Park (1993)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop" id="desktop">
+    <!-- 4Dwm / IRIX 4 desktop (dossier, A/I): light dotted ground,
+         small icons top-left, blue SGI logo box. -->
+    <div class="desktop-icons" aria-hidden="true">
+      <span class="icon icon-text">▤</span>
+      <span class="icon icon-sgi-round">SGI</span>
+      <span class="sgi-logo">SGI</span>
+    </div>
+
+    <aside class="osview" aria-label="gr_osview — CPU usage, provisional values">
+      <p class="osview-title">gr_osview</p>
+      <div id="osview-bars"></div>
+      <p class="osview-foot">SysAct 0.2sec: syscall<br>Gfx 0.2sec: intr … swapbuf</p>
+    </aside>
+
+    <section class="window terminal-window" id="window" aria-label="Terminal System Security Interface">
+      <div class="terminal" id="terminal" tabindex="0" aria-label="Terminal. Escriu una comanda i prem Enter.">
+        <div class="output" id="output" aria-live="polite"></div>
+        <form class="prompt-line" id="promptForm" autocomplete="off">
+          <label class="prompt" for="cmd">&gt;</label>
+          <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"
+                 aria-label="Comanda del terminal" autofocus>
+          <span class="block-cursor" aria-hidden="true"></span>
+        </form>
+      </div>
+    </section>
+
+    <p class="hint">fake-os S2 · Enter executa · ↑ / ↓ historial · Tab autocompleta · Ctrl+L neteja · <a href="../">← col·lecció</a></p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

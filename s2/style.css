@@ -1,0 +1,82 @@
+/* S2 — SGI / IRIX 4Dwm desktop, per Researcher dossier
+   (so-jurassic-park-1993.md, S2). Evidence tags A / A- / C / I as in dossier.
+   Terminal blue measured on web captures, NOT definitive: #031640
+   (Sanglard) vs #082a84 (DVD copy) — see Colors in dossier. */
+:root {
+  --desktop: #c9c9c9;             /* A: light dotted 4Dwm ground */
+  --term-bg: #031640;             /* measured; variant copy: #082a84 */
+  --term-ink: #dfe8ff;            /* A/I: light text on blue */
+  --term-dim: #8fa3d8;
+  --term-line: #e8e8e8;           /* A: thin light frame */
+  --cursor: #39d353;              /* A: green block cursor */
+  --user: #2456d6; --sys: #d23b2e; --intr: #e6c81a; --idle: #2fbf4a;
+  --term-font: "Courier New", Courier, serif;  /* A/I: fixed-pitch, slab serifs */
+  --osview-font: Georgia, "Times New Roman", serif; /* A: italic serif titles */
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; color: #222;
+  font-family: var(--term-font);
+  /* dotted 4Dwm ground (A) */
+  background: radial-gradient(circle, #a8a8a8 1px, transparent 1.2px) 0 0/8px 8px, var(--desktop);
+}
+.desktop { min-height: 100vh; display: flex; gap: 0.75rem; padding: 0.75rem; position: relative; }
+.desktop-icons {
+  position: absolute; top: 0.75rem; left: 0.75rem;
+  display: flex; gap: 0.5rem; align-items: center; z-index: 2;
+}
+.icon {
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem;
+  background: #e6e6e6; border: 1px solid #777; font-size: 0.8rem;
+}
+.icon-sgi-round { border-radius: 50%; font-weight: bold; color: #1a4fd6; }
+.sgi-logo {
+  background: #1a4fd6; color: #fff; font-weight: bold; letter-spacing: 0.08em;
+  padding: 0.45rem 0.7rem; border: 1px solid #0d2f8a;
+}
+/* gr_osview: vertical, narrow, left (A). 4 CPUs — note dossier: a real
+   Crimson had one; values here are simulated, not film data. */
+.osview {
+  width: 10.5rem; flex: none; margin-top: 3.5rem;
+  background: #d8d8d8; border: 1px solid #777; padding: 0.5rem 0.6rem 0.75rem;
+  font-family: var(--osview-font);
+}
+.osview-title { font-style: italic; font-weight: bold; margin: 0 0 0.5rem; }
+.osview-row { margin-bottom: 0.55rem; font-size: 0.78rem; }
+.osview-row .label { display: block; margin-bottom: 0.15rem; }
+.segments { display: flex; height: 0.55rem; border: 1px solid #555; background: #f0f0f0; }
+.segments span { display: block; height: 100%; }
+.seg-user { background: var(--user); } .seg-sys { background: var(--sys); }
+.seg-intr { background: var(--intr); } .seg-idle { background: var(--idle); }
+.osview-foot { font-size: 0.72rem; color: #444; margin: 0.5rem 0 0; }
+.legend { font-size: 0.7rem; color: #444; margin: 0.4rem 0 0; }
+.terminal-window {
+  flex: 1; min-width: 0; min-height: 26rem; margin-top: 3.5rem;
+  display: flex; flex-direction: column;
+  border: 2px solid var(--term-line); background: var(--term-bg);
+  color: var(--term-ink); box-shadow: 0.4rem 0.4rem 0 rgba(0,0,0,.35);
+}
+.terminal { flex: 1; padding: 0.9rem 1rem; overflow-y: auto; cursor: text; font-size: 1rem; line-height: 1.45; }
+.output { white-space: pre-wrap; word-break: break-word; }
+.output .dim { color: var(--term-dim); }
+.output .err { color: #ffb3a7; }
+.prompt-line { display: flex; gap: 0.6rem; align-items: baseline; margin: 0; }
+.prompt { white-space: nowrap; }
+input#cmd {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
+  color: inherit; font: inherit; caret-color: var(--cursor); padding: 0;
+}
+.block-cursor {
+  width: 0.62em; height: 1.1em; flex: none; background: var(--cursor);
+  animation: blink 1.06s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.hint { position: absolute; left: 0.75rem; bottom: 0.6rem; margin: 0; font-size: 0.85em; color: #444; }
+.hint a { color: #1a4fd6; }
+@media (max-width: 40rem) {
+  .osview { display: none; }
+  .terminal-window { margin-top: 3.5rem; }
+  .hint { position: static; }
+  .desktop { flex-direction: column; }
+}
