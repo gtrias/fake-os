@@ -7,34 +7,51 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="desktop" id="desktop">
-    <!-- 4Dwm / IRIX 4 desktop (dossier, A/I): light dotted ground,
-         small icons top-left, blue SGI logo box. -->
-    <div class="desktop-icons" aria-hidden="true">
-      <span class="icon icon-text">▤</span>
-      <span class="icon icon-sgi-round">SGI</span>
-      <span class="sgi-logo">SGI</span>
-    </div>
-
-    <aside class="osview" aria-label="gr_osview — CPU usage, provisional values">
-      <p class="osview-title">gr_osview</p>
-      <div id="osview-bars"></div>
-      <p class="osview-foot">SysAct 0.2sec: syscall<br>Gfx 0.2sec: intr … swapbuf</p>
-    </aside>
-
-    <section class="window terminal-window" id="window" aria-label="Terminal System Security Interface">
-      <div class="terminal" id="terminal" tabindex="0" aria-label="Terminal. Escriu una comanda i prem Enter.">
-        <div class="output" id="output" aria-live="polite"></div>
-        <form class="prompt-line" id="promptForm" autocomplete="off">
-          <label class="prompt" for="cmd">&gt;</label>
-          <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"
-                 aria-label="Comanda del terminal" autofocus>
-          <span class="block-cursor" aria-hidden="true"></span>
-        </form>
+  <!-- One SGI monitor screen, 1280x1024 (5:4), scaled to fit the
+       viewport. No web UI outside the screen: the captures show only
+       the 4Dwm desktop. Positions/sizes are fractions of the monitor,
+       from the wide shot (0100) and the close-up (0:59:48). -->
+  <div class="stage">
+    <div class="screen" id="screen">
+      <div class="desktop-icons" aria-hidden="true">
+        <span class="sgi-tile"><span class="sgi-round">SGI</span></span>
+        <span class="desk-icon">▤</span>
+        <span class="desk-icon">▣</span>
       </div>
-    </section>
 
-    <p class="hint">fake-os S2 · Enter executa · ↑ / ↓ historial · Tab autocompleta · Ctrl+L neteja · <a href="../">← col·lecció</a></p>
+      <section class="win osview" aria-label="gr_osview">
+        <div class="titlebar"><span class="menu-btn" aria-hidden="true">—</span><span class="win-title">gr_osview</span><span class="win-btns" aria-hidden="true"><span>–</span><span>□</span></span></div>
+        <div id="osview-bars"></div>
+        <p class="osview-foot">SysAct 0.2sec: syscall<br>Gfx 0.2sec: intr … swapbuf</p>
+      </section>
+
+      <section class="win terminal-window" id="window" aria-label="Terminal System Security Interface">
+        <div class="terminal" id="terminal">
+          <div class="output" id="output" aria-live="polite"></div>
+          <form class="prompt-line" id="promptForm" autocomplete="off">
+            <span class="prompt" aria-hidden="true">&gt;</span>
+            <span class="typed" id="typed" aria-hidden="true"></span>
+            <span class="block-cursor" id="blockCursor" aria-hidden="true"></span>
+            <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"
+                   aria-label="Comanda del terminal" tabindex="0">
+          </form>
+        </div>
+      </section>
+
+      <!-- Dark window below the terminal (Buit in dossier: columns of
+           small illegible text). Kept unreadable on purpose. -->
+      <section class="win dark-window" aria-hidden="true">
+        <div class="titlebar dark"><span class="menu-btn" aria-hidden="true">—</span><span class="win-title"> </span></div>
+        <div class="dark-cols">
+          <span>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒</span>
+          <span>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒</span>
+          <span>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒<br>▒▒▒▒▒▒▒▒▒▒</span>
+        </div>
+      </section>
+
+      <div class="crt" aria-hidden="true"></div>
+      <div class="red-pointer" id="redPointer" aria-hidden="true"></div>
+    </div>
   </div>
   <script src="app.js"></script>
 </body>
