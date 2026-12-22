@@ -1,0 +1,21 @@
+:root {
+  --bg: #101410;
+  --panel: #1a201a;
+  --ink: #d8e2d8;
+  --muted: #93a393;
+  --accent: #7fb069;
+  --line: #2e3a2e;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--mono); line-height: 1.6; }
+.collection { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem; }
+.kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; margin: 0; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.2; margin: .5rem 0 1rem; }
+section { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 2rem; }
+.card { border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; }
+.card h2 { margin: .25rem 0 .5rem; font-size: 1.1rem; }
+.code { color: var(--accent); font-weight: bold; margin: 0; }
+.status { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+a { color: var(--accent); }
+footer { margin-top: 2.5rem; color: var(--muted); }
