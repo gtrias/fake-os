@@ -1,89 +1,157 @@
-/* S2 — SGI monitor, 1280x1024 (5:4), IRIX 4 / 4Dwm, per Researcher
-   dossier §S2 and stills in refs/s2/. Terminal blue: #031640 (Sanglard)
-   vs #082a84 (DVD) — #082a84 used: closer to the bright 0:59:48 still.
-   gr_osview 4 CPUs: film shows 4, a real Crimson had 1 — bars simulated. */
+/* S2 — SGI monitor, 1280x1024 (5:4), IRIX 4 / 4Dwm, after the Researcher
+   dossier §S2 and the stills in refs/s2/. Every colour and the font stack
+   live in :root below; nothing downstream hard-codes a palette value.
+
+   Terminal blue (--term-bg) is NOT fixed: #031640 (Sanglard) vs #082a84
+   (DVD), no edition pinned. #082a84 is the working candidate only because
+   it is closer to the bright 0:59:48 / hwd_jpark13l stills; neither value
+   is definitive. Swap the variable, nothing else changes.
+   Terminal font (--term-font): the stills show a Courier-like slab-serif
+   monospace — Courier is an inference (I), not a confirmed face.
+   gr_osview 4 CPUs: film shows 4, a real Crimson had 1 — bars simulated.
+   Desktop grain / bar colours / chrome greys: approximations of the stills,
+   not sampled values. */
 :root {
+  /* terminal — blue is provisional, see above */
   --term-bg: #082a84;
-  --term-ink: #d9e8ff;
+  --term-frame: #e9e9e9;
+  --term-text: #d3d8de;
+  --term-glow: rgba(160, 200, 255, .35);
   --term-dim: #9db8e8;
+  --term-err: #ffc4b5;
   --cursor: #37d34a;
-  --term-font: "Courier New", Courier, serif;
+  --term-font: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace; /* Courier: inference (I) */
   --osview-font: Georgia, "Times New Roman", serif;
+  /* 4Dwm desktop ground (approximation; grain painted in app.js from these) */
+  --screen-black: #000;
+  --ground: linear-gradient(160deg, #6e757f, #5f6671 60%, #565e69);
+  --noise-lo: 70; --noise-range: 80; --noise-tint-g: 4; --noise-tint-b: 10;
+  /* 4Dwm window chrome */
+  --chrome-face: #c9c9c9;
+  --chrome-hi: #f6f6f6;
+  --chrome-lo: #4a4a4a;
+  --chrome-inner-hi: #fff;
+  --chrome-inner-lo: #8a8a8a;
+  --title-top: #dedede;
+  --title-bot: #bdbdbd;
+  --win-ink: #111;
+  --win-shadow: rgba(0, 0, 0, .3);
+  --icon-face: #d8d8d8;
+  --icon-ink: #333;
+  --tile-face: #ececec;
+  /* SGI logo tile */
+  --sgi-blue: #1a4fd6;
+  --sgi-blue-light: #3a72e8;
+  --sgi-blue-mid: #2f6fe0;
+  --sgi-white: #ececec;
+  /* gr_osview bars + legend words */
+  --track: #d8d8d8;
+  --track-edge: #555;
+  --bar-user: #1e4fd6;
+  --bar-sys: #d23b2e;
+  --bar-intr: #e6c81a;
+  --bar-idle: #2fbf4a;
+  --bar-cyan: #3fd0e0;
+  --lg-user: #1a4fd6;
+  --lg-sys: #d23b2e;
+  --lg-intr: #a88600;
+  --lg-idle: #1e9e33;
+  --lg-cyan: #0f7f9e;
+  --lg-red: #d23b2e;
+  --lg-magenta: #9a3aa8;
+  /* dark window (unreadable on purpose) */
+  --dark-face: #14181f;
+  --dark-title-top: #3a3a3a;
+  --dark-title-bot: #242424;
+  --dark-edge-hi: #777;
+  --dark-edge-lo: #111;
+  --dark-edge-mid: #666;
+  --dark-ink: #5a6675;
+  /* pointer (A, 0:59:48) */
+  --pointer: #d23b2e;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: #000; overflow: hidden; }
-.stage { min-height: 100vh; display: grid; place-items: center; background: #000; }
+body { margin: 0; background: var(--screen-black); overflow: hidden; }
+.stage { position: fixed; inset: 0; overflow: hidden; background: var(--screen-black); }
 .screen {
-  position: relative; width: 1280px; height: 1024px; flex: none;
+  /* Centred on the viewport; app.js adds the scale (layout box stays 1280x1024). */
+  position: absolute; left: 50%; top: 50%; width: 1280px; height: 1024px;
+  transform: translate(-50%, -50%);
   overflow: hidden; cursor: none;
-  /* 4Dwm ground: mottled blue-grey texture, not a flat web colour. */
-  /* Base tone only; fine random grain is painted by canvas in app.js. */
-  background: linear-gradient(160deg, #6e757f, #5f6671 60%, #565e69);
-  background-size: cover;
+  /* 4Dwm ground: grey-blue grain, not a flat web colour. app.js sets
+     --ground-noise (canvas grain) from the --noise-* variables. */
+  background: var(--ground-noise, none), var(--ground);
+  background-size: auto, cover;
   transform-origin: center center;
 }
 /* --- 4Dwm window chrome: beveled 3D frame, menu button left,
        minimize/maximize right, italic serif title. --- */
 .win {
   position: absolute;
-  background: #c9c9c9;
-  border: 2px solid; border-color: #f6f6f6 #4a4a4a #4a4a4a #f6f6f6;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8a8a8a, 3px 3px 0 rgba(0,0,0,.3);
+  background: var(--chrome-face);
+  border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  box-shadow: inset 1px 1px 0 var(--chrome-inner-hi), inset -1px -1px 0 var(--chrome-inner-lo), 3px 3px 0 var(--win-shadow);
 }
 .titlebar {
   height: 24px; display: flex; align-items: center; gap: 6px;
-  padding: 0 5px; background: linear-gradient(#dedede, #bdbdbd);
-  border-bottom: 2px solid; border-color: #8a8a8a #8a8a8a #f6f6f6 #f6f6f6;
+  padding: 0 5px; background: linear-gradient(var(--title-top), var(--title-bot));
+  border-bottom: 2px solid; border-color: var(--chrome-inner-lo) var(--chrome-inner-lo) var(--chrome-hi) var(--chrome-hi);
 }
-.titlebar.dark { background: linear-gradient(#3a3a3a, #242424); border-color: #777 #111 #666 #111; }
+.titlebar.dark { background: linear-gradient(var(--dark-title-top), var(--dark-title-bot)); border-color: var(--dark-edge-hi) var(--dark-edge-lo) var(--dark-edge-mid) var(--dark-edge-lo); }
 .menu-btn, .win-btns span {
   display: grid; place-items: center; width: 17px; height: 17px; flex: none;
-  background: #c9c9c9; border: 1px solid; border-color: #f6f6f6 #4a4a4a #4a4a4a #f6f6f6;
+  background: var(--chrome-face); border: 1px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
   font: 11px sans-serif; line-height: 1;
 }
 .win-btns { margin-left: auto; display: flex; gap: 3px; }
-.win-title { font: italic bold 15px var(--osview-font); color: #111; }
+.win-title { font: italic bold 15px var(--osview-font); color: var(--win-ink); }
 /* --- Desktop icons, top-left (dossier). --- */
 .desktop-icons { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; z-index: 3; }
 .sgi-tile {
   display: grid; place-items: center; width: 52px; height: 52px;
-  background: #ececec; border: 2px solid; border-color: #f6f6f6 #4a4a4a #4a4a4a #f6f6f6;
+  background: var(--tile-face); border: 2px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
 }
 .sgi-tile svg { display: block; }
+.sgi-dark { fill: var(--sgi-blue); } .sgi-light { fill: var(--sgi-blue-light); } .sgi-mid { fill: var(--sgi-blue-mid); }
+.sgi-white { fill: var(--sgi-white); } .sgi-edge { stroke: var(--sgi-white); stroke-width: 2; }
 .desk-icon {
   display: grid; place-items: center; width: 30px; height: 30px; margin-left: 10px;
-  background: #d8d8d8; border: 1px solid; border-color: #f6f6f6 #4a4a4a #4a4a4a #f6f6f6;
-  font-size: 16px; color: #333;
+  background: var(--icon-face); border: 1px solid; border-color: var(--chrome-hi) var(--chrome-lo) var(--chrome-lo) var(--chrome-hi);
+  font-size: 16px; color: var(--icon-ink);
 }
 /* --- gr_osview: tall, narrow, left, hard against the terminal. --- */
 .osview { left: 88px; top: 80px; width: 344px; display: flex; flex-direction: column; }
 #osview-bars { display: flex; flex-direction: column; padding: 8px 10px 10px; }
 .osview-row { margin: 0 0 7px; }
 .osview-row:last-child { margin-bottom: 0; }
-.row-head { display: flex; align-items: baseline; gap: 7px; font: italic bold 15px var(--osview-font); color: #111; white-space: nowrap; overflow: hidden; }
+.row-head { display: flex; align-items: baseline; gap: 7px; font: italic bold 15px var(--osview-font); color: var(--win-ink); white-space: nowrap; overflow: hidden; }
 .row-head .lg { font-style: italic; font-weight: bold; font-size: 13px; }
-.lg-user { color: #1a4fd6; } .lg-sys { color: #d23b2e; } .lg-intr { color: #a88600; }
-.lg-idle { color: #1e9e33; } .lg-cyan { color: #0f7f9e; } .lg-red { color: #d23b2e; }
-.segments { display: flex; height: 32px; margin-top: 3px; border: 1px solid #555; background: #d8d8d8; }
+.lg-user { color: var(--lg-user); } .lg-sys { color: var(--lg-sys); } .lg-intr { color: var(--lg-intr); }
+.lg-idle { color: var(--lg-idle); } .lg-cyan { color: var(--lg-cyan); } .lg-red { color: var(--lg-red); }
+.lg-magenta { color: var(--lg-magenta); }
+/* Legend word too small to read in the stills: only its colour is known,
+   so it is drawn as a blurred colour smudge, not as invented text. */
+.lg-smudge { align-self: center; width: 34px; height: 8px; background: currentColor; opacity: .55; filter: blur(1.5px); }
+.segments { display: flex; height: 32px; margin-top: 3px; border: 1px solid var(--track-edge); background: var(--track); }
 .segments span { display: block; height: 100%; }
-.seg-user { background: #1e4fd6; } .seg-sys { background: #d23b2e; }
-.seg-intr { background: #e6c81a; } .seg-idle { background: #2fbf4a; } .seg-cyan { background: #3fd0e0; }
+.seg-user { background: var(--bar-user); } .seg-sys { background: var(--bar-sys); }
+.seg-intr { background: var(--bar-intr); } .seg-idle { background: var(--bar-idle); } .seg-cyan { background: var(--bar-cyan); }
 /* --- Terminal: thin light frame, no titlebar (as in stills). --- */
 .terminal-window {
   left: 442px; top: 60px; width: 790px; height: 780px;
-  background: var(--term-bg); border: 3px solid #e9e9e9;
-  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8a8a8a, 3px 3px 0 rgba(0,0,0,.35);
+  background: var(--term-bg); border: 3px solid var(--term-frame);
+  box-shadow: inset 1px 1px 0 var(--chrome-inner-hi), inset -1px -1px 0 var(--chrome-inner-lo), 3px 3px 0 rgba(0,0,0,.35);
   padding: 10px 14px;
 }
 .terminal {
   height: 100%; overflow-y: auto; overflow-x: hidden; cursor: none;
-  font: bold 21px/1.3 var(--term-font); color: #d3d8de;
-  text-shadow: 0 0 6px rgba(160,200,255,.35);
+  font: bold 21px/1.3 var(--term-font); color: var(--term-text);
+  text-shadow: 0 0 6px var(--term-glow);
 }
 .output { white-space: pre-wrap; word-break: break-word; }
 .output .dim { color: var(--term-dim); }
-.output .err { color: #ffc4b5; }
+.output .err { color: var(--term-err); }
 .prompt-line { display: flex; align-items: baseline; gap: 0; margin: 0; position: relative; }
 .prompt { white-space: nowrap; margin-right: 12px; }
 .typed { white-space: pre; }
@@ -94,8 +162,8 @@ input#cmd {
   opacity: 0; border: 0; padding: 0;
 }
 /* --- Dark window, below the terminal (Buit: illegible columns). --- */
-.dark-window { left: 442px; top: 850px; width: 380px; height: 110px; background: #14181f; }
-.dark-cols { display: flex; gap: 22px; padding: 8px 12px; color: #5a6675; font: 11px/1.3 monospace; }
+.dark-window { left: 442px; top: 850px; width: 380px; height: 110px; background: var(--dark-face); }
+.dark-cols { display: flex; gap: 22px; padding: 8px 12px; color: var(--dark-ink); font: 11px/1.3 monospace; }
 /* --- CRT: scanlines + vignette, subtle. --- */
 .crt {
   position: absolute; inset: 0; pointer-events: none; z-index: 10;
@@ -107,7 +175,7 @@ input#cmd {
 /* Red arrow pointer (A, 0:59:48). */
 .red-pointer {
   position: absolute; z-index: 11; width: 18px; height: 18px; pointer-events: none; display: none;
-  background: #d23b2e;
+  background: var(--pointer);
   clip-path: polygon(0 0, 0 100%, 28% 72%, 45% 100%, 58% 95%, 41% 68%, 78% 68%);
   filter: drop-shadow(1px 1px 0 rgba(0,0,0,.6));
   transform: translate(-1px, -1px);

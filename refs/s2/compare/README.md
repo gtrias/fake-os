@@ -20,7 +20,8 @@ Referències (no enllaçades des de la web): `../00_59_48_gr_osview.webp`,
 - Fons 4Dwm gris-blavós motejat (abans: punts plans sobre gris clar).
 - gr_osview vertical a l'esquerra: llegenda `user/sys/intr/idle` per fila,
   CPU 0 majoritàriament blau, CPU 1–3 verd idle, CPU Wait buit.
-- Terminal blau `#082a84`, Courier amb serifs 26px, cursor de bloc verd
+- Terminal blau (`#082a84` com a valor de treball, no definitiu), Courier
+  (inferència I; vegeu la quarta passada) 26px, cursor de bloc verd
   adjacent al text (input ocult + text renderitzat), prompt `>` i
   `access secu` preomplert com a la captura.
 - Finestra fosca a baix a l'esquerra, icones SGI dalt a l'esquerra.
@@ -67,3 +68,29 @@ de 00_59_48); fons de soroll fi gris fosc/mitjà generat amb canvas
 Queda provisional: paraules de la llegenda de Real Memory, SysAct i Gfx;
 seqüència magic word (font C); xifres dels pings (A-/I); blau
 `#082a84` vs `#031640`.
+
+## Quarta passada (polit contra README i dossier)
+
+Corregit (només presentació i documentació):
+
+- Paleta i tipografia a variables CSS (`:root` de `s2/style.css`); ja no hi
+  ha colors fixos a regles, SVG ni JS (el soroll del fons llegeix
+  `--noise-*`). `--term-bg` és un valor de treball: ni `#031640` ni
+  `#082a84` són definitius (edició no fixada).
+- Courier és una **inferència (I)**: el dossier diu «pas fix amb serifs de
+  placa, semblant a Courier (I)». La pila de fonts acaba ara en `monospace`
+  (abans `serif`, que feia caure en una proporcional).
+- Llegenda de gr_osview: s'han tret les paraules duplicades (`SysAct …
+  syscall syscall`, `Gfx … intr intr`); les paraules il·legibles a les
+  captures (Real Memory, 2a de SysAct, 2a de Gfx) es dibuixen com a taques
+  de color en lloc de text inventat; `pio` passa a cian i `swapbuf` es
+  manté (dossier).
+- Escala: l'escenari és fix i la pantalla es centra amb
+  `translate(-50%,-50%) scale()`; a 1600×900 abans la pantalla quedava
+  tallada per sota. Captures `after_*` regenerades (WebKit sense cap tipus
+  de lletra Courier: el terminal es veu amb una monoespaiada de reserva).
+- L'ordre `access secu` precarregada: `00_59_48` l'agafa a mig escriure
+  (`acc`); `hwd_jpark13l.jpg` mostra `access secu`.
+- Buits bloquejats, no implementats ni inventats: seqüència de la «magic
+  word» (només C, provisional), ordre i durada de tanques i portes,
+  `EXECUTE ?`, «system ready», Nedry (S5).

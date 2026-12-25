@@ -8,6 +8,10 @@
    are not presented as such here; help/history/echo/clear/exit/research
    are local fake-os conveniences only. Magic-word sequence: source C
    (fan recreation), provisional. Ping IP readings: A-/I, digits dubtoses.
+   Terminal font is Courier by inference (I); blue is not fixed (see
+   --term-bg in style.css). Blocked gaps — magic word, order/duration of
+   fences and doors, EXECUTE ?, system ready, Nedry S5 — are NOT
+   implemented here and must not be filled in without a confirmed source.
    Screen is a fixed 1280x1024 monitor, scaled to the viewport. */
 
 const screen = document.getElementById("screen");
@@ -97,10 +101,16 @@ const commands = {
     print("Provisional / still uncertain (dossier):");
     print("  • Magic-word sequence: source C (fan recreation), no frontal still — provisional.");
     print("  • Ping IP digits: readings A-/I, dubtoses; host names end in .sgi.com.");
-    print("  • Terminal blue: #031640 (Sanglard) vs #082a84 (DVD) — copy varies.");
-    print("  • 4Dwm dotted ground: A/I inference (IRIX 4, pre-Indigo Magic).");
+    print("  • Terminal blue: #031640 (Sanglard) vs #082a84 (DVD) — neither definitive;");
+    print("    working value lives in the --term-bg CSS variable.");
+    print("  • Terminal font: Courier is an inference (I); stills show a Courier-like slab serif.");
+    print("  • 4Dwm ground: light grey, dotted (A, wide shot); exact texture/tone approximated.");
+    print("    \"IRIX 4, pre-Indigo Magic\" is inference (I).");
     print("  • gr_osview shows 4 CPUs; a real Crimson had 1. Bars here are simulated.");
+    print("  • gr_osview legend words unreadable in the stills are drawn as colour smudges.");
     print("  • No frontal capture of the magic-word screen; edition not fixed.");
+    print("Blocked, not implemented (no confirmed source): order/duration of fences and");
+    print("doors, EXECUTE ?, system ready, Nedry S5.");
     print("Real (dossier): IRIX, 4Dwm, gr_osview, fsn, hardware, likely pings.");
     print("Invented for the film: header, `access`, magic-word messages.");
   },
@@ -185,32 +195,38 @@ screen.addEventListener("mouseleave", () => { pointer.style.display = "none"; })
 // Scale the fixed 1280x1024 screen to the viewport, like a monitor.
 function fit() {
   const s = Math.min(window.innerWidth / 1280, window.innerHeight / 1024);
-  screen.style.transform = `scale(${s})`;
+  screen.style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 window.addEventListener("resize", fit);
 fit();
 
 // Desktop grain: random dark/medium-grey static, painted once on a canvas
-// (no repeating pattern, as in the stills).
+// (no repeating pattern, as in the stills). Palette comes from the
+// --ground / --noise-* CSS variables; nothing is hard-coded here.
 function paintNoise() {
   const c = document.createElement("canvas");
   c.width = c.height = 256;
   const ctx = c.getContext && c.getContext("2d");
   if (!ctx) return;
+  const css = getComputedStyle(screen);
+  const num = (name) => parseFloat(css.getPropertyValue(name)) || 0;
+  const lo = num("--noise-lo"), range = num("--noise-range");
+  const tintG = num("--noise-tint-g"), tintB = num("--noise-tint-b");
   const img = ctx.createImageData(256, 256);
   for (let i = 0; i < img.data.length; i += 4) {
-    const v = 70 + Math.random() * 80; // dark/medium grey, high contrast
-    img.data[i] = v; img.data[i + 1] = v + 4; img.data[i + 2] = v + 10; img.data[i + 3] = 255;
+    const v = lo + Math.random() * range;
+    img.data[i] = v; img.data[i + 1] = v + tintG; img.data[i + 2] = v + tintB; img.data[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  screen.style.backgroundImage = `url(${c.toDataURL()}), linear-gradient(160deg, #6e757f, #5f6671 60%, #565e69)`;
+  screen.style.setProperty("--ground-noise", `url(${c.toDataURL()})`);
 }
 paintNoise();
 
 // gr_osview (A, 0:59:48): label + colour legend on ONE line, thick bar
 // below, full window width. Values follow the still, with small jitter.
-// Legend words for Real Memory / SysAct / Gfx are illegible in the still
-// (provisional); CPU Wait legend is "io swap pio".
+// CPU rows and CPU Wait legend words follow the dossier; the Real Memory,
+// SysAct (2nd) and Gfx (2nd) words are illegible in every still (I);
+// Gfx `intr … swapbuf` and SysAct `syscall` are listed in the dossier (A).
 const ROWS = [
   { label: "CPU 0 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
     segs: [["seg-user", .86, .04], ["seg-sys", 0, 0], ["seg-intr", .07, .03], ["seg-idle", .07, .03]] },
@@ -220,13 +236,15 @@ const ROWS = [
     segs: [["seg-user", .04, .02], ["seg-sys", .08, .03], ["seg-intr", .01, .02], ["seg-idle", .87, .03]] },
   { label: "CPU 3 Usage:", legend: [["lg-user", "user"], ["lg-sys", "sys"], ["lg-intr", "intr"], ["lg-idle", "idle"]],
     segs: [["seg-user", .05, .02], ["seg-sys", .09, .03], ["seg-intr", 0, 0], ["seg-idle", .86, .03]] },
-  { label: "Real Memory Pages:", legend: [["lg-cyan", "free"], ["lg-user", "used"], ["lg-idle", "idle"]],
+  // Legend words: only text legible in the stills is spelled out. Words that
+  // are unreadable there (null) are drawn as colour smudges, never as text.
+  { label: "Real Memory Pages:", legend: [["lg-cyan", null], ["lg-magenta", null]],
     segs: [["seg-cyan", .18, .03], ["seg-user", .25, .03], ["seg-idle", .57, .03]] },
-  { label: "CPU Wait:", legend: [["lg-user", "io"], ["lg-intr", "swap"], ["lg-idle", "pio"]],
+  { label: "CPU Wait:", legend: [["lg-user", "io"], ["lg-intr", "swap"], ["lg-cyan", "pio"]],
     segs: [["seg-user", 0, 0], ["seg-intr", 0, 0], ["seg-idle", 0, 0]] },
-  { label: "SysAct 0.2sec: syscall", legend: [["lg-user", "syscall"], ["lg-cyan", "intr"]],
+  { label: "SysAct 0.2sec:", legend: [["lg-user", "syscall"], ["lg-cyan", null]],
     segs: [["seg-user", .62, .04], ["seg-cyan", .18, .04]] },
-  { label: "Gfx 0.2sec: intr", legend: [["lg-intr", "intr"], ["lg-red", "swapbuf"]],
+  { label: "Gfx 0.2sec:", legend: [["lg-user", "intr"], ["lg-cyan", null], ["lg-red", "swapbuf"]],
     segs: [["seg-cyan", .10, .02]] },
 ];
 const barsHost = document.getElementById("osview-bars");
@@ -238,7 +256,9 @@ const rowSegs = ROWS.map((def) => {
   const lab = document.createElement("span"); lab.textContent = def.label;
   head.appendChild(lab);
   def.legend.forEach(([cls, txt]) => {
-    const s = document.createElement("span"); s.className = "lg " + cls; s.textContent = txt;
+    const s = document.createElement("span");
+    if (txt === null) { s.className = "lg-smudge " + cls; s.setAttribute("aria-hidden", "true"); }
+    else { s.className = "lg " + cls; s.textContent = txt; }
     head.appendChild(s);
   });
   const seg = document.createElement("div"); seg.className = "segments";
@@ -268,6 +288,6 @@ setInterval(paintBars, 600);
 print("Jurassic Park, System Security Interface");
 print("Version 4.0.5, Alpha E");
 print("Ready...");
-input.value = "access secu"; // as caught mid-typing in the still (A)
+input.value = "access secu"; // hwd_jpark13l.jpg shows `> access secu`; 00_59_48 catches `> acc` mid-typing
 renderTyped();
 input.focus();

@@ -16,8 +16,9 @@ HTML/CSS/JS estàtic, servit tal qual.
 ```
 index.html      Pàgina de col·lecció (entrada S2, S1 marcat com a pròxim)
 s2/
-  index.html    Escriptori 4Dwm (fons puntejat, icones, gr_osview) + terminal
-  style.css     Terminal blau #031640, Courier amb serifs, cursor de bloc verd
+  index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
+  style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
+                provisional (`--term-bg`), Courier per inferència (I), cursor de bloc verd
   app.js        Prompt `>`, historial, autocompletat (Tab), `access`, `status network`, `ping`
 ```
 
@@ -33,7 +34,8 @@ python3 -m http.server 8000
 
 Documentades al dossier del Researcher (etiquetes A/A-/C/I):
 
-- `access secu…` — ordre vista a 0:59:48 (A). Resposta `PERMISSION DENIED`
+- `access secu…` — ordre vista a 0:59:48 (A; la captura `00_59_48` la
+  agafa a mig escriure, `acc`; `hwd_jpark13l.jpg` mostra `access secu`). Resposta `PERMISSION DENIED`
   i seqüència de la «magic word»: **font C (recreació de fans), provisional**.
 - `status network` — vista a 0:40:49 (A): quatre pings `192.117.*` i
   `Network Status Okay.` (xifres A-/I, dubtoses).
@@ -80,7 +82,27 @@ Segueix provisional:
 - Seqüència magic word (font C, sense captura frontal).
 - Xifres dels pings (A-/I, dubtoses) i noms d'host.
 - Blau del terminal: `#031640` (Sanglard) vs `#082a84` (DVD); no hi ha
-  edició fixada. Fons puntejat 4Dwm: inferència I.
+  edició fixada i cap dels dos és definitiu. Tots els colors viuen a
+  variables CSS (`s2/style.css`, `:root`); el valor de treball de
+  `--term-bg` és `#082a84`, només per proximitat visual a les captures.
+- Tipografia del terminal: **Courier és una inferència (I)**: les
+  captures mostren una monoespaiada amb serifs de tipus Courier, no es
+  pot confirmar la cara exacta. Pila: Courier New, Courier, Nimbus Mono PS,
+  Liberation Mono, monospace.
+- Fons 4Dwm: gris clar amb trama puntejada (A, pla ample); a 0:59:48 es
+  veu com a soroll gris. La textura i el to exactes són una aproximació CSS
+  (no mostrejada); «IRIX 4, anterior a Indigo Magic» és inferència (I).
+- Paraules il·legibles a la llegenda de gr_osview (Real Memory, 2a de
+  SysAct, 2a de Gfx): es dibuixen com a taques de color, no com a text.
+  Text llegit: `user/sys/intr/idle`, `io`, `syscall`, `intr … swapbuf`.
 - gr_osview amb 4 CPU (la Crimson real en tenia 1); barres simulades.
+
+Bloquejat — **no implementat ni inventat** (sense font confirmada):
+
+- paraula màgica (la seqüència actual és font C, provisional, vegeu dalt);
+- ordre i durada de les tanques (*fences*) i portes (*doors*);
+- `EXECUTE ?`;
+- «system ready»;
+- Nedry (S5).
 
 La comanda `research` del terminal llista aquests punts.
