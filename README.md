@@ -17,11 +17,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | GIBSON | Gibson — *Hackers* (1995) | `hackers/` — disponible |
 | MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — disponible |
 | LYRA | Homenatge a Star Trek TNG (1987–94) | `star-trek/` — disponible |
+| ONA | Homenatge a Her (2013) | `her/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX i LYRA)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX, LYRA i ONA)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -112,6 +113,18 @@ star-trek/
   test.js       Prova DOM stub (node star-trek/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+her/
+  index.html    Tres vistes separables (V1 instal·lació, V2 repòs,
+                V3 veu); pestanyes F1-F3, replay de veu i commutador
+                de so són chrome
+  style.css     Paleta càlida pròpia en variables CSS (`:root`);
+                vinyeta càlida; cap text a la pantalla (A-)
+  app.js        Traç ondulat redibuixat que respira i es tanca en
+                cercle, escala d'icones de contorn, seqüència de veu
+                simulada amb respostes tallades; textos propis
+  test.js       Prova DOM stub (node her/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -128,6 +141,7 @@ python3 -m http.server 8000
 # http://localhost:8000/hackers/  interfície Gibson
 # http://localhost:8000/matrix/  interfície Matrix
 # http://localhost:8000/star-trek/  interfície LYRA
+# http://localhost:8000/her/  interfície ONA
 ```
 
 ## Comandes del terminal S2
@@ -672,3 +686,53 @@ Provisional a LYRA:
   són estàtics per disseny (B: Okuda, panells quasi estàtics);
 - textos de pantalla: propis del tribut; no es transcriu cap text de
   pantalla de la sèrie.
+
+## ONA — Homenatge a Her (2013)
+
+Base: dossier del Researcher `her-2013.md` (etiquetes A-/B/C/I,
+revisat 2027-01-26). La recomanació del dossier és un tribut amb
+**nom, logotip i paleta propis**: el traç ondulat i la marca «OS1»
+són elements identificatius de la pel·lícula, així que el traç es
+dibuixa de nou (la checklist demana dibuix propi, no el traç
+d'OS1) i la marca no s'usa.
+
+Tres tipus de pantalla com a vistes separables (pestanyes `F1`-`F3`,
+replay de veu i commutador de so són chrome; la pantalla no respon a
+cap entrada: la interacció és per veu, A-):
+
+- **V1 pantalla d'instal·lació**: rectangle vermell-taronja pla
+  centrat sobre un marge crema ample, un sol traç blanc ondulat que
+  es mou com una cinta i respira, escala petita d'icones de contorn
+  a la cantonada de sota a l'esquerra (la primera, vermella; A-
+  1:14–1:26) i cap text a la pantalla (A- 0:04–1:10).
+- **V2 pantalla de repòs**: pantalla càlida quasi buida amb un sol
+  element que respira (el traç en repòs, més lent i menys ample);
+  extrapolació del tribut: el dossier té Buit per al que es mostra
+  després de la instal·lació.
+- **V3 instal·lació per veu (simulada)**: veu neutra que fa tres
+  preguntes curtes i personals (sociabilitat, veu d'home o de dona,
+  relació amb la mare: descripcions d'A-, no transcripcions), talla
+  les respostes abans qu acabin i demana que s'esperi; al final el
+  traç es tanca en cercle, les icones pugen una a una i el rectangle
+  s'esvaeix deixa la pantalla crema (A- 1:14–1:26). Cap cara ni
+  avatar: l'assistent és només veu (A-/C); els subtitols simulen la
+  veu amb text (I, provisional).
+
+Prova: `node her/test.js` (stub DOM: navegació per pestanyes, respir
+del traç, escala d'icones, seqüència de veu amb talls, tancament en
+cercle, esvaeix del rectangle i xilo amb commutador).
+Captures: `node her/capture.js <out.png> <estat>` (Chrome headless
+via CDP; estats `v1`, `v2`, `v3`, `v3-q`, `v3-cut`, `v3-circle`,
+`v3-done`, `collection`).
+
+Provisional a ONA:
+
+- paleta: família càlida pròpia (`:root` a `her/style.css`); no es
+  copien els valors mesurats als fotogrames del dossier (I);
+- tipografia: el dossier té Buit (cap font documentada); Quicksand
+  és el substitut web triat aquí (I); la pantalla no mostra text (A-);
+- veu: simulada amb text; subtitols i preguntes són paràfrasis
+  propies (el diàleg de la pel·lícula no es transcriu; I);
+- so: xilos suaus al final de la càrrega (I, no analitzats), amb
+  commutador al chrome;
+- ritmes de la seqüència i velocitat de teclat: provisionals (I).
