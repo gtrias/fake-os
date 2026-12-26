@@ -18,11 +18,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — disponible |
 | LYRA | Homenatge a Star Trek TNG (1987–94) | `star-trek/` — disponible |
 | ONA | Homenatge a Her (2013) | `her/` — disponible |
+| VIDRE | Homenatge a Minority Report (2002) | `minority-report/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX, LYRA i ONA)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX, LYRA, ONA i VIDRE)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -125,6 +126,21 @@ her/
   test.js       Prova DOM stub (node her/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+minority-report/
+  index.html    Tres vistes separables (V1 pantalla de visió, V2 gestos,
+                V3 panell de dades); pestanyes F1-F3 són chrome
+  style.css     Paleta en variables CSS (`:root`): gris i blanc fred sobre
+                negre amb accents cian (mostres A-), resta provisional (I);
+                monoestreta per a una tipografia desconeguda (I)
+  app.js        Vidre corbat amb perspectiva; fragments que suren a
+                profunditats diferents amb vores difuminades; franja de
+                xifres a la vora de dalt; gestos: mà oberta atura,
+                arrossegar agafa, escombrada aparta, roda/pinça amplia,
+                gir de canell gira; cap cursor; panell de dades amb fitxes,
+                llistes i plànols; textos propis
+  test.js       Prova DOM stub (node minority-report/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -142,6 +158,7 @@ python3 -m http.server 8000
 # http://localhost:8000/matrix/  interfície Matrix
 # http://localhost:8000/star-trek/  interfície LYRA
 # http://localhost:8000/her/  interfície ONA
+# http://localhost:8000/minority-report/  interfície VIDRE
 ```
 
 ## Comandes del terminal S2
@@ -736,3 +753,64 @@ Provisional a ONA:
 - so: xilos suaus al final de la càrrega (I, no analitzats), amb
   commutador al chrome;
 - ritmes de la seqüència i velocitat de teclat: provisionals (I).
+
+## VIDRE — Homenatge a Minority Report (2002)
+
+Base: dossier del Researcher `minority-report-2002.md` (etiquetes
+A/A-/B/C/I, revisat 2027-01-26). La recomanació del dossier és un
+homenatge amb **nom, dades i textos propis**: el patró útil per a una
+web és el d'interacció (finestres sense marc que es poden arrossegar,
+ampliar, girar i apartar amb gestos sobre una superfície fosca
+translúcida amb una franja de dades a dalt), però no es copien noms ni
+textos de pantalla de la pel·lícula. La pantalla de vidre es va afegir
+en postproducció (B, MIT News), per això l'aspecte es reconstrueix
+dels clips, no es mesura.
+
+Tres tipus de pantalla com a vistes separables (pestanyes `F1`-`F3` i
+clics són chrome):
+
+- **V1 pantalla de visió**: vidre transparent i corbada gran com una
+  paret (simulada amb perspectiva CSS), fragments de visió en gris i
+  blanc sense marc i amb les vores difuminades que suren a
+  profunditats diferents (paral·laxi i desenfoc per profunditat),
+  franja fina de xifres petites a la vora de dalt amb rellotge;
+  fitxes de persones, llistes de cerca i plànols suren com a
+  fragments (A-).
+- **V2 interacció per gestos** (simulada amb ratolí o tàctil): mà
+  oberta (clic) atura i reprèn; arrossegar agafa i mou; escombrada
+  ràpida aparta (el fragment surt volanant); roda o pinça de dos dits
+  amplia; gir de canell amb dos dits gira. Cap cursor (A-):
+  `cursor: none` al vidre.
+- **V3 panell de dades**: llista de cerca per àrea, quatre fitxes de
+  persones amb foto redibuixada, plànol de carrer amb parcela i plànol
+  de casa, i regle de coordenades a sota (A-; les dades són del
+  tribut).
+
+Interacció: només gestos dins del vidre i pestanyes de chrome; les
+entrades no documentades no reben resposta. `window.VIDRE.*` són
+hooks d'inspecció de fake-os.
+
+Prova: `node minority-report/test.js` (stub DOM: navegació, deriva per
+profunditats, mà oberta que atura, arrossegament, escombrada, roda,
+gir de canell i panell de dades).
+Captures: `node minority-report/capture.js <out.png> <estat>` (Chrome
+headless via CDP; estats `v1`, `v2`, `v2-drag`, `v3`, `collection`).
+
+Provisional a VIDRE:
+
+- paleta: els extrems de fons (#000–#181818), imatges
+  (#909090–#c0c0c0) i llums (#78a0c0–#d8f0f0) són mostres del
+  dossier (A-); els valors exactes són de treball (I) a
+  `minority-report/style.css`;
+- tipografia: el dossier té Buit; la pila monoestreta és el substitut
+  web triat aquí (I);
+- corba: la pantalla era vidre afegit en postproducció (B); la
+  simulació CSS (perspectiva i foscor laterals) no és mesurada (I);
+- ritme de la deriva, disposicions dels fragments i llindars dels
+  gestos (clic < 400 ms, escombrada > 0.0012 frac/ms): no
+  documentats, provisionals (I);
+- dades i textos (noms, adreces, xifres, rellotge): propis del
+  tribut; no es transcriu cap diàleg ni text de pantalla de la
+  pel·lícula;
+- no construït: els precogs a la piscina, la bola de fusta amb el
+  nom, el so; el cursor no hi és per disseny (A-).
