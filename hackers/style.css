@@ -1,0 +1,509 @@
+/* GIBSON — Hackers (1995): paleta i estils.
+   Colors del dossier (A-, mostra de píxels de MC 1:16): blau dominant
+   ~#2040a0–#2040c0 amb neons cian, magenta i groc; terra de placa de
+   circuit lila i blava; murs verd/groc amb vermell, i lila/vermell en
+   atac. VALORS DE TREBALL provisional (I): els hex exactes dels neons i
+   dels verds no surten de cap captura mesurada.
+   Tipografia (I, Buit al dossier): cartell gruixuda per a rètols
+   (Impact/Arial Black) i monoespaiada petita per a etiquetes
+   (Courier New). Sense xarxa: pila del sistema. */
+
+:root {
+  --ink: #05060c;            /* negre de pantalla (A-: fons negre a S2/S3) */
+  --blue-deep: #0a1030;
+  --blue: #2040a0;           /* A- mostra píxels MC 1:16 */
+  --blue-2: #2040c0;         /* A- mostra píxels MC 1:16 */
+  --cyan: #3ae3ea;           /* provisional (I) */
+  --magenta: #e34fd0;        /* provisional (I) */
+  --yellow: #e8d44a;         /* provisional (I) */
+  --violet: #8a4fd8;         /* terra lila (A-), valor de treball (I) */
+  --violet-deep: #3a1f66;
+  --atk-red: #d02838;        /* torres vermelles / siluetes (A-) */
+  --atk-purple: #9a30d0;     /* murs en atac (A-), valor de treball (I) */
+  --data-green: #46c46a;     /* murs en calma (A-), valor de treball (I) */
+  --data-green-dim: #17542c;
+  --data-yellow: #d0c040;    /* provisional (I) */
+  --paper: #eaf2ff;
+  --sel: var(--cyan);        /* selecció en calma (A-: cian marca selecció) */
+  --sel-atk: #b06ae8;        /* en atac: cian i lila marquen la selecció (A-) */
+  --font-poster: Impact, "Arial Black", "Franklin Gothic Heavy", sans-serif; /* (I) */
+  --font-mono: "Courier New", Courier, monospace;                           /* (I) */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+/* ---- barra de navegació: chrome de fake-os ---- */
+.views {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: #0b0e1e;
+  border-bottom: 1px solid #232a4d;
+  font-size: 12px;
+}
+.views .back { color: var(--cyan); text-decoration: none; }
+.views .sys { color: #93a0c8; letter-spacing: 1px; }
+.views .tabs { display: flex; gap: 6px; margin-left: auto; }
+.views button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper);
+  background: #141a36;
+  border: 1px solid #2c3560;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.views button[aria-selected="true"] { background: var(--blue); border-color: var(--cyan); }
+.views .atk[aria-pressed="true"] { background: var(--atk-red); border-color: var(--atk-red); }
+.views kbd, .keys-note kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  border: 1px solid #3a4470;
+  border-bottom-width: 2px;
+  padding: 0 4px;
+  color: #9fb0d8;
+}
+
+.stage { position: absolute; inset: 41px 0 0 0; }
+.view { position: absolute; inset: 0; }
+.view[hidden] { display: none; }
+
+.keys-note {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #8b98c0;
+  background: rgba(5, 6, 12, 0.72);
+  z-index: 20;
+}
+.keys-note .tri { color: var(--yellow); }
+
+/* ================= S1. ciutat de text ================= */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 800px;
+  perspective-origin: 50% 40%;
+  background:
+    radial-gradient(120% 90% at 50% 10%, #101c50 0%, #070b22 55%, #04050e 100%);
+}
+body.attack .scene { filter: brightness(0.55) saturate(0.75); }
+
+.city {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Profunditat simulada (2.5D): tres capes de paral·laxi (lluny/mitjà/
+   prop) i la capa d'etiquetes. El vol de càmera es simula amb CSS/JS
+   sobre aquestes capes (l'encàrrec ho permet: «simulat amb animació
+   CSS/JS»). */
+.layer {
+  position: absolute;
+  inset: -25%;
+  will-change: transform;
+}
+.l-far { opacity: 0.5; filter: brightness(0.75); }
+.l-mid { opacity: 0.8; }
+.l-labels { inset: 0; }
+
+/* terra de placa de circuit lila i blava amb pistes il·luminades (A-) */
+.ground {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 100%;
+  height: 400%;
+  transform: rotateX(-70deg);
+  transform-origin: 50% 0%;
+  background:
+    radial-gradient(600px 300px at 30% 20%, rgba(58, 227, 234, 0.16), transparent 70%),
+    radial-gradient(500px 260px at 70% 45%, rgba(58, 227, 234, 0.12), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 78px, rgba(138, 79, 216, 0.55) 78px 80px),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgba(138, 79, 216, 0.45) 118px 120px),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(32, 64, 192, 0.35) 39px 40px),
+    linear-gradient(#160b30, #0b0620);
+}
+
+/* torres de vidre blau translúcid amb columnes de text (A-) */
+.tower {
+  position: absolute;
+  left: 0; top: 0;
+  overflow: hidden;
+  background: linear-gradient(rgba(32, 64, 160, 0.5), rgba(32, 64, 192, 0.28) 60%, rgba(32, 64, 192, 0.45));
+  border: 1px solid rgba(140, 170, 255, 0.55);
+  box-shadow: inset 0 0 26px rgba(90, 140, 255, 0.35);
+}
+.tower .tl {
+  display: block;
+  font-size: 7px;
+  line-height: 12px;
+  white-space: nowrap;
+  color: #dfe8ff;
+  opacity: 0.75;
+}
+/* en atac: torres vermelles marquen el codi maliciós (A-) */
+body.attack .tower.mal {
+  background: linear-gradient(rgba(120, 20, 32, 0.55), rgba(208, 40, 56, 0.3));
+  border-color: rgba(255, 120, 130, 0.7);
+  box-shadow: inset 0 0 26px rgba(255, 60, 70, 0.4);
+}
+
+/* etiquetes de fitxer de contorn neó (A-: cian, magenta, groc) */
+.flabel {
+  position: absolute;
+  left: 0; top: 0;
+  padding: 2px 5px;
+  font-size: 9px;
+  line-height: 1.3;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  background: rgba(5, 8, 20, 0.35);
+  white-space: nowrap;
+}
+.flabel .fsym { display: block; text-align: center; font-size: 8px; }
+.flabel.c-m { border-color: var(--magenta); color: var(--magenta); }
+.flabel.c-y { border-color: var(--yellow); color: var(--yellow); }
+
+/* HUD de navegació: llistes de contorn neó, monoespaiada petita */
+.hud {
+  position: absolute;
+  left: 14px;
+  bottom: 44px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  z-index: 15;
+}
+.list {
+  min-width: 190px;
+  border: 1px solid var(--sel);
+  background: rgba(5, 8, 20, 0.78);
+  padding: 6px 8px;
+  font-size: 11px;
+}
+body.attack .list { border-color: var(--sel-atk); }
+.list .row { padding: 2px 4px; color: #cdd8f2; white-space: pre; }
+.list .row.sel { background: var(--sel); color: #041018; }
+body.attack .list .row.sel { background: var(--sel-atk); }
+.list .row .sym { color: var(--yellow); }
+.list .row.sel .sym { color: #041018; }
+
+.preview {
+  width: 240px;
+  border: 1px solid var(--magenta);
+  background: rgba(5, 8, 20, 0.82);
+  padding: 8px;
+  font-size: 11px;
+}
+.preview-title { color: var(--magenta); margin-bottom: 6px; }
+.preview-body { color: var(--cyan); white-space: pre; line-height: 1.5; }
+
+/* ================= S2. murs de dades ================= */
+
+.room { position: absolute; inset: 0; background: #020308; overflow: hidden; }
+.wall {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 11%;
+  background:
+    repeating-linear-gradient(0deg, rgba(70, 196, 106, 0.16) 0 3px, transparent 3px 9px),
+    repeating-linear-gradient(90deg, rgba(70, 196, 106, 0.1) 0 2px, transparent 2px 8px),
+    #050807;
+}
+.wall-l { left: 0; border-right: 1px solid #12301c; }
+.wall-r { right: 0; border-left: 1px solid #12301c; }
+.floor-glow {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 14%;
+  background: linear-gradient(rgba(58, 227, 234, 0) 0%, rgba(58, 227, 234, 0.28) 70%, rgba(234, 242, 255, 0.5) 100%);
+}
+
+.wallgrid {
+  position: absolute;
+  left: 13%; right: 13%;
+  top: 6%; bottom: 16%;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 3px;
+  background: #040604;
+  border: 1px solid #10241a;
+  padding: 6px;
+}
+.blk { background: #0a1408; }
+.blk.on.c-g { background: var(--data-green); box-shadow: 0 0 6px rgba(70, 196, 106, 0.5); }
+.blk.on.c-y { background: var(--data-yellow); box-shadow: 0 0 6px rgba(208, 192, 64, 0.45); }
+.blk.on.c-r { background: var(--atk-red); box-shadow: 0 0 6px rgba(208, 40, 56, 0.5); }
+/* en atac: lila i vermell (A-) */
+body.attack .blk.on.c-g, body.attack .blk.on.c-y { background: var(--atk-purple); box-shadow: 0 0 6px rgba(154, 48, 208, 0.5); }
+body.attack .blk.on.c-r { background: var(--atk-red); }
+
+/* caixa petita amb rètol al mig de la pantalla negra (A-) */
+.shellbox {
+  position: absolute;
+  left: 50%; top: 42%;
+  transform: translate(-50%, -50%);
+  width: 330px;
+  height: 230px;
+  border: 8px solid #6a6a4a;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 26px, rgba(60, 90, 220, 0.5) 26px 28px),
+    repeating-linear-gradient(90deg, transparent 0 38px, rgba(60, 90, 220, 0.4) 38px 40px),
+    #05070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.shell-title {
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 0 0 8px rgba(232, 212, 74, 0.6);
+}
+
+/* ================= S3. virus i atacs ================= */
+
+.view-s3 .view, #view-s3 { background: #0a0a12; }
+
+/* pantalla de llançament amb dibuixos acolorits (A-) */
+.s3-launch {
+  position: absolute;
+  inset: 0 0 46% 0;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 80% at 18% 30%, rgba(230, 120, 40, 0.75), transparent 70%),
+    radial-gradient(45% 75% at 82% 26%, rgba(60, 90, 220, 0.8), transparent 70%),
+    radial-gradient(60% 90% at 50% 80%, rgba(150, 60, 200, 0.65), transparent 75%),
+    radial-gradient(35% 60% at 64% 60%, rgba(58, 227, 234, 0.4), transparent 70%),
+    #1a1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.doodle { position: absolute; width: 64px; height: 64px; }
+.d1 { left: 8%; top: 14%; }
+.d2 { right: 10%; top: 10%; }
+.d3 { left: 14%; bottom: 10%; }
+.d4 { right: 16%; bottom: 14%; }
+.sign-wrap { text-align: center; z-index: 2; }
+.sign {
+  display: block;
+  font-family: var(--font-poster);
+  font-size: 56px;
+  letter-spacing: 4px;
+  color: #f4e9c8;
+  background: #131313;
+  padding: 6px 26px;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+}
+.sign-name {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-poster);
+  font-size: 34px;
+  letter-spacing: 6px;
+  color: var(--magenta);
+  text-shadow: 3px 3px 0 #000;
+}
+
+/* panell de llançament: finestra d'estil Mac/Windows dels 90 (A-) */
+.win {
+  position: absolute;
+  left: 50%; top: 52%;
+  transform: translate(-50%, -30%);
+  width: 620px;
+  max-width: 92%;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #f0f0f0 #404040 #404040 #f0f0f0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  color: #101010;
+  z-index: 5;
+}
+.titlebar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #000080, #1040c0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+.tb-btns { margin-left: auto; display: flex; gap: 4px; }
+.tb-btns i { width: 12px; height: 10px; background: #c0c0c0; border: 1px solid #404040; }
+.win-body {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  align-items: stretch;
+}
+.toolbox {
+  display: grid;
+  grid-template-columns: repeat(2, 30px);
+  gap: 4px;
+  border: 1px solid #808080;
+  background: #d0d0d0;
+  padding: 5px;
+  align-content: start;
+}
+.toolbox i {
+  width: 30px; height: 26px;
+  border: 1px solid #808080;
+  background: #e8e8e8;
+  font-style: normal;
+  font-size: 14px;
+  text-align: center;
+  line-height: 24px;
+  color: #404060;
+}
+.icons { display: flex; gap: 10px; align-items: center; }
+.icons .ic { width: 74px; height: 74px; transition: transform 0.2s; }
+.btns { margin-left: auto; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.btn95 {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: bold;
+  color: #101010;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #f0f0f0 #404040 #404040 #f0f0f0;
+  padding: 7px 16px;
+  cursor: pointer;
+  text-align: left;
+}
+.btn95:active { border-color: #404040 #f0f0f0 #f0f0f0 #404040; }
+.statusbar {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #808080;
+  font-size: 11px;
+  padding: 3px 8px;
+  color: #303030;
+}
+.sb-note { margin-left: auto; color: #606060; }
+
+/* atac en marxa: columnes de números menjades (A-) */
+.s3-attack { position: absolute; inset: 0; background: #050508; overflow: hidden; }
+.ncols {
+  position: absolute;
+  inset: 4% 2% 8% 2%;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.ncol {
+  flex: 1;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: pre;
+  color: #cfd6e6;
+  opacity: 0.9;
+  overflow: hidden;
+}
+.ncol.t1 { color: #9a8ad0; }
+.ncol.t2 { color: #d06878; }
+.ncol.eaten { opacity: 0.06; }
+.muncher {
+  position: absolute;
+  left: 0; top: 34%;
+  width: 96px; height: 96px;
+  z-index: 4;
+}
+.muncher svg { width: 100%; height: 100%; }
+.bigy {
+  position: absolute;
+  left: 0; right: 0; top: 12%;
+  text-align: center;
+  font-family: var(--font-poster);
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 #000;
+  z-index: 5;
+}
+.s3dot {
+  position: absolute;
+  left: -30px; top: 58%;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 12px rgba(232, 212, 74, 0.8);
+  z-index: 4;
+}
+body:not(.reduced) .s3dot.run { animation: dotrun 5s linear forwards; }
+@keyframes dotrun { from { left: -30px; } to { left: 104%; } }
+
+/* amenaça física (Da Vinci): rostre, filferro i mosaic (A-) */
+.s3-davinci {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  gap: 12px;
+  padding: 10% 6% 12%;
+  z-index: 6;
+}
+.dv-box {
+  flex: 1;
+  border: 1px solid #2a2a34;
+  background: #050508;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.dv-box svg { max-width: 82%; max-height: 74%; }
+.dv-cap { font-size: 10px; color: #7a86a8; }
+body:not(.reduced) .tanker.move { animation: tankermove 7s ease-in-out infinite alternate; }
+@keyframes tankermove { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+.dv-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 100%;
+  padding: 8px;
+}
+.dv-tiles .tile {
+  border: 1px solid #23232c;
+  background: #0a0a10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+}
+.dv-tiles .tile svg { width: 44px; height: 44px; }
+.dv-read {
+  width: 100%;
+  padding: 0 12px 10px;
+  font-size: 10px;
+  color: var(--data-green);
+  white-space: pre;
+  line-height: 1.6;
+}

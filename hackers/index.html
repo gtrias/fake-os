@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIBSON — Hackers (1995) · fake-os</title>
+<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
+     (I) lletra gruixuda de cartell per a rètols i lletra petita
+     monoespaiada per a etiquetes. Substituts triats aquí: pila del
+     sistema (Impact / Arial Black i Courier New), sense xarxa. Marcat
+     provisional a style.css. Els textos de pantalla són propis del
+     tribut; el rètol «system command shell», el «LAUNCHING» i el nom
+     del virus «Da Vinci» els autoritza el dossier/encàrrec. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Navegació: chrome de fake-os, NO és UI de la pel·lícula. Les
+       pestanyes (F1-F3) i el botó d'atac són chrome; dins de cada vista
+       només respon el teclat (vol i fitxers a S1, tecles del panell a
+       S3). El ratolí, fora d'aquesta barra, és decoratiu: a la pel·lícula
+       no es veu cap cursor (A-). -->
+  <nav class="views" aria-label="Vistes del Gibson">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">GIBSON — Hackers (1995)</span>
+    <span class="tabs" role="tablist" aria-label="Vistes">
+      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 ciutat <kbd>F1</kbd></button>
+      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 murs <kbd>F2</kbd></button>
+      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 virus <kbd>F3</kbd></button>
+    </span>
+    <button type="button" id="btn-attack" class="atk" aria-pressed="false">simula atac</button>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- ============ S1. Ciutat de text (el Gibson per dins) ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — ciutat de text">
+      <div class="scene" id="scene">
+        <div class="city" id="city">
+          <div class="ground" data-decorative></div>
+          <div class="layer l-far" id="layerFar" data-decorative></div>
+          <div class="layer l-mid" id="layerMid" data-decorative></div>
+          <div class="layer l-near" id="layerNear" data-decorative></div>
+          <div class="layer l-labels" id="flabels" data-decorative></div>
+        </div>
+      </div>
+      <div class="hud">
+        <div class="list" id="listRoot" aria-label="Llista de fitxers"></div>
+        <div class="list" id="listChild" hidden aria-label="Directori obert"></div>
+        <div class="preview" id="preview" hidden>
+          <div class="preview-title" id="previewTitle"></div>
+          <div class="preview-body" id="previewBody"></div>
+        </div>
+      </div>
+      <p class="keys-note">vol <kbd>W</kbd>/<kbd>S</kbd> endavant/enrere · <kbd>A</kbd>/<kbd>D</kbd> gira ·
+      <kbd>Q</kbd>/<kbd>E</kbd> lateral · <kbd>Z</kbd>/<kbd>X</kbd> apropa/allunya ·
+      fitxers <kbd>↑</kbd>/<kbd>↓</kbd> tria · <kbd>Intro</kbd> obre/previsualitza ·
+      <kbd>Retrocés</kbd> torna · <span class="tri">△</span> marca directori</p>
+    </section>
+
+    <!-- ============ S2. Murs de dades de la sala d'Ellingson ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — murs de dades" hidden>
+      <div class="room">
+        <div class="wall wall-l" data-decorative></div>
+        <div class="wall wall-r" data-decorative></div>
+        <div class="floor-glow" data-decorative></div>
+        <div class="wallgrid" id="wallGrid" aria-label="Quadrícula de dades"></div>
+        <div class="shellbox" id="shellBox">
+          <span class="shell-title">SYSTEM COMMAND SHELL</span>
+        </div>
+      </div>
+      <p class="keys-note">mur decoratiu: els blocs s'encenen i s'apaguen; en atac la paret es torna
+      lila i vermella (A-)</p>
+    </section>
+
+    <!-- ============ S3. Virus i atacs (multimèdia dels 90) ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — virus i atacs" hidden>
+      <div class="s3-launch" id="s3Launch">
+        <svg class="doodle d1" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 L36 22 L54 22 L39 33 L45 52 L30 40 L15 52 L21 33 L6 22 L24 22 Z" fill="none" stroke="#e8d44a" stroke-width="3"/></svg>
+        <svg class="doodle d2" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="8" fill="none" stroke="#3ae3ea" stroke-width="3"/><ellipse cx="30" cy="30" rx="24" ry="10" fill="none" stroke="#3ae3ea" stroke-width="2"/><ellipse cx="30" cy="30" rx="24" ry="10" fill="none" stroke="#e34fd0" stroke-width="2" transform="rotate(60 30 30)"/></svg>
+        <svg class="doodle d3" viewBox="0 0 60 60" aria-hidden="true"><path d="M14 44 Q10 20 30 16 Q50 20 46 44 L40 38 L34 44 L28 38 L22 44 Z" fill="none" stroke="#eaf2ff" stroke-width="3"/><circle cx="24" cy="30" r="3" fill="#eaf2ff"/><circle cx="36" cy="30" r="3" fill="#eaf2ff"/></svg>
+        <svg class="doodle d4" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 40 L20 24 L30 36 L42 16 L52 30" fill="none" stroke="#e8d44a" stroke-width="3"/></svg>
+        <div class="sign-wrap">
+          <span class="sign">LAUNCHING</span>
+          <span class="sign-name" id="signName">DA VINCI</span>
+        </div>
+      </div>
+
+      <div class="win" id="s3Panel">
+        <div class="titlebar">
+          <span class="tb-text">PANELL DE LLANÇAMENT · GIBSON</span>
+          <span class="tb-btns" data-decorative><i></i><i></i></span>
+        </div>
+        <div class="win-body">
+          <div class="toolbox" data-decorative aria-hidden="true">
+            <i>▢</i><i>▣</i><i>◫</i><i>▤</i><i>▥</i><i>◪</i>
+            <i>▦</i><i>◧</i><i>▧</i><i>◨</i><i>▩</i><i>◩</i>
+          </div>
+          <div class="icons" id="s3Icons">
+            <svg class="ic" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="34" fill="#e8d44a" stroke="#101010" stroke-width="3"/>
+              <path d="M14 30 L44 40 L14 46 Z" fill="#101010"/>
+              <circle cx="52" cy="34" r="5" fill="#101010"/>
+              <path d="M28 54 Q40 62 54 52" fill="none" stroke="#101010" stroke-width="4"/>
+            </svg>
+            <svg class="ic" viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 40 L74 22 A38 38 0 1 0 74 58 Z" fill="#e8d44a" stroke="#101010" stroke-width="3"/>
+              <circle cx="46" cy="18" r="4" fill="#101010"/>
+            </svg>
+          </div>
+          <div class="btns">
+            <button type="button" id="btnLaunch" class="btn95">▶ LLANÇA <kbd>L</kbd></button>
+            <button type="button" id="btnInfect" class="btn95">▶ INFECTA <kbd>I</kbd></button>
+            <button type="button" id="btnGrow" class="btn95">▶ CREIX <kbd>C</kbd></button>
+          </div>
+        </div>
+        <div class="statusbar">
+          <span id="growCount">CREIX: 0</span>
+          <span class="sb-note" data-decorative>panell propi del tribut; els textos de pantalla de la pel·lícula no es copien</span>
+        </div>
+      </div>
+
+      <div class="s3-attack" id="s3Attack" hidden>
+        <div class="ncols" id="s3Cols"></div>
+        <div class="muncher" id="muncher" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="55" r="34" fill="#3ae3ea" stroke="#061018" stroke-width="4"/>
+            <circle cx="38" cy="34" r="12" fill="#eaf2ff" stroke="#061018" stroke-width="3"/>
+            <circle cx="62" cy="34" r="12" fill="#eaf2ff" stroke="#061018" stroke-width="3"/>
+            <circle cx="40" cy="36" r="4" fill="#061018"/>
+            <circle cx="64" cy="36" r="4" fill="#061018"/>
+            <path d="M32 66 Q50 82 68 66 L62 62 L56 68 L50 62 L44 68 L38 62 Z" fill="#061018"/>
+          </svg>
+        </div>
+        <div class="bigy" id="s3BigText">ESTIC FAM · MENJO NÚMEROS</div>
+        <div class="s3dot" id="s3Dot" data-decorative></div>
+      </div>
+
+      <div class="s3-davinci" id="s3Davinci" hidden>
+        <div class="dv-box dv-face">
+          <svg viewBox="0 0 200 240" aria-hidden="true">
+            <path d="M100 8 C40 8 24 60 28 120 C32 190 66 232 100 232 C134 232 168 190 172 120 C176 60 160 8 100 8 Z" fill="#d02838"/>
+            <path d="M100 8 C160 8 176 60 172 120 C168 190 134 232 100 232 Z" fill="#2040c0"/>
+            <path d="M52 96 L88 104 L52 112 Z" fill="#060814"/>
+            <path d="M148 96 L112 104 L148 112 Z" fill="#060814"/>
+            <path d="M96 116 L104 116 L108 156 L92 156 Z" fill="#060814"/>
+            <path d="M64 184 Q100 200 136 184 L136 192 Q100 208 64 192 Z" fill="#060814"/>
+          </svg>
+          <span class="dv-cap">rostre posteritzat (I: no és Leonardo)</span>
+        </div>
+        <div class="dv-box dv-tanker">
+          <svg class="tanker" id="tankerSvg" viewBox="0 0 320 140" aria-hidden="true">
+            <g fill="none" stroke="#d02838" stroke-width="2">
+              <path d="M10 96 L60 76 L260 76 L310 96 L290 112 L30 112 Z"/>
+              <path d="M236 76 L236 44 L268 44 L268 76"/>
+              <path d="M244 44 L244 30 L260 30 L260 44"/>
+              <path d="M70 76 L70 62 L220 62 L220 76"/>
+              <path d="M100 62 L100 50 M140 62 L140 50 M180 62 L180 50"/>
+              <path d="M40 122 Q80 116 120 122 T200 122 T280 122"/>
+            </g>
+          </svg>
+          <span class="dv-cap">petrolier de filferro vermell (A-)</span>
+        </div>
+        <div class="dv-box dv-mosaic">
+          <div class="dv-tiles" id="dvTiles"></div>
+          <div class="dv-read" id="dvRead"></div>
+        </div>
+      </div>
+      <p class="keys-note">panell: <kbd>L</kbd> llança l'atac · <kbd>I</kbd> amenassa (Da Vinci) ·
+      <kbd>C</kbd> fa créixer el virus; dibuixos i icones propis del tribut</p>
+    </section>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>

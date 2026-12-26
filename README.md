@@ -14,11 +14,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — disponible |
 | TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — disponible |
 | ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — disponible |
+| GIBSON | Gibson — *Hackers* (1995) | `hackers/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON i ESPER)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER i GIBSON)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -72,6 +73,18 @@ blade-runner/
   test.js       Prova DOM stub (node blade-runner/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+hackers/
+  index.html    Tres vistes separables (S1 ciutat de text, S2 murs de dades,
+                S3 virus i atacs); pestanyes F1-F3 i botó d'atac són chrome
+  style.css     Paleta en variables CSS (`:root`): blau amb neons i terra
+                lila (A-), resta provisional (I); cartell i monoespaiada
+                inferides (I)
+  app.js        Vol de càmera sense cursor, navegació per fitxers (△ obre
+                segona columna, previsualització), quadrícula parpellejant,
+                panell 90, atac i Da Vinci; textos propis del tribut
+  test.js       Prova DOM stub (node hackers/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -85,6 +98,7 @@ python3 -m http.server 8000
 # http://localhost:8000/alien/  interfície Mother
 # http://localhost:8000/tron/  interfície ENCOM OS
 # http://localhost:8000/blade-runner/  interfície Esper
+# http://localhost:8000/hackers/  interfície Gibson
 ```
 
 ## Comandes del terminal S2
@@ -448,3 +462,67 @@ Provisional a ESPER:
   dossier);
 - no construït: el gir de perspectiva dins de la foto (darrere la cortina
   de perles) i la veu.
+
+## Interfície GIBSON (Hackers 1995)
+
+Construïda amb el dossier del Researcher (`hackers-1995.md`, etiquetes
+A-/B/C/I) i 24 fotogrames extrets dels clips que llisten (taula
+«Clips vistos»): `Bmz67ErIRa4` (Movieclips, «Hack the Gibson», 720p) i
+`hTekDcdtVcg` (Jeremy Hart, «Hackers Virus Scene»), descarregats amb
+yt-dlp; els fotogrames viuen a `refs/hackers/`. Tres vistes:
+
+- **S1 Ciutat de text**: torres de vidre blau translúcid
+  (#2040a0–#2040c0, mostra de píxels A-) amb columnes de text blanc i
+  més torres darrere que formen una ciutat; terra de placa de circuit
+  lila i blava amb pistes il·luminades (A-); etiquetes de fitxer de
+  contorn neó (cian, magenta, groc) amb nom i símbol, △ marca
+  directori (A-/C). La càmera vola entre les torres, gira i s'hi
+  apropa (A-): només teclat, sense cursor. Navegació per fitxers:
+  ↑↓ tria, Intro obre (△ obre segona columna) o previsualitza
+  (notació matemàtica, C, provisional), Retrocés torna. En atac la
+  paleta s'enfosqueix, torres vermelles marquen el codi maliciós i el
+  cian i el lila marquen la selecció (A-/C).
+- **S2 Murs de dades**: caixa petita amb rètol «system command
+  shell» al mig d'una pantalla negra (A-; la frase l'autoritzen el
+  dossier i l'encàrrec); quadrícula 20x10 de blocs com finestres
+  d'edifici en verd i groc amb algun vermell, que s'encenen i
+  s'apaguen (A-); en atac, lila i vermell (A-). La sala amb parets de
+  pantalles i terra lluminós és decorativa (A-).
+- **S3 Virus i atacs**: pantalla de llançament amb dibuixos acolorits
+  i rètol «LAUNCHING» en lletra gruixuda de cartell (A-); panell de
+  llançament d'estil Mac/Windows dels 90 amb caixa d'eines a
+  l'esquerra, icones grosses (cara somrient amb pegat, tipus
+  Pac-Man) i botons amb text a la dreta (A-); atac en marxa:
+  personatge de dibuix que recorre la pantalla menjant-se columnes de
+  números, text gran en groc i icona groga rodona (A-); amenaça
+  física Da Vinci: rostre posteritzat en vermell i blau (A-; (I) el
+  rostre sembla un dels personatges, no Leonardo), petrolier de
+  filferro vermell sobre negre que es mou (A-) i mosaic de rostres
+  amb siluetes vermelles i lectures verdes (A-).
+
+Tecles: `F1`-`F3` pestanyes (chrome); a S1 vol `W/A/S/D/Q/E/Z/X` i
+fitxers `↑/↓/Intro/Retrocés`; a S3 panell `L/I/C`. El botó «simula
+atac» és chrome. El ratolí no respon fora del chrome: a la pel·lícula
+no es veu cap cursor (A-).
+
+Prova: `node hackers/test.js` (stub DOM: vol, navegació, previsualització,
+atac, pestanyes i panell).
+Captures: `node hackers/capture.js <out.png> <estat>` (Chrome headless
+via CDP; estats `s1`, `s1-attack`, `s2`, `s2-attack`, `s3-launch`,
+`s3-attack`, `s3-davinci`, `collection`).
+
+Provisional a GIBSON:
+
+- colors: fora del blau de les torres i del lila del terra, els valors
+  exactes dels neons, verds i atacs són de treball (I) a
+  `hackers/style.css`;
+- tipografia: el dossier té Buit; la cartell gruixuda dels rètols i la
+  monoespaiada petita de les etiquetes són inferència (I);
+- ritmes: parpelleig dels blocs, velocitat del personatge, iteracions
+  de la previsualització i moviment del petrolier són provisionals;
+- noms, icones i textos de pantalla: propis del tribut; «system
+  command shell», «LAUNCHING» i «Da Vinci» els autoritzen
+  dossier/encàrrec;
+- no construït: la previsualització de fractals 3D (només notació),
+  el vaixell real intercalat amb el de filferro, el hack de la
+  televisió i els portàtils.
