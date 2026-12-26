@@ -11,11 +11,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | S2 | Terminal SGI / IRIX — *Jurassic Park* (1993) | `s2/` — disponible |
 | S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — disponible |
 | WOPR | WOPR — *WarGames* (1983) | `wopr/` — disponible |
+| ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2 i S1)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR i ALIEN)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -36,6 +37,18 @@ wopr/
   app.js        Motor de teletip, seqüències S1/S2, comptadors, ZERO→S3,
                 mapes/tres en ratlla/estratègies/missatge final de S3
   test.js       Prova DOM stub (node wopr/test.js)
+alien/
+  index.html    Quatre vistes separables (S1 sala de Mother, S2 arrencada,
+                S3 pont, S4 autodestrucció)
+  style.css     Paleta i tipografia en variables CSS (`:root`); verds de S1
+                mostrejats (A-), resta provisional (I); «Eurostile Extended»
+                és inferència, substitut web Michroma
+  app.js        Seqüència S1 (soroll → matriu → rètol → indicador → pregunta
+                → resposta amb barra de llum), teclat només a S1, text propi
+                del tribut; panells S2, vectors S3, comptador S4
+  test.js       Prova DOM stub (node alien/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -46,6 +59,7 @@ python3 -m http.server 8000
 # http://localhost:8000/s2/     terminal SGI
 # http://localhost:8000/s1/     interfície NEDRYLAND
 # http://localhost:8000/wopr/   interfície WOPR
+# http://localhost:8000/alien/  interfície Mother
 ```
 
 ## Comandes del terminal S2
@@ -174,6 +188,67 @@ Provisional a WOPR:
 - «FINE.» (Buit al dossier) es conserva perquè el dossier el conserva;
 - S4 (WOPR, codi de llançament LED) i S5 (terminal escolar/Pan Am):
   fora d'aquest abast.
+
+## Interfície MU/TH/UR 6000 «Mother» (Alien 1979)
+
+Construïda amb el dossier del Researcher `alien-1979.md` (etiquetes
+A-/B/C/I) i els fotogrames de referència de `refs/alien/` (descarregats
+dels clips del dossier amb yt-dlp i extrets amb ffmpeg); les captures i
+comparacions són a `alien/compare/`. Els diàlegs de la pel·lícula **no es
+copien**: els textos del tribut són propis i només en segueixen la forma
+(peticions d'avaluació i d'opcions, «no ho puc calcular», «dades
+insuficients», referències a ordres especials).
+
+Quatre vistes separables per pestanyes (chrome de fake-os) o `F1`-`F4`:
+
+- **S1, sala de Mother**: seqüència documentada (A-) — soroll
+  d'arrencada → taula «OVERMONITORING ADDRESS MATRIX» amb línia blanca
+  que la recorre → rètol «INTERFACE 2037» → indicador «INTERFACE 2037
+  READY FOR INQUIRY» subratllat → pregunta lletra a lletra → barra de
+  llum que escombra la línia → resposta d'1-5 línies en verd apagat.
+  Text verd fòsfor amb halo sobre negre pur (mostres del dossier),
+  cursor de bloc gairebé blanc-groguenc, línies enviades subratllades i
+  línia en blanc entre blocs. El teclat escriu consultes; la pantalla
+  s'esborra i torna a començar per l'indicador.
+- **S2, arrencada de la nau**: panells que s'encenen soles (A-) —
+  rètol de blocs de contorn (text no llegit), taules verdes inclinades,
+  columnes blaves, matriu de 0/1 i cascos amb reflex vermell/blau
+  (decoratius).
+- **S3, pont**: vectors blaus/cian (retícula, «ORBIT INSERTION» →
+  «APPROACH PARK ORBIT» → «PARK ORBIT», planeta de filferro vermell i
+  blau, quadrats que giren), columnes de dades amb rellotge hh:mm:ss,
+  relleu taronja amb pics i mapa de punts amb detector de moviment.
+- **S4, autodestrucció**: octàgon de contorn amb creu en X i comptador
+  de 5 xifres; blau/cian aturat, vermell/taronja quan compta.
+
+Interacció: el teclat només respon a S1 (l'única pantalla amb escriptura
+a la pel·lícula); la resta és decorativa i el ratolí no fa res dins de
+cap vidre. Les pestanyes, `F1`-`F4` i `window.MOTHER.*` són chrome
+d'inspecció de fake-os.
+
+Prova: `node alien/test.js` (stub DOM: seqüència S1 completa, torns de
+resposta, teclat mort fora de S1, navegació, continguts S2/S3/S4).
+Captures: `node alien/capture.js <out.png> <estat>` (Chrome headless
+via CDP; estats `s1-boot`, `s1-answer`, `s2`, `s3`, `s4-stopped`,
+`s4-counting`, `collection`).
+
+Provisional a ALIEN:
+
+- colors: verds de S1 mostrejats del dossier (A-); magenta, blau/cian,
+  taronja, groc-verd i vermell del S4 són valors de treball (I);
+- tipografia: «Eurostile Extended» és una inferència (dossier: sense
+  font de producció confirmada); Michroma + Share Tech Mono són el
+  substitut web triat (I);
+- ritmes: soroll, escaneig de la matriu, barra de llum, durada del
+  rètol i ritme del comptador són provisionals (Buit); només les
+  respostes segueixen ~10-15 l/s (I, a ull);
+- codis de la taula d'adreces i meitat dels noms: valors de treball
+  (Buit al dossier, que només llegeix «atmosfera, navegació,
+  interfície, coberta…»);
+- valors del rellotge (07:23:20) i del comptador S4 (10371): lectures
+  d'un fotograma, provisionals;
+- no construït: sala blanca amb 40 TV i llumetes (escenografia), so de
+  teclat i brunzit, veu.
 
 ## Publicar a Cloudflare Pages
 
