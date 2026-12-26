@@ -15,11 +15,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — disponible |
 | ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — disponible |
 | GIBSON | Gibson — *Hackers* (1995) | `hackers/` — disponible |
+| MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER i GIBSON)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON i MATRIX)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -85,6 +86,18 @@ hackers/
   test.js       Prova DOM stub (node hackers/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+matrix/
+  index.html    Quatre vistes separables (S1 pluja, S2 terminal, S3 nau,
+                S4 nmap); pestanyes F1-F4 i botó «obertura» són chrome
+  style.css     Paleta en variables CSS (`:root`): verds de la pluja i del
+                terminal (A-), verd blavós de S4 (A-), resta provisional
+                (I); monoespaiada de terminal inferida (I)
+  app.js        Motor de pluja amb glifs dibuixats a mà (I), obertura al
+                títol, escriptura automàtica, consola de la nau i shell de
+                S4 (nmap/rootreset/ssh/nodectl); textos propis del tribut
+  test.js       Prova DOM stub (node matrix/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -99,6 +112,7 @@ python3 -m http.server 8000
 # http://localhost:8000/tron/  interfície ENCOM OS
 # http://localhost:8000/blade-runner/  interfície Esper
 # http://localhost:8000/hackers/  interfície Gibson
+# http://localhost:8000/matrix/  interfície Matrix
 ```
 
 ## Comandes del terminal S2
@@ -526,3 +540,67 @@ Provisional a GIBSON:
 - no construït: la previsualització de fractals 3D (només notació),
   el vaixell real intercalat amb el de filferro, el hack de la
   televisió i els portàtils.
+
+## Interfície MATRIX (The Matrix 1999 · Reloaded 2003)
+
+Construïda amb el dossier del Researcher (`matrix-1999.md`, etiquetes A-/B/C/I)
+i 14 fotogrames extrets dels clips que llisten (taula «Clips vistos»):
+`YYNFwguI_OQ` (op, obertura), `kdAMq5LdAvs` (kn, ordinador d'en Neo),
+`MvEXkd3O2ow` (nb, cabina de la nau), `0PxTAn4g20U` (tr, nmap de Reloaded) i
+`-Ddyt-eYofE` (sh, nau), descarregats amb yt-dlp; els fotogrames viuen a
+`refs/matrix/`. Quatre vistes:
+
+- **S1 Pluja de codi**: columnes verticals de mida igual i separades (A-),
+  glifs dibuixats a mà (I) que aproximen el katakana, alguns girats com en un
+  mirall, barrejats amb xifres (A-); cap gairebé blanc i verd clar
+  (~#b0f0d0), cua que s'esvaeix a verd fosc (~#208040–#309050) sobre fons
+  negre pur (A-); les columnes cauen a velocitats diferents i els caràcters
+  d'una columna canvien mentre cauen (A-). Obertura: la pluja s'esvaeix i
+  deixa trams que formen el títol «MATRIX» (A- per l'estructura; (I) la
+  lletra dibuixada i el ritme).
+- **S2 Terminal verd**: pantalla negra, línia monoespaiada verd a dalt a
+  l'esquerra amb data, hora i trucada (~#60f090–#b0f0d0, A-) que acaba en
+  cursor de bloc verd (A-); missatges que apareixen sols, lletra a lletra, i
+  la pantalla s'esborra entre un i l'altre (A-); el tall a primer pla gran i
+  granulat és (I). La màquina és «posseïda»: el text no reacciona a tecles
+  de l'usuari (A-/I).
+- **S3 Consola de la nau**: cabina fosca amb quinze monitors de tub penjats a
+  altures diferents i un teclat al mig (A-: ~10–15; (I) la disposició
+  exacta); la majoria mostren pluja verda, alguns gràfics blaus, mapes i
+  retícules magenta i cian (A-); vidre amb reflexos (A-). L'operador llegeix
+  la pluja: decoratiu, sense traducció a la pantalla (I).
+- **S4 nmap de la Trinity (Reloaded, 2003)** (provisional, A-/B): text
+  monoespaiat verd blavós (~#40b0a0–#60d0c0) sobre negre en una finestra de
+  marc fi (A-); estructura: escaneig nmap amb el port SSH obert, ordre que
+  reinicia la contrasenya de root, ssh com a root amb finestra petita de
+  contrasenya, ordre per apagar nodes amb avís (y/n), «access granted» en
+  finestra gran de marc doble, llista de nodes offline i esquema de xarxa
+  (A-). Ordres unix reals (nmap 2.54BETA25, ssh — B) amb noms i paràmetres
+  propis del tribut (I); finestres emergents amb barra de títol i dos
+  quadradets (A-).
+
+Tecles: `F1`-`F4` pestanyes (chrome); només S4 respon al teclat (ordres
+unix). El botó «obertura» és chrome. El ratolí no respon fora del chrome: a
+la pel·lícula no es veu cap cursor (A-).
+
+Prova: `node matrix/test.js` (stub DOM: pluja, obertura, pestanyes,
+escriptura automàtica, nau i ordres de S4).
+Captures: `node matrix/capture.js <out.png> <estat>` (Chrome headless via
+CDP; estats `s1`, `s1-title`, `s2`, `s3`, `s4-scan`, `s4-granted`,
+`s4-schema`, `collection`).
+
+Provisional a MATRIX:
+
+- colors: el cap i la cua de la pluja, el verd del terminal i el verd
+  blavós de S4 són del dossier (A-); els valors exactes, el blau dels
+  gràfics i les retícules magenta/cian són de treball (I) a
+  `matrix/style.css`;
+- tipografia: el dossier té Buit; la monoespaiada de terminal i els glifs
+  dibuixats a mà són inferència (I);
+- ritmes: velocitat de la pluja, canvi de caràcters, velocitat d'escriptura,
+  el tall a primer pla i les durades de finestres són provisionals (I);
+- noms i textos de pantalla: propis del tribut; no es copien les frases
+  conegudes de la pel·lícula; l'estructura del nmap es descriu, no es
+  transcriu, del dossier (A-/B);
+- no construït: el zoom dins d'un caràcter de l'obertura (I, per comprovar
+  amb la pel·lícula) i el so.

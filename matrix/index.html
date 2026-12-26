@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATRIX — The Matrix (1999) · fake-os</title>
+<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
+     (I) monoespaiada de tipus terminal per al text i glifs dibuixats
+     a mà per a la pluja (app.js), marcats provisionals. Els textos de
+     pantalla són propis del tribut: no es copien les frases conegudes
+     de la pel·lícula. L'estructura del nmap de S4 la descriu el
+     dossier (A-/B, Reloaded 2003), no la transcriu. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Navegació: chrome de fake-os, NO és UI de la pel·lícula. Les
+       pestanyes (F1-F4) i el botó d'obertura són chrome; dins de cada
+       vista només respon el teclat (ordres a S4). El ratolí és
+       decoratiu: a la pel·lícula no es veu cap cursor (A-). -->
+  <nav class="views" aria-label="Vistes del Matrix">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">MATRIX — The Matrix (1999) · Reloaded (2003)</span>
+    <span class="tabs" role="tablist" aria-label="Vistes">
+      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 pluja <kbd>F1</kbd></button>
+      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 terminal <kbd>F2</kbd></button>
+      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 nau <kbd>F3</kbd></button>
+      <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 nmap <kbd>F4</kbd></button>
+    </span>
+    <button type="button" id="btn-replay">obertura</button>
+  </nav>
+
+  <main class="stage">
+    <!-- ============ S1. Pluja de codi ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — pluja de codi">
+      <canvas id="rain" aria-hidden="true"></canvas>
+      <p class="note" data-decorative>(I) glifs dibuixats a mà per al tribut; l'obertura deixa el títol</p>
+    </section>
+
+    <!-- ============ S2. Terminal de text verd ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — terminal verd" hidden>
+      <div class="crt" id="s2crt">
+        <div class="s2head" id="s2head"></div>
+        <div class="s2line"><span id="s2text"></span><span class="blockcursor" aria-hidden="true"></span></div>
+      </div>
+      <div class="closeup" id="s2close" hidden aria-hidden="true"><span id="s2closeText"></span></div>
+      <p class="note" data-decorative>la màquina escriu sola; les tecles no responen (A-)</p>
+    </section>
+
+    <!-- ============ S3. Consoles de la nau ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — consola de la nau" hidden>
+      <div class="cabin" id="cabin" aria-hidden="true"></div>
+      <div class="keyboard" id="keyboard" data-decorative aria-hidden="true"></div>
+      <p class="note" data-decorative>l'operador llegeix la pluja; cap traducció a pantalla (I)</p>
+    </section>
+
+    <!-- ============ S4. nmap de la Trinity (Reloaded, 2003) ============ -->
+    <section class="view" id="view-s4" aria-label="S4 — nmap de Trinity (Reloaded)" hidden>
+      <div class="s4win" id="s4win">
+        <div class="winbar"><span class="wintitle">NODE07 · UPLINK 7</span><span class="sq"></span><span class="sq"></span></div>
+        <div class="s4body">
+          <pre id="s4out"></pre>
+          <div class="s4input"><span id="s4prompt"></span><span id="s4buf"></span><span class="blockcursor" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="popup" id="s4pass" hidden>
+        <div class="winbar"><span class="wintitle">password</span><span class="sq"></span><span class="sq"></span></div>
+        <div class="passbody"><span id="s4dots"></span></div>
+      </div>
+      <div class="popup" id="s4warn" hidden>
+        <div class="winbar"><span class="wintitle">confirm</span><span class="sq"></span><span class="sq"></span></div>
+        <div class="warnbody">CONFIRM SHUTDOWN SECTOR T3 (NODES 21-40)? (y/n)</div>
+      </div>
+      <div class="grant" id="s4grant" hidden><div class="grant-inner">ACCESS GRANTED</div></div>
+      <div class="schema" id="s4schema" hidden aria-hidden="true"></div>
+      <p class="note" data-decorative>ordres unix reals (nmap, ssh) amb noms propis del tribut; només teclat</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

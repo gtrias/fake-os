@@ -1,0 +1,183 @@
+/* MATRIX — The Matrix (1999) · Reloaded (2003).
+   Colors del dossier (A-): pluja amb cap gairebé blanc i verd clar
+   (~#b0f0d0), cua que s'esvaeix a verd fosc (~#208040–#309050),
+   terminal verd (~#60f090–#b0f0d0), S4 verd blavós (~#40b0a0–#60d0c0).
+   Provisional (I): tots els valors exactes són de treball i viuen a
+   :root; tipografia monoespaiada de tipus terminal per inferència
+   (I) — el dossier no identifica cap font de producció. */
+:root {
+  --bg: #000000;
+  --rain-head: #eafff5;
+  --rain-bright: #b0f0d0;
+  --rain-tail: #208040;
+  --rain-tail2: #309050;
+  --term-green: #60f090;
+  --term-green-hi: #b0f0d0;
+  --term-green-dim: #3fae62;
+  --s4-green: #40b0a0;
+  --s4-green-hi: #60d0c0;
+  --s3-blue: #38c8e8;
+  --s3-magenta: #e040c0;
+  --s3-cyan: #40e0e0;
+  --crt-glass: rgba(255, 255, 255, 0.06);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--term-green); font-family: var(--mono); overflow: hidden; }
+
+/* chrome de fake-os (no és UI de la pel·lícula) */
+nav.views {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; gap: .75rem; align-items: center;
+  padding: .4rem .75rem;
+  background: rgba(0, 0, 0, .82); border-bottom: 1px solid #103020;
+  font-size: .8rem;
+}
+nav.views .back { color: var(--term-green-dim); text-decoration: none; }
+nav.views .sys { color: var(--term-green-hi); letter-spacing: .08em; }
+nav.views .tabs { display: flex; gap: .4rem; margin-left: auto; }
+nav.views button {
+  font-family: var(--mono); font-size: .75rem; cursor: pointer;
+  background: #04180c; color: var(--term-green); border: 1px solid #1c5c38;
+  padding: .2rem .55rem;
+}
+nav.views button[aria-selected="true"] { background: #0c3a20; color: var(--term-green-hi); }
+nav.views kbd { color: var(--term-green-dim); }
+.stage { position: fixed; inset: 2.4rem 0 0 0; }
+.view { position: absolute; inset: 0; background: var(--bg); }
+.view[hidden] { display: none; }
+.note {
+  position: absolute; left: .75rem; bottom: .5rem; margin: 0;
+  color: var(--term-green-dim); font-size: .7rem; opacity: .75; z-index: 5;
+}
+
+/* cursor de bloc (A-) */
+.blockcursor {
+  display: inline-block; width: .6em; height: 1.05em;
+  background: var(--term-green); vertical-align: text-bottom;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .blockcursor { animation: none; }
+}
+
+/* ============ S1 pluja de codi ============ */
+#view-s1 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ============ S2 terminal verd ============ */
+#view-s2 .crt {
+  position: absolute; inset: 0; background: var(--bg);
+  padding: 3rem 2rem; overflow: hidden;
+}
+#view-s2 .crt::after, .closeup::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .75) 100%);
+}
+.s2head { color: var(--term-green-hi); font-size: .95rem; letter-spacing: .04em; }
+.s2line { color: var(--term-green); font-size: .95rem; margin-top: .9rem; }
+/* primer pla gran i granulat (A-: el gra del tub; I el tall) */
+.closeup {
+  position: absolute; inset: 0; background: var(--bg);
+  display: flex; align-items: flex-start; padding: 14vh 6vw;
+  color: var(--term-green-hi); font-size: 5.5rem; line-height: 1.15;
+  text-shadow: 0 0 6px rgba(96, 240, 144, .5);
+}
+.closeup[hidden] { display: none; }
+.closeup::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 4px);
+}
+
+/* ============ S3 consola de la nau ============ */
+#view-s3 .cabin {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(20, 60, 40, .25), transparent 60%),
+    var(--bg);
+}
+.mon { position: absolute; background: #000; border: 2px solid #1a1a1a; border-radius: 6px; overflow: hidden; }
+.mon canvas { width: 100%; height: 100%; display: block; }
+/* vidre amb reflexos (A-) */
+.mon::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 42%, var(--crt-glass) 46%, transparent 54%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .7) 100%);
+}
+.keyboard {
+  position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+  background: #101410; border: 1px solid #223022; padding: .5rem; z-index: 4;
+}
+.krow { display: flex; gap: 3px; margin: 3px 0; }
+.key { width: 22px; height: 14px; background: #1c241c; border: 1px solid #2c3a2c; }
+
+/* ============ S4 nmap (Reloaded) ============ */
+#view-s4 { padding: 3.5rem 1.25rem 1rem; }
+.s4win {
+  position: relative; height: 100%; background: var(--bg);
+  border: 1px solid var(--s4-green); /* marc fi (A-) */
+  display: flex; flex-direction: column;
+}
+.winbar {
+  display: flex; align-items: center; gap: .4rem;
+  background: var(--s4-green); color: #000; font-size: .75rem;
+  padding: .15rem .5rem;
+}
+.wintitle { flex: 1; }
+.sq { width: .6rem; height: .6rem; border: 1px solid #000; background: var(--s4-green-hi); }
+.s4body { flex: 1; padding: .75rem 1rem; overflow: hidden; display: flex; flex-direction: column; }
+#s4out { margin: 0; flex: 1; overflow: hidden; white-space: pre-wrap; color: var(--s4-green); font-size: .85rem; line-height: 1.45; }
+.s4input { color: var(--s4-green-hi); font-size: .85rem; }
+.s4input .blockcursor { background: var(--s4-green-hi); }
+
+/* finestres emergents: barra de títol i dos quadradets (A-) */
+.popup {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  min-width: 22rem; background: var(--bg); border: 1px solid var(--s4-green);
+  z-index: 20;
+}
+.popup[hidden] { display: none; }
+.popup .winbar .sq { background: var(--s4-green-hi); }
+.passbody { padding: .8rem 1rem; color: var(--s4-green-hi); letter-spacing: .2em; min-height: 2rem; }
+.warnbody { padding: .8rem 1rem; color: var(--s4-green); font-size: .85rem; }
+
+/* «access granted» en finestra gran de marc doble (A-) */
+.grant {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  border: 2px solid var(--s4-green-hi); padding: 6px; z-index: 25;
+}
+.grant[hidden] { display: none; }
+.grant-inner {
+  border: 1px solid var(--s4-green-hi); padding: 1rem 2.5rem;
+  color: var(--s4-green-hi); font-size: 1.4rem; letter-spacing: .25em;
+}
+
+/* esquema de xarxa (A-: caixes i línies cian; I el dibuix) */
+.schema {
+  position: absolute; inset: 0; background: #000000; z-index: 30;
+}
+.schema[hidden] { display: none; }
+.schema .bus {
+  position: absolute; left: 5%; right: 5%; top: 40%; height: 6px;
+  background: var(--s3-blue); box-shadow: 0 0 8px var(--s3-blue);
+}
+.schema .snode {
+  position: absolute; transform: translate(-50%, -50%);
+  border: 1px solid var(--s3-blue); color: var(--s3-blue);
+  font-size: .65rem; padding: .15rem .4rem; background: #002020;
+}
+.schema .stem {
+  position: absolute; width: 2px; transform: translateX(-50%);
+  background: var(--s3-blue); box-shadow: 0 0 6px var(--s3-blue);
+}
+.schema .slabel {
+  position: absolute; left: 50%; top: 12%; transform: translateX(-50%);
+  background: var(--s3-blue); color: #001414; padding: .1rem .6rem;
+  font-size: .8rem; letter-spacing: .1em;
+}
