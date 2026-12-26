@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYRA — homenatge a Star Trek TNG (1987–94) · fake-os</title>
+<!-- Homenatge, no còpia: el disseny de pantalles de la sèrie és
+     protegit per CBS, per això el sistema porta nom propi (LYRA),
+     paleta pròpia, formes de marc dibuixades de nou i textos
+     propis. Els principis (fons negre, blocs plans, extrems
+     arrodonits, majúscules estretes, poca animació, pitets curts)
+     surten del dossier del Researcher (etiquetes A-/B/C/I).
+     (I) la tipografia de la sèrie no es coneix: Barlow Condensed
+     és el substitut web provisional; els pitets no són analitzats. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-v1">
+  <!-- Navegació: chrome de fake-os, NO és UI del sistema. Pestanyes
+       F1-F4 i el commutador de so són chrome; la superfície tàctil
+       respon a tocs/clic, no a tecles (A-). -->
+  <nav class="views" aria-label="Vistes de LYRA">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">LYRA — homenatge a Star Trek TNG (1987–94)</span>
+    <span class="tabs" role="tablist" aria-label="Vistes">
+      <button type="button" id="tab-v1" role="tab" aria-selected="true">consola <kbd>F1</kbd></button>
+      <button type="button" id="tab-v2" role="tab" aria-selected="false">mur <kbd>F2</kbd></button>
+      <button type="button" id="tab-v3" role="tab" aria-selected="false">esquema <kbd>F3</kbd></button>
+      <button type="button" id="tab-v4" role="tab" aria-selected="false">taula <kbd>F4</kbd></button>
+    </span>
+    <label class="sound"><input type="checkbox" id="soundToggle" checked> pitets (provisional)</label>
+  </nav>
+
+  <main class="stage">
+    <!-- ============ V1. Consola tàctil plana ============ -->
+    <section class="view" id="view-v1" aria-label="V1 — consola tàctil plana">
+      <div class="console-wrap"><div class="console" id="console"></div></div>
+      <p class="status" id="status">toqueu els blocs per operar</p>
+      <p class="note" data-decorative>superfície inclinada plena de botons plans; cap tecla física: s'hi toca amb els dits (A-)</p>
+    </section>
+
+    <!-- ============ V2. Panell mural de dades ============ -->
+    <section class="view" id="view-v2" aria-label="V2 — panell mural de dades" hidden>
+      <div class="wall" id="wall"></div>
+      <p class="note" data-decorative>columnes de barres arrodonides i files de xifres; marcs de corba dibuixada de nou (A-/I)</p>
+    </section>
+
+    <!-- ============ V3. Esquema de la nau ============ -->
+    <section class="view" id="view-v3" aria-label="V3 — esquema de la nau" hidden>
+      <div class="schema-head"><span>Esquema lateral · nau pròpia del tribut</span><span class="sub">(I) el traç no és el de cap nau de la sèrie</span></div>
+      <div class="schema" id="schema"></div>
+      <p class="note" data-decorative>tall lateral en línies blau clar sobre negre, amb etiquetes petites (A-)</p>
+    </section>
+
+    <!-- ============ V4. Taula de situació ============ -->
+    <section class="view" id="view-v4" aria-label="V4 — taula de situació" hidden>
+      <div class="htable" id="htable"></div>
+      <div class="vterm" id="vterm"></div>
+      <p class="note" data-decorative>taula horitzontal amb gràfics il·luminats i terminal vertical al costat (A-)</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

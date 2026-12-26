@@ -1,0 +1,172 @@
+/* LYRA — homenatge a Star Trek TNG (1987–94).
+   El disseny de pantalles de la sèrie és protegit per CBS: aquí només
+   hi ha principis del dossier (fons negre, blocs plans, extrems
+   arrodonits, majúscules estretes, poca animació) amb NOM, FORMES,
+   PALETA I TEXTOS PROPI. Els colzes de marc són arcs dibuixats de
+   nou (corbes de questó amb cap rodó i buits), no calcats.
+   Provisional (I): tots els valors de :root són de treball; la
+   tipografia de la sèrie no es coneix (dossier: Buit) i Barlow
+   Condensed és el substitut web triat aquí (I). */
+:root {
+  --bg: #060606;
+  --panel: #0b0b0c;
+  /* paleta pròpia (I): 5 pastels càlids i freds, no la de la sèrie */
+  --c-coral: #ef8f73;   /* càlid */
+  --c-butter: #e8c964;  /* càlid */
+  --c-teal: #6fc7cd;    /* fred */
+  --c-orchid: #b18cd9;  /* fred */
+  --c-mint: #7fd8a0;    /* dades verdes (A-: files en verd o blanc) */
+  --ink: #f2efe6;
+  --ink-dim: #8d8a80;
+  --line: #9fd4e8;      /* línies blau clar de l'esquema (A-) */
+  --cond: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--cond); text-transform: uppercase; overflow: hidden;
+}
+
+/* chrome de fake-os (no és UI del sistema) */
+nav.views {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; gap: .75rem; align-items: center;
+  padding: .4rem .75rem;
+  background: rgba(6, 6, 6, .88); border-bottom: 1px solid #1c1c22;
+  font-size: .85rem; letter-spacing: .06em;
+}
+nav.views .back { color: var(--ink-dim); text-decoration: none; }
+nav.views .sys { color: var(--c-butter); letter-spacing: .1em; }
+nav.views .tabs { display: flex; gap: .4rem; margin-left: auto; }
+nav.views button {
+  font-family: var(--cond); text-transform: uppercase; font-size: .78rem;
+  letter-spacing: .08em; cursor: pointer;
+  background: #101014; color: var(--ink); border: 1px solid #26262e;
+  padding: .2rem .6rem; border-radius: 4px;
+}
+nav.views button[aria-selected="true"] { background: #241d33; color: var(--c-orchid); border-color: var(--c-orchid); }
+nav.views kbd { color: var(--ink-dim); }
+nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
+.stage { position: fixed; inset: 2.4rem 0 0 0; }
+.view { position: absolute; inset: 0; background: var(--bg); }
+.view[hidden] { display: none; }
+.note {
+  position: absolute; left: .75rem; bottom: .5rem; margin: 0;
+  color: var(--ink-dim); font-size: .72rem; letter-spacing: .06em; opacity: .8; z-index: 5;
+}
+
+/* blocs plans de colors de la paleta (I) */
+.k-coral { background: var(--c-coral); }
+.k-butter { background: var(--c-butter); }
+.k-teal { background: var(--c-teal); }
+.k-orchid { background: var(--c-orchid); }
+.k-mint { background: var(--c-mint); }
+.k-ink { background: var(--ink); }
+.d-mint { color: var(--c-mint); }
+.d-ink { color: var(--ink); }
+.d-teal { color: var(--c-teal); }
+.d-orchid { color: var(--c-orchid); }
+.d-butter { color: var(--c-butter); }
+.d-coral { color: var(--c-coral); }
+
+/* ============ V1 consola tàctil plana ============ */
+#view-v1 .console-wrap {
+  position: absolute; inset: 6% 4% 16% 4%;
+  perspective: 1100px;
+}
+#view-v1 .console {
+  position: absolute; inset: 0;
+  transform: rotateX(40deg); transform-origin: 50% 100%;
+  background: var(--panel); border-radius: 22px;
+  padding: 2.2% 2.6%;
+  display: flex; flex-direction: column; gap: 1%;
+}
+#view-v1 .grp { display: flex; flex-direction: column; gap: .6vh; }
+#view-v1 .bar { height: 1.2vh; border-radius: 999px; }
+#view-v1 .row { display: flex; gap: .6%; }
+#view-v1 .btn {
+  flex: 1; height: 3.4vh; border: none; cursor: pointer;
+  border-radius: 9px; padding: 0;
+  font-family: var(--cond); font-size: clamp(9px, 1.4vh, 15px);
+  letter-spacing: .1em; text-transform: uppercase; color: #14120e;
+}
+#view-v1 .btn.lit { outline: 2px solid var(--ink); outline-offset: -2px; }
+#view-v1 .status {
+  position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%);
+  margin: 0; letter-spacing: .18em; font-size: .95rem; color: var(--c-butter);
+  border: 1px solid #26262e; border-radius: 999px; padding: .25rem 1.4rem;
+  background: rgba(11, 11, 12, .9);
+}
+
+/* ============ V2 panell mural de dades ============ */
+#view-v2 .wall { position: absolute; inset: 5% 4%; }
+#view-v2 .frame { position: absolute; pointer-events: none; }
+#view-v2 .frame svg { width: 100%; height: 100%; display: block; }
+#view-v2 .f-tl { top: 0; left: 0; width: 22%; height: 30%; }
+#view-v2 .f-br { bottom: 0; right: 0; width: 22%; height: 30%; transform: rotate(180deg); }
+#view-v2 .cols {
+  position: absolute; inset: 5% 26% 12% 5%;
+  display: flex; gap: 1.1%; align-items: flex-end;
+}
+#view-v2 .col { flex: 1; display: flex; flex-direction: column; gap: .5vh; justify-content: flex-end; }
+#view-v2 .seg { border-radius: 999px; }
+#view-v2 .digits {
+  position: absolute; right: 5%; top: 8%; width: 17%;
+  display: flex; flex-direction: column; gap: .9vh;
+  font-size: clamp(10px, 1.6vh, 16px); letter-spacing: .12em; text-align: right;
+}
+#view-v2 .corner {
+  position: absolute; width: 15%; padding: .5rem .6rem;
+  border: 1px solid #26262e; border-radius: 6px; background: rgba(11, 11, 12, .92);
+  font-size: clamp(8px, 1.2vh, 12px); letter-spacing: .1em; line-height: 1.5;
+  color: var(--c-mint);
+}
+#view-v2 .c-tl { top: 2%; left: 24%; }
+#view-v2 .c-tr { top: 2%; right: 24%; }
+#view-v2 .c-bl { bottom: 2%; left: 24%; }
+#view-v2 .c-br { bottom: 2%; right: 24%; }
+
+/* ============ V3 esquema de la nau ============ */
+#view-v3 .schema-head {
+  position: absolute; top: 3%; left: 4%; right: 4%;
+  display: flex; gap: 1rem; align-items: baseline;
+  letter-spacing: .14em; font-size: .9rem; color: var(--c-teal);
+}
+#view-v3 .schema-head .sub { color: var(--ink-dim); font-size: .75rem; }
+#view-v3 .schema { position: absolute; inset: 9% 3% 8% 3%; }
+#view-v3 .schema svg { width: 100%; height: 100%; display: block; }
+
+/* ============ V4 taula de situació ============ */
+#view-v4 .htable {
+  position: absolute; left: 4%; right: 30%; top: 22%; bottom: 20%;
+  background: var(--panel); border-radius: 16px;
+  display: flex; gap: 2%; padding: 2%;
+}
+#view-v4 .chart {
+  flex: 1; border-radius: 10px; background: #101014;
+  display: flex; flex-direction: column; gap: .8vh; padding: 1%;
+  cursor: pointer; border: none;
+}
+#view-v4 .chart .cap {
+  font-size: clamp(9px, 1.4vh, 14px); letter-spacing: .12em; color: var(--ink-dim);
+}
+#view-v4 .chart .plot { flex: 1; display: flex; align-items: flex-end; gap: 4%; }
+#view-v4 .chart .cb { flex: 1; border-radius: 999px 999px 0 0; }
+#view-v4 .chart svg { width: 100%; height: 55%; }
+#view-v4 .readout {
+  font-size: clamp(10px, 1.6vh, 16px); letter-spacing: .14em; color: var(--c-mint);
+}
+#view-v4 .vterm {
+  position: absolute; right: 4%; top: 8%; bottom: 8%; width: 22%;
+  background: var(--panel); border-radius: 12px; padding: 1rem .9rem;
+  display: flex; flex-direction: column; gap: .8vh;
+  font-size: clamp(10px, 1.5vh, 15px); letter-spacing: .1em;
+}
+#view-v4 .vterm .vrow { color: var(--c-mint); }
+#view-v4 .vterm .vrow.alt { color: var(--ink); }
+#view-v4 .vterm .vblock { height: 2.4vh; border-radius: 6px; }
+#view-v4 .vterm .vcap { color: var(--ink-dim); font-size: .8em; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
