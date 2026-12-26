@@ -16,11 +16,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — disponible |
 | GIBSON | Gibson — *Hackers* (1995) | `hackers/` — disponible |
 | MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — disponible |
+| LYRA | Homenatge a Star Trek TNG (1987–94) | `star-trek/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON i MATRIX)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX i LYRA)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -98,6 +99,19 @@ matrix/
   test.js       Prova DOM stub (node matrix/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+star-trek/
+  index.html    Quatre vistes separables (V1 consola, V2 mur de dades,
+                V3 esquema, V4 taula); pestanyes F1-F4 i el commutador
+                de so són chrome
+  style.css     Paleta en variables CSS (`:root`): 5 pastels propis de
+                treball (I); la de la sèrie no es copia (protegit per
+                CBS); Barlow Condensed substitut provisional (I)
+  app.js        Construcció determinista dels panells (LCG), tocs amb
+                pitets i estat, navegació per pestanyes; textos propis
+                del tribut
+  test.js       Prova DOM stub (node star-trek/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -113,6 +127,7 @@ python3 -m http.server 8000
 # http://localhost:8000/blade-runner/  interfície Esper
 # http://localhost:8000/hackers/  interfície Gibson
 # http://localhost:8000/matrix/  interfície Matrix
+# http://localhost:8000/star-trek/  interfície LYRA
 ```
 
 ## Comandes del terminal S2
@@ -604,3 +619,56 @@ Provisional a MATRIX:
   transcriu, del dossier (A-/B);
 - no construït: el zoom dins d'un caràcter de l'obertura (I, per comprovar
   amb la pel·lícula) i el so.
+
+## LYRA — Homenatge a Star Trek TNG (1987–94)
+
+Base: dossier del Researcher `star-trek-tng-lcars.md` (etiquetes A-/B/C/I,
+revisat 2027-01-26). Avís del dossier: el disseny de pantalles de la
+sèrie és protegit activament per CBS, per això el tribut porta **nom
+propi (LYRA), paleta pròpia, formes de marc dibuixades de nou i textos
+propis**: no es fan servir el nom protegit, la silueta dels colzes de
+la sèrie ni la paleta mesurada als fotogrames.
+
+Quatre tipus de pantalla com a vistes separables (pestanyes `F1`-`F4` i
+clics són chrome):
+
+- **V1 consola tàctil plana**: superfície inclinada plena de botons
+  rectangulars arrodonits en la paleta pròpia, amb grups separats per
+  barres de color; cap tecla física, s'hi toca amb els dits o el
+  ratolí (A- 1:12–1:19, 3:29). Cada toc emet un pitet curt (I),
+  il·lumina el bloc i escriu l'estat («TOC: …»).
+- **V2 panell mural de dades**: columnes de barres arrodonides, files
+  de xifres petites en verd o blanc (A- 2:31–2:55), finestres petites
+  de text a les cantonades i marcs de corba dibuixats de nou (arcs de
+  questó amb cap rodó i buits, no els colzes de la sèrie).
+- **V3 esquema de la nau**: panell molt ample amb un tall lateral en
+  línies blau clar sobre negre i etiquetes petites (A- 2:22–3:26); el
+  traç és una nau dibuixada per al tribut (I), no la de la sèrie.
+- **V4 taula de situació**: taula horitzontal amb gràfics il·luminats
+  (barres i arc, colors plans sense ombres) i un terminal vertical
+  petit al costat (A- 1:49–1:58); tocar un gràfic advanceix la lectura
+  d'escaneig.
+
+Tecles: només `F1`-`F4` (chrome). La interfície és tàctil: no hi ha
+ordres de teclat dins les vistes (A-: els actors toquen i el resultat
+el diu el diàleg o un altre pla).
+
+Prova: `node star-trek/test.js` (stub DOM: tocs a la consola i la
+taula, pitets amb commutador, pestanyes, construcció dels panells).
+Captures: `node star-trek/capture.js <out.png> <estat>` (Chrome
+headless via CDP; estats `v1`, `v1-touch`, `v2`, `v3`, `v4`,
+`collection`).
+
+Provisional a LYRA:
+
+- paleta: 5 pastels càlids i freds de treball (`:root` a
+  `star-trek/style.css`); la paleta mesurada als fotogrames del
+  dossier és de la sèrie i no s'usa;
+- tipografia: el dossier té Buit (el nom de la font no es coneix);
+  Barlow Condensed és el substitut web triat aquí (I);
+- so: pitets quadrats curts (I, no analitzats al dossier), amb
+  commutador al chrome;
+- disposicions i densitats: provisionals (I); la majoria de panells
+  són estàtics per disseny (B: Okuda, panells quasi estàtics);
+- textos de pantalla: propis del tribut; no es transcriu cap text de
+  pantalla de la sèrie.
