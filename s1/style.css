@@ -1,0 +1,378 @@
+/* S1 — NEDRYLAND: the Jurassic Park (1993) Macintosh park interface, per
+   the Researcher dossier (so-jurassic-park-1993.md, §S1, tags A/A-/C/I)
+   and the stills in refs/s1/.
+
+   COLOURS ARE PROVISIONAL: the dossier's samples come from a cool-graded
+   copy of 1:53:58 while the DVD stills run lighter and more lilac; the
+   edition (4K vs DVD) is not pinned, so every value below is a working
+   candidate, not a definitive one. Swap the variable, nothing else
+   changes. FONTS ARE ALL APPROXIMATIONS (I): the dossier proposes
+   Helvetica Neue Heavy Italic / Arimo Bold Italic for titles, an
+   Eurostile-like wide face for tabs/buttons, Geneva-like italics for
+   small labels, Chicago for Mac chrome, Monaco for code.
+
+   Layout: positions and sizes are the dossier's «S1: composició» table
+   (percentages of the lit screen, 1-2 point error). Screen is a fixed
+   1280x960 (4:3 by inference I) scaled to the viewport, like S2. */
+
+:root {
+  /* dossier colour samples (1:53:58, cool copy): relations, not values */
+  --viewer-bg: #0e141a;
+  --module-bg: #26355b;
+  --chassis: #3d4f73;
+  --button-face: #405875;
+  --reboot-box: #5b7c9d;
+  --pill-clear: #306e6a;
+  /* door red/green: the dossier's red sample (#46161e) is from the dark
+     copy; the DVD stills show a brighter red. Working mid-values. */
+  --door-red: #a83a3a;
+  --door-green: #2f9e63;
+  --pill-red: #a83a3a;
+  /* SYSTEM SECURED frame green (0400 still) */
+  --secured-frame: #2e8b57;
+  --secured-face: #2f9e63;
+  /* chrome */
+  --menubar-bg: #c7d2e4;
+  --tab-light: #c7d2e4;
+  --list-bg: #c7d2e4;
+  --list-ink: #1c3a5e;
+  --chip-face: #b9c4d8;
+  --chip-ink: #141a24;
+  --ink-on-black: #e8ecf4;
+  --ink-black: #0a0d12;
+  --btn-ink: #e6ecf6;
+  /* double bevel: light top/left, dark bottom/right, like relief (A) */
+  --bev-hi: #8fa0c0;
+  --bev-lo: #1b2333;
+  --bev-hi2: #5d7095;
+  --bev-lo2: #2c3a55;
+  --emboss-dark: rgba(0, 0, 0, .55);
+  --emboss-light: rgba(255, 255, 255, .4);
+  /* yellow title band (working value from the stills) */
+  --band-yellow: #c9992e;
+  --band-yellow-hi: #e4b83f;
+  /* plan + vehicle */
+  --grid-line: #aebdd6;
+  --wall: #dfe6f2;
+  --room: #05070a;
+  --road-yellow: #c9a227;
+  --exp-green: #2fbf4a;
+  --exp-red: #d23b2e;
+  --tag-blue: #2f6fe0;
+  --cone: rgba(210, 205, 170, .5);
+  /* illegible text (Buit): drawn as smudges, never invented words */
+  --smudge: rgba(20, 26, 40, .5);
+  --smudge-on-dark: rgba(232, 236, 244, .35);
+  /* fonts: all approximations (I), see header */
+  --font-title: "Helvetica Neue", Helvetica, Arimo, "Liberation Sans", sans-serif;
+  --font-tabs: Eurostile, Microgramma, "Agency FB", Arial, sans-serif;
+  --font-label: Geneva, Verdana, sans-serif;
+  --font-mac: Chicago, ChiKareGo, Geneva, sans-serif;
+  --font-mono: Monaco, "DejaVu Sans Mono", "Courier New", monospace;
+  /* provisional timings (dossier: durations are not documented) */
+  --door-anim: 900ms;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #000; overflow: hidden; }
+.stage { position: fixed; inset: 0; overflow: hidden; background: #000; }
+
+.screen {
+  /* centred on the viewport; app.js adds the scale (layout box 1280x960) */
+  position: absolute; left: 50%; top: 50%; width: 1280px; height: 960px;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  overflow: hidden;
+  background: var(--chassis);
+  font-family: var(--font-label);
+}
+
+/* --- shared relief: double bevel + embossed light text (A) --- */
+.bevel, .viewer, .module, .glitch-list, .title-band, .chassis, .block-black,
+.strip-keys, .strip-level, .chip, .tab, .btn, .screen-tab, .sys-strip,
+.reboot-box, .level-box {
+  border: 2px solid;
+  border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
+  box-shadow: inset 1px 1px 0 var(--bev-hi2), inset -1px -1px 0 var(--bev-lo2);
+}
+
+/* --- Mac menu bar (A): light band, illegible text as smudges --- */
+.menubar {
+  position: absolute; left: 0; top: 0; width: 100%; height: 6.5%;
+  background: var(--menubar-bg);
+  border-bottom: 1px solid var(--bev-lo2);
+  display: flex; align-items: center; gap: 26px; padding: 0 14px;
+  z-index: 5;
+}
+.menubar .apple { fill: #141a24; flex: none; }
+.menubar-right { margin-left: auto; }
+.smudge { display: inline-block; height: 7px; border-radius: 3px; background: var(--smudge); }
+.sm-lg { width: 52px; } .sm-md { width: 40px; } .sm-sm { width: 26px; } .sm-xs { width: 16px; height: 5px; }
+
+/* --- chassis frame behind the two columns --- */
+.chassis {
+  position: absolute; left: 1%; top: 7%; width: 98%; height: 92.5%;
+  background: var(--chassis);
+  z-index: 0;
+}
+
+/* --- left strip (A, 1:53:58) --- */
+.strip-left {
+  position: absolute; left: 2.8%; top: 10.5%; width: 3.7%; height: 68.3%;
+  display: flex; flex-direction: column; gap: 7px; z-index: 2;
+}
+.block-black {
+  background: var(--ink-black); color: var(--ink-on-black);
+  padding: 4px 3px; display: flex; flex-direction: column; gap: 3px;
+  font: italic 9px/1.25 var(--font-label);
+}
+.block-tall { flex: 1; }
+.block-black .gap { height: 5px; }
+.smudge-line { display: flex; gap: 3px; }
+.smudge-line .smudge { background: var(--smudge-on-dark); }
+.chip {
+  background: var(--chip-face); color: var(--chip-ink); border-radius: 0;
+  font: 9px var(--font-label); padding: 4px 3px; text-align: left;
+  cursor: default;
+}
+
+/* --- viewer: the plan (A) --- */
+.viewer {
+  position: absolute; left: 8.1%; top: 9.3%; width: 42.2%; height: 70.5%;
+  background: var(--viewer-bg); overflow: hidden; z-index: 2;
+}
+.plan { display: block; width: 100%; height: 100%; }
+.grid-line { stroke: var(--grid-line); stroke-width: 1; opacity: .45; }
+.walls polygon, .walls circle { fill: var(--room); stroke: var(--wall); stroke-width: 3; }
+.walls .open { fill: none; stroke: var(--wall); stroke-width: 3; }
+.walls rect { fill: none; stroke: var(--wall); stroke-width: 2; }
+.walls .dash { stroke: var(--wall); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.doors { color: var(--door-red); }
+.door .leaf-open, .door .leaf-closed, .door .arrow, .door .ring, .door .key {
+  stroke: currentColor; fill: none; stroke-width: 2.5;
+}
+.door .leaf-open, .door .leaf-closed { stroke-width: 4; transition: opacity var(--door-anim); }
+.door .key { fill: currentColor; stroke: none; }
+.doors .lbl {
+  font: italic 700 11px var(--font-title); fill: currentColor;
+  letter-spacing: .5px; transition: opacity var(--door-anim);
+}
+.doors .lbl-end { text-anchor: end; }
+.doors .lbl-secured { opacity: 0; }
+.door .leaf-closed { opacity: 0; }
+/* UNLOCKED -> SECURED (A): doors redrawn closed, red -> green */
+.screen.state-secured .doors, .screen.state-system-secured .doors { color: var(--door-green); }
+.screen.state-secured .door .leaf-open, .screen.state-system-secured .door .leaf-open { opacity: 0; }
+.screen.state-secured .door .leaf-closed, .screen.state-system-secured .door .leaf-closed { opacity: 1; }
+.screen.state-secured .doors .lbl-unlocked, .screen.state-system-secured .doors .lbl-unlocked { opacity: 0; }
+.screen.state-secured .doors .lbl-secured, .screen.state-system-secured .doors .lbl-secured { opacity: 1; }
+
+/* SYSTEM SECURED frame (A-): wide green band, four sides; side rotation
+   direction unverified (I) — provisional. */
+.secured-frame { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms; pointer-events: none; }
+.screen.state-system-secured .secured-frame { opacity: 1; }
+.sf {
+  position: absolute; background: var(--secured-frame); color: #fff;
+  font: 800 20px var(--font-title); letter-spacing: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sf-top { top: 0; left: 0; right: 0; height: 10%; }
+.sf-bottom { bottom: 0; left: 0; right: 0; height: 10%; }
+.sf-left { left: 0; top: 10%; bottom: 10%; width: 9%; writing-mode: vertical-rl; }
+.sf-right { right: 0; top: 10%; bottom: 10%; width: 9%; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* --- keys + LEVEL strips (A) --- */
+.strip-keys, .strip-level {
+  position: absolute; background: var(--ink-black); color: var(--ink-on-black);
+  z-index: 2; padding: 4px 3px;
+}
+.strip-keys { left: 51.8%; top: 10%; width: 3.9%; height: 42.4%; }
+.strip-label { font: italic 9px var(--font-label); display: block; margin-bottom: 3px; }
+.keys-body { display: flex; flex-direction: column; gap: 2px; font: italic 9px/1.2 var(--font-label); }
+.keys-body .gap { height: 6px; }
+.strip-level { left: 51.7%; top: 56.4%; width: 3.9%; height: 22.5%; display: flex; flex-direction: column; align-items: center; }
+.level-list { display: flex; flex-direction: column; align-items: center; gap: 4px; font: bold 12px var(--font-tabs); }
+.level-active {
+  width: 17px; height: 17px; border-radius: 50%; background: var(--ink-on-black);
+  color: var(--ink-black); display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+
+/* --- yellow title band (A) --- */
+.title-band {
+  position: absolute; left: 2.8%; top: 80.6%; width: 53%; height: 9.3%;
+  background: var(--band-yellow); z-index: 2;
+  display: flex; align-items: stretch; gap: 6px; padding: 4px;
+}
+.level-box {
+  width: 40px; background: var(--band-yellow-hi); border-color: var(--ink-black) var(--ink-black) var(--ink-black) var(--ink-black);
+  box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.lb-label { font: bold 8px var(--font-tabs); letter-spacing: 1px; }
+.lb-letter { font: 800 22px var(--font-title); }
+.title-center { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.title-ink {
+  background: var(--ink-black); color: #fff; text-align: center;
+  font: italic 800 20px var(--font-title); letter-spacing: .5px; padding: 2px;
+}
+.title-sub {
+  background: var(--ink-black); color: var(--ink-on-black); text-align: center;
+  font: italic 600 11px var(--font-title); padding: 1px;
+}
+
+/* --- SCREEN bar (A) --- */
+.screen-bar {
+  position: absolute; left: 5.3%; top: 90.6%; width: 48.2%; height: 6.4%;
+  display: flex; align-items: center; z-index: 2;
+}
+.screen-label {
+  background: var(--ink-black); color: #fff; font: italic 700 13px var(--font-title);
+  letter-spacing: 1px; padding: 3px 12px; z-index: 1;
+}
+.screen-tab {
+  flex: 1; margin-left: -10px; background: var(--tab-light); color: var(--ink-black);
+  font: italic 700 16px var(--font-title);
+  clip-path: polygon(0 50%, 16px 0, 100% 0, 100% 100%, 16px 100%);
+  display: flex; align-items: center; padding-left: 26px;
+}
+
+/* --- right column: tabs, module, pad, list, sys icons (A) --- */
+.tabs-row { position: absolute; display: flex; gap: 4px; z-index: 2; }
+.tabs-top { left: 57.7%; top: 9.4%; width: 37.4%; height: 3.6%; }
+.tabs-glitch { left: 58.2%; top: 65.2%; width: 36.8%; height: 3.6%; }
+.tab {
+  flex: 1; background: var(--button-face); color: var(--btn-ink);
+  font: bold 11px var(--font-tabs); letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  text-shadow: 1px 1px 0 var(--emboss-dark); cursor: default;
+}
+.tab-active { flex: 1.7; }
+.burger {
+  width: 10px; height: 8px; flex: none;
+  border-top: 2px solid var(--btn-ink); border-bottom: 2px solid var(--btn-ink);
+  box-shadow: 0 2px 0 var(--emboss-dark);
+}
+
+.module {
+  position: absolute; left: 57.7%; top: 13.3%; width: 37.4%; height: 40.3%;
+  background: var(--module-bg); z-index: 2; padding: 8px;
+  display: flex; flex-direction: column;
+}
+.mod-head { display: flex; gap: 6px; }
+.head-box {
+  background: var(--ink-black); color: #fff; font: italic 800 14px var(--font-title);
+  padding: 2px 9px; display: flex; align-items: center; gap: 5px;
+}
+.headlights .bulb { stroke: var(--exp-green); fill: none; stroke-width: 1.6; }
+.mod-view { flex: 1; min-height: 0; }
+.veh-top { width: 100%; height: 100%; }
+.road { fill: var(--road-yellow); }
+.road-dot { fill: #fff; }
+.cone { fill: var(--cone); transition: opacity 300ms; }
+.blue-arrow { stroke: var(--tag-blue); fill: none; stroke-width: 2.5; }
+.red-arrow { stroke: var(--door-red); fill: none; stroke-width: 2.5; }
+.body rect { fill: #b9c8e2; stroke: var(--wall); stroke-width: 2; }
+.body .roof { fill: #93a7c9; }
+.body .glass { stroke: var(--wall); stroke-width: 2; }
+.flap { fill: var(--door-red); stroke: none; opacity: 0; }
+.mod-speed { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 3px 0; }
+.speed-pill { background: var(--ink-black); color: #fff; font: bold 12px var(--font-tabs); padding: 1px 8px; border-radius: 2px; }
+.speed-unit { font: italic 700 13px var(--font-title); color: var(--btn-ink); }
+.mod-bottom { background: var(--ink-black); padding: 4px 6px; display: flex; gap: 10px; align-items: center; }
+.exp-col { display: flex; flex-direction: column; gap: 3px; }
+.exp { display: flex; align-items: center; gap: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot-green { background: var(--exp-green); }
+.dot-red { background: var(--exp-red); }
+.exp-tag { font: bold 10px var(--font-tabs); letter-spacing: .5px; color: #fff; padding: 1px 7px; }
+.tag-black { background: var(--ink-black); border: 1px solid var(--bev-hi2); }
+.tag-blue { background: var(--tag-blue); }
+.veh-views { flex: 1; display: flex; align-items: center; gap: 7px; }
+.veh-views svg { stroke: var(--wall); fill: none; stroke-width: 1.6; flex: none; }
+.veh-front { width: 40px; } .veh-side { width: 70px; }
+.veh-type { color: var(--btn-ink); font: 8px/1.3 var(--font-label); }
+
+.mod-reboot { display: none; align-items: center; justify-content: center; gap: 16px; }
+.disk-icon { width: 64px; height: 64px; flex: none; }
+.disk-edge { stroke: #0d3a26; stroke-width: 4; fill: var(--secured-face); }
+.disk-cream { fill: #e8d9a8; }
+.disk-black { fill: #0d1117; }
+.reboot-box { background: var(--reboot-box); border-color: var(--ink-black) var(--ink-black) var(--ink-black) var(--ink-black); box-shadow: none; padding: 8px 16px; text-align: center; color: var(--ink-black); }
+.reboot-main { font: italic 800 26px var(--font-title); letter-spacing: 1px; }
+.reboot-sub { font: italic 800 16px var(--font-title); margin-top: 2px; }
+
+/* which module/list shows per state: the reboot module and the boot list
+   stay up once rebooting starts (A, 1:53:58 -> 1:54:04). */
+.screen.state-reboot .mod-vehicle, .screen.state-secured .mod-vehicle,
+.screen.state-system-secured .mod-vehicle,
+.screen.state-reboot #listDoors, .screen.state-secured #listDoors,
+.screen.state-system-secured #listDoors { display: none; }
+.screen.state-reboot .mod-reboot, .screen.state-secured .mod-reboot,
+.screen.state-system-secured .mod-reboot,
+.screen.state-reboot #listReboot, .screen.state-secured #listReboot,
+.screen.state-system-secured #listReboot { display: flex; }
+#listReboot { display: none; }
+
+/* button pad (A) */
+.button-pad {
+  position: absolute; left: 57.5%; top: 55.6%; width: 38.2%; height: 8%;
+  display: flex; flex-direction: column; gap: 3px; z-index: 2;
+}
+.pad-row { flex: 1; display: flex; gap: 4px; }
+.btn {
+  flex: 1; background: var(--button-face); color: var(--btn-ink);
+  font: bold 12px var(--font-tabs); letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center;
+  text-shadow: 1px 1px 0 var(--emboss-dark); cursor: default;
+}
+.btn-icon { flex: .75; }
+/* ▶ grey -> green when the doors close (A, 1:54:04) */
+.screen.state-secured .btn-play, .screen.state-system-secured .btn-play { background: var(--secured-face); }
+
+/* GLITCHES list (A-) */
+.glitch-list {
+  position: absolute; left: 58.2%; top: 69.1%; width: 36.8%; height: 18.5%;
+  background: var(--list-bg); z-index: 2; padding: 4px 8px;
+  display: flex; flex-direction: column; justify-content: space-evenly; overflow: hidden;
+}
+.row { display: flex; align-items: center; gap: 7px; }
+.pill { font: bold 9px var(--font-tabs); letter-spacing: .5px; color: #fff; padding: 1px 6px; flex: none; }
+.pill-clear { background: var(--pill-clear); }
+.pill-check, .pill-failed { background: var(--pill-red); }
+.row-text { font: italic 700 12px var(--font-title); color: var(--list-ink); white-space: nowrap; }
+
+/* SYS ICONS bar (A) */
+.sys-icons {
+  position: absolute; left: 57.4%; top: 90.5%; width: 38.2%; height: 6.1%;
+  display: flex; align-items: center; gap: 6px; z-index: 2;
+}
+.sys-label { background: var(--ink-black); color: #fff; font: italic 700 11px var(--font-title); letter-spacing: 1px; padding: 3px 7px; flex: none; }
+.sys-strip {
+  flex: 1; background: var(--tab-light); height: 100%;
+  display: flex; align-items: center; justify-content: space-around; padding: 2px 10px;
+}
+.sys-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sys-cell svg { stroke: #3a4356; fill: none; stroke-width: 1.5; width: 22px; height: 15px; }
+.sys-cell .smudge { background: var(--smudge); }
+
+/* --- vehicle stopped state (C/A-): 0 mph, lights off, doors open in the
+   graphic, EXP green -> red. Two doors open as in the film, not four (C). */
+.screen.state-stopped .cone { opacity: 0; }
+.screen.state-stopped .headlights .bulb { stroke: #6b7484; }
+.screen.state-stopped .flap { opacity: 1; }
+.screen.state-stopped .dot-green { background: var(--exp-red); }
+.screen.state-stopped .tag-black { background: var(--tag-blue); border-color: var(--tag-blue); }
+
+/* Mac arrow pointer (A, 0:53:36) */
+.mac-pointer {
+  position: absolute; z-index: 9; width: 16px; height: 22px; pointer-events: none;
+  display: none; background: #101010;
+  clip-path: polygon(0 0, 0 100%, 30% 74%, 48% 100%, 62% 94%, 44% 69%, 82% 69%);
+  filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, .35));
+  transform: translate(-1px, -1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door .leaf-open, .door .leaf-closed, .doors .lbl, .secured-frame { transition: none; }
+}

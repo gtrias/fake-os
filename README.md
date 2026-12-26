@@ -9,17 +9,25 @@ HTML/CSS/JS estàtic, servit tal qual.
 | Codi | Sistema | Estat |
 |---|---|---|
 | S2 | Terminal SGI / IRIX — *Jurassic Park* (1993) | `s2/` — disponible |
-| S1 | NEDRYLAND — *Jurassic Park* (1993) | Pròxim |
+| S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrada S2, S1 marcat com a pròxim)
+index.html      Pàgina de col·lecció (entrades S2 i S1)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
                 provisional (`--term-bg`), Courier per inferència (I), cursor de bloc verd
   app.js        Prompt `>`, historial, autocompletat (Tab), `access`, `status network`, `ping`
+s1/
+  index.html    Carcassa Macintosh: barres, tira location/keys/LEVEL, banda groga,
+                pestanyes, botonera, llistes GLITCHES, SYS ICONS; plànol amb vuit portes
+  style.css     Paleta i tipografia en variables CSS (`:root`); colors provisionals
+                (edició 4K/DVD no fixada); estats de les portes en CSS
+  app.js        Estats del plànol (unlocked/reboot/secured/system-secured/stopped),
+                demo provisional, hooks de teclat; controls decoratius sense listeners
+  test.js       Prova DOM stub (node s1/test.js)
 ```
 
 ## Executar localment
@@ -28,6 +36,7 @@ s2/
 python3 -m http.server 8000
 # http://localhost:8000/        col·lecció
 # http://localhost:8000/s2/     terminal SGI
+# http://localhost:8000/s1/     interfície NEDRYLAND
 ```
 
 ## Comandes del terminal S2
@@ -48,6 +57,54 @@ locals de fake-os, no documentades a la pel·lícula; les recreacions de
 jurassicsystems.com (`help`, `ls`, `display`, `system`) no s'han copiat
 com si fossin documentades. Historial ↑/↓, Tab, `Ctrl+L`/`Ctrl+C`.
 
+## Interfície S1 NEDRYLAND
+
+Construïda amb el dossier del Researcher (etiquetes A/A-/C/I); les millors
+captures de referència per pantalla són a `refs/s1/` i les comparacions a
+`refs/s1/compare/`.
+
+Estats de la vista principal (plànol amb portes):
+
+- `unlocked` — vuit portes UNLOCKED (vermell, obertes), mòdul vehicle a
+  13 mph, llista de portes.
+- `reboot` — `REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP` i llista d'arrencada (1:53:58).
+- `secured` — portes tancades (verd) i botó ▶ verd (1:54:04).
+- `system-secured` — hi afegeix el marc SYSTEM SECURED als quatre costats (A-).
+- `stopped` — vehicle a 0 mph, llums apagades i portes obertes al gràfic (C/A-).
+
+Els canvis d'estat només venen de:
+
+- una demo automàtica provisional: als 12 s les portes es tanquen i 3 s
+  després surt el marc. Cap durada està documentada (dossier: temps =
+  provisional);
+- hooks de teclat `1`–`5` i `r` (repetir la demo): **hooks d'inspecció, no
+  UI de la pel·lícula**.
+
+Els controls visibles (pestanyes, HOLD/QUIT/NEW/NEXT i transport,
+security/power/fence, barra de menús, SYS ICONS) porten `data-decorative`
+i **cap listener**: la pel·lícula no els mostra mai operant (dossier
+«Buits / Funcionals»). Fer clic hi no fa res, per disseny.
+
+Prova: `node s1/test.js` (stub DOM: estats, pastilla de velocitat, hooks,
+demo i decoratius).
+
+Provisional a S1 (dossier «Què queda provisional»):
+
+- tots els colors (edició 4K vs DVD sense fixar): variables de
+  `s1/style.css`, cap valor definitiu;
+- totes les tipografies: aproximacions (I) amb els substituts web que
+  proposa el dossier;
+- temps de les transicions: parpelleig, ordre i durada;
+- S5 (Nedry animat): no construït — mida, posició, títol i bucle són
+  Buit; queda per a una fase posterior;
+- lectures dubtoses: dos codis finals de la columna esquerra (taques),
+  subtítol de les tanques, una `Y` de vehicle i el número de plànol
+  (`drawing number - 305pcoffintunaphooter`);
+- geometria del plànol i posició de les portes: traçades a ull de les
+  captures (I), no mesurades;
+- no construït: vistes Tour Surveillance i Animal Paddocks i la pantalla
+  de codi MPW amb `EXECUTE ?` (pantalles separades, fora d'aquest abast).
+
 ## Publicar a Cloudflare Pages
 
 ```sh
@@ -62,7 +119,7 @@ Sense build command, sense output directory especial (arrel del repo).
 Cada nou sistema s'afegeix com a carpeta estàtica i Cloudflare Pages el
 publica automàticament; cap configuració de backend.
 
-## Afegir un nou sistema (S1 NEDRYLAND després)
+## Afegir un nou sistema
 
 1. Crea `s1/index.html`, `s1/style.css`, `s1/app.js` (copia el patró de
    `s2/`; no comparteixis codi entre sistemes fins que es repeteixi).

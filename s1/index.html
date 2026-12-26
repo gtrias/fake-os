@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 — NEDRYLAND · Jurassic Park (1993)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- One Macintosh screen (SuperMatch 20-T, ~4:3 by inference I), fixed
+       1280x960, scaled to the viewport like S2. Positions and sizes are the
+       dossier's «S1: composició» table (percentages of the lit screen,
+       1-2 point error). Every colour is a CSS variable in style.css: the
+       edition (4K vs DVD) is not pinned, so none is definitive. Every text
+       carries its dossier tag (A/A-/C/I); illegible text is drawn as
+       smudges (Buit), never invented.
+       Controls the film never shows operating carry data-decorative and
+       carry NO listeners (dossier «Buits / Funcionals»): clicking them does
+       nothing, by design. State changes come only from app.js keyboard
+       hooks (inspection hooks, not film UI) and the provisional auto-demo.
+       S5 (Nedry animation) is NOT built: placement, size, title and loop
+       are Buit in the dossier; deferred to a later phase.
+       Plan geometry is traced by eye from 01_53_58 / 01_54_04 / image02:
+       an approximation, not a measured drawing (I). -->
+  <div class="stage">
+    <div class="screen state-unlocked" id="screen">
+      <!-- Mac menu bar: light band; menu text illegible in every capture
+           (A), drawn as smudges (Buit). -->
+      <header class="menubar" aria-hidden="true">
+        <svg class="apple" viewBox="0 0 24 28" width="14" height="17">
+          <path d="M12 7 C10 3 6 2 4 6 C1 11 3 19 7 23 C9 25 11 24 12 23 C13 24 15 25 17 23 C21 19 23 11 20 6 C18 2 14 3 12 7 Z"/>
+          <path d="M13 6 C13 3 15 1 18 1 C18 4 16 6 13 6 Z"/>
+        </svg>
+        <span class="smudge sm-lg"></span>
+        <span class="smudge sm-md"></span>
+        <span class="smudge sm-sm"></span>
+        <span class="smudge sm-md"></span>
+        <span class="menubar-right"><span class="smudge sm-sm"></span></span>
+      </header>
+
+      <!-- Chassis: the blue-grey body the two columns sit on; the columns
+           are separated by this frame (dossier «marc blau»). -->
+      <div class="chassis" aria-hidden="true"></div>
+
+      <!-- Left strip: location / main: / coords, three chips, area / entry:
+           and codes (A, 1:53:58). The two last codes are illegible in every
+           capture (Buit): smudges. -->
+      <div class="strip-left">
+        <div class="block-black">
+          <span>location</span>
+          <span>main:</span>
+          <span class="gap"></span>
+          <span>x=90</span>
+          <span>y=78</span>
+          <span>z=65</span>
+        </div>
+        <button class="chip" type="button" data-decorative="true" aria-disabled="true">security</button>
+        <button class="chip" type="button" data-decorative="true" aria-disabled="true">power</button>
+        <button class="chip" type="button" data-decorative="true" aria-disabled="true">fence</button>
+        <div class="block-black block-tall">
+          <span>area</span>
+          <span>entry:</span>
+          <span>t099</span><span>t098</span><span>ta97</span><span>t095</span><span>t094</span><span>t093</span><span>t092</span>
+          <span class="gap"></span>
+          <span>p00p</span><span>p03p</span><span>p04p</span><span>p06p</span><span>p08p</span>
+          <span class="gap"></span>
+          <span>t234</span><span>t098</span><span>t678</span><span>t980</span><span>t645</span><span>t892</span>
+          <span class="smudge-line"><i class="smudge sm-xs"></i><i class="smudge sm-xs"></i></span>
+        </div>
+      </div>
+
+      <!-- Viewer: the plan of the visitor centre (A). Black ground,
+           whitish grid, thick white walls, eight doors. -->
+      <section class="viewer" id="viewer" aria-label="Control Room / Plan View">
+        <svg class="plan" viewBox="0 0 540 677" role="img"
+             aria-label="Plànol del centre de visitants amb vuit portes">
+          <defs>
+            <pattern id="gridp" width="27" height="27" patternUnits="userSpaceOnUse">
+              <path d="M27 0 H0 V27" fill="none" class="grid-line"/>
+            </pattern>
+          </defs>
+          <rect class="grid-fill" x="0" y="0" width="540" height="677" fill="url(#gridp)"/>
+          <g class="walls">
+            <!-- main room (rounded blob, top-left) -->
+            <polygon points="19,78 64,29 162,12 253,41 287,103 290,169 260,227 200,252 124,243 64,194"/>
+            <line class="dash" x1="64" y1="54" x2="162" y2="227"/>
+            <rect x="70" y="62" width="36" height="18"/>
+            <rect x="118" y="82" width="36" height="18"/>
+            <rect x="196" y="176" width="36" height="18"/>
+            <rect x="120" y="212" width="30" height="16"/>
+            <!-- curved band under the main room -->
+            <path class="open" d="M52,262 Q160,330 284,268"/>
+            <path class="open" d="M64,278 Q160,340 272,284"/>
+            <!-- rotated corridor wing (right) -->
+            <polygon points="354,243 418,190 464,124 509,157 464,227 418,276"/>
+            <path class="open" d="M368,240 L472,140 M378,252 L482,152 M388,264 L492,164"/>
+            <polygon class="open" points="440,196 470,170 486,182 456,208"/>
+            <!-- left arc walls -->
+            <path class="open" d="M20,372 A150 150 0 0 0 176,540"/>
+            <path class="open" d="M44,392 A122 122 0 0 0 158,516"/>
+            <!-- bottom rooms -->
+            <polygon points="328,516 449,516 449,607 328,607"/>
+            <rect x="344" y="560" width="34" height="16"/>
+            <rect x="392" y="560" width="34" height="16"/>
+            <polygon class="open" points="390,430 452,430 452,492 390,492"/>
+            <circle class="open" cx="412" cy="452" r="9"/>
+            <circle class="open" cx="430" cy="470" r="9"/>
+          </g>
+          <g class="doors">
+            <!-- eight doors (A-): ring + keyhole + arrow on the gap, leaf
+                 drawn open (UNLOCKED) or closed (SECURED). The rotated
+                 groups align arrow/leaf with the wall; the labels live in
+                 unrotated sibling groups at the ring's world position so
+                 the text stays horizontal, as in the stills. Positions and
+                 angles by eye from the stills (I). -->
+            <g class="door" transform="translate(268,70) rotate(125)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(486,140) rotate(55)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(105,340) rotate(180)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(60,430) rotate(200)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(386,260) rotate(-60)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(486,192) rotate(15)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(230,240) rotate(90)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <g class="door" transform="translate(170,540) rotate(230)">
+              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
+              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
+              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            </g>
+            <!-- horizontal labels (A) at each ring position -->
+            <g class="doorlbl" transform="translate(286,44)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
+            <g class="doorlbl" transform="translate(468,114)"><text class="lbl lbl-unlocked lbl-end" x="-12" y="-2">UNLOCKED</text><text class="lbl lbl-secured lbl-end" x="-12" y="-2">SECURED</text></g>
+            <g class="doorlbl" transform="translate(137,340)"><text class="lbl lbl-unlocked lbl-end" x="-12" y="-2">UNLOCKED</text><text class="lbl lbl-secured lbl-end" x="-12" y="-2">SECURED</text></g>
+            <g class="doorlbl" transform="translate(90,441)"><text class="lbl lbl-unlocked" x="12" y="10">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="10">SECURED</text></g>
+            <g class="doorlbl" transform="translate(370,288)"><text class="lbl lbl-unlocked" x="12" y="6">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="6">SECURED</text></g>
+            <g class="doorlbl" transform="translate(455,184)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
+            <g class="doorlbl" transform="translate(230,208)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
+            <g class="doorlbl" transform="translate(191,565)"><text class="lbl lbl-unlocked" x="12" y="10">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="10">SECURED</text></g>
+          </g>
+        </svg>
+        <!-- SYSTEM SECURED frame (A-): green band on the four sides of the
+             plan. Side text rotation direction is unverified (I): provisional. -->
+        <div class="secured-frame" aria-hidden="true">
+          <span class="sf sf-top">SYSTEM SECURED</span>
+          <span class="sf sf-bottom">SYSTEM SECURED</span>
+          <span class="sf sf-left">SYSTEM SECURED</span>
+          <span class="sf sf-right">SYSTEM SECURED</span>
+        </div>
+      </section>
+
+      <!-- keys strip (A): the repetitions are on screen. -->
+      <div class="strip-keys">
+        <span class="strip-label">keys</span>
+        <div class="keys-body">
+          <span>ra t09</span><span>ra t06</span><span>ra t08</span><span>ra t11</span><span>ra t60</span>
+          <span>ra vc1</span><span>ra vc4</span><span>ra vc8</span><span>ra vc0</span><span>ra m0</span><span>ra mm</span>
+          <span class="gap"></span>
+          <span>jh m</span><span>jh 09</span><span>jh 08</span><span>jh 09</span>
+          <span class="gap"></span>
+          <span>rm 09</span><span>rm 09</span><span>rm 07</span><span>rm 03</span><span>rm 88</span>
+          <span class="gap"></span>
+          <span>pp09</span>
+        </div>
+      </div>
+
+      <!-- LEVEL strip (A): active level inside a light circle; 2 at
+           1:53:58. -->
+      <div class="strip-level">
+        <span class="strip-label">LEVEL</span>
+        <div class="level-list">
+          <span>B</span><span>1</span><span class="level-active">2</span><span>FF</span><span>GG</span><span>HH</span><span>II</span>
+        </div>
+      </div>
+
+      <!-- Yellow title band (A): LEVEL box + letter at both sides, title in
+           white on black, small subtitle. The drawing-number reading is
+           doubtful (A-): provisional. -->
+      <div class="title-band">
+        <div class="level-box"><span class="lb-label">LEVEL</span><span class="lb-letter">2</span></div>
+        <div class="title-center">
+          <div class="title-ink">Control Room / Plan View</div>
+          <div class="title-sub">drawing number - 305pcoffintunaphooter</div>
+        </div>
+        <div class="level-box"><span class="lb-label">LEVEL</span><span class="lb-letter">2</span></div>
+      </div>
+
+      <!-- SCREEN bar (A): black label with arrow tip, screen name on a
+           light tab. -->
+      <div class="screen-bar">
+        <span class="screen-label">SCREEN</span>
+        <span class="screen-tab">Isla Nublar, Costa Rica</span>
+      </div>
+
+      <!-- Right column tabs (A): first tab larger and active. Tabs and
+           buttons are decorative (Buit: nobody uses them on screen). -->
+      <div class="tabs-row tabs-top">
+        <span class="tab tab-active" data-decorative="true" aria-disabled="true">VEHICLE <span class="burger" aria-hidden="true"></span></span>
+        <span class="tab" data-decorative="true" aria-disabled="true">TOUR</span>
+        <span class="tab" data-decorative="true" aria-disabled="true">POWER</span>
+        <span class="tab" data-decorative="true" aria-disabled="true">TIME</span>
+      </div>
+
+      <!-- Vehicle module (A-): running state is the default. The stopped
+           state (0 mph, lights off, doors open in the graphic) is reachable
+           with hook "5"; the film shows two doors open, not four (C). -->
+      <section class="module mod-vehicle" aria-label="vehicle status">
+        <div class="mod-head">
+          <span class="head-box">vehicle status</span>
+          <span class="head-box headlights">headlights on
+            <svg class="bulb" viewBox="0 0 16 18" width="10" height="12" aria-hidden="true">
+              <circle cx="8" cy="7" r="5"/><path d="M5.5,13 h5 M6,15.5 h4 M6.5,18 h3"/>
+            </svg>
+          </span>
+        </div>
+        <div class="mod-view">
+          <svg class="veh-top" viewBox="0 0 320 130" role="img" aria-label="Ford Explorer vist des de dalt">
+            <rect class="road" x="0" y="56" width="72" height="16"/>
+            <circle class="road-dot" cx="10" cy="64" r="2"/><circle class="road-dot" cx="26" cy="64" r="2"/>
+            <circle class="road-dot" cx="42" cy="64" r="2"/><circle class="road-dot" cx="58" cy="64" r="2"/>
+            <polygon class="cone" points="82,48 18,36 18,92 82,72"/>
+            <path class="blue-arrow" d="M64,8 Q40,16 46,40 M46,40 l-6,-6 M46,40 l6,-7"/>
+            <g class="body">
+              <rect x="82" y="28" width="168" height="74" rx="10"/>
+              <rect class="roof" x="116" y="38" width="86" height="54"/>
+              <line class="glass" x1="108" y1="36" x2="108" y2="94"/>
+              <line class="glass" x1="208" y1="36" x2="208" y2="94"/>
+              <rect class="flap flap-1" x="96" y="22" width="22" height="6"/>
+              <rect class="flap flap-2" x="96" y="102" width="22" height="6"/>
+            </g>
+            <path class="red-arrow" d="M258,44 h14 M272,44 l-6,-4 M272,44 l-6,4 M258,86 h14 M272,86 l-6,-4 M272,86 l-6,4"/>
+          </svg>
+        </div>
+        <div class="mod-speed">
+          <span class="speed-pill" id="speedPill">13</span>
+          <span class="speed-unit">mph</span>
+        </div>
+        <div class="mod-bottom">
+          <div class="exp-col">
+            <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 4</b></span>
+            <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 5</b></span>
+            <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 6</b></span>
+            <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 7</b></span>
+          </div>
+          <div class="veh-views">
+            <svg class="veh-front" viewBox="0 0 44 40" aria-hidden="true">
+              <rect x="6" y="10" width="32" height="22" rx="4"/><rect x="10" y="4" width="24" height="10" rx="3"/>
+              <line x1="10" y1="20" x2="34" y2="20"/><circle cx="12" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/>
+            </svg>
+            <span class="veh-type">Vehicle type:<br>Ford explorer</span>
+            <svg class="veh-side" viewBox="0 0 76 36" aria-hidden="true">
+              <path d="M4,26 L8,16 L20,10 L44,8 L60,12 L70,16 L72,26 Z"/>
+              <circle cx="18" cy="27" r="5"/><circle cx="58" cy="27" r="5"/>
+              <line x1="22" y1="12" x2="42" y2="11"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reboot module (A, 1:53:58): square green icon with a quadrant
+           disc, light box with the volume name. -->
+      <section class="module mod-reboot" aria-label="REBOOTING SYSTEM">
+        <svg class="disk-icon" viewBox="0 0 64 64" role="img" aria-label="disc del volum NEDRYLAND">
+          <rect x="2" y="2" width="60" height="60" fill="none" class="disk-edge"/>
+          <circle cx="32" cy="32" r="18" class="disk-cream"/>
+          <path class="disk-black" d="M32,32 L32,14 A18,18 0 0 1 50,32 Z"/>
+          <path class="disk-black" d="M32,32 L32,50 A18,18 0 0 1 14,32 Z"/>
+        </svg>
+        <div class="reboot-box">
+          <div class="reboot-main">REBOOTING SYSTEM...</div>
+          <div class="reboot-sub">VOLUME — NEDRYLAND JP</div>
+        </div>
+      </section>
+
+      <!-- Button pad, two rows (A). HOLD/QUIT/NEW and NEXT/◀◀/▶▶/▶/■:
+           decorative. ▶ turns green when the doors close (A, 1:54:04). -->
+      <div class="button-pad">
+        <div class="pad-row">
+          <span class="btn" data-decorative="true" aria-disabled="true">HOLD</span>
+          <span class="btn" data-decorative="true" aria-disabled="true">QUIT</span>
+          <span class="btn" data-decorative="true" aria-disabled="true">NEW</span>
+        </div>
+        <div class="pad-row">
+          <span class="btn" data-decorative="true" aria-disabled="true">NEXT</span>
+          <span class="btn btn-icon" data-decorative="true" aria-disabled="true">◀◀</span>
+          <span class="btn btn-icon" data-decorative="true" aria-disabled="true">▶▶</span>
+          <span class="btn btn-icon btn-play" data-decorative="true" aria-disabled="true">▶</span>
+          <span class="btn btn-icon" data-decorative="true" aria-disabled="true">■</span>
+        </div>
+      </div>
+
+      <div class="tabs-row tabs-glitch">
+        <span class="tab tab-active" data-decorative="true" aria-disabled="true">GLITCHES <span class="burger" aria-hidden="true"></span></span>
+        <span class="tab" data-decorative="true" aria-disabled="true">MAPS</span>
+        <span class="tab" data-decorative="true" aria-disabled="true">SYSTEM</span>
+        <span class="tab" data-decorative="true" aria-disabled="true">EMERG.</span>
+      </div>
+
+      <!-- GLITCHES lists (A-): door statuses while the plan is up; boot
+           entries while rebooting. Pills: CLEAR green, CHECK/FAILED red. -->
+      <section class="glitch-list" id="listDoors" aria-label="GLITCHES">
+        <div class="row"><span class="pill pill-check">CHECK</span><span class="row-text">- Security Shutdown</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Lock Failure</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Check System Override = 0980</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Backes Application = 0N0p8</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Prepare Back Up System</span></div>
+        <div class="row"><span class="pill pill-check">CHECK</span><span class="row-text">- Problem Location = 899.lk</span></div>
+      </section>
+      <section class="glitch-list" id="listReboot" aria-label="GLITCHES">
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Ldg - Volume - JP</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Boot Successful - CLEAR</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Format Gabber - Chaires</span></div>
+        <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Operator - Andres Ramirez dkhd</span></div>
+      </section>
+
+      <!-- SYS ICONS bar (A): four Finder icons; labels illegible (Buit):
+           smudges. -->
+      <div class="sys-icons">
+        <span class="sys-label">SYS ICONS</span>
+        <div class="sys-strip">
+          <span class="sys-cell">
+            <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="2" y="3" width="20" height="10" rx="2"/><line x1="6" y1="10" x2="18" y2="10"/></svg>
+            <i class="smudge sm-xs"></i>
+          </span>
+          <span class="sys-cell">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4,16 C2,10 6,4 12,4 C18,4 22,10 20,16 Z"/></svg>
+            <i class="smudge sm-xs"></i>
+          </span>
+          <span class="sys-cell">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M8,10 h8"/></svg>
+            <i class="smudge sm-xs"></i>
+          </span>
+          <span class="sys-cell">
+            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M7,6 h10 l-1.5,12 h-7 Z M6,4 h12 M10,2 h4"/></svg>
+            <i class="smudge sm-xs"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Mac arrow pointer (A, 0:53:36): black arrow, follows the mouse. -->
+      <div class="mac-pointer" id="pointer" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
