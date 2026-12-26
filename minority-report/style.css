@@ -1,0 +1,273 @@
+/* VIDRE — paleta i chrome. Paleta de gris i blanc fred sobre negre amb
+   accents cian: els extrems surten de les mostres de píxels del dossier
+   (A-: fons #000–#181818, imatges #909090–#c0c0c0, llums i línies
+   #78a0c0–#d8f0f0) i es fan servir com a valors de treball (I).
+   Tipografia desconeguda al dossier (Buit): la monoestreta és una
+   aproximació provisional (I). */
+:root {
+  --bg-deep: #000;
+  --bg: #0a0c0d;
+  --ink: #e6f2f2;
+  --muted: #8fa0a8;
+  --grey-hi: #c0c0c0;
+  --grey-md: #a0a0a0;
+  --grey-lo: #909090;
+  --cyan: #78a0c0;
+  --cyan-hi: #d8f0f0;
+  --line: rgba(120, 160, 192, 0.35);
+  --mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", "Roboto Mono",
+    "Share Tech Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--mono);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- chrome (no és UI del sistema) ---- */
+.views {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid #10161a;
+}
+.views .back { color: var(--cyan); text-decoration: none; }
+.views .sys { color: var(--ink); }
+.tabs { display: flex; gap: 0.4rem; margin-left: auto; }
+.tabs button {
+  background: none;
+  border: 1px solid #1a2429;
+  color: var(--muted);
+  font: inherit;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--cyan-hi);
+  border-color: var(--line);
+}
+kbd { font: inherit; opacity: 0.55; }
+
+/* ---- escenari i vidre ---- */
+.stage { flex: 1; display: grid; min-height: 0; }
+.view { position: relative; min-height: 0; }
+.view[hidden] { display: none; }
+.glass {
+  position: absolute;
+  inset: 3% 3.5% 6%;
+  overflow: hidden;
+  cursor: none; /* no hi ha cursor: tot és per gestos (A-) */
+  touch-action: none;
+  user-select: none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(216, 240, 240, 0.05), transparent 60%),
+    linear-gradient(180deg, #0b0e10 0%, #060809 70%, #040607 100%);
+  border-radius: 8px / 14px;
+  /* corba simulada (I): perspectiva suau + foscor laterals */
+  transform: perspective(1600px) rotateX(4deg);
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8), 0 0 40px rgba(120, 160, 192, 0.06);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(140% 60% at 50% 0%, rgba(216, 240, 240, 0.1), transparent 55%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.75), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+  z-index: 4;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(216, 240, 240, 0.12);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---- franja de xifres petites a la vora de dalt (A-) ---- */
+.strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  z-index: 5;
+}
+.strip .clk { color: var(--cyan-hi); }
+.strip .st { margin-left: auto; color: var(--muted); }
+
+/* ---- fragments que suren (A-) ---- */
+.layer { position: absolute; inset: 0; z-index: 2; }
+.frag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  /* vores difuminades sense marc (A-) */
+  -webkit-mask-image: radial-gradient(72% 72% at 50% 50%, #000 50%, transparent 96%);
+  mask-image: radial-gradient(72% 72% at 50% 50%, #000 50%, transparent 96%);
+}
+.frag.z0 { filter: blur(2.4px); }
+.frag.z1 { filter: blur(1.1px); }
+.frag.z2 { filter: blur(0.2px); }
+
+/* fragments de visió en gris i blanc (A-), dibuixats per al tribut (I) */
+.kind-street {
+  background:
+    repeating-linear-gradient(0deg, rgba(240, 240, 240, 0.18) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(90deg, rgba(25, 25, 25, 0.75) 0 7%, rgba(70, 70, 70, 0.55) 7% 15%),
+    linear-gradient(180deg, #c4c4c4 0%, #9a9a9a 56%, #4c4c4c 58%, #1c1c1c 100%);
+  background-size: 100% 26%, 100% 32%, 100% 100%;
+  background-position: 0 26%, 0 26%, 0 0;
+  background-repeat: no-repeat;
+}
+.kind-figure {
+  background:
+    radial-gradient(22% 16% at 50% 30%, rgba(230, 230, 230, 0.9), rgba(230, 230, 230, 0) 70%),
+    radial-gradient(40% 30% at 50% 74%, rgba(150, 150, 150, 0.9) 55%, transparent 72%),
+    linear-gradient(180deg, #3a3a3a 0%, #1e1e1e 100%);
+}
+.kind-rain {
+  background:
+    repeating-linear-gradient(78deg, rgba(235, 235, 235, 0.5) 0 1px, transparent 1px 8px),
+    linear-gradient(180deg, #565656 0%, #303030 100%);
+}
+
+/* fragments de dades: text petit en majúscules, blanc i cian (A-);
+   a la pel·lícula surten sobre el vidre, sense panell fosc darrere */
+.kind-file, .kind-list, .kind-plan { background: none; }
+.kind-file { display: flex; gap: 8%; padding: 6%; align-items: flex-start; }
+.photo {
+  width: 34%;
+  aspect-ratio: 3 / 4;
+  flex: none;
+  background:
+    radial-gradient(40% 30% at 50% 32%, rgba(192, 192, 192, 0.8), transparent 70%),
+    radial-gradient(55% 42% at 50% 80%, rgba(144, 144, 144, 0.6), transparent 75%),
+    #141617;
+}
+.f-name { color: var(--cyan-hi); font-size: 10px; letter-spacing: 0.12em; white-space: nowrap; }
+.f-row { color: var(--grey-md); font-size: 9px; letter-spacing: 0.08em; margin-top: 5px; }
+.l-head { color: var(--cyan-hi); font-size: 10px; letter-spacing: 0.14em; padding: 5% 6%; }
+.l-row { color: var(--grey-md); font-size: 9px; letter-spacing: 0.06em; padding: 1.5% 6%; }
+.p-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; gap: 2px; padding: 4%; }
+.p-room {
+  border: 1px solid rgba(200, 200, 200, 0.8);
+  color: var(--grey-hi);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  padding: 3px 5px;
+}
+
+/* ---- V3 panell de dades ---- */
+.panel {
+  position: absolute;
+  inset: 4% 4% 3%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr 1.15fr;
+  grid-template-rows: 1fr auto;
+  gap: 1.6rem;
+  padding: 1.6rem 1rem 0.6rem;
+  z-index: 2;
+}
+.pcol { display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; }
+.p-head {
+  color: var(--cyan-hi);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35rem;
+}
+.p-body { color: var(--grey-md); font-size: 10px; letter-spacing: 0.07em; line-height: 1.7; overflow: hidden; }
+#panel-files { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-height: 0; }
+.card3 {
+  display: flex;
+  gap: 0.7rem;
+  background: rgba(12, 15, 16, 0.6);
+  padding: 0.7rem;
+  min-height: 0;
+}
+.card3 .p-body { line-height: 1.55; }
+.plan-street {
+  position: relative;
+  flex: 1.15;
+  min-height: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(160, 160, 160, 0.25) 0 1px, transparent 1px 14%),
+    repeating-linear-gradient(0deg, rgba(160, 160, 160, 0.25) 0 1px, transparent 1px 22%);
+}
+.plot {
+  position: absolute;
+  left: 40%;
+  top: 28%;
+  width: 18%;
+  height: 26%;
+  background: rgba(120, 160, 192, 0.25);
+  border: 1px solid var(--cyan);
+}
+.plot-label {
+  position: absolute;
+  left: 40%;
+  top: 58%;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.plan-house { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; flex: 1; min-height: 0; gap: 2px; }
+.ruler {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.tick { position: relative; }
+.tick::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background: var(--cyan);
+}
+
+/* ---- nota descriptiva (chrome) ---- */
+.note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frag { will-change: auto; }
+}

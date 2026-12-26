@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIDRE — homenatge a Minority Report (2002) · fake-os</title>
+<!-- Homenatge, no còpia: el sistema porta nom propi (VIDRE) i dades i
+     textos propis; cap diàleg ni text de pantalla de la pel·lícula es
+     transcriu (recomanació del dossier del Researcher).
+     Principis (etiquetes A/A-/B/C/I del dossier minority-report-2002):
+     pantalla de vidre transparent i corbada, gran com una paret (A-);
+     fragments de visió en gris i blanc, sense marc i amb les vores
+     difuminades, que suren a diferents profunditats (A-); franja de
+     xifres petites a la vora de dalt (A-); fitxes de persones, llistes
+     de cerca i plànols de carrers i cases dibuixats de nou (A-); gestos
+     amplis de director d'orquestra amb guants negres i cap cursor (A-).
+     (I) la paleta de gris i blanc fred amb accents cian són valors de
+     treball de les mostres del dossier; la tipografia és desconeguda:
+     la monoestreta és provisional; el ritme de la deriva, les disposicions
+     i els llindars dels gestos no estan documentats. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-v1">
+  <!-- Navegació: chrome de fake-os, NO és UI del sistema. Pestanyes
+       F1-F3; la interacció dins del vidre és per gestos (A-). -->
+  <nav class="views" aria-label="Vistes de VIDRE">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">VIDRE — homenatge a Minority Report (2002)</span>
+    <span class="tabs" role="tablist" aria-label="Vistes">
+      <button type="button" id="tab-v1" role="tab" aria-selected="true">visió <kbd>F1</kbd></button>
+      <button type="button" id="tab-v2" role="tab" aria-selected="false">gestos <kbd>F2</kbd></button>
+      <button type="button" id="tab-v3" role="tab" aria-selected="false">dades <kbd>F3</kbd></button>
+    </span>
+  </nav>
+
+  <main class="stage">
+    <!-- ============ V1. Pantalla de visió ============ -->
+    <section class="view" id="view-v1" aria-label="V1 — pantalla de visió">
+      <div class="glass" id="glass-v1">
+        <div class="strip" id="strip-v1" aria-hidden="true"></div>
+        <div class="layer" id="layer-v1"></div>
+      </div>
+      <p class="note" data-decorative>pantalla de vidre transparent i corbada, gran com una paret; fragments en gris i blanc sense marc que suren a profunditats diferents; franja de xifres petites a la vora de dalt (A-)</p>
+    </section>
+
+    <!-- ============ V2. Interacció per gestos ============ -->
+    <section class="view" id="view-v2" aria-label="V2 — interacció per gestos" hidden>
+      <div class="glass" id="glass-v2">
+        <div class="strip" id="strip-v2" aria-hidden="true"></div>
+        <div class="layer" id="layer-v2"></div>
+      </div>
+      <p class="note" data-decorative>cap cursor: clic = mà oberta atura, arrossegar = agafa i mou, escombrada ràpida = aparta, roda o pinça = amplia, gir de canell amb dos dits = gira (A-; llindars provisionals, I)</p>
+    </section>
+
+    <!-- ============ V3. Panell de dades ============ -->
+    <section class="view" id="view-v3" aria-label="V3 — panell de dades" hidden>
+      <div class="glass" id="glass-v3">
+        <div class="strip" id="strip-v3" aria-hidden="true"></div>
+        <div class="panel" id="panel-v3"></div>
+      </div>
+      <p class="note" data-decorative>llistes de cerca, fitxes de persones amb foto i plànols de carrers i cases dibuixats de nou, amb regle de coordenades a sota (A-; les dades són del tribut)</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
