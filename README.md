@@ -13,11 +13,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | WOPR | WOPR — *WarGames* (1983) | `wopr/` — disponible |
 | ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — disponible |
 | TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — disponible |
+| ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN i TRON)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON i ESPER)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -60,6 +61,17 @@ tron/
   test.js       Prova DOM stub (node tron/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+blade-runner/
+  index.html    Escena única: caixa negra amb monitor de tub, foto de vídeo,
+                retícula blava, creu blanca, lectures ZM/NS/EW, rectangles
+                concèntrics i foto instantània
+  style.css     Colors i tipografia en variables CSS (`:root`); tot provisional
+                (font Buit al dossier; colors com a aproximacions A-)
+  app.js        Motor d'ordres (move/zoom/stop/back/print): creu, comptadors,
+                salt d'enquadrament, cian en moviment, so mecànic provisional
+  test.js       Prova DOM stub (node blade-runner/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -72,6 +84,7 @@ python3 -m http.server 8000
 # http://localhost:8000/wopr/   interfície WOPR
 # http://localhost:8000/alien/  interfície Mother
 # http://localhost:8000/tron/  interfície ENCOM OS
+# http://localhost:8000/blade-runner/  interfície Esper
 ```
 
 ## Comandes del terminal S2
@@ -381,3 +394,57 @@ Bloquejat — **no implementat ni inventat** (sense font confirmada):
 - Nedry (S5).
 
 La comanda `research` del terminal llista aquests punts.
+
+## Interfície ESPER (Blade Runner 1982)
+
+Construïda amb el dossier del Researcher `blade-runner-1982.md` (etiquetes
+A-/C/I) i els fotogrames de referència de `refs/blade-runner/`
+(descarregats dels clips del dossier amb yt-dlp i extrets amb ffmpeg);
+les captures i comparacions són a `blade-runner/compare/`. La foto i el
+diàleg de la pel·lícula **no es copien**: la foto és generada per a fake-os
+i les ordres són pròpies del tribut (`MOU`, `AMPLIA`, `ATURA'T`, `ENRERE`,
+`IMPRIMEIX`).
+
+Una sola escena (el dossier: l'Esper no té un altre ús a la pel·lícula),
+amb botons i teclat (`M`/`Z`/`T`/`R`/`P`) que simulem la veu:
+
+- **Monitor de tub**: petit, de cantonades arrodonides, encastat en una
+  caixa negra gran i plena de detalls (cargols, reixetes, rètol, Làmpades,
+  ranura) (A-).
+- **Foto de vídeo**: gra i línies d'escaneig; marrons i groc càlids en
+  color, monocrom cian en moviment (A-; el cian sembla l'estat «en moviment
+  o processant» (I)).
+- **Retícula**: quadrícula blava fina, quadres de ~1/12 de l'amplada (A-).
+- **Creu**: línies horitzontal i vertical blanques que travessen tota la
+  pantalla i es mouen segons l'ordre (A-).
+- **Lectures**: tres camps a sota (`ZM`, `NS`, `EW`), dues lletres, un
+  espai i quatre xifres; lletra fina, monoespaiada i de contorn (A-).
+  Només el camp que toca compta de pressa fins al valor nou (A-).
+- **Ampliació**: dos o tres rectangles blancs concèntrics que es tanquen
+  sobre el punt (A-).
+- **Còpia**: al final surt una foto instantània en paper amb la cara
+  ampliada (A-).
+
+Sans errors ni respostes escrites; «ATURA'T» deixa la imatge on és. El so
+mecànic (pitets d'ones quadrades) és opcional i provisional (Buit al
+dossier).
+
+Prova: `node blade-runner/test.js` (stub DOM: ordres, creu, comptadors,
+estats de moviment i repòs, rectangles, còpia, teclat i botons).
+Captures: `node blade-runner/capture.js <out.png> <estat>` (Chrome headless
+via CDP; estats `idle`, `moving`, `zoom`, `print`, `collection`).
+
+Provisional a ESPER:
+
+- tots els colors: el dossier només dóna aproximacions (A-): càlid
+  `#b0b080`, cian, blau de la retícula i lectures `#a0a0a0`–`#a0b0c0`; els
+  valors exactes són de treball (I) a `blade-runner/style.css`;
+- tipografia: el dossier té Buit sobre la font de les lectures; «fina,
+  monoespaiada i de contorn» és la descripció del fotograma i el substitut
+  web es tria per (I);
+- durada de les fases, ritme dels comptadors, gra i escaneig, i el so:
+  Buit al dossier, provisionals;
+- punts de la ruta i valors de ZM/NS/EW: propis del tribut (Buit al
+  dossier);
+- no construït: el gir de perspectiva dins de la foto (darrere la cortina
+  de perles) i la veu.
