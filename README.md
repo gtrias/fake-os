@@ -12,11 +12,12 @@ HTML/CSS/JS estàtic, servit tal qual.
 | S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — disponible |
 | WOPR | WOPR — *WarGames* (1983) | `wopr/` — disponible |
 | ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — disponible |
+| TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — disponible |
 
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR i ALIEN)
+index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN i TRON)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
@@ -49,6 +50,16 @@ alien/
   test.js       Prova DOM stub (node alien/test.js)
   capture.js    Captures deterministes amb Chrome headless via CDP
   compare/      Captures i montatges contra els fotogrames de referència
+tron/
+  index.html    Quatre vistes separables (S1 mur de la sala, S2 taula de llum + eshell,
+                S3 tauleta i mòbil, S4 oficina amagada)
+  style.css     Paleta i tipografia en variables CSS (`:root`); línies blau gris i
+                accents grocs (A-), resta provisional (I)
+  app.js        Compte enrere mm:ss:cc, globus girant, terminals eshell (S2) i
+                Unix (S4) amb ordres reals, barra de pujada; teclat només terminals
+  test.js       Prova DOM stub (node tron/test.js)
+  capture.js    Captures deterministes amb Chrome headless via CDP
+  compare/      Captures i montatges contra els fotogrames de referència
 ```
 
 ## Executar localment
@@ -60,6 +71,7 @@ python3 -m http.server 8000
 # http://localhost:8000/s1/     interfície NEDRYLAND
 # http://localhost:8000/wopr/   interfície WOPR
 # http://localhost:8000/alien/  interfície Mother
+# http://localhost:8000/tron/  interfície ENCOM OS
 ```
 
 ## Comandes del terminal S2
@@ -249,6 +261,67 @@ Provisional a ALIEN:
   d'un fotograma, provisionals;
 - no construït: sala blanca amb 40 TV i llumetes (escenografia), so de
   teclat i brunzit, veu.
+
+## Interfície ENCOM OS (Tron: Legacy 2010)
+
+Construïda amb el dossier del Researcher `tron-legacy-2010.md` (etiquetes
+A-/B/C/I) i els fotogrames de referència de `refs/tron/` (descarregats
+del clip del dossier amb yt-dlp i extrets amb ffmpeg); les captures i
+comparacions són a `tron/compare/`. Els textos de la pel·lícula **no es
+copien**: els textos de pantalla són propis i només se'n copia
+l'estructura, la retícula i el ritme; els noms de producte «ENCOM OS» i
+«SolarOS 4.0.1» són els que autoritza l'encàrrec (noms de sistema
+inventats a la pel·lícula).
+
+Quatre vistes separables per pestanyes (chrome de fake-os) o `F1`-`F4`:
+
+- **S1, mur de la sala de juntes**: projecció 3:1 amb llista vertical
+  d'indicadors amb barres grogues, globus de línies i punts que gira
+  amb el logotip al darrere, finestra de vídeo (placeholder), gràfica
+  de borsa blava amb valor en verd, panells de premsa i compte enrere
+  gran en format mm:ss:cc que baixa i queda a zeros (A-).
+- **S2, taula de llum**: rectangle de cantonades arrodonides amb
+  quadrícula de miniatures, panells de text, teclat QWERTY dibuixat
+  amb tecles de contorn, ona i gràfiques petites, lector d'empremtes
+  circular i terminal central amb sessió emacs eshell: llistat de
+  dispositius, prompt amb camí d'usuari i `#`, `ps -ef` filtrada amb
+  `grep` i línia de mode en vídeo invers («*eshell*» i «(EShell)»).
+  Text blanc sobre negre i monoespaiat (A-).
+- **S3, tauleta i mòbil**: tauleta clara amb blocs blaus i grocs,
+  logotip «ENCOM OS» i percentatges grans; mòbil en negre i groc amb
+  barra de progrés i rètol de pujada (A-).
+- **S4, oficina amagada** (provisional, font C): sessió Unix amb ordres
+  reals (`whoami`, `uname -a`, `login`, `ps`, `kill`, `history`) en una
+  pantalla tàctil polsosa; panells laterals top/iostat en monoespaiada;
+  lletra proporcional a la finestra principal. El dossier no té
+  fotogrames: tot aquí és provisional.
+
+Interacció: el teclat respon als terminals S2 i S4 (a la pel·lícula la
+taula es toca amb els dits i l'oficina és una tàctil); la resta del
+vidre i el ratolí no fan res. Les pestanyes, `F1`-`F4` i
+`window.TRON.*` són chrome d'inspecció de fake-os.
+
+Prova: `node tron/test.js` (stub DOM: compte enrere, terminals S2/S4,
+navegació i teclat mort fora dels terminals).
+Captures: `node tron/capture.js <out.png> <estat>` (Chrome headless
+via CDP; estats `s1`, `s1-zero`, `s2`, `s2-hack`, `s3`, `s4`,
+`s4-root`, `collection`).
+
+Provisional a TRON:
+
+- colors: el rang de línies blau gris #7090b0–#a0c0d0 i els accents
+  grocs/verd surten del dossier (A-); els valors exactes són de
+  treball (I);
+- tipografia: (I) sans geomètrica petita en majúscules per als panells
+  i monoespaiada per als terminals; Rajdhani/Michroma/Share Tech Mono
+  són substituts web (el dossier no té font de producció);
+- valor inicial del compte enrere (04:00:00), noms i valors dels
+  indicadors i percentatges de S3: propis/de treball (Buit);
+- S4: sense fotogrames (buit del dossier); l'estructura de la sessió i
+  els panells top/iostat segueixen la font C i el fons polsós és una
+  descripció (C);
+- no construït: el vídeo del gos de la pel·lícula (la finestra de
+  vídeo és un placeholder), hologrames de la Grid, so.
 
 ## Publicar a Cloudflare Pages
 

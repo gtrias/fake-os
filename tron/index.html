@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENCOM OS — Tron: Legacy (2010) · fake-os</title>
+<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
+     (I) sans geomètrica petita en majúscules per als panells i
+     monoespaiada per als terminals. Substituts web triats aquí:
+     Rajdhani (panells), Michroma (logotip), Share Tech Mono (terminal).
+     Reserva de sistema si hi ha xarxa no. Tot marcat provisional a
+     style.css. Els textos de pantalla són propis del tribut; els noms
+     de producte «ENCOM OS» i «SolarOS 4.0.1» són els que autoritza
+     l'encàrrec (dossier: nom del sistema inventat a la pel·lícula). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Barra de navegació: chrome de fake-os, NO és UI de la pel·lícula.
+       A la pel·lícula les interfícies es fan servir amb els dits damunt
+       el vidre (taula, tàctil); aquí el teclat físic escriu ordres als
+       terminals S2/S4 i les pestanyes naveguen entre pantalles (també
+       F1-F4). El ratolí no respon: tot el que no és teclat o pestanya
+       és decoratiu. -->
+  <nav class="views" aria-label="Pantalles d'ENCOM OS">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">ENCOM OS — Tron: Legacy (2010)</span>
+    <span class="tabs" role="tablist" aria-label="Pantalles">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · mur de la sala</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · taula de llum</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · tauleta i mòbil</button>
+      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · oficina amagada</button>
+    </span>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- ============ S1. Mur de la sala de juntes ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — mur de la sala de juntes">
+      <div class="wall" id="s1Wall">
+        <!-- esquerra: indicadors amb barres grogues (A-) -->
+        <div class="wall-col col-metrics">
+          <h3 class="panel-h">WORLD METRICS</h3>
+          <ul class="indicators" id="s1Indicators"></ul>
+        </div>
+        <!-- centre-esquerra: globus de línies i punts (A-) -->
+        <div class="wall-col col-globe">
+          <div class="globe-logo" aria-hidden="true">ENCOM</div>
+          <canvas id="s1Globe" aria-label="globus de punts girant"></canvas>
+          <div class="globe-cities" id="s1GlobeCities" aria-hidden="true"></div>
+        </div>
+        <!-- centre: vídeo i borsa (A-) -->
+        <div class="wall-col col-center">
+          <div class="panel">
+            <h3 class="panel-h">PRESENTATION FEED</h3>
+            <div class="video-ph" id="s1Video">
+              <span class="ph-label">FEED OFFLINE</span>
+              <span class="ph-sub">AWAITING SIGNAL</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-h">WORLD STOCK INDEX</h3>
+            <p class="stock-line">ENCOM <span class="green" id="s1StockVal">+27.4%</span> <span class="dim">YEAR-TO-DATE</span></p>
+            <canvas id="s1Stock" aria-label="gràfica de borsa blava"></canvas>
+          </div>
+        </div>
+        <!-- dreta: premsa, ciutat i compte enrere (A-) -->
+        <div class="wall-col col-right">
+          <div class="panel">
+            <h3 class="panel-h">PRESS NETWORKS</h3>
+            <div class="press-grid">
+              <div class="video-ph small"><span class="ph-label">STUDIO</span></div>
+              <div class="city-ph small" id="s1City"><span class="ph-label">CITY CAM</span></div>
+            </div>
+          </div>
+          <div class="panel col-countdown">
+            <h3 class="panel-h">COUNTDOWN TO LAUNCH</h3>
+            <div class="countdown" id="s1Countdown">04:00:00</div>
+            <div class="city-strip" id="s1CityStrip"></div>
+          </div>
+        </div>
+      </div>
+      <div class="wall-base" aria-hidden="true">
+        <span class="base-logo"></span><span class="base-logo wide"></span>
+        <span class="base-logo"></span><span class="base-logo wide"></span>
+        <span class="base-logo"></span><span class="base-logo wide"></span>
+      </div>
+    </section>
+
+    <!-- ============ S2. Taula de llum + terminal eshell ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — taula de llum i terminal eshell" hidden>
+      <div class="table" id="s2Table">
+        <div class="tbl-left">
+          <div class="panel">
+            <h3 class="panel-h">CHANNELS</h3>
+            <div class="thumbgrid" id="s2Thumbs"></div>
+          </div>
+          <div class="code-col">
+            <div class="code-block">
+              <h4>OS12 BUILD CONSOLE</h4>
+              <pre># enqueue build shards
+import encom.os12 as os12
+for shard in os12.shards():
+    shard.push(queue="light-table")</pre>
+            </div>
+            <div class="code-block">
+              <h4>GRID TELEMETRY</h4>
+              <pre>/* ring buffer for grid telemetry */
+#include &lt;grid.h&gt;
+static int grid_ring(int id, int v) {
+    if (id &lt; 0 || id &gt; GRID_N) return -1;
+    return grid_store(id, v);
+}</pre>
+            </div>
+            <p class="code-foot">QUINN · ARCADE OFFICE</p>
+          </div>
+        </div>
+        <div class="tbl-center">
+          <div class="term-frame" id="s2TermFrame">
+            <div class="term-log" id="s2Log"></div>
+            <div class="term-input-line">
+              <span class="prompt" id="s2Prompt">/home/quinn #</span>
+              <span class="typed" id="s2Typed"></span><span class="cursor"></span>
+            </div>
+            <div class="mode-line">
+              <span class="inv">"*eshell*"</span>
+              <span class="dim">L1024</span>
+              <span class="inv">(EShell)</span>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-right">
+          <div class="panel">
+            <h3 class="panel-h">UPLINK</h3>
+            <div class="mini-text" id="s2Up"></div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-h">BUILD LOG</h3>
+            <div class="mini-text" id="s2Build"></div>
+          </div>
+          <div class="fingerprint" id="s2Fingerprint" aria-label="lector d'empremtes">
+            <span class="fp-ring"></span>
+          </div>
+        </div>
+        <div class="tbl-bottom">
+          <div class="keyboard" id="s2Keyboard" aria-label="teclat dibuixat"></div>
+          <div class="waves">
+            <canvas id="s2Wave" aria-label="ona"></canvas>
+            <canvas id="s2Mini1" aria-label="gràfica petita"></canvas>
+            <canvas id="s2Mini2" aria-label="gràfica petita"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S3. Tauleta i mòbil ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — tauleta i mòbil" hidden>
+      <div class="s3-wrap">
+        <div class="tablet">
+          <div class="tab-screen">
+            <div class="tab-win">
+              <div class="tab-win-h">LARGEST FILE NETWORK</div>
+              <div class="tab-win-body">
+                <div class="tab-list">
+                  <p class="strip">RECENT</p>
+                  <p class="row">os12-build.pkg</p>
+                  <p class="row">grid-telemetry.img</p>
+                  <p class="row">arcade-roms.zip</p>
+                  <p class="strip">MY FILES</p>
+                  <p class="row">will.txt</p>
+                </div>
+                <div class="tab-card">
+                  <span class="card-win"></span><span class="card-win"></span>
+                  <span class="card-name">ENCOM OS</span>
+                  <span class="card-ver">RELEASE 12</span>
+                </div>
+              </div>
+            </div>
+            <div class="tab-right">
+              <p class="tr-line dim">PLATFORM <b>GRID / ARCADE</b></p>
+              <p class="tr-line">IN PROGRESS <b id="s3Progress">486,203</b></p>
+              <p class="tr-line">YOUR SESSION <b class="big" id="s3Session">78%</b></p>
+              <div class="tab-map" id="s3Map" aria-hidden="true"></div>
+              <canvas id="s3Graph" aria-label="gràfica petita"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ph-top"><span>LINK</span><span class="dim">host: arcade.local</span></div>
+            <div class="ph-buttons" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="ph-log">
+              <p>&gt;&gt; open /files/os12-build.pkg</p>
+              <p>&gt;&gt; size 4.2 GB</p>
+              <p>&gt;&gt; compress zstd-19</p>
+            </div>
+            <div class="ph-up">
+              <p class="ph-up-label">UPLOADING</p>
+              <div class="ph-bar"><span id="s3Bar"></span></div>
+              <p class="ph-time dim">TIME REMAINING <span id="s3Remain">00:04:18</span></p>
+            </div>
+            <div class="ph-icons" aria-hidden="true">
+              <span class="ph-globe"></span>
+              <span class="ph-arrow">▲</span>
+            </div>
+            <p class="ph-path dim">/home/quinn/upload/os12-build.pkg</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S4. Terminal de l'oficina amagada (provisional, font C) ============ -->
+    <section class="view" id="view-s4" aria-label="S4 — terminal de l'oficina amagada" hidden>
+      <div class="desk" id="s4Desk">
+        <div class="menubar" aria-hidden="true">
+          <span>File</span><span>Edit</span><span>View</span><span>Terminal</span><span>Help</span>
+        </div>
+        <div class="desk-grid">
+          <div class="panel side">
+            <h3 class="panel-h">TOP</h3>
+            <div class="mono-lines" id="s4Top"></div>
+          </div>
+          <div class="main-term">
+            <div class="term-log prop" id="s4Log"></div>
+            <div class="term-input-line">
+              <span class="prompt" id="s4Prompt">quinn@arcade $</span>
+              <span class="typed" id="s4Typed"></span><span class="cursor"></span>
+            </div>
+          </div>
+          <div class="panel side">
+            <h3 class="panel-h">IOSTAT</h3>
+            <div class="mono-lines" id="s4Iostat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
