@@ -2,54 +2,54 @@
 
 ## Intent
 
-Reproduir la interfície Macintosh NEDRYLAND que apareix a Jurassic Park (1993), el sistema que usa Nedry per controlar les tanques del parc. El dossier de referència és a `memory/research/so-jurassic-park-1993.md` (secció «S1: composició» i «S1: textos literals»). Les captures de referència són a `refs/s1/`.
+Reproduce the Macintosh NEDRYLAND interface that appears in Jurassic Park (1993), the system Nedry uses to control the park fences. The reference dossier is at `memory/research/so-jurassic-park-1993.md` (sections «S1: composició» and «S1: textos literals»). Reference screenshots are at `refs/s1/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir la carcassa completa: barra de menús Mac, dues columnes, banda de títol groga amb LEVEL, barra SCREEN, pestanyes VEHICLE/TOUR/POWER/TIME, botonera de 2 files, llista GLITCHES amb pastilles CLEAR/CHECK/FAILED i barra SYS ICONS.
-- Implementar el plànol amb vuit portes com a vista principal, amb estats UNLOCKED/SECURED/REBOOTING/SYSTEM SECURED/STOPPED.
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the complete chassis: Mac menu bar, two columns, yellow title band with LEVEL, SCREEN bar, VEHICLE/TOUR/POWER/TIME tabs, 2-row button panel, GLITCHES list with CLEAR/CHECK/FAILED pills, and SYS ICONS bar.
+- Implement the floor plan with eight gates as the main view, with UNLOCKED/SECURED/REBOOTING/SYSTEM SECURED/STOPPED states.
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No construir les vistes Tour/Paddocks (buits al dossier).
-- No construir la pantalla MPW amb EXECUTE ? (buida al dossier).
-- No construir S5 Nedry animat (buida al dossier).
+- Don't build the Tour/Paddocks views (empty in dossier).
+- Don't build the MPW screen with EXECUTE ? (empty in dossier).
+- Don't build S5 Nedry animation (empty in dossier).
 
 **Anti-goals:**
-- No inventar textos o comandes que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada.
+- Don't invent texts or commands that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources.
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 s1/
-├── index.html    # Estructura HTML amb la carcassa completa
-├── style.css     # Estils amb variables CSS per colors i dimensions
-├── app.js        # Lògica dels estats, transicions, controls decoratius
-└── test.js       # Proves DOM stub
+├── index.html    # HTML structure with complete chassis
+├── style.css     # Styles with CSS variables for colors and dimensions
+├── app.js        # State logic, transitions, decorative controls
+└── test.js       # DOM stub tests
 ```
 
-**Decisions de motor:**
-- Els estats es gestionen amb una màquina d'estats simple (UNLOCKED → SECURED → marc SYSTEM SECURED).
-- Les transicions tenen durades provisionals (la pel·lícula només diu que les portes passen d'UNLOCKED a SECURED en menys de 6 segons).
-- Els controls decoratius (pestanyes, botons, SYS ICONS) no tenen listeners, com a la pel·lícula.
-- El plànol es genera amb SVG per simular les vuit portes i les seves posicions.
+**Engine decisions:**
+- States are managed with a simple state machine (UNLOCKED → SECURED → SYSTEM SECURED frame).
+- Transitions have provisional durations (the movie only says gates go from UNLOCKED to SECURED in less than 6 seconds).
+- Decorative controls (tabs, buttons, SYS ICONS) have no listeners, as in the movie.
+- The floor plan is generated with SVG to simulate the eight gates and their positions.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node s1/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/s1/` (dev service) o `https://fake-os.dev.genar.me/s1/`
-- **Captures de referència:** `refs/s1/` (10 captures dels dossiers)
-- **Comparacions:** `s1/compare/` (montatges per estat)
+- **Live view:** `http://localhost:8123/s1/` (dev service) or `https://fake-os.dev.genar.me/s1/`
+- **Reference screenshots:** `refs/s1/` (10 screenshots from dossiers)
+- **Comparisons:** `s1/compare/` (montages per state)
 
-## Fonts
+## Sources
 
-- Dossier: `memory/research/so-jurassic-park-1993.md` (seccions «S1: composició», «S1: textos literals», «S1 per construir»)
-- Captures: Fabien Sanglard, scifiinterfaces.com, archive.irixnet.org
-- Etiquetes: A = vist en captura amb minut; A- = sense minut; C = tercers; I = inferència
+- Dossier: `memory/research/so-jurassic-park-1993.md` (sections «S1: composició», «S1: textos literals», «S1 per construir»)
+- Screenshots: Fabien Sanglard, scifiinterfaces.com, archive.irixnet.org
+- Labels: A = seen in screenshot with timestamp; A- = without timestamp; C = third parties; I = inference

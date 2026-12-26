@@ -2,54 +2,54 @@
 
 ## Intent
 
-Reproduir el sistema MU/TH/UR 6000 que apareix a Alien (1979), l'ordinador de la nau Nostromo. El dossier de referència és a `memory/research/alien-1979.md`. Les captures de referència són a `refs/alien/`.
+Reproduce the MU/TH/UR 6000 system that appears in Alien (1979), the Nostromo ship's computer. The reference dossier is at `memory/research/alien-1979.md`. Reference screenshots are at `refs/alien/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir les quatre famílies de pantalles: S1 (sala de Mother, verd sobre negre), S2 (arrencada, magenta/verd/blau), S3 (pont, vectors blaus i cian), S4 (autodestrucció, octàgon amb comptador).
-- Implementar la seqüència completa de S1: soroll, taula d'adreces, rètol, indicador, pregunta, resposta.
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the four screen families: S1 (Mother room, green on black), S2 (boot sequence, magenta/green/blue), S3 (bridge, blue and cyan vectors), S4 (self-destruct, octagon with counter).
+- Implement the complete S1 sequence: noise, address table, sign, indicator, question, response.
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No copiar els diàlegs complets de Mother (el dossier només descriu la forma, no el text).
-- No implementar la veu de MU/TH/UR.
-- No reproduir el so del sistema.
+- Don't copy Mother's complete dialogues (the dossier only describes the form, not the text).
+- Don't implement MU/TH/UR's voice.
+- Don't reproduce the system sound.
 
 **Anti-goals:**
-- No inventar textos o diàlegs que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada.
+- Don't invent texts or dialogues that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources.
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 alien/
-├── index.html    # Estructura HTML amb les quatre vistes separables
-├── style.css     # Estils amb variables CSS per colors (verd fòsfor, magenta, blau)
-├── app.js        # Lògica del teletip, seqüències, octàgon
-└── test.js       # Proves DOM stub
+├── index.html    # HTML structure with four separable views
+├── style.css     # Styles with CSS variables for colors (phosphor green, magenta, blue)
+├── app.js        # Teletype logic, sequences, octagon
+└── test.js       # DOM stub tests
 ```
 
-**Decisions de motor:**
-- El text surt lletra a lletra amb un cursor de bloc brillant amb halo (com a la pel·lícula).
-- Les quatre pantalles són vistes separables amb navegació per pestanyes.
-- L'octàgon de S4 es genera amb SVG i canvia de blau a vermell segons el comptador.
-- Els vectors del pont (S3) es generen amb SVG per simular el plotter de film FR80.
+**Engine decisions:**
+- Text appears letter by letter with a bright block cursor with halo (as in the movie).
+- The four screens are separable views with tab navigation.
+- The S4 octagon is generated with SVG and changes from blue to red according to the counter.
+- Bridge vectors (S3) are generated with SVG to simulate the FR80 film plotter.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node alien/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/alien/` (dev service) o `https://fake-os.dev.genar.me/alien/`
-- **Captures de referència:** `refs/alien/` (24 fotogrames extrets dels clips del dossier)
-- **Comparacions:** `alien/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/alien/` (dev service) or `https://fake-os.dev.genar.me/alien/`
+- **Reference screenshots:** `refs/alien/` (24 frames extracted from dossier clips)
+- **Comparisons:** `alien/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/alien-1979.md`
-- Clips: 4 clips de la pel·lícula (yt-dlp)
-- Etiquetes: A- = vist en fotograma sense minut; C = tercers; I = inferència
+- Clips: 4 clips from the movie (yt-dlp)
+- Labels: A- = seen in frame without timestamp; C = third parties; I = inference

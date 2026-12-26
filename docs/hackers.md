@@ -2,56 +2,56 @@
 
 ## Intent
 
-Reproduir la interfície Gibson que apareix a Hackers (1995), la visualització 3D de l'estructura de fitxers i xarxes. El dossier de referència és a `memory/research/hackers-1995.md`. Les captures de referència són a `refs/hackers/`.
+Reproduce the Gibson interface that appears in Hackers (1995), the 3D visualization of file and network structure. The reference dossier is at `memory/research/hackers-1995.md`. Reference screenshots are at `refs/hackers/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir les tres capes visuals documentades: S1 (ciutat de text amb torres de vidre blau i terra de placa de circuit lila), S2 (murs de dades verd/groc que passen a lila/vermell en atac), S3 (virus multimèdia dels 90 amb dibuixos, icones grosses i filferro vermell).
-- Implementar el vol 2.5D entre les torres i la navegació per fitxers.
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the three visual layers: S1 (text city with blue glass towers and purple circuit board floor), S2 (data walls green/yellow that turn purple/red during attack), S3 (90s multimedia virus with drawings, large icons, and red wire).
+- Implement 2.5D flight between towers and file navigation.
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No copiar els textos de pantalla de la pel·lícula (el dossier només descriu el llenguatge visual).
-- No implementar el control de moviment real (només simulació 2.5D).
-- No reproduir el so del sistema.
+- Don't copy the movie's screen texts (the dossier only describes the visual language).
+- Don't implement real motion control (only 2.5D simulation).
+- Don't reproduce the system sound.
 
 **Anti-goals:**
-- No inventar textos o icones que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada (només «system command shell», «LAUNCHING» i «Da Vinci», autoritzats).
+- Don't invent texts or icons that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources (only «system command shell», «LAUNCHING», and «Da Vinci», authorized).
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 hackers/
-├── index.html    # Estructura HTML amb les tres vistes separables
-├── style.css     # Estils amb variables CSS per colors (blau, lila, cian, magenta, groc)
-├── app.js        # Lògica del vol 2.5D, navegació, atac, virus
-├── test.js       # Proves DOM stub
-└── capture.js    # Script de captures CDP
+├── index.html    # HTML structure with three separable views
+├── style.css     # Styles with CSS variables for colors (blue, purple, cyan, magenta, yellow)
+├── app.js        # 2.5D flight logic, navigation, attack, virus
+├── test.js       # DOM stub tests
+└── capture.js    # CDP capture script
 ```
 
-**Decisions de motor:**
-- La ciutat de text (S1) es genera amb torres de vidre blau translúcides i terra de placa de circuit lila.
-- El vol 2.5D es simula amb transformacions CSS i JavaScript.
-- Els murs de dades (S2) canvien de color segons l'estat (verd/groc normal, lila/vermell atac).
-- El virus multimèdia (S3) es genera amb icones grosses i filferro vermell.
+**Engine decisions:**
+- The text city (S1) is generated with translucent blue glass towers and purple circuit board floor.
+- 2.5D flight is simulated with CSS transforms and JavaScript.
+- Data walls (S2) change color according to state (green/yellow normal, purple/red attack).
+- The multimedia virus (S3) is generated with large icons and red wire.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node hackers/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/hackers/` (dev service) o `https://fake-os.dev.genar.me/hackers/`
-- **Captures de referència:** `refs/hackers/` (24 fotogrames extrets dels clips del dossier)
-- **Comparacions:** `hackers/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/hackers/` (dev service) or `https://fake-os.dev.genar.me/hackers/`
+- **Reference screenshots:** `refs/hackers/` (24 frames extracted from dossier clips)
+- **Comparisons:** `hackers/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/hackers-1995.md`
-- Clips: 2 clips de la pel·lícula (batalla final)
-- Crèdits: gràfics de pantalla de Neville Brody, títols de Richard Morrison
-- Etiquetes: A- = vist en fotograma sense minut; C = tercers; I = inferència
+- Clips: 2 clips from the movie (final battle)
+- Credits: screen graphics by Neville Brody, titles by Richard Morrison
+- Labels: A- = seen in frame without timestamp; C = third parties; I = inference

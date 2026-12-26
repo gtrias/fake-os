@@ -2,54 +2,54 @@
 
 ## Intent
 
-Reproduir el sistema WOPR (War Operation Plan Response) que apareix a WarGames (1983), l'ordinador militar que simula guerres nuclears i juga a tres en ratlla. El dossier de referència és a `memory/research/wargames-1983.md`. Les captures de referència són a `refs/wopr/`.
+Reproduce the WOPR (War Operation Plan Response) system that appears in WarGames (1983), the military computer that simulates nuclear wars and plays tic-tac-toe. The reference dossier is at `memory/research/wargames-1983.md`. Reference screenshots are at `refs/wopr/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir les tres pantalles documentades: S1 (terminal de casa del David, text cian), S2 (terminal verd de NORAD), S3 (paret de pantalles grans amb mapes vectorials i tres en ratlla).
-- Implementar la seqüència literal del dossier: logon amb «INDENTIFICATION NOT RECOGNIZED BY SYSTEM», help, llista de 15 jocs, conversa amb Joshua, tria de bàndol, «AWAITING FIRST STRIKE COMMAND».
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the three documented screens: S1 (David's home terminal, cyan text), S2 (NORAD green terminal), S3 (wall of large screens with vector maps and tic-tac-toe).
+- Implement the literal sequence from the dossier: logon with «INDENTIFICATION NOT RECOGNIZED BY SYSTEM», help, list of 15 games, conversation with Joshua, side selection, «AWAITING FIRST STRIKE COMMAND».
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No construir S4 (WOPR/LED) ni S5 (fora d'abast del dossier).
-- No implementar la veu de Joshua (no verificada).
-- No reproduir el so del teletip.
+- Don't build S4 (WOPR/LED) or S5 (out of scope of the dossier).
+- Don't implement Joshua's voice (not verified).
+- Don't reproduce the teletype sound.
 
 **Anti-goals:**
-- No inventar ordres o responses que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada (només els literals del dossier).
+- Don't invent commands or responses that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources (only literals from the dossier).
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 wopr/
-├── index.html    # Estructura HTML amb les tres vistes separables
-├── style.css     # Estils amb variables CSS per colors (cian S1, verd S2)
-├── app.js        # Lògica del teletip, seqüències, tres en ratlla
-└── test.js       # Proves DOM stub
+├── index.html    # HTML structure with three separable views
+├── style.css     # Styles with CSS variables for colors (cyan S1, green S2)
+├── app.js        # Teletype logic, sequences, tic-tac-toe
+└── test.js       # DOM stub tests
 ```
 
-**Decisions de motor:**
-- El text surt lletra a lletra amb un cursor de bloc (com a la pel·lícula).
-- Les tres pantalles són vistes separables amb navegació per pestanyes (F1-F3).
-- El tres en ratlla de S3 es juga amb una IA simple que sempre tria NONE (com a la pel·lícula).
-- Els mapes vectorials es generen amb SVG per simular EUA (blau) i URSS (vermell).
+**Engine decisions:**
+- Text appears letter by letter with a block cursor (as in the movie).
+- The three screens are separable views with tab navigation (F1-F3).
+- Tic-tac-toe in S3 is played with a simple AI that always chooses NONE (as in the movie).
+- Vector maps are generated with SVG to simulate USA (blue) and USSR (red).
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node wopr/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/wopr/` (dev service) o `https://fake-os.dev.genar.me/wopr/`
-- **Captures de referència:** `refs/wopr/` (8 fotogrames extrets dels clips del dossier)
-- **Comparacions:** `wopr/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/wopr/` (dev service) or `https://fake-os.dev.genar.me/wopr/`
+- **Reference screenshots:** `refs/wopr/` (8 frames extracted from dossier clips)
+- **Comparisons:** `wopr/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/wargames-1983.md`
-- Clips: MGM, Movieclips (10 clips de la pel·lícula a 1080p)
-- Etiquetes: A- = vist en fotograma sense minut; C = tercers; I = inferència
+- Clips: MGM, Movieclips (10 clips from the movie at 1080p)
+- Labels: A- = seen in frame without timestamp; C = third parties; I = inference

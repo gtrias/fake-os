@@ -2,56 +2,56 @@
 
 ## Intent
 
-Reproduir les interfícies ENCOM que apareixen a Tron: Legacy (2010), el sistema operatiu de la corporació ENCOM. El dossier de referència és a `memory/research/tron-legacy-2010.md`. Les captures de referència són a `refs/tron/`.
+Reproduce the ENCOM interfaces that appear in Tron: Legacy (2010), the ENCOM corporation's operating system. The reference dossier is at `memory/research/tron-legacy-2010.md`. Reference screenshots are at `refs/tron/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir les quatre interfícies documentades: S1 (mur de la sala de juntes), S2 (taula de llum tàctil amb terminal emacs eshell), S3 (tauleta d'OS12 i mòbil), S4 (terminal de l'oficina amagada d'en Flynn, «SolarOS 4.0.1»).
-- Implementar la sessió Unix de S4 amb ordres reals (`ps`, `grep`, `kill`, `top`, `iostat`).
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the four documented interfaces: S1 (boardroom wall), S2 (light table with emacs eshell terminal), S3 (OS12 tablet and mobile), S4 (Flynn's hidden office terminal, «SolarOS 4.0.1»).
+- Implement the S4 Unix session with real commands (`ps`, `grep`, `kill`, `top`, `iostat`).
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No construir la consola per accedir als sistemes de Rinzler (no existeix a la pel·lícula; Rinzler és un programa de dins de la Grid).
-- No implementar la projecció de la sala de juntes en directe (només la interfície).
-- No reproduir el so del sistema.
+- Don't build the console to access Rinzler's systems (doesn't exist in the movie; Rinzler is a program inside the Grid).
+- Don't implement the boardroom projection in real-time (only the interface).
+- Don't reproduce the system sound.
 
 **Anti-goals:**
-- No inventar textos o ordres que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada.
+- Don't invent texts or commands that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources.
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 tron/
-├── index.html    # Estructura HTML amb les quatre vistes separables
-├── style.css     # Estils amb variables CSS per colors (blau fosc, groc, cian)
-├── app.js        # Lògica del terminal eshell, sessió Unix, comptes enrere
-├── test.js       # Proves DOM stub
-└── capture.js    # Script de captures CDP
+├── index.html    # HTML structure with four separable views
+├── style.css     # Styles with CSS variables for colors (dark blue, yellow, cyan)
+├── app.js        # eshell terminal logic, Unix session, countdowns
+├── test.js       # DOM stub tests
+└── capture.js    # CDP capture script
 ```
 
-**Decisions de motor:**
-- El mur de la sala de juntes (S1) es genera amb indicadors, globus, borsa i compte enrere mm:ss:cc.
-- La taula de llum (S2) té un teclat dibuixat i un lector d'empremtes, amb terminal eshell interactiu.
-- La sessió Unix de S4 usa ordres reals i mostra panells top/iostat.
-- Els colors segueixen el dossier: fons #000000–#000810, línies blau gris #7090b0–#a0c0d0, accents grocs.
+**Engine decisions:**
+- The boardroom wall (S1) is generated with indicators, globe, stock market, and countdown mm:ss:cc.
+- The light table (S2) has a drawn keyboard and fingerprint reader, with interactive eshell terminal.
+- The S4 Unix session uses real commands and shows top/iostat panels.
+- Colors follow the dossier: background #000000–#000810, lines blue-gray #7090b0–#a0c0d0, yellow accents.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node tron/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/tron/` (dev service) o `https://fake-os.dev.genar.me/tron/`
-- **Captures de referència:** `refs/tron/` (11 fotogrames del clip HK del dossier)
-- **Comparacions:** `tron/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/tron/` (dev service) or `https://fake-os.dev.genar.me/tron/`
+- **Reference screenshots:** `refs/tron/` (11 frames from the HK dossier clip)
+- **Comparisons:** `tron/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/tron-legacy-2010.md`
-- Clips: HK (11 fotogrames)
-- Crèdits: GMUNK, Sargeant, Lewandowski i Nimoy a Digital Domain
-- Etiquetes: A- = vist en fotograma sense minut; C = tercers; I = inferència
+- Clips: HK (11 frames)
+- Credits: GMUNK, Sargeant, Lewandowski, and Nimoy at Digital Domain
+- Labels: A- = seen in frame without timestamp; C = third parties; I = inference

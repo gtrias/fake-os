@@ -2,60 +2,60 @@
 
 ## Intent
 
-Reproduir la interfície LCARS de Star Trek: The Next Generation com a homenatge amb nom, formes, paleta i textos propis. El dossier de referència és a `memory/research/star-trek-tng-lcars.md`. Les captures de referència són a `refs/star-trek/`.
+Reproduce the LCARS interface from Star Trek: The Next Generation as a tribute with its own name, shapes, palette, and text. The reference dossier is at `memory/research/star-trek-tng-lcars.md`. Reference screenshots are at `refs/star-trek/`.
 
-**Nota important:** LCARS és un disseny protegit activament per CBS. Aquest tribut és un homenatge que agafa els principis (fons negre, blocs plans, tipus estret, poca animació) però no la silueta de colzes ni la paleta exactes, ni el nom «LCARS».
+**Important note:** LCARS is an actively protected design by CBS. This tribute is a homage that takes the principles (black background, flat blocks, narrow type, minimal animation) but not the exact elbow silhouette or palette, nor the name «LCARS».
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir els quatre tipus de pantalla documentats: consola tàctil plana, panell mural de dades, esquema de la nau, taula de situació.
-- Crear una paleta pròpia de 5 colors pastel (beix, taronja pàl·lid, blau lavanda, lila fosc, verd).
-- Implementar la interacció tàctil amb pitets curts provisionals.
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the four documented screen types: flat touch console, mural data panel, ship schematic, situation table.
+- Create a palette of 5 pastels of its own (beige, pale orange, lavender blue, dark purple, green).
+- Implement touch interaction with provisional short beeps.
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No copiar la silueta exacta dels colzes de LCARS.
-- No copiar la paleta exacta de TNG.
-- No utilitzar el nom «LCARS» (el tribut es diu LYRA).
-- No reproduir el so dels pitets (no analitzat).
+- Don't copy the exact LCARS elbow silhouette.
+- Don't copy TNG's exact palette.
+- Don't use the name «LCARS» (the tribute is called LYRA).
+- Don't reproduce the beep sounds (not analyzed).
 
 **Anti-goals:**
-- No inventar textos o formes que no segueixin els principis del dossier.
-- No copiar textos de la sèrie sense font verificada.
+- Don't invent texts or shapes that don't follow the dossier's principles.
+- Don't copy series texts without verified sources.
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 star-trek/
-├── index.html    # Estructura HTML amb les quatre vistes separables
-├── style.css     # Estils amb variables CSS per colors (paleta pròpia)
-├── app.js        # Lògica de la interacció tàctil, navegació
-├── test.js       # Proves DOM stub
-└── capture.js    # Script de captures CDP
+├── index.html    # HTML structure with four separable views
+├── style.css     # Styles with CSS variables for colors (own palette)
+├── app.js        # Touch interaction logic, navigation
+├── test.js       # DOM stub tests
+└── capture.js    # CDP capture script
 ```
 
-**Decisions de motor:**
-- La consola tàctil plana (S1) es genera amb botons rectangulars arrodonits en la paleta pròpia.
-- El panell mural de dades (S2) té columnes de barres arrodonides i formes en «colze» dibuixades de nou.
-- L'esquema de la nau (S3) es genera amb línies blau clar sobre negre (dibuix propi, no la de TNG).
-- La taula de situació (S4) té gràfics il·luminats i un petit terminal vertical.
+**Engine decisions:**
+- The flat touch console (S1) is generated with rounded rectangular buttons in the own palette.
+- The mural data panel (S2) has columns of rounded bars and «elbow» shapes drawn from scratch.
+- The ship schematic (S3) is generated with light blue lines on black (own drawing, not TNG's).
+- The situation table (S4) has illuminated graphics and a small vertical terminal.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node star-trek/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/star-trek/` (dev service) o `https://fake-os.dev.genar.me/star-trek/`
-- **Captures de referència:** `refs/star-trek/` (fotogrames extrets del clip DA del dossier)
-- **Comparacions:** `star-trek/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/star-trek/` (dev service) or `https://fake-os.dev.genar.me/star-trek/`
+- **Reference screenshots:** `refs/star-trek/` (frames extracted from DA dossier clip)
+- **Comparisons:** `star-trek/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/star-trek-tng-lcars.md`
 - Clips: DA (Innovative Lifeform, «Star Trek: TNG - Data Utilizes His Andriodic Abilities to Seize Control of the Enterprise»)
-- Crèdits: Michael Okuda, artista escenogràfic de TNG des del 1987
-- Etiquetes: A- = vist en fotograma sense minut; B = Michael Okuda; C = tercers; I = inferència
+- Credits: Michael Okuda, TNG scenic artist since 1987
+- Labels: A- = seen in frame without timestamp; B = Michael Okuda; C = third parties; I = inference

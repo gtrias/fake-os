@@ -1,57 +1,57 @@
-# The Matrix — The Matrix (1999) i The Matrix Reloaded (2003)
+# The Matrix — The Matrix (1999) and The Matrix Reloaded (2003)
 
 ## Intent
 
-Reproduir les interfícies que apareixen a The Matrix (1999) i The Matrix Reloaded (2003): la pluja de codi, el terminal verd, les consoles de la nau i el nmap de Trinity. El dossier de referència és a `memory/research/matrix-1999.md`. Les captures de referència són a `refs/matrix/`.
+Reproduce the interfaces that appear in The Matrix (1999) and The Matrix Reloaded (2003): the code rain, green terminal, ship consoles, and Trinity's nmap. The reference dossier is at `memory/research/matrix-1999.md`. Reference screenshots are at `refs/matrix/`.
 
 ## Goals / Non-goals / Anti-goals
 
 **Goals:**
-- Reproduir les quatre vistes documentades: S1 (pluja de codi amb glifs dibuixats a mà i obertura al títol), S2 (terminal verd que s'escriu sol sense respondre a tecles), S3 (consola de la nau amb 15 monitors de tub), S4 (shell nmap/ssh amb finestres emergents i esquema de xarxa).
-- Implementar el nmap de Reloaded amb ordres Unix reals i esquema de xarxa.
-- Marcar com a provisional tot el que no surt a cap captura o font.
+- Reproduce the four documented views: S1 (code rain with hand-drawn glyphs and title opening), S2 (green terminal that types itself without responding to keys), S3 (ship console with 15 tube monitors), S4 (nmap/ssh shell with pop-up windows and network diagram).
+- Implement Reloaded's nmap with real Unix commands and network diagram.
+- Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**
-- No copiar les frases conegudes de la pel·lícula («Wake up, Neo...», «Follow the white rabbit»).
-- No construir el zoom de l'obertura (no construït).
-- No reproduir el so del sistema.
+- Don't copy the movie's famous phrases («Wake up, Neo...», «Follow the white rabbit»).
+- Don't build the opening zoom (not built).
+- Don't reproduce the system sound.
 
 **Anti-goals:**
-- No inventar textos o glifs que no surten a cap captura o font.
-- No copiar textos de la pel·lícula sense font verificada.
+- Don't invent texts or glyphs that don't appear in any screenshot or source.
+- Don't copy movie texts without verified sources.
 
-## Com està fet
+## How it's built
 
-**Estructura:**
+**Structure:**
 ```
 matrix/
-├── index.html    # Estructura HTML amb les quatre vistes separables
-├── style.css     # Estils amb variables CSS per colors (verd fòsfor, negre)
-├── app.js        # Lògica de la pluja, terminal, consoles, nmap
-├── test.js       # Proves DOM stub
-└── capture.js    # Script de captures CDP
+├── index.html    # HTML structure with four separable views
+├── style.css     # Styles with CSS variables for colors (phosphor green, black)
+├── app.js        # Rain logic, terminal, consoles, nmap
+├── test.js       # DOM stub tests
+└── capture.js    # CDP capture script
 ```
 
-**Decisions de motor:**
-- La pluja de codi (S1) es genera amb glifs dibuixats a mà (katakana girats, xifres) que cauen amb cap brillant i cua verda.
-- El terminal verd (S2) s'escriu sol sense respondre a tecles (com a la pel·lícula).
-- La consola de la nau (S3) té 15 monitors de tub amb pluja i gràfics blaus/magenta.
-- El nmap de Reloaded (S4) usa ordres Unix reals i mostra finestres emergents i esquema de xarxa.
+**Engine decisions:**
+- Code rain (S1) is generated with hand-drawn glyphs (rotated katakana, numbers) that fall with bright head and green tail.
+- Green terminal (S2) types itself without responding to keys (as in the movie).
+- Ship console (S3) has 15 tube monitors with rain and blue/magenta graphics.
+- Reloaded's nmap (S4) uses real Unix commands and shows pop-up windows and network diagram.
 
-**Execució dels tests:**
+**Running tests:**
 ```bash
 node matrix/test.js
 ```
 
-## Referències visuals
+## Visual references
 
-- **Vista live:** `http://localhost:8123/matrix/` (dev service) o `https://fake-os.dev.genar.me/matrix/`
-- **Captures de referència:** `refs/matrix/` (14 fotogrames extrets dels 5 clips del dossier)
-- **Comparacions:** `matrix/compare/` (montatges per pantalla)
+- **Live view:** `http://localhost:8123/matrix/` (dev service) or `https://fake-os.dev.genar.me/matrix/`
+- **Reference screenshots:** `refs/matrix/` (14 frames extracted from 5 dossier clips)
+- **Comparisons:** `matrix/compare/` (montages per screen)
 
-## Fonts
+## Sources
 
 - Dossier: `memory/research/matrix-1999.md`
-- Clips: 5 clips (The Matrix 1999 i The Matrix Reloaded 2003)
-- Crèdits: pluja de codi dissenyada per Simon Whiteley
-- Etiquetes: A- = vist en fotograma sense minut; C = tercers; I = inferència
+- Clips: 5 clips (The Matrix 1999 and The Matrix Reloaded 2003)
+- Credits: code rain designed by Simon Whiteley
+- Labels: A- = seen in frame without timestamp; C = third parties; I = inference

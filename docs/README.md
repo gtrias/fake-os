@@ -1,72 +1,72 @@
-# Documentació de la col·lecció fake-os
+# fake-os collection documentation
 
-Aquesta documentació descriu com s'han construït els sistemes operatius ficticis de la col·lecció fake-os, basant-se en els dossiers de recerca de Researcher i les captures de referència de les pel·lícules i sèries.
+This documentation describes how the fictional operating systems in the fake-os collection were built, based on Researcher's research dossiers and reference screenshots from movies and TV shows.
 
-## Estructura de la documentació
+## Documentation structure
 
-Cada sistema té un post de documentació amb la següent estructura:
+Each system has a documentation post with the following structure:
 
-- **Intent**: Què reprodueix i des d'on (dossier, fotogrames de referència).
-- **Goals / Non-goals / Anti-goals**: Abast de la versió web; què NO respon, què és inferència vs font.
-- **Com està fet**: Estructura de carpetes, decisions de motor, com executar els tests.
-- **Referències visuals**: Enllaç a la vista live + captures.
-- **Fonts**: Dossier, clips, crèdits, etiquetes.
+- **Intent**: What it reproduces and from where (dossier, reference screenshots).
+- **Goals / Non-goals / Anti-goals**: Scope of the web version; what it does NOT respond to, what is inference vs source.
+- **How it's built**: Folder structure, engine decisions, how to run tests.
+- **Visual references**: Link to live view + screenshots.
+- **Sources**: Dossier, clips, credits, labels.
 
-## Posts disponibles
+## Available posts
 
 ### Jurassic Park (1993)
 
-- [S2 — Terminal SGI](s2-sgi-terminal.md): El terminal IRIX que apareix a la taula de Nedry.
-- [S1 — NEDRYLAND](s1-nedryland.md): La interfície Macintosh que usa Nedry per controlar les tanques.
+- [S2 — SGI Terminal](s2-sgi-terminal.md): The IRIX terminal that appears on Nedry's table.
+- [S1 — NEDRYLAND](s1-nedryland.md): The Macintosh interface Nedry uses to control the park fences.
 
 ### WarGames (1983)
 
-- [WOPR](wopr.md): El sistema d'operacions de defensa que simula guerres nuclears.
+- [WOPR](wopr.md): The defense operation system that simulates nuclear wars.
 
 ### Alien (1979)
 
-- [MU/TH/UR 6000](alien.md): L'ordinador de la nau Nostromo.
+- [MU/TH/UR 6000](alien.md): The Nostromo ship's computer.
 
 ### Tron: Legacy (2010)
 
-- [ENCOM OS](tron.md): Les interfícies de la corporació ENCOM.
+- [ENCOM OS](tron.md): The ENCOM corporation interfaces.
 
 ### Blade Runner (1982)
 
-- [Esper](blade-runner.md): La màquina d'ampliació fotogràfica amb reconeixement de veu.
+- [Esper](blade-runner.md): The photo enlargement machine with voice recognition.
 
 ### Hackers (1995)
 
-- [Gibson](hackers.md): La visualització 3D de l'estructura de fitxers i xarxes.
+- [Gibson](hackers.md): The 3D visualization of file and network structure.
 
-### The Matrix (1999) i The Matrix Reloaded (2003)
+### The Matrix (1999) and The Matrix Reloaded (2003)
 
-- [The Matrix](matrix.md): La pluja de codi, el terminal verd, les consoles de la nau i el nmap.
+- [The Matrix](matrix.md): The code rain, green terminal, ship consoles, and nmap.
 
 ### Star Trek: The Next Generation (1987–94)
 
-- [LYRA](star-trek.md): Homenatge a LCARS amb nom, formes, paleta i textos propis.
+- [LYRA](star-trek.md): Tribute to LCARS with its own name, shapes, palette, and text.
 
 ### Her (2013)
 
-- [ONA](her.md): Homenatge a OS1 amb nom, logotip i paleta propis.
+- [ONA](her.md): Tribute to OS1 with its own name, logo, and palette.
 
 ### Minority Report (2002)
 
-- [VIDRE](minority-report.md): Homenatge a Precrime amb patró d'interacció per gestos.
+- [VIDRE](minority-report.md): Tribute to Precrime with gesture interaction pattern.
 
-## Metodologia
+## Methodology
 
-Tots els tributs segueixen la mateixa metodologia:
+All tributes follow the same methodology:
 
-1. **Dossier de recerca**: Researcher investiga la pel·lícula/sèrie i crea un dossier amb etiquetes A/A-/B/C/I (vist en captura amb minut / sense minut / material de producció / tercers / inferència).
-2. **Captures de referència**: Es descarreguen fotogrames dels clips de YouTube llistats al dossier.
-3. **Construcció**: Es construeix la interfície client-side only (HTML/CSS/JS estàtic) seguint els principis del dossier.
-4. **Comparacions**: Es generen captures de comparació contra els fotogrames de referència.
-5. **Documentació**: Es crea un post de documentació seguint la plantilla Intent/Goals/Non-goals.
+1. **Research dossier**: Researcher investigates the movie/show and creates a dossier with A/A-/B/C/I labels (seen in screenshot with timestamp / without timestamp / production material / third parties / inference).
+2. **Reference screenshots**: Frames are downloaded from YouTube clips listed in the dossier.
+3. **Build**: The interface is built client-side only (static HTML/CSS/JS) following the dossier's principles.
+4. **Comparisons**: Comparison screenshots are generated against the reference frames.
+5. **Documentation**: A documentation post is created following the Intent/Goals/Non-goals template.
 
-## Notes importants
+## Important notes
 
-- **Protecció de dissenys**: Alguns dissenys (com LCARS) són protegits activament. En aquests casos, els tributs són homenatges amb nom, formes, paleta i textos propis, no còpies.
-- **Textos de pel·lícules**: No es copien textos de pel·lícules sense font verificada. Només es fan servir els literals del dossier o textos propis.
-- **Provisional**: Tot el que no surt a cap captura o font es marca com a provisional i es documenta al post.
+- **Design protection**: Some designs (like LCARS) are actively protected. In these cases, the tributes are homages with their own name, shapes, palette, and text, not copies.
+- **Movie texts**: Movie texts are not copied without verified sources. Only literals from the dossier or original texts are used.
+- **Provisional**: Everything that doesn't appear in any screenshot or source is marked as provisional and documented in the post.
