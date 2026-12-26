@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOPR — WarGames (1983) · fake-os</title>
+<!-- VT323: la tria dels fans per a terminals retro (etiqueta C del dossier).
+     La font real de la pel·lícula no està identificada (dossier «Punts oberts»).
+     Reserva monoespaiada si hi ha xarxa no. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Barra de navegació: chrome de fake-os, NO és UI de la pel·lícula.
+       Dins de cada pantalla el ratolí no fa res (dossier S1: «Ratolí: no
+       n'hi ha», A-). Les pestanyes són navegació de la col·lecció i també
+       s'obren amb F1/F2/F3. -->
+  <nav class="views" aria-label="Pantalles del WOPR">
+    <a class="back" href="../">← col·lecció</a>
+    <span class="sys">WOPR — WarGames (1983)</span>
+    <span class="tabs" role="tablist" aria-label="Pantalles">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · casa del David</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · terminal verd NORAD</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · pantalles grans NORAD</button>
+    </span>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- ============ S1. Terminal de casa del David (cian) ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — terminal de casa del David">
+      <div class="term cyan" id="s1Term">
+        <div class="output" id="s1Output" aria-live="polite"></div>
+        <div class="crt" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ S2. Terminal verd de NORAD ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — terminal verd de NORAD" hidden>
+      <div class="term green" id="s2Term">
+        <div class="output" id="s2Output" aria-live="polite"></div>
+        <div class="timebar" id="s2Timebar" aria-label="Comptadors de temps">
+          <div class="tline" id="s2Elapsed">GAME TIME ELAPSED  45 HRS 34 MIN 08 SEC</div>
+          <div class="tline" id="s2Remaining">ESTIMATED TIME REMAINING  27 HRS 58 MIN 26 SEC</div>
+        </div>
+        <div class="crt" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ S3. Pantalles grans de NORAD ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — pantalles grans de NORAD" hidden>
+      <div class="wall">
+        <div class="row">
+          <!-- A. LAUNCH DETECTION: mapa del món vectorial -->
+          <figure class="panel" id="s3pA" aria-label="LAUNCH DETECTION">
+            <figcaption>LAUNCH DETECTION</figcaption>
+            <svg viewBox="0 0 400 220" role="img" aria-label="Mapa del món: EUA en blau, URSS en vermell, resta verd">
+              <g class="map-world">
+                <path d="M18,32 L88,18 L122,38 L112,68 L84,92 L58,78 L28,58 Z"/>
+                <path d="M96,112 L122,120 L116,172 L96,162 L86,130 Z"/>
+                <path d="M142,38 L176,32 L182,64 L150,60 Z"/>
+                <path d="M150,80 L202,74 L212,120 L180,162 L154,120 Z"/>
+                <path d="M300,140 L342,134 L348,166 L304,172 Z"/>
+              </g>
+              <g class="map-us">
+                <path d="M30,52 L108,44 L112,66 L84,90 L58,76 L34,64 Z"/>
+              </g>
+              <g class="map-ussr">
+                <path d="M186,22 L332,16 L362,48 L330,78 L252,84 L196,66 L182,42 Z"/>
+              </g>
+              <g class="map-cities">
+                <circle cx="52" cy="60" r="2"/><circle cx="70" cy="70" r="2"/><circle cx="96" cy="56" r="2"/>
+                <circle cx="220" cy="40" r="2"/><circle cx="260" cy="34" r="2"/><circle cx="300" cy="44" r="2"/>
+              </g>
+              <g class="map-trails">
+                <path d="M260,34 Q170,60 96,56"/><path d="M300,44 Q190,80 70,70"/><path d="M220,40 Q140,40 52,60"/>
+              </g>
+              <g class="map-blasts">
+                <ellipse cx="96" cy="56" rx="10" ry="6"/><ellipse cx="70" cy="70" rx="8" ry="5"/><ellipse cx="52" cy="60" rx="7" ry="4"/>
+              </g>
+            </svg>
+          </figure>
+
+          <!-- B. RECOMMENDED TARGETS: mapa dels EUA amb zones -->
+          <figure class="panel" id="s3pB" aria-label="RECOMMENDED TARGETS">
+            <figcaption>RECOMMENDED TARGETS</figcaption>
+            <svg viewBox="0 0 400 220" role="img" aria-label="Mapa dels EUA amb zones numerades i ciutats">
+              <g class="us-outline">
+                <path d="M28,60 L60,40 L140,34 L240,30 L330,40 L360,60 L352,96 L330,130 L280,150 L200,158 L120,150 L60,120 L34,92 Z"/>
+              </g>
+              <g class="us-zones">
+                <path d="M140,34 L136,150"/><path d="M240,30 L236,156"/><path d="M330,40 L322,132"/>
+                <path d="M34,78 L352,84"/><path d="M60,120 L340,110"/>
+              </g>
+              <g class="us-labels">
+                <text x="80" y="70">20</text><text x="180" y="60">22</text><text x="280" y="62">24</text>
+                <text x="90" y="120">25</text><text x="185" y="120">26</text><text x="275" y="118">27</text>
+                <text x="310" y="100">21</text><text x="136" y="90">23</text>
+              </g>
+              <g class="us-cities">
+                <circle cx="52" cy="58" r="2.5"/><text x="60" y="56">SEATTLE</text>
+                <circle cx="70" cy="118" r="2.5"/><text x="78" y="116">LAS VEGAS</text>
+                <circle cx="150" cy="86" r="2.5"/><text x="158" y="84">DENVER</text>
+                <circle cx="168" cy="120" r="2.5"/><text x="176" y="118">ALBUQUERQUE</text>
+                <circle cx="200" cy="70" r="3"/><text x="208" y="68">NORAD ☆</text>
+              </g>
+              <g class="map-trails">
+                <path d="M330,40 Q200,20 52,58"/><path d="M300,30 Q180,60 70,118"/>
+              </g>
+              <g class="map-blasts">
+                <ellipse cx="52" cy="58" rx="12" ry="7"/><ellipse cx="70" cy="118" rx="12" ry="7"/>
+              </g>
+            </svg>
+          </figure>
+
+          <!-- C. COMMAND: tres en ratlla (quadrícula gruixuda, X/O blanques) -->
+          <figure class="panel" id="s3pC" aria-label="COMMAND — tres en ratlla">
+            <figcaption>COMMAND</figcaption>
+            <svg id="s3Board" viewBox="0 0 220 220" role="img" aria-label="Tres en ratlla"></svg>
+          </figure>
+
+          <!-- D. Taula de pèrdues (lletra verda) -->
+          <figure class="panel text-panel" id="s3pD" aria-label="FORCE LOSS PROJECTION">
+            <figcaption class="green-cap">FORCE LOSS PROJECTION -- PERSONNEL</figcaption>
+            <div class="ptext">USAF PERSONNEL BY COMMANDS, SOAs, AND DRUs</div>
+          </figure>
+
+          <!-- E. Llista d'estratègies -->
+          <figure class="panel text-panel" id="s3pE" aria-label="STRATEGY / WINNER">
+            <figcaption class="sr-only">ESTRATÈGIES</figcaption>
+            <div class="strat" id="s3Strat"></div>
+          </figure>
+
+          <!-- F. Missatge final -->
+          <figure class="panel text-panel" id="s3pF" aria-label="Missatge final">
+            <figcaption class="sr-only">MISSATGE FINAL</figcaption>
+            <div class="final" id="s3Final"></div>
+          </figure>
+        </div>
+
+        <!-- Marcadors taronja en segments, amb etiqueta petita (Buit al
+             dossier: cap lectura) per sobre. Valors del dossier,
+             provisionals: a la pel·lícula els comptadors canvien. -->
+        <div class="counters" id="s3Counters" aria-hidden="true"></div>
+      </div>
+      <div class="crt wall-crt" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

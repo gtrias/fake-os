@@ -1,0 +1,305 @@
+/* WOPR — WarGames (1983). Colors i tipografia com a variables CSS.
+   Tots els valors són PROVISIONALS fins a vistiplau amb el fotograma
+   (dossier del Researcher, etiquetes A-/C/I):
+   - cian de S1: mostres del clip #4ff1fd–#67fafd, fons #030308–#061423 (A-);
+   - verd de S2/S3: cap mostra al dossier, valor de treball (I);
+   - blau/vermell/verd dels mapes i taronja dels marcadors: cap mostra al
+     dossier, valors de treball (I);
+   - VT323: tria dels fans (C); la font real no està identificada.
+   L'escombrat horitzontal de les lletres es fa amb un overlay CSS
+   (repeating-linear-gradient), com proposa el dossier (I). */
+
+:root {
+  /* S1 — terminal de casa del David (cian, A-) */
+  --s1-core: #4ff1fd;
+  --s1-halo: #67fafd;
+  --s1-bg: #030308;
+  --s1-bg2: #061423;
+
+  /* S2 — terminal verd de NORAD (provisional, I) */
+  --s2-core: #35f05a;
+  --s2-halo: #7dffa0;
+  --s2-bg: #020604;
+
+  /* S3 — pantalles grans (provisional, I) */
+  --s3-bg: #010203;
+  --s3-frame: #eaf6ff;          /* marc blanc lluminós */
+  --s3-text: #cfe4ff;           /* lletra blanc-blavosa prima */
+  --s3-us: #3f9dff;             /* EUA blau */
+  --s3-ussr: #ff4136;           /* URSS vermell */
+  --s3-world: #38f57c;          /* resta del món verd */
+  --s3-trail: #bfe4ff;          /* trajectòries blanc-blavoses */
+  --s3-blast: #eaf6ff;          /* explosions */
+  --s3-seg: #ff9a1f;            /* marcadors taronja */
+  --s3-green: #35f05a;          /* taula de pèrdues verda */
+
+  /* Tipografia i ritme (provisional) */
+  --type: "VT323", "Courier New", ui-monospace, monospace;
+  --scan: 3px;                  /* període de l'escombrat */
+  --pad: 4%;                    /* marge lateral del text (20-25% d'amplada seria
+                                  per pantalla; aquí 4% del stage per llegibilitat,
+                                  la proporció exacta del dossier és una observació) */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #0a0c0e;
+  color: #cfd8dc;
+  font-family: var(--type);
+}
+
+/* ---- chrome de navegació (no és UI de la pel·lícula) ---- */
+.views {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .9rem;
+  background: #101418;
+  border-bottom: 1px solid #232a30;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; }
+.views .sys { color: #90a4ae; letter-spacing: .04em; }
+.views .tabs { margin-left: auto; display: flex; gap: .4rem; }
+.tab {
+  font: inherit;
+  color: #b0bec5;
+  background: #171d22;
+  border: 1px solid #2c353c;
+  padding: .3rem .7rem;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { color: #4ff1fd; border-color: #2b6d75; background: #0e2226; }
+
+/* ---- stage: una pantalla per vista ---- */
+.stage { position: relative; height: calc(100vh - 45px); background: #000; }
+.view { position: absolute; inset: 0; }
+.view[hidden] { display: none; }
+/* Dins del vidre no hi ha ratolí a la pel·lícula: amaguem el cursor. */
+.term, .wall { cursor: none; }
+
+/* ---- terminals (S1 cian, S2 verd) ---- */
+.term {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 40%, var(--s1-bg2) 0%, var(--s1-bg) 70%);
+  color: var(--s1-core);
+  padding: var(--pad) 4% 2.5rem;
+  text-shadow: 0 0 6px var(--s1-halo);
+  font-size: clamp(18px, 2.6vh, 30px);
+  line-height: 1.35;
+}
+.term.green {
+  background: radial-gradient(120% 90% at 50% 40%, #04140a 0%, var(--s2-bg) 70%);
+  color: var(--s2-core);
+  text-shadow: 0 0 6px var(--s2-halo);
+}
+.output { height: 100%; overflow: hidden; white-space: pre-wrap; }
+.ln { min-height: 1em; }
+.ln.usr { /* l'usuari escriu en minúscules i majúscules; l'ordinador, en majúscules */ }
+.ln.sys { text-transform: none; } /* els literals ja porten les majúscules */
+.ln.dim { opacity: .18; } /* la línia triada s'apaga (A-, SP 5:21, sense explicació) */
+.ln.big { font-size: 1.6em; } /* insercions de prop: lletra més grossa (I) */
+.rule-thick {
+  height: .35em;
+  background: currentColor;
+  margin: .35em 0;
+  box-shadow: 0 0 8px currentColor;
+}
+.cursor {
+  display: inline-block;
+  width: .62em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* franja inferior fixa de S2 (A-, MC4) */
+.timebar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  border-top: 1px solid currentColor;
+  padding: .45rem 4%;
+  background: rgba(0, 0, 0, .55);
+  font-size: .95em;
+  letter-spacing: .03em;
+}
+.tline + .tline { margin-top: .15rem; }
+
+/* taula de kill ratios dins del terminal verd */
+.tbl { margin: .2em 0; }
+.tbl .h { display: block; border-bottom: 1px solid currentColor; padding-bottom: .1em; margin-bottom: .2em; }
+.tbl .r { display: block; }
+.tbl .p { display: inline-block; width: 6.5em; }
+.tbl .g { display: block; margin-top: .4em; }
+
+/* contorns vectorials discontinus de la tria de bàndol */
+.sides {
+  display: flex;
+  gap: 6%;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 2% 0 1%;
+}
+.sidebox { width: 42%; }
+.sides svg { width: 100%; height: auto; }
+.sides path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+.sides .name {
+  text-align: center;
+  letter-spacing: .12em;
+  font-size: .9em;
+}
+
+/* ---- S3 paret de pantalles ---- */
+.wall {
+  position: relative;
+  height: 100%;
+  background: var(--s3-bg);
+  padding: 1.2%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2%;
+}
+.wall .row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 1.2%;
+  min-height: 0;
+}
+.panel {
+  position: relative;
+  margin: 0;
+  background: #000;
+  border: 2px solid var(--s3-frame);
+  box-shadow: 0 0 10px rgba(234, 246, 255, .75), inset 0 0 14px rgba(234, 246, 255, .25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.panel figcaption {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-weight: 200;
+  letter-spacing: .18em;
+  font-size: clamp(9px, 1.1vw, 14px);
+  color: var(--s3-text);
+  padding: .35em .6em 0;
+}
+.panel figcaption.green-cap { color: var(--s3-green); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.panel svg { flex: 1; width: 100%; height: 100%; }
+
+/* mapes vectorials */
+.map-world path { fill: none; stroke: var(--s3-world); stroke-width: 1.4; }
+.map-us path { fill: rgba(63, 157, 255, .28); stroke: var(--s3-us); stroke-width: 1.6; }
+.map-ussr path { fill: rgba(255, 65, 54, .25); stroke: var(--s3-ussr); stroke-width: 1.6; }
+.map-cities circle { fill: var(--s3-trail); }
+.map-trails path {
+  fill: none;
+  stroke: var(--s3-trail);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+  animation: trail 2.4s linear infinite;
+}
+.map-blasts ellipse {
+  fill: var(--s3-blast);
+  opacity: .85;
+  animation: blast 1.6s ease-in-out infinite;
+}
+@keyframes trail { to { stroke-dashoffset: -56; } }
+@keyframes blast { 0%, 100% { opacity: .35; } 50% { opacity: .95; } }
+
+.us-outline path { fill: none; stroke: var(--s3-us); stroke-width: 2; }
+.us-zones path { fill: none; stroke: var(--s3-us); stroke-width: .8; opacity: .8; }
+.us-labels text { fill: var(--s3-us); font: 10px ui-sans-serif, system-ui, sans-serif; }
+.us-cities circle { fill: var(--s3-trail); }
+.us-cities text { fill: var(--s3-trail); font: 9px ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; }
+
+/* panell de text (taula verda, estratègies, missatge final) */
+.text-panel { padding: .5em .8em; }
+.ptext { color: var(--s3-green); font-size: clamp(10px, 1.2vw, 16px); letter-spacing: .04em; }
+.strat { font-size: clamp(10px, 1.2vw, 16px); color: var(--s3-text); }
+
+.final {
+  color: var(--s3-text);
+  font-size: clamp(11px, 1.3vw, 18px);
+  letter-spacing: .06em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* tres en ratlla: quadrícula blanca gruixuda, X/O blanques */
+#s3Board .grid line { stroke: #f4fbff; stroke-width: 7; stroke-linecap: square; }
+#s3Board .x, #s3Board .o { stroke: #f4fbff; stroke-width: 6; fill: none; stroke-linecap: round; }
+
+/* marcadors taronja en segments */
+.counters {
+  height: 12%;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.2%;
+}
+.counter { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
+.counter .chip { /* etiqueta petita a sobre: Buit al dossier, sense text llegible */
+  width: 42%;
+  height: 8px;
+  background: #101820;
+  border: 1px solid #232c33;
+}
+.counter svg { height: 60%; }
+.counter .seg-on { fill: var(--s3-seg); filter: drop-shadow(0 0 3px var(--s3-seg)); }
+.counter .seg-off { fill: #241505; }
+
+/* ---- escombrat horitzontal (línies dins de cada lletra, A-/I) ---- */
+.crt {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) calc(var(--scan) - 1px),
+    rgba(0, 0, 0, .38) calc(var(--scan) - 1px),
+    rgba(0, 0, 0, .38) var(--scan)
+  );
+  mix-blend-mode: multiply;
+}
+.wall-crt { background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 3px,
+    rgba(0, 0, 0, .18) 3px,
+    rgba(0, 0, 0, .18) 4px); }
+
+/* moviment reduït: les captures deterministes i el respecte per l'usuari */
+@media (prefers-reduced-motion: reduce) {
+  .map-trails path, .map-blasts ellipse { animation: none; }
+}
+
+/* taula d'estratègies: dues columnes alineades (STRATEGY: / WINNER:) */
+.strat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2.5em;
+  row-gap: .1em;
+  font-size: clamp(9px, 1.05vw, 14px);
+  line-height: 1.3;
+  overflow: hidden;
+}
+.strat > span { display: contents; }

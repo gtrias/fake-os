@@ -10,6 +10,7 @@ HTML/CSS/JS estàtic, servit tal qual.
 |---|---|---|
 | S2 | Terminal SGI / IRIX — *Jurassic Park* (1993) | `s2/` — disponible |
 | S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — disponible |
+| WOPR | WOPR — *WarGames* (1983) | `wopr/` — disponible |
 
 ## Estructura
 
@@ -28,6 +29,13 @@ s1/
   app.js        Estats del plànol (unlocked/reboot/secured/system-secured/stopped),
                 demo provisional, hooks de teclat; controls decoratius sense listeners
   test.js       Prova DOM stub (node s1/test.js)
+wopr/
+  index.html    Tres vistes separables (S1 cian, S2 verd, S3 paret de pantalles)
+  style.css     Paleta i tipografia en variables CSS (`:root`); colors i durades
+                provisionals; escombrat horitzontal amb overlay CSS
+  app.js        Motor de teletip, seqüències S1/S2, comptadors, ZERO→S3,
+                mapes/tres en ratlla/estratègies/missatge final de S3
+  test.js       Prova DOM stub (node wopr/test.js)
 ```
 
 ## Executar localment
@@ -37,6 +45,7 @@ python3 -m http.server 8000
 # http://localhost:8000/        col·lecció
 # http://localhost:8000/s2/     terminal SGI
 # http://localhost:8000/s1/     interfície NEDRYLAND
+# http://localhost:8000/wopr/   interfície WOPR
 ```
 
 ## Comandes del terminal S2
@@ -104,6 +113,67 @@ Provisional a S1 (dossier «Què queda provisional»):
   captures (I), no mesurades;
 - no construït: vistes Tour Surveillance i Animal Paddocks i la pantalla
   de codi MPW amb `EXECUTE ?` (pantalles separades, fora d'aquest abast).
+
+## Interfície WOPR (WarGames 1983)
+
+Construïda amb el dossier del Researcher `wargames-1983.md` (etiquetes
+A-/C/I) i els fotogrames de referència de `refs/wopr/` (descarregats
+dels clips del dossier amb yt-dlp i extrets amb ffmpeg); les captures
+de comparació són a `wopr/compare/`, costat a costat amb el fotograma.
+
+Tres vistes separables per pestanyes (chrome de fake-os) o `F1`/`F2`/`F3`:
+
+- **S1, terminal de casa del David**: text cian (`#4ff1fd`–`#67fafd`,
+  mostres del clip, A-) sobre negre; seqüència logon («LOGON: 000001»,
+  «INDENTIFICATION NOT RECOGNIZED BY SYSTEM» — l'ortografia errònia és de
+  la pel·lícula i es copia tal qual —, «--CONNECTION TERMINATED--»),
+  `Help`, `Help Games`, `List Games`, conversa amb Joshua, tria de
+  bàndol amb contorns vectorials discontinus (la línia triada s'apaga,
+  A- SP 5:21), «AWAITING FIRST STRIKE COMMAND» amb línia gruixuda i
+  objectius. Ordinador en majúscules, usuari en minúscules/majúscules;
+  dues espais després de cada punt; línia en blanc entre torns; la
+  pantalla puja quan s'omple.
+- **S2, terminal verd de NORAD**: text literal del dossier, taula de
+  kill ratios i franja inferior fixa amb «GAME TIME ELAPSED» i
+  «ESTIMATED TIME REMAINING» que compten (valors de partida
+  provisionals). Escriure `ZERO` talla a S3.
+- **S3, pantalles grans**: paret amb marc blanc lluminós; mapes
+  vectorials (EUA blau, URSS vermell, resta verd); tres en ratlla amb
+  quadrícula gruixuda i X/O; taula «FORCE LOSS PROJECTION -- PERSONNEL»;
+  llista «STRATEGY:»/«WINNER:» tota `NONE`; missatge final
+  «A STRANGE GAME. THE ONLY WINNING MOVE IS NOT TO PLAY.» lletra a
+  lletra; marcadors taronja en segments.
+
+Interacció: només teclat, com a la pel·lícula. Dins del vidre el ratolí
+no fa res (cap listener); les pestanyes de navegació i els hooks
+`F1`–`F3` i `window.WOPR.*` són chrome d'inspecció de fake-os, no UI de
+la pel·lícula. Les entrades no documentades (qualsevol text fora de
+`help`/`help games`/`list games`/`joshua`/`1`/`2`/`zero`) reben cap
+resposta: no s'inventa res.
+
+Prova: `node wopr/test.js` (stub DOM: seqüència S1 completa, comptadors
+S2, `ZERO`→S3, fases de S3, hooks de navegació i decoratius).
+
+Provisional a WOPR:
+
+- tots els colors excepte el cian de S1 (mostres del dossier): verd de
+  S2/S3, blau/vermell/verd dels mapes, taronja dels marcadors i blanc-
+  blavosa de S3 són valors de treball (I) a `wopr/style.css`;
+- tipografia: VT323 és la tria dels fans (C); la font real no està
+  identificada (dossier «Punts oberts»); l'escombrat és un overlay CSS (I);
+- ritme del teletip i fases de S3: cap durada documentada (Buit);
+- taula de kill ratios: files MILITARY SUBS/TACTICAL AIRCRAFT/GROUND
+  FORCES i percentatges 12/39/58/69/22/45/70/89 llegits per aquest
+  worker del clip MC4 (0:30–0:34); 49/72 MILLION i capçaleres del
+  dossier; la disposició en columnes és una aproximació (I);
+- estratègies INDIA PAKISTAN WAR, MEDITERRANEAN WAR, HONGKONG VARIANT,
+  TURKISH HEAVY, NATO INCURSION, ICELAND ESCALATION i VIETNAMESE
+  RETALIATION llegides per aquest worker del clip MC11 (0:42–0:56);
+- seqüència i ritme del tres en ratlla, trajectòries i explosions:
+  Buit al dossier, presets provisionals;
+- «FINE.» (Buit al dossier) es conserva perquè el dossier el conserva;
+- S4 (WOPR, codi de llançament LED) i S5 (terminal escolar/Pan Am):
+  fora d'aquest abast.
 
 ## Publicar a Cloudflare Pages
 
