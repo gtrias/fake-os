@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S1 NEDRYLAND — fake-os arxiu</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+</head>
+<body>
+<main class="ref">
+<nav class="crumb"><a href="../index.html">← fake-os · arxiu d'OS ficticis</a></nav>
+
+<header class="ref-head">
+  <p class="kicker">Jurassic Park (1993) · Steven Spielberg</p>
+  <h1>S1 — NEDRYLAND</h1>
+  <p class="subtitle">La interfície del parc al Macintosh de Nedry</p>
+  <p class="ref-links">
+    <span class="badge provisional">Provisional</span>
+    <a class="btn" href="../s1/">Obrir la versió interactiva →</a>
+    <a class="btn ghost" href="s1-nedryland.md">Post de documentació (.md, anglès)</a>
+  </p>
+</header>
+
+<section>
+  <h2>Fitxa</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Títol</th><td>NEDRYLAND</td></tr>
+      <tr><th>Subtítol</th><td>La interfície del parc al Macintosh de Nedry</td></tr>
+      <tr><th>Pel·lícula / sèrie</th><td>Jurassic Park (1993)</td></tr>
+      <tr><th>Any</th><td>1993</td></tr>
+      <tr><th>Direcció</th><td>Steven Spielberg</td></tr>
+      <tr><th>Estat</th><td><span class="badge provisional">Provisional</span> — carcassa i estats documentats amb captures (A/A-), però els colors i tipografies són provisionals (edició 4K/DVD no fixada) i el plànol és una aproximació traçada a ull (I).</td></tr>
+      <tr><th>Paleta</th><td><span class="swatches"><span class="swatch" style="background:#3d4f73" title="carcassa blavosa"></span><span class="swatch" style="background:#c9992e" title="banda de títol groga"></span><span class="swatch" style="background:#2f9e63" title="portes tancades / ▶ verd"></span><span class="swatch" style="background:#a83a3a" title="portes obertes / píndoles vermelles"></span><span class="swatch" style="background:#c7d2e4" title="llistes i barra de menús"></span></span> <span class="note">mostra dels colors principals (passa el cursor per sobre per veure'n l'etiqueta)</span></td></tr>
+      <tr><th>Tipografia</th><td>Chicago/Monaco per a la carcassa Mac i Helvetica/Eurostile per a etiquetes — provisionals; el dossier no fixa cap font (edició 4K/DVD no determinada).</td></tr>
+      <tr><th>Comportament</th><td>Estat principal amb plànol SVG de vuit portes: <code>unlocked</code> (portes vermelles obertes, vehicle a 13 mph), <code>reboot</code> («REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP»), <code>secured</code> (portes verdes i ▶ verd), <code>system-secured</code> (marc SYSTEM SECURED als quatre costats) i <code>stopped</code> (vehicle a 0 mph, llums apagades). Demo automàtica provisional: als 12 s les portes es tanquen i 3 s després surt el marc. Els controls decoratius (pestanyes, botonera, SYS ICONS) no tenen listeners, com a la pel·lícula.</td></tr>
+      <tr><th>Carpeta</th><td><code>s1/</code> · <a href="../s1/">versió interactiva</a></td></tr>
+      <tr><th>Captures</th><td><code>refs/s1/</code> (5 seleccionades) · <a href="../refs/s1/compare/">comparacions abans/després</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és i què mostra</h2>
+  <p>NEDRYLAND és el programa que Dennis Nedry usa per controlar les portes del parc des del seu Macintosh. El tribut reprodueix la carcassa completa: barra de menú Mac, tira <code>location</code>/<code>keys</code>/<code>LEVEL</code>, banda de títol groga amb LEVEL, barra <code>SCREEN</code>, pestanyes <code>VEHICLE/TOUR/POWER/TIME</code>, botonera de dues files, llista <code>GLITCHES</code> amb píndoles CLEAR/CHECK/FAILED i barra <code>SYS ICONS</code>. La vista principal és el plànol amb vuit portes i els estats UNLOCKED/SECURED/REBOOTING/SYSTEM SECURED/STOPPED.</p>
+  <h3>Com funciona la versió interactiva</h3>
+  <p>Els estats es gestionen amb una màquina d'estats simple (UNLOCKED → SECURED → marc SYSTEM SECURED) i les transicions tenen durades provisionals: la pel·lícula només diu que les portes passen d'UNLOCKED a SECURED en menys de 6 segons. El plànol es genera amb SVG per simular les vuit portes i les seves posicions. Els canvis d'estat només vénen de la demo automàtica provisional o dels hooks de teclat declarats a app.js (1–5, r).</p>
+</section>
+
+<section>
+  <h2>Captures de referència</h2>
+  <p class="note">Fotogrames extrets amb ffmpeg dels clips del dossier (taula «Clips vistos»); les anotacions indiquen el clip i el minutatge quan els coneixem. Els mp4 no es committen: a <code>refs/</code> només hi queden els fotogrames extrets.</p>
+  <div class="shots">
+<figure><img src="../refs/s1/01_53_58_nedryland.webp" alt="Pel·lícula 1:53:58 (A): NEDRYLAND en estat unlocked, plànol amb vuit portes i vehicle a 13 mph." loading="lazy"><figcaption>01_53_58_nedryland.webp — Pel·lícula 1:53:58 (A): NEDRYLAND en estat unlocked, plànol amb vuit portes i vehicle a 13 mph.</figcaption></figure>
+<figure><img src="../refs/s1/01_54_04_nedryland.webp" alt="Pel·lícula 1:54:04 (A): portes tancades en verd amb el botó ▶." loading="lazy"><figcaption>01_54_04_nedryland.webp — Pel·lícula 1:54:04 (A): portes tancades en verd amb el botó ▶.</figcaption></figure>
+<figure><img src="../refs/s1/sci_fie_0400_system_secured.png" alt="Referència de tercers (C): el marc SYSTEM SECURED." loading="lazy"><figcaption>sci_fie_0400_system_secured.png — Referència de tercers (C): el marc SYSTEM SECURED.</figcaption></figure>
+<figure><img src="../refs/s1/sci_fie_image02_doors.png" alt="Referència de tercers (C): les portes del parc." loading="lazy"><figcaption>sci_fie_image02_doors.png — Referència de tercers (C): les portes del parc.</figcaption></figure>
+<figure><img src="../refs/s1/sci_fie_image03_composition.png" alt="Referència de tercers (C): composició de la pantalla." loading="lazy"><figcaption>sci_fie_image03_composition.png — Referència de tercers (C): composició de la pantalla.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Real vs inventat</h2>
+  <p class="note">Etiquetes: <span class="lbl la">A</span> vist a captura amb marca de temps · <span class="lbl la">A-</span> vist a fotograma sense marca de temps · <span class="lbl lb">B</span> material de producció o crèdit de tercers · <span class="lbl lc">C</span> recreació o material de tercers · <span class="lbl li">I</span> inferència · <span class="lbl ln">—</span> no aplicable / no construït.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Etiqueta</th><th>Nota</th></tr></thead>
+    <tbody>
+<tr><td>Carcassa Macintosh: barres, tira location/keys/LEVEL, banda groga, pestanyes, botonera, GLITCHES, SYS ICONS</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>visible a 1:53:58 i 1:54:04</td></tr>
+<tr><td>Plànol amb vuit portes i estats UNLOCKED/SECURED</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>1:53:58 i 1:54:04</td></tr>
+<tr><td>Marc SYSTEM SECURED</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>referències de tercers sense marca de temps</td></tr>
+<tr><td>Estat stopped (vehicle a 0 mph, llums apagades)</td><td class="lbl-cell"><span class="lbl ln">C/A-</span></td><td>taula d'estats i transicions del dossier; sense captura pròpia</td></tr>
+<tr><td>Geometria del plànol i posició de les portes</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>traçades a ull; el plànol de referència és orgànic i aquí és una aproximació amb polígons</td></tr>
+<tr><td>Colors i tipografies</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>edició 4K/DVD no fixada</td></tr>
+<tr><td>Durades de transició</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>la pel·lícula només fixa «portes en &lt; 6 s»; la demo usa 12 s</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és provisional i per què</h2>
+  <ul class="prov">
+<li>Colors: tots de les mostres del dossier (còpia freda de 1:53:58) o valors de treball; l'edició 4K/DVD no està fixada.</li>
+<li>Geometria del plànol: aproximació amb polígons traçada a ull, no un dibuix mesurat; el mòdul vehicle és simplificat.</li>
+<li>Durades de transició provisionals: cap durada documentada més enllà de «&lt; 6 s».</li>
+<li>No construït: les vistes Tour/Paddocks (buides al dossier), la pantalla MPW amb EXECUTE ? (buida al dossier) i l'animació S5 de Nedry (buida al dossier).</li>
+  </ul>
+</section>
+
+<footer class="ref-foot">
+  <h2>Fonts i referències</h2>
+  <ul>
+<li>Dossier: <code>memory/research/so-jurassic-park-1993.md</code> (§S1: composició, textos literals, per construir)</li>
+<li>Captures: <code>refs/s1/</code> — fotogrames 1:53:58 i 1:54:04, més referències de tercers (Fabien Sanglard, scifiinterfaces.com, archive.irixnet.org)</li>
+<li>Comparacions: <code>refs/s1/compare/</code> (abans/després per estat)</li>
+<li>Post de documentació (anglès): <a href="s1-nedryland.md">s1-nedryland.md</a></li>
+  </ul>
+  <p class="back">
+    <a href="../index.html">← Tornar a l'índex de l'arxiu</a>
+    <a href="../s1/">Versió interactiva de NEDRYLAND →</a>
+  </p>
+</footer>
+</main>
+</body>
+</html>
