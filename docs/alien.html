@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIEN MU/TH/UR 6000 — fake-os arxiu</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+</head>
+<body>
+<main class="ref">
+<nav class="crumb"><a href="../index.html">← fake-os · arxiu d'OS ficticis</a></nav>
+
+<header class="ref-head">
+  <p class="kicker">Alien (1979) · Ridley Scott</p>
+  <h1>ALIEN — MU/TH/UR 6000</h1>
+  <p class="subtitle">L&#x27;ordinador de la nau Nostromo, «Mother»</p>
+  <p class="ref-links">
+    <span class="badge verificat">Verificat</span>
+    <a class="btn" href="../alien/">Obrir la versió interactiva →</a>
+    <a class="btn ghost" href="alien.md">Post de documentació (.md, anglès)</a>
+  </p>
+</header>
+
+<section>
+  <h2>Fitxa</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Títol</th><td>MU/TH/UR 6000</td></tr>
+      <tr><th>Subtítol</th><td>L&#x27;ordinador de la nau Nostromo, «Mother»</td></tr>
+      <tr><th>Pel·lícula / sèrie</th><td>Alien (1979)</td></tr>
+      <tr><th>Any</th><td>1979</td></tr>
+      <tr><th>Direcció</th><td>Ridley Scott</td></tr>
+      <tr><th>Estat</th><td><span class="badge verificat">Verificat</span> — els verds de S1 surten de mostres del dossier (A-) i les quatre famílies de pantalles estan documentades amb 24 fotogrames; els altres tons de S2–S4 són valors de treball (I) documentats a la pàgina.</td></tr>
+      <tr><th>Paleta</th><td><span class="swatches"><span class="swatch" style="background:#78d890" title="verd fòsfor de S1 — mostra del dossier (A-)"></span><span class="swatch" style="background:#80e098" title="línies noves de S1 — mostra del dossier (A-)"></span><span class="swatch" style="background:#28a858" title="resposta de S1 — mostra del dossier (A-)"></span><span class="swatch" style="background:#000404" title="negre pur del fons"></span></span> <span class="note">mostra dels colors principals (passa el cursor per sobre per veure'n l'etiqueta)</span></td></tr>
+      <tr><th>Tipografia</th><td>«Eurostile Extended» és una inferència (buit al dossier); el substitut web triat és Michroma + Share Tech Mono (I).</td></tr>
+      <tr><th>Comportament</th><td>Quatre vistes separables amb navegació per pestanyes. Text lletra a lletra amb cursor de bloc amb halo. Teclat només a S1. L'octàgon de S4 es genera amb SVG i canvia de blau a vermell segons el comptador. Els vectors del pont (S3) es generen amb SVG. Els diàlegs de la pel·lícula no es copien: el text és propi del tribut.</td></tr>
+      <tr><th>Carpeta</th><td><code>alien/</code> · <a href="../alien/">versió interactiva</a></td></tr>
+      <tr><th>Captures</th><td><code>refs/alien/</code> (8 seleccionades) · <a href="../alien/compare/">comparacions abans/després</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és i què mostra</h2>
+  <p>MU/TH/UR 6000 és l'ordinador de bord de la nau Nostromo d'Alien (1979), conegut com a «Mother». El tribut reprodueix quatre famílies de pantalles documentades: S1 la sala de Mother, verd sobre negre, amb la seqüència de tèlex soroll → taula d'adreces («OVERMONITORING ADDRESS MATRIX») → rètol → indicador → pregunta → resposta amb barra de llum, i teclat per escriure consultes amb respostes pròpies d'1-5 línies. S2 l'arrencada de la nau amb rètol de blocs i panells que s'encenen (magenta/verd/blau). S3 el pont amb vectors blaus/cian (simulació del plotter de pel·lícula FR80), rellotge de dades, mapa de punts, detector de moviment, relleu taronja i inserció orbital. S4 l'autodestrucció amb octàgon que passa de blau a vermell i comptador.</p>
+  <h3>Com funciona la versió interactiva</h3>
+  <p>La seqüència S1 és un guió determinista: soroll → matriu d'adreces → rètol → indicador → pregunta → resposta amb barra de llum; el teclat només actua a S1 i les respostes tenen 1-5 línies pròpies del tribut. S2 encén panells de colors; S3 genera vectors SVG que simuleen el plotter de pel·lícula FR80; S4 genera l'octàgon SVG amb comptador. Els estats es salten amb els hooks <code>window.MOTHER.*</code> (de fake-os, no de la pel·lícula).</p>
+</section>
+
+<section>
+  <h2>Captures de referència</h2>
+  <p class="note">Fotogrames extrets amb ffmpeg dels clips del dossier (taula «Clips vistos»); les anotacions indiquen el clip i el minutatge quan els coneixem. Els mp4 no es committen: a <code>refs/</code> només hi queden els fotogrames extrets.</p>
+  <div class="shots">
+<figure><img src="../refs/alien/s1_boot_noise.jpg" alt="S1: soroll d&#x27;arrencada de la sala de Mother." loading="lazy"><figcaption>s1_boot_noise.jpg — S1: soroll d'arrencada de la sala de Mother.</figcaption></figure>
+<figure><img src="../refs/alien/s1_address_matrix.jpg" alt="Clip BT 1:04 (A-): «OVERMONITORING ADDRESS MATRIX», soroll + línies horitzontals." loading="lazy"><figcaption>s1_address_matrix.jpg — Clip BT 1:04 (A-): «OVERMONITORING ADDRESS MATRIX», soroll + línies horitzontals.</figcaption></figure>
+<figure><img src="../refs/alien/s1_ready_inquiry.jpg" alt="Clip UI 0:40 (A-): indicador + pregunta amb cursor de bloc." loading="lazy"><figcaption>s1_ready_inquiry.jpg — Clip UI 0:40 (A-): indicador + pregunta amb cursor de bloc.</figcaption></figure>
+<figure><img src="../refs/alien/s1_special_order.jpg" alt="S1: ordre especial a la sala de Mother." loading="lazy"><figcaption>s1_special_order.jpg — S1: ordre especial a la sala de Mother.</figcaption></figure>
+<figure><img src="../refs/alien/s2_magenta_logo.jpg" alt="Clip UI 0:02 (A-): rètol de blocs de l&#x27;arrencada." loading="lazy"><figcaption>s2_magenta_logo.jpg — Clip UI 0:02 (A-): rètol de blocs de l'arrencada.</figcaption></figure>
+<figure><img src="../refs/alien/s2_green_tables.jpg" alt="S2: panells en taules verdes de l&#x27;arrencada." loading="lazy"><figcaption>s2_green_tables.jpg — S2: panells en taules verdes de l'arrencada.</figcaption></figure>
+<figure><img src="../refs/alien/s3_orbit_insertion.jpg" alt="Clip UI 1:10 (A-): gràfic orbital del pont." loading="lazy"><figcaption>s3_orbit_insertion.jpg — Clip UI 1:10 (A-): gràfic orbital del pont.</figcaption></figure>
+<figure><img src="../refs/alien/s4_selfdestruct_count.jpg" alt="Clip UI 4:20 (A-): octàgon taronja + comptador de l&#x27;autodestrucció." loading="lazy"><figcaption>s4_selfdestruct_count.jpg — Clip UI 4:20 (A-): octàgon taronja + comptador de l'autodestrucció.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Real vs inventat</h2>
+  <p class="note">Etiquetes: <span class="lbl la">A</span> vist a captura amb marca de temps · <span class="lbl la">A-</span> vist a fotograma sense marca de temps · <span class="lbl lb">B</span> material de producció o crèdit de tercers · <span class="lbl lc">C</span> recreació o material de tercers · <span class="lbl li">I</span> inferència · <span class="lbl ln">—</span> no aplicable / no construït.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Etiqueta</th><th>Nota</th></tr></thead>
+    <tbody>
+<tr><td>Verds de S1 #78d890–#80e098 (línies noves), #28a858 (resposta), negre pur</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>mostres del dossier</td></tr>
+<tr><td>Seqüència de la sala de Mother: soroll → matriu → rètol → indicador → pregunta → resposta</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>fotogrames UI/BT del dossier</td></tr>
+<tr><td>Rètol de blocs i panells de l'arrencada (S2)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>fotogrames UI</td></tr>
+<tr><td>Vectors del pont, relleu taronja, rellotge de dades, mapa de punts (S3)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>fotogrames UI</td></tr>
+<tr><td>Octàgon i comptador de l'autodestrucció (S4)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>fotogrames UI 4:20</td></tr>
+<tr><td>Magenta, blau/cian, taronja, groc-verd i vermell de S2–S4</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>valors de treball sense mostra al dossier</td></tr>
+<tr><td>«Eurostile Extended»</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>inferència; buit al dossier</td></tr>
+<tr><td>Diàlegs de la pel·lícula</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>no es copien; el dossier només descriu la forma, no el text</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és provisional i per què</h2>
+  <ul class="prov">
+<li>Colors: els verds de S1 surten de les mostres del dossier (A-); la resta de tons (magenta, blau/cian, taronja, groc-verd, vermell del S4) són valors de treball (I) a style.css, sense mostra al dossier.</li>
+<li>Tipografia: «Eurostile Extended» és una inferència (buit al dossier); Michroma + Share Tech Mono són el substitut web triat aquí (I).</li>
+<li>Ritmes i durades provisionals: el ritme del tèlex i de les seqüències no està documentat.</li>
+<li>No construït: els diàlegs complets de Mother (el dossier només descriu la forma), la veu de MU/TH/UR i el so del sistema.</li>
+  </ul>
+</section>
+
+<footer class="ref-foot">
+  <h2>Fonts i referències</h2>
+  <ul>
+<li>Dossier: <code>memory/research/alien-1979.md</code></li>
+<li>Clips: 4 clips de la pel·lícula descarregats amb yt-dlp: <code>4ivoXZnkdyA</code> (UI), <code>2ywWFvjE-yU</code> (BT), <code>6Xr4VBgxr58</code> (RT), <code>-ToFt7_fi9Q</code> (SO1)</li>
+<li>Captures: <code>refs/alien/</code> (24 fotogrames + 2 marmosaic de l'arrencada)</li>
+<li>Comparacions: <code>alien/compare/</code> (montatges per pantalla)</li>
+<li>Post de documentació (anglès): <a href="alien.md">alien.md</a></li>
+  </ul>
+  <p class="back">
+    <a href="../index.html">← Tornar a l'índex de l'arxiu</a>
+    <a href="../alien/">Versió interactiva de MU/TH/UR 6000 →</a>
+  </p>
+</footer>
+</main>
+</body>
+</html>

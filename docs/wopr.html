@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOPR WOPR — fake-os arxiu</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+</head>
+<body>
+<main class="ref">
+<nav class="crumb"><a href="../index.html">← fake-os · arxiu d'OS ficticis</a></nav>
+
+<header class="ref-head">
+  <p class="kicker">WarGames (1983) · John Badham</p>
+  <h1>WOPR — WOPR</h1>
+  <p class="subtitle">War Operation Plan Response — l&#x27;ordinador que simula guerres nuclears</p>
+  <p class="ref-links">
+    <span class="badge provisional">Provisional</span>
+    <a class="btn" href="../wopr/">Obrir la versió interactiva →</a>
+    <a class="btn ghost" href="wopr.md">Post de documentació (.md, anglès)</a>
+  </p>
+</header>
+
+<section>
+  <h2>Fitxa</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Títol</th><td>WOPR</td></tr>
+      <tr><th>Subtítol</th><td>War Operation Plan Response — l&#x27;ordinador que simula guerres nuclears</td></tr>
+      <tr><th>Pel·lícula / sèrie</th><td>WarGames (1983)</td></tr>
+      <tr><th>Any</th><td>1983</td></tr>
+      <tr><th>Direcció</th><td>John Badham</td></tr>
+      <tr><th>Estat</th><td><span class="badge provisional">Provisional</span> — només el cian de S1 surt de mostres del dossier (A-); el verd de S2/S3, els mapes i les durades són valors de treball (I) i la font VT323 és tria de fans (C).</td></tr>
+      <tr><th>Paleta</th><td><span class="swatches"><span class="swatch" style="background:#4ff1fd" title="cian de S1 — mostra del dossier (A-)"></span><span class="swatch" style="background:#030308" title="fons de S1 — mostra del dossier (A-)"></span><span class="swatch" style="background:#35f05a" title="verd de S2/S3 — valor de treball (I)"></span><span class="swatch" style="background:#f4fbff" title="lluminositat del text"></span></span> <span class="note">mostra dels colors principals (passa el cursor per sobre per veure'n l'etiqueta)</span></td></tr>
+      <tr><th>Tipografia</th><td>VT323 — tria dels fans (C); la font real de la pel·lícula no està identificada.</td></tr>
+      <tr><th>Comportament</th><td>Tres vistes separables amb pestanyes F1-F3. Motor de teletip: text lletra a lletra amb cursor de bloc. El tres en ratlla de S3 es juga amb una IA que sempre tria NONE (com a la pel·lícula). Mapes vectorials SVG. Només teclat; colors i durades provisionals; l'escombrat horitzontal és un overlay CSS (I), no el ratllat òptic del vídeo.</td></tr>
+      <tr><th>Carpeta</th><td><code>wopr/</code> · <a href="../wopr/">versió interactiva</a></td></tr>
+      <tr><th>Captures</th><td><code>refs/wopr/</code> (7 seleccionades) · <a href="../wopr/compare/">comparacions abans/després</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és i què mostra</h2>
+  <p>WOPR (War Operation Plan Response) és el sistema d'operacions de defensa de WarGames (1983): l'ordinador militar que simula guerres nuclears i juga a les partides. David Lightman, un jove que s'hi connecta creient que és un ordinador de jocs, hi entra jugant. El tribut implementa la seqüència literal del dossier: logon amb «INDENTIFICATION NOT RECOGNIZED BY SYSTEM», help, llista de 15 jocs (inclòs <code>GLOBAL THERMONUCLEAR WAR</code>), conversa amb Joshua, tria de bàndol («WHICH SIDE DO YOU WANT?»), «AWAITING FIRST STRIKE COMMAND», la taula de kill ratios de NORAD amb la franja de temps i <code>ZERO</code>, i la paret de pantalles amb mapes vectorials (EUA en blau, URSS en vermell), tres en ratlla, estratègies <code>NONE</code> i el missatge final lletra a lletra.</p>
+  <h3>Com funciona la versió interactiva</h3>
+  <p>El motor de teletip escriu lletra a lletra amb un cursor de bloc com a la pel·lícula. Les seqüències S1 (logon, jocs, conversa, bàndol, primer atac) i S2 (comptadors de NORAD, ZERO) són guions deterministes; S3 zero→panell genera la paret amb mapes, tres en ratlla, llista d'estratègies i missatge final. Els estats es poden saltar amb els hooks <code>window.WOPR.*</code> (chrome de fake-os, no de la pel·lícula).</p>
+</section>
+
+<section>
+  <h2>Captures de referència</h2>
+  <p class="note">Fotogrames extrets amb ffmpeg dels clips del dossier (taula «Clips vistos»); les anotacions indiquen el clip i el minutatge quan els coneixem. Els mp4 no es committen: a <code>refs/</code> només hi queden els fotogrames extrets.</p>
+  <div class="shots">
+<figure><img src="../refs/wopr/lg_01_10_logon.jpg" alt="Clip LG 1:10: cursor de bloc al LOGON: (S1)." loading="lazy"><figcaption>lg_01_10_logon.jpg — Clip LG 1:10: cursor de bloc al <code>LOGON:</code> (S1).</figcaption></figure>
+<figure><img src="../refs/wopr/lg_02_10_games.jpg" alt="Clip LG 2:10: llista de jocs amb GLOBAL THERMONUCLEAR WAR." loading="lazy"><figcaption>lg_02_10_games.jpg — Clip LG 2:10: llista de jocs amb <code>GLOBAL THERMONUCLEAR WAR</code>.</figcaption></figure>
+<figure><img src="../refs/wopr/sp_05_30_first_strike.jpg" alt="Clip SP 5:30: «AWAITING FIRST STRIKE COMMAND»." loading="lazy"><figcaption>sp_05_30_first_strike.jpg — Clip SP 5:30: «AWAITING FIRST STRIKE COMMAND».</figcaption></figure>
+<figure><img src="../refs/wopr/mc4_00_32_table.png" alt="Clip MC4 0:32: taula de kill ratios de NORAD amb la franja de temps." loading="lazy"><figcaption>mc4_00_32_table.png — Clip MC4 0:32: taula de kill ratios de NORAD amb la franja de temps.</figcaption></figure>
+<figure><img src="../refs/wopr/mc7_00_40_wall.jpg" alt="Clip MC7 0:40: la paret de pantalles (S3)." loading="lazy"><figcaption>mc7_00_40_wall.jpg — Clip MC7 0:40: la paret de pantalles (S3).</figcaption></figure>
+<figure><img src="../refs/wopr/mc10_00_30_tictactoe.jpg" alt="Clip MC10 0:30: el tres en ratlla." loading="lazy"><figcaption>mc10_00_30_tictactoe.jpg — Clip MC10 0:30: el tres en ratlla.</figcaption></figure>
+<figure><img src="../refs/wopr/mc11_01_40_final.png" alt="Clip MC11 1:40: el missatge final lletra a lletra." loading="lazy"><figcaption>mc11_01_40_final.png — Clip MC11 1:40: el missatge final lletra a lletra.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Real vs inventat</h2>
+  <p class="note">Etiquetes: <span class="lbl la">A</span> vist a captura amb marca de temps · <span class="lbl la">A-</span> vist a fotograma sense marca de temps · <span class="lbl lb">B</span> material de producció o crèdit de tercers · <span class="lbl lc">C</span> recreació o material de tercers · <span class="lbl li">I</span> inferència · <span class="lbl ln">—</span> no aplicable / no construït.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Etiqueta</th><th>Nota</th></tr></thead>
+    <tbody>
+<tr><td>Seqüència literal del logon (identificació, help, jocs, Joshua, bàndol, primer atac)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>fotogrames dels clips lg/sp del dossier</td></tr>
+<tr><td>Cian de S1 #4ff1fd–#67fafd sobre #030308–#061423</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>mostres del dossier</td></tr>
+<tr><td>Taula de kill ratios i franja de temps de NORAD</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip MC4</td></tr>
+<tr><td>Mapes vectorials EUA (blau) / URSS (vermell), tres en ratlla, estratègies NONE, missatge final</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clips MC7/MC10/MC11</td></tr>
+<tr><td>Verd de S2/S3, colors dels mapes, taronja dels marcadors</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>valors de treball, sense mostra al dossier</td></tr>
+<tr><td>Font VT323</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>tria dels fans; la font real no està identificada</td></tr>
+<tr><td>Escombrat horitzontal</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>overlay CSS, no el ratllat òptic del vídeo</td></tr>
+<tr><td>Veu de Joshua</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>no verificada; no implementada</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és provisional i per què</h2>
+  <ul class="prov">
+<li>Colors: només el cian de S1 surt de mostres del dossier; el verd de S2/S3, el blau/vermell/verd dels mapes, el taronja dels marcadors i el blanc-blavosa de S3 són valors de treball (I).</li>
+<li>Tipografia: VT323 és la tria dels fans (C); la font real de la pel·lícula no està identificada.</li>
+<li>Durades provisionals: el ritme del teletip i dels comptadors no està documentat.</li>
+<li>L'escombrat horitzontal és un overlay CSS (I), no el ratllat òptic del vídeo.</li>
+<li>No construït: S4 (WOPR/LED) i S5 (fora de l'abast del dossier), la veu de Joshua (no verificada) i el so del tèlex.</li>
+  </ul>
+</section>
+
+<footer class="ref-foot">
+  <h2>Fonts i referències</h2>
+  <ul>
+<li>Dossier: <code>memory/research/wargames-1983.md</code></li>
+<li>Clips: MGM <code>YIh41wZEd5c</code>, <code>O1HuoYIsfhI</code>; Movieclips <code>bh2ShAQ4lw0</code>, <code>9RRGvAB4HF8</code>, <code>F7qOV8xonfY</code>, <code>MpmGXeAtWUw</code>; extracte 4K de fans <code>Lmr9iaFr694</code> (coincideix amb el clip oficial de MGM)</li>
+<li>Captures: <code>refs/wopr/</code> (16 fotogrames)</li>
+<li>Comparacions: <code>wopr/compare/</code> (montatges per pantalla)</li>
+<li>Post de documentació (anglès): <a href="wopr.md">wopr.md</a></li>
+  </ul>
+  <p class="back">
+    <a href="../index.html">← Tornar a l'índex de l'arxiu</a>
+    <a href="../wopr/">Versió interactiva de WOPR →</a>
+  </p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 Terminal SGI / IRIX — fake-os arxiu</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+</head>
+<body>
+<main class="ref">
+<nav class="crumb"><a href="../index.html">← fake-os · arxiu d'OS ficticis</a></nav>
+
+<header class="ref-head">
+  <p class="kicker">Jurassic Park (1993) · Steven Spielberg</p>
+  <h1>S2 — Terminal SGI / IRIX</h1>
+  <p class="subtitle">L&#x27;escriptori IRIX 4 (4Dwm) del terminal de Nedry</p>
+  <p class="ref-links">
+    <span class="badge provisional">Provisional</span>
+    <a class="btn" href="../s2/">Obrir la versió interactiva →</a>
+    <a class="btn ghost" href="s2-sgi-terminal.md">Post de documentació (.md, anglès)</a>
+  </p>
+</header>
+
+<section>
+  <h2>Fitxa</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Títol</th><td>Terminal SGI / IRIX</td></tr>
+      <tr><th>Subtítol</th><td>L&#x27;escriptori IRIX 4 (4Dwm) del terminal de Nedry</td></tr>
+      <tr><th>Pel·lícula / sèrie</th><td>Jurassic Park (1993)</td></tr>
+      <tr><th>Any</th><td>1993</td></tr>
+      <tr><th>Direcció</th><td>Steven Spielberg</td></tr>
+      <tr><th>Estat</th><td><span class="badge provisional">Provisional</span> — el desktop 4Dwm i les ordres vistes tenen captures amb marca de temps (A), però el to del terminal no està fixat (#082a84 és valor de treball), la font és una inferència (I) i la seqüència de la «magic word» és font C (recreació de fans).</td></tr>
+      <tr><th>Paleta</th><td><span class="swatches"><span class="swatch" style="background:#d8d8d8" title="trama del fons 4Dwm (aproximació de les captures)"></span><span class="swatch" style="background:#082a84" title="terminal — valor de treball, to no fixat (I)"></span><span class="swatch" style="background:#1a4fd6" title="detalls del terminal"></span><span class="swatch" style="background:#d23b2e" title="punter de fletxa vermella (A)"></span></span> <span class="note">mostra dels colors principals (passa el cursor per sobre per veure'n l'etiqueta)</span></td></tr>
+      <tr><th>Tipografia</th><td>Courier New al terminal — inferència (I): les captures mostren una monoespaiada amb serifs de trapa, no és una font confirmada. gr_osview i títols de finestra en serif cursiva (Georgia).</td></tr>
+      <tr><th>Comportament</th><td>Pantalla fixa 1280×1024 (5:4) escalada com a monitor, finestres 4Dwm amb marc bisellat, gr_osview vertical amb llegendes user/sys/intr/idle i terminal blau amb cursor de bloc verd adjacent al text. Respon <code>access secu…</code>, <code>status network</code> i <code>ping &lt;host&gt;</code>; més <code>help</code>, <code>clear</code>, <code>history</code>, <code>echo</code>, <code>exit</code> i <code>research</code> (comoditats locals de fake-os). Historial ↑/↓, Tab, <code>Ctrl+L</code>/<code>Ctrl+C</code>. CRT subtil amb scanlines i vinyeta.</td></tr>
+      <tr><th>Carpeta</th><td><code>s2/</code> · <a href="../s2/">versió interactiva</a></td></tr>
+      <tr><th>Captures</th><td><code>refs/s2/</code> (5 seleccionades) · <a href="../refs/s2/compare/">comparacions abans/després</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és i què mostra</h2>
+  <p>L'ordinador de Dennis Nedry a Jurassic Park (1993): un terminal SGI amb IRIX 4 i l'escriptori 4Dwm. A la pel·lícula es veu l'escriptori amb fons gris-blavós motejat, icones SGI a dalt a l'esquerra, el monitor de CPU gr_osview vertical a l'esquerra i un terminal blau. Els fets documentats amb captures: <code>status network</code> a 0:40:49 (A) amb quatre pings 192.117.* i «Network Status Okay.», i <code>access secu…</code> sent escrita a 0:59:48 (A; el still hwd_jpark13l.jpg mostra «access secu»). La capçalera «System Security Interface», l'ordre <code>access</code> i els missatges de la magic word són invenció per a la pel·lícula, no IRIX.</p>
+  <h3>Com funciona la versió interactiva</h3>
+  <p>El terminal és un <code>div</code> amb <code>contenteditable</code> gestionat per JavaScript: <code>processCommand()</code> retorna les respostes, l'autocompletat Tab usa una llista de candidats predefinida i l'historial es navega amb les fletxes. gr_osview es genera amb divs i CSS per simular les barres de CPU. La pantalla es fixa a 1280×1024 i s'escala amb JS; res d'UI modern fora de la pantalla.</p>
+</section>
+
+<section>
+  <h2>Captures de referència</h2>
+  <p class="note">Fotogrames extrets amb ffmpeg dels clips del dossier (taula «Clips vistos»); les anotacions indiquen el clip i el minutatge quan els coneixem. Els mp4 no es committen: a <code>refs/</code> només hi queden els fotogrames extrets.</p>
+  <div class="shots">
+<figure><img src="../refs/s2/00_40_49_ping.webp" alt="Pel·lícula 0:40:49 (A): status network amb quatre pings 192.117.* i «Network Status Okay.»." loading="lazy"><figcaption>00_40_49_ping.webp — Pel·lícula 0:40:49 (A): <code>status network</code> amb quatre pings 192.117.* i «Network Status Okay.».</figcaption></figure>
+<figure><img src="../refs/s2/00_59_48_gr_osview.webp" alt="Pel·lícula 0:59:48 (A): gr_osview vertical a l&#x27;esquerra i acc a mig escriure al terminal." loading="lazy"><figcaption>00_59_48_gr_osview.webp — Pel·lícula 0:59:48 (A): gr_osview vertical a l'esquerra i <code>acc</code> a mig escriure al terminal.</figcaption></figure>
+<figure><img src="../refs/s2/hwd_jpark13l.jpg" alt="Still de tercers (C) amb «access secu» escrit al terminal." loading="lazy"><figcaption>hwd_jpark13l.jpg — Still de tercers (C) amb «access secu» escrit al terminal.</figcaption></figure>
+<figure><img src="../refs/s2/00_43_24_Motorola_Envoy_2.webp" alt="Pel·lícula 0:43:24 (A-): pla ample amb la finestra d&#x27;escacs 3D, no construïda al tribut." loading="lazy"><figcaption>00_43_24_Motorola_Envoy_2.webp — Pel·lícula 0:43:24 (A-): pla ample amb la finestra d'escacs 3D, no construïda al tribut.</figcaption></figure>
+<figure><img src="../refs/s2/Jurassic_Park_3D_browsing_0100.png" alt="Referència de tercers: escriptori amb navegació 3D." loading="lazy"><figcaption>Jurassic_Park_3D_browsing_0100.png — Referència de tercers: escriptori amb navegació 3D.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Real vs inventat</h2>
+  <p class="note">Etiquetes: <span class="lbl la">A</span> vist a captura amb marca de temps · <span class="lbl la">A-</span> vist a fotograma sense marca de temps · <span class="lbl lb">B</span> material de producció o crèdit de tercers · <span class="lbl lc">C</span> recreació o material de tercers · <span class="lbl li">I</span> inferència · <span class="lbl ln">—</span> no aplicable / no construït.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Etiqueta</th><th>Nota</th></tr></thead>
+    <tbody>
+<tr><td>Escriptori 4Dwm: fons gris motejat, icones, gr_osview vertical</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>visible a les captures del dossier sense marca de temps</td></tr>
+<tr><td><code>status network</code> + pings 192.117.*</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>vist a 0:40:49; les xifres exactes són A-/I (dubtoses)</td></tr>
+<tr><td><code>access secu…</code> al terminal</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>0:59:48 (a mig escriure) i still hwd_jpark13l.jpg</td></tr>
+<tr><td>Capçalera «System Security Interface» i seqüència de la magic word</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>invenció per a la pel·lícula / recreació de fans; no és IRIX</td></tr>
+<tr><td>Ordres help, clear, history, echo, exit, research</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>comoditats locals de fake-os, no documentades a la pel·lícula</td></tr>
+<tr><td>To del terminal #082a84</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>valor de treball, no definitiu (Sanglard suggereix #031640)</td></tr>
+<tr><td>Font Courier del terminal</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>inferència a partir de les captures</td></tr>
+<tr><td>Finestra d'escacs 3D del pla ample</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>vista a 0:43:24; no construïda</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Què és provisional i per què</h2>
+  <ul class="prov">
+<li>To del terminal: #082a84 és un valor de treball; el dossier no el fixa (Sanglard suggereix #031640).</li>
+<li>Font: Courier és una inferència (I), no una font confirmada.</li>
+<li>Seqüència de la «magic word»: font C (recreació de fans de jurassicsystems.com), provisional; les recreacions de fans no s'han copiat com si fossin documentades.</li>
+<li>Xifres dels pings 192.117.*: A-/I, dubtoses.</li>
+<li>No construït: la seqüència completa de la magic word, la finestra d'escacs 3D del pla ample (0:43:24) i el so del terminal.</li>
+  </ul>
+</section>
+
+<footer class="ref-foot">
+  <h2>Fonts i referències</h2>
+  <ul>
+<li>Dossier: <code>memory/research/so-jurassic-park-1993.md</code> (§S2: terminal)</li>
+<li>Captures: <code>refs/s2/</code> — fotogrames 0:40:49, 0:43:24 i 0:59:48, més stills de tercers</li>
+<li>Comparacions: <code>s2/compare/</code> (abans/després i montatges)</li>
+<li>Post de documentació (anglès): <a href="s2-sgi-terminal.md">s2-sgi-terminal.md</a></li>
+  </ul>
+  <p class="back">
+    <a href="../index.html">← Tornar a l'índex de l'arxiu</a>
+    <a href="../s2/">Versió interactiva de Terminal SGI / IRIX →</a>
+  </p>
+</footer>
+</main>
+</body>
+</html>
