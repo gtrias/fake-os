@@ -20,10 +20,33 @@ HTML/CSS/JS estàtic, servit tal qual.
 | ONA | Homenatge a Her (2013) | `her/` — disponible |
 | VIDRE | Homenatge a Minority Report (2002) | `minority-report/` — disponible |
 
+## Arxiu / enciclopèdia
+
+L'arrel del repo és un arxiu de referència d'aquests sistemes, no només
+una pàgina de col·lecció:
+
+- `index.html` — índex amb cerca (nom, pel·lícula, any, director) i
+  filtres (pel·lícula, any, estat verificat/provisional); targetes amb
+  nom, pel·lícula, any, paleta, estat i enllaços.
+- `docs/<name>.html` — pàgina de referència per sistema: fitxa completa
+  (títol, subtítol, any, direcció, estat, paleta, tipografia,
+  comportament), captures de referència anotades, taula real vs
+  inventat amb etiquetes A/A-/B/C/I, què és provisional i per què,
+  enllaç a la versió interactiva i fonts.
+- `encyclopedia.css` — full compartit de l'índex i les pàgines de
+  referència.
+
+Tot estàtic i client-side only: cap build step, cap backend.
+
 ## Estructura
 
 ```
-index.html      Pàgina de col·lecció (entrades S2, S1, WOPR, ALIEN, TRON, ESPER, GIBSON, MATRIX, LYRA, ONA i VIDRE)
+index.html      Arxiu: índex amb cerca i filtres (pel·lícula, any, estat)
+                + targetes per sistema (nom, pel·lícula, any, paleta,
+                estat, enllaços)
+encyclopedia.css Full compartit de l'índex i les pàgines de referència
+docs/           Pàgines de referència per sistema (<name>.html) i posts
+                de documentació (.md, anglès)
 s2/
   index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
   style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
