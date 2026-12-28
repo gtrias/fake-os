@@ -1,50 +1,50 @@
-/* MU/TH/UR 6000 «Mother» — Alien (1979). Colors i tipografia com a variables
-   CSS. Tot marca (I) o sense mostra al dossier és PROVISIONAL:
-   - S1: verd fòsfor mostres del dossier (A-): línies noves #78d890–#80e098,
-     resposta #28a858, fons negre pur #000000–#000404. Halo verd i cursor
-     gairebé blanc-groguenc (A-); els valors exactes de l'hala són (I).
-   - S2: fons magenta/vermell (A-), taules verdes i blaves (A-); tons
-     exactes sense mostra (I). El text del rètol de blocs no és llegible
-     (A-/C): blocs de contorn decoratius.
-   - S3: vectors blaus i cian, planeta de filferro vermell i blau, relleu
-     taronja, mapa groc-verd (A-); tons exactes (I).
-   - S4: blau/cian aturat, vermell/taronja comptant (A-); tons (I).
-   - Tipografia: «Eurostile Extended» és una INFERÈNCIA (dossier: no hi ha
-     font de producció que la confirmi); Michroma és el substitut web triat
-     aquí (I), Share Tech Mono per a denses. */
+/* MU/TH/UR 6000 «Mother» — Alien (1979). Colours and typography as CSS
+   variables. Everything marked (I) or without a dossier sample is PROVISIONAL:
+   - S1: phosphor green from dossier samples (A-): fresh lines #78d890–#80e098,
+     answer #28a858, pure black background #000000–#000404. Green halo and
+     almost white-yellowish cursor (A-); the exact halo values are (I).
+   - S2: magenta/red background (A-), green and blue tables (A-); exact
+     tones without sample (I). The block-sign text is not legible
+     (A-/C): decorative outline blocks.
+   - S3: blue and cyan vectors, red and blue wire planet, orange
+     relief, yellow-green map (A-); exact tones (I).
+   - S4: blue/cyan stopped, red/orange counting (A-); tones (I).
+   - Typography: «Eurostile Extended» is an INFERENCE (dossier: no
+     production font confirms it); Michroma is the web substitute chosen
+     here (I), Share Tech Mono for the dense ones. */
 
 :root {
-  /* S1 — sala de Mother */
+  /* S1 — Mother room */
   --s1-bg: #000000;
   --s1-bg2: #000404;
-  --s1-line: #7cd892;        /* línies noves: #78d890–#80e098 (A-) */
+  --s1-line: #7cd892;        /* fresh lines: #78d890–#80e098 (A-) */
   --s1-line-hi: #80e098;
-  --s1-resp: #28a858;        /* resposta de Mother (A-) */
+  --s1-resp: #28a858;        /* Mother answer (A-) */
   --s1-halo: rgba(60, 220, 110, .55);
-  --s1-cursor: #f2f0c8;      /* gairebé blanc-groguenc (A-), valor (I) */
+  --s1-cursor: #f2f0c8;      /* almost white-yellowish (A-), value (I) */
 
-  /* S2 — arrencada de la nau */
-  --s2-magenta: #b01030;     /* fons magenta/vermell (A-), valor (I) */
-  --s2-green: #35d868;       /* taules verdes (A-), valor (I) */
-  --s2-blue: #3f78e8;        /* pantalles blaves (A-), valor (I) */
-  --s2-refl-r: #ff3040;      /* reflex vermell del casc (A-), valor (I) */
-  --s2-refl-b: #3868ff;      /* reflex blau del casc (A-), valor (I) */
+  /* S2 — ship boot */
+  --s2-magenta: #b01030;     /* magenta/red background (A-), value (I) */
+  --s2-green: #35d868;       /* green tables (A-), value (I) */
+  --s2-blue: #3f78e8;        /* blue screens (A-), value (I) */
+  --s2-refl-r: #ff3040;      /* helmet red reflection (A-), value (I) */
+  --s2-refl-b: #3868ff;      /* helmet blue reflection (A-), value (I) */
 
-  /* S3 — pont */
-  --s3-blue: #3f8cff;        /* vectors blaus (A-), valor (I) */
-  --s3-cyan: #48e0e8;        /* vectors cian (A-), valor (I) */
-  --s3-red: #e84840;         /* filferro vermell del planeta (A-) */
-  --s3-orange: #ff8830;      /* relleu taronja (A-), valor (I) */
-  --s3-yellowgreen: #b8d830; /* mapa de punts (A-), valor (I) */
+  /* S3 — bridge */
+  --s3-blue: #3f8cff;        /* blue vectors (A-), value (I) */
+  --s3-cyan: #48e0e8;        /* cyan vectors (A-), value (I) */
+  --s3-red: #e84840;         /* planet red wire (A-) */
+  --s3-orange: #ff8830;      /* orange relief (A-), value (I) */
+  --s3-yellowgreen: #b8d830; /* dot map (A-), value (I) */
 
-  /* S4 — autodestrucció */
-  --s4-stopped: #48c8e8;     /* blau/cian aturat (A-), valor (I) */
-  --s4-count: #ff5020;       /* vermell/taronja comptant (A-), valor (I) */
+  /* S4 — self-destruction */
+  --s4-stopped: #48c8e8;     /* blue/cyan stopped (A-), value (I) */
+  --s4-count: #ff5020;       /* red/orange counting (A-), value (I) */
 
-  /* Tipografia i ritme (provisionals) */
+  /* Typography and rhythm (provisional) */
   --wide: "Michroma", "Eurostile", ui-sans-serif, system-ui, sans-serif;
   --mono: "Share Tech Mono", ui-monospace, monospace;
-  --type-ms: 75;             /* ~13 lletres/s: 10-15 l/s del dossier (I) */
+  --type-ms: 75;             /* ~13 letters/s: dossier 10-15 l/s (I) */
   --pad: 6%;
 }
 
@@ -57,7 +57,7 @@ body {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---- chrome de navegació (no és UI de la pel·lícula) ---- */
+/* ---- navigation chrome (not film UI) ---- */
 .views {
   display: flex;
   align-items: center;
@@ -80,14 +80,14 @@ body {
 }
 .tab[aria-selected="true"] { color: #7cd892; border-color: #2b6d48; background: #0e1f16; }
 
-/* ---- stage: una pantalla per vista ---- */
+/* ---- stage: one screen per view ---- */
 .stage { position: relative; height: calc(100vh - 45px); background: #000; }
 .view { position: absolute; inset: 0; }
 .view[hidden] { display: none; }
-/* El ratolí no surt a la pel·lícula dins de cap pantalla: el amaguem. */
+/* The mouse does not appear in the film inside any screen: we hide it. */
 .crt { cursor: none; }
 
-/* ================= S1. Sala de Mother ================= */
+/* ================= S1. Mother room ================= */
 .s1 {
   position: relative;
   height: 100%;
@@ -109,7 +109,7 @@ body {
 .s1 .ln.sent { border-bottom: 2px solid currentColor; display: table; padding-bottom: .08em; }
 .s1 .gap { height: 1.4em; }
 
-/* soroll d'arrencada: fragments verds desordenats */
+/* boot noise: disordered green fragments */
 .s1-noise {
   position: absolute; inset: 0;
   font-family: var(--mono);
@@ -121,7 +121,7 @@ body {
   padding: 4% 6%;
 }
 
-/* taula d'adreces */
+/* address table */
 .s1-matrix { position: absolute; inset: 0; padding: 8% 14%; }
 .s1-matrix-title {
   text-align: center;
@@ -147,7 +147,7 @@ body {
   transition: top .18s linear;
 }
 
-/* rètol petit a l'esquerra i a baix */
+/* small sign at the left and bottom */
 .s1-tag {
   position: absolute; left: var(--pad); bottom: 8%;
   font-size: .8em;
@@ -155,7 +155,7 @@ body {
   text-shadow: 0 0 10px var(--s1-halo);
 }
 
-/* consola: indicador + log + línia d'entrada */
+/* console: indicator + log + input line */
 .s1-console { position: relative; height: 100%; display: flex; flex-direction: column; }
 .s1-indicator {
   border-bottom: 2px solid var(--s1-line);
@@ -166,11 +166,11 @@ body {
   min-height: 1.9em;
 }
 .s1-log { flex: 1; overflow: hidden; }
-/* línies en blanc entre blocs: indicador, pregunta i resposta (A-) */
+/* blank lines between blocks: indicator, question and answer (A-) */
 .s1 .ln.sent + .ln.resp { margin-top: 1.2em; }
 .s1-inputrow { min-height: 1.9em; white-space: pre-wrap; }
 
-/* cursor de bloc gairebé blanc-groguenc amb halo verd molt marcat (A-) */
+/* almost white-yellowish block cursor with a strong green halo (A-) */
 .cursor {
   display: inline-block;
   width: .62em; height: 1.05em;
@@ -181,7 +181,7 @@ body {
 }
 @keyframes blink { 50% { opacity: .25; } }
 
-/* barra de llum horitzontal que escombra la línia de resposta (A-) */
+/* horizontal light bar sweeping the answer line (A-) */
 .s1-sweep {
   position: absolute; left: 0; height: 3px;
   width: 100%;
@@ -191,7 +191,7 @@ body {
 @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .s1-sweep.run { animation: sweep .5s linear 1; }
 
-/* ================= S2. Arrencada de la nau ================= */
+/* ================= S2. Ship boot ================= */
 .s2 {
   height: 100%;
   display: grid;
@@ -206,7 +206,7 @@ body {
   border-radius: 18px / 22px;
   overflow: hidden;
   border: 6px solid #14161c;
-  opacity: 0;                      /* s'encenen soles (A-) */
+  opacity: 0;                      /* they light up alone (A-) */
   transition: opacity .4s;
 }
 .s2-panel.on { opacity: 1; }
@@ -218,11 +218,11 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 34px);
   gap: 10px;
-  transform: rotate(-4deg);        /* rètol inclinat (I) */
+  transform: rotate(-4deg);        /* tilted sign (I) */
 }
 .s2-blocks span {
   width: 34px; height: 44px;
-  border: 3px solid rgba(255, 230, 235, .85);   /* lletres de blocs de contorn */
+  border: 3px solid rgba(255, 230, 235, .85);   /* outline block letters */
   border-radius: 3px;
 }
 .s2-blocks span:nth-child(3n) { border-width: 3px 7px 3px 3px; }
@@ -233,7 +233,7 @@ body {
 .s2-cols .col { font-family: var(--mono); color: var(--s2-blue); font-size: 12px; line-height: 1.5; writing-mode: vertical-rl; }
 .s2-binmatrix { font-family: var(--mono); color: var(--s2-blue); font-size: 13px; line-height: 1.45; padding: 10px 14px; letter-spacing: .2em; }
 
-/* cascos penjats amb reflex vermell/blau (decoratiu, A-) */
+/* hanging helmets with red/blue reflection (decorative, A-) */
 .s2-helmets { grid-column: 1 / 4; display: flex; gap: 8vw; justify-content: center; padding: 4px 0 10px; }
 .s2-helmet {
   width: 130px; height: 110px;
@@ -243,7 +243,7 @@ body {
   overflow: hidden;
   box-shadow: inset 0 -8px 18px #000;
 }
-.s2-helmet::before {  /* visera */
+.s2-helmet::before {  /* visor */
   content: "";
   position: absolute; inset: 14px 12px 30px;
   border-radius: 40px 40px 26px 26px;
@@ -255,12 +255,12 @@ body {
   font-size: 11px;
   filter: blur(1px);
   opacity: .8;
-  transform: scaleX(-1);            /* reflex: text mirat (I) */
+  transform: scaleX(-1);            /* reflection: mirrored text (I) */
 }
 .s2-helmet .r { color: var(--s2-refl-r); left: 22px; top: 34px; }
 .s2-helmet .b { color: var(--s2-refl-b); left: 58px; top: 58px; }
 
-/* ================= S3. Pantalles del pont ================= */
+/* ================= S3. Bridge screens ================= */
 .s3 {
   height: 100%;
   display: grid;
@@ -307,7 +307,7 @@ body {
 .s3-motion .blip { animation: drift 7s ease-in-out infinite; }
 .s3-motion .blip.slow { animation-duration: 11s; }
 
-/* ================= S4. Autodestrucció ================= */
+/* ================= S4. Self-destruction ================= */
 .s4 {
   height: 100%;
   display: grid;
@@ -336,7 +336,7 @@ body {
   filter: drop-shadow(0 0 10px var(--s4-c));
 }
 
-/* moviment reduït: captures deterministes i respecte per l'usuari */
+/* reduced motion: deterministic captures and respect for the user */
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
   .s3-orbit .spin, .s3-motion .blip { animation: none; }

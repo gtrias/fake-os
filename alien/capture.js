@@ -1,9 +1,9 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo: viewport 1280x960, deviceScaleFactor 1.25 →
-   PNG 1600x1200, prefers-reduced-motion per congelar animacions
-   provisionals; els estats es salten amb els hooks window.MOTHER.*.
-   Ús: node capture.js <out.png> <estat>   (estats: s1-boot, s1-answer,
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern: viewport 1280x960, deviceScaleFactor 1.25 →
+   PNG 1600x1200, prefers-reduced-motion to freeze the provisional
+   animations; the states are skipped with the window.MOTHER.* hooks.
+   Usage: node capture.js <out.png> <state>   (states: s1-boot, s1-answer,
    s2, s3, s4-stopped, s4-counting, collection) */
 
 const { spawn } = require("node:child_process");
@@ -28,17 +28,17 @@ const chrome = spawn("google-chrome-stable", [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  /* espera el endpoint CDP */
+  /* wait for the CDP endpoint */
   let page = null;
   for (let i = 0; i < 60; i++) {
     try {
       const res = await fetch(`http://127.0.0.1:${PORT}/json`);
       page = (await res.json()).find((t) => t.type === "page");
       if (page) break;
-    } catch { /* no llest encara */ }
+    } catch { /* not ready yet */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -60,7 +60,7 @@ async function main() {
 
   const url = "http://127.0.0.1:8731/" + (state === "collection" ? "" : "alien/");
   await send("Page.navigate", { url });
-  await sleep(1200); /* càrrega + fonts */
+  await sleep(1200); /* load + fonts */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true });
@@ -68,11 +68,11 @@ async function main() {
   };
 
   if (state === "s1-boot") {
-    /* deixa córrer la seqüència fins a la matriu (segons provisionals) */
-    await sleep(600); /* total ~1.8 s des de la càrrega: mig de la matriu */
+    /* let the sequence run to the matrix (provisional seconds) */
+    await sleep(600); /* total ~1.8 s from load: middle of the matrix */
   } else if (state === "s1-answer") {
-    await evalJs("window.MOTHER.skipBoot(); window.MOTHER.ask('AVALUACIO DE CURS')");
-    await sleep(5500); /* resposta acabada de tipar, abans del reset (A-) */
+    await evalJs("window.MOTHER.skipBoot(); window.MOTHER.ask('EVALUATE COURSE')");
+    await sleep(5500); /* answer just typed, before the reset (A-) */
   } else if (state === "s2") {
     await evalJs("window.MOTHER.setView('s2')");
     await sleep(2600);

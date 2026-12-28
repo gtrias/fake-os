@@ -1,49 +1,49 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MU/TH/UR 6000 «Mother» — Alien (1979) · fake-os</title>
-<!-- Tipografia: «Eurostile Extended» és una INFERÈNCIA del dossier (no hi ha
-     cap font de producció que la confirmi). Michroma és el substitut web:
-     amples i quadrats, els més semblants lliurement disponibles. Reserva
-     monoespaiada si hi ha xarxa no. Tot marcat provisional a style.css. -->
+<!-- Typography: «Eurostile Extended» is an INFERENCE from the dossier (no
+     production font confirms it). Michroma is the web substitute:
+     wide and square, the closest freely available. Monospace
+     fallback if there is no network. Everything marked provisional in style.css. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-s1">
-  <!-- Barra de navegació: chrome de fake-os, NO és UI de la pel·lícula.
-       Dins de les pantalles el ratolí no fa res (el dossier no n'esmenta
-       cap ús). Les pestanyes són navegació de la col·lecció i també
-       s'obren amb F1/F2/F3/F4. -->
-  <nav class="views" aria-label="Pantalles de Mother">
-    <a class="back" href="../">← col·lecció</a>
+  <!-- Navigation bar: fake-os chrome, NOT film UI.
+       Inside the screens the mouse does nothing (the dossier does not
+       mention any use). The tabs are collection navigation and also
+       open with F1/F2/F3/F4. -->
+  <nav class="views" aria-label="Mother screens">
+    <a class="back" href="../">← collection</a>
     <span class="sys">MU/TH/UR 6000 — Alien (1979)</span>
-    <span class="tabs" role="tablist" aria-label="Pantalles">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · sala de Mother</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · arrencada de la nau</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · pont</button>
-      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · autodestrucció</button>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 · Mother room</button>
+      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 · ship boot</button>
+      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 · bridge</button>
+      <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 · self-destruction</button>
     </span>
   </nav>
 
   <main class="stage" id="stage">
-    <!-- ============ S1. Sala de Mother (INTERFACE 2037) ============ -->
-    <section class="view" id="view-s1" aria-label="S1 — sala de Mother">
+    <!-- ============ S1. Mother room (INTERFACE 2037) ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — Mother room">
       <div class="s1 crt" id="s1Screen">
-        <!-- soroll d'arrencada: fragments verds desordenats (A-) -->
+        <!-- boot noise: disordered green fragments (A-) -->
         <div class="s1-noise" id="s1Noise" aria-hidden="true"></div>
-        <!-- taula d'adreces amb línia blanca que la recorre (A-) -->
+        <!-- address table with a white line scanning it (A-) -->
         <div class="s1-matrix" id="s1Matrix" hidden>
           <div class="s1-matrix-title">OVERMONITORING ADDRESS MATRIX</div>
           <div class="s1-matrix-cols" id="s1MatrixCols"></div>
           <div class="s1-matrix-scan" id="s1MatrixScan"></div>
         </div>
-        <!-- rètol petit, a l'esquerra i a baix (A-) -->
+        <!-- small sign, at the left and bottom (A-) -->
         <div class="s1-tag" id="s1Tag" hidden>INTERFACE 2037</div>
-        <!-- consola: indicador, pregunta i resposta -->
+        <!-- console: indicator, question and answer -->
         <div class="s1-console" id="s1Console" hidden>
           <div class="s1-indicator" id="s1Indicator"></div>
           <div class="s1-log" id="s1Log"></div>
@@ -55,12 +55,12 @@
       </div>
     </section>
 
-    <!-- ============ S2. Arrencada de la nau ============ -->
-    <section class="view" id="view-s2" aria-label="S2 — arrencada de la nau" hidden>
+    <!-- ============ S2. Ship boot ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — ship boot" hidden>
       <div class="s2 crt">
         <div class="s2-panel s2-magenta" id="s2Magenta">
-          <!-- rètol de lletres de blocs de contorn; el text NO és llegible
-               (A-/C): es dibuixa com a blocs de contorn, provisional -->
+          <!-- sign of outline block letters; the text is NOT legible
+               (A-/C): drawn as outline blocks, provisional -->
           <div class="s2-blocks" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span>
@@ -77,7 +77,7 @@
         <div class="s2-panel s2-blue s2-bin" id="s2Bin">
           <div class="s2-binmatrix" id="s2BinMatrix"></div>
         </div>
-        <!-- reflex de text vermell i blau als cascos penjats (decoratiu, A-) -->
+        <!-- red and blue text reflection on the hanging helmets (decorative, A-) -->
         <div class="s2-helmets" aria-hidden="true">
           <div class="s2-helmet"><span class="r">REFLECT</span><span class="b">SCAN</span></div>
           <div class="s2-helmet"><span class="r">STANDBY</span><span class="b">2037</span></div>
@@ -85,17 +85,17 @@
       </div>
     </section>
 
-    <!-- ============ S3. Pantalles del pont ============ -->
-    <section class="view" id="view-s3" aria-label="S3 — pantalles del pont" hidden>
+    <!-- ============ S3. Bridge screens ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — bridge screens" hidden>
       <div class="s3 crt">
         <div class="s3-panel s3-orbit">
-          <svg id="s3Orbit" viewBox="0 0 400 300" role="img" aria-label="Gràfic orbital: retícula blava, planeta de filferro i quadrats que giren">
-            <!-- retícula -->
+          <svg id="s3Orbit" viewBox="0 0 400 300" role="img" aria-label="Orbit graph: blue grid, wire planet and spinning squares">
+            <!-- grid -->
             <g class="grid">
               <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"></path>
               <path d="M80 0 V300 M160 0 V300 M240 0 V300 M320 0 V300"></path>
             </g>
-            <!-- planeta de filferro vermell i blau -->
+            <!-- red and blue wire planet -->
             <g class="planet">
               <ellipse class="wire r" cx="200" cy="150" rx="90" ry="90"></ellipse>
               <ellipse class="wire r" cx="200" cy="150" rx="90" ry="34"></ellipse>
@@ -103,12 +103,12 @@
               <ellipse class="wire b" cx="200" cy="150" rx="90" ry="62"></ellipse>
               <ellipse class="wire b" cx="200" cy="150" rx="62" ry="90"></ellipse>
             </g>
-            <!-- òrbita i nau -->
+            <!-- orbit and ship -->
             <g class="orbitpath">
               <ellipse class="wire c" cx="200" cy="150" rx="160" ry="58" transform="rotate(-18 200 150)"></ellipse>
               <rect class="ship" x="348" y="106" width="10" height="10" transform="rotate(-18 353 111)"></rect>
             </g>
-            <!-- quadrats que giren en perspectiva -->
+            <!-- squares spinning in perspective -->
             <g class="spin">
               <rect x="185" y="135" width="30" height="30"></rect>
               <rect x="178" y="128" width="44" height="44"></rect>
@@ -121,18 +121,18 @@
           <div class="s3-dcols" id="s3Dcols"></div>
         </div>
         <div class="s3-panel s3-relief">
-          <svg id="s3Relief" viewBox="0 0 400 160" role="img" aria-label="Relleu de línies taronges amb pics, mapa de terreny">
+          <svg id="s3Relief" viewBox="0 0 400 160" role="img" aria-label="Orange line relief with peaks, terrain map">
             <polyline class="ridge" id="s3Ridge1" points=""></polyline>
             <polyline class="ridge far" id="s3Ridge2" points=""></polyline>
           </svg>
         </div>
         <div class="s3-panel s3-map">
-          <svg id="s3Map" viewBox="0 0 400 200" role="img" aria-label="Mapa de punts groc-verd">
+          <svg id="s3Map" viewBox="0 0 400 200" role="img" aria-label="Yellow-green dot map">
             <g class="dots" id="s3MapDots"></g>
           </svg>
         </div>
         <div class="s3-panel s3-motion">
-          <svg id="s3Motion" viewBox="0 0 400 200" role="img" aria-label="Retícula blava amb punts que es mouen, detector de moviment">
+          <svg id="s3Motion" viewBox="0 0 400 200" role="img" aria-label="Blue grid with moving dots, motion detector">
             <g class="grid">
               <path d="M0 50 H400 M0 100 H400 M0 150 H400"></path>
               <path d="M80 0 V200 M160 0 V200 M240 0 V200 M320 0 V200"></path>
@@ -145,13 +145,13 @@
       </div>
     </section>
 
-    <!-- ============ S4. Autodestrucció ============ -->
-    <section class="view" id="view-s4" aria-label="S4 — autodestrucció" hidden>
+    <!-- ============ S4. Self-destruction ============ -->
+    <section class="view" id="view-s4" aria-label="S4 — self-destruction" hidden>
       <div class="s4 crt stopped" id="s4Screen">
         <div class="s4-counter" id="s4Counter">
           <div class="s4-box" id="s4Box">00000</div>
         </div>
-        <svg class="s4-octa" viewBox="0 0 300 300" role="img" aria-label="Octàgon de contorn amb creu en X">
+        <svg class="s4-octa" viewBox="0 0 300 300" role="img" aria-label="Outlined octagon with X cross">
           <polygon points="90,10 210,10 290,90 290,210 210,290 90,290 10,210 10,90"></polygon>
           <line x1="60" y1="60" x2="240" y2="240"></line>
           <line x1="240" y1="60" x2="60" y2="240"></line>

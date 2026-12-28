@@ -1,9 +1,9 @@
 "use strict";
-/* DOM-stub test for alien/app.js — cobreix la interacció declarada:
-   la seqüència S1 (soroll → matriu → rètol → indicador → pregunta →
-   resposta), el teclat només a S1, la navegació F1-F4 i les pestanyes,
-   els continguts de S2/S3/S4 i els hooks d'inspecció. Mateix patró de
-   stubs que wopr/test.js: sense dependències. */
+/* DOM-stub test for alien/app.js — covers the declared interaction:
+   the S1 sequence (noise → matrix → sign → indicator → question →
+   answer), the keyboard only on S1, the F1-F4 navigation and the tabs,
+   the S2/S3/S4 contents and the inspection hooks. Same stub pattern
+   as wopr/test.js: no dependencies. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -117,18 +117,18 @@ function logClasses() {
   return byId("s1Log").children.map((c) => c.className);
 }
 
-/* ---- arrencada de S1: boot stage, pantalla de soroll visible ---- */
+/* ---- S1 boot: boot stage, noise screen visible ---- */
 assert.strictEqual(MOTHER.view, "s1");
 assert.strictEqual(documentStub.body.className, "view-s1");
 assert.strictEqual(MOTHER.s1Stage, "boot");
 assert.strictEqual(byId("s1Noise").hidden, false);
-/* soroll: fragments desordenats no buits en algun burst */
+/* noise: disordered non-empty fragments in some burst */
 flushUntilNoise();
 function flushUntilNoise() {
   for (let i = 0; i < 10 && !byId("s1Noise").textContent; i++) timers.shift().fn();
   assert.ok(byId("s1Noise").textContent.length > 0, "noise fragments rendered");
 }
-/* fin de la seqüència: matriu → rètol → indicador */
+/* end of the sequence: matrix → sign → indicator */
 flush();
 assertDrained("s1 boot");
 assert.strictEqual(MOTHER.s1Stage, "ready");
@@ -138,14 +138,14 @@ assert.strictEqual(byId("s1Noise").hidden, true);
 assert.strictEqual(byId("s1Matrix").hidden, true);
 assert.strictEqual(byId("s1Tag").hidden, true);
 
-/* la matriu s'ha construïda amb parells nom/codi i la línia la va recorrent */
+/* the matrix is built with name/code pairs and the line scans it */
 assert.strictEqual(byId("s1MatrixCols").children.length, MOTHER.MATRIX_PAIRS.length);
 assert.ok(MOTHER.MATRIX_PAIRS.every(([n]) => n.length > 0), "matrix pairs have names");
 assert.ok(byId("s1MatrixScan").style.top, "scan line moved down the matrix");
 
-/* ---- teclat: pregunta de l'usuari, línia enviada subratllada ---- */
-/* flushUntilLog: executa timers fins que el log contingui el patró; després
-   un flush() complet deixa que el reset posterior tanqui el torn. */
+/* ---- keyboard: user question, sent line underlined ---- */
+/* flushUntilLog: runs timers until the log contains the pattern; then
+   a full flush() lets the later reset close the turn. */
 function flushUntilLog(re, max = 5000) {
   for (let i = 0; i < max && timers.length; i++) {
     timers.shift().fn();
@@ -153,57 +153,57 @@ function flushUntilLog(re, max = 5000) {
   }
   return false;
 }
-type("AVALUACIO DE CURS");
-assert.strictEqual(byId("s1Typed").textContent, "AVALUACIO DE CURS", "typed echo uppercase");
+type("EVALUATE COURSE");
+assert.strictEqual(byId("s1Typed").textContent, "EVALUATE COURSE", "typed echo uppercase");
 press("Enter");
 assert.strictEqual(MOTHER.s1Stage, "answer");
 assert.ok(logClasses()[0].includes("sent"), "submitted line underlined");
 assert.strictEqual(byId("s1Typed").textContent, "", "input cleared on submit");
-assert.ok(flushUntilLog(/NO PUC CALCULAR AQUEST VALOR\./), "evaluation answer line 1");
-assert.ok(flushUntilLog(/DADES INSUFICIENTS\./), "evaluation answer line 2");
+assert.ok(flushUntilLog(/UNABLE TO COMPUTE THIS VALUE\./), "evaluation answer line 1");
+assert.ok(flushUntilLog(/INSUFFICIENT DATA\./), "evaluation answer line 2");
 assert.ok(logClasses().some((c) => c.includes("resp")), "answer lines dim class");
 assert.strictEqual(byId("s1Sweep").hidden, true, "sweep bar re-hidden");
 flush();
 assertDrained("s1 answer");
-/* la pantalla s'esborra i torna a començar per l'indicador (A-) */
+/* the screen is erased and starts again from the indicator (A-) */
 assert.strictEqual(MOTHER.s1Stage, "ready");
 assert.strictEqual(byId("s1Log").children.length, 0, "screen cleared after answer");
 assert.strictEqual(byId("s1Indicator").textContent, "INTERFACE 2037 READY FOR INQUIRY");
 
-/* ---- torn d'opcions: mateixa resposta de dues línies ---- */
-type("OPCIO D'EVACUACIO?");
+/* ---- options turn: same two-line answer ---- */
+type("EVACUATION OPTIONS?");
 press("Enter");
-assert.ok(flushUntilLog(/DADES INSUFICIENTS\./), "options answer");
+assert.ok(flushUntilLog(/INSUFFICIENT DATA\./), "options answer");
 flush();
 assertDrained("options");
 
-/* ---- torn d'ordre especial: resposta llarga, dos blocs, prioritat ---- */
-type("ORDRE ESPECIAL");
+/* ---- special order turn: long answer, two blocks, priority ---- */
+type("SPECIAL ORDER");
 press("Enter");
-assert.ok(flushUntilLog(/PRIORITAT:/), "special order answer");
+assert.ok(flushUntilLog(/PRIORITY:/), "special order answer");
 const orderLines = byId("s1Log").children.map((c) => c.textContent);
-assert.match(orderLines.join("\n"), /ORDRE ESPECIAL D'EMERGENCIA REBUT\./);
+assert.match(orderLines.join("\n"), /EMERGENCY SPECIAL ORDER RECEIVED\./);
 assert.ok(byId("s1Log").children.some((c) => c.className === "gap"), "two blocks separated");
 flush();
 assertDrained("special order");
 
-/* ---- pregunta curta: resposta d'una sola línia ---- */
-type("ON SOM?");
+/* ---- short question: one-line answer ---- */
+type("WHERE ARE WE?");
 press("Enter");
-assert.ok(flushUntilLog(/CONSULTA REGISTRA\./), "short question answer");
+assert.ok(flushUntilLog(/QUERY LOGGED\./), "short question answer");
 const shortBlock = byId("s1Log").children.filter((c) => c.className.includes("resp"));
 assert.strictEqual(shortBlock.length, 1, "one-line answer");
 flush();
 assertDrained("short question");
 
-/* ---- ask hook (captures deterministes) ---- */
-MOTHER.ask("CALCULA RUTA");
-assert.ok(flushUntilLog(/NO PUC CALCULAR/), "ask hook answer");
+/* ---- ask hook (deterministic captures) ---- */
+MOTHER.ask("CALCULATE ROUTE");
+assert.ok(flushUntilLog(/UNABLE TO COMPUTE/), "ask hook answer");
 flush();
 assertDrained("ask hook");
 
-/* ---- teclat mort fora de l'estat ready ---- */
-MOTHER.ask("ORDRE ESPECIAL");
+/* ---- keyboard dead outside the ready state ---- */
+MOTHER.ask("SPECIAL ORDER");
 assert.strictEqual(MOTHER.s1Stage, "answer", "busy while answering");
 type("IGNORED");
 press("Enter");
@@ -211,11 +211,11 @@ assert.strictEqual(MOTHER.s1Stage, "answer", "keyboard inert while answering");
 flush();
 assertDrained("post-ask");
 
-/* ---- navegació: F2/F3/F4 i pestanyes ---- */
+/* ---- navigation: F2/F3/F4 and tabs ---- */
 press("F2");
 assert.strictEqual(MOTHER.view, "s2");
 assert.strictEqual(documentStub.body.className, "view-s2");
-/* S2: taula, columnes i matriu de 0/1 plenes; pantalles s'encenen */
+/* S2: table, columns and full 0/1 matrix; screens light up */
 assert.ok(byId("s2Table").children.length >= 10, "S2 data table rows");
 assert.strictEqual(byId("s2Cols").children.length, 5, "S2 five blue columns");
 assert.match(byId("s2BinMatrix").textContent, /^[01\n]+$/, "S2 binary matrix");
@@ -223,8 +223,8 @@ flush();
 assertDrained("s2 lights");
 assert.ok(["s2Magenta", "s2Green", "s2Blue", "s2Bin"].every((i) => byId(i).classList.contains("on")),
   "all S2 panels lit");
-/* el teclat de Mother no fa res a S2 */
-type("HOLA");
+/* the Mother keyboard does nothing on S2 */
+type("HELLO");
 press("Enter");
 assert.strictEqual(MOTHER.view, "s2", "S1 keyboard inert outside S1");
 
@@ -237,7 +237,7 @@ assert.ok(byId("s3Dcols").children.length === 3, "three data columns");
 assert.ok(byId("s3Ridge1").getAttribute("points").length > 10, "relief ridge points");
 assert.ok(byId("s3MapDots").children.length > 5, "dot map populated");
 assert.strictEqual(byId("s3OrbitLbl").textContent, "ORBIT INSERTION");
-tick(4); /* 3+4 = 7 ticks d'etiqueta: 7 mod 3 = 1 → segona etiqueta */
+tick(4); /* 3+4 = 7 label ticks: 7 mod 3 = 1 → second label */
 assert.strictEqual(byId("s3OrbitLbl").textContent, "APPROACH PARK ORBIT", "orbit label cycle");
 
 press("F4");
@@ -251,7 +251,7 @@ const before = MOTHER.s4Value;
 tick(4);
 assert.notStrictEqual(MOTHER.s4Value, before, "counter changes value");
 
-/* tornada a S1 per pestanya (chrome) */
+/* back to S1 via tab (chrome) */
 byId("tab-s1").dispatch("click", {});
 assert.strictEqual(MOTHER.view, "s1");
 for (const v of ["view-s1", "view-s2", "view-s3", "view-s4"]) {
