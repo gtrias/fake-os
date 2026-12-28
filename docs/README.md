@@ -55,6 +55,10 @@ Each system has a documentation post with the following structure:
 
 - [VIDRE](minority-report.md): Tribute to Precrime with gesture interaction pattern.
 
+### 2001: A Space Odyssey (1968)
+
+- [ARGUS 41](2001-hal-9000.md): Homage to HAL 9000 with its own name, codes, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

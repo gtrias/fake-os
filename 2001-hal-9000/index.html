@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGUS 41 — homage to HAL 9000 · 2001: A Space Odyssey (1968) · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-eye">
+  <!-- Navigation bar: fake-os chrome, NOT film UI. Also F1-F5. -->
+  <nav class="views" aria-label="ARGUS 41 screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">ARGUS 41 — after HAL 9000, 2001: A Space Odyssey (1968)</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" class="tab" id="tab-eye" role="tab" aria-selected="true">S1 · Eye</button>
+      <button type="button" class="tab" id="tab-console" role="tab" aria-selected="false">S2 · Console</button>
+      <button type="button" class="tab" id="tab-vitals" role="tab" aria-selected="false">S3 · Life signs</button>
+      <button type="button" class="tab" id="tab-core" role="tab" aria-selected="false">S4 · Core</button>
+      <button type="button" class="tab" id="tab-chess" role="tab" aria-selected="false">Desk · Chess</button>
+    </span>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- Every screen is one SVG whose units are pixels of its film frame. -->
+    <section class="view" id="view-eye" role="tabpanel" aria-label="The eye, close up"><svg id="svg-eye"></svg></section>
+    <section class="view" id="view-console" role="tabpanel" aria-label="Command console: eight screens and the eye" hidden><svg id="svg-console"></svg></section>
+    <section class="view" id="view-vitals" role="tabpanel" aria-label="Life signs of the sleeping crew" hidden><svg id="svg-vitals"></svg></section>
+    <section class="view" id="view-core" role="tabpanel" aria-label="The core: door plate, modules and message" hidden><svg id="svg-core"></svg></section>
+    <section class="view" id="view-chess" role="tabpanel" aria-label="Chess on the desk screen" hidden><svg id="svg-chess"></svg></section>
+  </main>
+
+  <!-- The film has no keyboard for the computer: the crew talks. This box
+       stands in for the crew's voice; the caption, for the computer's. -->
+  <footer class="talk">
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <form id="talkForm" autocomplete="off">
+      <label class="sr-only" for="say">Say something to ARGUS</label>
+      <input id="say" type="text" maxlength="120" placeholder="Say something to ARGUS…">
+      <button type="submit">Say</button>
+    </form>
+    <p class="actions">
+      <button type="button" id="actMain"></button>
+      <button type="button" id="actAlt"></button>
+      <button type="button" id="actSound" aria-pressed="false">Voice: off</button>
+    </p>
+    <p class="hint" id="hint"></p>
+  </footer>
+
+  <noscript>This screen needs JavaScript.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
