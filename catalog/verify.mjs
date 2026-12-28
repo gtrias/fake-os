@@ -38,10 +38,21 @@ async function check([url, items]) {
   }
 }
 
-const queue = [...bySource];
-await Promise.all(Array.from({ length: 4 }, async () => {
-  while (queue.length) await check(queue.shift());
-}));
+// These hosts ask for "Crawl-delay: 1" in robots.txt: one request at a time, with a pause.
+const SLOW = new Set(["www.halopedia.org", "www.destinypedia.com"]);
+const queue = [...bySource].filter(([url]) => !SLOW.has(new URL(url).host));
+const slow = [...bySource].filter(([url]) => SLOW.has(new URL(url).host));
+await Promise.all([
+  ...Array.from({ length: 4 }, async () => {
+    while (queue.length) await check(queue.shift());
+  }),
+  ...[...SLOW].map(async (host) => {
+    for (const item of slow.filter(([url]) => new URL(url).host === host)) {
+      await check(item);
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }),
+]);
 
 const sorted = Object.fromEntries(Object.entries(verified).sort(([a], [b]) => (a < b ? -1 : 1)));
 writeFileSync(VERIFIED, JSON.stringify(sorted, null, 1) + "\n");
