@@ -8,7 +8,7 @@ Reproduce the Esper machine that appears in Blade Runner (1982), the photo enlar
 
 **Goals:**
 - Reproduce Deckard's single scene: small tube monitor, video photo with grain and scanning, blue 1/12 grid, white cross, ZM/NS/EW contour readouts that count, concentric rectangles when zooming, cyan in motion and color at rest, instant paper copy.
-- Implement tribute-specific commands (MOU, AMPLIA, ATURA'T, ENRERE, IMPRIMEIX) with buttons and keyboard.
+- Implement tribute-specific commands (MOVE, ZOOM, STOP, BACK, PRINT) with buttons and keyboard.
 - Mark as provisional everything that doesn't appear in any screenshot or source.
 
 **Non-goals:**

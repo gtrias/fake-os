@@ -239,12 +239,12 @@ State changes only come from:
 The visible controls (tabs, HOLD/QUIT/NEW/NEXT and transport,
 security/power/fence, menu bar, SYS ICONS) carry `data-decorative`
 and **no listener**: the movie never shows them operating (dossier
-«Buits / Funcionals»). Clicking them does nothing, by design.
+«Gaps / Functionals»). Clicking them does nothing, by design.
 
 Test: `node s1/test.js` (DOM stub: states, speed pill, hooks,
 demo and decoratives).
 
-Provisional in S1 (dossier «Què queda provisional»):
+Provisional in S1 (dossier «What remains provisional»):
 
 - all colors (4K vs DVD edition not fixed): variables in
   `s1/style.css`, no definitive value;
@@ -306,7 +306,7 @@ Provisional in WOPR:
   the map blue/red/green, the marker orange and the S3 white-
   blue are working values (I) in `wopr/style.css`;
 - typography: VT323 is the fan choice (C); the real font is not
-  identified (dossier «Punts oberts»); the sweep is a CSS overlay (I);
+  identified (dossier «Open points»); the sweep is a CSS overlay (I);
 - teletype rhythm and S3 phases: no duration documented (Empty);
 - kill ratio table: MILITARY SUBS/TACTICAL AIRCRAFT/GROUND
   FORCES rows and 12/39/58/69/22/45/70/89 percentages read by this
@@ -511,7 +511,7 @@ A-/C/I) and the reference frames of `refs/blade-runner/`
 ffmpeg); the captures and comparisons are in `blade-runner/compare/`.
 The movie's photo and dialogue are **not copied**: the photo is
 generated for fake-os and the commands are specific to the tribute
-(`MOU`, `AMPLIA`, `ATURA'T`, `ENRERE`, `IMPRIMEIX`).
+(`MOVE`, `ZOOM`, `STOP`, `BACK`, `PRINT`).
 
 A single scene (the dossier: Esper has no other use in the movie),
 with buttons and keyboard (`M`/`Z`/`T`/`R`/`P`) simulating the voice:
@@ -533,7 +533,7 @@ with buttons and keyboard (`M`/`Z`/`T`/`R`/`P`) simulating the voice:
 - **Copy**: at the end an instant photo on paper comes out with the
   enlarged face (A-).
 
-No errors or written responses; «ATURA'T» leaves the image where it
+No errors or written responses; «STOP» leaves the image where it
 is. The mechanical sound (square wave beeps) is optional and
 provisional (Empty in the dossier).
 
@@ -562,7 +562,7 @@ Provisional in ESPER:
 
 Built with the Researcher's dossier (`hackers-1995.md`, labels
 A-/B/C/I) and 24 frames extracted from the clips it lists
-(«Clips vistos» table): `Bmz67ErIRa4` (Movieclips, «Hack the Gibson»,
+(«Clips viewed» table): `Bmz67ErIRa4` (Movieclips, «Hack the Gibson»,
 720p) and `hTekDcdtVcg` (Jeremy Hart, «Hackers Virus Scene»), downloaded
 with yt-dlp; the frames live in `refs/hackers/`. Three views:
 
@@ -625,7 +625,7 @@ Provisional in GIBSON:
 ## MATRIX interface (The Matrix 1999 · Reloaded 2003)
 
 Built with the Researcher's dossier (`matrix-1999.md`, labels A-/B/C/I)
-and 14 frames extracted from the clips it lists («Clips vistos»
+and 14 frames extracted from the clips it lists («Clips viewed»
 table): `YYNFwguI_OQ` (op, opening), `kdAMq5LdAvs` (kn, Neo's
 computer), `MvEXkd3O2ow` (nb, ship cabin), `0PxTAn4g20U` (tr, nmap of
 Reloaded) and `-Ddyt-eYofE` (sh, ship), downloaded with yt-dlp; the
