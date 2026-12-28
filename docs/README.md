@@ -63,6 +63,10 @@ Each system has a documentation post with the following structure:
 
 - [GARBELL](severance-mdr.md): Tribute to the Macrodata Refinement terminal with its own name, mark, and texts.
 
+### The Terminator (1984)
+
+- [CARMINE](terminator-t800-vision.md): Tribute to the T-800's vision with its own name, texts, code, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:

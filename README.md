@@ -21,6 +21,7 @@ static HTML/CSS/JS, served as-is.
 | VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
 | ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
 | GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
+| CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
 
 ## Archive / encyclopedia
 
