@@ -59,6 +59,10 @@ Each system has a documentation post with the following structure:
 
 - [ARGUS 41](2001-hal-9000.md): Homage to HAL 9000 with its own name, codes, and text.
 
+### Fallout 3 (2008) and Fallout 4 (2015)
+
+- [BRASSARD](pip-boy.md): Homage to the Pip-Boy, with its own name, figure, world, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

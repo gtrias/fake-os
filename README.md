@@ -20,6 +20,7 @@ static HTML/CSS/JS, served as-is.
 | ONA | Tribute to Her (2013) | `her/` — available |
 | VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
 | ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
+| BRASSARD | Tribute to the Pip-Boy, *Fallout 3* (2008) and *Fallout 4* (2015) | `pip-boy/` — available |
 
 ## Archive / encyclopedia
 
