@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fake-os — reference catalog</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<main class="ency">
+  <p class="crumb"><a href="../">fake-os archive</a> / reference catalog</p>
+  <header>
+    <p class="kicker">fake-os</p>
+    <h1>Reference catalog</h1>
+    <p class="intro">Verified references to computer systems in fiction: computers,
+    operating systems, interfaces, networks, software and AIs, with the quote from
+    their source. <span id="scope"></span></p>
+    <p class="note" id="license">Quotes come from the linked sources. Wikipedia text is available
+    under the <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative
+    Commons Attribution-ShareAlike 4.0 licence</a>.</p>
+  </header>
+
+  <div class="controls" role="search">
+    <label class="search-field">Search<input id="q" type="search" placeholder="name, work, franchise, description…" autocomplete="off"></label>
+    <label>Medium<select id="f-medium"><option value="">All</option></select></label>
+    <label>Kind<select id="f-kind"><option value="">All</option></select></label>
+    <label>Decade<select id="f-decade"><option value="">All</option></select></label>
+    <label>Sort<select id="f-sort">
+      <option value="year">Year, oldest first</option>
+      <option value="year-desc">Year, newest first</option>
+      <option value="name">Name, A to Z</option>
+      <option value="name-desc">Name, Z to A</option>
+    </select></label>
+    <button id="reset" type="button">Clear filters</button>
+    <p id="count" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="results" class="entries" aria-label="Catalog entries"></section>
+  <p id="empty" class="empty" hidden>No entries match the current search and filters.</p>
+
+  <footer class="ency-foot">
+    <p>This page is generated from <code>catalog/entries/*.jsonl</code> by
+    <code>node catalog/build.mjs</code>; the data file is committed with the site.
+    The archive of eleven interactive systems lives on the <a href="../">home page</a>.</p>
+  </footer>
+</main>
+<script src="catalog.js"></script>
+</body>
+</html>
