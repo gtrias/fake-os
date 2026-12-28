@@ -201,10 +201,14 @@
 
     const byKind = new Map();
     for (const e of entries) byKind.set(e.kind, (byKind.get(e.kind) ?? 0) + 1);
+    const byFranchise = new Map();
+    for (const e of entries) byFranchise.set(e.franchise, (byFranchise.get(e.franchise) ?? 0) + 1);
+    const topFranchise = [...byFranchise].reduce((a, b) => (b[1] > a[1] ? b : a));
     const kindParts = [...byKind].sort((a, b) => b[1] - a[1])
       .map(([kind, n]) => `${n} ${KIND_PLURALS[kind] ?? kind}`);
     scope.textContent = `${entries.length} verified references: ${kindParts.join(", ")}. ` +
-      `Most are computers and AIs; only ${byKind.get("os") ?? 0} are operating systems in the strict sense.`;
+      `Most are computers and AIs; only ${byKind.get("os") ?? 0} are operating systems in the strict sense. ` +
+      `The largest franchise is ${topFranchise[0]}, with ${topFranchise[1]} references.`;
 
     renderLicense(entries);
 
