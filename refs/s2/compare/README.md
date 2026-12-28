@@ -1,96 +1,94 @@
-# S2 — abans / després vs referències
+# S2 — before / after vs references
 
-Referències (no enllaçades des de la web): `../00_59_48_gr_osview.webp`,
+References (not linked from the web): `../00_59_48_gr_osview.webp`,
 `../hwd_jpark13l.jpg`, `../00_40_49_ping.webp`,
 `../00_43_24_Motorola_Envoy_2.webp`, `../Jurassic_Park_3D_browsing_0100.png`.
 
-- `before_s2_1280x1024.png` — abans: responsive, hint modern, barres buides,
-  sense titlebars 4Dwm, cursor lluny del text, fons pla.
-- `after_s2_1280x1024.png` — després: pantalla fixa 1280×1024 (5:4)
-  escalada, 4Dwm, gr_osview, terminal blau, cursor de bloc adjacent.
-- `after_s2_1600x900.png` — després a finestra moderna: la pantalla es
-  centra amb barres negres, com un monitor.
+- `before_s2_1280x1024.png` — before: responsive, modern hint, empty bars,
+  no 4Dwm titlebars, cursor far from the text, flat background.
+- `after_s2_1280x1024.png` — after: fixed 1280×1024 (5:4) screen
+  scaled, 4Dwm, gr_osview, blue terminal, block cursor adjacent.
+- `after_s2_1600x900.png` — after in a modern window: the screen is
+  centred with black bars, like a monitor.
 
-## Corregit en aquesta passada
+## Fixed in this pass
 
-- Pantalla 1280×1024 escalada amb JS; res d'UI moderna fora de la pantalla
-  a `/s2/` (sense topbar ni hint).
-- Finestres 4Dwm: marc bisellat 3D, botó de menú esquerra, minimitzar/
-  maximitzar dreta, títol cursiva amb serifs.
-- Fons 4Dwm gris-blavós motejat (abans: punts plans sobre gris clar).
-- gr_osview vertical a l'esquerra: llegenda `user/sys/intr/idle` per fila,
-  CPU 0 majoritàriament blau, CPU 1–3 verd idle, CPU Wait buit.
-- Terminal blau (`#082a84` com a valor de treball, no definitiu), Courier
-  (inferència I; vegeu la quarta passada) 26px, cursor de bloc verd
-  adjacent al text (input ocult + text renderitzat), prompt `>` i
-  `access secu` preomplert com a la captura.
-- Finestra fosca a baix a l'esquerra, icones SGI dalt a l'esquerra.
-- CRT subtil: scanlines + vinyeta; punter de fletxa vermella (A).
+- 1280×1024 screen scaled with JS; no modern UI outside the screen
+  at `/s2/` (no topbar or hint).
+- 4Dwm windows: 3D bevelled frame, menu button on the left, minimise/
+  maximise on the right, italic serif title.
+- Mottled grey-blue 4Dwm background (before: flat dots on light grey).
+- Vertical gr_osview on the left: `user/sys/intr/idle` legend per row,
+  CPU 0 mostly blue, CPU 1–3 green idle, CPU Wait empty.
+- Blue terminal (`#082a84` as a working value, not definitive), Courier
+  (inference I; see the fourth pass) 26px, green block cursor
+  adjacent to the text (hidden input + rendered text), `>` prompt and
+  `access secu` pre-filled as in the capture.
+- Dark window at the bottom left, SGI icons at the top left.
+- Subtle CRT: scanlines + vignette; red arrow pointer (A).
 
-## Diferències que queden (no inventat)
+## Differences that remain (not invented)
 
-- Glifs i posició exacta dels botons de titlebar 4Dwm: aproximats, no
-  mesurats fila a fila.
-- Filera de barres per sota de `Gfx` a gr_osview: tallades a les captures,
-  no modelades.
-- Contingut de la finestra fosca: Buit al dossier (columnes il·legibles);
-  es manté il·legible a propòsit.
-- Textura exacta del fons 4Dwm: aproximació CSS, no la textura original.
-- Blau del terminal: `#031640` (Sanglard) vs `#082a84` (DVD); s'ha usat
-  el segon. Edició no fixada.
-- Seqüència magic word: font C (recreació de fans), provisional.
-- Xifres dels pings: lectures A-/I, dubtoses.
+- Exact glyphs and position of the 4Dwm titlebar buttons: approximated, not
+  measured row by row.
+- Row of bars below `Gfx` in gr_osview: cut off in the captures,
+  not modelled.
+- Dark window content: Gap in the dossier (illegible columns);
+  kept illegible on purpose.
+- Exact 4Dwm background texture: CSS approximation, not the original texture.
+- Terminal blue: `#031640` (Sanglard) vs `#082a84` (DVD); the second
+  was used. Edition not pinned.
+- Magic word sequence: source C (fan recreation), provisional.
+- Ping digits: readings A-/I, doubtful.
 
 
-## Segona passada (després de comparar amb 00_59_48)
+## Second pass (after comparing with 00_59_48)
 
-Corregit: capçalera gr_osview en una sola línia (etiqueta + llegenda de
-colors), barres gruixudes a tota l'amplada, valors de la captura
-(CPU 0 blau dominant, CPU 1–3 verd idle, Real Memory cian+blau+verd,
-CPU Wait buit amb llegenda `io swap pio`, SysAct blava+cian, Gfx cian
-curta amb barra), finestra alta i enganxada al terminal, terminal
-21px Courier en negreta gris clar amb cursor de bloc verd visible a
-l'estat inicial, logotip SGI en SVG (cub de tres triangles), fons de
-soroll fi gris com a tele sense senyal.
+Fixed: gr_osview header on a single line (label + colour legend), thick bars
+at full width, values from the capture (CPU 0 dominant blue, CPU 1–3 green
+idle, Real Memory cyan+blue+green, CPU Wait empty with legend `io swap pio`,
+SysAct blue+cyan, Gfx short cyan with bar), tall window glued to the
+terminal, terminal 21px Courier in light-grey bold with a visible green
+block cursor at the initial state, SGI logo in SVG (cube of three
+triangles), fine grey noise background like a TV without signal.
 
-Provisional: paraules de la llegenda de Real Memory, SysAct i Gfx
-(il·legibles a la captura); seqüència magic word (font C); xifres dels
-pings (A-/I); blau `#082a84` vs `#031640`.
-
-## Tercera passada (després de comparar amb 00_59_48, 0100 i 00_43_24)
-
-Corregit: gr_osview compacta (alçada al contingut, files juntes, sense
-franja buida sota la barra de títol); logotip SGI en SVG amb triangles
-blancs a les cares laterals del cub isomètric (vista a la part superior
-de 00_59_48); fons de soroll fi gris fosc/mitjà generat amb canvas
-(aleatori, sense repetició visible).
-
-Queda provisional: paraules de la llegenda de Real Memory, SysAct i Gfx;
-seqüència magic word (font C); xifres dels pings (A-/I); blau
+Provisional: Real Memory, SysAct and Gfx legend words (illegible in the
+capture); magic word sequence (source C); ping digits (A-/I); blue
 `#082a84` vs `#031640`.
 
-## Quarta passada (polit contra README i dossier)
+## Third pass (after comparing with 00_59_48, 0100 and 00_43_24)
 
-Corregit (només presentació i documentació):
+Fixed: compact gr_osview (height to content, rows together, no empty
+band under the title bar); SGI logo in SVG with white triangles on the
+side faces of the isometric cube (view at the top of 00_59_48); fine
+dark/mid grey noise background generated with canvas (random, no visible
+repetition).
 
-- Paleta i tipografia a variables CSS (`:root` de `s2/style.css`); ja no hi
-  ha colors fixos a regles, SVG ni JS (el soroll del fons llegeix
-  `--noise-*`). `--term-bg` és un valor de treball: ni `#031640` ni
-  `#082a84` són definitius (edició no fixada).
-- Courier és una **inferència (I)**: el dossier diu «pas fix amb serifs de
-  placa, semblant a Courier (I)». La pila de fonts acaba ara en `monospace`
-  (abans `serif`, que feia caure en una proporcional).
-- Llegenda de gr_osview: s'han tret les paraules duplicades (`SysAct …
-  syscall syscall`, `Gfx … intr intr`); les paraules il·legibles a les
-  captures (Real Memory, 2a de SysAct, 2a de Gfx) es dibuixen com a taques
-  de color en lloc de text inventat; `pio` passa a cian i `swapbuf` es
-  manté (dossier).
-- Escala: l'escenari és fix i la pantalla es centra amb
-  `translate(-50%,-50%) scale()`; a 1600×900 abans la pantalla quedava
-  tallada per sota. Captures `after_*` regenerades (WebKit sense cap tipus
-  de lletra Courier: el terminal es veu amb una monoespaiada de reserva).
-- L'ordre `access secu` precarregada: `00_59_48` l'agafa a mig escriure
-  (`acc`); `hwd_jpark13l.jpg` mostra `access secu`.
-- Buits bloquejats, no implementats ni inventats: seqüència de la «magic
-  word» (només C, provisional), ordre i durada de tanques i portes,
+Still provisional: Real Memory, SysAct and Gfx legend words; magic word
+sequence (source C); ping digits (A-/I); blue `#082a84` vs `#031640`.
+
+## Fourth pass (polish against README and dossier)
+
+Fixed (presentation and documentation only):
+
+- Palette and typography as CSS variables (`:root` of `s2/style.css`); no
+  more fixed colours in rules, SVG or JS (the background noise reads
+  `--noise-*`). `--term-bg` is a working value: neither `#031640` nor
+  `#082a84` is definitive (edition not pinned).
+- Courier is an **inference (I)**: the dossier says «fixed-pitch with slab
+  serifs, Courier-like (I)». The font stack now ends in `monospace`
+  (before `serif`, which fell back to a proportional).
+- gr_osview legend: duplicated words removed (`SysAct …
+  syscall syscall`, `Gfx … intr intr`); words illegible in the captures
+  (Real Memory, 2nd of SysAct, 2nd of Gfx) are drawn as colour smudges
+  instead of invented text; `pio` moves to cyan and `swapbuf` is
+  kept (dossier).
+- Scale: the stage is fixed and the screen is centred with
+  `translate(-50%,-50%) scale()`; at 1600×900 the screen used to be
+  cut off below. `after_*` captures regenerated (WebKit without any Courier
+  type: the terminal shows a fallback monospace).
+- The pre-loaded `access secu` command: `00_59_48` catches it mid-typing
+  (`acc`); `hwd_jpark13l.jpg` shows `access secu`.
+- Gaps blocked, not implemented nor invented: «magic word» sequence
+  (source C only, provisional), order and duration of fences and doors,
   `EXECUTE ?`, «system ready», Nedry (S5).
