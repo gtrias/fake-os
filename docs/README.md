@@ -79,6 +79,10 @@ Each system has a documentation post with the following structure:
 
 - [GUALDA](star-wars-targeting-computer.md): Tribute to the targeting computer with its own name, figures, pictograms, and target.
 
+### Iron Man (2008)
+
+- [GREGAL](iron-man-jarvis.md): Tribute to the helmet HUD and the workshop computer with its own name, texts, and objects.
+
 ## Methodology
 
 All tributes follow the same methodology:
