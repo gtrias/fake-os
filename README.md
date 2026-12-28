@@ -19,6 +19,7 @@ static HTML/CSS/JS, served as-is.
 | LYRA | Tribute to Star Trek TNG (1987–94) | `star-trek/` — available |
 | ONA | Tribute to Her (2013) | `her/` — available |
 | VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
+| ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
 
 ## Archive / encyclopedia
 
