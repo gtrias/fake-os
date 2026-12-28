@@ -55,6 +55,10 @@ Each system has a documentation post with the following structure:
 
 - [VIDRE](minority-report.md): Tribute to Precrime with gesture interaction pattern.
 
+### Neon Genesis Evangelion (1995)
+
+- [TRIA](eva-magi.md): Tribute to the MAGI voting system with its own names and text.
+
 ## Methodology
 
 All tributes follow the same methodology:
