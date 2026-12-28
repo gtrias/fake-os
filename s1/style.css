@@ -11,64 +11,72 @@
    Eurostile-like wide face for tabs/buttons, Geneva-like italics for
    small labels, Chicago for Mac chrome, Monaco for code.
 
-   Layout: positions and sizes are the dossier's «S1: composition» table
-   (percentages of the lit screen, 1-2 point error). Screen is a fixed
-   1280x960 (4:3 by inference I) scaled to the viewport, like S2. */
+   Layout: the screen is a fixed 1280x960 box scaled to the viewport, like
+   S2. Positions are pixels of that box, measured on the stills after
+   correcting the perspective (image03 and image02 for the whole screen,
+   1:53:58, 1:54:04 and 0400 for the upper part). */
 
 :root {
   /* dossier colour samples (1:53:58, cool copy): relations, not values */
-  --viewer-bg: #0e141a;
   --module-bg: #26355b;
   --chassis: #3d4f73;
   --button-face: #405875;
   --reboot-box: #5b7c9d;
   --pill-clear: #306e6a;
+  /* grey plate behind the plan and its strips (relation from 1:54:04) */
+  --plate: #55667f;
   /* door red/green: the dossier's red sample (#46161e) is from the dark
      copy; the DVD stills show a brighter red. Working mid-values. */
-  --door-red: #a83a3a;
-  --door-green: #2f9e63;
+  --door-red: #cf4a42;
+  --door-green: #2fb873;
   --pill-red: #a83a3a;
   /* SYSTEM SECURED frame green (0400 still) */
-  --secured-frame: #2e8b57;
+  --secured-frame: #237a4b;
   --secured-face: #2f9e63;
   /* chrome */
   --menubar-bg: #c7d2e4;
   --tab-light: #c7d2e4;
   --list-bg: #c7d2e4;
   --list-ink: #1c3a5e;
-  --chip-face: #b9c4d8;
+  --chip-face: #c7d2e4;
   --chip-ink: #141a24;
   --ink-on-black: #e8ecf4;
   --ink-black: #0a0d12;
-  --btn-ink: #e6ecf6;
-  /* double bevel: light top/left, dark bottom/right, like relief (A) */
+  --btn-ink: #c3cfe2;
+  /* relief: light top/left, dark bottom/right (A) */
   --bev-hi: #8fa0c0;
   --bev-lo: #1b2333;
-  --bev-hi2: #5d7095;
-  --bev-lo2: #2c3a55;
-  --emboss-dark: rgba(0, 0, 0, .55);
-  --emboss-light: rgba(255, 255, 255, .4);
+  --emboss-dark: rgba(8, 12, 22, .85);
+  --emboss-light: rgba(214, 226, 246, .8);
   /* yellow title band (working value from the stills) */
   --band-yellow: #c9992e;
-  --band-yellow-hi: #e4b83f;
-  /* plan + vehicle */
-  --grid-line: #aebdd6;
+  /* plan */
+  --plan-floor: #04060a;
+  --panel-edge: #4f7fc4;
+  --grid-line: #9fb0d2;
   --wall: #dfe6f2;
-  --room: #05070a;
-  --road-yellow: #c9a227;
+  --wall-dim: #7f8aa0;
+  /* vehicle */
+  --ground-dark: #434a58;
+  --ground-light: #6b7a90;
+  --car: #cbd9ee;
+  --car-line: #4c6288;
+  --car-shadow: #232a3a;
+  --road-yellow: #b99a35;
+  --beam-near: rgba(196, 215, 240, .82);
+  --beam-far: rgba(150, 172, 206, .9);
   --exp-green: #2fbf4a;
   --exp-red: #d23b2e;
-  --tag-blue: #2f6fe0;
-  --cone: rgba(210, 205, 170, .5);
+  --tag-blue: #3f7fe0;
   /* illegible text (Gap): drawn as smudges, never invented words */
   --smudge: rgba(20, 26, 40, .5);
-  --smudge-on-dark: rgba(232, 236, 244, .35);
+  --smudge-on-dark: rgba(232, 236, 244, .4);
   /* fonts: all approximations (I), see header */
   --font-title: "Helvetica Neue", Helvetica, Arimo, "Liberation Sans", sans-serif;
   --font-tabs: Eurostile, Microgramma, "Agency FB", Arial, sans-serif;
-  --font-label: Geneva, Verdana, sans-serif;
-  --font-mac: Chicago, ChiKareGo, Geneva, sans-serif;
-  --font-mono: Monaco, "DejaVu Sans Mono", "Courier New", monospace;
+  --font-label: "Helvetica Neue", Helvetica, Arimo, "Liberation Sans", sans-serif;
+  /* the film's titles are an extended face: the substitute is widened */
+  --title-stretch: 1.16;
   /* provisional timings (dossier: durations are not documented) */
   --door-anim: 900ms;
 }
@@ -87,220 +95,260 @@ body { margin: 0; background: #000; overflow: hidden; }
   background: var(--chassis);
   font-family: var(--font-label);
 }
-
-/* --- shared relief: double bevel + embossed light text (A) --- */
-.bevel, .viewer, .module, .glitch-list, .title-band, .chassis, .block-black,
-.strip-keys, .strip-level, .chip, .tab, .btn, .screen-tab, .sys-strip,
-.reboot-box, .level-box {
-  border: 2px solid;
-  border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
-  box-shadow: inset 1px 1px 0 var(--bev-hi2), inset -1px -1px 0 var(--bev-lo2);
-}
+.wide { display: inline-block; transform: scaleX(var(--title-stretch)); white-space: nowrap; }
 
 /* --- Mac menu bar (A): light band, illegible text as smudges --- */
 .menubar {
-  position: absolute; left: 0; top: 0; width: 100%; height: 6.5%;
+  position: absolute; left: 0; top: 0; width: 100%; height: 32px;
   background: var(--menubar-bg);
-  border-bottom: 1px solid var(--bev-lo2);
+  border-bottom: 1px solid var(--bev-lo);
   display: flex; align-items: center; gap: 26px; padding: 0 14px;
   z-index: 5;
 }
 .menubar .apple { fill: #141a24; flex: none; }
 .menubar-right { margin-left: auto; }
-.smudge { display: inline-block; height: 7px; border-radius: 3px; background: var(--smudge); }
-.sm-lg { width: 52px; } .sm-md { width: 40px; } .sm-sm { width: 26px; } .sm-xs { width: 16px; height: 5px; }
+.smudge { display: inline-block; height: 6px; border-radius: 3px; background: var(--smudge); }
+.sm-lg { width: 52px; } .sm-md { width: 40px; } .sm-sm { width: 26px; }
 
-/* --- chassis frame behind the two columns --- */
+/* --- chassis: outer frame, inner frame, plate and rules (A-) --- */
 .chassis {
-  position: absolute; left: 1%; top: 7%; width: 98%; height: 92.5%;
-  background: var(--chassis);
-  z-index: 0;
+  position: absolute; left: 14px; top: 62px; width: 1256px; height: 890px;
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
 }
+.chassis::before {
+  content: ""; position: absolute; left: 15px; top: 15px; width: 1213px; height: 868px;
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
+  outline: 1px solid var(--bev-lo);
+}
+.plate { position: absolute; left: 18px; top: 18px; width: 691px; height: 697px; background: var(--plate); }
+.rule { position: absolute; background: var(--bev-hi); box-shadow: 1px 1px 0 1px var(--bev-lo); }
+.rule-v { left: 711px; top: 17px; width: 2px; height: 864px; }
+.rule-h { left: 17px; top: 801px; width: 1209px; height: 2px; }
 
-/* --- left strip (A, 1:53:58) --- */
-.strip-left {
-  position: absolute; left: 2.8%; top: 10.5%; width: 3.7%; height: 68.3%;
-  display: flex; flex-direction: column; gap: 7px; z-index: 2;
+/* --- black strips: light label on top, codes below (A, 1:53:58) --- */
+.strip-left, .strip-keys, .strip-level { position: absolute; }
+.strip-left { left: 37px; top: 98px; width: 50px; height: 658px; }
+.strip-keys { left: 673px; top: 98px; width: 49px; height: 402px; }
+.strip-level { left: 673px; top: 541px; width: 49px; height: 213px; background: var(--ink-black); }
+.strip-label, .chip {
+  display: block; width: 100%; height: 14px; padding: 0 0 0 4px; border: 0; border-radius: 0;
+  background: var(--chip-face); color: var(--chip-ink);
+  font: italic 700 10.5px/14px var(--font-label); text-align: left; cursor: default;
 }
+.strip-keys .strip-label, .strip-level .strip-label { padding: 0; text-align: center; }
 .block-black {
-  background: var(--ink-black); color: var(--ink-on-black);
-  padding: 4px 3px; display: flex; flex-direction: column; gap: 3px;
-  font: italic 9px/1.25 var(--font-label);
+  background: var(--ink-black); color: var(--ink-on-black); padding: 12px 0 0 6px;
+  font: italic 700 13px/15.6px var(--font-label);
 }
-.block-tall { flex: 1; }
-.block-black .gap { height: 5px; }
-.smudge-line { display: flex; gap: 3px; }
-.smudge-line .smudge { background: var(--smudge-on-dark); }
-.chip {
-  background: var(--chip-face); color: var(--chip-ink); border-radius: 0;
-  font: 9px var(--font-label); padding: 4px 3px; text-align: left;
-  cursor: default;
+.block-black > span { display: block; height: 15.6px; white-space: nowrap; }
+.strip-left .block-black { font-size: 11px; padding-left: 9px; }
+.block-location { height: 110px; margin-bottom: 15px; }
+.chip { margin-bottom: 17px; }
+.label-area { margin-top: 41px; }
+.block-area { height: 387px; padding-top: 7px; }
+.block-area .smudge { width: 26px; height: 7px; background: var(--smudge-on-dark); }
+.strip-keys .block-black { height: 388px; }
+
+/* LEVEL (A): bold italic, evenly spaced; the active one inside a circle */
+.level-list { display: flex; flex-direction: column; align-items: center; padding-top: 7px; font: italic 800 18px/25.7px var(--font-title); color: var(--ink-on-black); }
+.level-list span { height: 25.7px; letter-spacing: 1px; }
+.level-active {
+  width: 28px; margin: 0; border-radius: 50%; background: var(--ink-on-black);
+  color: var(--ink-black); text-align: center;
 }
+.level-list .level-active { height: 28px; margin: -1px 0; line-height: 28px; letter-spacing: 0; }
 
 /* --- viewer: the plan (A) --- */
 .viewer {
-  position: absolute; left: 8.1%; top: 9.3%; width: 42.2%; height: 70.5%;
-  background: var(--viewer-bg); overflow: hidden; z-index: 2;
+  position: absolute; left: 102px; top: 93px; width: 548px; height: 674px;
+  outline: 2px solid var(--panel-edge); outline-offset: -1px;
+  background: var(--plan-floor); overflow: hidden;
 }
 .plan { display: block; width: 100%; height: 100%; }
-.grid-line { stroke: var(--grid-line); stroke-width: 1; opacity: .45; }
-.walls polygon, .walls circle { fill: var(--room); stroke: var(--wall); stroke-width: 3; }
-.walls .open { fill: none; stroke: var(--wall); stroke-width: 3; }
-.walls rect { fill: none; stroke: var(--wall); stroke-width: 2; }
-.walls .dash { stroke: var(--wall); stroke-width: 1.5; stroke-dasharray: 5 4; }
+/* weights in plan units (80 = one grid cell), measured on the stills */
+.plan path, .plan circle { fill: none; stroke: var(--wall); stroke-linejoin: miter; }
+.plan .grid-line { stroke: var(--grid-line); stroke-width: 4.2; }
+.plan .floor { fill: var(--plan-floor); stroke: none; }
+.plan .wall-thick path { stroke-width: 14.5; }
+.plan .wall-mid path { stroke-width: 10.5; }
+.plan .wall-thin path { stroke-width: 6.5; }
+.plan .wall-hair path, .plan .wall-hair circle { stroke-width: 4.4; }
+.plan .wall-dim { stroke: var(--wall-dim); stroke-width: 4; }
+.plan .axis { stroke: var(--wall-dim); stroke-width: 3.6; stroke-dasharray: 9 8.7; }
+.plan .centre-mark { stroke: var(--grid-line); stroke-width: 8; opacity: .8; }
+.plan .window-joint { stroke: var(--plan-floor); stroke-width: 2.4; opacity: .75; }
+.plan .mullion circle { fill: var(--plan-floor); stroke: none; }
+.plan .door-plain { stroke-width: 8; }
+
+/* doors (A): disc with keyhole, arrow, label, coloured leaf */
 .doors { color: var(--door-red); }
-.door .leaf-open, .door .leaf-closed, .door .arrow, .door .ring, .door .key {
-  stroke: currentColor; fill: none; stroke-width: 2.5;
-}
-.door .leaf-open, .door .leaf-closed { stroke-width: 4; transition: opacity var(--door-anim); }
-.door .key { fill: currentColor; stroke: none; }
-.doors .lbl {
-  font: italic 700 11px var(--font-title); fill: currentColor;
-  letter-spacing: .5px; transition: opacity var(--door-anim);
-}
-.doors .lbl-end { text-anchor: end; }
-.doors .lbl-secured { opacity: 0; }
-.door .leaf-closed { opacity: 0; }
+.plan .doors path { stroke: currentColor; }
+.plan .leaf-open, .plan .leaf-closed { stroke-width: 10; transition: opacity var(--door-anim); }
+.plan .leaf-closed { opacity: 0; }
+.plan .shaft { stroke-width: 4; }
+.plan .arrow { fill: currentColor; stroke: none; }
+.plan .disc { fill: currentColor; stroke: none; }
+.plan .key { fill: var(--plan-floor); stroke: none; }
+.plan .doors .wall-gap { stroke: var(--plan-floor); stroke-width: 15; }
+.lbl { font: italic 800 28px var(--font-title); fill: currentColor; transition: opacity var(--door-anim); }
+/* the unlocked labels let the walls show through, as in the stills */
+.lbl-unlocked { font-size: 24.5px; mix-blend-mode: lighten; }
+.lbl-secured { opacity: 0; }
+.lbl-mask { fill: var(--plan-floor); transition: opacity var(--door-anim); }
+.mask-secured { opacity: 0; }
+
+/* image02 marks five doors; the reboot stills mark eight. Until the reboot
+   the other three are plain walls. */
+.door-late { display: none; }
+.screen.state-reboot .door-late, .screen.state-secured .door-late,
+.screen.state-system-secured .door-late { display: inline; }
+.screen.state-reboot .door-plain, .screen.state-secured .door-plain,
+.screen.state-system-secured .door-plain { display: none; }
+
 /* UNLOCKED -> SECURED (A): doors redrawn closed, red -> green */
 .screen.state-secured .doors, .screen.state-system-secured .doors { color: var(--door-green); }
-.screen.state-secured .door .leaf-open, .screen.state-system-secured .door .leaf-open { opacity: 0; }
-.screen.state-secured .door .leaf-closed, .screen.state-system-secured .door .leaf-closed { opacity: 1; }
-.screen.state-secured .doors .lbl-unlocked, .screen.state-system-secured .doors .lbl-unlocked { opacity: 0; }
-.screen.state-secured .doors .lbl-secured, .screen.state-system-secured .doors .lbl-secured { opacity: 1; }
+.screen.state-secured .leaf-open, .screen.state-system-secured .leaf-open,
+.screen.state-secured .lbl-unlocked, .screen.state-system-secured .lbl-unlocked { opacity: 0; }
+.screen.state-secured .leaf-closed, .screen.state-system-secured .leaf-closed,
+.screen.state-secured .lbl-secured, .screen.state-system-secured .lbl-secured,
+.screen.state-secured .mask-secured, .screen.state-system-secured .mask-secured { opacity: 1; }
 
-/* SYSTEM SECURED frame (A-): wide green band, four sides; side rotation
-   direction unverified (I) — provisional. */
-.secured-frame { position: absolute; inset: 0; opacity: 0; transition: opacity 600ms; pointer-events: none; }
+/* SYSTEM SECURED frame (A-, 0400) */
+.secured-frame {
+  position: absolute; left: 32px; top: 80px; width: 694px; height: 697px;
+  border: solid var(--secured-frame); border-width: 14px 75px 11px 73px;
+  opacity: 0; transition: opacity 600ms; pointer-events: none; z-index: 3;
+}
 .screen.state-system-secured .secured-frame { opacity: 1; }
 .sf {
-  position: absolute; background: var(--secured-frame); color: #fff;
-  font: 800 20px var(--font-title); letter-spacing: 3px;
+  position: absolute; background: var(--secured-frame); color: var(--wall);
+  font: italic 800 37px/1 var(--font-title); white-space: nowrap;
   display: flex; align-items: center; justify-content: center;
 }
-.sf-top { top: 0; left: 0; right: 0; height: 10%; }
-.sf-bottom { bottom: 0; left: 0; right: 0; height: 10%; }
-.sf-left { left: 0; top: 10%; bottom: 10%; width: 9%; writing-mode: vertical-rl; }
-.sf-right { right: 0; top: 10%; bottom: 10%; width: 9%; writing-mode: vertical-rl; transform: rotate(180deg); }
+.sf-top, .sf-bottom { left: 75px; width: 397px; height: 59px; }
+.sf-top { top: 0; }
+.sf-bottom { bottom: 6px; }
+.sf-left, .sf-right { top: 0; height: 672px; width: 60px; background: none; font-size: 62px; letter-spacing: 3px; writing-mode: vertical-rl; }
+.sf-left { left: -69px; }
+.sf-right { right: -68px; transform: rotate(180deg); }
 
-/* --- keys + LEVEL strips (A) --- */
-.strip-keys, .strip-level {
-  position: absolute; background: var(--ink-black); color: var(--ink-on-black);
-  z-index: 2; padding: 4px 3px;
-}
-.strip-keys { left: 51.8%; top: 10%; width: 3.9%; height: 42.4%; }
-.strip-label { font: italic 9px var(--font-label); display: block; margin-bottom: 3px; }
-.keys-body { display: flex; flex-direction: column; gap: 2px; font: italic 9px/1.2 var(--font-label); }
-.keys-body .gap { height: 6px; }
-.strip-level { left: 51.7%; top: 56.4%; width: 3.9%; height: 22.5%; display: flex; flex-direction: column; align-items: center; }
-.level-list { display: flex; flex-direction: column; align-items: center; gap: 4px; font: bold 12px var(--font-tabs); }
-.level-active {
-  width: 17px; height: 17px; border-radius: 50%; background: var(--ink-on-black);
-  color: var(--ink-black); display: flex; align-items: center; justify-content: center;
-  font-size: 11px;
-}
-
-/* --- yellow title band (A) --- */
+/* --- yellow title band (A-) --- */
 .title-band {
-  position: absolute; left: 2.8%; top: 80.6%; width: 53%; height: 9.3%;
-  background: var(--band-yellow); z-index: 2;
-  display: flex; align-items: stretch; gap: 6px; padding: 4px;
+  position: absolute; left: 34px; top: 779px; width: 690px; height: 84px;
+  background: var(--band-yellow); display: flex; justify-content: space-between; padding: 9px 7px 6px;
 }
-.level-box {
-  width: 40px; background: var(--band-yellow-hi); border-color: var(--ink-black) var(--ink-black) var(--ink-black) var(--ink-black);
-  box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.lb-label { font: bold 8px var(--font-tabs); letter-spacing: 1px; }
-.lb-letter { font: 800 22px var(--font-title); }
-.title-center { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.title-ink {
-  background: var(--ink-black); color: #fff; text-align: center;
-  font: italic 800 20px var(--font-title); letter-spacing: .5px; padding: 2px;
-}
-.title-sub {
+.level-box { width: 52px; display: flex; flex-direction: column; justify-content: space-between; }
+.lb-label, .lb-letter, .title-ink, .title-sub, .screen-label, .sys-label, .head-box {
   background: var(--ink-black); color: var(--ink-on-black); text-align: center;
-  font: italic 600 11px var(--font-title); padding: 1px;
 }
+.lb-label { height: 15px; font: italic 800 11.5px/15px var(--font-title); letter-spacing: .5px; }
+.lb-letter { height: 45px; font: italic 800 38px/45px var(--font-title); }
+.title-center { width: 546px; display: flex; flex-direction: column; justify-content: space-between; }
+.title-ink { height: 43px; font: italic 800 32px/43px var(--font-title); }
+.title-sub { height: 20px; font: italic 800 16px/20px var(--font-title); }
 
-/* --- SCREEN bar (A) --- */
+/* --- SCREEN bar (A-) --- */
 .screen-bar {
-  position: absolute; left: 5.3%; top: 90.6%; width: 48.2%; height: 6.4%;
-  display: flex; align-items: center; z-index: 2;
+  position: absolute; left: 64px; top: 879px; width: 636px; height: 57px;
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
 }
-.screen-label {
-  background: var(--ink-black); color: #fff; font: italic 700 13px var(--font-title);
-  letter-spacing: 1px; padding: 3px 12px; z-index: 1;
-}
+.screen-bar > span { position: absolute; }
+.screen-label { left: 12px; top: 15px; width: 150px; height: 25px; font: italic 800 21px/25px var(--font-title); }
+.screen-tip { left: 162px; top: 16px; width: 15px; height: 23px; background: var(--tab-light); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .screen-tab {
-  flex: 1; margin-left: -10px; background: var(--tab-light); color: var(--ink-black);
-  font: italic 700 16px var(--font-title);
-  clip-path: polygon(0 50%, 16px 0, 100% 0, 100% 100%, 16px 100%);
-  display: flex; align-items: center; padding-left: 26px;
+  left: 175px; top: 7px; width: 451px; height: 40px; background: var(--tab-light); color: var(--list-ink);
+  font: italic 800 25px/40px var(--font-title); text-align: center; padding-left: 20px;
+  clip-path: polygon(0 50%, 28px 0, 100% 0, 100% 100%, 28px 100%);
 }
 
-/* --- right column: tabs, module, pad, list, sys icons (A) --- */
-.tabs-row { position: absolute; display: flex; gap: 4px; z-index: 2; }
-.tabs-top { left: 57.7%; top: 9.4%; width: 37.4%; height: 3.6%; }
-.tabs-glitch { left: 58.2%; top: 65.2%; width: 36.8%; height: 3.6%; }
+/* --- right column: tabs (A) --- */
+.tabs-row { position: absolute; left: 746px; width: 423px; display: flex; }
+.tabs-top { top: 100px; height: 29px; }
+.tabs-glitch { top: 628px; height: 26px; }
 .tab {
-  flex: 1; background: var(--button-face); color: var(--btn-ink);
-  font: bold 11px var(--font-tabs); letter-spacing: 1px;
-  display: flex; align-items: center; justify-content: center; gap: 4px;
-  text-shadow: 1px 1px 0 var(--emboss-dark); cursor: default;
+  width: 97px; color: var(--chassis); font: 700 17px var(--font-tabs); letter-spacing: 1px;
+  border: solid var(--bev-lo); border-width: 2px 2px 0 0; box-shadow: inset 1px 1px 0 var(--bev-hi);
+  display: flex; align-items: center; justify-content: center; cursor: default;
+  /* engraved: dark upper-left edge, light lower-right edge */
+  text-shadow: -1px -1px 0 var(--emboss-dark), 1px 1px 0 var(--emboss-light);
 }
-.tab-active { flex: 1.7; }
+.tab-active {
+  width: 134px; border-width: 2px 0 0 2px; justify-content: space-between; padding-left: 9px;
+  font-size: 20px; align-items: flex-end; line-height: 23px;
+  /* raised */
+  text-shadow: -1px -1px 0 var(--emboss-light), 1px 1px 0 var(--emboss-dark);
+}
+.tab-active + .tab { border-left-width: 2px; }
 .burger {
-  width: 10px; height: 8px; flex: none;
-  border-top: 2px solid var(--btn-ink); border-bottom: 2px solid var(--btn-ink);
-  box-shadow: 0 2px 0 var(--emboss-dark);
+  width: 15px; height: 22px; align-self: center; flex: none;
+  background: repeating-linear-gradient(var(--bev-lo) 0 4px, var(--bev-hi) 4px 5px, transparent 5px 8.5px);
 }
 
-.module {
-  position: absolute; left: 57.7%; top: 13.3%; width: 37.4%; height: 40.3%;
-  background: var(--module-bg); z-index: 2; padding: 8px;
-  display: flex; flex-direction: column;
+/* --- modules (A) --- */
+.module, .glitch-list {
+  position: absolute; left: 746px; width: 484px;
+  border: 2px solid; border-color: var(--bev-hi) var(--bev-lo) var(--bev-lo) var(--bev-hi);
+  outline: 1px solid var(--bev-lo);
 }
-.mod-head { display: flex; gap: 6px; }
-.head-box {
-  background: var(--ink-black); color: #fff; font: italic 800 14px var(--font-title);
-  padding: 2px 9px; display: flex; align-items: center; gap: 5px;
-}
-.headlights .bulb { stroke: var(--exp-green); fill: none; stroke-width: 1.6; }
-.mod-view { flex: 1; min-height: 0; }
-.veh-top { width: 100%; height: 100%; }
+.module { top: 128px; height: 390px; background: var(--module-bg); }
+.module > * { position: absolute; }
+
+/* vehicle module: offsets = screen position minus (748,130) */
+.mod-vehicle { background: var(--chassis); }
+.mod-view { left: 4px; top: 4px; width: 472px; height: 378px; }
+.ground { fill: url(#vehGround); }
+.ground-a { stop-color: var(--ground-dark); } .ground-b { stop-color: var(--ground-light); }
+.beam-far { stop-color: var(--beam-far); } .beam-near { stop-color: var(--beam-near); }
 .road { fill: var(--road-yellow); }
 .road-dot { fill: #fff; }
-.cone { fill: var(--cone); transition: opacity 300ms; }
-.blue-arrow { stroke: var(--tag-blue); fill: none; stroke-width: 2.5; }
-.red-arrow { stroke: var(--door-red); fill: none; stroke-width: 2.5; }
-.body rect { fill: #b9c8e2; stroke: var(--wall); stroke-width: 2; }
-.body .roof { fill: #93a7c9; }
-.body .glass { stroke: var(--wall); stroke-width: 2; }
-.flap { fill: var(--door-red); stroke: none; opacity: 0; }
-.mod-speed { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 3px 0; }
-.speed-pill { background: var(--ink-black); color: #fff; font: bold 12px var(--font-tabs); padding: 1px 8px; border-radius: 2px; }
-.speed-unit { font: italic 700 13px var(--font-title); color: var(--btn-ink); }
-.mod-bottom { background: var(--ink-black); padding: 4px 6px; display: flex; gap: 10px; align-items: center; }
-.exp-col { display: flex; flex-direction: column; gap: 3px; }
-.exp { display: flex; align-items: center; gap: 5px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.cone { fill: url(#beam); }
+.headlight-parts { transition: opacity 300ms; }
+.blue-arrow { stroke: var(--tag-blue); fill: none; stroke-width: 3; }
+.blue-head { fill: var(--tag-blue); }
+.red-arrow { fill: var(--exp-red); }
+.car-shadow { fill: var(--car-shadow); }
+.car-shadow-line { stroke: var(--car-shadow); stroke-width: 3.5; }
+.mirror { stroke: var(--wall); stroke-width: 4; fill: none; }
+.car { fill: var(--car); stroke: var(--car-line); stroke-width: 1; }
+.car-line, .rack rect, .rack path { fill: none; stroke: var(--car-line); stroke-width: 1.4; }
+.rack rect { fill: var(--car-line); } .rack path { fill: var(--car); stroke: none; }
+.flap { fill: var(--exp-red); opacity: 0; }
+.views-ground { fill: var(--ink-black); }
+.veh-front, .veh-side { stroke: var(--car); stroke-width: 2.2; fill: none; stroke-linejoin: round; }
+.veh-front .solid, .veh-side .solid { fill: var(--car); stroke: none; }
+.veh-front .glass { fill: var(--ink-black); }
+.veh-front .grille { fill: var(--car-line); stroke: none; }
+.head-box { top: 8px; height: 28px; font: italic 800 26px/27px var(--font-title); }
+.head-status { left: 4px; width: 230px; }
+.headlights { left: 246px; width: 222px; font-size: 21px; text-align: left; padding-left: 27px; }
+.bulb { position: absolute; right: 23px; top: 7px; fill: var(--wall); }
+.speed-pill {
+  left: 134px; top: 240px; width: 39px; height: 27px; border-radius: 50%;
+  background: var(--ink-black); color: #fff; font: 800 17px/27px var(--font-title); text-align: center;
+}
+.speed-unit { left: 180px; top: 243px; font: italic 700 15px/20px var(--font-title); color: var(--ink-black); }
+.exp-col { left: 15px; top: 270px; width: 110px; }
+.exp { display: flex; align-items: center; height: 26.4px; gap: 11px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 4px solid #1a2130; }
 .dot-green { background: var(--exp-green); }
 .dot-red { background: var(--exp-red); }
-.exp-tag { font: bold 10px var(--font-tabs); letter-spacing: .5px; color: #fff; padding: 1px 7px; }
-.tag-black { background: var(--ink-black); border: 1px solid var(--bev-hi2); }
-.tag-blue { background: var(--tag-blue); }
-.veh-views { flex: 1; display: flex; align-items: center; gap: 7px; }
-.veh-views svg { stroke: var(--wall); fill: none; stroke-width: 1.6; flex: none; }
-.veh-front { width: 40px; } .veh-side { width: 70px; }
-.veh-type { color: var(--btn-ink); font: 8px/1.3 var(--font-label); }
+.exp-tag {
+  width: 80px; height: 22px; padding-left: 9px; color: #fff; font: italic 800 17px/22px var(--font-title);
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
+}
+.tag-black { background: var(--ink-black); }
+.tag-blue { background: var(--tag-blue); color: #a9cbff; }
+.veh-type { left: 245px; top: 281px; color: var(--ink-on-black); font: 700 10.5px/12px var(--font-label); }
 
-.mod-reboot { display: none; align-items: center; justify-content: center; gap: 16px; }
-.disk-icon { width: 64px; height: 64px; flex: none; }
-.disk-edge { stroke: #0d3a26; stroke-width: 4; fill: var(--secured-face); }
+/* reboot module: offsets = screen position minus (748,130) */
+.mod-reboot { display: none; }
+.disk-icon { left: 209px; top: 90px; width: 86px; height: 86px; }
+.disk-edge { stroke: var(--ink-black); stroke-width: 4; fill: var(--secured-face); }
 .disk-cream { fill: #e8d9a8; }
-.disk-black { fill: #0d1117; }
-.reboot-box { background: var(--reboot-box); border-color: var(--ink-black) var(--ink-black) var(--ink-black) var(--ink-black); box-shadow: none; padding: 8px 16px; text-align: center; color: var(--ink-black); }
-.reboot-main { font: italic 800 26px var(--font-title); letter-spacing: 1px; }
-.reboot-sub { font: italic 800 16px var(--font-title); margin-top: 2px; }
+.disk-black { fill: var(--ink-black); }
+.reboot-box { left: 33px; top: 219px; width: 423px; height: 105px; background: var(--reboot-box); border: 4px solid var(--ink-black); text-align: center; color: var(--ink-black); }
+.reboot-main { font: italic 800 30px/40px var(--font-title); margin-top: 13px; }
+.reboot-sub { font: italic 800 19px/28px var(--font-title); }
 
 /* which module/list shows per state: the reboot module and the boot list
    stay up once rebooting starts (A, 1:53:58 -> 1:54:04). */
@@ -311,62 +359,66 @@ body { margin: 0; background: #000; overflow: hidden; }
 .screen.state-reboot .mod-reboot, .screen.state-secured .mod-reboot,
 .screen.state-system-secured .mod-reboot,
 .screen.state-reboot #listReboot, .screen.state-secured #listReboot,
-.screen.state-system-secured #listReboot { display: flex; }
+.screen.state-system-secured #listReboot { display: block; }
 #listReboot { display: none; }
 
-/* button pad (A) */
+/* button pad (A): cells share thin dark rules, no gaps */
 .button-pad {
-  position: absolute; left: 57.5%; top: 55.6%; width: 38.2%; height: 8%;
-  display: flex; flex-direction: column; gap: 3px; z-index: 2;
+  position: absolute; left: 746px; top: 533px; width: 484px; height: 80px;
+  border: solid var(--bev-lo); border-width: 2px 0 0 2px; outline: 1px solid var(--bev-hi);
 }
-.pad-row { flex: 1; display: flex; gap: 4px; }
+.pad-row { height: 39px; display: flex; }
 .btn {
-  flex: 1; background: var(--button-face); color: var(--btn-ink);
-  font: bold 12px var(--font-tabs); letter-spacing: 1px;
-  display: flex; align-items: center; justify-content: center;
-  text-shadow: 1px 1px 0 var(--emboss-dark); cursor: default;
+  width: 154px; background: var(--button-face); color: var(--button-face);
+  border: solid var(--bev-lo); border-width: 0 2px 2px 0; box-shadow: inset 1px 1px 0 var(--bev-hi);
+  font: 700 17px var(--font-tabs); letter-spacing: 1px;
+  display: flex; align-items: center; justify-content: center; cursor: default;
+  text-shadow: -1px -1px 0 var(--emboss-dark), 1px 1px 0 var(--emboss-light);
 }
-.btn-icon { flex: .75; }
-/* ▶ grey -> green when the doors close (A, 1:54:04) */
-.screen.state-secured .btn-play, .screen.state-system-secured .btn-play { background: var(--secured-face); }
+.btn:first-child { width: 174px; }
+.btn-icon { width: 77px; font-family: "DejaVu Sans", sans-serif; font-size: 20px; }
+.btn-icon:last-child { font-size: 28px; }
+/* ▶ pressed and green: image02 and once the doors close (1:54:04) */
+.screen.state-unlocked .btn-play, .screen.state-secured .btn-play,
+.screen.state-system-secured .btn-play { background: #2f4159; box-shadow: none; color: var(--exp-green); }
 
 /* GLITCHES list (A-) */
 .glitch-list {
-  position: absolute; left: 58.2%; top: 69.1%; width: 36.8%; height: 18.5%;
-  background: var(--list-bg); z-index: 2; padding: 4px 8px;
-  display: flex; flex-direction: column; justify-content: space-evenly; overflow: hidden;
+  top: 653px; height: 193px; background: var(--list-bg);
+  border: 11px solid var(--chassis); border-bottom-width: 8px; box-shadow: 0 0 0 1px var(--bev-hi);
+  padding: 7px 0 0 8px; overflow: hidden;
 }
-.row { display: flex; align-items: center; gap: 7px; }
-.pill { font: bold 9px var(--font-tabs); letter-spacing: .5px; color: #fff; padding: 1px 6px; flex: none; }
+.row { display: flex; align-items: center; height: 27.4px; gap: 10px; }
+.pill { width: 79px; height: 21px; font: italic 800 15px/21px var(--font-title); text-align: center; color: var(--list-bg); flex: none; }
 .pill-clear { background: var(--pill-clear); }
 .pill-check, .pill-failed { background: var(--pill-red); }
-.row-text { font: italic 700 12px var(--font-title); color: var(--list-ink); white-space: nowrap; }
+.row-text { font: italic 800 21px var(--font-title); color: var(--list-ink); white-space: nowrap; }
 
-/* SYS ICONS bar (A) */
+/* SYS ICONS bar (A-) */
 .sys-icons {
-  position: absolute; left: 57.4%; top: 90.5%; width: 38.2%; height: 6.1%;
-  display: flex; align-items: center; gap: 6px; z-index: 2;
+  position: absolute; left: 748px; top: 870px; width: 487px; height: 60px;
+  background: var(--tab-light); outline: 2px solid var(--bev-lo);
 }
-.sys-label { background: var(--ink-black); color: #fff; font: italic 700 11px var(--font-title); letter-spacing: 1px; padding: 3px 7px; flex: none; }
-.sys-strip {
-  flex: 1; background: var(--tab-light); height: 100%;
-  display: flex; align-items: center; justify-content: space-around; padding: 2px 10px;
-}
-.sys-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.sys-cell svg { stroke: #3a4356; fill: none; stroke-width: 1.5; width: 22px; height: 15px; }
-.sys-cell .smudge { background: var(--smudge); }
+.sys-label { position: absolute; left: 9px; top: 21px; width: 144px; height: 23px; font: italic 800 18px/23px var(--font-title); }
+.sys-strip { position: absolute; left: 157px; top: 0; width: 330px; height: 60px; fill: none; }
+.sys-disk { stroke: #9aa9c0; stroke-width: 1.5; }
+.sys-shape { fill: #8696af; }
+.sys-dark { fill: #46536a; } .sys-eye { fill: #a9b7cd; }
+.sys-trash { fill: #8696af; stroke: #56647c; stroke-width: 1.2; }
+.sys-caption { stroke: var(--smudge); stroke-width: 5; stroke-linecap: round; opacity: .6; }
 
-/* --- vehicle stopped state (C/A-): 0 mph, lights off, doors open in the
-   graphic, EXP green -> red. Two doors open as in the film, not four (C). */
-.screen.state-stopped .cone { opacity: 0; }
-.screen.state-stopped .headlights .bulb { stroke: #6b7484; }
+/* --- vehicle stopped (hook 5). image03 (A-): 0 mph, no beams, no
+   "headlights on". Source C only, provisional: open doors in the graphic
+   (two, as on the real car, not four) and EXP tags turning red. */
+.screen.state-stopped .headlight-parts { opacity: 0; }
+.screen.state-stopped .headlights { display: none; }
 .screen.state-stopped .flap { opacity: 1; }
 .screen.state-stopped .dot-green { background: var(--exp-red); }
-.screen.state-stopped .tag-black { background: var(--tag-blue); border-color: var(--tag-blue); }
+.screen.state-stopped .tag-black { background: var(--tag-blue); color: #a9cbff; }
 
 /* Mac arrow pointer (A, 0:53:36) */
 .mac-pointer {
-  position: absolute; z-index: 9; width: 16px; height: 22px; pointer-events: none;
+  position: absolute; left: 0; top: 0; z-index: 9; width: 16px; height: 22px; pointer-events: none;
   display: none; background: #101010;
   clip-path: polygon(0 0, 0 100%, 30% 74%, 48% 100%, 62% 94%, 44% 69%, 82% 69%);
   filter: drop-shadow(1px 1px 0 rgba(255, 255, 255, .35));
@@ -374,5 +426,5 @@ body { margin: 0; background: #000; overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .door .leaf-open, .door .leaf-closed, .doors .lbl, .secured-frame { transition: none; }
+  .plan .leaf-open, .plan .leaf-closed, .lbl, .lbl-mask, .secured-frame, .headlight-parts { transition: none; }
 }

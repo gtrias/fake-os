@@ -30,32 +30,33 @@
       <tr><th>Movie / series</th><td>Jurassic Park (1993)</td></tr>
       <tr><th>Year</th><td>1993</td></tr>
       <tr><th>Director</th><td>Steven Spielberg</td></tr>
-      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — chassis and states documented with screenshots (A/A-), but the colors and typography are provisional (4K/DVD edition not fixed) and the map is an eyeballed approximation (I).</td></tr>
-      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#3d4f73" title="bluish chassis"></span><span class="swatch" style="background:#c9992e" title="yellow title band"></span><span class="swatch" style="background:#2f9e63" title="closed doors / green ▶"></span><span class="swatch" style="background:#a83a3a" title="open doors / red pills"></span><span class="swatch" style="background:#c7d2e4" title="lists and menu bar"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — chassis, map and states documented with screenshots (A/A-), but the colors and typography are provisional (4K/DVD edition not fixed).</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#3d4f73" title="bluish chassis"></span><span class="swatch" style="background:#c9992e" title="yellow title band"></span><span class="swatch" style="background:#2fb873" title="closed doors"></span><span class="swatch" style="background:#cf4a42" title="open doors"></span><span class="swatch" style="background:#c7d2e4" title="lists and menu bar"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
       <tr><th>Typography</th><td>Chicago/Monaco for the Mac chassis and Helvetica/Eurostile for labels — provisional; the dossier fixes no font (4K/DVD edition undetermined).</td></tr>
-      <tr><th>Behavior</th><td>Main state with an SVG map of eight gates: <code>unlocked</code> (red open doors, vehicle at 13 mph), <code>reboot</code> («REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP»), <code>secured</code> (green doors and green ▶), <code>system-secured</code> (SYSTEM SECURED frame on all four sides) and <code>stopped</code> (vehicle at 0 mph, lights off). Provisional automatic demo: at 12 s the doors close and 3 s later the frame appears. The decorative controls (tabs, keypad, SYS ICONS) have no listeners, as in the movie.</td></tr>
+      <tr><th>Behavior</th><td>Main state with an SVG map of the visitor centre: <code>unlocked</code> (five red open doors, vehicle at 13 mph), <code>reboot</code> (eight red open doors, «REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP»), <code>secured</code> (the eight doors green and closed, green ▶), <code>system-secured</code> (SYSTEM SECURED frame on all four sides) and <code>stopped</code> (vehicle at 0 mph, lights off). Provisional automatic demo: at 12 s the doors close and 3 s later the frame appears. The decorative controls (tabs, keypad, SYS ICONS) have no listeners, as in the movie.</td></tr>
       <tr><th>Folder</th><td><code>s1/</code> · <a href="../s1/">interactive version</a></td></tr>
-      <tr><th>Screenshots</th><td><code>refs/s1/</code> (5 selected) · <a href="../refs/s1/compare/">before/after comparisons</a></td></tr>
+      <tr><th>Screenshots</th><td><code>refs/s1/</code> (5 selected) · <a href="../refs/s1/compare/">comparisons with the stills</a></td></tr>
     </tbody>
   </table>
 </section>
 
 <section>
   <h2>What it is and what it shows</h2>
-  <p>NEDRYLAND is the program Dennis Nedry uses to control the park gates from his Macintosh. The tribute reproduces the full chassis: Mac menu bar, <code>location</code>/<code>keys</code>/<code>LEVEL</code> strip, yellow title band with LEVEL, <code>SCREEN</code> bar, <code>VEHICLE/TOUR/POWER/TIME</code> tabs, two-row keypad, <code>GLITCHES</code> list with CLEAR/CHECK/FAILED pills and <code>SYS ICONS</code> bar. The main view is the map with eight gates and the UNLOCKED/SECURED/REBOOTING/SYSTEM SECURED/STOPPED states.</p>
+  <p>NEDRYLAND is the program Dennis Nedry uses to control the park gates from his Macintosh. The tribute reproduces the full chassis: Mac menu bar, <code>location</code>/<code>keys</code>/<code>LEVEL</code> strip, yellow title band with LEVEL, <code>SCREEN</code> bar, <code>VEHICLE/TOUR/POWER/TIME</code> tabs, two-row keypad, <code>GLITCHES</code> list with CLEAR/CHECK/FAILED pills and <code>SYS ICONS</code> bar. The main view is the plan of the visitor centre with its security gates and the UNLOCKED/SECURED/REBOOTING/SYSTEM SECURED/STOPPED states.</p>
   <h3>How the interactive version works</h3>
-  <p>The states are managed with a simple state machine (UNLOCKED → SECURED → SYSTEM SECURED frame) and the transitions have provisional durations: the movie only says the doors go from UNLOCKED to SECURED in under 6 seconds. The map is generated with SVG to simulate the eight gates and their positions. State changes only come from the provisional automatic demo or the keyboard hooks declared in app.js (1–5, r).</p>
+  <p>The states are managed with a simple state machine (UNLOCKED → SECURED → SYSTEM SECURED frame) and the transitions have provisional durations: the movie only says the doors go from UNLOCKED to SECURED in under 6 seconds. The map is an SVG traced over the stills after correcting their perspective with the film&#x27;s own grid. It marks five gates while the vehicle is on screen and eight from the reboot on, as the stills do. State changes only come from the provisional automatic demo or the keyboard hooks declared in app.js (1–5, r).</p>
 </section>
 
 <section>
   <h2>Reference screenshots</h2>
   <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them. The mp4s are not committed: only the extracted frames remain in <code>refs/</code>.</p>
   <div class="shots">
-<figure><img src="../refs/s1/01_53_58_nedryland.webp" alt="Movie 1:53:58 (A): NEDRYLAND in the unlocked state, map with eight gates and vehicle at 13 mph." loading="lazy"><figcaption>01_53_58_nedryland.webp — Movie 1:53:58 (A): NEDRYLAND in the unlocked state, map with eight gates and vehicle at 13 mph.</figcaption></figure>
+<figure><img src="../refs/s1/01_53_58_nedryland.webp" alt="Movie 1:53:58 (A): the system rebooting, plan with eight unlocked gates." loading="lazy"><figcaption>01_53_58_nedryland.webp — Movie 1:53:58 (A): the system rebooting, plan with eight unlocked gates.</figcaption></figure>
 <figure><img src="../refs/s1/01_54_04_nedryland.webp" alt="Movie 1:54:04 (A): doors closed in green with the ▶ button." loading="lazy"><figcaption>01_54_04_nedryland.webp — Movie 1:54:04 (A): doors closed in green with the ▶ button.</figcaption></figure>
 <figure><img src="../refs/s1/sci_fie_0400_system_secured.png" alt="Third-party reference (C): the SYSTEM SECURED frame." loading="lazy"><figcaption>sci_fie_0400_system_secured.png — Third-party reference (C): the SYSTEM SECURED frame.</figcaption></figure>
-<figure><img src="../refs/s1/sci_fie_image02_doors.png" alt="Third-party reference (C): the park gates." loading="lazy"><figcaption>sci_fie_image02_doors.png — Third-party reference (C): the park gates.</figcaption></figure>
+<figure><img src="../refs/s1/sci_fie_image02_doors.png" alt="Third-party reference (C): whole screen with the vehicle at 13 mph and five unlocked gates." loading="lazy"><figcaption>sci_fie_image02_doors.png — Third-party reference (C): whole screen with the vehicle at 13 mph and five unlocked gates.</figcaption></figure>
 <figure><img src="../refs/s1/sci_fie_image03_composition.png" alt="Third-party reference (C): screen composition." loading="lazy"><figcaption>sci_fie_image03_composition.png — Third-party reference (C): screen composition.</figcaption></figure>
+<figure><img src="../refs/s1/compare/compare_s1_plan-overlay.png" alt="The plan drawn here laid over the perspective-corrected stills." loading="lazy"><figcaption>compare_s1_plan-overlay.png — Comparison: the plan drawn here laid over the perspective-corrected stills (white = both coincide).</figcaption></figure>
   </div>
 </section>
 
@@ -66,10 +67,12 @@
     <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
     <tbody>
 <tr><td>Macintosh chassis: bars, location/keys/LEVEL strip, yellow band, tabs, keypad, GLITCHES, SYS ICONS</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>visible at 1:53:58 and 1:54:04</td></tr>
-<tr><td>Map with eight gates and UNLOCKED/SECURED states</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>1:53:58 and 1:54:04</td></tr>
-<tr><td>SYSTEM SECURED frame</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>third-party references without timestamp</td></tr>
-<tr><td>Stopped state (vehicle at 0 mph, lights off)</td><td class="lbl-cell"><span class="lbl ln">C/A-</span></td><td>dossier states and transitions table; no screenshot of its own</td></tr>
-<tr><td>Map geometry and gate positions</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>eyeballed; the reference map is organic and here it is a polygon approximation</td></tr>
+<tr><td>Map with eight gates, UNLOCKED and SECURED</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>1:53:58 and 1:54:04</td></tr>
+<tr><td>Map with five gates while the vehicle is on screen</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>image02, without timestamp</td></tr>
+<tr><td>SYSTEM SECURED frame, with its text direction</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>still 0400, without timestamp</td></tr>
+<tr><td>Stopped vehicle: 0 mph, no headlight beams</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>image03, without timestamp (another view in the map area)</td></tr>
+<tr><td>Stopped vehicle: open car doors, red EXP tags</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>third-party description; image03 shows EXP 4 and 5 still green</td></tr>
+<tr><td>Map geometry and gate positions</td><td class="lbl-cell"><span class="lbl la">A</span></td><td>traced over 1:53:58 and 1:54:04 with the perspective corrected; the bottom strip comes from image02 (A-)</td></tr>
 <tr><td>Colors and typography</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>4K/DVD edition not fixed</td></tr>
 <tr><td>Transition durations</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the movie only fixes «doors in &lt; 6 s»; the demo uses 12 s</td></tr>
     </tbody>
@@ -80,7 +83,8 @@
   <h2>What is provisional and why</h2>
   <ul class="prov">
 <li>Colors: all from the dossier samples (cold copy of 1:53:58) or working values; the 4K/DVD edition is not fixed.</li>
-<li>Map geometry: eyeballed polygon approximation, not a measured drawing; the vehicle module is simplified.</li>
+<li>Map in the stopped state: no still shows it, so it repeats the five gates of the unlocked state.</li>
+<li>Open car doors and red EXP tags in the stopped state: source C only.</li>
 <li>Provisional transition durations: no documented duration beyond «&lt; 6 s».</li>
 <li>Not built: the Tour/Paddocks views (empty in the dossier), the MPW screen with EXECUTE ? (empty in the dossier) and Nedry&#x27;s S5 animation (empty in the dossier).</li>
   </ul>

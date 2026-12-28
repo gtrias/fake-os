@@ -7,21 +7,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- One Macintosh screen (SuperMatch 20-T, ~4:3 by inference I), fixed
-       1280x960, scaled to the viewport like S2. Positions and sizes are the
-       dossier's «S1: composition» table (percentages of the lit screen,
-       1-2 point error). Every colour is a CSS variable in style.css: the
-       edition (4K vs DVD) is not pinned, so none is definitive. Every text
-       carries its dossier tag (A/A-/C/I); illegible text is drawn as
-       smudges (Gap), never invented.
+  <!-- One Macintosh screen (SuperMatch 20-T, ~4:3), fixed 1280x960, scaled
+       to the viewport like S2. Positions and sizes were measured on the
+       perspective-corrected stills (image03 and image02 for the whole
+       screen, 1:53:58 / 1:54:04 for the upper part). Every colour is a CSS
+       variable in style.css: the edition (4K vs DVD) is not pinned, so none
+       is definitive. Every text carries its dossier tag (A/A-/C/I);
+       illegible text is drawn as smudges (Gap), never invented.
        Controls the film never shows operating carry data-decorative and
        carry NO listeners (dossier «Gaps / Functionals»): clicking them does
        nothing, by design. State changes come only from app.js keyboard
        hooks (inspection hooks, not film UI) and the provisional auto-demo.
        S5 (Nedry animation) is NOT built: placement, size, title and loop
-       are Gaps in the dossier; deferred to a later phase.
-       Plan geometry is traced by eye from 01_53_58 / 01_54_04 / image02:
-       an approximation, not a measured drawing (I). -->
+       are Gaps in the dossier; deferred to a later phase. -->
   <div class="stage">
     <div class="screen state-unlocked" id="screen">
       <!-- Mac menu bar: light band; menu text illegible in every capture
@@ -38,16 +36,19 @@
         <span class="menubar-right"><span class="smudge sm-sm"></span></span>
       </header>
 
-      <!-- Chassis: the blue-grey body the two columns sit on; the columns
-           are separated by this frame (dossier «blue frame»). -->
-      <div class="chassis" aria-hidden="true"></div>
+      <!-- Chassis (A-, image03): one outer frame, split by a vertical rule
+           between the columns and a horizontal rule above the SCREEN and SYS
+           ICONS bars; grey plate behind the plan and its strips. -->
+      <div class="chassis" aria-hidden="true">
+        <i class="plate"></i><i class="rule rule-v"></i><i class="rule rule-h"></i>
+      </div>
 
       <!-- Left strip: location / main: / coords, three chips, area / entry:
            and codes (A, 1:53:58). The two last codes are illegible in every
            capture (Gap): smudges. -->
       <div class="strip-left">
-        <div class="block-black">
-          <span>location</span>
+        <span class="strip-label">location</span>
+        <div class="block-black block-location">
           <span>main:</span>
           <span class="gap"></span>
           <span>x=90</span>
@@ -57,127 +58,187 @@
         <button class="chip" type="button" data-decorative="true" aria-disabled="true">security</button>
         <button class="chip" type="button" data-decorative="true" aria-disabled="true">power</button>
         <button class="chip" type="button" data-decorative="true" aria-disabled="true">fence</button>
-        <div class="block-black block-tall">
-          <span>area</span>
+        <span class="strip-label label-area">area</span>
+        <div class="block-black block-area">
           <span>entry:</span>
-          <span>t099</span><span>t098</span><span>ta97</span><span>t095</span><span>t094</span><span>t093</span><span>t092</span>
           <span class="gap"></span>
+          <span>t099</span><span>t098</span><span>ta97</span><span>t095</span><span>t094</span><span>t093</span><span>t092</span>
           <span>p00p</span><span>p03p</span><span>p04p</span><span>p06p</span><span>p08p</span>
           <span class="gap"></span>
           <span>t234</span><span>t098</span><span>t678</span><span>t980</span><span>t645</span><span>t892</span>
-          <span class="smudge-line"><i class="smudge sm-xs"></i><i class="smudge sm-xs"></i></span>
+          <span class="gap"></span>
+          <span><i class="smudge"></i></span><span><i class="smudge"></i></span>
         </div>
       </div>
 
-      <!-- Viewer: the plan of the visitor centre (A). Black ground,
-           whitish grid, thick white walls, eight doors. -->
+      <!-- Viewer: the plan of the visitor centre (A). Traced over the
+           perspective-corrected stills 1:53:58, 1:54:04 and image02: the
+           film's own grid was fitted to a square lattice, so 1 grid cell =
+           80 units and grid lines sit at multiples of 80. The curved
+           corridors are arcs around the centre mark at (77,1203).
+           Doors: image02 (vehicle on screen) marks five; both reboot stills
+           mark eight. The three extra ones carry .door-late. -->
       <section class="viewer" id="viewer" aria-label="Control Room / Plan View">
-        <svg class="plan" viewBox="0 0 540 677" role="img"
-             aria-label="Plan of the visitor centre with eight doors">
-          <defs>
-            <pattern id="gridp" width="27" height="27" patternUnits="userSpaceOnUse">
-              <path d="M27 0 H0 V27" fill="none" class="grid-line"/>
-            </pattern>
-          </defs>
-          <rect class="grid-fill" x="0" y="0" width="540" height="677" fill="url(#gridp)"/>
-          <g class="walls">
-            <!-- main room (rounded blob, top-left) -->
-            <polygon points="19,78 64,29 162,12 253,41 287,103 290,169 260,227 200,252 124,243 64,194"/>
-            <line class="dash" x1="64" y1="54" x2="162" y2="227"/>
-            <rect x="70" y="62" width="36" height="18"/>
-            <rect x="118" y="82" width="36" height="18"/>
-            <rect x="196" y="176" width="36" height="18"/>
-            <rect x="120" y="212" width="30" height="16"/>
-            <!-- curved band under the main room -->
-            <path class="open" d="M52,262 Q160,330 284,268"/>
-            <path class="open" d="M64,278 Q160,340 272,284"/>
-            <!-- rotated corridor wing (right) -->
-            <polygon points="354,243 418,190 464,124 509,157 464,227 418,276"/>
-            <path class="open" d="M368,240 L472,140 M378,252 L482,152 M388,264 L492,164"/>
-            <polygon class="open" points="440,196 470,170 486,182 456,208"/>
-            <!-- left arc walls -->
-            <path class="open" d="M20,372 A150 150 0 0 0 176,540"/>
-            <path class="open" d="M44,392 A122 122 0 0 0 158,516"/>
-            <!-- bottom rooms -->
-            <polygon points="328,516 449,516 449,607 328,607"/>
-            <rect x="344" y="560" width="34" height="16"/>
-            <rect x="392" y="560" width="34" height="16"/>
-            <polygon class="open" points="390,430 452,430 452,492 390,492"/>
-            <circle class="open" cx="412" cy="452" r="9"/>
-            <circle class="open" cx="430" cy="470" r="9"/>
+        <svg class="plan" viewBox="36 34 1055 1298" role="img"
+             aria-label="Plan of the visitor centre and its security doors">
+          <path class="grid-line" d="M80,34V1332M160,34V1332M240,34V1332M320,34V1332M400,34V1332M480,34V1332M560,34V1332M640,34V1332M720,34V1332M800,34V1332M880,34V1332M960,34V1332M1040,34V1332M36,80H1091M36,160H1091M36,240H1091M36,320H1091M36,400H1091M36,480H1091M36,560H1091M36,640H1091M36,720H1091M36,800H1091M36,880H1091M36,960H1091M36,1040H1091M36,1120H1091M36,1200H1091M36,1280H1091"/>
+          <!-- the building hides the grid; the court inside the ring does not -->
+          <path class="floor" d="M36,630.9L85.5,632V628C65.9,555.2 79,443.2 103.1,372.5C131.2,289.9 180.4,220.4 248.5,165.9C319.5,109 393.5,78.8 480.4,54.4L487.8,52.2L621.7,110.5L643.1,282.2L709.4,319.2L706,412L777.6,500L914.8,407.7L891.5,365.5L967,312L993.3,350.3L961.7,373L1052.1,510.7L909,615.5L880.7,641.7L934.6,730.3A998.3,998.3 0 0 1 1058.2,1239L1056.7,1249.3L871.1,1315L807,1317V1332H316.3A275.3,275.3 0 0 0 36,929.9Z"/>
+          <!-- centre mark of the ring corridor and the dashed axis through it -->
+          <path class="axis" d="M573,34L77,1203"/>
+          <path class="axis" d="M405,880A462,462 0 0 1 516.2,1332"/>
+          <path class="centre-mark" d="M36,1203H115M76.5,1160V1257"/>
+          <path class="wall-dim" d="M279.1,179L308.2,167.3L319.7,192.3L290,204ZM321.2,163.6L349.7,151.4L359.9,176.9L330.7,188.3ZM590,292.5L616,286.9L624,320L598.1,325.4ZM601.8,335L628,330.8L633.9,363.2L609.4,367.6ZM757.4,492.9L646.7,587.1L532,681M705.4,551.3L650.8,598L543,691"/>
+          <g class="wall-hair">
+            <!-- main room: desks and platform steps -->
+            <path d="M411.7,153.4L472.5,105.2L586.2,158.2L584.1,238.8C507.7,244.1 456.1,210.4 411.7,153.4ZM174.1,257.2L263.5,292.2L245.7,335.4L157.2,301ZM277.4,298.5L366.5,333.5L349.7,376.8L260.2,342.2ZM311.6,524.1L400.3,558.5L383.3,602.3L294.9,567.3ZM521.6,417.7L609.7,452L594.4,495.9L504.5,461.2ZM93.3,445.8L150,509.6C215.9,480.2 270.1,461.4 343.4,482.5C398.8,498.5 471,549.5 499,600M90.6,464.5L150.9,529.9C208.9,499.7 266,479.3 332.4,494.2C389.2,506.9 451.5,551.4 479.3,603"/>
+            <!-- ring corridor: north wall of the west room -->
+            <path d="M97,694.8A587.2,587.2 0 0 1 428.7,828.4"/>
+            <!-- corridor: triple line across and lift -->
+            <path d="M776.5,517.9L826,584M786.6,508.9L836,577M795.8,503.1L843,568M889.6,571.7L929.1,544.7L948,571.3L909.3,599.2Z"/>
+            <!-- right wing: long desk, partition, tables, stool, room wall -->
+            <path d="M713.3,675.7L751,689.3L689.5,860.4L651.5,847.8ZM747.6,648.3L855,817M653.5,1101.9L724.1,1096L727.5,1141L657,1146.1ZM742,1093.6L813.8,1088.2L817.3,1131.8L745.5,1138.4ZM903.2,849.6C928.9,917.9 943.9,956.5 959.3,1029.6C967.6,1069.1 985.7,1178.3 980.1,1214.9"/>
+            <!-- stairs -->
+            <path d="M574.8,681.2L614.9,741.3M583,675.1L624.3,734.5M591.6,668.9L631.7,729.1M600.3,662.6L641.1,722.3M608.2,656.8L650,715.9M617.4,650.1L659.2,709.2M626.3,643.6L667.1,703.5M635.6,636.9L675.8,697.2M918.3,405L962.4,374M924.7,414.4L968.6,383.5M932.3,425.7L976.1,394.9M938.4,434.7L982,403.9M946.5,446.6L989.9,416M952.5,455.6L995.9,425.1M959.7,466.1L1002.9,435.7M965.8,475.1L1008.8,444.8M972.6,485.2L1015.5,455M978.7,494.1L1021.5,464M939.7,536.5L1028.2,474.3M923,505L965.7,475M930,514L972.1,484.4M936,524L978.6,494M931.7,337L958.1,375.6M940.5,330.8L966.9,369.3M949.3,324.5L975.7,363M958.2,318.3L984.5,356.6M967.6,311.5L993.9,349.8M967,312L993.3,350.3M838.2,926.2L793.5,925.6M838.5,918.3L794,913.3M839.7,910.2L795.8,900.8M841.7,902.2L799,888.5M845,893.5L804,875.1M848.8,886.2L809.8,863.8M853.6,878.9L817.2,852.5M875,1255.2L875,1313.6M886.5,1250.8L886.5,1309.5M897.5,1246.5L897.5,1305.7M910.5,1241.6L910.5,1301.1M921.5,1237.3L921.5,1297.2M933,1232.9L933,1293.1"/>
           </g>
+          <g class="wall-hair"><circle cx="874" cy="915" r="19.8"/><circle cx="909.1" cy="967.5" r="19.8"/><circle cx="654.6" cy="903.9" r="24.9"/></g>
+          <g class="wall-thin">
+            <!-- ring corridor: outer wall, thin stretches -->
+            <path d="M162,637A573.9,573.9 0 0 1 398,732M540,866A573.9,573.9 0 0 1 636,1097"/>
+            <!-- ring corridor: two inner arcs, with their stubs west of the room -->
+            <path d="M322.4,981.6A334.9,334.9 0 0 1 381,1332M36,870A334.9,334.9 0 0 1 74,868.1M404,866A472.8,472.8 0 0 1 527.5,1332M36,730.3A472.8,472.8 0 0 1 91,729.1"/>
+            <!-- main room: front of the platform and curved south side -->
+            <path d="M88.1,487.9L149,549.1C195,518.5 264.5,498.1 319.6,506.9C373.1,515.4 437.4,555.2 459.9,606.2C503.1,606.8 525.1,605.1 565.2,586.3C602.6,568.8 622,548.6 654,526.3"/>
+            <!-- corridor: rails -->
+            <path d="M551.1,698.4L722.5,573.6M606.1,748.1L743.6,648.1"/>
+            <!-- corridor: posts -->
+            <path d="M509.5,662.8L493.6,692.8L510.7,714.7L532.8,698.4ZM581.1,758.3L557.9,775.8L572,798.8L603.7,793.9Z"/>
+            <!-- round room: curved stair wall, room, ring and counter -->
+            <path d="M890.2,801.8L856,817A120,120 0 0 0 790,926M903.1,848.6A78.3,78.3 0 1 0 951,996M856,969.3L737.5,963.9V996.3L818.1,1000.1A124.9,124.9 0 0 0 961,1042.4"/>
+            <!-- lower room -->
+            <path d="M763.8,1332L763.2,1267L843.9,1267.1L980,1214.9"/>
+          </g>
+          <g class="wall-mid">
+            <!-- corridor: north wall, stair tower west side -->
+            <path d="M788,496.5L914.8,407.7M967,312L891.5,365.5L985.1,503.6"/>
+            <!-- right wing: long desk wall -->
+            <path d="M743.6,648.1L777.7,622.9L890.2,801.8"/>
+            <!-- corridor: short stretches at the doors -->
+            <path d="M486.7,716.8L503.1,703.1M585.6,762.8L606.1,748.1M821.5,591.2L861.6,562.4M869.6,439.5L886,457"/>
+          </g>
+          <g class="wall-thick">
+            <!-- main room: curved west side, pointed top, straight east side -->
+            <path d="M85.5,632V628C65.9,555.2 79,443.2 103.1,372.5C131.2,289.9 180.4,220.4 248.5,165.9C319.5,109 393.5,78.8 480.4,54.4L487.8,52.2L621.7,110.5L643.1,282.2"/>
+            <!-- main room: east side, running down into the window wall -->
+            <path d="M702,315.5L709.4,319.2C708.1,370.1 705.5,406.7 688.9,456.1C675.2,496.7 649.2,542.3 625.3,577.1C597.4,617.8 564.8,644.3 525.7,673.8"/>
+            <!-- tie wall between the room and the corridor -->
+            <path d="M708.9,414.5L777.6,500"/>
+            <!-- corridor: thick stretch and step -->
+            <path d="M788,496.5L716.3,551.8L731.7,575.8"/>
+            <!-- ring corridor: outer wall, thick stretches -->
+            <path d="M36,630.9A573.9,573.9 0 0 1 162,637M398,732A573.9,573.9 0 0 1 450,772.3M500,818L540,866M634.2,1095A647.4,647.4 0 0 1 636.1,1332"/>
+            <!-- ring corridor: inner wall around the open court -->
+            <path d="M36,929.9A275.3,275.3 0 0 1 316.3,1332"/>
+            <!-- west room: side walls -->
+            <path d="M95.9,694.8L88.3,747.8M82.2,807.9L66.5,926M428.7,828.4L322.4,981.6"/>
+            <!-- corridor: south-east corner, outer wall of the right wing -->
+            <path d="M861.6,562.4L904.3,625.4M968.5,569.9L909,615.5L880.7,641.7L934.6,730.3A998.3,998.3 0 0 1 1058.2,1239L1056.7,1249.3L871.1,1315L807,1317V1332"/>
+            <!-- stair tower -->
+            <path d="M993.3,350.3L961.7,373L1052.1,510.7L968.5,569.9M921,509.7L965,573"/>
+            <!-- wall under the long counter -->
+            <path d="M648,1161.9L974.8,1127.4"/>
+            <!-- window-wall end block -->
+            <path d="M517,669L544.4,705.7"/>
+          </g>
+          <!-- window wall: dark joint and three mullions -->
+          <path class="window-joint" d="M666,513C655,535 641,555 630.5,571.5C616,593 600,611 583,626.5C566,642 549,655 531,668"/>
+          <g class="mullion"><circle cx="666" cy="513" r="3.4"/><circle cx="630.5" cy="571.5" r="3.4"/><circle cx="583" cy="626.5" r="3.4"/></g>
+          <!-- the three doors image02 does not mark: plain wall in that frame -->
+          <path class="door-plain" d="M650,284L703,316M886,458L920,505M781,621L821,592"/>
           <g class="doors">
-            <!-- eight doors (A-): ring + keyhole + arrow on the gap, leaf
-                 drawn open (UNLOCKED) or closed (SECURED). The rotated
-                 groups align arrow/leaf with the wall; the labels live in
-                 unrotated sibling groups at the ring's world position so
-                 the text stays horizontal, as in the stills. Positions and
-                 angles by eye from the stills (I). -->
-            <g class="door" transform="translate(268,70) rotate(125)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- main room, east door -->
+            <g class="door door-late">
+              <rect class="lbl-mask" x="768" y="181" width="176" height="43"/>
+              <path class="leaf-open" d="M657,287L680,247"/><path class="leaf-closed" d="M650,284L703,316"/>
+              <path class="shaft" d="M791.5,265L721,265.8"/><path class="arrow" d="M698,266L720.9,253.3L721.1,278.3Z"/>
+              <g transform="translate(791.5,265)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="788" y="209.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="773" y="212" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(486,140) rotate(55)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- corridor, stair tower door -->
+            <g class="door door-late">
+              <path class="wall-gap" d="M886,428L900.5,417.8"/>
+              <rect class="lbl-mask" x="826" y="322" width="160" height="34"/>
+              <path class="leaf-open" d="M890,462L928,435"/><path class="leaf-closed" d="M886,458L920,505"/>
+              <path class="shaft" d="M841.5,380.5L885.5,418.1"/><path class="arrow" d="M903,433L877.4,427.6L893.6,408.6Z"/>
+              <g transform="translate(841.5,380.5)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="830" y="345.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="837" y="348" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(105,340) rotate(180)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- corridor, right wing door -->
+            <g class="door door-late">
+              <rect class="lbl-mask" x="882" y="731" width="154" height="41"/>
+              <path class="leaf-open" d="M785,612L816,657"/><path class="leaf-closed" d="M781,621L821,592"/>
+              <path class="shaft" d="M873.5,695.5L846.4,653.4"/><path class="arrow" d="M834,634L856.9,646.6L835.9,660.1Z"/>
+              <g transform="translate(873.5,695.5)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="884" y="758.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="887" y="761" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(60,430) rotate(200)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- lobby, north door -->
+            <g class="door">
+              <rect class="lbl-mask mask-secured" x="250" y="625" width="147" height="27"/>
+              <path class="leaf-open" d="M416,715L452,748"/><path class="leaf-closed" d="M450,758L487,717"/>
+              <path class="shaft" d="M430.5,640.5L431.5,690"/><path class="arrow" d="M432,713L419,690.3L444,689.7Z"/>
+              <g transform="translate(430.5,640.5)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="245" y="642" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="253" y="648.5" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(386,260) rotate(-60)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- west room door -->
+            <g class="door">
+              <rect class="lbl-mask mask-secured" x="178" y="808" width="147" height="27"/>
+              <path class="leaf-open" d="M37,797L84,797"/><path class="leaf-closed" d="M91,750L83,806"/>
+              <path class="shaft" d="M194.5,776L121,777.5"/><path class="arrow" d="M98,778L120.7,765L121.3,790Z"/>
+              <g transform="translate(194.5,776)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="183" y="829" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="181" y="831.5" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(486,192) rotate(15)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- lobby, south double door -->
+            <g class="door">
+              <rect class="lbl-mask mask-secured" x="627" y="910" width="147" height="28"/>
+              <path class="leaf-open" d="M555,787L580,818M514,815L540,846"/><path class="leaf-closed" d="M503,816L559,775"/>
+              <path class="shaft" d="M632,873.5L586.9,847.5"/><path class="arrow" d="M567,836L593.2,836.7L580.7,858.3Z"/>
+              <g transform="translate(632,873.5)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="627" y="925.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="630" y="934" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(230,240) rotate(90)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- lobby, ring corridor door -->
+            <g class="door">
+              <rect class="lbl-mask mask-secured" x="519" y="965" width="147" height="28"/>
+              <path class="leaf-open" d="M494,815L458,848"/><path class="leaf-closed" d="M455,774L500,816"/>
+              <path class="shaft" d="M510.5,918L482.9,877.1"/><path class="arrow" d="M470,858L493.2,870.1L472.5,884.1Z"/>
+              <g transform="translate(510.5,918)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="517" y="986.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="522" y="989.5" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <g class="door" transform="translate(170,540) rotate(230)">
-              <path class="leaf-open" d="M-6,6 L7,12"/><path class="leaf-closed" d="M-8,0 L8,0"/>
-              <path class="arrow" d="M-22,0 L-14,0 M-14,0 l-5,-3.5 M-14,0 l-5,3.5"/>
-              <circle class="ring" cx="-32" cy="0" r="8"/><rect class="key" x="-33.5" y="-4" width="3" height="8"/>
+            <!-- court door -->
+            <g class="door">
+              <rect class="lbl-mask mask-secured" x="445" y="1083" width="147" height="28"/>
+              <path class="leaf-open" d="M287,1016L320,1048"/><path class="leaf-closed" d="M288,1028L324,980"/>
+              <path class="shaft" d="M426,1049L354,1049.8"/><path class="arrow" d="M331,1050L353.9,1037.3L354.1,1062.3Z"/>
+              <g transform="translate(426,1049)"><circle class="disc" r="25"/><path class="key" d="M-3.6,-1.5A7,7 0 1 1 3.6,-1.5L5.6,14H-5.6Z"/></g>
+              <text class="lbl lbl-unlocked" x="420" y="1101.5" textLength="150" lengthAdjust="spacingAndGlyphs">UNLOCKED</text><text class="lbl lbl-secured" x="448" y="1107.5" textLength="141" lengthAdjust="spacingAndGlyphs">SECURED</text>
             </g>
-            <!-- horizontal labels (A) at each ring position -->
-            <g class="doorlbl" transform="translate(286,44)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
-            <g class="doorlbl" transform="translate(468,114)"><text class="lbl lbl-unlocked lbl-end" x="-12" y="-2">UNLOCKED</text><text class="lbl lbl-secured lbl-end" x="-12" y="-2">SECURED</text></g>
-            <g class="doorlbl" transform="translate(137,340)"><text class="lbl lbl-unlocked lbl-end" x="-12" y="-2">UNLOCKED</text><text class="lbl lbl-secured lbl-end" x="-12" y="-2">SECURED</text></g>
-            <g class="doorlbl" transform="translate(90,441)"><text class="lbl lbl-unlocked" x="12" y="10">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="10">SECURED</text></g>
-            <g class="doorlbl" transform="translate(370,288)"><text class="lbl lbl-unlocked" x="12" y="6">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="6">SECURED</text></g>
-            <g class="doorlbl" transform="translate(455,184)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
-            <g class="doorlbl" transform="translate(230,208)"><text class="lbl lbl-unlocked" x="12" y="-2">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="-2">SECURED</text></g>
-            <g class="doorlbl" transform="translate(191,565)"><text class="lbl lbl-unlocked" x="12" y="10">UNLOCKED</text><text class="lbl lbl-secured" x="12" y="10">SECURED</text></g>
           </g>
         </svg>
-        <!-- SYSTEM SECURED frame (A-): green band on the four sides of the
-             plan. Side text rotation direction is unverified (I): provisional. -->
-        <div class="secured-frame" aria-hidden="true">
-          <span class="sf sf-top">SYSTEM SECURED</span>
-          <span class="sf sf-bottom">SYSTEM SECURED</span>
-          <span class="sf sf-left">SYSTEM SECURED</span>
-          <span class="sf sf-right">SYSTEM SECURED</span>
-        </div>
       </section>
+
+      <!-- SYSTEM SECURED frame (A-, 0400): side bands cover the location and
+           keys strips, two shorter boxes overlap the plan. The left text
+           reads downwards and the right one upwards. -->
+      <div class="secured-frame" aria-hidden="true">
+        <span class="sf sf-top">SYSTEM SECURED</span>
+        <span class="sf sf-bottom">SYSTEM SECURED</span>
+        <span class="sf sf-left">SYSTEM SECURED</span>
+        <span class="sf sf-right">SYSTEM SECURED</span>
+      </div>
 
       <!-- keys strip (A): the repetitions are on screen. -->
       <div class="strip-keys">
         <span class="strip-label">keys</span>
-        <div class="keys-body">
+        <div class="block-black">
           <span>ra t09</span><span>ra t06</span><span>ra t08</span><span>ra t11</span><span>ra t60</span>
           <span>ra vc1</span><span>ra vc4</span><span>ra vc8</span><span>ra vc0</span><span>ra m0</span><span>ra mm</span>
           <span class="gap"></span>
@@ -198,26 +259,28 @@
         </div>
       </div>
 
-      <!-- Yellow title band (A): LEVEL box + letter at both sides, title in
-           white on black, small subtitle. The drawing-number reading is
-           doubtful (A-): provisional. -->
+      <!-- Yellow title band (A-): at both sides a black LEVEL label over a
+           black box with the level; title and small subtitle in white on
+           black. The drawing-number reading is doubtful: provisional. -->
       <div class="title-band">
         <div class="level-box"><span class="lb-label">LEVEL</span><span class="lb-letter">2</span></div>
         <div class="title-center">
-          <div class="title-ink">Control Room / Plan View</div>
-          <div class="title-sub">drawing number - 305pcoffintunaphooter</div>
+          <div class="title-ink"><span class="wide">Control Room / Plan View</span></div>
+          <div class="title-sub"><span class="wide">drawing number - 305pcoffintunaphooter</span></div>
         </div>
         <div class="level-box"><span class="lb-label">LEVEL</span><span class="lb-letter">2</span></div>
       </div>
 
-      <!-- SCREEN bar (A): black label with arrow tip, screen name on a
-           light tab. -->
+      <!-- SCREEN bar (A-): black label, light tip, and a light tab whose
+           pointed left end meets that tip. -->
       <div class="screen-bar">
-        <span class="screen-label">SCREEN</span>
-        <span class="screen-tab">Isla Nublar, Costa Rica</span>
+        <span class="screen-label"><span class="wide">SCREEN</span></span>
+        <span class="screen-tip" aria-hidden="true"></span>
+        <span class="screen-tab"><span class="wide">Isla Nublar, Costa Rica</span></span>
       </div>
 
-      <!-- Right column tabs (A): first tab larger and active. Tabs and
+      <!-- Right column tabs (A): the active tab is open at the bottom and
+           raised, the others are outlined with engraved text. Tabs and
            buttons are decorative (Gap: nobody uses them on screen). -->
       <div class="tabs-row tabs-top">
         <span class="tab tab-active" data-decorative="true" aria-disabled="true">VEHICLE <span class="burger" aria-hidden="true"></span></span>
@@ -226,79 +289,96 @@
         <span class="tab" data-decorative="true" aria-disabled="true">TIME</span>
       </div>
 
-      <!-- Vehicle module (A-): running state is the default. The stopped
-           state (0 mph, lights off, doors open in the graphic) is reachable
-           with hook "5"; the film shows two doors open, not four (C). -->
+      <!-- Vehicle module (A-, image02 / image012 running, image03 stopped).
+           The svg uses screen coordinates (1 unit = 1 px of the 1280x960
+           layout). Running is the default; hook "5" shows the vehicle
+           stopped: 0 mph, no beams, no "headlights on" (image03). The open
+           doors in that state are source C, not in any still: provisional. -->
       <section class="module mod-vehicle" aria-label="vehicle status">
-        <div class="mod-head">
-          <span class="head-box">vehicle status</span>
-          <span class="head-box headlights">headlights on
-            <svg class="bulb" viewBox="0 0 16 18" width="10" height="12" aria-hidden="true">
-              <circle cx="8" cy="7" r="5"/><path d="M5.5,13 h5 M6,15.5 h4 M6.5,18 h3"/>
-            </svg>
-          </span>
+        <svg class="mod-view" viewBox="752 134 472 378" role="img" aria-label="Ford Explorer seen from above, from the front and from the side">
+          <defs>
+            <linearGradient id="vehGround" x1="0" y1="0" x2="1" y2=".55">
+              <stop offset="0" class="ground-a"/><stop offset="1" class="ground-b"/>
+            </linearGradient>
+            <linearGradient id="beam" x1="0" x2="1">
+              <stop offset="0" class="beam-far"/><stop offset="1" class="beam-near"/>
+            </linearGradient>
+          </defs>
+          <rect class="ground" x="752" y="134" width="472" height="378"/>
+          <!-- road marking with its white dots, ahead and behind -->
+          <path class="road" d="M752,271H880V293H752ZM1166,271H1224V293H1166Z"/>
+          <!-- headlight beams: they meet at the left edge -->
+          <g class="headlight-parts">
+            <path class="cone" d="M877,238L752,206V356L877,325V308L782,282L877,253Z"/>
+            <path class="blue-arrow" d="M1188,168V181H886L862,207"/>
+            <path class="blue-head" d="M848,226L851,203L870,222Z"/>
+          </g>
+          <g class="road-dot"><circle cx="773" cy="282" r="5"/><circle cx="824" cy="282" r="5"/><circle cx="872" cy="282" r="5"/><circle cx="1206" cy="282" r="5"/></g>
+          <!-- vehicle from above, nose to the left -->
+          <path class="car-shadow" d="M890,236L910,227L1000,225L1092,223L1140,221L1150,226H1173V322H1160V236Z"/>
+          <path class="car-shadow-line" d="M976,226L987,204"/>
+          <path class="mirror" d="M968,231L976,217M969,335L977,349"/>
+          <path class="car" d="M880,236L904,235L908,232L950,232L954,235L1090,234L1100,231H1138L1144,234H1166V332H1148L1140,335H1098L1090,332L954,331L950,334H908L904,331L880,330Z"/>
+          <path class="car-line" d="M886,236V330M891,252L952,250M889,282H948M891,314L948,315M955,235V331M951,236V330
+            M966,236C960,264 960,302 966,330M992,240C985,266 985,300 992,326M966,236L992,240H1128M966,330L992,326H1128
+            M1005,247H1074V319H1005C993,297 993,269 1005,247Z
+            M1079,249L1128,253V313L1079,317ZM1074,247L1134,249V317L1074,319M1122,254V312
+            M1140,238V328M1146,236V330M1158,234V332M1146,242L1158,236M1146,324L1158,330"/>
+          <g class="rack"><rect x="1083" y="258" width="13" height="49"/><path d="M1087,262H1092V270H1087ZM1087,278H1092V287H1087ZM1087,295H1092V303H1087Z"/></g>
+          <g class="flap"><path d="M994,232L1022,216L1025,220L1000,234Z"/><path d="M994,333L1022,349L1025,345L1000,331Z"/></g>
+          <!-- two small red marks behind the vehicle -->
+          <path class="red-arrow" d="M1181,257L1190,251V255H1197V259H1190V263ZM1181,317L1190,311V315H1197V319H1190V323Z"/>
+          <!-- front and side views on black -->
+          <rect class="views-ground" x="884" y="404" width="336" height="106"/>
+          <g class="veh-front">
+            <path d="M928,422L931,415H957L961,422M916,447L918,430C919,424 922,422 928,422H961C967,422 970,424 971,430L974,447"/>
+            <path class="glass" d="M921,430H969L971,446H919Z"/>
+            <path class="solid" d="M905,441H914V449H905ZM976,441H985V449H976ZM915,447H975V472H915Z"/>
+            <path class="grille" d="M921,458H928V463H921ZM962,458H969V463H962ZM931,456H959V466H931Z"/>
+            <path d="M914,447V497H925V485H965V497H976V447M914,477H976M918,481H972M925,475V485M965,475V485"/>
+          </g>
+          <g class="veh-side">
+            <path d="M1036,480L1027,478L1023,468L1027,464L1028,456C1036,450 1052,448 1072,446L1095,428C1099,425 1106,424 1114,424H1170C1176,425 1180,431 1184,440L1190,452L1191,464L1196,468V474L1178,480M1068,483H1143"/>
+            <path class="solid" d="M1147,424L1149,415H1153L1155,424Z"/>
+            <path d="M1084,447L1097,433C1100,430 1104,430 1108,430H1115V449H1084ZM1121,430H1144V449H1121ZM1152,431H1172C1176,434 1180,442 1183,449H1154Z"/>
+            <path d="M1028,456H1190M1072,446L1078,451H1188M1072,467H1141M1178,467H1192M1024,468H1036M1078,451V482M1118,430V482M1147,430L1149,452"/>
+            <path d="M1034,480C1033,455 1068,453 1071,482M1141,482C1142,455 1177,453 1179,480"/>
+            <circle cx="1052" cy="482" r="15"/><circle cx="1052" cy="482" r="8.5"/><circle class="solid" cx="1052" cy="482" r="3"/>
+            <circle cx="1160" cy="482" r="15"/><circle cx="1160" cy="482" r="8.5"/><circle class="solid" cx="1160" cy="482" r="3"/>
+          </g>
+        </svg>
+        <span class="head-box head-status"><span class="wide">vehicle status</span></span>
+        <span class="head-box headlights"><span class="wide">headlights on</span>
+          <svg class="bulb" viewBox="0 0 12 22" width="12" height="22" aria-hidden="true"><circle cx="6" cy="7" r="6"/><path d="M4,12H8V22H4Z"/></svg>
+        </span>
+        <span class="speed-pill" id="speedPill">13</span>
+        <span class="speed-unit">mph</span>
+        <div class="exp-col">
+          <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 4</b></span>
+          <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 5</b></span>
+          <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 6</b></span>
+          <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 7</b></span>
         </div>
-        <div class="mod-view">
-          <svg class="veh-top" viewBox="0 0 320 130" role="img" aria-label="Ford Explorer seen from above">
-            <rect class="road" x="0" y="56" width="72" height="16"/>
-            <circle class="road-dot" cx="10" cy="64" r="2"/><circle class="road-dot" cx="26" cy="64" r="2"/>
-            <circle class="road-dot" cx="42" cy="64" r="2"/><circle class="road-dot" cx="58" cy="64" r="2"/>
-            <polygon class="cone" points="82,48 18,36 18,92 82,72"/>
-            <path class="blue-arrow" d="M64,8 Q40,16 46,40 M46,40 l-6,-6 M46,40 l6,-7"/>
-            <g class="body">
-              <rect x="82" y="28" width="168" height="74" rx="10"/>
-              <rect class="roof" x="116" y="38" width="86" height="54"/>
-              <line class="glass" x1="108" y1="36" x2="108" y2="94"/>
-              <line class="glass" x1="208" y1="36" x2="208" y2="94"/>
-              <rect class="flap flap-1" x="96" y="22" width="22" height="6"/>
-              <rect class="flap flap-2" x="96" y="102" width="22" height="6"/>
-            </g>
-            <path class="red-arrow" d="M258,44 h14 M272,44 l-6,-4 M272,44 l-6,4 M258,86 h14 M272,86 l-6,-4 M272,86 l-6,4"/>
-          </svg>
-        </div>
-        <div class="mod-speed">
-          <span class="speed-pill" id="speedPill">13</span>
-          <span class="speed-unit">mph</span>
-        </div>
-        <div class="mod-bottom">
-          <div class="exp-col">
-            <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 4</b></span>
-            <span class="exp"><i class="dot dot-green"></i><b class="exp-tag tag-black">EXP 5</b></span>
-            <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 6</b></span>
-            <span class="exp"><i class="dot dot-red"></i><b class="exp-tag tag-blue">EXP 7</b></span>
-          </div>
-          <div class="veh-views">
-            <svg class="veh-front" viewBox="0 0 44 40" aria-hidden="true">
-              <rect x="6" y="10" width="32" height="22" rx="4"/><rect x="10" y="4" width="24" height="10" rx="3"/>
-              <line x1="10" y1="20" x2="34" y2="20"/><circle cx="12" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/>
-            </svg>
-            <span class="veh-type">Vehicle type:<br>Ford explorer</span>
-            <svg class="veh-side" viewBox="0 0 76 36" aria-hidden="true">
-              <path d="M4,26 L8,16 L20,10 L44,8 L60,12 L70,16 L72,26 Z"/>
-              <circle cx="18" cy="27" r="5"/><circle cx="58" cy="27" r="5"/>
-              <line x1="22" y1="12" x2="42" y2="11"/>
-            </svg>
-          </div>
-        </div>
+        <span class="veh-type">Vehicle type:<br>Ford explorer</span>
       </section>
 
       <!-- Reboot module (A, 1:53:58): square green icon with a quadrant
            disc, light box with the volume name. -->
       <section class="module mod-reboot" aria-label="REBOOTING SYSTEM">
-        <svg class="disk-icon" viewBox="0 0 64 64" role="img" aria-label="NEDRYLAND volume disc">
-          <rect x="2" y="2" width="60" height="60" fill="none" class="disk-edge"/>
-          <circle cx="32" cy="32" r="18" class="disk-cream"/>
-          <path class="disk-black" d="M32,32 L32,14 A18,18 0 0 1 50,32 Z"/>
-          <path class="disk-black" d="M32,32 L32,50 A18,18 0 0 1 14,32 Z"/>
+        <svg class="disk-icon" viewBox="0 0 86 86" role="img" aria-label="NEDRYLAND volume disc">
+          <rect x="2" y="2" width="82" height="82" class="disk-edge"/>
+          <circle cx="43" cy="42" r="23" class="disk-cream"/>
+          <path class="disk-black" d="M43,42V19A23,23 0 0 0 20,42ZM43,42V65A23,23 0 0 0 66,42Z"/>
         </svg>
         <div class="reboot-box">
-          <div class="reboot-main">REBOOTING SYSTEM...</div>
-          <div class="reboot-sub">VOLUME — NEDRYLAND JP</div>
+          <div class="reboot-main"><span class="wide">REBOOTING SYSTEM...</span></div>
+          <div class="reboot-sub"><span class="wide">VOLUME — NEDRYLAND JP</span></div>
         </div>
       </section>
 
       <!-- Button pad, two rows (A). HOLD/QUIT/NEW and NEXT/◀◀/▶▶/▶/■:
-           decorative. ▶ turns green when the doors close (A, 1:54:04). -->
+           decorative. ▶ is pressed and green in image02 and once the doors
+           close (1:54:04); grey while rebooting (1:53:58) and in image03. -->
       <div class="button-pad">
         <div class="pad-row">
           <span class="btn" data-decorative="true" aria-disabled="true">HOLD</span>
@@ -338,28 +418,19 @@
         <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Operator - Andres Ramirez dkhd</span></div>
       </section>
 
-      <!-- SYS ICONS bar (A): four Finder icons; labels illegible (Gap):
-           smudges. -->
+      <!-- SYS ICONS bar (A-): label and four Finder icons on one light strip:
+           flat disk outline, two grey shapes, trash. Captions illegible
+           (Gap): smudges. -->
       <div class="sys-icons">
-        <span class="sys-label">SYS ICONS</span>
-        <div class="sys-strip">
-          <span class="sys-cell">
-            <svg viewBox="0 0 24 16" aria-hidden="true"><rect x="2" y="3" width="20" height="10" rx="2"/><line x1="6" y1="10" x2="18" y2="10"/></svg>
-            <i class="smudge sm-xs"></i>
-          </span>
-          <span class="sys-cell">
-            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4,16 C2,10 6,4 12,4 C18,4 22,10 20,16 Z"/></svg>
-            <i class="smudge sm-xs"></i>
-          </span>
-          <span class="sys-cell">
-            <svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M8,10 h8"/></svg>
-            <i class="smudge sm-xs"></i>
-          </span>
-          <span class="sys-cell">
-            <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M7,6 h10 l-1.5,12 h-7 Z M6,4 h12 M10,2 h4"/></svg>
-            <i class="smudge sm-xs"></i>
-          </span>
-        </div>
+        <span class="sys-label"><span class="wide">SYS ICONS</span></span>
+        <svg class="sys-strip" viewBox="905 870 330 60" aria-hidden="true">
+          <rect class="sys-disk" x="929" y="897" width="36" height="13" rx="2"/>
+          <path class="sys-shape" d="M1022,911C1018,896 1020,882 1030,877C1042,872 1056,874 1058,884C1058,892 1046,898 1041,909C1036,914 1026,915 1022,911Z"/>
+          <path class="sys-shape" d="M1121,908C1118,898 1122,890 1130,886L1146,896C1140,900 1138,906 1134,908C1130,911 1124,911 1121,908Z"/>
+          <ellipse class="sys-dark" cx="1139" cy="883" rx="16" ry="10"/><ellipse class="sys-eye" cx="1139" cy="883" rx="6" ry="4"/>
+          <path class="sys-trash" d="M1197,874H1220V909H1197ZM1195,871H1222V874H1195ZM1203,877V906M1208.5,877V906M1214,877V906"/>
+          <path class="sys-caption" d="M912,921H982M1000,921H1082M1098,921H1180M1196,919H1222"/>
+        </svg>
       </div>
 
       <!-- Mac arrow pointer (A, 0:53:36): black arrow, follows the mouse. -->
