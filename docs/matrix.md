@@ -45,7 +45,7 @@ node matrix/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/matrix/` (dev service) or `https://fake-os.dev.genar.me/matrix/`
+- **Live view:** [fiction-os.genar.me/matrix](https://fiction-os.genar.me/matrix/)
 - **Reference screenshots:** `refs/matrix/` (14 frames extracted from 5 dossier clips)
 - **Comparisons:** `matrix/compare/` (montages per screen)
 

@@ -45,7 +45,7 @@ node tron/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/tron/` (dev service) or `https://fake-os.dev.genar.me/tron/`
+- **Live view:** [fiction-os.genar.me/tron](https://fiction-os.genar.me/tron/)
 - **Reference screenshots:** `refs/tron/` (11 frames from the HK dossier clip)
 - **Comparisons:** `tron/compare/` (montages per screen)
 

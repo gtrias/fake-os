@@ -45,7 +45,7 @@ node s2/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/s2/` (dev service) or `https://fake-os.dev.genar.me/s2/`
+- **Live view:** [fiction-os.genar.me/s2](https://fiction-os.genar.me/s2/)
 - **Reference screenshots:** `refs/s2/` (5 screenshots from dossiers)
 - **Comparisons:** `s2/compare/` (before/after montages)
 

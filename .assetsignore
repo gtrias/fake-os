@@ -1,0 +1,5 @@
+.*
+wrangler.toml
+catalog
+capture*.js
+test.js

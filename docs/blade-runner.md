@@ -45,7 +45,7 @@ node blade-runner/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/blade-runner/` (dev service) or `https://fake-os.dev.genar.me/blade-runner/`
+- **Live view:** [fiction-os.genar.me/blade-runner](https://fiction-os.genar.me/blade-runner/)
 - **Reference screenshots:** `refs/blade-runner/` (frames extracted from BR/PA dossier clips)
 - **Comparisons:** `blade-runner/compare/` (montages)
 

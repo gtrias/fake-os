@@ -47,7 +47,7 @@ node minority-report/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/minority-report/` (dev service) or `https://fake-os.dev.genar.me/minority-report/`
+- **Live view:** [fiction-os.genar.me/minority-report](https://fiction-os.genar.me/minority-report/)
 - **Reference screenshots:** `refs/minority-report/` (23 frames extracted from two dossier clips)
 - **Comparisons:** `minority-report/compare/` (montages per screen)
 

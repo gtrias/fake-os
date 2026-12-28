@@ -44,7 +44,7 @@ node s1/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/s1/` (dev service) or `https://fake-os.dev.genar.me/s1/`
+- **Live view:** [fiction-os.genar.me/s1](https://fiction-os.genar.me/s1/)
 - **Reference screenshots:** `refs/s1/` (10 screenshots from dossiers)
 - **Comparisons:** `s1/compare/` (montages per state)
 

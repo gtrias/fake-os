@@ -44,7 +44,7 @@ node alien/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/alien/` (dev service) or `https://fake-os.dev.genar.me/alien/`
+- **Live view:** [fiction-os.genar.me/alien](https://fiction-os.genar.me/alien/)
 - **Reference screenshots:** `refs/alien/` (24 frames extracted from dossier clips)
 - **Comparisons:** `alien/compare/` (montages per screen)
 

@@ -46,7 +46,7 @@ node her/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/her/` (dev service) or `https://fake-os.dev.genar.me/her/`
+- **Live view:** [fiction-os.genar.me/her](https://fiction-os.genar.me/her/)
 - **Reference screenshots:** `refs/her/` (frames extracted from IO dossier clips)
 - **Comparisons:** `her/compare/` (montages per screen)
 

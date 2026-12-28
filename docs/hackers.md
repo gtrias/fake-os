@@ -45,7 +45,7 @@ node hackers/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/hackers/` (dev service) or `https://fake-os.dev.genar.me/hackers/`
+- **Live view:** [fiction-os.genar.me/hackers](https://fiction-os.genar.me/hackers/)
 - **Reference screenshots:** `refs/hackers/` (24 frames extracted from dossier clips)
 - **Comparisons:** `hackers/compare/` (montages per screen)
 

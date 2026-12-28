@@ -49,7 +49,7 @@ node star-trek/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/star-trek/` (dev service) or `https://fake-os.dev.genar.me/star-trek/`
+- **Live view:** [fiction-os.genar.me/star-trek](https://fiction-os.genar.me/star-trek/)
 - **Reference screenshots:** `refs/star-trek/` (frames extracted from DA dossier clip)
 - **Comparisons:** `star-trek/compare/` (montages per screen)
 

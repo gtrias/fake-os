@@ -44,7 +44,7 @@ node wopr/test.js
 
 ## Visual references
 
-- **Live view:** `http://localhost:8123/wopr/` (dev service) or `https://fake-os.dev.genar.me/wopr/`
+- **Live view:** [fiction-os.genar.me/wopr](https://fiction-os.genar.me/wopr/)
 - **Reference screenshots:** `refs/wopr/` (8 frames extracted from dossier clips)
 - **Comparisons:** `wopr/compare/` (montages per screen)
 

@@ -1,0 +1,8 @@
+# Static site, no build step. Deploy with `wrangler deploy`; .assetsignore lists what stays out.
+name = "fiction-os"
+account_id = "8d98bbb4f0bb19c15ce61155c9313d1d"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "fiction-os.genar.me", custom_domain = true }]
+
+[assets]
+directory = "."
