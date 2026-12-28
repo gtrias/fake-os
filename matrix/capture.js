@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (hackers/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar les animacions provisionals; els estats es salten amb els
-   hooks window.MATRIX.* (chrome de fake-os, no UI de la pel·lícula).
-   Ús: node capture.js <out.png> <estat> [port]
-   estats: s1, s1-title, s2, s3, s4-scan, s4-granted, s4-schema, collection */
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (hackers/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional animations; the states are skipped with the
+   window.MATRIX.* hooks (fake-os chrome, not film UI).
+   Usage: node capture.js <out.png> <state> [port]
+   states: s1, s1-title, s2, s3, s4-scan, s4-granted, s4-schema, collection */
 
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -37,10 +37,10 @@ async function main() {
       const list = await res.json();
       page = list.find((t) => t.type === "page");
       if (page) break;
-    } catch { /* el chrome encara arrenca */ }
+    } catch { /* chrome still booting */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -63,7 +63,7 @@ async function main() {
 
   const url = "http://127.0.0.1:" + HTTP_PORT + "/" + (state === "collection" ? "" : "matrix/");
   await send("Page.navigate", { url });
-  await sleep(900); /* càrrega */
+  await sleep(900); /* load */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr });
@@ -75,7 +75,7 @@ async function main() {
     await sleep(200);
   } else if (state === "s2") {
     await evalJs("window.MATRIX.setView('s2')");
-    await sleep(700); /* mig de l'escriptura automàtica */
+    await sleep(700); /* mid automatic typing */
   } else if (state === "s3") {
     await evalJs("window.MATRIX.setView('s3')");
     await sleep(400);

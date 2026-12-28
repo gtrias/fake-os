@@ -1,10 +1,10 @@
 /* MATRIX — The Matrix (1999) · Reloaded (2003).
-   Colors del dossier (A-): pluja amb cap gairebé blanc i verd clar
-   (~#b0f0d0), cua que s'esvaeix a verd fosc (~#208040–#309050),
-   terminal verd (~#60f090–#b0f0d0), S4 verd blavós (~#40b0a0–#60d0c0).
-   Provisional (I): tots els valors exactes són de treball i viuen a
-   :root; tipografia monoespaiada de tipus terminal per inferència
-   (I) — el dossier no identifica cap font de producció. */
+   Dossier colours (A-): rain with almost-white head and light green
+   (~#b0f0d0), tail fading to dark green (~#208040–#309050),
+   green terminal (~#60f090–#b0f0d0), S4 bluish green (~#40b0a0–#60d0c0).
+   Provisional (I): all exact values are working values and live in
+   :root; terminal-style monospace typography by inference
+   (I) — the dossier does not identify any production font. */
 :root {
   --bg: #000000;
   --rain-head: #eafff5;
@@ -26,7 +26,7 @@
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--term-green); font-family: var(--mono); overflow: hidden; }
 
-/* chrome de fake-os (no és UI de la pel·lícula) */
+/* fake-os chrome (not film UI) */
 nav.views {
   position: fixed; top: 0; left: 0; right: 0; z-index: 40;
   display: flex; gap: .75rem; align-items: center;
@@ -52,7 +52,7 @@ nav.views kbd { color: var(--term-green-dim); }
   color: var(--term-green-dim); font-size: .7rem; opacity: .75; z-index: 5;
 }
 
-/* cursor de bloc (A-) */
+/* block cursor (A-) */
 .blockcursor {
   display: inline-block; width: .6em; height: 1.05em;
   background: var(--term-green); vertical-align: text-bottom;
@@ -63,10 +63,10 @@ nav.views kbd { color: var(--term-green-dim); }
   .blockcursor { animation: none; }
 }
 
-/* ============ S1 pluja de codi ============ */
+/* ============ S1 code rain ============ */
 #view-s1 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-/* ============ S2 terminal verd ============ */
+/* ============ S2 green terminal ============ */
 #view-s2 .crt {
   position: absolute; inset: 0; background: var(--bg);
   padding: 3rem 2rem; overflow: hidden;
@@ -79,7 +79,7 @@ nav.views kbd { color: var(--term-green-dim); }
 }
 .s2head { color: var(--term-green-hi); font-size: .95rem; letter-spacing: .04em; }
 .s2line { color: var(--term-green); font-size: .95rem; margin-top: .9rem; }
-/* primer pla gran i granulat (A-: el gra del tub; I el tall) */
+/* big grainy close-up (A-: the tube grain; I the cut) */
 .closeup {
   position: absolute; inset: 0; background: var(--bg);
   display: flex; align-items: flex-start; padding: 14vh 6vw;
@@ -94,7 +94,7 @@ nav.views kbd { color: var(--term-green-dim); }
     repeating-linear-gradient(90deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 4px);
 }
 
-/* ============ S3 consola de la nau ============ */
+/* ============ S3 ship console ============ */
 #view-s3 .cabin {
   position: absolute; inset: 0;
   background:
@@ -103,7 +103,7 @@ nav.views kbd { color: var(--term-green-dim); }
 }
 .mon { position: absolute; background: #000; border: 2px solid #1a1a1a; border-radius: 6px; overflow: hidden; }
 .mon canvas { width: 100%; height: 100%; display: block; }
-/* vidre amb reflexos (A-) */
+/* glass with reflections (A-) */
 .mon::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -121,7 +121,7 @@ nav.views kbd { color: var(--term-green-dim); }
 #view-s4 { padding: 3.5rem 1.25rem 1rem; }
 .s4win {
   position: relative; height: 100%; background: var(--bg);
-  border: 1px solid var(--s4-green); /* marc fi (A-) */
+  border: 1px solid var(--s4-green); /* thin frame (A-) */
   display: flex; flex-direction: column;
 }
 .winbar {
@@ -136,7 +136,7 @@ nav.views kbd { color: var(--term-green-dim); }
 .s4input { color: var(--s4-green-hi); font-size: .85rem; }
 .s4input .blockcursor { background: var(--s4-green-hi); }
 
-/* finestres emergents: barra de títol i dos quadradets (A-) */
+/* pop-up windows: title bar and two little squares (A-) */
 .popup {
   position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
   min-width: 22rem; background: var(--bg); border: 1px solid var(--s4-green);
@@ -147,7 +147,7 @@ nav.views kbd { color: var(--term-green-dim); }
 .passbody { padding: .8rem 1rem; color: var(--s4-green-hi); letter-spacing: .2em; min-height: 2rem; }
 .warnbody { padding: .8rem 1rem; color: var(--s4-green); font-size: .85rem; }
 
-/* «access granted» en finestra gran de marc doble (A-) */
+/* «access granted» in a large double-frame window (A-) */
 .grant {
   position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
   border: 2px solid var(--s4-green-hi); padding: 6px; z-index: 25;
@@ -158,7 +158,7 @@ nav.views kbd { color: var(--term-green-dim); }
   color: var(--s4-green-hi); font-size: 1.4rem; letter-spacing: .25em;
 }
 
-/* esquema de xarxa (A-: caixes i línies cian; I el dibuix) */
+/* network schema (A-: boxes and cyan lines; I the drawing) */
 .schema {
   position: absolute; inset: 0; background: #000000; z-index: 30;
 }
