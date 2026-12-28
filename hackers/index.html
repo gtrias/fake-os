@@ -1,38 +1,38 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GIBSON — Hackers (1995) · fake-os</title>
-<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
-     (I) lletra gruixuda de cartell per a rètols i lletra petita
-     monoespaiada per a etiquetes. Substituts triats aquí: pila del
-     sistema (Impact / Arial Black i Courier New), sense xarxa. Marcat
-     provisional a style.css. Els textos de pantalla són propis del
-     tribut; el rètol «system command shell», el «LAUNCHING» i el nom
-     del virus «Da Vinci» els autoritza el dossier/encàrrec. -->
+<!-- Typography: the dossier (Gap) does not identify any production font.
+     (I) thick poster letter for signs and small
+     monospace for labels. Substitutes chosen here: system
+     stack (Impact / Arial Black and Courier New), no network. Marked
+     provisional in style.css. The on-screen texts are the tribute's own;
+     the «system command shell» sign, the «LAUNCHING» and the virus name
+     «Da Vinci» are authorised by the dossier/commission. -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-s1">
-  <!-- Navegació: chrome de fake-os, NO és UI de la pel·lícula. Les
-       pestanyes (F1-F3) i el botó d'atac són chrome; dins de cada vista
-       només respon el teclat (vol i fitxers a S1, tecles del panell a
-       S3). El ratolí, fora d'aquesta barra, és decoratiu: a la pel·lícula
-       no es veu cap cursor (A-). -->
-  <nav class="views" aria-label="Vistes del Gibson">
-    <a class="back" href="../">← col·lecció</a>
+  <!-- Navigation: fake-os chrome, NOT film UI. The
+       tabs (F1-F3) and the attack button are chrome; inside each view
+       only the keyboard responds (flight and files on S1, panel keys on
+       S3). The mouse, outside this bar, is decorative: in the film
+       no cursor is seen (A-). -->
+  <nav class="views" aria-label="Gibson views">
+    <a class="back" href="../">← collection</a>
     <span class="sys">GIBSON — Hackers (1995)</span>
-    <span class="tabs" role="tablist" aria-label="Vistes">
-      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 ciutat <kbd>F1</kbd></button>
-      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 murs <kbd>F2</kbd></button>
+    <span class="tabs" role="tablist" aria-label="Views">
+      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 city <kbd>F1</kbd></button>
+      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 walls <kbd>F2</kbd></button>
       <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 virus <kbd>F3</kbd></button>
     </span>
-    <button type="button" id="btn-attack" class="atk" aria-pressed="false">simula atac</button>
+    <button type="button" id="btn-attack" class="atk" aria-pressed="false">simulate attack</button>
   </nav>
 
   <main class="stage" id="stage">
-    <!-- ============ S1. Ciutat de text (el Gibson per dins) ============ -->
-    <section class="view" id="view-s1" aria-label="S1 — ciutat de text">
+    <!-- ============ S1. Text city (the Gibson inside) ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — text city">
       <div class="scene" id="scene">
         <div class="city" id="city">
           <div class="ground" data-decorative></div>
@@ -43,36 +43,36 @@
         </div>
       </div>
       <div class="hud">
-        <div class="list" id="listRoot" aria-label="Llista de fitxers"></div>
-        <div class="list" id="listChild" hidden aria-label="Directori obert"></div>
+        <div class="list" id="listRoot" aria-label="File list"></div>
+        <div class="list" id="listChild" hidden aria-label="Open directory"></div>
         <div class="preview" id="preview" hidden>
           <div class="preview-title" id="previewTitle"></div>
           <div class="preview-body" id="previewBody"></div>
         </div>
       </div>
-      <p class="keys-note">vol <kbd>W</kbd>/<kbd>S</kbd> endavant/enrere · <kbd>A</kbd>/<kbd>D</kbd> gira ·
-      <kbd>Q</kbd>/<kbd>E</kbd> lateral · <kbd>Z</kbd>/<kbd>X</kbd> apropa/allunya ·
-      fitxers <kbd>↑</kbd>/<kbd>↓</kbd> tria · <kbd>Intro</kbd> obre/previsualitza ·
-      <kbd>Retrocés</kbd> torna · <span class="tri">△</span> marca directori</p>
+      <p class="keys-note">flight <kbd>W</kbd>/<kbd>S</kbd> forward/back · <kbd>A</kbd>/<kbd>D</kbd> turn ·
+      <kbd>Q</kbd>/<kbd>E</kbd> strafe · <kbd>Z</kbd>/<kbd>X</kbd> zoom in/out ·
+      files <kbd>↑</kbd>/<kbd>↓</kbd> select · <kbd>Enter</kbd> open/preview ·
+      <kbd>Backspace</kbd> back · <span class="tri">△</span> marks directory</p>
     </section>
 
-    <!-- ============ S2. Murs de dades de la sala d'Ellingson ============ -->
-    <section class="view" id="view-s2" aria-label="S2 — murs de dades" hidden>
+    <!-- ============ S2. Data walls of Ellingson's room ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — data walls" hidden>
       <div class="room">
         <div class="wall wall-l" data-decorative></div>
         <div class="wall wall-r" data-decorative></div>
         <div class="floor-glow" data-decorative></div>
-        <div class="wallgrid" id="wallGrid" aria-label="Quadrícula de dades"></div>
+        <div class="wallgrid" id="wallGrid" aria-label="Data grid"></div>
         <div class="shellbox" id="shellBox">
           <span class="shell-title">SYSTEM COMMAND SHELL</span>
         </div>
       </div>
-      <p class="keys-note">mur decoratiu: els blocs s'encenen i s'apaguen; en atac la paret es torna
-      lila i vermella (A-)</p>
+      <p class="keys-note">decorative wall: the blocks light up and go out; in attack the wall turns
+      lilac and red (A-)</p>
     </section>
 
-    <!-- ============ S3. Virus i atacs (multimèdia dels 90) ============ -->
-    <section class="view" id="view-s3" aria-label="S3 — virus i atacs" hidden>
+    <!-- ============ S3. Viruses and attacks (90s multimedia) ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — viruses and attacks" hidden>
       <div class="s3-launch" id="s3Launch">
         <svg class="doodle d1" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4 L36 22 L54 22 L39 33 L45 52 L30 40 L15 52 L21 33 L6 22 L24 22 Z" fill="none" stroke="#e8d44a" stroke-width="3"/></svg>
         <svg class="doodle d2" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="8" fill="none" stroke="#3ae3ea" stroke-width="3"/><ellipse cx="30" cy="30" rx="24" ry="10" fill="none" stroke="#3ae3ea" stroke-width="2"/><ellipse cx="30" cy="30" rx="24" ry="10" fill="none" stroke="#e34fd0" stroke-width="2" transform="rotate(60 30 30)"/></svg>
@@ -86,7 +86,7 @@
 
       <div class="win" id="s3Panel">
         <div class="titlebar">
-          <span class="tb-text">PANELL DE LLANÇAMENT · GIBSON</span>
+          <span class="tb-text">LAUNCH PANEL · GIBSON</span>
           <span class="tb-btns" data-decorative><i></i><i></i></span>
         </div>
         <div class="win-body">
@@ -107,14 +107,14 @@
             </svg>
           </div>
           <div class="btns">
-            <button type="button" id="btnLaunch" class="btn95">▶ LLANÇA <kbd>L</kbd></button>
-            <button type="button" id="btnInfect" class="btn95">▶ INFECTA <kbd>I</kbd></button>
-            <button type="button" id="btnGrow" class="btn95">▶ CREIX <kbd>C</kbd></button>
+            <button type="button" id="btnLaunch" class="btn95">▶ LAUNCH <kbd>L</kbd></button>
+            <button type="button" id="btnInfect" class="btn95">▶ INFECT <kbd>I</kbd></button>
+            <button type="button" id="btnGrow" class="btn95">▶ GROW <kbd>C</kbd></button>
           </div>
         </div>
         <div class="statusbar">
-          <span id="growCount">CREIX: 0</span>
-          <span class="sb-note" data-decorative>panell propi del tribut; els textos de pantalla de la pel·lícula no es copien</span>
+          <span id="growCount">GROW: 0</span>
+          <span class="sb-note" data-decorative>tribute's own panel; the film's on-screen texts are not copied</span>
         </div>
       </div>
 
@@ -130,7 +130,7 @@
             <path d="M32 66 Q50 82 68 66 L62 62 L56 68 L50 62 L44 68 L38 62 Z" fill="#061018"/>
           </svg>
         </div>
-        <div class="bigy" id="s3BigText">ESTIC FAM · MENJO NÚMEROS</div>
+        <div class="bigy" id="s3BigText">I'M HUNGRY · I EAT NUMBERS</div>
         <div class="s3dot" id="s3Dot" data-decorative></div>
       </div>
 
@@ -144,7 +144,7 @@
             <path d="M96 116 L104 116 L108 156 L92 156 Z" fill="#060814"/>
             <path d="M64 184 Q100 200 136 184 L136 192 Q100 208 64 192 Z" fill="#060814"/>
           </svg>
-          <span class="dv-cap">rostre posteritzat (I: no és Leonardo)</span>
+          <span class="dv-cap">pop-art face (I: not Leonardo)</span>
         </div>
         <div class="dv-box dv-tanker">
           <svg class="tanker" id="tankerSvg" viewBox="0 0 320 140" aria-hidden="true">
@@ -157,15 +157,15 @@
               <path d="M40 122 Q80 116 120 122 T200 122 T280 122"/>
             </g>
           </svg>
-          <span class="dv-cap">petrolier de filferro vermell (A-)</span>
+          <span class="dv-cap">red wire tanker (A-)</span>
         </div>
         <div class="dv-box dv-mosaic">
           <div class="dv-tiles" id="dvTiles"></div>
           <div class="dv-read" id="dvRead"></div>
         </div>
       </div>
-      <p class="keys-note">panell: <kbd>L</kbd> llança l'atac · <kbd>I</kbd> amenassa (Da Vinci) ·
-      <kbd>C</kbd> fa créixer el virus; dibuixos i icones propis del tribut</p>
+      <p class="keys-note">panel: <kbd>L</kbd> launches the attack · <kbd>I</kbd> threatens (Da Vinci) ·
+      <kbd>C</kbd> grows the virus; drawings and icons are the tribute's own</p>
     </section>
   </main>
 <script src="app.js"></script>

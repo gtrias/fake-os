@@ -1,31 +1,31 @@
-/* GIBSON — Hackers (1995): paleta i estils.
-   Colors del dossier (A-, mostra de píxels de MC 1:16): blau dominant
-   ~#2040a0–#2040c0 amb neons cian, magenta i groc; terra de placa de
-   circuit lila i blava; murs verd/groc amb vermell, i lila/vermell en
-   atac. VALORS DE TREBALL provisional (I): els hex exactes dels neons i
-   dels verds no surten de cap captura mesurada.
-   Tipografia (I, Buit al dossier): cartell gruixuda per a rètols
-   (Impact/Arial Black) i monoespaiada petita per a etiquetes
-   (Courier New). Sense xarxa: pila del sistema. */
+/* GIBSON — Hackers (1995): palette and styles.
+   Dossier colours (A-, pixel sample from MC 1:16): dominant blue
+   ~#2040a0–#2040c0 with cyan, magenta and yellow neons; lilac and blue circuit-board
+   ground; green/yellow walls with red, and lilac/red in
+   attack. PROVISIONAL working values (I): the exact neon hexes and
+   greens do not come from any measured capture.
+   Typography (I, Gap in the dossier): thick poster for signs
+   (Impact/Arial Black) and small monospace for labels
+   (Courier New). No network: system stack. */
 
 :root {
-  --ink: #05060c;            /* negre de pantalla (A-: fons negre a S2/S3) */
+  --ink: #05060c;            /* screen black (A-: black background on S2/S3) */
   --blue-deep: #0a1030;
-  --blue: #2040a0;           /* A- mostra píxels MC 1:16 */
-  --blue-2: #2040c0;         /* A- mostra píxels MC 1:16 */
+  --blue: #2040a0;           /* A- sample pixels MC 1:16 */
+  --blue-2: #2040c0;         /* A- sample pixels MC 1:16 */
   --cyan: #3ae3ea;           /* provisional (I) */
   --magenta: #e34fd0;        /* provisional (I) */
   --yellow: #e8d44a;         /* provisional (I) */
-  --violet: #8a4fd8;         /* terra lila (A-), valor de treball (I) */
+  --violet: #8a4fd8;         /* lilac ground (A-), working value (I) */
   --violet-deep: #3a1f66;
-  --atk-red: #d02838;        /* torres vermelles / siluetes (A-) */
-  --atk-purple: #9a30d0;     /* murs en atac (A-), valor de treball (I) */
-  --data-green: #46c46a;     /* murs en calma (A-), valor de treball (I) */
+  --atk-red: #d02838;        /* red towers / silhouettes (A-) */
+  --atk-purple: #9a30d0;     /* walls in attack (A-), working value (I) */
+  --data-green: #46c46a;     /* walls at calm (A-), working value (I) */
   --data-green-dim: #17542c;
   --data-yellow: #d0c040;    /* provisional (I) */
   --paper: #eaf2ff;
-  --sel: var(--cyan);        /* selecció en calma (A-: cian marca selecció) */
-  --sel-atk: #b06ae8;        /* en atac: cian i lila marquen la selecció (A-) */
+  --sel: var(--cyan);        /* calm selection (A-: cyan marks selection) */
+  --sel-atk: #b06ae8;        /* in attack: cyan and lilac mark the selection (A-) */
   --font-poster: Impact, "Arial Black", "Franklin Gothic Heavy", sans-serif; /* (I) */
   --font-mono: "Courier New", Courier, monospace;                           /* (I) */
 }
@@ -41,7 +41,7 @@ body {
   overflow: hidden;
 }
 
-/* ---- barra de navegació: chrome de fake-os ---- */
+/* ---- navigation bar: fake-os chrome ---- */
 .views {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -93,7 +93,7 @@ body {
 }
 .keys-note .tri { color: var(--yellow); }
 
-/* ================= S1. ciutat de text ================= */
+/* ================= S1. text city ================= */
 
 .scene {
   position: absolute;
@@ -112,10 +112,10 @@ body.attack .scene { filter: brightness(0.55) saturate(0.75); }
   transform-style: preserve-3d;
 }
 
-/* Profunditat simulada (2.5D): tres capes de paral·laxi (lluny/mitjà/
-   prop) i la capa d'etiquetes. El vol de càmera es simula amb CSS/JS
-   sobre aquestes capes (l'encàrrec ho permet: «simulat amb animació
-   CSS/JS»). */
+/* Simulated depth (2.5D): three parallax layers (far/mid/
+   near) and the labels layer. The camera flight is simulated with CSS/JS
+   over these layers (the commission allows it: «simulated with CSS/JS
+   animation»). */
 .layer {
   position: absolute;
   inset: -25%;
@@ -125,7 +125,7 @@ body.attack .scene { filter: brightness(0.55) saturate(0.75); }
 .l-mid { opacity: 0.8; }
 .l-labels { inset: 0; }
 
-/* terra de placa de circuit lila i blava amb pistes il·luminades (A-) */
+/* lilac and blue circuit-board ground with lit tracks (A-) */
 .ground {
   position: absolute;
   left: -60%;
@@ -143,7 +143,7 @@ body.attack .scene { filter: brightness(0.55) saturate(0.75); }
     linear-gradient(#160b30, #0b0620);
 }
 
-/* torres de vidre blau translúcid amb columnes de text (A-) */
+/* translucent blue glass towers with columns of text (A-) */
 .tower {
   position: absolute;
   left: 0; top: 0;
@@ -160,14 +160,14 @@ body.attack .scene { filter: brightness(0.55) saturate(0.75); }
   color: #dfe8ff;
   opacity: 0.75;
 }
-/* en atac: torres vermelles marquen el codi maliciós (A-) */
+/* in attack: red towers mark the malicious code (A-) */
 body.attack .tower.mal {
   background: linear-gradient(rgba(120, 20, 32, 0.55), rgba(208, 40, 56, 0.3));
   border-color: rgba(255, 120, 130, 0.7);
   box-shadow: inset 0 0 26px rgba(255, 60, 70, 0.4);
 }
 
-/* etiquetes de fitxer de contorn neó (A-: cian, magenta, groc) */
+/* neon-outline file labels (A-: cyan, magenta, yellow) */
 .flabel {
   position: absolute;
   left: 0; top: 0;
@@ -183,7 +183,7 @@ body.attack .tower.mal {
 .flabel.c-m { border-color: var(--magenta); color: var(--magenta); }
 .flabel.c-y { border-color: var(--yellow); color: var(--yellow); }
 
-/* HUD de navegació: llistes de contorn neó, monoespaiada petita */
+/* navigation HUD: neon-outline lists, small monospace */
 .hud {
   position: absolute;
   left: 14px;
@@ -217,7 +217,7 @@ body.attack .list .row.sel { background: var(--sel-atk); }
 .preview-title { color: var(--magenta); margin-bottom: 6px; }
 .preview-body { color: var(--cyan); white-space: pre; line-height: 1.5; }
 
-/* ================= S2. murs de dades ================= */
+/* ================= S2. data walls ================= */
 
 .room { position: absolute; inset: 0; background: #020308; overflow: hidden; }
 .wall {
@@ -254,11 +254,11 @@ body.attack .list .row.sel { background: var(--sel-atk); }
 .blk.on.c-g { background: var(--data-green); box-shadow: 0 0 6px rgba(70, 196, 106, 0.5); }
 .blk.on.c-y { background: var(--data-yellow); box-shadow: 0 0 6px rgba(208, 192, 64, 0.45); }
 .blk.on.c-r { background: var(--atk-red); box-shadow: 0 0 6px rgba(208, 40, 56, 0.5); }
-/* en atac: lila i vermell (A-) */
+/* in attack: lilac and red (A-) */
 body.attack .blk.on.c-g, body.attack .blk.on.c-y { background: var(--atk-purple); box-shadow: 0 0 6px rgba(154, 48, 208, 0.5); }
 body.attack .blk.on.c-r { background: var(--atk-red); }
 
-/* caixa petita amb rètol al mig de la pantalla negra (A-) */
+/* small box with a sign in the middle of the black screen (A-) */
 .shellbox {
   position: absolute;
   left: 50%; top: 42%;
@@ -284,11 +284,11 @@ body.attack .blk.on.c-r { background: var(--atk-red); }
   text-shadow: 0 0 8px rgba(232, 212, 74, 0.6);
 }
 
-/* ================= S3. virus i atacs ================= */
+/* ================= S3. viruses and attacks ================= */
 
 .view-s3 .view, #view-s3 { background: #0a0a12; }
 
-/* pantalla de llançament amb dibuixos acolorits (A-) */
+/* launch screen with coloured drawings (A-) */
 .s3-launch {
   position: absolute;
   inset: 0 0 46% 0;
@@ -330,7 +330,7 @@ body.attack .blk.on.c-r { background: var(--atk-red); }
   text-shadow: 3px 3px 0 #000;
 }
 
-/* panell de llançament: finestra d'estil Mac/Windows dels 90 (A-) */
+/* launch panel: 90s Mac/Windows-style window (A-) */
 .win {
   position: absolute;
   left: 50%; top: 52%;
@@ -406,7 +406,7 @@ body.attack .blk.on.c-r { background: var(--atk-red); }
 }
 .sb-note { margin-left: auto; color: #606060; }
 
-/* atac en marxa: columnes de números menjades (A-) */
+/* attack running: eaten columns of numbers (A-) */
 .s3-attack { position: absolute; inset: 0; background: #050508; overflow: hidden; }
 .ncols {
   position: absolute;
@@ -458,7 +458,7 @@ body.attack .blk.on.c-r { background: var(--atk-red); }
 body:not(.reduced) .s3dot.run { animation: dotrun 5s linear forwards; }
 @keyframes dotrun { from { left: -30px; } to { left: 104%; } }
 
-/* amenaça física (Da Vinci): rostre, filferro i mosaic (A-) */
+/* physical threat (Da Vinci): face, wire and mosaic (A-) */
 .s3-davinci {
   position: absolute;
   inset: 0;
