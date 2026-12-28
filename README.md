@@ -1,839 +1,853 @@
 # fake-os
 
-Col·lecció web **client-side only** (Cloudflare Pages) de sistemes
-operatius ficticis de pel·lícules. Sense backend, sense build step:
-HTML/CSS/JS estàtic, servit tal qual.
+Web collection **client-side only** (Cloudflare Pages) of fictional
+operating systems from movies. No backend, no build step:
+static HTML/CSS/JS, served as-is.
 
-## Col·lecció
+## Collection
 
-| Codi | Sistema | Estat |
+| Code | System | Status |
 |---|---|---|
-| S2 | Terminal SGI / IRIX — *Jurassic Park* (1993) | `s2/` — disponible |
-| S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — disponible |
-| WOPR | WOPR — *WarGames* (1983) | `wopr/` — disponible |
-| ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — disponible |
-| TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — disponible |
-| ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — disponible |
-| GIBSON | Gibson — *Hackers* (1995) | `hackers/` — disponible |
-| MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — disponible |
-| LYRA | Homenatge a Star Trek TNG (1987–94) | `star-trek/` — disponible |
-| ONA | Homenatge a Her (2013) | `her/` — disponible |
-| VIDRE | Homenatge a Minority Report (2002) | `minority-report/` — disponible |
+| S2 | SGI Terminal / IRIX — *Jurassic Park* (1993) | `s2/` — available |
+| S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — available |
+| WOPR | WOPR — *WarGames* (1983) | `wopr/` — available |
+| ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — available |
+| TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — available |
+| ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — available |
+| GIBSON | Gibson — *Hackers* (1995) | `hackers/` — available |
+| MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — available |
+| LYRA | Tribute to Star Trek TNG (1987–94) | `star-trek/` — available |
+| ONA | Tribute to Her (2013) | `her/` — available |
+| VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
 
-## Arxiu / enciclopèdia
+## Archive / encyclopedia
 
-L'arrel del repo és un arxiu de referència d'aquests sistemes, no només
-una pàgina de col·lecció:
+The repo root is a reference archive of these systems, not just
+a collection page:
 
-- `index.html` — índex amb cerca (nom, pel·lícula, any, director) i
-  filtres (pel·lícula, any, estat verificat/provisional); targetes amb
-  nom, pel·lícula, any, paleta, estat i enllaços.
-- `docs/<name>.html` — pàgina de referència per sistema: fitxa completa
-  (títol, subtítol, any, direcció, estat, paleta, tipografia,
-  comportament), captures de referència anotades, taula real vs
-  inventat amb etiquetes A/A-/B/C/I, què és provisional i per què,
-  enllaç a la versió interactiva i fonts.
-- `encyclopedia.css` — full compartit de l'índex i les pàgines de
-  referència.
+- `index.html` — index with search (name, movie, year, director) and
+  filters (movie, year, verified/provisional status); cards with
+  name, movie, year, palette, status and links.
+- `docs/<name>.html` — reference page per system: full fact sheet
+  (title, subtitle, year, direction, status, palette, typography,
+  behavior), annotated reference screenshots, real vs
+  invented table with A/A-/B/C/I labels, what is provisional and why,
+  link to the interactive version and sources.
+- `encyclopedia.css` — shared stylesheet for the index and the
+  reference pages.
 
-Tot estàtic i client-side only: cap build step, cap backend.
+All static and client-side only: no build step, no backend.
 
-## Estructura
+## Structure
 
 ```
-index.html      Arxiu: índex amb cerca i filtres (pel·lícula, any, estat)
-                + targetes per sistema (nom, pel·lícula, any, paleta,
-                estat, enllaços)
-encyclopedia.css Full compartit de l'índex i les pàgines de referència
-docs/           Pàgines de referència per sistema (<name>.html) i posts
-                de documentació (.md, anglès)
+index.html      Archive: index with search and filters (movie, year, status)
+                + cards per system (name, movie, year, palette,
+                status, links)
+encyclopedia.css Shared stylesheet for the index and reference pages
+docs/           Reference pages per system (<name>.html) and
+                documentation posts (.md, English)
 s2/
-  index.html    Escriptori 4Dwm (fons de soroll gris, icones, gr_osview) + terminal
-  style.css     Paleta i tipografia en variables CSS (`:root`); terminal blau
-                provisional (`--term-bg`), Courier per inferència (I), cursor de bloc verd
-  app.js        Prompt `>`, historial, autocompletat (Tab), `access`, `status network`, `ping`
+  index.html    4Dwm desktop (gray noise background, icons, gr_osview) + terminal
+  style.css     Palette and typography in CSS variables (`:root`); blue
+                terminal provisional (`--term-bg`), Courier by inference (I),
+                green block cursor
+  app.js        Prompt `>`, history, autocomplete (Tab), `access`,
+                `status network`, `ping`
 s1/
-  index.html    Carcassa Macintosh: barres, tira location/keys/LEVEL, banda groga,
-                pestanyes, botonera, llistes GLITCHES, SYS ICONS; plànol amb vuit portes
-  style.css     Paleta i tipografia en variables CSS (`:root`); colors provisionals
-                (edició 4K/DVD no fixada); estats de les portes en CSS
-  app.js        Estats del plànol (unlocked/reboot/secured/system-secured/stopped),
-                demo provisional, hooks de teclat; controls decoratius sense listeners
-  test.js       Prova DOM stub (node s1/test.js)
+  index.html    Macintosh chassis: bars, location/keys/LEVEL strip, yellow
+                band, tabs, keypad, GLITCHES lists, SYS ICONS; map with
+                eight gates
+  style.css     Palette and typography in CSS variables (`:root`);
+                provisional colors (4K/DVD edition not fixed); gate states
+                in CSS
+  app.js        Map states (unlocked/reboot/secured/system-secured/stopped),
+                provisional demo, keyboard hooks; decorative controls
+                without listeners
+  test.js       DOM stub test (node s1/test.js)
 wopr/
-  index.html    Tres vistes separables (S1 cian, S2 verd, S3 paret de pantalles)
-  style.css     Paleta i tipografia en variables CSS (`:root`); colors i durades
-                provisionals; escombrat horitzontal amb overlay CSS
-  app.js        Motor de teletip, seqüències S1/S2, comptadors, ZERO→S3,
-                mapes/tres en ratlla/estratègies/missatge final de S3
-  test.js       Prova DOM stub (node wopr/test.js)
+  index.html    Three separable views (S1 cyan, S2 green, S3 wall of screens)
+  style.css     Palette and typography in CSS variables (`:root`);
+                provisional colors and durations; horizontal sweep with
+                CSS overlay
+  app.js        Teletype engine, S1/S2 sequences, counters, ZERO→S3,
+                maps/tic-tac-toe/strategies/final message of S3
+  test.js       DOM stub test (node wopr/test.js)
 alien/
-  index.html    Quatre vistes separables (S1 sala de Mother, S2 arrencada,
-                S3 pont, S4 autodestrucció)
-  style.css     Paleta i tipografia en variables CSS (`:root`); verds de S1
-                mostrejats (A-), resta provisional (I); «Eurostile Extended»
-                és inferència, substitut web Michroma
-  app.js        Seqüència S1 (soroll → matriu → rètol → indicador → pregunta
-                → resposta amb barra de llum), teclat només a S1, text propi
-                del tribut; panells S2, vectors S3, comptador S4
-  test.js       Prova DOM stub (node alien/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Four separable views (S1 Mother room, S2 boot, S3 bridge,
+                S4 self-destruction)
+  style.css     Palette and typography in CSS variables (`:root`); S1
+                greens sampled (A-), rest provisional (I); «Eurostile
+                Extended» is inference, web substitute Michroma
+  app.js        S1 sequence (noise → matrix → sign → indicator → question
+                → answer with light bar), keyboard only on S1, tribute-
+                specific text; S2 panels, S3 vectors, S4 counter
+  test.js       DOM stub test (node alien/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 tron/
-  index.html    Quatre vistes separables (S1 mur de la sala, S2 taula de llum + eshell,
-                S3 tauleta i mòbil, S4 oficina amagada)
-  style.css     Paleta i tipografia en variables CSS (`:root`); línies blau gris i
-                accents grocs (A-), resta provisional (I)
-  app.js        Compte enrere mm:ss:cc, globus girant, terminals eshell (S2) i
-                Unix (S4) amb ordres reals, barra de pujada; teclat només terminals
-  test.js       Prova DOM stub (node tron/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Four separable views (S1 boardroom wall, S2 light table +
+                eshell, S3 tablet and phone, S4 hidden office)
+  style.css     Palette and typography in CSS variables (`:root`); gray-
+                blue lines and yellow accents (A-), rest provisional (I)
+  app.js        mm:ss:cc countdown, spinning globe, eshell (S2) and Unix
+                (S4) terminals with real commands, upload bar; keyboard
+                only on terminals
+  test.js       DOM stub test (node tron/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 blade-runner/
-  index.html    Escena única: caixa negra amb monitor de tub, foto de vídeo,
-                retícula blava, creu blanca, lectures ZM/NS/EW, rectangles
-                concèntrics i foto instantània
-  style.css     Colors i tipografia en variables CSS (`:root`); tot provisional
-                (font Buit al dossier; colors com a aproximacions A-)
-  app.js        Motor d'ordres (move/zoom/stop/back/print): creu, comptadors,
-                salt d'enquadrament, cian en moviment, so mecànic provisional
-  test.js       Prova DOM stub (node blade-runner/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Single scene: black box with tube monitor, video photo,
+                blue reticle, white cross, ZM/NS/EW readings, concentric
+                rectangles and instant photo
+  style.css     Colors and typography in CSS variables (`:root`); all
+                provisional (font Empty in the dossier; colors as
+                approximations A-)
+  app.js        Command engine (move/zoom/stop/back/print): cross,
+                counters, frame jump, cyan in motion, provisional
+                mechanical sound
+  test.js       DOM stub test (node blade-runner/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 hackers/
-  index.html    Tres vistes separables (S1 ciutat de text, S2 murs de dades,
-                S3 virus i atacs); pestanyes F1-F3 i botó d'atac són chrome
-  style.css     Paleta en variables CSS (`:root`): blau amb neons i terra
-                lila (A-), resta provisional (I); cartell i monoespaiada
-                inferides (I)
-  app.js        Vol de càmera sense cursor, navegació per fitxers (△ obre
-                segona columna, previsualització), quadrícula parpellejant,
-                panell 90, atac i Da Vinci; textos propis del tribut
-  test.js       Prova DOM stub (node hackers/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Three separable views (S1 text city, S2 data walls,
+                S3 virus and attacks); F1-F3 tabs and attack button are
+                chrome
+  style.css     Palette in CSS variables (`:root`): blue with neons and
+                lilac ground (A-), rest provisional (I); poster and
+                monospace inferred (I)
+  app.js        Cursorless camera flight, file navigation (△ opens
+                second column, preview), blinking grid, 90s panel,
+                attack and Da Vinci; tribute-specific texts
+  test.js       DOM stub test (node hackers/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 matrix/
-  index.html    Quatre vistes separables (S1 pluja, S2 terminal, S3 nau,
-                S4 nmap); pestanyes F1-F4 i botó «obertura» són chrome
-  style.css     Paleta en variables CSS (`:root`): verds de la pluja i del
-                terminal (A-), verd blavós de S4 (A-), resta provisional
-                (I); monoespaiada de terminal inferida (I)
-  app.js        Motor de pluja amb glifs dibuixats a mà (I), obertura al
-                títol, escriptura automàtica, consola de la nau i shell de
-                S4 (nmap/rootreset/ssh/nodectl); textos propis del tribut
-  test.js       Prova DOM stub (node matrix/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Four separable views (S1 rain, S2 terminal, S3 ship,
+                S4 nmap); F1-F4 tabs and «opening» button are chrome
+  style.css     Palette in CSS variables (`:root`): rain and terminal
+                greens (A-), bluish green of S4 (A-), rest provisional
+                (I); terminal monospace inferred (I)
+  app.js        Rain engine with hand-drawn glyphs (I), opening to the
+                title, automatic typing, ship console and S4 shell
+                (nmap/rootreset/ssh/nodectl); tribute-specific texts
+  test.js       DOM stub test (node matrix/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 star-trek/
-  index.html    Quatre vistes separables (V1 consola, V2 mur de dades,
-                V3 esquema, V4 taula); pestanyes F1-F4 i el commutador
-                de so són chrome
-  style.css     Paleta en variables CSS (`:root`): 5 pastels propis de
-                treball (I); la de la sèrie no es copia (protegit per
-                CBS); Barlow Condensed substitut provisional (I)
-  app.js        Construcció determinista dels panells (LCG), tocs amb
-                pitets i estat, navegació per pestanyes; textos propis
-                del tribut
-  test.js       Prova DOM stub (node star-trek/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Four separable views (V1 console, V2 data wall,
+                V3 schematic, V4 table); F1-F4 tabs and the sound
+                toggle are chrome
+  style.css     Palette in CSS variables (`:root`): 5 working pastels of
+                our own (I); the series' one is not copied (protected by
+                CBS); Barlow Condensed provisional substitute (I)
+  app.js        Deterministic panel construction (LCG), taps with
+                beeps and state, tab navigation; tribute-specific texts
+  test.js       DOM stub test (node star-trek/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 her/
-  index.html    Tres vistes separables (V1 instal·lació, V2 repòs,
-                V3 veu); pestanyes F1-F3, replay de veu i commutador
-                de so són chrome
-  style.css     Paleta càlida pròpia en variables CSS (`:root`);
-                vinyeta càlida; cap text a la pantalla (A-)
-  app.js        Traç ondulat redibuixat que respira i es tanca en
-                cercle, escala d'icones de contorn, seqüència de veu
-                simulada amb respostes tallades; textos propis
-  test.js       Prova DOM stub (node her/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Three separable views (V1 installation, V2 rest,
+                V3 voice); F1-F3 tabs, voice replay and sound toggle are
+                chrome
+  style.css     Own warm palette in CSS variables (`:root`); warm
+                vignette; no text on the screen (A-)
+  app.js        Redrawn wavy line that breathes and closes in a circle,
+                outline icon scale, simulated voice sequence with
+                cut-off responses; tribute-specific texts
+  test.js       DOM stub test (node her/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 minority-report/
-  index.html    Tres vistes separables (V1 pantalla de visió, V2 gestos,
-                V3 panell de dades); pestanyes F1-F3 són chrome
-  style.css     Paleta en variables CSS (`:root`): gris i blanc fred sobre
-                negre amb accents cian (mostres A-), resta provisional (I);
-                monoestreta per a una tipografia desconeguda (I)
-  app.js        Vidre corbat amb perspectiva; fragments que suren a
-                profunditats diferents amb vores difuminades; franja de
-                xifres a la vora de dalt; gestos: mà oberta atura,
-                arrossegar agafa, escombrada aparta, roda/pinça amplia,
-                gir de canell gira; cap cursor; panell de dades amb fitxes,
-                llistes i plànols; textos propis
-  test.js       Prova DOM stub (node minority-report/test.js)
-  capture.js    Captures deterministes amb Chrome headless via CDP
-  compare/      Captures i montatges contra els fotogrames de referència
+  index.html    Three separable views (V1 vision screen, V2 gestures,
+                V3 data panel); F1-F3 tabs are chrome
+  style.css     Palette in CSS variables (`:root`): cool gray and white
+                on black with cyan accents (samples A-), rest
+                provisional (I); narrow mono for an unknown typeface (I)
+  app.js        Curved glass with perspective; fragments floating at
+                different depths with blurred edges; strip of digits at
+                the top edge; gestures: open hand stops, drag grabs,
+                sweep pushes away, wheel/pinch zooms, wrist turn
+                rotates; no cursor; data panel with cards, lists and
+                plans; tribute-specific texts
+  test.js       DOM stub test (node minority-report/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Captures and montages against the reference frames
 ```
 
-## Executar localment
+## Run locally
 
 ```sh
 python3 -m http.server 8000
-# http://localhost:8000/        col·lecció
-# http://localhost:8000/s2/     terminal SGI
-# http://localhost:8000/s1/     interfície NEDRYLAND
-# http://localhost:8000/wopr/   interfície WOPR
-# http://localhost:8000/alien/  interfície Mother
-# http://localhost:8000/tron/  interfície ENCOM OS
-# http://localhost:8000/blade-runner/  interfície Esper
-# http://localhost:8000/hackers/  interfície Gibson
-# http://localhost:8000/matrix/  interfície Matrix
-# http://localhost:8000/star-trek/  interfície LYRA
-# http://localhost:8000/her/  interfície ONA
-# http://localhost:8000/minority-report/  interfície VIDRE
+# http://localhost:8000/        collection
+# http://localhost:8000/s2/     SGI terminal
+# http://localhost:8000/s1/     NEDRYLAND interface
+# http://localhost:8000/wopr/   WOPR interface
+# http://localhost:8000/alien/  Mother interface
+# http://localhost:8000/tron/  ENCOM OS interface
+# http://localhost:8000/blade-runner/  Esper interface
+# http://localhost:8000/hackers/  Gibson interface
+# http://localhost:8000/matrix/  Matrix interface
+# http://localhost:8000/star-trek/  LYRA interface
+# http://localhost:8000/her/  ONA interface
+# http://localhost:8000/minority-report/  VIDRE interface
 ```
 
-## Comandes del terminal S2
+## S2 terminal commands
 
-Documentades al dossier del Researcher (etiquetes A/A-/C/I):
+Documented in the Researcher's dossier (A/A-/C/I labels):
 
-- `access secu…` — ordre vista a 0:59:48 (A; la captura `00_59_48` la
-  agafa a mig escriure, `acc`; `hwd_jpark13l.jpg` mostra `access secu`). Resposta `PERMISSION DENIED`
-  i seqüència de la «magic word»: **font C (recreació de fans), provisional**.
-- `status network` — vista a 0:40:49 (A): quatre pings `192.117.*` i
-  `Network Status Okay.` (xifres A-/I, dubtoses).
-- `ping <host>` — un dels hosts de dalt.
+- `access secu…` — command seen at 0:59:48 (A; the `00_59_48` capture
+  catches it mid-typing, `acc`; `hwd_jpark13l.jpg` shows `access secu`).
+  `PERMISSION DENIED` response and the «magic word» sequence:
+  **source C (fan recreation), provisional**.
+- `status network` — view at 0:40:49 (A): four pings to `192.117.*` and
+  `Network Status Okay.` (digits A-/I, doubtful).
+- `ping <host>` — one of the hosts above.
 
-La capçalera «System Security Interface», l'ordre `access` i els missatges
-de magic word són **invenció per a la pel·lícula, no IRIX**. Les ordres
-`help`, `clear`, `history`, `echo`, `exit` i `research` són comoditats
-locals de fake-os, no documentades a la pel·lícula; les recreacions de
-jurassicsystems.com (`help`, `ls`, `display`, `system`) no s'han copiat
-com si fossin documentades. Historial ↑/↓, Tab, `Ctrl+L`/`Ctrl+C`.
+The «System Security Interface» header, the `access` command and the
+magic word messages are **invention for the movie, not IRIX**. The
+commands `help`, `clear`, `history`, `echo`, `exit` and `research` are
+local conveniences of fake-os, not documented in the movie; the
+jurassicsystems.com recreations (`help`, `ls`, `display`, `system`) have
+not been copied as if they were documented. History ↑/↓, Tab,
+`Ctrl+L`/`Ctrl+C`.
 
-## Interfície S1 NEDRYLAND
+## S1 NEDRYLAND interface
 
-Construïda amb el dossier del Researcher (etiquetes A/A-/C/I); les millors
-captures de referència per pantalla són a `refs/s1/` i les comparacions a
+Built with the Researcher's dossier (A/A-/C/I labels); the best
+reference screenshots per screen are in `refs/s1/` and the comparisons in
 `refs/s1/compare/`.
 
-Estats de la vista principal (plànol amb portes):
+States of the main view (map with gates):
 
-- `unlocked` — vuit portes UNLOCKED (vermell, obertes), mòdul vehicle a
-  13 mph, llista de portes.
-- `reboot` — `REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP` i llista d'arrencada (1:53:58).
-- `secured` — portes tancades (verd) i botó ▶ verd (1:54:04).
-- `system-secured` — hi afegeix el marc SYSTEM SECURED als quatre costats (A-).
-- `stopped` — vehicle a 0 mph, llums apagades i portes obertes al gràfic (C/A-).
+- `unlocked` — eight UNLOCKED gates (red, open), vehicle module at
+  13 mph, gate list.
+- `reboot` — `REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP` and boot list (1:53:58).
+- `secured` — closed gates (green) and green ▶ button (1:54:04).
+- `system-secured` — adds the SYSTEM SECURED frame on all four sides (A-).
+- `stopped` — vehicle at 0 mph, lights off and gates open in the graphic (C/A-).
 
-Els canvis d'estat només venen de:
+State changes only come from:
 
-- una demo automàtica provisional: als 12 s les portes es tanquen i 3 s
-  després surt el marc. Cap durada està documentada (dossier: temps =
+- a provisional automatic demo: at 12 s the gates close and 3 s
+  later the frame appears. No duration is documented (dossier: time =
   provisional);
-- hooks de teclat `1`–`5` i `r` (repetir la demo): **hooks d'inspecció, no
-  UI de la pel·lícula**.
+- keyboard hooks `1`–`5` and `r` (repeat the demo): **inspection hooks,
+  not movie UI**.
 
-Els controls visibles (pestanyes, HOLD/QUIT/NEW/NEXT i transport,
-security/power/fence, barra de menús, SYS ICONS) porten `data-decorative`
-i **cap listener**: la pel·lícula no els mostra mai operant (dossier
-«Buits / Funcionals»). Fer clic hi no fa res, per disseny.
+The visible controls (tabs, HOLD/QUIT/NEW/NEXT and transport,
+security/power/fence, menu bar, SYS ICONS) carry `data-decorative`
+and **no listener**: the movie never shows them operating (dossier
+«Buits / Funcionals»). Clicking them does nothing, by design.
 
-Prova: `node s1/test.js` (stub DOM: estats, pastilla de velocitat, hooks,
-demo i decoratius).
+Test: `node s1/test.js` (DOM stub: states, speed pill, hooks,
+demo and decoratives).
 
-Provisional a S1 (dossier «Què queda provisional»):
+Provisional in S1 (dossier «Què queda provisional»):
 
-- tots els colors (edició 4K vs DVD sense fixar): variables de
-  `s1/style.css`, cap valor definitiu;
-- totes les tipografies: aproximacions (I) amb els substituts web que
-  proposa el dossier;
-- temps de les transicions: parpelleig, ordre i durada;
-- S5 (Nedry animat): no construït — mida, posició, títol i bucle són
-  Buit; queda per a una fase posterior;
-- lectures dubtoses: dos codis finals de la columna esquerra (taques),
-  subtítol de les tanques, una `Y` de vehicle i el número de plànol
+- all colors (4K vs DVD edition not fixed): variables in
+  `s1/style.css`, no definitive value;
+- all typography: approximations (I) with the web substitutes that
+  the dossier proposes;
+- transition times: blink, order and duration;
+- S5 (animated Nedry): not built — size, position, title and loop are
+  Empty; left for a later phase;
+- doubtful readings: two final codes of the left column (smudges),
+  subtitle of the fences, a `Y` of vehicle and the plan number
   (`drawing number - 305pcoffintunaphooter`);
-- geometria del plànol i posició de les portes: traçades a ull de les
-  captures (I), no mesurades;
-- no construït: vistes Tour Surveillance i Animal Paddocks i la pantalla
-  de codi MPW amb `EXECUTE ?` (pantalles separades, fora d'aquest abast).
+- map geometry and gate positions: traced by eye from the
+  captures (I), not measured;
+- not built: Tour Surveillance and Animal Paddocks views and the MPW
+  code screen with `EXECUTE ?` (separate screens, out of this scope).
 
-## Interfície WOPR (WarGames 1983)
+## WOPR interface (WarGames 1983)
 
-Construïda amb el dossier del Researcher `wargames-1983.md` (etiquetes
-A-/C/I) i els fotogrames de referència de `refs/wopr/` (descarregats
-dels clips del dossier amb yt-dlp i extrets amb ffmpeg); les captures
-de comparació són a `wopr/compare/`, costat a costat amb el fotograma.
+Built with the Researcher's dossier `wargames-1983.md` (labels
+A-/C/I) and the reference frames of `refs/wopr/` (downloaded
+from the dossier clips with yt-dlp and extracted with ffmpeg); the
+comparison captures are in `wopr/compare/`, side by side with the frame.
 
-Tres vistes separables per pestanyes (chrome de fake-os) o `F1`/`F2`/`F3`:
+Three separable views by tabs (fake-os chrome) or `F1`/`F2`/`F3`:
 
-- **S1, terminal de casa del David**: text cian (`#4ff1fd`–`#67fafd`,
-  mostres del clip, A-) sobre negre; seqüència logon («LOGON: 000001»,
-  «INDENTIFICATION NOT RECOGNIZED BY SYSTEM» — l'ortografia errònia és de
-  la pel·lícula i es copia tal qual —, «--CONNECTION TERMINATED--»),
-  `Help`, `Help Games`, `List Games`, conversa amb Joshua, tria de
-  bàndol amb contorns vectorials discontinus (la línia triada s'apaga,
-  A- SP 5:21), «AWAITING FIRST STRIKE COMMAND» amb línia gruixuda i
-  objectius. Ordinador en majúscules, usuari en minúscules/majúscules;
-  dues espais després de cada punt; línia en blanc entre torns; la
-  pantalla puja quan s'omple.
-- **S2, terminal verd de NORAD**: text literal del dossier, taula de
-  kill ratios i franja inferior fixa amb «GAME TIME ELAPSED» i
-  «ESTIMATED TIME REMAINING» que compten (valors de partida
-  provisionals). Escriure `ZERO` talla a S3.
-- **S3, pantalles grans**: paret amb marc blanc lluminós; mapes
-  vectorials (EUA blau, URSS vermell, resta verd); tres en ratlla amb
-  quadrícula gruixuda i X/O; taula «FORCE LOSS PROJECTION -- PERSONNEL»;
-  llista «STRATEGY:»/«WINNER:» tota `NONE`; missatge final
-  «A STRANGE GAME. THE ONLY WINNING MOVE IS NOT TO PLAY.» lletra a
-  lletra; marcadors taronja en segments.
+- **S1, David's home terminal**: cyan text (`#4ff1fd`–`#67fafd`,
+  samples from the clip, A-) on black; logon sequence («LOGON: 000001»,
+  «INDENTIFICATION NOT RECOGNIZED BY SYSTEM» — the wrong spelling is
+  from the movie and is copied as-is —, «--CONNECTION TERMINATED--»),
+  `Help`, `Help Games`, `List Games`, conversation with Joshua, side
+  choice with discontinuous vector outlines (the chosen line goes dark,
+  A- SP 5:21), «AWAITING FIRST STRIKE COMMAND» with thick line and
+  objectives. Computer in caps, user in lower/upper case;
+  two spaces after each period; blank line between turns; the
+  screen scrolls up when full.
+- **S2, NORAD green terminal**: literal text from the dossier, kill
+  ratio table and fixed bottom strip with «GAME TIME ELAPSED» and
+  «ESTIMATED TIME REMAINING» counting (game values
+  provisional). Typing `ZERO` cuts to S3.
+- **S3, big screens**: wall with glowing white frame; vector
+  maps (USA blue, USSR red, rest green); tic-tac-toe with
+  thick grid and X/O; «FORCE LOSS PROJECTION -- PERSONNEL» table;
+  «STRATEGY:»/«WINNER:» list all `NONE`; final message
+  «A STRANGE GAME. THE ONLY WINNING MOVE IS NOT TO PLAY.» letter by
+  letter; orange markers in segments.
 
-Interacció: només teclat, com a la pel·lícula. Dins del vidre el ratolí
-no fa res (cap listener); les pestanyes de navegació i els hooks
-`F1`–`F3` i `window.WOPR.*` són chrome d'inspecció de fake-os, no UI de
-la pel·lícula. Les entrades no documentades (qualsevol text fora de
-`help`/`help games`/`list games`/`joshua`/`1`/`2`/`zero`) reben cap
-resposta: no s'inventa res.
+Interaction: keyboard only, as in the movie. Inside the glass the mouse
+does nothing (no listener); the navigation tabs and the `F1`–`F3` hooks
+and `window.WOPR.*` are fake-os inspection chrome, not movie UI. The
+undocumented entries (any text outside `help`/`help games`/`list games`/
+`joshua`/`1`/`2`/`zero`) get no response: nothing is invented.
 
-Prova: `node wopr/test.js` (stub DOM: seqüència S1 completa, comptadors
-S2, `ZERO`→S3, fases de S3, hooks de navegació i decoratius).
+Test: `node wopr/test.js` (DOM stub: full S1 sequence, S2 counters,
+`ZERO`→S3, S3 phases, navigation hooks and decoratives).
 
-Provisional a WOPR:
+Provisional in WOPR:
 
-- tots els colors excepte el cian de S1 (mostres del dossier): verd de
-  S2/S3, blau/vermell/verd dels mapes, taronja dels marcadors i blanc-
-  blavosa de S3 són valors de treball (I) a `wopr/style.css`;
-- tipografia: VT323 és la tria dels fans (C); la font real no està
-  identificada (dossier «Punts oberts»); l'escombrat és un overlay CSS (I);
-- ritme del teletip i fases de S3: cap durada documentada (Buit);
-- taula de kill ratios: files MILITARY SUBS/TACTICAL AIRCRAFT/GROUND
-  FORCES i percentatges 12/39/58/69/22/45/70/89 llegits per aquest
-  worker del clip MC4 (0:30–0:34); 49/72 MILLION i capçaleres del
-  dossier; la disposició en columnes és una aproximació (I);
-- estratègies INDIA PAKISTAN WAR, MEDITERRANEAN WAR, HONGKONG VARIANT,
-  TURKISH HEAVY, NATO INCURSION, ICELAND ESCALATION i VIETNAMESE
-  RETALIATION llegides per aquest worker del clip MC11 (0:42–0:56);
-- seqüència i ritme del tres en ratlla, trajectòries i explosions:
-  Buit al dossier, presets provisionals;
-- «FINE.» (Buit al dossier) es conserva perquè el dossier el conserva;
-- S4 (WOPR, codi de llançament LED) i S5 (terminal escolar/Pan Am):
-  fora d'aquest abast.
+- all colors except the S1 cyan (dossier samples): the S2/S3 green,
+  the map blue/red/green, the marker orange and the S3 white-
+  blue are working values (I) in `wopr/style.css`;
+- typography: VT323 is the fan choice (C); the real font is not
+  identified (dossier «Punts oberts»); the sweep is a CSS overlay (I);
+- teletype rhythm and S3 phases: no duration documented (Empty);
+- kill ratio table: MILITARY SUBS/TACTICAL AIRCRAFT/GROUND
+  FORCES rows and 12/39/58/69/22/45/70/89 percentages read by this
+  worker from clip MC4 (0:30–0:34); 49/72 MILLION and headers from
+  the dossier; the column layout is an approximation (I);
+- INDIA PAKISTAN WAR, MEDITERRANEAN WAR, HONGKONG VARIANT,
+  TURKISH HEAVY, NATO INCURSION, ICELAND ESCALATION and VIETNAMESE
+  RETALIATION strategies read by this worker from clip MC11 (0:42–0:56);
+- tic-tac-toe sequence and rhythm, trajectories and explosions:
+  Empty in the dossier, provisional presets;
+- «FINE.» (Empty in the dossier) is kept because the dossier keeps it;
+- S4 (WOPR, LED launch code) and S5 (school terminal/Pan Am):
+  out of this scope.
 
-## Interfície MU/TH/UR 6000 «Mother» (Alien 1979)
+## MU/TH/UR 6000 «Mother» interface (Alien 1979)
 
-Construïda amb el dossier del Researcher `alien-1979.md` (etiquetes
-A-/B/C/I) i els fotogrames de referència de `refs/alien/` (descarregats
-dels clips del dossier amb yt-dlp i extrets amb ffmpeg); les captures i
-comparacions són a `alien/compare/`. Els diàlegs de la pel·lícula **no es
-copien**: els textos del tribut són propis i només en segueixen la forma
-(peticions d'avaluació i d'opcions, «no ho puc calcular», «dades
-insuficients», referències a ordres especials).
+Built with the Researcher's dossier `alien-1979.md` (labels
+A-/B/C/I) and the reference frames of `refs/alien/` (downloaded
+from the dossier clips with yt-dlp and extracted with ffmpeg); the
+captures and comparisons are in `alien/compare/`. The movie's dialogues
+are **not copied**: the tribute texts are original and only follow
+their shape (requests for evaluation and options, «cannot compute»,
+«insufficient data», references to special orders).
 
-Quatre vistes separables per pestanyes (chrome de fake-os) o `F1`-`F4`:
+Four separable views by tabs (fake-os chrome) or `F1`-`F4`:
 
-- **S1, sala de Mother**: seqüència documentada (A-) — soroll
-  d'arrencada → taula «OVERMONITORING ADDRESS MATRIX» amb línia blanca
-  que la recorre → rètol «INTERFACE 2037» → indicador «INTERFACE 2037
-  READY FOR INQUIRY» subratllat → pregunta lletra a lletra → barra de
-  llum que escombra la línia → resposta d'1-5 línies en verd apagat.
-  Text verd fòsfor amb halo sobre negre pur (mostres del dossier),
-  cursor de bloc gairebé blanc-groguenc, línies enviades subratllades i
-  línia en blanc entre blocs. El teclat escriu consultes; la pantalla
-  s'esborra i torna a començar per l'indicador.
-- **S2, arrencada de la nau**: panells que s'encenen soles (A-) —
-  rètol de blocs de contorn (text no llegit), taules verdes inclinades,
-  columnes blaves, matriu de 0/1 i cascos amb reflex vermell/blau
-  (decoratius).
-- **S3, pont**: vectors blaus/cian (retícula, «ORBIT INSERTION» →
-  «APPROACH PARK ORBIT» → «PARK ORBIT», planeta de filferro vermell i
-  blau, quadrats que giren), columnes de dades amb rellotge hh:mm:ss,
-  relleu taronja amb pics i mapa de punts amb detector de moviment.
-- **S4, autodestrucció**: octàgon de contorn amb creu en X i comptador
-  de 5 xifres; blau/cian aturat, vermell/taronja quan compta.
+- **S1, Mother room**: documented sequence (A-) — boot
+  noise → «OVERMONITORING ADDRESS MATRIX» table with a white
+  line running through it → «INTERFACE 2037» sign → indicator
+  «INTERFACE 2037 READY FOR INQUIRY» underlined → question letter by
+  letter → light bar sweeping the line → answer of 1-5 lines in dim
+  green. Phosphor green text with halo on pure black (dossier
+  samples), near white-yellow block cursor, sent lines underlined and
+  blank line between blocks. The keyboard writes queries; the screen
+  clears and starts again from the indicator.
+- **S2, ship boot**: panels lighting up on their own (A-) —
+  outlined block sign (text unread), tilted green tables,
+  blue columns, 0/1 matrix and helmets with red/blue
+  reflection (decorative).
+- **S3, bridge**: blue/cyan vectors (reticle, «ORBIT INSERTION» →
+  «APPROACH PARK ORBIT» → «PARK ORBIT», red and blue
+  wire planet, rotating squares), data columns with hh:mm:ss clock,
+  orange relief with peaks and dot map with motion detector.
+- **S4, self-destruction**: outlined octagon with X cross and
+  5-digit counter; blue/cyan stopped, red/orange when counting.
 
-Interacció: el teclat només respon a S1 (l'única pantalla amb escriptura
-a la pel·lícula); la resta és decorativa i el ratolí no fa res dins de
-cap vidre. Les pestanyes, `F1`-`F4` i `window.MOTHER.*` són chrome
-d'inspecció de fake-os.
+Interaction: the keyboard only responds on S1 (the only screen with
+typing in the movie); the rest is decorative and the mouse does nothing
+inside any glass. The tabs, `F1`-`F4` and `window.MOTHER.*` are
+fake-os inspection chrome.
 
-Prova: `node alien/test.js` (stub DOM: seqüència S1 completa, torns de
-resposta, teclat mort fora de S1, navegació, continguts S2/S3/S4).
-Captures: `node alien/capture.js <out.png> <estat>` (Chrome headless
-via CDP; estats `s1-boot`, `s1-answer`, `s2`, `s3`, `s4-stopped`,
+Test: `node alien/test.js` (DOM stub: full S1 sequence, response
+turns, dead keyboard outside S1, navigation, S2/S3/S4 contents).
+Captures: `node alien/capture.js <out.png> <state>` (headless Chrome
+via CDP; states `s1-boot`, `s1-answer`, `s2`, `s3`, `s4-stopped`,
 `s4-counting`, `collection`).
 
-Provisional a ALIEN:
+Provisional in ALIEN:
 
-- colors: verds de S1 mostrejats del dossier (A-); magenta, blau/cian,
-  taronja, groc-verd i vermell del S4 són valors de treball (I);
-- tipografia: «Eurostile Extended» és una inferència (dossier: sense
-  font de producció confirmada); Michroma + Share Tech Mono són el
-  substitut web triat (I);
-- ritmes: soroll, escaneig de la matriu, barra de llum, durada del
-  rètol i ritme del comptador són provisionals (Buit); només les
-  respostes segueixen ~10-15 l/s (I, a ull);
-- codis de la taula d'adreces i meitat dels noms: valors de treball
-  (Buit al dossier, que només llegeix «atmosfera, navegació,
-  interfície, coberta…»);
-- valors del rellotge (07:23:20) i del comptador S4 (10371): lectures
-  d'un fotograma, provisionals;
-- no construït: sala blanca amb 40 TV i llumetes (escenografia), so de
-  teclat i brunzit, veu.
+- colors: S1 greens sampled from the dossier (A-); magenta, blue/cyan,
+  orange, yellow-green and red of S4 are working values (I);
+- typography: «Eurostile Extended» is an inference (dossier: no
+  confirmed production font); Michroma + Share Tech Mono are the
+  web substitute chosen (I);
+- rhythms: noise, matrix scan, light bar, sign duration and counter
+  rhythm are provisional (Empty); only the
+  responses follow ~10-15 l/s (I, by eye);
+- address table codes and half the names: working values
+  (Empty in the dossier, which only reads «atmosphere, navigation,
+  interface, deck…»);
+- clock value (07:23:20) and S4 counter (10371): readings
+  from a frame, provisional;
+- not built: white room with 40 TVs and lights (set dressing), keyboard
+  sound and hum, voice.
 
-## Interfície ENCOM OS (Tron: Legacy 2010)
+## ENCOM OS interface (Tron: Legacy 2010)
 
-Construïda amb el dossier del Researcher `tron-legacy-2010.md` (etiquetes
-A-/B/C/I) i els fotogrames de referència de `refs/tron/` (descarregats
-del clip del dossier amb yt-dlp i extrets amb ffmpeg); les captures i
-comparacions són a `tron/compare/`. Els textos de la pel·lícula **no es
-copien**: els textos de pantalla són propis i només se'n copia
-l'estructura, la retícula i el ritme; els noms de producte «ENCOM OS» i
-«SolarOS 4.0.1» són els que autoritza l'encàrrec (noms de sistema
-inventats a la pel·lícula).
+Built with the Researcher's dossier `tron-legacy-2010.md` (labels
+A-/B/C/I) and the reference frames of `refs/tron/` (downloaded
+from the dossier clip with yt-dlp and extracted with ffmpeg); the
+captures and comparisons are in `tron/compare/`. The movie's texts are
+**not copied**: the screen texts are original and only
+their structure, reticle and rhythm are copied; the product names
+«ENCOM OS» and «SolarOS 4.0.1» are the ones the brief authorizes
+(system names invented in the movie).
 
-Quatre vistes separables per pestanyes (chrome de fake-os) o `F1`-`F4`:
+Four separable views by tabs (fake-os chrome) or `F1`-`F4`:
 
-- **S1, mur de la sala de juntes**: projecció 3:1 amb llista vertical
-  d'indicadors amb barres grogues, globus de línies i punts que gira
-  amb el logotip al darrere, finestra de vídeo (placeholder), gràfica
-  de borsa blava amb valor en verd, panells de premsa i compte enrere
-  gran en format mm:ss:cc que baixa i queda a zeros (A-).
-- **S2, taula de llum**: rectangle de cantonades arrodonides amb
-  quadrícula de miniatures, panells de text, teclat QWERTY dibuixat
-  amb tecles de contorn, ona i gràfiques petites, lector d'empremtes
-  circular i terminal central amb sessió emacs eshell: llistat de
-  dispositius, prompt amb camí d'usuari i `#`, `ps -ef` filtrada amb
-  `grep` i línia de mode en vídeo invers («*eshell*» i «(EShell)»).
-  Text blanc sobre negre i monoespaiat (A-).
-- **S3, tauleta i mòbil**: tauleta clara amb blocs blaus i grocs,
-  logotip «ENCOM OS» i percentatges grans; mòbil en negre i groc amb
-  barra de progrés i rètol de pujada (A-).
-- **S4, oficina amagada** (provisional, font C): sessió Unix amb ordres
-  reals (`whoami`, `uname -a`, `login`, `ps`, `kill`, `history`) en una
-  pantalla tàctil polsosa; panells laterals top/iostat en monoespaiada;
-  lletra proporcional a la finestra principal. El dossier no té
-  fotogrames: tot aquí és provisional.
+- **S1, boardroom wall**: 3:1 projection with vertical list
+  of indicators with yellow bars, globe of lines and dots that spins
+  with the logo behind, video window (placeholder), blue
+  stock chart with value in green, press panels and big
+  mm:ss:cc countdown that counts down and stays at zero (A-).
+- **S2, light table**: rounded-corner rectangle with
+  thumbnail grid, text panels, QWERTY keyboard drawn
+  with outlined keys, wave and small graphics, circular
+  fingerprint reader and central terminal with emacs eshell session:
+  device listing, prompt with user path and `#`, `ps -ef` filtered
+  with `grep` and mode line in inverse video («*eshell*» and «(EShell)»).
+  White text on black and monospace (A-).
+- **S3, tablet and phone**: light tablet with blue and yellow blocks,
+  «ENCOM OS» logo and big percentages; phone in black and yellow with
+  progress bar and upload sign (A-).
+- **S4, hidden office** (provisional, source C): Unix session with
+  real commands (`whoami`, `uname -a`, `login`, `ps`, `kill`, `history`)
+  on a dusty touchscreen; side top/iostat panels in monospace;
+  proportional letter in the main window. The dossier has
+  no frames: everything here is provisional.
 
-Interacció: el teclat respon als terminals S2 i S4 (a la pel·lícula la
-taula es toca amb els dits i l'oficina és una tàctil); la resta del
-vidre i el ratolí no fan res. Les pestanyes, `F1`-`F4` i
-`window.TRON.*` són chrome d'inspecció de fake-os.
+Interaction: the keyboard responds on the S2 and S4 terminals (in the
+movie the table is touched with fingers and the office is a touchscreen);
+the rest of the glass and the mouse do nothing. The tabs, `F1`-`F4` and
+`window.TRON.*` are fake-os inspection chrome.
 
-Prova: `node tron/test.js` (stub DOM: compte enrere, terminals S2/S4,
-navegació i teclat mort fora dels terminals).
-Captures: `node tron/capture.js <out.png> <estat>` (Chrome headless
-via CDP; estats `s1`, `s1-zero`, `s2`, `s2-hack`, `s3`, `s4`,
+Test: `node tron/test.js` (DOM stub: countdown, S2/S4 terminals,
+navigation and dead keyboard outside the terminals).
+Captures: `node tron/capture.js <out.png> <state>` (headless Chrome
+via CDP; states `s1`, `s1-zero`, `s2`, `s2-hack`, `s3`, `s4`,
 `s4-root`, `collection`).
 
-Provisional a TRON:
+Provisional in TRON:
 
-- colors: el rang de línies blau gris #7090b0–#a0c0d0 i els accents
-  grocs/verd surten del dossier (A-); els valors exactes són de
-  treball (I);
-- tipografia: (I) sans geomètrica petita en majúscules per als panells
-  i monoespaiada per als terminals; Rajdhani/Michroma/Share Tech Mono
-  són substituts web (el dossier no té font de producció);
-- valor inicial del compte enrere (04:00:00), noms i valors dels
-  indicadors i percentatges de S3: propis/de treball (Buit);
-- S4: sense fotogrames (buit del dossier); l'estructura de la sessió i
-  els panells top/iostat segueixen la font C i el fons polsós és una
-  descripció (C);
-- no construït: el vídeo del gos de la pel·lícula (la finestra de
-  vídeo és un placeholder), hologrames de la Grid, so.
+- colors: the gray-blue line range #7090b0–#a0c0d0 and the
+  yellow/green accents come from the dossier (A-); the exact values are
+  working values (I);
+- typography: (I) small geometric sans in caps for the panels
+  and monospace for the terminals; Rajdhani/Michroma/Share Tech Mono
+  are web substitutes (the dossier has no production font);
+- initial countdown value (04:00:00), names and values of
+  the indicators and S3 percentages: own/working (Empty);
+- S4: no frames (dossier empty); the session structure and
+  the top/iostat panels follow source C and the dusty background is a
+  description (C);
+- not built: the dog video from the movie (the video
+  window is a placeholder), Grid holograms, sound.
 
-## Publicar a Cloudflare Pages
+## Publishing to Cloudflare Pages
 
 ```sh
-# Opció A: CLI (una sola vegada: npx wrangler login)
+# Option A: CLI (once: npx wrangler login)
 npx wrangler pages deploy . --project-name fake-os
 
-# Opció B: tauler de Cloudflare Pages → Create → Pages → Upload assets,
-# puja la carpeta de l'arrel del repo (index.html, styles.css, s2/).
+# Option B: Cloudflare Pages dashboard → Create → Pages → Upload assets,
+# upload the repo root folder (index.html, styles.css, s2/).
 ```
 
-Sense build command, sense output directory especial (arrel del repo).
-Cada nou sistema s'afegeix com a carpeta estàtica i Cloudflare Pages el
-publica automàticament; cap configuració de backend.
+No build command, no special output directory (repo root).
+Each new system is added as a static folder and Cloudflare Pages
+publishes it automatically; no backend configuration.
 
-## Afegir un nou sistema
+## Adding a new system
 
-1. Crea `s1/index.html`, `s1/style.css`, `s1/app.js` (copia el patró de
-   `s2/`; no comparteixis codi entre sistemes fins que es repeteixi).
-2. Afegeix la tarjeta a `index.html` i la fila a la taula d'aquest README.
-3. Prova local amb `python3 -m http.server 8000` i comprova els fluxos
-   principals (arrencada, `help`, historial, autocompletat, `exit`).
-4. Publica amb `npx wrangler pages deploy . --project-name fake-os`.
+1. Create `s1/index.html`, `s1/style.css`, `s1/app.js` (copy the pattern
+   of `s2/`; do not share code between systems until it repeats).
+2. Add the card to `index.html` and the row to the table of this README.
+3. Test locally with `python3 -m http.server 8000` and check the main
+   flows (boot, `help`, history, autocomplete, `exit`).
+4. Publish with `npx wrangler pages deploy . --project-name fake-os`.
 
-## Font i punts provisionals
+## Sources and provisional points
 
-Base: dossier del Researcher `so-jurassic-park-1993.md`, §S2 (2026-12-22).
-Real: IRIX, 4Dwm, gr_osview, maquinari, pings probables. Inventat per a
-la pel·lícula: capçalera, `access`, magic word.
+Base: Researcher's dossier `so-jurassic-park-1993.md`, §S2 (2026-12-22).
+Real: IRIX, 4Dwm, gr_osview, hardware, probable pings. Invented for
+the movie: header, `access`, magic word.
 
-Segueix provisional:
+Stays provisional:
 
-- Seqüència magic word (font C, sense captura frontal).
-- Xifres dels pings (A-/I, dubtoses) i noms d'host.
-- Blau del terminal: `#031640` (Sanglard) vs `#082a84` (DVD); no hi ha
-  edició fixada i cap dels dos és definitiu. Tots els colors viuen a
-  variables CSS (`s2/style.css`, `:root`); el valor de treball de
-  `--term-bg` és `#082a84`, només per proximitat visual a les captures.
-- Tipografia del terminal: **Courier és una inferència (I)**: les
-  captures mostren una monoespaiada amb serifs de tipus Courier, no es
-  pot confirmar la cara exacta. Pila: Courier New, Courier, Nimbus Mono PS,
-  Liberation Mono, monospace.
-- Fons 4Dwm: gris clar amb trama puntejada (A, pla ample); a 0:59:48 es
-  veu com a soroll gris. La textura i el to exactes són una aproximació CSS
-  (no mostrejada); «IRIX 4, anterior a Indigo Magic» és inferència (I).
-- Paraules il·legibles a la llegenda de gr_osview (Real Memory, 2a de
-  SysAct, 2a de Gfx): es dibuixen com a taques de color, no com a text.
-  Text llegit: `user/sys/intr/idle`, `io`, `syscall`, `intr … swapbuf`.
-- gr_osview amb 4 CPU (la Crimson real en tenia 1); barres simulades.
+- Magic word sequence (source C, no front capture).
+- Ping digits (A-/I, doubtful) and host names.
+- Terminal blue: `#031640` (Sanglard) vs `#082a84` (DVD); there is no
+  fixed edition and neither is definitive. All colors live in
+  CSS variables (`s2/style.css`, `:root`); the working value of
+  `--term-bg` is `#082a84`, only for visual proximity to the captures.
+- Terminal typography: **Courier is an inference (I)**: the
+  captures show a Courier-like monospace with serifs, the
+  exact face cannot be confirmed. Stack: Courier New, Courier,
+  Nimbus Mono PS, Liberation Mono, monospace.
+- 4Dwm background: light gray with dotted pattern (A, wide shot); at
+  0:59:48 it is seen as gray noise. The exact texture and tone are a
+  CSS approximation (not sampled); «IRIX 4, pre-Indigo Magic» is
+  inference (I).
+- Unreadable words in the gr_osview legend (Real Memory, 2nd of
+  SysAct, 2nd of Gfx): drawn as color smudges, not as text.
+  Read text: `user/sys/intr/idle`, `io`, `syscall`, `intr … swapbuf`.
+- gr_osview with 4 CPUs (the real Crimson had 1); simulated bars.
 
-Bloquejat — **no implementat ni inventat** (sense font confirmada):
+Blocked — **not implemented nor invented** (no confirmed source):
 
-- paraula màgica (la seqüència actual és font C, provisional, vegeu dalt);
-- ordre i durada de les tanques (*fences*) i portes (*doors*);
+- magic word (the current sequence is source C, provisional, see above);
+- order and duration of the *fences* and *doors*;
 - `EXECUTE ?`;
 - «system ready»;
 - Nedry (S5).
 
-La comanda `research` del terminal llista aquests punts.
+The terminal's `research` command lists these points.
 
-## Interfície ESPER (Blade Runner 1982)
+## ESPER interface (Blade Runner 1982)
 
-Construïda amb el dossier del Researcher `blade-runner-1982.md` (etiquetes
-A-/C/I) i els fotogrames de referència de `refs/blade-runner/`
-(descarregats dels clips del dossier amb yt-dlp i extrets amb ffmpeg);
-les captures i comparacions són a `blade-runner/compare/`. La foto i el
-diàleg de la pel·lícula **no es copien**: la foto és generada per a fake-os
-i les ordres són pròpies del tribut (`MOU`, `AMPLIA`, `ATURA'T`, `ENRERE`,
-`IMPRIMEIX`).
+Built with the Researcher's dossier `blade-runner-1982.md` (labels
+A-/C/I) and the reference frames of `refs/blade-runner/`
+(downloaded from the dossier clips with yt-dlp and extracted with
+ffmpeg); the captures and comparisons are in `blade-runner/compare/`.
+The movie's photo and dialogue are **not copied**: the photo is
+generated for fake-os and the commands are specific to the tribute
+(`MOU`, `AMPLIA`, `ATURA'T`, `ENRERE`, `IMPRIMEIX`).
 
-Una sola escena (el dossier: l'Esper no té un altre ús a la pel·lícula),
-amb botons i teclat (`M`/`Z`/`T`/`R`/`P`) que simulem la veu:
+A single scene (the dossier: Esper has no other use in the movie),
+with buttons and keyboard (`M`/`Z`/`T`/`R`/`P`) simulating the voice:
 
-- **Monitor de tub**: petit, de cantonades arrodonides, encastat en una
-  caixa negra gran i plena de detalls (cargols, reixetes, rètol, Làmpades,
-  ranura) (A-).
-- **Foto de vídeo**: gra i línies d'escaneig; marrons i groc càlids en
-  color, monocrom cian en moviment (A-; el cian sembla l'estat «en moviment
-  o processant» (I)).
-- **Retícula**: quadrícula blava fina, quadres de ~1/12 de l'amplada (A-).
-- **Creu**: línies horitzontal i vertical blanques que travessen tota la
-  pantalla i es mouen segons l'ordre (A-).
-- **Lectures**: tres camps a sota (`ZM`, `NS`, `EW`), dues lletres, un
-  espai i quatre xifres; lletra fina, monoespaiada i de contorn (A-).
-  Només el camp que toca compta de pressa fins al valor nou (A-).
-- **Ampliació**: dos o tres rectangles blancs concèntrics que es tanquen
-  sobre el punt (A-).
-- **Còpia**: al final surt una foto instantània en paper amb la cara
-  ampliada (A-).
+- **Tube monitor**: small, rounded corners, embedded in a
+  big black box full of details (screws, grilles, sign, lamps,
+  slot) (A-).
+- **Video photo**: grain and scan lines; warm browns and yellow in
+  color, cyan monochrome in motion (A-; cyan seems to be the «in
+  motion or processing» state (I)).
+- **Reticle**: fine blue grid, squares of ~1/12 of the width (A-).
+- **Cross**: horizontal and vertical white lines crossing the whole
+  screen and moving according to the command (A-).
+- **Readings**: three fields below (`ZM`, `NS`, `EW`), two letters,
+  a space and four digits; thin, monospace and outlined letter (A-).
+  Only the field that is touched counts fast up to the new value (A-).
+- **Zoom**: two or three concentric white rectangles closing
+  on the point (A-).
+- **Copy**: at the end an instant photo on paper comes out with the
+  enlarged face (A-).
 
-Sans errors ni respostes escrites; «ATURA'T» deixa la imatge on és. El so
-mecànic (pitets d'ones quadrades) és opcional i provisional (Buit al
-dossier).
+No errors or written responses; «ATURA'T» leaves the image where it
+is. The mechanical sound (square wave beeps) is optional and
+provisional (Empty in the dossier).
 
-Prova: `node blade-runner/test.js` (stub DOM: ordres, creu, comptadors,
-estats de moviment i repòs, rectangles, còpia, teclat i botons).
-Captures: `node blade-runner/capture.js <out.png> <estat>` (Chrome headless
-via CDP; estats `idle`, `moving`, `zoom`, `print`, `collection`).
+Test: `node blade-runner/test.js` (DOM stub: commands, cross,
+counters, motion and rest states, rectangles, copy, keyboard and
+buttons).
+Captures: `node blade-runner/capture.js <out.png> <state>` (headless
+Chrome via CDP; states `idle`, `moving`, `zoom`, `print`, `collection`).
 
-Provisional a ESPER:
+Provisional in ESPER:
 
-- tots els colors: el dossier només dóna aproximacions (A-): càlid
-  `#b0b080`, cian, blau de la retícula i lectures `#a0a0a0`–`#a0b0c0`; els
-  valors exactes són de treball (I) a `blade-runner/style.css`;
-- tipografia: el dossier té Buit sobre la font de les lectures; «fina,
-  monoespaiada i de contorn» és la descripció del fotograma i el substitut
-  web es tria per (I);
-- durada de les fases, ritme dels comptadors, gra i escaneig, i el so:
-  Buit al dossier, provisionals;
-- punts de la ruta i valors de ZM/NS/EW: propis del tribut (Buit al
-  dossier);
-- no construït: el gir de perspectiva dins de la foto (darrere la cortina
-  de perles) i la veu.
+- all colors: the dossier only gives approximations (A-): warm
+  `#b0b080`, cyan, reticle blue and readings `#a0a0a0`–`#a0b0c0`; the
+  exact values are working values (I) in `blade-runner/style.css`;
+- typography: the dossier is Empty about the readings font; «thin,
+  monospace and outlined» is the frame description and the web
+  substitute is chosen by (I);
+- phase durations, counter rhythm, grain and scanning, and the sound:
+  Empty in the dossier, provisional;
+- route points and ZM/NS/EW values: specific to the tribute (Empty in
+  the dossier);
+- not built: the perspective turn inside the photo (behind it the
+  pearl curtain) and the voice.
 
-## Interfície GIBSON (Hackers 1995)
+## GIBSON interface (Hackers 1995)
 
-Construïda amb el dossier del Researcher (`hackers-1995.md`, etiquetes
-A-/B/C/I) i 24 fotogrames extrets dels clips que llisten (taula
-«Clips vistos»): `Bmz67ErIRa4` (Movieclips, «Hack the Gibson», 720p) i
-`hTekDcdtVcg` (Jeremy Hart, «Hackers Virus Scene»), descarregats amb
-yt-dlp; els fotogrames viuen a `refs/hackers/`. Tres vistes:
+Built with the Researcher's dossier (`hackers-1995.md`, labels
+A-/B/C/I) and 24 frames extracted from the clips it lists
+(«Clips vistos» table): `Bmz67ErIRa4` (Movieclips, «Hack the Gibson»,
+720p) and `hTekDcdtVcg` (Jeremy Hart, «Hackers Virus Scene»), downloaded
+with yt-dlp; the frames live in `refs/hackers/`. Three views:
 
-- **S1 Ciutat de text**: torres de vidre blau translúcid
-  (#2040a0–#2040c0, mostra de píxels A-) amb columnes de text blanc i
-  més torres darrere que formen una ciutat; terra de placa de circuit
-  lila i blava amb pistes il·luminades (A-); etiquetes de fitxer de
-  contorn neó (cian, magenta, groc) amb nom i símbol, △ marca
-  directori (A-/C). La càmera vola entre les torres, gira i s'hi
-  apropa (A-): només teclat, sense cursor. Navegació per fitxers:
-  ↑↓ tria, Intro obre (△ obre segona columna) o previsualitza
-  (notació matemàtica, C, provisional), Retrocés torna. En atac la
-  paleta s'enfosqueix, torres vermelles marquen el codi maliciós i el
-  cian i el lila marquen la selecció (A-/C).
-- **S2 Murs de dades**: caixa petita amb rètol «system command
-  shell» al mig d'una pantalla negra (A-; la frase l'autoritzen el
-  dossier i l'encàrrec); quadrícula 20x10 de blocs com finestres
-  d'edifici en verd i groc amb algun vermell, que s'encenen i
-  s'apaguen (A-); en atac, lila i vermell (A-). La sala amb parets de
-  pantalles i terra lluminós és decorativa (A-).
-- **S3 Virus i atacs**: pantalla de llançament amb dibuixos acolorits
-  i rètol «LAUNCHING» en lletra gruixuda de cartell (A-); panell de
-  llançament d'estil Mac/Windows dels 90 amb caixa d'eines a
-  l'esquerra, icones grosses (cara somrient amb pegat, tipus
-  Pac-Man) i botons amb text a la dreta (A-); atac en marxa:
-  personatge de dibuix que recorre la pantalla menjant-se columnes de
-  números, text gran en groc i icona groga rodona (A-); amenaça
-  física Da Vinci: rostre posteritzat en vermell i blau (A-; (I) el
-  rostre sembla un dels personatges, no Leonardo), petrolier de
-  filferro vermell sobre negre que es mou (A-) i mosaic de rostres
-  amb siluetes vermelles i lectures verdes (A-).
+- **S1 Text city**: towers of translucent blue glass
+  (#2040a0–#2040c0, pixel sample A-) with columns of white text and
+  more towers behind forming a city; lilac and blue circuit-board
+  ground with lit traces (A-); outlined neon file
+  labels (cyan, magenta, yellow) with name and symbol, △ marks
+  directory (A-/C). The camera flies between the towers, turns and
+  approaches (A-): keyboard only, no cursor. File navigation:
+  ↑↓ selects, Enter opens (△ opens second column) or previews
+  (mathematical notation, C, provisional), Backspace goes back. During
+  an attack the palette darkens, red towers mark the malicious code
+  and cyan and lilac mark the selection (A-/C).
+- **S2 Data walls**: small box with «system command
+  shell» sign in the middle of a black screen (A-; the phrase is
+  authorized by the dossier and the brief); 20x10 grid of blocks like
+  building windows in green and yellow with some red, lighting up and
+  going out (A-); during an attack, lilac and red (A-). The room with
+  walls of screens and luminous floor is decorative (A-).
+- **S3 Virus and attacks**: launch screen with colored drawings
+  and «LAUNCHING» sign in bold poster letter (A-); panel of
+  Mac/Windows-style 90s launch with tool box on
+  the left, big icons (smiley face with patch, Pac-Man
+  type) and text buttons on the right (A-); attack in progress:
+  cartoon character running across the screen eating columns of
+  numbers, big yellow text and round yellow icon (A-); Da Vinci
+  physical threat: posterized face in red and blue (A-; (I) the
+  face seems to be one of the characters, not Leonardo), red wire
+  oil tanker on black that moves (A-) and mosaic of faces
+  with red silhouettes and green readings (A-).
 
-Tecles: `F1`-`F3` pestanyes (chrome); a S1 vol `W/A/S/D/Q/E/Z/X` i
-fitxers `↑/↓/Intro/Retrocés`; a S3 panell `L/I/C`. El botó «simula
-atac» és chrome. El ratolí no respon fora del chrome: a la pel·lícula
-no es veu cap cursor (A-).
+Keys: `F1`-`F3` tabs (chrome); on S1 it flies with `W/A/S/D/Q/E/Z/X`
+and files with `↑/↓/Enter/Backspace`; on S3 panel `L/I/C`. The
+«simulate attack» button is chrome. The mouse does not respond outside
+the chrome: in the movie no cursor is seen (A-).
 
-Prova: `node hackers/test.js` (stub DOM: vol, navegació, previsualització,
-atac, pestanyes i panell).
-Captures: `node hackers/capture.js <out.png> <estat>` (Chrome headless
-via CDP; estats `s1`, `s1-attack`, `s2`, `s2-attack`, `s3-launch`,
+Test: `node hackers/test.js` (DOM stub: flight, navigation, preview,
+attack, tabs and panel).
+Captures: `node hackers/capture.js <out.png> <state>` (headless Chrome
+via CDP; states `s1`, `s1-attack`, `s2`, `s2-attack`, `s3-launch`,
 `s3-attack`, `s3-davinci`, `collection`).
 
-Provisional a GIBSON:
+Provisional in GIBSON:
 
-- colors: fora del blau de les torres i del lila del terra, els valors
-  exactes dels neons, verds i atacs són de treball (I) a
-  `hackers/style.css`;
-- tipografia: el dossier té Buit; la cartell gruixuda dels rètols i la
-  monoespaiada petita de les etiquetes són inferència (I);
-- ritmes: parpelleig dels blocs, velocitat del personatge, iteracions
-  de la previsualització i moviment del petrolier són provisionals;
-- noms, icones i textos de pantalla: propis del tribut; «system
-  command shell», «LAUNCHING» i «Da Vinci» els autoritzen
-  dossier/encàrrec;
-- no construït: la previsualització de fractals 3D (només notació),
-  el vaixell real intercalat amb el de filferro, el hack de la
-  televisió i els portàtils.
+- colors: outside the blue of the towers and the lilac of the ground,
+  the exact values of the neons, greens and attacks are working values
+  (I) in `hackers/style.css`;
+- typography: the dossier is Empty; the bold poster of the signs and
+  the small monospace of the labels are inference (I);
+- rhythms: block blinking, character speed, preview iterations
+  and tanker movement are provisional;
+- names, icons and screen texts: specific to the tribute; «system
+  command shell», «LAUNCHING» and «Da Vinci» are authorized by
+  the dossier/brief;
+- not built: the 3D fractal preview (only notation),
+  the real ship interleaved with the wire one, the hack of the
+  television and the laptops.
 
-## Interfície MATRIX (The Matrix 1999 · Reloaded 2003)
+## MATRIX interface (The Matrix 1999 · Reloaded 2003)
 
-Construïda amb el dossier del Researcher (`matrix-1999.md`, etiquetes A-/B/C/I)
-i 14 fotogrames extrets dels clips que llisten (taula «Clips vistos»):
-`YYNFwguI_OQ` (op, obertura), `kdAMq5LdAvs` (kn, ordinador d'en Neo),
-`MvEXkd3O2ow` (nb, cabina de la nau), `0PxTAn4g20U` (tr, nmap de Reloaded) i
-`-Ddyt-eYofE` (sh, nau), descarregats amb yt-dlp; els fotogrames viuen a
-`refs/matrix/`. Quatre vistes:
+Built with the Researcher's dossier (`matrix-1999.md`, labels A-/B/C/I)
+and 14 frames extracted from the clips it lists («Clips vistos»
+table): `YYNFwguI_OQ` (op, opening), `kdAMq5LdAvs` (kn, Neo's
+computer), `MvEXkd3O2ow` (nb, ship cabin), `0PxTAn4g20U` (tr, nmap of
+Reloaded) and `-Ddyt-eYofE` (sh, ship), downloaded with yt-dlp; the
+frames live in `refs/matrix/`. Four views:
 
-- **S1 Pluja de codi**: columnes verticals de mida igual i separades (A-),
-  glifs dibuixats a mà (I) que aproximen el katakana, alguns girats com en un
-  mirall, barrejats amb xifres (A-); cap gairebé blanc i verd clar
-  (~#b0f0d0), cua que s'esvaeix a verd fosc (~#208040–#309050) sobre fons
-  negre pur (A-); les columnes cauen a velocitats diferents i els caràcters
-  d'una columna canvien mentre cauen (A-). Obertura: la pluja s'esvaeix i
-  deixa trams que formen el títol «MATRIX» (A- per l'estructura; (I) la
-  lletra dibuixada i el ritme).
-- **S2 Terminal verd**: pantalla negra, línia monoespaiada verd a dalt a
-  l'esquerra amb data, hora i trucada (~#60f090–#b0f0d0, A-) que acaba en
-  cursor de bloc verd (A-); missatges que apareixen sols, lletra a lletra, i
-  la pantalla s'esborra entre un i l'altre (A-); el tall a primer pla gran i
-  granulat és (I). La màquina és «posseïda»: el text no reacciona a tecles
-  de l'usuari (A-/I).
-- **S3 Consola de la nau**: cabina fosca amb quinze monitors de tub penjats a
-  altures diferents i un teclat al mig (A-: ~10–15; (I) la disposició
-  exacta); la majoria mostren pluja verda, alguns gràfics blaus, mapes i
-  retícules magenta i cian (A-); vidre amb reflexos (A-). L'operador llegeix
-  la pluja: decoratiu, sense traducció a la pantalla (I).
-- **S4 nmap de la Trinity (Reloaded, 2003)** (provisional, A-/B): text
-  monoespaiat verd blavós (~#40b0a0–#60d0c0) sobre negre en una finestra de
-  marc fi (A-); estructura: escaneig nmap amb el port SSH obert, ordre que
-  reinicia la contrasenya de root, ssh com a root amb finestra petita de
-  contrasenya, ordre per apagar nodes amb avís (y/n), «access granted» en
-  finestra gran de marc doble, llista de nodes offline i esquema de xarxa
-  (A-). Ordres unix reals (nmap 2.54BETA25, ssh — B) amb noms i paràmetres
-  propis del tribut (I); finestres emergents amb barra de títol i dos
-  quadradets (A-).
+- **S1 Code rain**: vertical columns of equal size and separated (A-),
+  hand-drawn glyphs (I) approximating katakana, some rotated like in a
+  mirror, mixed with digits (A-); head almost white and light
+  green (~#b0f0d0), tail fading to dark green (~#208040–#309050) on
+  pure black background (A-); the columns fall at different speeds and
+  the characters of a column change while falling (A-). Opening: the
+  rain fades and leaves segments forming the title «MATRIX» (A- for
+  the structure; (I) the drawn letter and the rhythm).
+- **S2 Green terminal**: black screen, monospace green line at top
+  left with date, time and call (~#60f090–#b0f0d0, A-) ending in
+  a green block cursor (A-); messages that appear on their own, letter
+  by letter, and the screen clears between one and the other (A-); the
+  cut to big grainy close-up is (I). The machine is «possessed»: the
+  text does not react to user keys (A-/I).
+- **S3 Ship console**: dark cabin with fifteen tube monitors hung at
+  different heights and a keyboard in the middle (A-: ~10–15; (I) the
+  exact layout); most show green rain, some blue graphics, maps and
+  magenta and cyan reticles (A-); glass with reflections (A-). The
+  operator reads the rain: decorative, no translation on the screen
+  (I).
+- **S4 Trinity's nmap (Reloaded, 2003)** (provisional, A-/B): bluish
+  green monospace text (~#40b0a0–#60d0c0) on black in a thin-framed
+  window (A-); structure: nmap scan with the SSH port open, command
+  that resets the root password, ssh as root with small password
+  window, command to power off nodes with warning (y/n), «access
+  granted» in big double-frame window, list of offline nodes and
+  network schema (A-). Real unix commands (nmap 2.54BETA25, ssh — B)
+  with tribute-specific names and parameters (I); popup windows with
+  title bar and two little squares (A-).
 
-Tecles: `F1`-`F4` pestanyes (chrome); només S4 respon al teclat (ordres
-unix). El botó «obertura» és chrome. El ratolí no respon fora del chrome: a
-la pel·lícula no es veu cap cursor (A-).
+Keys: `F1`-`F4` tabs (chrome); only S4 responds to the keyboard
+(unix commands). The «opening» button is chrome. The mouse does not
+respond outside the chrome: in the movie no cursor is seen (A-).
 
-Prova: `node matrix/test.js` (stub DOM: pluja, obertura, pestanyes,
-escriptura automàtica, nau i ordres de S4).
-Captures: `node matrix/capture.js <out.png> <estat>` (Chrome headless via
-CDP; estats `s1`, `s1-title`, `s2`, `s3`, `s4-scan`, `s4-granted`,
+Test: `node matrix/test.js` (DOM stub: rain, opening, tabs,
+automatic typing, ship and S4 commands).
+Captures: `node matrix/capture.js <out.png> <state>` (headless Chrome
+via CDP; states `s1`, `s1-title`, `s2`, `s3`, `s4-scan`, `s4-granted`,
 `s4-schema`, `collection`).
 
-Provisional a MATRIX:
+Provisional in MATRIX:
 
-- colors: el cap i la cua de la pluja, el verd del terminal i el verd
-  blavós de S4 són del dossier (A-); els valors exactes, el blau dels
-  gràfics i les retícules magenta/cian són de treball (I) a
-  `matrix/style.css`;
-- tipografia: el dossier té Buit; la monoespaiada de terminal i els glifs
-  dibuixats a mà són inferència (I);
-- ritmes: velocitat de la pluja, canvi de caràcters, velocitat d'escriptura,
-  el tall a primer pla i les durades de finestres són provisionals (I);
-- noms i textos de pantalla: propis del tribut; no es copien les frases
-  conegudes de la pel·lícula; l'estructura del nmap es descriu, no es
-  transcriu, del dossier (A-/B);
-- no construït: el zoom dins d'un caràcter de l'obertura (I, per comprovar
-  amb la pel·lícula) i el so.
+- colors: the head and tail of the rain, the terminal green and the
+  bluish green of S4 are from the dossier (A-); the exact values, the
+  blue of the graphics and the magenta/cyan reticles are working
+  values (I) in `matrix/style.css`;
+- typography: the dossier is Empty; the terminal monospace and the
+  hand-drawn glyphs are inference (I);
+- rhythms: rain speed, character change, typing speed,
+  the close-up cut and the window durations are provisional (I);
+- names and screen texts: specific to the tribute; the known phrases
+  of the movie are not copied; the nmap structure is described, not
+  transcribed, from the dossier (A-/B);
+- not built: the zoom inside a character of the opening (I, to check
+  with the movie) and the sound.
 
-## LYRA — Homenatge a Star Trek TNG (1987–94)
+## LYRA — Tribute to Star Trek TNG (1987–94)
 
-Base: dossier del Researcher `star-trek-tng-lcars.md` (etiquetes A-/B/C/I,
-revisat 2027-01-26). Avís del dossier: el disseny de pantalles de la
-sèrie és protegit activament per CBS, per això el tribut porta **nom
-propi (LYRA), paleta pròpia, formes de marc dibuixades de nou i textos
-propis**: no es fan servir el nom protegit, la silueta dels colzes de
-la sèrie ni la paleta mesurada als fotogrames.
+Base: Researcher's dossier `star-trek-tng-lcars.md` (labels A-/B/C/I,
+revised 2027-01-26). Dossier warning: the series' screen design is
+actively protected by CBS, which is why the tribute carries **its own
+name (LYRA), own palette, frame shapes redrawn from scratch and own
+texts**: it does not use the protected name, the elbow silhouette of
+the series nor the palette measured on the frames.
 
-Quatre tipus de pantalla com a vistes separables (pestanyes `F1`-`F4` i
-clics són chrome):
+Four screen types as separable views (tabs `F1`-`F4` and
+clicks are chrome):
 
-- **V1 consola tàctil plana**: superfície inclinada plena de botons
-  rectangulars arrodonits en la paleta pròpia, amb grups separats per
-  barres de color; cap tecla física, s'hi toca amb els dits o el
-  ratolí (A- 1:12–1:19, 3:29). Cada toc emet un pitet curt (I),
-  il·lumina el bloc i escriu l'estat («TOC: …»).
-- **V2 panell mural de dades**: columnes de barres arrodonides, files
-  de xifres petites en verd o blanc (A- 2:31–2:55), finestres petites
-  de text a les cantonades i marcs de corba dibuixats de nou (arcs de
-  questó amb cap rodó i buits, no els colzes de la sèrie).
-- **V3 esquema de la nau**: panell molt ample amb un tall lateral en
-  línies blau clar sobre negre i etiquetes petites (A- 2:22–3:26); el
-  traç és una nau dibuixada per al tribut (I), no la de la sèrie.
-- **V4 taula de situació**: taula horitzontal amb gràfics il·luminats
-  (barres i arc, colors plans sense ombres) i un terminal vertical
-  petit al costat (A- 1:49–1:58); tocar un gràfic advanceix la lectura
-  d'escaneig.
+- **V1 flat touch console**: inclined surface full of rounded
+  rectangular buttons in the own palette, with groups separated by
+  color bars; no physical key, touched with fingers or the
+  mouse (A- 1:12–1:19, 3:29). Each tap emits a short beep (I),
+  lights the block and writes the state («TOC: …»).
+- **V2 wall data panel**: columns of rounded bars, rows
+  of small digits in green or white (A- 2:31–2:55), small text
+  windows in the corners and frame curves drawn from scratch (arcs of
+  questó with round end and voids, not the elbows of the series).
+- **V3 ship schematic**: very wide panel with a side section in
+  light blue lines on black and small labels (A- 2:22–3:26); the
+  trace is a ship drawn for the tribute (I), not the one of the
+  series.
+- **V4 situation table**: horizontal table with lit graphics
+  (bars and arc, flat colors without shadows) and a small vertical
+  terminal next to it (A- 1:49–1:58); touching a graphic advances the
+  scan reading.
 
-Tecles: només `F1`-`F4` (chrome). La interfície és tàctil: no hi ha
-ordres de teclat dins les vistes (A-: els actors toquen i el resultat
-el diu el diàleg o un altre pla).
+Keys: only `F1`-`F4` (chrome). The interface is touch: there are no
+keyboard commands inside the views (A-: the actors touch and the
+result is told by the dialogue or another shot).
 
-Prova: `node star-trek/test.js` (stub DOM: tocs a la consola i la
-taula, pitets amb commutador, pestanyes, construcció dels panells).
-Captures: `node star-trek/capture.js <out.png> <estat>` (Chrome
-headless via CDP; estats `v1`, `v1-touch`, `v2`, `v3`, `v4`,
+Test: `node star-trek/test.js` (DOM stub: taps on the console and the
+table, beeps with toggle, tabs, panel construction).
+Captures: `node star-trek/capture.js <out.png> <state>` (headless
+Chrome via CDP; states `v1`, `v1-touch`, `v2`, `v3`, `v4`,
 `collection`).
 
-Provisional a LYRA:
+Provisional in LYRA:
 
-- paleta: 5 pastels càlids i freds de treball (`:root` a
-  `star-trek/style.css`); la paleta mesurada als fotogrames del
-  dossier és de la sèrie i no s'usa;
-- tipografia: el dossier té Buit (el nom de la font no es coneix);
-  Barlow Condensed és el substitut web triat aquí (I);
-- so: pitets quadrats curts (I, no analitzats al dossier), amb
-  commutador al chrome;
-- disposicions i densitats: provisionals (I); la majoria de panells
-  són estàtics per disseny (B: Okuda, panells quasi estàtics);
-- textos de pantalla: propis del tribut; no es transcriu cap text de
-  pantalla de la sèrie.
+- palette: 5 warm and cool working pastels (`:root` in
+  `star-trek/style.css`); the palette measured on the frames of
+  the dossier belongs to the series and is not used;
+- typography: the dossier is Empty (the font name is unknown);
+  Barlow Condensed is the web substitute chosen here (I);
+- sound: short square beeps (I, not analyzed in the dossier), with
+  toggle in the chrome;
+- layouts and densities: provisional (I); most panels
+  are static by design (B: Okuda, nearly static panels);
+- screen texts: specific to the tribute; no screen text of
+  the series is transcribed.
 
-## ONA — Homenatge a Her (2013)
+## ONA — Tribute to Her (2013)
 
-Base: dossier del Researcher `her-2013.md` (etiquetes A-/B/C/I,
-revisat 2027-01-26). La recomanació del dossier és un tribut amb
-**nom, logotip i paleta propis**: el traç ondulat i la marca «OS1»
-són elements identificatius de la pel·lícula, així que el traç es
-dibuixa de nou (la checklist demana dibuix propi, no el traç
-d'OS1) i la marca no s'usa.
+Base: Researcher's dossier `her-2013.md` (labels A-/B/C/I,
+revised 2027-01-26). The dossier's recommendation is a tribute with
+**own name, logo and palette**: the wavy line and the «OS1» mark
+are identifying elements of the movie, so the line is
+redrawn (the checklist asks for own drawing, not the OS1
+trace) and the mark is not used.
 
-Tres tipus de pantalla com a vistes separables (pestanyes `F1`-`F3`,
-replay de veu i commutador de so són chrome; la pantalla no respon a
-cap entrada: la interacció és per veu, A-):
+Three screen types as separable views (tabs `F1`-`F3`,
+voice replay and sound toggle are chrome; the screen does not respond
+to any input: the interaction is by voice, A-):
 
-- **V1 pantalla d'instal·lació**: rectangle vermell-taronja pla
-  centrat sobre un marge crema ample, un sol traç blanc ondulat que
-  es mou com una cinta i respira, escala petita d'icones de contorn
-  a la cantonada de sota a l'esquerra (la primera, vermella; A-
-  1:14–1:26) i cap text a la pantalla (A- 0:04–1:10).
-- **V2 pantalla de repòs**: pantalla càlida quasi buida amb un sol
-  element que respira (el traç en repòs, més lent i menys ample);
-  extrapolació del tribut: el dossier té Buit per al que es mostra
-  després de la instal·lació.
-- **V3 instal·lació per veu (simulada)**: veu neutra que fa tres
-  preguntes curtes i personals (sociabilitat, veu d'home o de dona,
-  relació amb la mare: descripcions d'A-, no transcripcions), talla
-  les respostes abans qu acabin i demana que s'esperi; al final el
-  traç es tanca en cercle, les icones pugen una a una i el rectangle
-  s'esvaeix deixa la pantalla crema (A- 1:14–1:26). Cap cara ni
-  avatar: l'assistent és només veu (A-/C); els subtitols simulen la
-  veu amb text (I, provisional).
+- **V1 installation screen**: flat red-orange rectangle
+  centered on a wide cream margin, a single white wavy line that
+  moves like a ribbon and breathes, small scale of outline icons
+  in the bottom left corner (the first one, red; A-
+  1:14–1:26) and no text on the screen (A- 0:04–1:10).
+- **V2 rest screen**: warm nearly empty screen with a single
+  element that breathes (the line at rest, slower and less wide);
+  extrapolation of the tribute: the dossier is Empty for what is shown
+  after the installation.
+- **V3 voice installation (simulated)**: neutral voice asking three
+  short personal questions (sociability, male or female voice,
+  relationship with the mother: A- descriptions, not transcriptions),
+  cuts the responses before they end and asks to wait; at the end the
+  line closes in a circle, the icons rise one by one and the rectangle
+  fades leaving the cream screen (A- 1:14–1:26). No face or
+  avatar: the assistant is voice only (A-/C); the subtitles simulate
+  the voice with text (I, provisional).
 
-Prova: `node her/test.js` (stub DOM: navegació per pestanyes, respir
-del traç, escala d'icones, seqüència de veu amb talls, tancament en
-cercle, esvaeix del rectangle i xilo amb commutador).
-Captures: `node her/capture.js <out.png> <estat>` (Chrome headless
-via CDP; estats `v1`, `v2`, `v3`, `v3-q`, `v3-cut`, `v3-circle`,
+Test: `node her/test.js` (DOM stub: tab navigation, breath
+of the line, icon scale, voice sequence with cuts, closing in
+circle, fade of the rectangle and chime with toggle).
+Captures: `node her/capture.js <out.png> <state>` (headless Chrome
+via CDP; states `v1`, `v2`, `v3`, `v3-q`, `v3-cut`, `v3-circle`,
 `v3-done`, `collection`).
 
-Provisional a ONA:
+Provisional in ONA:
 
-- paleta: família càlida pròpia (`:root` a `her/style.css`); no es
-  copien els valors mesurats als fotogrames del dossier (I);
-- tipografia: el dossier té Buit (cap font documentada); Quicksand
-  és el substitut web triat aquí (I); la pantalla no mostra text (A-);
-- veu: simulada amb text; subtitols i preguntes són paràfrasis
-  propies (el diàleg de la pel·lícula no es transcriu; I);
-- so: xilos suaus al final de la càrrega (I, no analitzats), amb
-  commutador al chrome;
-- ritmes de la seqüència i velocitat de teclat: provisionals (I).
+- palette: own warm family (`:root` in `her/style.css`); the values
+  measured on the frames of the dossier are not copied (I);
+- typography: the dossier is Empty (no documented font); Quicksand
+  is the web substitute chosen here (I); the screen shows no text
+  (A-);
+- voice: simulated with text; subtitles and questions are own
+  paraphrases (the movie's dialogue is not transcribed; I);
+- sound: soft chimes at the end of the load (I, not analyzed), with
+  toggle in the chrome;
+- sequence rhythms and keyboard speed: provisional (I).
 
-## VIDRE — Homenatge a Minority Report (2002)
+## VIDRE — Tribute to Minority Report (2002)
 
-Base: dossier del Researcher `minority-report-2002.md` (etiquetes
-A/A-/B/C/I, revisat 2027-01-26). La recomanació del dossier és un
-homenatge amb **nom, dades i textos propis**: el patró útil per a una
-web és el d'interacció (finestres sense marc que es poden arrossegar,
-ampliar, girar i apartar amb gestos sobre una superfície fosca
-translúcida amb una franja de dades a dalt), però no es copien noms ni
-textos de pantalla de la pel·lícula. La pantalla de vidre es va afegir
-en postproducció (B, MIT News), per això l'aspecte es reconstrueix
-dels clips, no es mesura.
+Base: Researcher's dossier `minority-report-2002.md` (labels
+A/A-/B/C/I, revised 2027-01-26). The dossier's recommendation is a
+homage with **own name, data and texts**: the useful pattern for a
+web is the interaction one (frameless windows that can be dragged,
+enlarged, rotated and pushed away with gestures on a dark
+translucent surface with a data strip at the top), but the movie's
+names and screen texts are not copied. The glass screen was added
+in post-production (B, MIT News), which is why the look is
+reconstructed from the clips, not measured.
 
-Tres tipus de pantalla com a vistes separables (pestanyes `F1`-`F3` i
-clics són chrome):
+Three screen types as separable views (tabs `F1`-`F3` and
+clicks are chrome):
 
-- **V1 pantalla de visió**: vidre transparent i corbada gran com una
-  paret (simulada amb perspectiva CSS), fragments de visió en gris i
-  blanc sense marc i amb les vores difuminades que suren a
-  profunditats diferents (paral·laxi i desenfoc per profunditat),
-  franja fina de xifres petites a la vora de dalt amb rellotge;
-  fitxes de persones, llistes de cerca i plànols suren com a
+- **V1 vision screen**: big transparent curved glass like a
+  wall (simulated with CSS perspective), gray and white vision
+  fragments without frame and with blurred edges that float at
+  different depths (parallax and blur by depth),
+  thin strip of small digits at the top edge with clock;
+  people cards, search lists and plans float as
   fragments (A-).
-- **V2 interacció per gestos** (simulada amb ratolí o tàctil): mà
-  oberta (clic) atura i reprèn; arrossegar agafa i mou; escombrada
-  ràpida aparta (el fragment surt volanant); roda o pinça de dos dits
-  amplia; gir de canell amb dos dits gira. Cap cursor (A-):
-  `cursor: none` al vidre.
-- **V3 panell de dades**: llista de cerca per àrea, quatre fitxes de
-  persones amb foto redibuixada, plànol de carrer amb parcela i plànol
-  de casa, i regle de coordenades a sota (A-; les dades són del
-  tribut).
+- **V2 gesture interaction** (simulated with mouse or touch): open
+  hand (click) stops and resumes; drag grabs and moves; fast
+  sweep pushes away (the fragment flies out); wheel or two-finger
+  pinch zooms; two-finger wrist turn rotates. No cursor (A-):
+  `cursor: none` on the glass.
+- **V3 data panel**: search list by area, four people cards
+  with redrawn photo, street plan with plot and house plan, and
+  coordinate ruler below (A-; the data is specific to the tribute).
 
-Interacció: només gestos dins del vidre i pestanyes de chrome; les
-entrades no documentades no reben resposta. `window.VIDRE.*` són
-hooks d'inspecció de fake-os.
+Interaction: only gestures inside the glass and chrome tabs; the
+undocumented entries get no response. `window.VIDRE.*` are
+fake-os inspection hooks.
 
-Prova: `node minority-report/test.js` (stub DOM: navegació, deriva per
-profunditats, mà oberta que atura, arrossegament, escombrada, roda,
-gir de canell i panell de dades).
-Captures: `node minority-report/capture.js <out.png> <estat>` (Chrome
-headless via CDP; estats `v1`, `v2`, `v2-drag`, `v3`, `collection`).
+Test: `node minority-report/test.js` (DOM stub: navigation, drift by
+depths, open hand that stops, drag, sweep, wheel,
+wrist turn and data panel).
+Captures: `node minority-report/capture.js <out.png> <state>` (headless
+Chrome via CDP; states `v1`, `v2`, `v2-drag`, `v3`, `collection`).
 
-Provisional a VIDRE:
+Provisional in VIDRE:
 
-- paleta: els extrems de fons (#000–#181818), imatges
-  (#909090–#c0c0c0) i llums (#78a0c0–#d8f0f0) són mostres del
-  dossier (A-); els valors exactes són de treball (I) a
+- palette: the background extremes (#000–#181818), images
+  (#909090–#c0c0c0) and lights (#78a0c0–#d8f0f0) are samples from
+  the dossier (A-); the exact values are working values (I) in
   `minority-report/style.css`;
-- tipografia: el dossier té Buit; la pila monoestreta és el substitut
-  web triat aquí (I);
-- corba: la pantalla era vidre afegit en postproducció (B); la
-  simulació CSS (perspectiva i foscor laterals) no és mesurada (I);
-- ritme de la deriva, disposicions dels fragments i llindars dels
-  gestos (clic < 400 ms, escombrada > 0.0012 frac/ms): no
-  documentats, provisionals (I);
-- dades i textos (noms, adreces, xifres, rellotge): propis del
-  tribut; no es transcriu cap diàleg ni text de pantalla de la
-  pel·lícula;
-- no construït: els precogs a la piscina, la bola de fusta amb el
-  nom, el so; el cursor no hi és per disseny (A-).
+- typography: the dossier is Empty; the narrow mono stack is the
+  web substitute chosen here (I);
+- curve: the screen was glass added in post-production (B); the
+  CSS simulation (perspective and side darkness) is not measured (I);
+- drift rhythm, fragment layouts and gesture
+  thresholds (click < 400 ms, sweep > 0.0012 frac/ms): not
+  documented, provisional (I);
+- data and texts (names, addresses, digits, clock): specific to
+  the tribute; no dialogue or screen text of the movie is
+  transcribed;
+- not built: the precogs in the pool, the wooden ball with the
+  name, the sound; the cursor is not there by design (A-).
