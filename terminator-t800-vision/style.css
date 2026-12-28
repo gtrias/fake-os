@@ -1,0 +1,231 @@
+/* CARMINE — tribute to the machine vision of The Terminator (1984).
+   Labels as in the dossier: A- = measured on a frame, I = inference.
+   Lengths are pixels of the 1920 x 1036 picture (the 1080p clip without its
+   black bars), written as calc(N * var(--u)). */
+
+@font-face { font-family: "Carmine Block"; src: url("block.woff2") format("woff2"); }
+@font-face { font-family: "Carmine Block Light"; src: url("block-light.woff2") format("woff2"); }
+@font-face { font-family: "Carmine Line"; src: url("line.woff2") format("woff2"); }
+@font-face { font-family: "Carmine Hand"; src: url("hand.woff2") format("woff2"); }
+
+:root {
+  /* Palette (A-): the reds are painted by TONES in app.js */
+  --cream: #e0e0c8;        /* big lettering, antenna and address table */
+  --small: #f8e8e8;        /* small code lettering */
+  --line: #f8f0f0;         /* compass and sight */
+  --mark: #ffc293;         /* range lines */
+  --bar: #e1edd4;          /* light bar, core */
+  --bar-halo: #a0cab2;     /* light bar, halo */
+  --bar-edge: #50b0a0;     /* light bar, outer cyan (I: between two samples) */
+  --disc: rgb(12, 42, 45); /* light the disc adds to the picture */
+  --ring: #050608;         /* cross and circle of the disc */
+
+  /* Typography: own drawings, the film's typefaces are not identified */
+  --block: "Carmine Block", "Arial Black", sans-serif;
+  --block-light: "Carmine Block Light", "Arial Black", sans-serif;
+  --code: "Carmine Line", ui-monospace, monospace;
+  --hand: "Carmine Hand", cursive;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #0b0606; color: #d9cfcf; font-family: ui-sans-serif, system-ui, sans-serif; }
+button { font: inherit; }
+
+/* ---- navigation chrome (not film UI) ---- */
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+  padding: .45rem .9rem; background: #160c0c; border-bottom: 1px solid #351c1c; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
+.views .sys { color: #b39d9d; }
+.views .tabs { margin-left: auto; display: flex; gap: .4rem; }
+.tab, .deck button {
+  color: #d9cfcf; background: #221313; border: 1px solid #4b2a2a; padding: .35rem .7rem; cursor: pointer;
+}
+.tab[aria-selected="true"], .deck button[aria-pressed="true"] { color: #fff3e0; border-color: #d04a3a; background: #4a1210; }
+.views a:focus-visible, .tab:focus-visible, .deck button:focus-visible { outline: 2px solid #ffc293; outline-offset: 2px; }
+
+/* ---- the point of view ---- */
+.pov {
+  container-type: inline-size;
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(100vw, calc((100dvh - 104px) * 1.8533)); aspect-ratio: 1920 / 1036;
+  margin: 0 auto; background: #070407; touch-action: manipulation;
+}
+.pov > * { --u: calc(100cqw / 1920); }
+.world, .view { position: absolute; inset: 0; }
+.view { pointer-events: none; }
+.world { container-type: inline-size; }
+.world > * { --w: calc(100cqw / 1920); }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pov p, .pov pre { margin: 0; white-space: pre; }
+
+/* ---- lettering ---- */
+.head, .opt, .said { font-family: var(--block); color: var(--cream); line-height: 1; }
+.head, .opt, .said, .read { text-shadow: 0 0 calc(5 * var(--u)) rgb(224 224 200 / .35); }
+.code {
+  position: absolute; font: calc(22.8 * var(--u)) / calc(24.2 * var(--u)) var(--code); color: var(--small);
+  text-shadow: 0 0 calc(3 * var(--u)) rgb(248 232 232 / .55);
+}
+.code .ln { white-space: pre; min-height: calc(24.2 * var(--u)); }
+.code.wide { font-size: calc(26.6 * var(--u)); line-height: calc(27.5 * var(--u)); }
+.code.wide .ln { min-height: calc(27.5 * var(--u)); }
+.code .off { visibility: hidden; }
+
+/* Antenna diagram and address table: the same small face, smeared (A-) */
+.mast, .table { position: absolute; font-family: var(--code); color: var(--cream); text-shadow: 0 0 calc(2 * var(--u)) currentColor; }
+.mast { left: calc(1398 * var(--u)); top: calc(24 * var(--u)); font-size: calc(14.2 * var(--u)); line-height: calc(14.25 * var(--u)); }
+.table {
+  left: calc(118 * var(--u)); top: calc(792 * var(--u)); font-size: calc(13 * var(--u)); line-height: calc(18 * var(--u));
+  -webkit-text-stroke: calc(2.4 * var(--u)) currentColor;
+}
+
+/* ---- S1: reply menu ---- */
+.head { position: absolute; left: calc(442 * var(--u)); top: calc(263 * var(--u)); font-size: calc(60.7 * var(--u)); }
+.opts { position: absolute; left: calc(531 * var(--u)); top: calc(327 * var(--u)); pointer-events: auto; }
+.opt {
+  display: block; height: calc(66.9 * var(--u)); padding: 0 calc(28 * var(--u)); border: 0; background: none; text-align: left;
+  font-size: calc(71.4 * var(--u)); white-space: pre; cursor: pointer;
+}
+.opt:focus { outline: none; } /* the light bar is the focus mark: focusing a row lights it */
+.opt.lit {
+  color: var(--bar); -webkit-text-stroke: calc(19 * var(--u)) var(--bar); position: relative; text-shadow: none;
+  filter: blur(calc(6 * var(--u))) drop-shadow(0 0 calc(6 * var(--u)) var(--bar-halo)) drop-shadow(0 0 calc(12 * var(--u)) var(--bar-edge));
+}
+.wipe { clip-path: inset(-20% 100% -20% -10%); }
+.wipe.on { animation: wipe var(--d, 200ms) linear forwards; }
+@keyframes wipe { to { clip-path: inset(-20% -10% -20% -10%); } }
+.dash { position: absolute; width: calc(38 * var(--u)); height: calc(3 * var(--u)); background: var(--cream); visibility: hidden; }
+.dash.l { left: calc(516 * var(--u)); }
+.dash.r { left: calc(1490 * var(--u)); }
+.dash.on { visibility: visible; top: calc((363 + 66.9 * var(--row)) * var(--u)); }
+.said {
+  position: absolute; left: calc(950 * var(--u)); top: calc(499 * var(--u)); translate: -50% -50%;
+  font-size: calc(162.9 * var(--fit, 1) * var(--u));
+}
+.said.zoom { animation: zoom 200ms linear, say 1500ms 200ms steps(1); }
+@keyframes zoom { from { transform: translate(var(--dx), var(--dy)) scale(var(--ds)); } }
+/* The film flickers this line about 12 times a second. Here: twice in 1.5 s. */
+@keyframes say { 0%, 40%, 80% { visibility: visible; } 20%, 60% { visibility: hidden; } }
+.gone { animation: gone 200ms linear forwards; }
+@keyframes gone { to { opacity: 0; visibility: hidden; } }
+
+/* ---- S2 blocks ---- */
+.dump { left: calc(120 * var(--u)); top: calc(22 * var(--u)); }
+.sums { left: calc(1400 * var(--u)); top: calc(221 * var(--u)); }
+.routine { left: calc(1457 * var(--u)); top: calc(14 * var(--u)); }
+.listing { left: calc(143 * var(--u)); top: calc(52 * var(--u)); }
+.equates { left: calc(546 * var(--u)); top: calc(692 * var(--u)); }
+.graph, .compass, .sight { position: absolute; overflow: visible; }
+.graph { left: calc(166.5 * var(--u)); top: calc(613.5 * var(--u)); width: calc(331.5 * var(--u)); height: calc(268 * var(--u)); }
+.graph path { fill: none; stroke: var(--small); stroke-width: 5.4; }
+.graph .plot { stroke-width: 7; }
+.graph text { fill: var(--small); font: 17px var(--code); stroke: var(--small); stroke-width: 1; }
+.unroll { animation: unroll 730ms linear; }
+@keyframes unroll { from { clip-path: inset(-2% -2% 100% -2%); } to { clip-path: inset(-2%); } }
+.late { animation: late 730ms steps(1); }
+@keyframes late { from { visibility: hidden; } to { visibility: hidden; } }
+.compass { left: calc(46.5 * var(--u)); top: calc(350 * var(--u)); width: calc(480 * var(--u)); height: calc(280 * var(--u)); }
+.compass path { fill: none; stroke: var(--line); stroke-width: 3.4; }
+.compass .dots { stroke-width: 3.8; stroke-dasharray: 3.6 2; }
+.compass rect, .compass circle { fill: var(--line); }
+.sight { left: calc(1432 * var(--u)); top: calc(304 * var(--u)); width: calc(450 * var(--u)); height: calc(360 * var(--u)); }
+.sight path { fill: none; stroke: var(--line); stroke-width: 3.4; }
+.sight text { fill: var(--line); stroke: var(--line); stroke-width: .8; font: bold 29px "Bookman Old Style", "URW Bookman", Rockwell, Georgia, serif; text-anchor: middle; }
+.sight .draw { stroke-dasharray: 1; animation: draw 500ms linear; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* the instruments sit a little higher in this shot (0:30.0) than in the alley (0:01.3) */
+#s2Shot .compass { translate: calc(-5 * var(--u)) calc(-16 * var(--u)); }
+#s2Shot .sight { translate: calc(8 * var(--u)) calc(-12 * var(--u)); }
+
+/* ---- S3: disc and range ---- */
+.disc, .ring, .runner { position: absolute; left: 0; top: 0; pointer-events: none; }
+.disc, .ring { width: calc(408 * var(--w)); height: calc(408 * var(--w)); translate: calc((var(--x, 1057) - 204) * var(--w)) calc((var(--y, 429) - 204) * var(--w)); }
+.disc { border-radius: 50%; background: var(--disc); mix-blend-mode: screen; }
+.ring circle, .ring path { fill: none; stroke: var(--ring); stroke-width: 6; }
+.ring .tick { stroke-width: 9; }
+.runner { width: calc(150 * var(--w)); height: calc(210 * var(--w)); translate: calc((var(--x, 1045) - 75) * var(--w)) calc(var(--y, 420) * var(--w)); scale: var(--s, 1); transform-origin: 50% 0; }
+.runner svg { width: 100%; height: 100%; overflow: visible; }
+.marks { position: absolute; left: calc(513 * var(--u)); width: calc(1027 * var(--u)); top: 0; bottom: 0; }
+.marks i { position: absolute; height: calc(3 * var(--u)); background: var(--mark); width: calc(var(--h) * 50%); }
+.marks i:nth-child(odd) { left: 0; }
+.marks i:nth-child(even) { right: 0; }
+.view-s3 .world { cursor: none; touch-action: none; }
+
+/* ---- S4: address book ---- */
+.entries { position: absolute; inset: 0; }
+.entry {
+  position: absolute; left: calc(var(--x) * var(--w)); top: calc(var(--y) * var(--w)); rotate: 4.2deg; transform-origin: 0 0;
+  border: 0; background: none; padding: calc(4 * var(--w)); text-align: left; cursor: pointer;
+  font: calc(44 * var(--w)) / calc(34 * var(--w)) var(--hand); color: #380003; white-space: pre;
+}
+.entry.lit { color: #fff6f2; -webkit-text-stroke: calc(1 * var(--w)) currentColor; text-shadow: 0 0 calc(3 * var(--w)) rgb(255 246 242 / .7); }
+.entry:focus { outline: none; } /* white ink is the focus mark: focusing an entry selects it */
+.read {
+  position: absolute; left: calc(588 * var(--u)); top: calc(511 * var(--u)); font-family: var(--block-light); color: var(--cream);
+  font-size: calc(78.6 * var(--u)); line-height: calc(99.5 * var(--u));
+}
+.read span { display: block; width: max-content; }
+
+/* ---- the machine turns its head: slow drift of the picture ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .view-s1 #scene, .view-s2 #scene { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1.03) translateX(1.2%); } to { transform: scale(1.03) translateX(-1.2%); } }
+  .frozen #scene { animation-play-state: paused; }
+}
+
+/* ---- controls (not film UI) ---- */
+.deck { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; padding: .55rem .9rem; font-size: .85rem; min-height: 56px; }
+.keys { display: flex; flex-wrap: wrap; gap: .4rem; }
+.hint { margin: 0; color: #b39d9d; }
+.status { margin: 0 0 0 auto; color: #ffc293; }
+
+/* ---- narrow screens: the same blocks, stacked, on a 700-unit wide picture ---- */
+@media (max-width: 760px) {
+  .views { padding: .4rem .6rem; }
+  .views .sys { font-size: .75rem; }
+  .views .tabs { margin: 0; width: 100%; }
+  .tab { flex: 1; padding: .55rem .2rem; font-size: .8rem; }
+  .deck { padding: .5rem .6rem; }
+  .deck button { min-height: 40px; }
+  .status { margin: 0; width: 100%; }
+
+  .pov { width: 100vw; aspect-ratio: 700 / 1120; }
+  .pov > * { --u: calc(100cqw / 700); }
+  /* the scene covers the height; --focus is the scene x that stays centred */
+  .world { width: calc(1120 * var(--u) * 1.8533); left: calc(350 * var(--u) - var(--focus, .5) * 1120 * var(--u) * 1.8533); right: auto; }
+  .view-s1 .world { --focus: .34; }
+  .view-s3 .world { --focus: .55; }
+  .view-s4 .world { --focus: .64; }
+
+  .mast { left: calc(300 * var(--u)); }
+  .table { left: calc(40 * var(--u)); top: calc(955 * var(--u)); }
+  .head { left: calc(38 * var(--u)); top: calc(270 * var(--u)); font-size: calc(58 * var(--u)); }
+  .opts { left: calc(22 * var(--u)); top: calc(350 * var(--u)); }
+  .opt { height: calc(90 * var(--u)); font-size: calc(50 * var(--u)); }
+  .dash.l { left: calc(6 * var(--u)); width: calc(32 * var(--u)); }
+  .dash.r { left: calc(662 * var(--u)); width: calc(32 * var(--u)); }
+  .dash.on { top: calc((394 + 90 * var(--row)) * var(--u)); }
+  .said { left: 50%; top: 50%; }
+
+  .dump { left: calc(24 * var(--u)); top: calc(20 * var(--u)); }
+  .dump .ln:nth-child(n+16) { display: none; }
+  .sums { left: calc(200 * var(--u)); top: calc(420 * var(--u)); }
+  .routine { left: calc(330 * var(--u)); top: calc(30 * var(--u)); }
+  .listing { left: calc(24 * var(--u)); top: calc(40 * var(--u)); }
+  .equates { left: calc(20 * var(--u)); top: calc(800 * var(--u)); font-size: calc(20.5 * var(--u)); }
+  .equates .gap { display: none; }
+  .graph { left: calc(50 * var(--u)); top: calc(780 * var(--u)); scale: .7; transform-origin: 0 0; }
+  .compass { left: calc(22 * var(--u)); top: calc(30 * var(--u)); scale: .72; transform-origin: 0 0; }
+  .sight { left: calc(370 * var(--u)); top: calc(20 * var(--u)); scale: .7; transform-origin: 0 0; }
+  .marks { left: calc(40 * var(--u)); width: calc(620 * var(--u)); }
+  .entry { padding: calc(14 * var(--w)) calc(4 * var(--w)); }
+  .read { left: calc(30 * var(--u)); top: calc(690 * var(--u)); font-size: calc(62 * var(--u)); line-height: calc(90 * var(--u)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wipe { clip-path: none; }
+}
