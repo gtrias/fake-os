@@ -75,6 +75,10 @@ Each system has a documentation post with the following structure:
 
 - [TIN STAR 7](robocop-hud.md): Homage to the machine vision with its own name, orders, and people.
 
+### Star Wars (1977)
+
+- [GUALDA](star-wars-targeting-computer.md): Tribute to the targeting computer with its own name, figures, pictograms, and target.
+
 ## Methodology
 
 All tributes follow the same methodology:

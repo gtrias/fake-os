@@ -24,6 +24,7 @@ static HTML/CSS/JS, served as-is.
 | CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
 | TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
 | TIN STAR | Tribute to the machine vision of *RoboCop* (1987) | `robocop-hud/` — available |
+| GUALDA | Tribute to the targeting computer, *Star Wars* (1977) | `star-wars-targeting-computer/` — available |
 
 ## Archive / encyclopedia
 

@@ -1,0 +1,91 @@
+/* GUALDA — tribute to the targeting computer of Star Wars (1977).
+   Labels as in the dossier: A- = measured on a frame, I = inference.
+   Lengths are pixels of the 1920 x 808 picture (clip OR), written as
+   calc(N * var(--u)). The drawing on the glass is painted by app.js. */
+
+:root {
+  --line: #e8c820;       /* trench lines, cinema copy (A-) */
+  --panel: #030d0d;      /* cockpit panel (A-) */
+  --rim: #2b4e57;        /* light on the edge of the monitor (A-) */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #020808; color: #cfd6cf; font-family: ui-sans-serif, system-ui, sans-serif; }
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- navigation chrome (not film UI) ---- */
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+  padding: .45rem .9rem; background: #0a1414; border-bottom: 1px solid #1d3133; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
+.views .sys { color: #93a3a0; }
+
+/* ---- the picture ---- */
+.shot {
+  --w: 1920; --h: 808; --left: 0; --top: 0;
+  container-type: inline-size; position: relative; overflow: hidden;
+  width: min(100%, calc((100dvh - 170px) * var(--w) / var(--h))); min-width: min(100%, 320px);
+  aspect-ratio: var(--w) / var(--h); margin: 0 auto; background: var(--panel);
+}
+.plate {
+  --u: calc(100cqw / var(--w));
+  position: absolute; left: calc(var(--left) * -1 * var(--u)); top: calc(var(--top) * -1 * var(--u));
+  width: calc(1920 * var(--u)); height: calc(808 * var(--u));
+  background: radial-gradient(ellipse at 18% 45%, #051414, var(--panel) 45%, #010606);
+}
+.bezel {
+  position: absolute; left: calc(524 * var(--u)); top: calc(62 * var(--u));
+  width: calc(1020 * var(--u)); height: calc(692 * var(--u)); border-radius: calc(48 * var(--u));
+  background: #010404;
+  box-shadow:
+    inset calc(3 * var(--u)) 0 calc(3 * var(--u)) #3d656f, inset calc(-3 * var(--u)) calc(2 * var(--u)) calc(4 * var(--u)) #54808a,
+    inset 0 0 calc(4 * var(--u)) calc(9 * var(--u)) #0c1c20, inset 0 0 calc(2 * var(--u)) calc(12 * var(--u)) var(--rim),
+    inset 0 0 calc(18 * var(--u)) calc(16 * var(--u)) #020708;
+}
+#glass {
+  position: absolute; left: calc(582 * var(--u)); top: calc(122 * var(--u));
+  width: calc(894 * var(--u)); height: calc(568 * var(--u)); cursor: crosshair; touch-action: manipulation;
+}
+
+/* ---- panel keys and lamps ---- */
+.key, .lamp { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.key {
+  width: calc(115 * var(--u)); height: calc(116 * var(--u)); padding: 0; border: 0; background: var(--face);
+  box-shadow: calc(16 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)) calc(6 * var(--u)) rgb(0 2 2 / .75);
+}
+button.key { cursor: pointer; }
+.key svg { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.key.lit { --ink: #0c0b0b; --face: radial-gradient(circle, #fff3ea 40%, #e8cdc0 58%, #57605c 63%, #39443f 100%); }
+.key.blue { --ink: #041015; --face: #548aa0; }
+.key.orange { --ink: #1f1c14; --face: #92290c; }
+.key.red { --ink: #2c1410; --face: #7a0a08; }
+.key.dark { --face: #3b0503; }
+button.key:active { filter: brightness(1.5); }
+.lamp { width: calc(40 * var(--u)); height: calc(40 * var(--u)); background: radial-gradient(circle, var(--on), var(--glow) 80%); opacity: .3; }
+.lamp.on { opacity: 1; box-shadow: 0 0 calc(14 * var(--u)) var(--glow); }
+.lamp.green { --on: #22e030; --glow: #0a7a14; border-radius: 50%; }
+.lamp.cyan { --on: #56dcff; --glow: #1467c0; border-radius: 40%; }
+.lamp.red { --on: #ffb070; --glow: #e01c10; border-radius: 30%; }
+.lamp.yellow { --on: #ffe514; --glow: #c07810; }
+
+/* ---- deck: fake-os chrome, not film UI ---- */
+.deck { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; padding: .8rem .9rem; max-width: 1100px; margin: 0 auto; }
+.deck .keys { display: flex; flex-wrap: wrap; gap: .4rem; }
+.deck button { color: #dfe5dc; background: #101f1f; border: 1px solid #35504f; padding: .55rem .8rem; min-height: 44px; cursor: pointer; touch-action: manipulation; }
+.deck button[aria-disabled="true"] { color: #82918d; border-color: #1d3133; cursor: default; }
+.deck button[aria-pressed="true"] { color: #fff6d0; border-color: var(--line); background: #2a2708; }
+.deck .fire[aria-disabled="false"] { color: #fff; border-color: #f83008; background: #7a1604; }
+.deck kbd { font: inherit; font-size: .78em; opacity: .75; }
+.deck .status { flex: 1 1 100%; margin: 0; min-height: 2.8em; line-height: 1.4; }
+.views a:focus-visible, .deck button:focus-visible { outline: 2px solid #ffe98a; outline-offset: 2px; }
+
+/* Narrow screens: only the monitor; the deck has every control. */
+@media (max-width: 640px) {
+  .shot { --w: 1032; --h: 704; --left: 518; --top: 56; }
+  .panel { display: none; }
+  .deck kbd { display: none; }
+  .deck .keys { width: 100%; }
+  .deck button { flex: 1 1 0; padding-inline: .3rem; }
+}
