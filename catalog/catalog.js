@@ -53,6 +53,8 @@
     "fr.wikipedia.org": { name: "French Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     "es.wikipedia.org": { name: "Spanish Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     "it.wikipedia.org": { name: "Italian Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "pt.wikipedia.org": { name: "Portuguese Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "sv.wikipedia.org": { name: "Swedish Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     "cyberacme.wiki": { name: "CyberAcme", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
   };
 
