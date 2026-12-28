@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUALDA — Star Wars (1977) — fake-os archive</title>
+<link rel="stylesheet" href="../encyclopedia.css">
+</head>
+<body>
+<main class="ref">
+<nav class="crumb"><a href="../index.html">← fake-os · archive of fictional OSes</a></nav>
+
+<header class="ref-head">
+  <p class="kicker">Star Wars (1977) · George Lucas</p>
+  <h1>GUALDA — tribute to the targeting computer</h1>
+  <p class="subtitle">A yellow trench, two red bars that close on the centre, and a counter that falls to zero</p>
+  <p class="ref-links">
+    <span class="badge provisional">Provisional</span>
+    <a class="btn" href="../star-wars-targeting-computer/">Open the interactive version →</a>
+    <a class="btn ghost" href="star-wars-targeting-computer.md">Documentation post (.md, in English)</a>
+  </p>
+</header>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Star Wars</td></tr>
+      <tr><th>Year</th><td>1977</td></tr>
+      <tr><th>Direction</th><td>George Lucas</td></tr>
+      <tr><th>System</th><td>The targeting computer of the attacking ships. The screen shows no name and no text, only figures (A-). Design credited to Jay Teitzell (C).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, palette and rhythm are measured on frames (A-); figures, pictograms, target and mark are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#e8c820" title="lines (A-)"></span><span class="swatch" style="background:#f83008" title="bars, cross and mark (A-)"></span><span class="swatch" style="background:#182808" title="glass (A-)"></span><span class="swatch" style="background:#030d0d" title="cockpit panel (A-)"></span></span>
+        #e8c820, #f83008, #182808, #030d0d, from the cinema copy (A-). The 4K master is more orange.</td></tr>
+      <tr><th>Typography</th><td>Unknown in the film: round figures of even stroke, cut like a stencil. The tribute draws its own ten figures on the measured proportions.</td></tr>
+      <tr><th>Behavior</th><td>The visitor starts a run from one of three ranges, sees the bars close and fires at zero. The run can be held, and the display can be switched off to fire without it. Works by keyboard, mouse and touch.</td></tr>
+      <tr><th>Folder</th><td><code>star-wars-targeting-computer/</code> · <a href="../star-wars-targeting-computer/">interactive version</a></td></tr>
+      <tr><th>Screenshots</th><td><code>refs/star-wars-targeting-computer/</code> (9 of 13 below) · <a href="../star-wars-targeting-computer/compare/README.md">side-by-side comparisons</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In the last battle of Star Wars, the pilots fly along a trench towards a small target. The film cuts to a monitor on the cockpit panel. It draws the trench as a tunnel of yellow lines that rushes at the viewer. Below, a red counter falls. Two red bars start at the sides and close on the centre. When the counter reaches zero they meet, a red mark appears, and the pilot fires.</p>
+  <h3>How the interactive version works</h3>
+  <p>The picture is computed for each film frame from the number of frames left to zero. The counter, the ribs, the bars and the end wall follow the values measured on the clips. A shot is good from 0.25 s before zero until the mark goes out, 1.4 s after it. The hooks <code>window.GUALDA.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>Reference screenshots</h2>
+  <p class="note">Frames of the clips <a href="https://www.youtube.com/watch?v=YBU0sQzJFsE"><code>YBU0sQzJFsE</code></a> (OR), <a href="https://www.youtube.com/watch?v=3yWrXPck6SI"><code>3yWrXPck6SI</code></a> (D77) and <a href="https://www.youtube.com/watch?v=_J3EIFYsRVs"><code>_J3EIFYsRVs</code></a> (OF), cut with ffmpeg. Times are clip time, not film time.</p>
+  <div class="shots">
+<figure><img src="../refs/star-wars-targeting-computer/or_00_10_8_run_035600.jpg" alt="Clip OR 0:10.8: range 0356xx, the bars near the edge." loading="lazy"><figcaption>or_00_10_8_run_035600.jpg — Clip OR 0:10.8: range 0356xx, the bars near the edge.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/or_00_21_8_run_021100.jpg" alt="Clip OR 0:21.8: range 0211xx, the bars halfway." loading="lazy"><figcaption>or_00_21_8_run_021100.jpg — Clip OR 0:21.8: range 0211xx, the bars halfway.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_05_22_8_other_panel_047500.jpg" alt="Clip D77 5:22.8: range 0475xx, another cockpit panel." loading="lazy"><figcaption>d77_05_22_8_other_panel_047500.jpg — Clip D77 5:22.8: range 0475xx, another cockpit panel.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_07_48_0_run_009800.jpg" alt="Clip D77 7:48.0: range 0098xx." loading="lazy"><figcaption>d77_07_48_0_run_009800.jpg — Clip D77 7:48.0: range 0098xx.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_07_55_6_wall_001110.jpg" alt="Clip D77 7:55.6: the end wall comes from the centre." loading="lazy"><figcaption>d77_07_55_6_wall_001110.jpg — Clip D77 7:55.6: the end wall comes from the centre.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_07_56_0_wall_near_000080.jpg" alt="Clip D77 7:56.0: the end wall fills the frame." loading="lazy"><figcaption>d77_07_56_0_wall_near_000080.jpg — Clip D77 7:56.0: the end wall fills the frame.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_07_56_4_zero_cross.jpg" alt="Clip D77 7:56.4: zero, red cross." loading="lazy"><figcaption>d77_07_56_4_zero_cross.jpg — Clip D77 7:56.4: zero, red cross.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/d77_07_56_5_zero_mark.jpg" alt="Clip D77 7:56.5: zero, red mark." loading="lazy"><figcaption>d77_07_56_5_zero_mark.jpg — Clip D77 7:56.5: zero, red mark.</figcaption></figure>
+<figure><img src="../refs/star-wars-targeting-computer/of_00_09_8_disney_colour.jpg" alt="Clip OF 0:09.8: the same shot in the 4K master, orange. Not the reference for colour." loading="lazy"><figcaption>of_00_09_8_disney_colour.jpg — Clip OF 0:09.8: the same shot in the 4K master, orange. Not the reference for colour.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without film time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Yellow trench in a rounded frame, five bands on each wall, ribs that come closer</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>OR 0:10.4–0:11.9 and 0:20.4–0:21.9</td></tr>
+<tr><td>Two red bars that close on the centre as the counter falls</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured at 36600, 33000, 24400 and 21100; linear</td></tr>
+<tr><td>Red counter of six figures, about 2,400 a second, the last two blurred</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>OR and D77</td></tr>
+<tr><td>End wall, red cross and red mark at zero</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>D77 7:55.0–7:56.8; not in the dossier</td></tr>
+<tr><td>Colours of lines, bars and glass</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip OR, whose source is unknown; other copies are more orange</td></tr>
+<tr><td>Shot about 1.4 s after zero</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>D77; the film cuts away from the screen about 0.3 s after zero</td></tr>
+<tr><td>The computer is switched off before the shot</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>dialogue, according to the dossier; the screen going dark was not seen</td></tr>
+<tr><td>Backlit gels, drawn by hand, designed by Jay Teitzell</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>historyofcg.com and thecompanion.app; no primary source read</td></tr>
+<tr><td>The ribs are a loop of five drawings</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>they grow by 1.8 every five frames</td></tr>
+<tr><td>Name GUALDA, figures, pictograms, octagon, chevrons</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the film</td></tr>
+<tr><td>Result of the shot, time window, travelling traces, function of each key</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; the film cuts away</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>gap in the dossier; not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Result of the shot: the film cuts away from the screen before any hit, so the octagons after a hit and the empty glass after a miss are the tribute’s.</li>
+<li>Colours: each copy has its own. The tribute follows an old transfer of the cinema version, whose source is unknown.</li>
+<li>Flicker: at zero the film changes between cross and mark on every frame or two. Here it changes about three times a second, which is 1.5 flashes a second, for photosensitive viewers.</li>
+<li>Panel: in the film the keys have no known function. Here they repeat the controls.</li>
+<li>Not built: the other screens of the battle, and sound, which is a gap in the dossier.</li>
+  </ul>
+</section>
+
+<footer class="ref-foot">
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/star-wars-1977-targeting.md</code></li>
+<li>Clip OR: <a href="https://www.youtube.com/watch?v=YBU0sQzJFsE">Binary Retro Clips, cinema version</a></li>
+<li>Clip D77: <a href="https://www.youtube.com/watch?v=3yWrXPck6SI">Prometheus of Videos, Battle of Yavin, Full Battle</a></li>
+<li>Clip OF: <a href="https://www.youtube.com/watch?v=_J3EIFYsRVs">Star Wars, official clip, 4K master</a></li>
+<li>On the production: <a href="https://thecompanion.app/star-wars-death-star-trench-run">The Companion</a>, <a href="https://historyofcg.com/pages/image-west">History of CG, Image West</a></li>
+<li>Documentation post: <a href="star-wars-targeting-computer.md">star-wars-targeting-computer.md</a></li>
+  </ul>
+  <p class="back">
+    <a href="../index.html">← Back to the archive index</a>
+    <a href="../star-wars-targeting-computer/">Interactive version of GUALDA →</a>
+  </p>
+</footer>
+</main>
+</body>
+</html>

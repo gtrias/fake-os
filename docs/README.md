@@ -67,6 +67,10 @@ Each system has a documentation post with the following structure:
 
 - [CARMINE](terminator-t800-vision.md): Tribute to the T-800's vision with its own name, texts, code, and lettering.
 
+### Star Wars (1977)
+
+- [GUALDA](star-wars-targeting-computer.md): Tribute to the targeting computer with its own name, figures, pictograms, and target.
+
 ## Methodology
 
 All tributes follow the same methodology:
