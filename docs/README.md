@@ -55,6 +55,10 @@ Each system has a documentation post with the following structure:
 
 - [VIDRE](minority-report.md): Tribute to Precrime with gesture interaction pattern.
 
+### Severance (2022–)
+
+- [GARBELL](severance-mdr.md): Tribute to the Macrodata Refinement terminal with its own name, mark, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
