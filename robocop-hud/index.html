@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIN STAR 7 — homage to the machine vision of RoboCop (1987) · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-vision">
+  <!-- Navigation bar: fake-os chrome, NOT film UI. Also F1-F3. -->
+  <nav class="views" aria-label="TIN STAR 7 screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">TIN STAR 7 — after RoboCop (1987)</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" class="tab" id="tab-vision" role="tab" aria-selected="true">S1 · Vision</button>
+      <button type="button" class="tab" id="tab-boot" role="tab" aria-selected="false">S2 · Waking up</button>
+      <button type="button" class="tab" id="tab-station" role="tab" aria-selected="false">S3 · Station terminal</button>
+    </span>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- S1 and S2 are the same eyes: one canvas in the shape of the film frame. -->
+    <div class="frame" id="frame"><canvas id="glass" role="img" aria-label="What the machine sees"></canvas></div>
+    <!-- S3: tube face of 1200 x 900 units, in its cabinet. -->
+    <section class="cabinet" id="view-station" aria-label="Station terminal" hidden>
+      <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="bezel"><svg id="tube" viewBox="0 0 1200 900" role="group" aria-label="Police records terminal"></svg></div>
+    </section>
+  </main>
+
+  <!-- In the film the machine changes modes by itself; here the visitor does. -->
+  <footer class="panel">
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <div class="bar" id="bar-vision" role="group" aria-label="Modes">
+      <button type="button" id="mode-targeting" aria-pressed="true"><kbd>1</kbd> Targeting</button>
+      <button type="button" id="mode-voice" aria-pressed="false"><kbd>2</kbd> Voice/Stress</button>
+      <button type="button" id="mode-playback" aria-pressed="false"><kbd>3</kbd> Playback</button>
+      <button type="button" id="mode-orders" aria-pressed="false"><kbd>4</kbd> Standing orders</button>
+      <button type="button" id="mode-order4" aria-pressed="false"><kbd>5</kbd> Order 4</button>
+      <button type="button" id="mode-arrest" aria-pressed="false"><kbd>6</kbd> Arrest mode</button>
+      <button type="button" id="mode-record" aria-pressed="false"><kbd>7</kbd> Record</button>
+      <button type="button" id="mode-violation" aria-pressed="false"><kbd>8</kbd> Code violation</button>
+      <button type="button" id="run" class="main">Run the film sequence</button>
+    </div>
+    <div class="bar" id="bar-boot" role="group" aria-label="Waking up" hidden>
+      <button type="button" id="bootPower"><kbd>P</kbd> Power off and on</button>
+      <button type="button" id="bootPrev">← Previous</button>
+      <button type="button" id="bootPlay">Pause</button>
+      <button type="button" id="bootNext">Next →</button>
+    </div>
+    <div class="bar" id="bar-station" role="group" aria-label="Terminal" hidden>
+      <button type="button" id="termNext" class="main">Connect data spike</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </footer>
+
+  <noscript>This screen needs JavaScript.</noscript>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

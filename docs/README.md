@@ -71,6 +71,10 @@ Each system has a documentation post with the following structure:
 
 - [TRIA](eva-magi.md): Tribute to the MAGI voting system with its own names and text.
 
+### RoboCop (1987)
+
+- [TIN STAR 7](robocop-hud.md): Homage to the machine vision with its own name, orders, and people.
+
 ## Methodology
 
 All tributes follow the same methodology:

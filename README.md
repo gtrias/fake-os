@@ -23,6 +23,7 @@ static HTML/CSS/JS, served as-is.
 | GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
 | CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
 | TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
+| TIN STAR | Tribute to the machine vision of *RoboCop* (1987) | `robocop-hud/` — available |
 
 ## Archive / encyclopedia
 
