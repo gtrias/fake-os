@@ -1,16 +1,16 @@
 "use strict";
-/* ENCOM OS — Tron: Legacy (2010), per al dossier del Researcher
-   (tron-legacy-2010.md, etiquetes A-/B/C/I) i els fotogrames de
-   refs/tron/. Estructura, retícula i ritme copiats del dossier; noms,
-   logotip i textos de pantalla són propis del tribut (els noms d'ordres
-   Unix són genèrics). El que no surt a cap fotograma és provisional i
-   queda marcat als comentaris i a style.css.
+/* ENCOM OS — Tron: Legacy (2010), per the Researcher dossier
+   (tron-legacy-2010.md, tags A-/B/C/I) and the frames in
+   refs/tron/. Structure, grid and rhythm copied from the dossier; names,
+   logo and on-screen texts are the tribute's own (Unix command names
+   are generic). What does not appear in any frame is provisional and
+   is marked in the comments and in style.css.
 
-   Interactiu (el que surt a la pel·lícula): teclat físic als terminals
-   S2 (eshell de la taula de llum) i S4 (oficina amagada); pestanyes /
-   F1-F4 per navegar. El ratolí no respon: tot el demás és decoratiu.
+   Interactive (what appears in the film): physical keyboard at the S2
+   (light table eshell) and S4 (hidden office) terminals; tabs /
+   F1-F4 to navigate. The mouse does not respond: everything else is decorative.
 
-   Hooks d'inspecció (NO són UI de la pel·lícula): window.TRON.* */
+   Inspection hooks (NOT film UI): window.TRON.* */
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,9 +23,9 @@ const views = {
   s4: { sec: $("view-s4"), tab: $("tab-s4") },
 };
 
-/* ---------- utilitats ---------- */
-/* generador pseudoaleatori determinista (LCG): captures reproduïbles i
-   valors provisionals estables (el ritme real no és del dossier). */
+/* ---------- utilities ---------- */
+/* deterministic pseudo-random generator (LCG): reproducible captures and
+   stable provisional values (the real rhythm is not from the dossier). */
 function lcg(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -33,10 +33,10 @@ function lcg(seed) {
 const REDUCED = typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ============ S1. mur de la sala de juntes ============ */
+/* ============ S1. boardroom wall ============ */
 
-/* indicadors amb barres grogues (A-); noms i valors propis del tribut
-   (provisionals, Buit al dossier). */
+/* indicators with yellow bars (A-); names and values are the tribute's own
+   (provisional, Gap in the dossier). */
 const INDICATORS = [
   ["GRID NODES", 82, "1,204"],
   ["UPLINKS", 64, "38/59"],
@@ -75,8 +75,8 @@ function s1BuildIndicators() {
   }
 }
 
-/* franja de ciutats sota el compte enrere (A-: panells petits; textos
-   propis, hores provisionals). */
+/* city strip under the countdown (A-: small panels; own
+   texts, provisional hours). */
 const CITY_STRIP = [
   ["TOKYO", "09:41"], ["LONDON", "01:41"], ["MADRID", "02:41"],
   ["SÃO PAULO", "23:41"],
@@ -93,8 +93,8 @@ function s1BuildCityStrip() {
   }
 }
 
-/* globus de punts i línies que gira (A-): projecció ortográfica d'una
-   esfera; arc groc decoratiu. Amb prefers-reduced-motion: frame únic. */
+/* spinning globe of dots and lines (A-): orthographic projection of a
+   sphere; decorative yellow arc. With prefers-reduced-motion: single frame. */
 function s1StartGlobe() {
   const cv = $("s1Globe");
   if (typeof cv.getContext !== "function") return;
@@ -128,13 +128,13 @@ function s1StartGlobe() {
     for (const [x0, y0, z0] of PTS) {
       const x = x0 * cos + z0 * sin;
       const z = -x0 * sin + z0 * cos;
-      if (z < -0.15) continue; /* part posterior atenuada */
+      if (z < -0.15) continue; /* back part attenuated */
       const px = cx + x * r, py = cy + y0 * r;
       ctx.globalAlpha = 0.25 + 0.75 * Math.max(0, z);
       ctx.fillRect(px, py, 1.4, 1.4);
     }
     ctx.globalAlpha = 1;
-    /* arc groc (ruta) decoratiu */
+    /* decorative yellow arc (route) */
     ctx.strokeStyle = "#f2c624";
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -149,8 +149,8 @@ function s1StartGlobe() {
   (function loop() { angle += 0.004; draw(); requestAnimationFrame(loop); })();
 }
 
-/* gràfica de borsa: barres blaves i punts grocs (A-); valors
-   deterministes (provisionals). */
+/* stock chart: blue bars and yellow dots (A-); deterministic
+   values (provisional). */
 function s1DrawStock() {
   const cv = $("s1Stock");
   if (typeof cv.getContext !== "function") return;
@@ -174,9 +174,9 @@ function s1DrawStock() {
   }
 }
 
-/* compte enrere gran mm:ss:cc (A-): baixa en temps real; a 0 es queda
-   (A-: quan s'atura el hack queda a zeros). Valor inicial provisional. */
-let s1Cs = 4 * 60 * 100; /* 04:00:00, provisional (Buit al dossier) */
+/* big mm:ss:cc countdown (A-): counts down in real time; at 0 it stays
+   (A-: when the hack stops it stays at zeros). Provisional initial value. */
+let s1Cs = 4 * 60 * 100; /* 04:00:00, provisional (Gap in the dossier) */
 let s1Timer = null;
 function s1RenderCountdown() {
   const cs = Math.max(0, s1Cs);
@@ -200,7 +200,7 @@ function s1Start() {
   }
 }
 
-/* ============ terminals compartits ============ */
+/* ============ shared terminals ============ */
 
 function makeTerm(logId, typedId, getPrompt, exec) {
   const log = $(logId), typed = $(typedId);
@@ -236,11 +236,11 @@ function makeTerm(logId, typedId, getPrompt, exec) {
   return { append, submit, key, clear, run, get buf() { return buf; } };
 }
 
-/* ============ S2. taula de llum + eshell ============ */
+/* ============ S2. light table + eshell ============ */
 
-/* processos de la taula (propis, provisionals): ps -ef + grep dels
-   fotogrames (A-: el fil de Dillinger busca el procés d'OS12 amb ps
-   filtrat amb grep). */
+/* table processes (own, provisional): ps -ef + grep from the
+   frames (A-: Dillinger's thread looks for the OS12 process with ps
+   filtered with grep). */
 const PS2 = [
   "quinn  4211     1  0  12:03 ?  0:04  os12d --stack=light-table",
   "quinn  4390     1  0  12:05 ?  0:01  gridctl --uplink",
@@ -258,7 +258,7 @@ function s2Exec(cmd, append) {
     : (lines) => lines;
   switch (name) {
     case "help":
-      append("comandes: help ls ps whoami uname kill pwd clear");
+      append("commands: help ls ps whoami uname kill pwd clear");
       break;
     case "ls":
       append("/dev/pts/0  /dev/pts/1  /dev/tty01  /dev/tty02");
@@ -287,14 +287,14 @@ function s2Exec(cmd, append) {
       append("/home/quinn");
       break;
     default:
-      append("eshell: comanda desconeguda: " + name);
+      append("eshell: unknown command: " + name);
   }
 }
 
 const s2Term = makeTerm("s2Log", "s2Typed", () => "/home/quinn #", s2Exec);
 
-/* sessió pre-ompluda (A-): llistat de dispositius, prompt amb camí i
-   #, ps -ef filtrada amb grep per buscar el procés d'OS12. */
+/* pre-filled session (A-): device listing, prompt with path and
+   #, ps -ef filtered with grep to find the OS12 process. */
 function s2Seed() {
   s2Term.append("/home/quinn # ls /dev");
   s2Term.append("/dev/pts/0  /dev/pts/1  /dev/tty01  /dev/tty02");
@@ -320,8 +320,8 @@ function s2BuildKeyboard() {
       const k = document.createElement("span");
       k.className = "key" + (wide ? " wide" : "");
       k.textContent = label;
-      /* tecles dibuixades: decoratives (la taula és tàctil a la
-         pel·lícula; aquí el teclat físic escriu, no el ratolí) */
+      /* drawn keys: decorative (the table is touch in the
+         film; here the physical keyboard types, not the mouse) */
       r.appendChild(k);
     }
     kb.appendChild(r);
@@ -374,7 +374,7 @@ function s2Start() {
   s2Seed();
 }
 
-/* ============ S3. tauleta i mòbil ============ */
+/* ============ S3. tablet and phone ============ */
 
 let s3BarPct = 0;
 let s3Timer = null;
@@ -413,7 +413,7 @@ function s3Start() {
   }
 }
 
-/* ============ S4. oficina amagada (provisional, font C) ============ */
+/* ============ S4. hidden office (provisional, source C) ============ */
 
 const HISTORY4 = [
   "cd /usr/local/laser",
@@ -459,7 +459,7 @@ function s4Exec(cmd, append) {
       if (user === s4State.user) {
         s4State.priv = true;
         $("s4Prompt").textContent = s4Prompt();
-        append("login correcte: " + s4Prompt());
+        append("login correct: " + s4Prompt());
       } else {
         append("Login incorrect.");
       }
@@ -480,23 +480,23 @@ function s4Exec(cmd, append) {
       break;
     case "laserd":
       if (cmd.includes("-beam")) append("laserd: beam ONLINE");
-      else append("laserd: -check OK, feix apagat");
+      else append("laserd: -check OK, beam off");
       break;
     default:
-      append("SolarOS: comanda desconeguda: " + name);
+      append("SolarOS: unknown command: " + name);
   }
 }
 
 const s4Term = makeTerm("s4Log", "s4Typed", s4Prompt, s4Exec);
 
 function s4Seed() {
-  s4Term.append("SolarOS 4.0.1 (consola de l'oficina)");
-  s4Term.append("encom arcade · baixos");
+  s4Term.append("SolarOS 4.0.1 (office console)");
+  s4Term.append("encom arcade · basement");
   s4Term.append("quinn@arcade $");
 }
 
-/* panells laterals tipus top / iostat (C): monoespaiada, valors
-   deterministes amb jitter (provisionals). */
+/* side panels of the top / iostat kind (C): monospace, deterministic
+   values with jitter (provisional). */
 let s4TopJitter = lcg(5);
 let s4IoJitter = lcg(11);
 function s4RenderSides() {
@@ -522,7 +522,7 @@ function s4Start() {
   setInterval(s4RenderSides, 1000);
 }
 
-/* ---------- navegació entre vistes ---------- */
+/* ---------- view navigation ---------- */
 let current = "s1";
 const inited = { s1: false, s2: false, s3: false, s4: false };
 function setView(v) {
@@ -537,15 +537,15 @@ function setView(v) {
 }
 const INIT = { s1: () => s1Start(), s2: () => s2Start(), s3: () => s3Start(), s4: () => s4Start() };
 
-/* ---------- teclat global ---------- */
+/* ---------- global keyboard ---------- */
 window.addEventListener("keydown", (e) => {
   const k = e.key;
   if (k === "F1") { setView("s1"); e.preventDefault(); return; }
   if (k === "F2") { setView("s2"); e.preventDefault(); return; }
   if (k === "F3") { setView("s3"); e.preventDefault(); return; }
   if (k === "F4") { setView("s4"); e.preventDefault(); return; }
-  /* terminals amb teclat: S2 (eshell) i S4 (oficina); la resta és
-     decorativa (el ratolí no respon a la pel·lícula). */
+  /* terminals with keyboard: S2 (eshell) and S4 (office); the rest is
+     decorative (the mouse does not respond in the film). */
   let term = null;
   if (current === "s2") term = s2Term;
   else if (current === "s4") term = s4Term;
@@ -553,16 +553,16 @@ window.addEventListener("keydown", (e) => {
   if (term.key(k)) e.preventDefault();
 });
 
-/* ---------- pestanyes (chrome de fake-os, no és UI de la pel·lícula) ---------- */
+/* ---------- tabs (fake-os chrome, not film UI) ---------- */
 $("tab-s1").addEventListener("click", () => setView("s1"));
 $("tab-s2").addEventListener("click", () => setView("s2"));
 $("tab-s3").addEventListener("click", () => setView("s3"));
 $("tab-s4").addEventListener("click", () => setView("s4"));
 
-/* ---------- arrencada ---------- */
+/* ---------- boot ---------- */
 setView("s1");
 
-/* Hooks d'inspecció: no són UI de la pel·lícula. */
+/* Inspection hooks: not film UI. */
 window.TRON = {
   get view() { return current; },
   setView,
