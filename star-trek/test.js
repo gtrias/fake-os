@@ -1,8 +1,8 @@
 "use strict";
-/* Prova DOM stub de star-trek/app.js — cobreix la interacció declarada:
-   navegació per pestanyes F1-F4 i clics (chrome), tocs a la consola
-   plana i a la taula (A-), pitets provisionals amb commutador, i
-   construcció dels panells murals i de l'esquema. */
+/* DOM stub test for star-trek/app.js — covers the declared interaction:
+   F1-F4 tab and click navigation (chrome), taps on the flat console
+   and table (A-), provisional beeps with toggle, and
+   construction of the wall panels and diagram. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -101,58 +101,58 @@ assert.strictEqual(byId("view-v3").hidden, true);
 assert.strictEqual(byId("view-v4").hidden, true);
 assert.strictEqual(documentStub.body.className, "view-v1");
 const btns = LY.buttons();
-assert.ok(btns.length >= 16, "botons de la consola: " + btns.length);
-assert.strictEqual(byId("console").childCount, 4, "4 grups separats per barres");
+assert.ok(btns.length >= 16, "console buttons: " + btns.length);
+assert.strictEqual(byId("console").childCount, 4, "4 groups separated by bars");
 
-/* ---- toc a la consola: pitet + estat + llum (torna a apagar) ---- */
+/* ---- console tap: beep + status + light (turns off again) ---- */
 const b0 = btns[0];
 b0.dispatch("click", {});
-assert.strictEqual(LY.status(), "toc: " + b0.getAttribute("data-label"), "l'estat diu quin bloc s'ha tocat");
+assert.strictEqual(LY.status(), "touch: " + b0.getAttribute("data-label"), "the status says which block was touched");
 assert.strictEqual(LY.touched, 1);
-assert.strictEqual(LY.beepAttempts, 1, "pitet curt en tocar (I)");
-assert.ok(b0.classList.contains("lit"), "el bloc s'il·lumina en tocar");
+assert.strictEqual(LY.beepAttempts, 1, "short beep on touch (I)");
+assert.ok(b0.classList.contains("lit"), "the block lights up on touch");
 b0.dispatch("click", {});
-assert.ok(!b0.classList.contains("lit"), "el segon toc apaga la llum");
+assert.ok(!b0.classList.contains("lit"), "the second tap turns the light off");
 assert.strictEqual(LY.touched, 2);
 
-/* ---- commutador de so: sense pitets ---- */
+/* ---- sound toggle: no beeps ---- */
 byId("soundToggle").dispatch("change", { target: { checked: false } });
 const attemptsBefore = LY.beepAttempts;
 btns[1].dispatch("click", {});
-assert.strictEqual(LY.beepAttempts, attemptsBefore, "so desactivat: cap pitet");
+assert.strictEqual(LY.beepAttempts, attemptsBefore, "sound off: no beep");
 
-/* ---- pestanyes: F1-F4 i clics (chrome) ---- */
+/* ---- tabs: F1-F4 and clicks (chrome) ---- */
 press("F2");
 assert.strictEqual(LY.state.view, "v2");
 assert.strictEqual(byId("tab-v2").getAttribute("aria-selected"), "true");
 assert.strictEqual(byId("view-v2").hidden, false);
 const w = LY.wall();
-assert.strictEqual(w.cols, 10, "columnes de barres arrodonides (A-)");
+assert.strictEqual(w.cols, 10, "columns of rounded bars (A-)");
 assert.ok(w.segs > 40, "segments: " + w.segs);
-assert.strictEqual(w.digits.length, 4, "files de xifres petites (A-)");
-assert.strictEqual(w.corners, 4, "finestres petites a les cantonades (A-)");
-assert.strictEqual(byId("wall").childCount, 8, "2 marcs + columnes + xifres + 4 cantonades");
+assert.strictEqual(w.digits.length, 4, "rows of small digits (A-)");
+assert.strictEqual(w.corners, 4, "small windows at the corners (A-)");
+assert.strictEqual(byId("wall").childCount, 8, "2 frames + columns + digits + 4 corners");
 press("F3");
 assert.strictEqual(LY.state.view, "v3");
-assert.strictEqual(LY.schemaLabels().length, 6, "etiquetes petites de l'esquema");
-assert.strictEqual(byId("schema").childCount, 1, "un svg amb el tall lateral");
+assert.strictEqual(LY.schemaLabels().length, 6, "small diagram labels");
+assert.strictEqual(byId("schema").childCount, 1, "one svg with the side section");
 press("F4");
 assert.strictEqual(LY.state.view, "v4");
-assert.strictEqual(LY.charts, 3, "gràfics il·luminats (A-)");
+assert.strictEqual(LY.charts, 3, "lit-up graphics (A-)");
 const htable = byId("htable");
-assert.strictEqual(htable.childCount, 4, "3 gràfics + panell de situació");
+assert.strictEqual(htable.childCount, 4, "3 charts + situation panel");
 const chart0 = htable.children[0];
 const scanBefore = LY.scan;
 chart0.dispatch("click", {});
-assert.strictEqual(LY.scan, scanBefore + 1, "el toc de la taula advanceix l'escaneig");
+assert.strictEqual(LY.scan, scanBefore + 1, "the table tap advances the scan");
 assert.strictEqual(htable.children[3].children[1].textContent,
-  "escan " + String(LY.scan).padStart(3, "0"), "lectura del panell lateral");
+  "scan " + String(LY.scan).padStart(3, "0"), "side panel reading");
 byId("tab-v1").dispatch("click", {});
-assert.strictEqual(LY.state.view, "v1", "clic a la pestanya (chrome)");
+assert.strictEqual(LY.state.view, "v1", "tab click (chrome)");
 press("F4");
 assert.strictEqual(LY.state.view, "v4");
 press("F1");
 assert.strictEqual(LY.state.view, "v1");
 assert.strictEqual(byId("tab-v1").getAttribute("aria-selected"), "true");
 
-console.log("star-trek/test.js: totes les asserts passen");
+console.log("star-trek/test.js: all assertions passed");
