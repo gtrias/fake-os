@@ -6,11 +6,14 @@
    WHAT THIS FILE DOES:
    - scales the fixed 1280x960 screen to the viewport (like S2);
    - drives the documented states of the plan screen:
-       unlocked        plan with doors UNLOCKED, vehicle module, door list
-       reboot          REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP (1:53:58)
-       secured         doors closed, ▶ green (1:54:04)
+       unlocked        plan with five doors UNLOCKED, vehicle module, door
+                       list, ▶ green (image02)
+       reboot          REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP, eight
+                       doors UNLOCKED (1:53:58)
+       secured         the eight doors closed, ▶ green (1:54:04)
        system-secured  + SYSTEM SECURED frame (A-)
-       stopped         vehicle at 0 mph, lights off, doors open in graphic
+       stopped         vehicle at 0 mph, lights off (image03); doors open in
+                       the graphic (C, provisional)
      Door colours, labels and leaves are CSS; JS only swaps the state class
      and the speed pill text (13 / 0, A-).
    - a provisional auto-demo: after a hold the doors secure (<6 s is the

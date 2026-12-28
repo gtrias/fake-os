@@ -89,8 +89,8 @@ s2/
                 `status network`, `ping`
 s1/
   index.html    Macintosh chassis: bars, location/keys/LEVEL strip, yellow
-                band, tabs, keypad, GLITCHES lists, SYS ICONS; map with
-                eight gates
+                band, tabs, keypad, GLITCHES lists, SYS ICONS; map traced
+                over the perspective-corrected stills, up to eight gates
   style.css     Palette and typography in CSS variables (`:root`);
                 provisional colors (4K/DVD edition not fixed); gate states
                 in CSS
@@ -259,12 +259,15 @@ reference screenshots per screen are in `refs/s1/` and the comparisons in
 
 States of the main view (map with gates):
 
-- `unlocked` — eight UNLOCKED gates (red, open), vehicle module at
-  13 mph, gate list.
-- `reboot` — `REBOOTING SYSTEM... / VOLUME — NEDRYLAND JP` and boot list (1:53:58).
-- `secured` — closed gates (green) and green ▶ button (1:54:04).
-- `system-secured` — adds the SYSTEM SECURED frame on all four sides (A-).
-- `stopped` — vehicle at 0 mph, lights off and gates open in the graphic (C/A-).
+- `unlocked` — five UNLOCKED gates (red, open), vehicle module at 13 mph,
+  gate list, green ▶ (`image02`, A-).
+- `reboot` — eight UNLOCKED gates, `REBOOTING SYSTEM... / VOLUME —
+  NEDRYLAND JP` and boot list (1:53:58).
+- `secured` — the eight gates closed (green) and green ▶ button (1:54:04).
+- `system-secured` — adds the SYSTEM SECURED frame: side bands over the
+  strips, two boxes over the map (`0400`, A-).
+- `stopped` — vehicle at 0 mph, no headlight beams (`image03`, A-); gates
+  open in the graphic and red EXP tags are source C, provisional.
 
 State changes only come from:
 
@@ -294,8 +297,10 @@ Provisional in S1 (dossier «What remains provisional»):
 - doubtful readings: two final codes of the left column (smudges),
   subtitle of the fences, a `Y` of vehicle and the plan number
   (`drawing number - 305pcoffintunaphooter`);
-- map geometry and gate positions: traced by eye from the
-  captures (I), not measured;
+- map in the `stopped` state: no capture shows it, so it repeats the five
+  gates of `unlocked`. The geometry itself is traced over the
+  perspective-corrected captures (method and measured error in
+  `refs/s1/compare/README.md`);
 - not built: Tour Surveillance and Animal Paddocks views and the MPW
   code screen with `EXECUTE ?` (separate screens, out of this scope).
 
