@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARMINE — tribute to The Terminator (1984) · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="views" aria-label="CARMINE screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">CARMINE — tribute to The Terminator (1984)</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-controls="view-s1" aria-selected="true">F1 · Reply</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-controls="view-s2" aria-selected="false">F2 · Code</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-controls="view-s3" aria-selected="false">F3 · Target</button>
+      <button type="button" id="tab-s4" class="tab" role="tab" aria-controls="view-s4" aria-selected="false">F4 · Read</button>
+    </span>
+  </nav>
+
+  <main>
+    <!-- The machine's point of view, 1920 x 1036 (1.85:1), as in the clip. -->
+    <div class="pov" id="pov">
+      <!-- The world seen in red. Everything in .world uses scene coordinates. -->
+      <div class="world" id="world">
+        <canvas id="scene" width="960" height="518" aria-hidden="true"></canvas>
+        <div class="runner" id="runner" aria-hidden="true" hidden></div>
+        <div class="entries" id="entries" hidden></div>
+        <div class="disc" id="disc" aria-hidden="true" hidden></div>
+        <div class="ring" id="ring" aria-hidden="true" hidden>
+          <svg viewBox="-204 -204 408 408" width="100%" height="100%">
+            <circle r="131"/>
+            <path d="M0 -204V-131M0 131V204M-131 0H131"/>
+            <path class="tick" d="M0 -30V30"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ============ S1. Reply menu ============ -->
+      <section class="view" id="view-s1" role="tabpanel" aria-labelledby="tab-s1">
+        <pre class="mast" id="s1Mast" aria-hidden="true"></pre>
+        <pre class="table" id="s1Table" aria-hidden="true"></pre>
+        <p class="head" id="s1Head">SUGGESTED REPLIES:</p>
+        <div class="opts" id="s1Opts" role="group" aria-labelledby="s1Head"></div>
+        <i class="dash l" id="s1DashL" aria-hidden="true"></i>
+        <i class="dash r" id="s1DashR" aria-hidden="true"></i>
+        <p class="said" id="s1Said" hidden></p>
+      </section>
+
+      <!-- ============ S2. Code columns ============ -->
+      <section class="view" id="view-s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
+        <div id="s2Shot"></div>
+      </section>
+
+      <!-- ============ S3. Targeting and range ============ -->
+      <section class="view" id="view-s3" role="tabpanel" aria-labelledby="tab-s3" hidden>
+        <div id="s3Gear"></div>
+        <div class="marks" id="s3Marks" aria-hidden="true" hidden></div>
+        <pre class="mast" id="s3Mast" aria-hidden="true" hidden></pre>
+        <pre class="table" id="s3Table" aria-hidden="true" hidden></pre>
+      </section>
+
+      <!-- ============ S4. Reading ============ -->
+      <section class="view" id="view-s4" role="tabpanel" aria-labelledby="tab-s4" hidden>
+        <p class="read" id="s4Read"></p>
+      </section>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT film UI. The film's machine has no
+         controls on the picture; these are the same actions as the keys. -->
+    <div class="deck">
+      <div class="keys" id="deck"></div>
+      <button type="button" id="freeze" aria-pressed="false">Freeze (P)</button>
+      <p class="hint" id="hint"></p>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </main>
+
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
