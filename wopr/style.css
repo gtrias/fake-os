@@ -1,44 +1,44 @@
-/* WOPR — WarGames (1983). Colors i tipografia com a variables CSS.
-   Tots els valors són PROVISIONALS fins a vistiplau amb el fotograma
-   (dossier del Researcher, etiquetes A-/C/I):
-   - cian de S1: mostres del clip #4ff1fd–#67fafd, fons #030308–#061423 (A-);
-   - verd de S2/S3: cap mostra al dossier, valor de treball (I);
-   - blau/vermell/verd dels mapes i taronja dels marcadors: cap mostra al
-     dossier, valors de treball (I);
-   - VT323: tria dels fans (C); la font real no està identificada.
-   L'escombrat horitzontal de les lletres es fa amb un overlay CSS
-   (repeating-linear-gradient), com proposa el dossier (I). */
+/* WOPR — WarGames (1983). Colours and typography as CSS variables.
+   All values are PROVISIONAL until signed off against the frame
+   (Researcher dossier, tags A-/C/I):
+   - S1 cyan: clip samples #4ff1fd–#67fafd, background #030308–#061423 (A-);
+   - S2/S3 green: no sample in the dossier, working value (I);
+   - map blue/red/green and counter orange: no sample in the
+     dossier, working values (I);
+   - VT323: the fans' choice (C); the real font is not identified.
+   The horizontal scanlines over the letters are done with a CSS
+   overlay (repeating-linear-gradient), as the dossier proposes (I). */
 
 :root {
-  /* S1 — terminal de casa del David (cian, A-) */
+  /* S1 — David's house terminal (cyan, A-) */
   --s1-core: #4ff1fd;
   --s1-halo: #67fafd;
   --s1-bg: #030308;
   --s1-bg2: #061423;
 
-  /* S2 — terminal verd de NORAD (provisional, I) */
+  /* S2 — NORAD green terminal (provisional, I) */
   --s2-core: #35f05a;
   --s2-halo: #7dffa0;
   --s2-bg: #020604;
 
-  /* S3 — pantalles grans (provisional, I) */
+  /* S3 — big screens (provisional, I) */
   --s3-bg: #010203;
-  --s3-frame: #eaf6ff;          /* marc blanc lluminós */
-  --s3-text: #cfe4ff;           /* lletra blanc-blavosa prima */
-  --s3-us: #3f9dff;             /* EUA blau */
-  --s3-ussr: #ff4136;           /* URSS vermell */
-  --s3-world: #38f57c;          /* resta del món verd */
-  --s3-trail: #bfe4ff;          /* trajectòries blanc-blavoses */
+  --s3-frame: #eaf6ff;          /* luminous white frame */
+  --s3-text: #cfe4ff;           /* thin blue-white lettering */
+  --s3-us: #3f9dff;             /* USA blue */
+  --s3-ussr: #ff4136;           /* USSR red */
+  --s3-world: #38f57c;          /* rest of the world green */
+  --s3-trail: #bfe4ff;          /* blue-white trails */
   --s3-blast: #eaf6ff;          /* explosions */
-  --s3-seg: #ff9a1f;            /* marcadors taronja */
-  --s3-green: #35f05a;          /* taula de pèrdues verda */
+  --s3-seg: #ff9a1f;            /* orange counters */
+  --s3-green: #35f05a;          /* green loss table */
 
-  /* Tipografia i ritme (provisional) */
+  /* Typography and rhythm (provisional) */
   --type: "VT323", "Courier New", ui-monospace, monospace;
-  --scan: 3px;                  /* període de l'escombrat */
-  --pad: 4%;                    /* marge lateral del text (20-25% d'amplada seria
-                                  per pantalla; aquí 4% del stage per llegibilitat,
-                                  la proporció exacta del dossier és una observació) */
+  --scan: 3px;                  /* scanline period */
+  --pad: 4%;                    /* side margin of the text (20-25% of the width would be
+                                  per screen; here 4% of the stage for readability,
+                                  the exact dossier proportion is an observation) */
 }
 
 * { box-sizing: border-box; }
@@ -50,7 +50,7 @@ body {
   font-family: var(--type);
 }
 
-/* ---- chrome de navegació (no és UI de la pel·lícula) ---- */
+/* ---- navigation chrome (not film UI) ---- */
 .views {
   display: flex;
   align-items: center;
@@ -74,14 +74,14 @@ body {
 }
 .tab[aria-selected="true"] { color: #4ff1fd; border-color: #2b6d75; background: #0e2226; }
 
-/* ---- stage: una pantalla per vista ---- */
+/* ---- stage: one screen per view ---- */
 .stage { position: relative; height: calc(100vh - 45px); background: #000; }
 .view { position: absolute; inset: 0; }
 .view[hidden] { display: none; }
-/* Dins del vidre no hi ha ratolí a la pel·lícula: amaguem el cursor. */
+/* Inside the glass there is no mouse in the film: hide the cursor. */
 .term, .wall { cursor: none; }
 
-/* ---- terminals (S1 cian, S2 verd) ---- */
+/* ---- terminals (S1 cyan, S2 green) ---- */
 .term {
   position: relative;
   height: 100%;
@@ -101,10 +101,10 @@ body {
 }
 .output { height: 100%; overflow: hidden; white-space: pre-wrap; }
 .ln { min-height: 1em; }
-.ln.usr { /* l'usuari escriu en minúscules i majúscules; l'ordinador, en majúscules */ }
-.ln.sys { text-transform: none; } /* els literals ja porten les majúscules */
-.ln.dim { opacity: .18; } /* la línia triada s'apaga (A-, SP 5:21, sense explicació) */
-.ln.big { font-size: 1.6em; } /* insercions de prop: lletra més grossa (I) */
+.ln.usr { /* the user types in mixed case; the computer, in uppercase */ }
+.ln.sys { text-transform: none; } /* the literals already carry the capitals */
+.ln.dim { opacity: .18; } /* the chosen line dims (A-, SP 5:21, no explanation) */
+.ln.big { font-size: 1.6em; } /* close-ups: bigger lettering (I) */
 .rule-thick {
   height: .35em;
   background: currentColor;
@@ -120,7 +120,7 @@ body {
   box-shadow: 0 0 6px currentColor;
 }
 
-/* franja inferior fixa de S2 (A-, MC4) */
+/* S2 fixed bottom band (A-, MC4) */
 .timebar {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -132,14 +132,14 @@ body {
 }
 .tline + .tline { margin-top: .15rem; }
 
-/* taula de kill ratios dins del terminal verd */
+/* kill ratio table inside the green terminal */
 .tbl { margin: .2em 0; }
 .tbl .h { display: block; border-bottom: 1px solid currentColor; padding-bottom: .1em; margin-bottom: .2em; }
 .tbl .r { display: block; }
 .tbl .p { display: inline-block; width: 6.5em; }
 .tbl .g { display: block; margin-top: .4em; }
 
-/* contorns vectorials discontinus de la tria de bàndol */
+/* broken vector contours of the side choice */
 .sides {
   display: flex;
   gap: 6%;
@@ -161,7 +161,7 @@ body {
   font-size: .9em;
 }
 
-/* ---- S3 paret de pantalles ---- */
+/* ---- S3 wall of screens ---- */
 .wall {
   position: relative;
   height: 100%;
@@ -204,7 +204,7 @@ body {
 }
 .panel svg { flex: 1; width: 100%; height: 100%; }
 
-/* mapes vectorials */
+/* vector maps */
 .map-world path { fill: none; stroke: var(--s3-world); stroke-width: 1.4; }
 .map-us path { fill: rgba(63, 157, 255, .28); stroke: var(--s3-us); stroke-width: 1.6; }
 .map-ussr path { fill: rgba(255, 65, 54, .25); stroke: var(--s3-ussr); stroke-width: 1.6; }
@@ -230,7 +230,7 @@ body {
 .us-cities circle { fill: var(--s3-trail); }
 .us-cities text { fill: var(--s3-trail); font: 9px ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; }
 
-/* panell de text (taula verda, estratègies, missatge final) */
+/* text panel (green table, strategies, final message) */
 .text-panel { padding: .5em .8em; }
 .ptext { color: var(--s3-green); font-size: clamp(10px, 1.2vw, 16px); letter-spacing: .04em; }
 .strat { font-size: clamp(10px, 1.2vw, 16px); color: var(--s3-text); }
@@ -243,11 +243,11 @@ body {
   white-space: pre-wrap;
 }
 
-/* tres en ratlla: quadrícula blanca gruixuda, X/O blanques */
+/* tic tac toe: thick white grid, white X/O */
 #s3Board .grid line { stroke: #f4fbff; stroke-width: 7; stroke-linecap: square; }
 #s3Board .x, #s3Board .o { stroke: #f4fbff; stroke-width: 6; fill: none; stroke-linecap: round; }
 
-/* marcadors taronja en segments */
+/* orange segment counters */
 .counters {
   height: 12%;
   min-height: 54px;
@@ -256,7 +256,7 @@ body {
   gap: 1.2%;
 }
 .counter { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
-.counter .chip { /* etiqueta petita a sobre: Buit al dossier, sense text llegible */
+.counter .chip { /* small label above: Gap in the dossier, no legible text */
   width: 42%;
   height: 8px;
   background: #101820;
@@ -266,7 +266,7 @@ body {
 .counter .seg-on { fill: var(--s3-seg); filter: drop-shadow(0 0 3px var(--s3-seg)); }
 .counter .seg-off { fill: #241505; }
 
-/* ---- escombrat horitzontal (línies dins de cada lletra, A-/I) ---- */
+/* ---- horizontal scanlines (lines inside each letter, A-/I) ---- */
 .crt {
   pointer-events: none;
   position: absolute;
@@ -287,12 +287,12 @@ body {
     rgba(0, 0, 0, .18) 3px,
     rgba(0, 0, 0, .18) 4px); }
 
-/* moviment reduït: les captures deterministes i el respecte per l'usuari */
+/* reduced motion: deterministic captures and respect for the user */
 @media (prefers-reduced-motion: reduce) {
   .map-trails path, .map-blasts ellipse { animation: none; }
 }
 
-/* taula d'estratègies: dues columnes alineades (STRATEGY: / WINNER:) */
+/* strategies table: two aligned columns (STRATEGY: / WINNER:) */
 .strat {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
