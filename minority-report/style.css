@@ -1,9 +1,9 @@
-/* VIDRE — paleta i chrome. Paleta de gris i blanc fred sobre negre amb
-   accents cian: els extrems surten de les mostres de píxels del dossier
-   (A-: fons #000–#181818, imatges #909090–#c0c0c0, llums i línies
-   #78a0c0–#d8f0f0) i es fan servir com a valors de treball (I).
-   Tipografia desconeguda al dossier (Buit): la monoestreta és una
-   aproximació provisional (I). */
+/* VIDRE — palette and chrome. Cold gray and white palette on black with
+   cyan accents: the extremes come from the dossier's pixel samples
+   (A-: background #000–#181818, images #909090–#c0c0c0, lights and lines
+   #78a0c0–#d8f0f0) and are used as working values (I).
+   Typography unknown in the dossier (Gap): the condensed mono is a
+   provisional approximation (I). */
 :root {
   --bg-deep: #000;
   --bg: #0a0c0d;
@@ -29,7 +29,7 @@ body {
   flex-direction: column;
 }
 
-/* ---- chrome (no és UI del sistema) ---- */
+/* ---- chrome (not system UI) ---- */
 .views {
   display: flex;
   align-items: center;
@@ -56,7 +56,7 @@ body {
 }
 kbd { font: inherit; opacity: 0.55; }
 
-/* ---- escenari i vidre ---- */
+/* ---- stage and glass ---- */
 .stage { flex: 1; display: grid; min-height: 0; }
 .view { position: relative; min-height: 0; }
 .view[hidden] { display: none; }
@@ -64,14 +64,14 @@ kbd { font: inherit; opacity: 0.55; }
   position: absolute;
   inset: 3% 3.5% 6%;
   overflow: hidden;
-  cursor: none; /* no hi ha cursor: tot és per gestos (A-) */
+  cursor: none; /* no cursor: everything is by gestures (A-) */
   touch-action: none;
   user-select: none;
   background:
     radial-gradient(120% 90% at 50% -10%, rgba(216, 240, 240, 0.05), transparent 60%),
     linear-gradient(180deg, #0b0e10 0%, #060809 70%, #040607 100%);
   border-radius: 8px / 14px;
-  /* corba simulada (I): perspectiva suau + foscor laterals */
+  /* simulated curve (I): soft perspective + side darkness */
   transform: perspective(1600px) rotateX(4deg);
   box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.8), 0 0 40px rgba(120, 160, 192, 0.06);
 }
@@ -96,7 +96,7 @@ kbd { font: inherit; opacity: 0.55; }
   z-index: 4;
 }
 
-/* ---- franja de xifres petites a la vora de dalt (A-) ---- */
+/* ---- strip of small digits at the top edge (A-) ---- */
 .strip {
   position: absolute;
   top: 0;
@@ -116,14 +116,14 @@ kbd { font: inherit; opacity: 0.55; }
 .strip .clk { color: var(--cyan-hi); }
 .strip .st { margin-left: auto; color: var(--muted); }
 
-/* ---- fragments que suren (A-) ---- */
+/* ---- floating fragments (A-) ---- */
 .layer { position: absolute; inset: 0; z-index: 2; }
 .frag {
   position: absolute;
   left: 0;
   top: 0;
   will-change: transform, opacity;
-  /* vores difuminades sense marc (A-) */
+  /* blurred edges without frame (A-) */
   -webkit-mask-image: radial-gradient(72% 72% at 50% 50%, #000 50%, transparent 96%);
   mask-image: radial-gradient(72% 72% at 50% 50%, #000 50%, transparent 96%);
 }
@@ -131,7 +131,7 @@ kbd { font: inherit; opacity: 0.55; }
 .frag.z1 { filter: blur(1.1px); }
 .frag.z2 { filter: blur(0.2px); }
 
-/* fragments de visió en gris i blanc (A-), dibuixats per al tribut (I) */
+/* gray and white vision fragments (A-), drawn for the tribute (I) */
 .kind-street {
   background:
     repeating-linear-gradient(0deg, rgba(240, 240, 240, 0.18) 0 2px, transparent 2px 6px),
@@ -153,8 +153,8 @@ kbd { font: inherit; opacity: 0.55; }
     linear-gradient(180deg, #565656 0%, #303030 100%);
 }
 
-/* fragments de dades: text petit en majúscules, blanc i cian (A-);
-   a la pel·lícula surten sobre el vidre, sense panell fosc darrere */
+/* data fragments: small uppercase text, white and cyan (A-);
+   in the film they appear on the glass, without a dark panel behind */
 .kind-file, .kind-list, .kind-plan { background: none; }
 .kind-file { display: flex; gap: 8%; padding: 6%; align-items: flex-start; }
 .photo {
@@ -179,7 +179,7 @@ kbd { font: inherit; opacity: 0.55; }
   padding: 3px 5px;
 }
 
-/* ---- V3 panell de dades ---- */
+/* ---- V3 data panel ---- */
 .panel {
   position: absolute;
   inset: 4% 4% 3%;
@@ -255,7 +255,7 @@ kbd { font: inherit; opacity: 0.55; }
   background: var(--cyan);
 }
 
-/* ---- nota descriptiva (chrome) ---- */
+/* ---- descriptive note (chrome) ---- */
 .note {
   position: absolute;
   left: 0;

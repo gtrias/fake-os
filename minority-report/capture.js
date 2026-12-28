@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (her/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar la deriva provisionada; els estats es salten amb els hooks
-   window.VIDRE.* (chrome de fake-os, no UI del sistema).
-   Ús: node capture.js <out.png> <estat> [port]
-   estats: v1, v2, v2-drag, v3, collection */
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (her/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional drift; the states are skipped with the hooks
+   window.VIDRE.* (fake-os chrome, not system UI).
+   Usage: node capture.js <out.png> <state> [port]
+   states: v1, v2, v2-drag, v3, collection */
 
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -29,7 +29,7 @@ const chrome = spawn("google-chrome-stable", [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  /* espera el endpoint CDP */
+  /* wait for the CDP endpoint */
   let page = null;
   for (let i = 0; i < 60; i++) {
     try {
@@ -37,10 +37,10 @@ async function main() {
       const list = await res.json();
       page = list.find((t) => t.type === "page");
       if (page) break;
-    } catch { /* el chrome encara arrenca */ }
+    } catch { /* chrome still booting */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -63,7 +63,7 @@ async function main() {
 
   const url = "http://127.0.0.1:" + HTTP_PORT + "/" + (state === "collection" ? "" : "minority-report/");
   await send("Page.navigate", { url });
-  await sleep(900); /* càrrega */
+  await sleep(900); /* load */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr });
@@ -73,7 +73,7 @@ async function main() {
   if (state === "v2" || state === "v2-drag" || state === "v3") {
     await evalJs(`window.VIDRE.setView('${state === "v3" ? "v3" : "v2"}'); window.VIDRE.halt();`);
     if (state === "v2-drag") {
-      /* gestos simulats amb els hooks: agafa, mou, roda i amplia (I) */
+      /* gestures simulated with the hooks: grab, move, turn and zoom (I) */
       await evalJs(`window.VIDRE.gest.down(0.30, 0.38); window.VIDRE.gest.move(0.42, 0.46); window.VIDRE.gest.move(0.50, 0.50); window.VIDRE.gest.up(0.50, 0.50);`);
       await evalJs(`window.VIDRE.gest.wheel(0.50, 0.50, -240);`);
       await evalJs("window.VIDRE.step(0);");
