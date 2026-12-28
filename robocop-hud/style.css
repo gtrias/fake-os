@@ -1,0 +1,111 @@
+/* TIN STAR 7 — homage to the machine vision of RoboCop (1987).
+   Colours sampled on refs/robocop-hud/ live in app.js next to what they
+   paint; here only the chrome, the frame and the terminal's cabinet. */
+
+:root {
+  --chrome: #101418;
+  --chrome-line: #232a30;
+  --chrome-text: #a9b8bf;
+  --accent: #7fb069;
+  --mint: #80eaa4;
+  --ui: ui-sans-serif, system-ui, sans-serif;
+  --station: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, "Trebuchet MS", "Open Sans", ui-sans-serif, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: var(--chrome-text);
+  font-family: var(--ui);
+}
+
+/* ---- navigation chrome (not film UI) ---- */
+.views {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+  padding: .5rem .9rem;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--chrome-line);
+  font-size: .85rem;
+}
+.views .back { color: var(--accent); text-decoration: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin-left: auto; }
+button {
+  font: inherit;
+  font-size: .85rem;
+  color: var(--chrome-text);
+  background: #182026;
+  border: 1px solid #2c363d;
+  border-radius: 4px;
+  padding: .4rem .7rem;
+  cursor: pointer;
+}
+button:hover { color: #fff; }
+.tab[aria-selected="true"], button[aria-pressed="true"] { color: #fff; border-color: #3f8f5c; background: #12291c; }
+.main { border-color: #4a5a50; color: #dfeee4; }
+kbd { font: inherit; font-size: .75rem; color: var(--mint); margin-right: .15rem; }
+:is(button, a):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+
+/* ---- the eyes: 1920 x 1032, as in the film copy ---- */
+.stage { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; container-type: size; }
+.frame { width: min(100cqw, 100cqh * 1920 / 1032); aspect-ratio: 1920 / 1032; }
+#glass { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.view-boot #glass { cursor: pointer; }
+
+/* ---- S3 cabinet, ID 0:30 ---- */
+.cabinet {
+  width: min(96cqw, 96cqh * 1.24);
+  padding: 1.2% 4.2% 5%;
+  background: linear-gradient(#2b2823, #171512 12%, #0f0e0c);
+  border-radius: 1.2% / 1.6%;
+  box-shadow: inset 0 2px 0 #4a463e, 0 0 60px #000;
+}
+.lamps { display: flex; gap: 3px; height: 14px; align-items: center; padding-left: 1%; }
+.lamps i { width: 6px; height: 4px; border-radius: 2px; background: #b3473a; }
+.lamps i + i { background: #58a35c; }
+.lamps i + i + i { background: #4f8fae; }
+.bezel { padding: 2.2%; background: #050506; border-radius: 3%; box-shadow: inset 0 0 26px #000, 0 2px 0 #38342d; }
+#tube {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  font-family: var(--station);
+  font-weight: 700;
+  border-radius: 1.6% 1.6% 2.4% 2.4% / 1.2% 1.2% 4% 4%;
+  background: #8584a4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-act] { cursor: pointer; outline: none; }
+.focus-ring { fill: none; stroke: transparent; stroke-width: 7; pointer-events: none; }
+[data-act]:focus-visible .focus-ring { stroke: #ffe08a; }
+
+/* ---- controls ---- */
+.panel { padding: .55rem .9rem .7rem; background: var(--chrome); border-top: 1px solid var(--chrome-line); }
+.panel p { margin: 0; }
+.caption { min-height: 1.5em; color: #dfe9e2; line-height: 1.45; }
+.bar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+.hint { font-size: .8rem; color: #8797a0; min-height: 1.3em; }
+
+/* bare: only the screen, for the captures in compare/ */
+.bare .views, .bare .panel { display: none; }
+
+@media (max-width: 700px) {
+  body { height: auto; min-height: 100%; }
+  .views { padding: .4rem .6rem; }
+  .views .sys { font-size: .75rem; }
+  .tabs { margin-left: 0; }
+  .tab { padding: .45rem .55rem; font-size: .78rem; }
+  .stage { flex: 0 0 auto; container-type: inline-size; }
+  .frame { width: 100%; aspect-ratio: 1080 / 1180; }
+  .cabinet { width: 100%; padding: 1% 2% 3%; border-radius: 0; }
+  .panel { padding: .5rem .6rem .8rem; }
+  .bar button { flex: 1 1 calc(50% - .4rem); min-height: 2.5rem; }
+}
