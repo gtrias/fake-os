@@ -22,6 +22,7 @@ static HTML/CSS/JS, served as-is.
 | ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
 | GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
 | CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
+| GREGAL | Tribute to Iron Man (2008), the helmet HUD and the workshop | `iron-man-jarvis/` — available |
 
 ## Archive / encyclopedia
 

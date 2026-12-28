@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GREGAL — tribute to Iron Man (2008) · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="views" aria-label="GREGAL screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">GREGAL — tribute to Iron Man (2008)</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-flight" class="tab" role="tab" aria-controls="pov" aria-selected="true">F1 · Flight</button>
+      <button type="button" id="tab-field" class="tab" role="tab" aria-controls="pov" aria-selected="false">F2 · Field</button>
+      <button type="button" id="tab-table" class="tab" role="tab" aria-controls="pov" aria-selected="false">F3 · Table</button>
+      <button type="button" id="tab-board" class="tab" role="tab" aria-controls="pov" aria-selected="false">F4 · Board</button>
+    </span>
+  </nav>
+
+  <main>
+    <!-- The picture: 1920 x 800, as in the clips without their black bars.
+         On narrow screens it is wider than the window and pans sideways. -->
+    <div class="pov" id="pov" role="tabpanel" aria-labelledby="tab-flight" tabindex="-1">
+      <svg id="stage" viewBox="0 0 1920 800" role="group" aria-label="Flight, harbour"></svg>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT film UI. The same actions as the keys. -->
+    <div class="deck">
+      <div class="keys" id="shots" role="group" aria-label="Shots"></div>
+      <div class="keys" id="deck" role="group" aria-label="Actions"></div>
+      <button type="button" id="freeze" aria-pressed="false">Freeze (P)</button>
+      <p class="status" id="status" role="status"></p>
+      <p class="hint" id="hint"></p>
+    </div>
+  </main>
+
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
