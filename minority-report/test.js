@@ -1,9 +1,9 @@
 "use strict";
-/* Prova DOM stub de minority-report/app.js — cobreix la interacció
-   declarada: navegació per pestanyes F1-F3 i clics (chrome), deriva dels
-   fragments a profunditats diferents, gestos del vidre (mà oberta atura,
-   agafar i arrossegar, escombrada que aparta, roda que amplia i gir de
-   canell que gira) i el panell de dades. */
+/* DOM stub test for minority-report/app.js — covers the declared
+   interaction: F1-F3 tab and click navigation (chrome), drift of the
+   fragments at different depths, glass gestures (open hand stops,
+   grab and drag, sweep pushes away, wheel zooms and wrist turn
+   rotates) and the data panel. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -80,7 +80,7 @@ const documentStub = {
     if (ids.has(id)) return ids.get(id);
     const hit = allEls.find((e) => e.attrs.id === id);
     if (hit) ids.set(id, hit);
-    return byId(id); /* esquelet de l'HTML real: per defecte, element d'esquelet */
+    return byId(id); /* skeleton of the real HTML: by default, skeleton element */
   },
   createElement: (tag) => { const e = new El(tag); allEls.push(e); return e; },
   createTextNode: (data) => ({ nodeType: 3, data: String(data), parentNode: null }),
@@ -91,7 +91,7 @@ windowStub.addEventListener = (type, fn) => {
   (windowStub.listeners[type] ??= []).push(fn);
 };
 windowStub.matchMedia = () => ({ matches: false, addEventListener() {} });
-windowStub.requestAnimationFrame = () => 0; /* el bucle no corre: VIDRE.step el mou */
+windowStub.requestAnimationFrame = () => 0; /* the loop does not run: VIDRE.step moves it */
 windowStub.cancelAnimationFrame = () => {};
 
 globalThis.document = documentStub;
@@ -107,7 +107,7 @@ function press(key) {
 const glass = byId("glass-v2");
 const ptr = (type, id, x, y) => glass.dispatch(type, { pointerId: id, clientX: x, clientY: y });
 
-/* ---- estat inicial i v1 (pantalla de visió) ---- */
+/* ---- initial state and v1 (vision screen) ---- */
 assert.strictEqual(VIDRE.state.view, "v1");
 assert.strictEqual(documentStub.body.className, "view-v1");
 assert.strictEqual(byId("view-v1").hidden, false);
@@ -115,36 +115,36 @@ assert.strictEqual(byId("view-v2").hidden, true);
 assert.strictEqual(byId("view-v3").hidden, true);
 
 const zSet = new Set(VIDRE.frags("v1").map((f) => f.z));
-assert.deepStrictEqual([...zSet].sort(), [0, 1, 2], "fragments a tres profunditats (A-)");
+assert.deepStrictEqual([...zSet].sort(), [0, 1, 2], "fragments at three depths (A-)");
 assert.strictEqual(VIDRE.frags("v1").length, 6);
-assert.ok(VIDRE.strip("v1").includes("VISIÓ 12-B"), "franja de xifres a la vora de dalt (A-)");
-assert.ok(VIDRE.strip("v1").includes("18:47:22"), "rellotge de la visió (I, provisional)");
+assert.ok(VIDRE.strip("v1").includes("VISION 12-B"), "digit strip at the top edge (A-)");
+assert.ok(VIDRE.strip("v1").includes("18:47:22"), "vision clock (I, provisional)");
 
-/* ---- deriva: els fragments suren ---- */
+/* ---- drift: the fragments float ---- */
 const x0 = VIDRE.frag("v1", "f-street").x;
 VIDRE.step(1000);
-assert.notStrictEqual(VIDRE.frag("v1", "f-street").x, x0, "els fragments es mouen (A-)");
+assert.notStrictEqual(VIDRE.frag("v1", "f-street").x, x0, "the fragments move (A-)");
 
-/* ---- v2 (gestos): es construeixen els fragments ---- */
+/* ---- v2 (gestures): the fragments are built ---- */
 press("F2");
 assert.strictEqual(VIDRE.state.view, "v2");
 assert.strictEqual(documentStub.body.className, "view-v2");
 assert.strictEqual(byId("view-v2").hidden, false);
 assert.strictEqual(VIDRE.frags("v2").length, 6);
 
-/* ---- mà oberta (clic): atura i reprèn ---- */
+/* ---- open hand (click): stops and resumes ---- */
 ptr("pointerdown", 1, 640, 480);
 ptr("pointerup", 1, 640, 480);
-assert.strictEqual(VIDRE.state.paused, true, "clic = mà oberta atura (A-)");
-assert.ok(VIDRE.strip("v2").includes("ATURAT"), "estat a la franja");
+assert.strictEqual(VIDRE.state.paused, true, "click = open hand stops (A-)");
+assert.ok(VIDRE.strip("v2").includes("PAUSED"), "status in the strip");
 const xp = VIDRE.frag("v2", "f-street").x;
 VIDRE.step(400);
-assert.strictEqual(VIDRE.frag("v2", "f-street").x, xp, "aturat: no deriva");
+assert.strictEqual(VIDRE.frag("v2", "f-street").x, xp, "paused: no drift");
 ptr("pointerdown", 1, 640, 480);
 ptr("pointerup", 1, 640, 480);
 assert.strictEqual(VIDRE.state.paused, false);
 
-/* ---- agafar i arrossegar: mou el fragment ---- */
+/* ---- grab and drag: moves the fragment ---- */
 let fr = VIDRE.frag("v2", "f-street");
 let cx = (fr.x + fr.w / 2) * 1280;
 let cy = (fr.y + fr.h / 2) * 960;
@@ -153,15 +153,15 @@ for (let i = 1; i <= 4; i++) ptr("pointermove", 1, cx + i * 30, cy + i * 15);
 ptr("pointermove", 1, cx + 122, cy + 61);
 ptr("pointerup", 1, cx + 122, cy + 61);
 fr = VIDRE.frag("v2", "f-street");
-assert.strictEqual(fr.state, "drift", "llestura solta: torna a la deriva");
-assert.ok(fr.x > 0.24, "arrossegar mou el fragment (A-): " + fr.x);
+assert.strictEqual(fr.state, "drift", "released: back to drift");
+assert.ok(fr.x > 0.24, "drag moves the fragment (A-): " + fr.x);
 
-/* ---- roda: ampliar ---- */
+/* ---- wheel: zoom ---- */
 const s0 = VIDRE.frag("v2", "f-street").scale;
 glass.dispatch("wheel", { clientX: cx + 122, clientY: cy + 61, deltaY: -240, preventDefault() {} });
-assert.ok(VIDRE.frag("v2", "f-street").scale > s0, "roda = ampliar (A-)");
+assert.ok(VIDRE.frag("v2", "f-street").scale > s0, "wheel = zoom (A-)");
 
-/* ---- gir de canell amb dos dits: girar ---- */
+/* ---- wrist turn with two fingers: rotate ---- */
 fr = VIDRE.frag("v2", "f-figure");
 cx = (fr.x + fr.w / 2) * 1280;
 cy = (fr.y + fr.h / 2) * 960;
@@ -171,32 +171,32 @@ ptr("pointermove", 2, cx + 160, cy + 140);
 ptr("pointerup", 2, cx + 160, cy + 140);
 ptr("pointerup", 1, cx, cy);
 fr = VIDRE.frag("v2", "f-figure");
-assert.ok(fr.rot > 40, "gir de canell = girar (A-): " + fr.rot);
-assert.ok(fr.scale > 1.1, "pinça = ampliar (A-): " + fr.scale);
+assert.ok(fr.rot > 40, "wrist turn = rotate (A-): " + fr.rot);
+assert.ok(fr.scale > 1.1, "pinch = zoom (A-): " + fr.scale);
 
-/* ---- escombrada ràpida: apartar el fragment ---- */
+/* ---- fast sweep: push the fragment away ---- */
 fr = VIDRE.frag("v2", "f-list");
 cx = (fr.x + fr.w / 2) * 1280;
 cy = (fr.y + fr.h / 2) * 960;
 ptr("pointerdown", 1, cx, cy);
 ptr("pointermove", 1, cx + 300, cy);
 ptr("pointerup", 1, cx + 300, cy);
-assert.strictEqual(VIDRE.frag("v2", "f-list").state, "flung", "escombrada = apartar (A-)");
+assert.strictEqual(VIDRE.frag("v2", "f-list").state, "flung", "sweep = push away (A-)");
 VIDRE.step(1200);
-assert.strictEqual(VIDRE.frag("v2", "f-list"), null, "el fragment apartat surt de la pantalla");
+assert.strictEqual(VIDRE.frag("v2", "f-list"), null, "the pushed-away fragment leaves the screen");
 assert.strictEqual(VIDRE.frags("v2").length, 5);
 
-/* ---- v3 (panell de dades) ---- */
+/* ---- v3 (data panel) ---- */
 press("F3");
 assert.strictEqual(VIDRE.state.view, "v3");
 assert.strictEqual(byId("view-v3").hidden, false);
 const panel = VIDRE.panel();
-assert.strictEqual(panel.rows, 10, "llista de cerca completa (A-)");
-assert.strictEqual(panel.cards, 4, "fitxes de persones (A-)");
-assert.strictEqual(panel.ticks, 7, "regle de coordenades a sota (A-)");
-assert.strictEqual(panel.rooms, 4, "plànol de casa (A-)");
+assert.strictEqual(panel.rows, 10, "full search list (A-)");
+assert.strictEqual(panel.cards, 4, "people cards (A-)");
+assert.strictEqual(panel.ticks, 7, "coordinate rule below (A-)");
+assert.strictEqual(panel.rooms, 4, "house plan (A-)");
 
-/* ---- pestanyes per clic (chrome) ---- */
+/* ---- tabs by click (chrome) ---- */
 byId("tab-v1").dispatch("click", {});
 assert.strictEqual(VIDRE.state.view, "v1");
 assert.strictEqual(byId("tab-v1").getAttribute("aria-selected"), "true");
@@ -205,4 +205,4 @@ press("F2");
 assert.strictEqual(VIDRE.state.view, "v2");
 VIDRE.halt();
 
-console.log("minority-report/test.js: totes les asserts passen");
+console.log("minority-report/test.js: all assertions passed");

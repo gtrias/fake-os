@@ -1,9 +1,9 @@
 "use strict";
-/* DOM-stub test for tron/app.js — cobreix la interacció declarada:
-   navegació de pestanyes i F1-F4, teclat als terminals S2 (eshell:
-   ls/ps|grep/whoami/uname/kill) i S4 (whoami/uname/login/ps/kill/
-   history/laserd), compte enrere mm:ss:cc i barra de S3. Mateix patró
-   de stubs que alien/test.js: sense dependències. */
+/* DOM-stub test for tron/app.js — covers the declared interaction:
+   tab and F1-F4 navigation, keyboard at the S2 (eshell:
+   ls/ps|grep/whoami/uname/kill) and S4 (whoami/uname/login/ps/kill/
+   history/laserd) terminals, mm:ss:cc countdown and S3 bar. Same pattern
+   as alien/test.js: no dependencies. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -104,7 +104,7 @@ function logText(id) {
   return byId(id).children.map((c) => c.textContent).join("\n");
 }
 
-/* ---- arrencada: S1 ---- */
+/* ---- boot: S1 ---- */
 assert.strictEqual(TRON.view, "s1");
 assert.strictEqual(documentStub.body.className, "view-s1");
 assert.strictEqual(byId("s1Indicators").children.length, TRON.INDICATORS.length,
@@ -115,13 +115,13 @@ assert.strictEqual(TRON.countdown, "03:59:99", "centiseconds tick down");
 TRON.setCountdown(5);
 tick(6);
 assert.strictEqual(TRON.countdown, "00:00:00", "clamped at zero");
-/* el teclat no fa res a S1 (la sala és pantalla, no terminal) */
-type("HOLA");
+/* the keyboard does nothing on S1 (the room is a screen, not a terminal) */
+type("HELLO");
 enter();
 assert.strictEqual(TRON.view, "s1");
 assert.strictEqual(byId("s2Log").children.length, 0, "S2 log untouched from S1");
 
-/* ---- navegació F2: taula de llum ---- */
+/* ---- F2 navigation: light table ---- */
 press("F2");
 assert.strictEqual(TRON.view, "s2");
 assert.strictEqual(documentStub.body.className, "view-s2");
@@ -129,14 +129,14 @@ assert.strictEqual(byId("s2Thumbs").children.length, 12, "thumbnail grid");
 assert.strictEqual(byId("s2Keyboard").children.length, 4, "four keyboard rows");
 const keyCount = byId("s2Keyboard").children.reduce((n, r) => n + r.children.length, 0);
 assert.strictEqual(keyCount, 47, "QWERTY outlined keys");
-/* sessió pre-ompluda (A-): dispositius, prompt amb camí i #, ps|grep */
+/* pre-filled session (A-): devices, prompt with path and #, ps|grep */
 const seed = logText("s2Log");
 assert.match(seed, /\/home\/quinn # ls \/dev/);
 assert.match(seed, /\/dev\/pts\/0/);
 assert.match(seed, /ps -ef \| grep OS12/);
 assert.match(seed, /os12d --stack=light-table/);
 
-/* teclat actiu a S2 */
+/* keyboard active on S2 */
 TRON.run2("clear");
 assert.strictEqual(byId("s2Log").children.length, 0, "clear empties the eshell log");
 type("whoami"); enter();
@@ -154,20 +154,20 @@ assert.strictEqual(byId("s2Log").children.at(-1).textContent, "kill: no such pro
 type("kill 4211"); enter();
 assert.strictEqual(byId("s2Log").children.at(-1).textContent, "killed 4211");
 type("bogus"); enter();
-assert.match(byId("s2Log").children.at(-1).textContent, /comanda desconeguda/);
+assert.match(byId("s2Log").children.at(-1).textContent, /unknown command/);
 
-/* ---- F3: tauleta i mòbil ---- */
+/* ---- F3: tablet and phone ---- */
 press("F3");
 assert.strictEqual(TRON.view, "s3");
 assert.strictEqual(byId("s3Bar").style.width, "0%", "upload bar starts empty");
 tick(5);
 assert.strictEqual(byId("s3Bar").style.width, "10%", "upload bar progresses");
 assert.match(byId("s3Remain").textContent, /^00:\d{2}:\d{2}$/, "time remaining");
-/* teclat mort fora dels terminals */
+/* keyboard dead outside the terminals */
 type("IGNORED"); enter();
 assert.strictEqual(TRON.view, "s3");
 
-/* ---- F4: oficina amagada (provisional, font C) ---- */
+/* ---- F4: hidden office (provisional, source C) ---- */
 press("F4");
 assert.strictEqual(TRON.view, "s4");
 assert.strictEqual(documentStub.body.className, "view-s4");
@@ -196,11 +196,11 @@ type("kill 4390"); enter();
 assert.strictEqual(byId("s4Log").children.at(-1).textContent, "killed 4390");
 type("kill 12345"); enter();
 assert.strictEqual(byId("s4Log").children.at(-1).textContent, "kill: no such process");
-/* panells laterals top/iostat monoespaiats (C) */
+/* monospace top/iostat side panels (C) */
 assert.match(byId("s4Top").textContent, /CPU .* MEM/);
 assert.match(byId("s4Iostat").textContent, /device\s+await\s+util/);
 
-/* ---- pestanyes de tornada ---- */
+/* ---- back tabs ---- */
 byId("tab-s1").dispatch("click", {});
 assert.strictEqual(TRON.view, "s1");
 byId("tab-s4").dispatch("click", {});
@@ -208,7 +208,7 @@ assert.strictEqual(TRON.view, "s4");
 press("F1");
 assert.strictEqual(TRON.view, "s1");
 
-/* el ratolí no respon: només les quatre pestanyes escolten clicks */
+/* the mouse does not respond: only the four tabs listen to clicks */
 const clickListeners = (appSrc.match(/addEventListener\("click"/g) || []).length;
 assert.strictEqual(clickListeners, 4, "only the four tabs listen to clicks");
 

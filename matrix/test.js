@@ -1,11 +1,11 @@
 "use strict";
-/* Prova DOM stub de matrix/app.js — cobreix la interacció declarada:
-   pestanyes F1-F4 i clics (chrome), pluja de codi amb velocitats i
-   caràcters que canvien (S1), obertura pluja→títol (S1), terminal
-   verd que s'escriu sol i no respon a tecles (S2), consola de la nau
-   amb monitors (S3) i ordres unix de S4 (nmap, rootreset, ssh,
-   nodectl, y/n, esquema). Mateix patró de stubs que hackers/test.js,
-   amb rellotge virtual i ctx de canvas simulat. */
+/* DOM stub test for matrix/app.js — covers the declared interaction:
+   F1-F4 tabs and clicks (chrome), code rain with speeds and
+   changing characters (S1), opening rain→title (S1), green terminal
+   that writes alone and does not respond to keys (S2), ship console
+   with monitors (S3) and S4 unix commands (nmap, rootreset, ssh,
+   nodectl, y/n, schema). Same stub pattern as hackers/test.js,
+   with virtual clock and simulated canvas ctx. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -97,7 +97,7 @@ windowStub.addEventListener = (type, fn) => {
 };
 windowStub.matchMedia = () => ({ matches: false, addEventListener() {} });
 
-/* rellotge virtual: captura setTimeout/setInterval i els executa en ordre */
+/* virtual clock: captures setTimeout/setInterval and runs them in order */
 let timers = [];
 let seq = 1;
 let now = 0;
@@ -141,37 +141,37 @@ function press(key) {
     fn({ key, preventDefault() {} }));
 }
 
-/* ---- arrencada: S1 actiu, pluja construïda ---- */
+/* ---- boot: S1 active, rain built ---- */
 assert.strictEqual(MX.state.view, "s1");
 assert.strictEqual(byId("view-s1").hidden, false);
 assert.strictEqual(byId("view-s2").hidden, true);
 assert.strictEqual(byId("view-s3").hidden, true);
 assert.strictEqual(byId("view-s4").hidden, true);
 assert.strictEqual(documentStub.body.className, "view-s1");
-assert.ok(MX.rainCols() > 40, "columnes de pluja: " + MX.rainCols());
-assert.strictEqual(MX.phase(), "rain", "obertura: fase pluja");
+assert.ok(MX.rainCols() > 40, "rain columns: " + MX.rainCols());
+assert.strictEqual(MX.phase(), "rain", "opening: rain phase");
 
-/* ---- la pluja cau i els caràcters canvien ---- */
-const col = byId("rain"); // no: les columnes viuen a s1.rain
+/* ---- the rain falls and the characters change ---- */
+const col = byId("rain"); // no: the columns live in s1.rain
 advance(1000);
 assert.strictEqual(MX.phase(), "rain");
-advance(5000); // 5.5s des de l'inici → fase fade
+advance(5000); // 5.5s from start → fade phase
 assert.strictEqual(MX.phase(), "fade");
-advance(1600); // > 7s → títol
+advance(1600); // > 7s → title
 assert.strictEqual(MX.phase(), "title");
 MX.replay();
-assert.strictEqual(MX.phase(), "rain", "replay torna a la pluja");
+assert.strictEqual(MX.phase(), "rain", "replay returns to the rain");
 MX.jumpTitle();
 assert.strictEqual(MX.phase(), "title");
 
-/* ---- pestanyes: F1-F4 i clics (chrome) ---- */
+/* ---- tabs: F1-F4 and clicks (chrome) ---- */
 press("F2");
 assert.strictEqual(MX.state.view, "s2");
 assert.strictEqual(byId("tab-s2").getAttribute("aria-selected"), "true");
 press("F3");
 assert.strictEqual(MX.state.view, "s3");
-assert.strictEqual(byId("cabin").childCount, 15, "15 monitors de tub");
-assert.strictEqual(byId("keyboard").childCount, 4, "teclat decorat, 4 files");
+assert.strictEqual(byId("cabin").childCount, 15, "15 tube monitors");
+assert.strictEqual(byId("keyboard").childCount, 4, "decor keyboard, 4 rows");
 press("F4");
 assert.strictEqual(MX.state.view, "s4");
 byId("tab-s1").dispatch("click", {});
@@ -179,40 +179,40 @@ assert.strictEqual(MX.state.view, "s1");
 byId("btn-replay").dispatch("click", {});
 assert.strictEqual(MX.state.view, "s1");
 
-/* ---- S2: escriu sola, lletra a lletra; no respon a tecles ---- */
+/* ---- S2: writes alone, letter by letter; does not respond to keys ---- */
 press("F2");
 const before = MX.s2();
 press("x");
 press("Enter");
-assert.deepStrictEqual(MX.s2(), before, "les tecles de l'usuari no canvien res (A-)");
+assert.deepStrictEqual(MX.s2(), before, "the user keys change nothing (A-)");
 advance(200);
 const mid = MX.s2();
-assert.ok(mid.chars > before.chars, "el text avança tot sol");
+assert.ok(mid.chars > before.chars, "the text advances on its own");
 const full = byId("s2text").textContent;
-advance(2000); // missatge complet + pausa → següent o esborrat
+advance(2000); // full message + pause → next or cleared
 const after = MX.s2();
 assert.ok(after.idx > before.idx || byId("s2text").textContent === "",
-  "la pantalla s'esborra entre missatges");
+  "the screen is cleared between messages");
 assert.ok(full.length > 0);
 
-/* ---- S4: ordres unix reals amb noms del tribut ---- */
+/* ---- S4: real unix commands with tribute names ---- */
 press("F4");
 const out = byId("s4out");
-assert.ok(out.textContent.includes("NODE07 · SESSION UPLINK 7"), "capçalera de sessió");
+assert.ok(out.textContent.includes("NODE07 · SESSION UPLINK 7"), "session header");
 MX.submit("rm -rf /");
-assert.ok(out.textContent.includes("command not found"), "ordres desconegudes: not found");
+assert.ok(out.textContent.includes("command not found"), "unknown commands: not found");
 MX.submit("nmap -sT 10.7.0.0/24");
 assert.strictEqual(MX.stage(), 1);
-assert.ok(out.textContent.includes("22/tcp    open   ssh"), "port SSH obert (A-)");
-assert.ok(out.textContent.includes("nmap 2.54BETA25"), "versió nmap real (B)");
+assert.ok(out.textContent.includes("22/tcp    open   ssh"), "open SSH port (A-)");
+assert.ok(out.textContent.includes("nmap 2.54BETA25"), "real nmap version (B)");
 MX.submit("rootreset -h 10.7.0.4");
 assert.strictEqual(MX.stage(), 2);
 assert.ok(out.textContent.includes("root password reset: accepted"));
 MX.submit("ssh root@10.7.0.4");
-assert.strictEqual(byId("s4pass").hidden, false, "finestra petita de contrasenya (A-)");
+assert.strictEqual(byId("s4pass").hidden, false, "small password window (A-)");
 MX.press("a");
 MX.press("b");
-assert.strictEqual(byId("s4dots").textContent, "**", "la contrasenya es mostra amb punts");
+assert.strictEqual(byId("s4dots").textContent, "**", "the password is shown with dots");
 MX.press("Enter");
 assert.strictEqual(byId("s4grant").hidden, false, "«access granted» (A-)");
 assert.ok(out.textContent.includes("access granted"));
@@ -220,18 +220,18 @@ advance(1300);
 assert.strictEqual(MX.stage(), 3);
 assert.strictEqual(byId("s4prompt").textContent, "root@node07:~# ");
 MX.submit("nodectl --grid t3 --range 21-40");
-assert.strictEqual(byId("s4warn").hidden, false, "avís abans d'apagar (A-)");
+assert.strictEqual(byId("s4warn").hidden, false, "warning before shutting down (A-)");
 MX.press("n");
-assert.ok(out.textContent.includes("shutdown abortat"));
+assert.ok(out.textContent.includes("shutdown aborted"));
 MX.submit("nodectl --grid t3 --range 21-40");
 MX.press("y");
 assert.strictEqual(MX.stage(), 4);
-assert.ok(out.textContent.includes("node 21 … offline"), "llista de nodes offline (A-)");
-assert.strictEqual(byId("s4schema").hidden, false, "esquema de xarxa (A-)");
-assert.ok(byId("s4schema").childCount >= 15, "bus + nodes + etiqueta");
+assert.ok(out.textContent.includes("node 21 … offline"), "list of offline nodes (A-)");
+assert.strictEqual(byId("s4schema").hidden, false, "network schema (A-)");
+assert.ok(byId("s4schema").childCount >= 15, "bus + nodes + label");
 press("Escape");
-assert.strictEqual(byId("s4schema").hidden, true, "qualsevol tecla tanca l'esquema");
+assert.strictEqual(byId("s4schema").hidden, true, "any key closes the schema");
 MX.submit("nodectl --status");
-assert.ok(out.textContent.includes("command not found"), "sessió acabada: not found");
+assert.ok(out.textContent.includes("command not found"), "session over: not found");
 
-console.log("matrix/test.js: totes les asserts passen");
+console.log("matrix/test.js: all assertions passed");

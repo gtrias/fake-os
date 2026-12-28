@@ -1,60 +1,60 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MATRIX — The Matrix (1999) · fake-os</title>
-<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
-     (I) monoespaiada de tipus terminal per al text i glifs dibuixats
-     a mà per a la pluja (app.js), marcats provisionals. Els textos de
-     pantalla són propis del tribut: no es copien les frases conegudes
-     de la pel·lícula. L'estructura del nmap de S4 la descriu el
-     dossier (A-/B, Reloaded 2003), no la transcriu. -->
+<!-- Typography: the dossier (Gap) does not identify any production font.
+     (I) terminal-style monospace for the text and hand-drawn
+     glyphs for the rain (app.js), marked provisional. The on-screen texts
+     are the tribute's own: the film's known phrases are not copied. The
+     structure of the S4 nmap is described by the dossier
+     (A-/B, Reloaded 2003), not transcribed. -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-s1">
-  <!-- Navegació: chrome de fake-os, NO és UI de la pel·lícula. Les
-       pestanyes (F1-F4) i el botó d'obertura són chrome; dins de cada
-       vista només respon el teclat (ordres a S4). El ratolí és
-       decoratiu: a la pel·lícula no es veu cap cursor (A-). -->
-  <nav class="views" aria-label="Vistes del Matrix">
-    <a class="back" href="../">← col·lecció</a>
+  <!-- Navigation: fake-os chrome, NOT film UI. The
+       tabs (F1-F4) and the opening button are chrome; inside each
+       view only the keyboard responds (commands on S4). The mouse is
+       decorative: in the film no cursor is seen (A-). -->
+  <nav class="views" aria-label="Matrix views">
+    <a class="back" href="../">← collection</a>
     <span class="sys">MATRIX — The Matrix (1999) · Reloaded (2003)</span>
-    <span class="tabs" role="tablist" aria-label="Vistes">
-      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 pluja <kbd>F1</kbd></button>
+    <span class="tabs" role="tablist" aria-label="Views">
+      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 rain <kbd>F1</kbd></button>
       <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 terminal <kbd>F2</kbd></button>
-      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 nau <kbd>F3</kbd></button>
+      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 ship <kbd>F3</kbd></button>
       <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 nmap <kbd>F4</kbd></button>
     </span>
-    <button type="button" id="btn-replay">obertura</button>
+    <button type="button" id="btn-replay">opening</button>
   </nav>
 
   <main class="stage">
-    <!-- ============ S1. Pluja de codi ============ -->
-    <section class="view" id="view-s1" aria-label="S1 — pluja de codi">
+    <!-- ============ S1. Code rain ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — code rain">
       <canvas id="rain" aria-hidden="true"></canvas>
-      <p class="note" data-decorative>(I) glifs dibuixats a mà per al tribut; l'obertura deixa el títol</p>
+      <p class="note" data-decorative>(I) hand-drawn glyphs for the tribute; the opening leaves the title</p>
     </section>
 
-    <!-- ============ S2. Terminal de text verd ============ -->
-    <section class="view" id="view-s2" aria-label="S2 — terminal verd" hidden>
+    <!-- ============ S2. Green text terminal ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — green terminal" hidden>
       <div class="crt" id="s2crt">
         <div class="s2head" id="s2head"></div>
         <div class="s2line"><span id="s2text"></span><span class="blockcursor" aria-hidden="true"></span></div>
       </div>
       <div class="closeup" id="s2close" hidden aria-hidden="true"><span id="s2closeText"></span></div>
-      <p class="note" data-decorative>la màquina escriu sola; les tecles no responen (A-)</p>
+      <p class="note" data-decorative>the machine writes alone; the keys do not respond (A-)</p>
     </section>
 
-    <!-- ============ S3. Consoles de la nau ============ -->
-    <section class="view" id="view-s3" aria-label="S3 — consola de la nau" hidden>
+    <!-- ============ S3. Ship consoles ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — ship console" hidden>
       <div class="cabin" id="cabin" aria-hidden="true"></div>
       <div class="keyboard" id="keyboard" data-decorative aria-hidden="true"></div>
-      <p class="note" data-decorative>l'operador llegeix la pluja; cap traducció a pantalla (I)</p>
+      <p class="note" data-decorative>the operator reads the rain; no on-screen translation (I)</p>
     </section>
 
-    <!-- ============ S4. nmap de la Trinity (Reloaded, 2003) ============ -->
-    <section class="view" id="view-s4" aria-label="S4 — nmap de Trinity (Reloaded)" hidden>
+    <!-- ============ S4. Trinity's nmap (Reloaded, 2003) ============ -->
+    <section class="view" id="view-s4" aria-label="S4 — Trinity's nmap (Reloaded)" hidden>
       <div class="s4win" id="s4win">
         <div class="winbar"><span class="wintitle">NODE07 · UPLINK 7</span><span class="sq"></span><span class="sq"></span></div>
         <div class="s4body">
@@ -72,7 +72,7 @@
       </div>
       <div class="grant" id="s4grant" hidden><div class="grant-inner">ACCESS GRANTED</div></div>
       <div class="schema" id="s4schema" hidden aria-hidden="true"></div>
-      <p class="note" data-decorative>ordres unix reals (nmap, ssh) amb noms propis del tribut; només teclat</p>
+      <p class="note" data-decorative>real unix commands (nmap, ssh) with the tribute's own names; keyboard only</p>
     </section>
   </main>
   <script src="app.js"></script>

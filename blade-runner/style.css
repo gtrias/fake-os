@@ -1,16 +1,16 @@
-/* ESPER — Blade Runner (1982), tribut per a fake-os.
-   Colors i tipografia: PROVISIONAL (dossier: la tipografia de les lectures
-   és un Buit; els colors surten d'aproximacions A-). Tot viu a :root. */
+/* ESPER — Blade Runner (1982), tribute for fake-os.
+   Colours and typography: PROVISIONAL (dossier: the typography of the readouts
+   is a Gap; the colours come from A- approximations). Everything lives in :root. */
 :root {
   --room: #060607;
   --housing: #0b0c0e;
   --housing-hi: #17181c;
   --housing-edge: #26282c;
   --monitor-glass: #000;
-  --crt-warm: #b0b080;            /* A-: marrons i groc de la foto en color */
-  --crt-cyan: #6fd8e0;            /* A-: monocrom cian en moviment (aprox.) */
-  --grid-blue: rgba(72, 112, 205, .5);   /* provisional: retícula blava fina */
-  --cross: rgba(255, 255, 255, .92);     /* A-: creu blanca */
+  --crt-warm: #b0b080;            /* A-: browns and yellow of the photo in colour */
+  --crt-cyan: #6fd8e0;            /* A-: monochrome cyan in motion (approx.) */
+  --grid-blue: rgba(72, 112, 205, .5);   /* provisional: thin blue grid */
+  --cross: rgba(255, 255, 255, .92);     /* A-: white cross */
   --readout: #a0b0c0;             /* A-: #a0a0a0–#a0b0c0 */
   --plate: #6a6d72;
   --lamp-on: #ffb454;
@@ -34,7 +34,7 @@ body {
 
 .stage { width: min(92vw, 760px); }
 
-/* ---- caixa negra gran, plena de detalls (A-) ---- */
+/* ---- big black box, full of details (A-) ---- */
 .housing {
   position: relative;
   background: linear-gradient(180deg, var(--housing-hi) 0%, var(--housing) 55%);
@@ -85,7 +85,7 @@ body {
 body.moving .lamp-run { background: var(--lamp-on); box-shadow: 0 0 8px var(--lamp-on); }
 body.printing .lamp-print { background: var(--lamp-on); box-shadow: 0 0 8px var(--lamp-on); }
 
-/* ---- monitor de tub petit, cantonades arrodonides, més ample que alt (A-) ---- */
+/* ---- small tube monitor, rounded corners, wider than tall (A-) ---- */
 .monitor {
   position: relative;
   z-index: 2;
@@ -103,7 +103,7 @@ body.printing .lamp-print { background: var(--lamp-on); box-shadow: 0 0 8px var(
   background: var(--monitor-glass);
 }
 
-/* ---- foto de vídeo: gra + línies d'escaneig; càlid en color, cian en moviment ---- */
+/* ---- video photo: grain + scanlines; warm in colour, cyan in motion ---- */
 .feed { position: absolute; inset: 0; }
 .feed img {
   width: 100%; height: 100%;
@@ -138,7 +138,7 @@ body.moving .feed img {
 .vignette {
   background: radial-gradient(85% 75% at 50% 48%, transparent 55%, rgba(0, 0, 0, .55) 100%);
 }
-/* retícula blava fina: quadres de ~1/12 de l'amplada (A-) */
+/* thin blue grid: squares of ~1/12 of the width (A-) */
 .grid {
   background-image:
     linear-gradient(var(--grid-blue) 1px, transparent 1px),
@@ -147,12 +147,12 @@ body.moving .feed img {
   opacity: .8;
 }
 
-/* ---- creu blanca que travessa tota la pantalla (A-) ---- */
+/* ---- white cross crossing the whole screen (A-) ---- */
 .cross-h, .cross-v { position: absolute; background: var(--cross); box-shadow: 0 0 6px rgba(255, 255, 255, .5); }
 .cross-h { left: 0; right: 0; top: 50%; height: 1px; transition: top .55s cubic-bezier(.3, .7, .4, 1); }
 .cross-v { top: 0; bottom: 0; left: 50%; width: 1px; transition: left .55s cubic-bezier(.3, .7, .4, 1); }
 
-/* ---- rectangles d'ampliació concèntrics (A-) ---- */
+/* ---- concentric zoom rectangles (A-) ---- */
 .zoom-rects {
   position: absolute; left: 50%; top: 50%;
   width: 100%; height: 100%;
@@ -177,7 +177,7 @@ body.moving .feed img {
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
 
-/* ---- lectures: tres camps, dues lletres + espai + quatre xifres (A-) ---- */
+/* ---- readouts: three fields, two letters + space + four digits (A-) ---- */
 .readouts {
   position: absolute; left: 0; right: 0; bottom: 5.5%;
   display: flex; justify-content: center; gap: 5%;
@@ -196,7 +196,7 @@ body.moving .feed img {
   .ro-label, .ro-digits { color: var(--readout); }
 }
 
-/* ---- ranura de sortida i foto instantània (A-) ---- */
+/* ---- output slot and instant photo (A-) ---- */
 .slot {
   position: absolute; z-index: 3;
   right: 5%; bottom: 14px;
@@ -237,7 +237,7 @@ body.moving .feed img {
   color: #5c584e; text-align: center;
 }
 
-/* ---- controls (chrome de fake-os: simulació de veu) ---- */
+/* ---- controls (fake-os chrome: voice simulation) ---- */
 .controls { margin: 0 0 20px; }
 .controls-title {
   margin: 0 0 10px;

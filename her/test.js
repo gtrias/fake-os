@@ -1,10 +1,10 @@
 "use strict";
-/* Prova DOM stub de her/app.js — cobreix la interacció declarada:
-   navegació per pestanyes F1-F3 i clics (chrome), respir del traç
-   (l'únic element animat), escala d'icones de la cantonada,
-   instal·lació per veu simulada (preguntes, respostes tallades,
-   tancament en cercle, esvaeix del rectangle) i xilo provisional
-   amb commutador. */
+/* DOM stub test for her/app.js — covers the declared interaction:
+   F1-F3 tab and click navigation (chrome), trace breath
+   (the only animated element), corner icon scale,
+   simulated voice setup (questions, cut-off answers,
+   circle closing, rectangle fade) and provisional chime
+   with toggle. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -82,9 +82,9 @@ windowStub.addEventListener = (type, fn) => {
   (windowStub.listeners[type] ??= []).push(fn);
 };
 windowStub.matchMedia = () => ({ matches: false, addEventListener() {} });
-windowStub.requestAnimationFrame = () => 0; /* el bucle no corre: HER.step el mou */
+windowStub.requestAnimationFrame = () => 0; /* the loop does not run: HER.step moves it */
 
-/* esquelet de l'HTML real: els subtitols viuen dins de screen-v3 */
+/* skeleton of the real HTML: the subtitles live inside screen-v3 */
 byId("screen-v3").appendChild(byId("cap-user"));
 byId("screen-v3").appendChild(byId("cap-voice"));
 
@@ -99,75 +99,75 @@ function press(key) {
   (windowStub.listeners.keydown || []).forEach((fn) => fn({ key }));
 }
 
-/* ---- estat inicial i v1 (instal·lació) ---- */
+/* ---- initial state and v1 (setup) ---- */
 assert.strictEqual(HER.state.view, "v1");
 assert.strictEqual(documentStub.body.className, "view-v1");
 assert.strictEqual(byId("view-v1").hidden, false);
 assert.strictEqual(byId("view-v2").hidden, true);
 assert.strictEqual(byId("view-v3").hidden, true);
-assert.strictEqual(byId("replay").hidden, true, "replay només a v3");
-assert.strictEqual(byId("screen-v1").textContent, "", "cap text a la pantalla (A-)");
-assert.strictEqual(HER.icons("v1"), 6, "escala completa a v1");
-assert.ok(HER.iconsEls("v1")[0].classList.contains("red"), "la primera icona és vermella (A-)");
+assert.strictEqual(byId("replay").hidden, true, "replay only on v3");
+assert.strictEqual(byId("screen-v1").textContent, "", "no text on screen (A-)");
+assert.strictEqual(HER.icons("v1"), 6, "full scale on v1");
+assert.ok(HER.iconsEls("v1")[0].classList.contains("red"), "the first icon is red (A-)");
 
-/* ---- respir del traç: un sol element que es mou ---- */
+/* ---- trace breath: a single element that moves ---- */
 const d0 = HER.traceD("v1");
 HER.step(300);
 const d1 = HER.traceD("v1");
-assert.notStrictEqual(d0, d1, "el traç es mou (respira)");
+assert.notStrictEqual(d0, d1, "the trace moves (breathes)");
 HER.step(1200);
 const a0 = HER.amp("v1");
 HER.step(1600);
-assert.notStrictEqual(a0, HER.amp("v1"), "l'amplitud respira");
-assert.ok(HER.traceD("v1").length > 100, "camí svg generat");
+assert.notStrictEqual(a0, HER.amp("v1"), "the amplitude breathes");
+assert.ok(HER.traceD("v1").length > 100, "svg path generated");
 
-/* ---- v2 (repòs): quasi buida, un sol element ---- */
+/* ---- v2 (rest): nearly empty, a single element ---- */
 press("F2");
 assert.strictEqual(HER.state.view, "v2");
-assert.strictEqual(byId("screen-v2").childCount, 1, "només el traç: sense panell ni escala");
+assert.strictEqual(byId("screen-v2").childCount, 1, "only the trace: no panel or scale");
 assert.strictEqual(byId("screen-v2").textContent, "");
 
-/* ---- v3 (veu): s'autoarrenca la seqüència ---- */
+/* ---- v3 (voice): the sequence auto-starts ---- */
 press("F3");
 assert.strictEqual(HER.state.view, "v3");
 assert.strictEqual(HER.state.seq, 0);
 assert.strictEqual(byId("replay").hidden, false);
-assert.strictEqual(HER.caption().voice, "Hola. Abans de començar, tres preguntes curtes.");
+assert.strictEqual(HER.caption().voice, "Hi. Before we start, three short questions.");
 assert.strictEqual(HER.icons("v3"), 2);
 
-/* ---- preguntes i respostes tallades ---- */
+/* ---- questions and cut-off answers ---- */
 HER.jump(1);
-assert.strictEqual(HER.caption().voice, "Com d'extrovertit ets?");
+assert.strictEqual(HER.caption().voice, "How extroverted are you?");
 HER.jump(2);
 const cut2 = HER.caption().user;
 const full2 = HER.script()[2].user;
-assert.ok(full2.startsWith(cut2), "la resposta es mostra tallada");
-assert.ok(cut2.length < full2.length, "tallada abans d'acabar (A-)");
+assert.ok(full2.startsWith(cut2), "the answer is shown cut");
+assert.ok(cut2.length < full2.length, "cut before ending (A-)");
 HER.jump(3);
-assert.strictEqual(HER.caption().voice, "Un moment, si us plau.", "demana que s'esperi");
-assert.strictEqual(HER.caption().user, cut2, "la línia tallada queda a la pantalla");
+assert.strictEqual(HER.caption().voice, "One moment, please.", "asks to wait");
+assert.strictEqual(HER.caption().user, cut2, "the cut line stays on screen");
 HER.jump(4);
-assert.strictEqual(HER.icons("v3"), 3, "les icones pugen una a una");
+assert.strictEqual(HER.icons("v3"), 3, "the icons rise one by one");
 HER.jump(7);
 assert.strictEqual(HER.icons("v3"), 4);
 HER.jump(10);
-assert.strictEqual(HER.state.morph, 1, "el traç es tanca en cercle");
+assert.strictEqual(HER.state.morph, 1, "the trace closes in a circle");
 assert.strictEqual(HER.icons("v3"), 5);
 HER.jump(11);
 assert.strictEqual(HER.state.faded, true);
-assert.ok(HER.panel().classList.contains("faded"), "el rectangle s'esvaeix");
-assert.ok(HER.traceEl("v3").classList.contains("faded"), "el traç s'esvaeix amb el rectangle");
-assert.ok(HER.beepAttempts >= 1, "xilo al final de la càrrega (provisional)");
+assert.ok(HER.panel().classList.contains("faded"), "the rectangle fades");
+assert.ok(HER.traceEl("v3").classList.contains("faded"), "the trace fades with the rectangle");
+assert.ok(HER.beepAttempts >= 1, "chime at the end of the loading (provisional)");
 HER.jump(12);
-assert.strictEqual(HER.caption().voice, "Gràcies per esperar. Estic aquí.");
+assert.strictEqual(HER.caption().voice, "Thanks for waiting. I'm here.");
 assert.strictEqual(HER.icons("v3"), 6);
-assert.strictEqual(byId("screen-v3").textContent.length > 0, true, "subtitols simulats (I)");
+assert.strictEqual(byId("screen-v3").textContent.length > 0, true, "simulated subtitles (I)");
 
-/* ---- commutador de so: sense xilo ---- */
+/* ---- sound toggle: no chime ---- */
 byId("soundToggle").dispatch("change", { target: { checked: false } });
 const before = HER.beepAttempts;
 HER.jump(11);
-assert.strictEqual(HER.beepAttempts, before, "so desactivat: cap xilo");
+assert.strictEqual(HER.beepAttempts, before, "sound off: no chime");
 
 /* ---- replay ---- */
 HER.replay();
@@ -179,7 +179,7 @@ assert.ok(!HER.traceEl("v3").classList.contains("faded"));
 assert.strictEqual(HER.icons("v3"), 2);
 HER.halt();
 
-/* ---- pestanyes per clic ---- */
+/* ---- tabs by click ---- */
 byId("tab-v1").dispatch("click", {});
 assert.strictEqual(HER.state.view, "v1");
 assert.strictEqual(byId("tab-v1").getAttribute("aria-selected"), "true");
@@ -187,4 +187,4 @@ press("F3");
 assert.strictEqual(HER.state.view, "v3");
 HER.halt();
 
-console.log("her/test.js: totes les asserts passen");
+console.log("her/test.js: all assertions passed");

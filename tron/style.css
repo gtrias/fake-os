@@ -1,39 +1,39 @@
-/* ENCOM OS — Tron: Legacy (2010). Colors i tipografia com a variables CSS.
-   Tot marca (I) o sense mostra al dossier és PROVISIONAL:
-   - Fons negre/blau gairebé negre i línies fines blau gris #7090b0–#a0c0d0
-     surten del dossier (A-); els valors exactes dins del rang són (I).
-   - Accents grocs i verd de borsa: hi són a les mostres del dossier (A-)
-     però sense píxels llegibles; valors de treball (I).
-   - S3 tauleta: blocs blaus i grocs (A-); tons exactes (I).
-   - S4: l'oficina només és font C (sense fotogrames); el fons polsós i
-     irregular és una descripció (C), els tons (I).
-   - Tipografia: (I) sans geomètrica petita en majúscules per als panells,
-     monoespaiada per als terminals; Rajdhani / Share Tech Mono / Michroma
-     són substituts web triats aquí (Buit al dossier). */
+/* ENCOM OS — Tron: Legacy (2010). Colours and typography as CSS variables.
+   Everything marked (I) or without a dossier sample is PROVISIONAL:
+   - Nearly-black black/blue background and thin blue-grey lines #7090b0–#a0c0d0
+     come from the dossier (A-); the exact values within the range are (I).
+   - Yellow accents and stock green: they are in the dossier samples (A-)
+     but without legible pixels; working values (I).
+   - S3 tablet: blue and yellow blocks (A-); exact tones (I).
+   - S4: the office is source C only (no frames); the dusty and
+     irregular background is a description (C), the tones (I).
+   - Typography: (I) small geometric sans in uppercase for the panels,
+     monospace for the terminals; Rajdhani / Share Tech Mono / Michroma
+     are web substitutes chosen here (Gap in the dossier). */
 
 :root {
   /* base (A-) */
-  --bg: #000610;            /* blau gairebé negre #000000–#000810 (A-) */
+  --bg: #000610;            /* nearly black blue #000000–#000810 (A-) */
   --bg2: #000a18;
-  --line: #7090b0;          /* línies fines blau gris (A-) */
-  --line-hi: #a0c0d0;       /* extrem clar del rang (A-) */
+  --line: #7090b0;          /* thin blue-grey lines (A-) */
+  --line-hi: #a0c0d0;       /* light end of the range (A-) */
   --ink: #e2ecf4;
   --dim: #8aa4bc;
-  --yellow: #f2c624;        /* accents grocs (A-), valor (I) */
-  --green: #52d884;         /* verd de borsa (A-), valor (I) */
+  --yellow: #f2c624;        /* yellow accents (A-), value (I) */
+  --green: #52d884;         /* stock green (A-), value (I) */
   --panel: rgba(8, 18, 34, .55);
 
-  /* S3 — tauleta i mòbil */
-  --t-blue: #1c56b4;        /* blocs blaus (A-), valor (I) */
+  /* S3 — tablet and phone */
+  --t-blue: #1c56b4;        /* blue blocks (A-), value (I) */
   --t-blue-d: #123a80;
-  --t-light: #dfe8ee;       /* interfície clara (A-) */
-  --t-orange: #e5941c;      /* targeta groga/taronja (A-), valor (I) */
+  --t-light: #dfe8ee;       /* light interface (A-) */
+  --t-orange: #e5941c;      /* yellow/orange card (A-), value (I) */
 
-  /* S4 — oficina (C; sense fotogrames) */
+  /* S4 — office (C; no frames) */
   --dust: rgba(205, 215, 225, .055);
   --smudge: rgba(190, 200, 210, .04);
 
-  /* tipografia (I) */
+  /* typography (I) */
   --sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
   --logo: "Michroma", "Rajdhani", ui-sans-serif, sans-serif;
   --mono: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -48,7 +48,7 @@ body {
   font-family: var(--sans);
 }
 
-/* ---- chrome de navegació (no és UI de la pel·lícula) ---- */
+/* ---- navigation chrome (not film UI) ---- */
 .views {
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@ body {
 .stage { padding: 1rem; }
 .view { min-height: calc(100vh - 4.5rem); }
 
-/* ---- panells comú ---- */
+/* ---- common panels ---- */
 .panel {
   border: 1px solid var(--line);
   background: var(--panel);
@@ -94,7 +94,7 @@ body {
 .green { color: var(--green); }
 .inv { background: var(--ink); color: #000; padding: 0 .3em; }
 
-/* ============ S1. mur de la sala ============ */
+/* ============ S1. boardroom wall ============ */
 .wall {
   display: grid;
   grid-template-columns: 15fr 25fr 32fr 28fr;
@@ -217,7 +217,7 @@ body {
 }
 .base-logo.wide { width: 4rem; }
 
-/* ============ S2. taula de llum ============ */
+/* ============ S2. light table ============ */
 .table {
   display: grid;
   grid-template-columns: 22% 1fr 20%;
@@ -348,7 +348,7 @@ body {
 .waves { display: flex; flex-direction: column; gap: .35rem; }
 .waves canvas { width: 100%; height: 1.5rem; border: 1px solid #16283c; border-radius: 4px; }
 
-/* ============ S3. tauleta i mòbil ============ */
+/* ============ S3. tablet and phone ============ */
 .s3-wrap {
   display: grid;
   grid-template-columns: 1.6fr .7fr;
@@ -497,13 +497,13 @@ body {
 }
 .ph-path { margin: 0; font-size: .5rem; }
 
-/* ============ S4. oficina amagada (provisional, font C) ============ */
+/* ============ S4. hidden office (provisional, source C) ============ */
 .desk {
   border: 1px solid #1a2634;
   border-radius: 10px;
   min-height: calc(100vh - 6rem);
   padding: .8rem;
-  /* pantalla tàctil polsosa: fons irregular amb taques (C) */
+  /* dusty touch screen: irregular background with stains (C) */
   background:
     radial-gradient(ellipse 22rem 9rem at 18% 22%, var(--dust), transparent 70%),
     radial-gradient(ellipse 14rem 7rem at 78% 64%, var(--smudge), transparent 70%),
@@ -540,8 +540,8 @@ body {
   background: rgba(2, 6, 12, .72);
   border-radius: 6px;
   padding: .7rem .8rem;
-  /* la finestra principal usa lletra proporcional (C): les línies
-     no s'alineen */
+  /* the main window uses proportional lettering (C): the lines
+     do not align */
   font-family: var(--sans);
   font-size: .8rem;
   line-height: 1.5;

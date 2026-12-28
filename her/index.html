@@ -1,60 +1,60 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONA — homenatge a Her (2013) · fake-os</title>
-<!-- Homenatge, no còpia: el sistema porta nom propi (ONA), paleta
-     pròpia i un traç dibuixat de nou; el traç ondulat i la marca
-     «OS1» són elements identificatius de la pel·lícula i no es
-     reprodueixen (recomanació del dossier del Researcher).
-     Principis (etiquetes A-/B/C/I del dossier): pantalla càlida
-     quasi buida, un sol element que respira, instal·lació per veu
-     amb preguntes curtes i personals, assistent sense cara.
-     (I) la paleta no és la mesurada als clips; el dossier té Buit
-     per a la tipografia i el so: Quicksand i els xilos són
-     substituts provisionals; els subtitols simulen la veu i el
-     diàleg de la pel·lícula no es transcriu. -->
+<title>ONA — a Her (2013) tribute · fake-os</title>
+<!-- Tribute, not copy: the system carries its own name (ONA), own palette
+     and a redrawn trace; the wavy trace and the «OS1» mark are
+     identifying elements of the film and are not
+     reproduced (recommendation of the Researcher dossier).
+     Principles (dossier tags A-/B/C/I): warm screen
+     almost empty, a single breathing element, voice setup
+     with short personal questions, faceless assistant.
+     (I) the palette is not the one measured on the clips; the dossier has a Gap
+     for the typography and the sound: Quicksand and the chimes are
+     provisional substitutes; the subtitles simulate the voice and the
+     film dialogue is not transcribed. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-v1">
-  <!-- Navegació: chrome de fake-os, NO és UI del sistema. Pestanyes
-       F1-F3, replay i commutador de so són chrome; la pantalla no
-       respon a cap entrada (A-: la interacció és per veu). -->
-  <nav class="views" aria-label="Vistes d'ONA">
-    <a class="back" href="../">← col·lecció</a>
-    <span class="sys">ONA — homenatge a Her (2013)</span>
-    <span class="tabs" role="tablist" aria-label="Vistes">
-      <button type="button" id="tab-v1" role="tab" aria-selected="true">instal·lació <kbd>F1</kbd></button>
-      <button type="button" id="tab-v2" role="tab" aria-selected="false">repòs <kbd>F2</kbd></button>
-      <button type="button" id="tab-v3" role="tab" aria-selected="false">veu <kbd>F3</kbd></button>
+  <!-- Navigation: fake-os chrome, NOT system UI. The
+       F1-F3 tabs, replay and sound toggle are chrome; the screen does not
+       respond to any input (A-: the interaction is by voice). -->
+  <nav class="views" aria-label="ONA views">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">ONA — a Her (2013) tribute</span>
+    <span class="tabs" role="tablist" aria-label="Views">
+      <button type="button" id="tab-v1" role="tab" aria-selected="true">setup <kbd>F1</kbd></button>
+      <button type="button" id="tab-v2" role="tab" aria-selected="false">rest <kbd>F2</kbd></button>
+      <button type="button" id="tab-v3" role="tab" aria-selected="false">voice <kbd>F3</kbd></button>
     </span>
-    <button type="button" class="replay" id="replay" hidden>replay veu</button>
-    <label class="sound"><input type="checkbox" id="soundToggle" checked> xilo (provisional)</label>
+    <button type="button" class="replay" id="replay" hidden>replay voice</button>
+    <label class="sound"><input type="checkbox" id="soundToggle" checked> chime (provisional)</label>
   </nav>
 
   <main class="stage">
-    <!-- ============ V1. Pantalla d'instal·lació ============ -->
-    <section class="view" id="view-v1" aria-label="V1 — pantalla d'instal·lació">
+    <!-- ============ V1. Setup screen ============ -->
+    <section class="view" id="view-v1" aria-label="V1 — setup screen">
       <div class="screen" id="screen-v1"></div>
-      <p class="note" data-decorative>rectangle taronja pla centrat sobre marge crema; un sol traç que respira; escala d'icones a la cantonada; cap text a la pantalla (A-/I)</p>
+      <p class="note" data-decorative>flat orange rectangle centred on a cream margin; a single breathing trace; icon scale in the corner; no text on screen (A-/I)</p>
     </section>
 
-    <!-- ============ V2. Pantalla de repòs ============ -->
-    <section class="view" id="view-v2" aria-label="V2 — pantalla de repòs" hidden>
+    <!-- ============ V2. Rest screen ============ -->
+    <section class="view" id="view-v2" aria-label="V2 — rest screen" hidden>
       <div class="screen rest" id="screen-v2"></div>
-      <p class="note" data-decorative>pantalla càlida quasi buida: un sol element que respira, el traç en repòs (I, extrapolació del tribut)</p>
+      <p class="note" data-decorative>warm, nearly empty screen: a single breathing element, the trace at rest (I, the tribute's extrapolation)</p>
     </section>
 
-    <!-- ============ V3. Instal·lació per veu (simulada) ============ -->
-    <section class="view" id="view-v3" aria-label="V3 — instal·lació per veu" hidden>
+    <!-- ============ V3. Voice setup (simulated) ============ -->
+    <section class="view" id="view-v3" aria-label="V3 — voice setup" hidden>
       <div class="screen" id="screen-v3">
         <p class="caption" id="caption" aria-live="polite"><span class="cap-user" id="cap-user"></span><span class="cap-voice" id="cap-voice"></span></p>
       </div>
-      <p class="note" data-decorative>només veu, sense cara ni avatar (A-/C); els subtitols simulen la veu amb text: el diàleg no es transcriu (I, provisional)</p>
+      <p class="note" data-decorative>voice only, no face or avatar (A-/C); the subtitles simulate the voice with text: the dialogue is not transcribed (I, provisional)</p>
     </section>
   </main>
   <script src="app.js"></script>

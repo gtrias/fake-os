@@ -1,9 +1,9 @@
 "use strict";
-/* DOM-stub test for blade-runner/app.js — cobreix la interacció declarada:
-   ordres del tribut (move/zoom/stop/back/print), moviment de la creu,
-   comptadors ZM/NS/EW, estat en moviment (cian) vs repòs, rectangles
-   concèntrics, sortida de la còpia i teclat/botons. Mateix patró de stubs
-   que tron/test.js, amb rellotge virtual per a setTimeout/setInterval. */
+/* DOM-stub test for blade-runner/app.js — covers the declared interaction:
+   tribute commands (move/zoom/stop/back/print), cross movement,
+   ZM/NS/EW counters, moving state (cyan) vs rest, concentric
+   rectangles, copy output and keyboard/buttons. Same stub pattern
+   as tron/test.js, with a virtual clock for setTimeout/setInterval. */
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -80,7 +80,7 @@ windowStub.addEventListener = (type, fn) => {
 };
 windowStub.matchMedia = () => ({ matches: false, addEventListener() {} });
 
-/* rellotge virtual: captura setTimeout/setInterval i els executa en ordre */
+/* virtual clock: captures setTimeout/setInterval and runs them in order */
 let timers = [];
 let seq = 1;
 let now = 0;
@@ -125,88 +125,88 @@ function press(key) {
     fn({ key, preventDefault() {} }));
 }
 
-/* ---- arrencada: vista general en color ---- */
+/* ---- boot: wide view in colour ---- */
 assert.strictEqual(ro("roZm"), "0000");
 assert.strictEqual(ro("roNs"), "0500");
 assert.strictEqual(ro("roEw"), "0500");
-assert.ok(!documentStub.body.classList.contains("moving"), "repòs: sense cian");
+assert.ok(!documentStub.body.classList.contains("moving"), "at rest: no cyan");
 assert.strictEqual(byId("crossH").style.top, "50%");
 assert.strictEqual(byId("crossV").style.left, "50%");
 assert.strictEqual(scaleOf(byId("feed")), 1);
 
-/* ---- MOU: creu, comptadors NS/EW, salt; el zoom no es mou (A-) ---- */
+/* ---- MOVE: cross, NS/EW counters, jump; zoom does not move (A-) ---- */
 ESPER.command("move");
 advance(300);
-assert.ok(documentStub.body.classList.contains("moving"), "en moviment: cian");
+assert.ok(documentStub.body.classList.contains("moving"), "in motion: cyan");
 advance(3000);
-assert.ok(!documentStub.body.classList.contains("moving"), "en repòs: torna al color");
+assert.ok(!documentStub.body.classList.contains("moving"), "at rest: back to colour");
 assert.strictEqual(ro("roNs"), "0160");
 assert.strictEqual(ro("roEw"), "0570");
-assert.strictEqual(ro("roZm"), "0000", "desplaçament lateral no toca el zoom");
+assert.strictEqual(ro("roZm"), "0000", "lateral move does not touch zoom");
 assert.strictEqual(byId("crossH").style.top, "16%");
 assert.strictEqual(byId("crossV").style.left, "57%");
 
-/* ---- AMPLIA: comptador ZM + rectangles concèntrics ---- */
+/* ---- ZOOM: ZM counter + concentric rectangles ---- */
 ESPER.command("zoom");
 advance(300);
-assert.ok(byId("zoomRects").classList.contains("active"), "rectangles actius en ampliar");
+assert.ok(byId("zoomRects").classList.contains("active"), "rectangles active when zooming");
 assert.strictEqual(byId("zoomRects").style.left, "57%");
 assert.strictEqual(byId("zoomRects").style.top, "16%");
 advance(3000);
 assert.strictEqual(ro("roZm"), "0050");
-assert.ok(scaleOf(byId("feed")) > 1.7, "la imatge salta a l'enquadrament nou");
+assert.ok(scaleOf(byId("feed")) > 1.7, "the image jumps to the new framing");
 
 ESPER.command("zoom");
 advance(3000);
-assert.strictEqual(ro("roZm"), "0150", "segona ampliació: 50 -> 150");
+assert.strictEqual(ro("roZm"), "0150", "second zoom: 50 -> 150");
 
-/* ---- ATURA'T a mig camí: la imatge es queda on és (A-) ---- */
+/* ---- STOP mid-way: the image stays where it is (A-) ---- */
 ESPER.command("move");
 advance(200);
 const frozen = { ns: ro("roNs"), ew: ro("roEw") };
 ESPER.command("stop");
 advance(3000);
 assert.ok(!documentStub.body.classList.contains("moving"));
-assert.strictEqual(ro("roNs"), frozen.ns, "comptador congelat on era");
+assert.strictEqual(ro("roNs"), frozen.ns, "counter frozen where it was");
 assert.strictEqual(ro("roEw"), frozen.ew);
-assert.ok(/^\d{4}$/.test(ro("roNs")) && /^\d{4}$/.test(ro("roEw")), "quatre xifres");
+assert.ok(/^\d{4}$/.test(ro("roNs")) && /^\d{4}$/.test(ro("roEw")), "four digits");
 
-/* ---- ENRERE: desfà l'última operació ---- */
+/* ---- BACK: undoes the last operation ---- */
 ESPER.command("back");
 advance(3000);
-assert.strictEqual(ro("roZm"), "0150", "torna a l'estat zoomejat desat");
+assert.strictEqual(ro("roZm"), "0150", "back to the saved zoomed state");
 assert.ok(Math.abs(scaleOf(byId("feed")) - 3.24) < 0.01, "1.8 * 1.8");
 
-/* ---- IMPRIMEIX: la còpia instantània surt amb la cara ampliada ---- */
+/* ---- PRINT: the instant copy comes out with the enlarged face ---- */
 ESPER.command("print");
 advance(2500);
-assert.strictEqual(byId("print").hidden, false, "la còpia surt de la ranura");
+assert.strictEqual(byId("print").hidden, false, "the copy comes out of the slot");
 assert.ok(byId("print").classList.contains("out"));
 assert.ok(!documentStub.body.classList.contains("printing"));
 assert.strictEqual(byId("printImg").style.transformOrigin, "57% 16%",
-  "la còpia emmarca el punt actual (cara si no hi ha zoom)");
+  "the copy frames the current point (face if no zoom)");
 assert.strictEqual(byId("printImg").style.transform, "scale(3.24)");
 
-/* ---- teclat i botons disparen les mateixes ordres ---- */
+/* ---- keyboard and buttons fire the same commands ---- */
 press("m");
 advance(3000);
-assert.strictEqual(ro("roNs"), "0420", "tecla M = move");
+assert.strictEqual(ro("roNs"), "0420", "M key = move");
 byId("btn-stop").dispatch("click", {});
 assert.ok(!documentStub.body.classList.contains("moving"));
 press("z");
 advance(3000);
-assert.strictEqual(ro("roZm"), "0350", "tecla Z = zoom (150 -> 350)");
+assert.strictEqual(ro("roZm"), "0350", "Z key = zoom (150 -> 350)");
 press("p");
 advance(2500);
-assert.ok(byId("print").classList.contains("out"), "tecla P = imprimeix");
+assert.ok(byId("print").classList.contains("out"), "P key = print");
 press("t");
 press("r");
 advance(3000);
-assert.ok(/^\d{4}$/.test(ro("roZm")) && /^\d{4}$/.test(ro("roNs")), "ordres sense errors");
+assert.ok(/^\d{4}$/.test(ro("roZm")) && /^\d{4}$/.test(ro("roNs")), "commands without errors");
 
-/* cap ordre escriu text a la pantalla: només xifres als comptadors */
+/* no command writes text on the screen: only digits on the counters */
 for (const id of ["roZm", "roNs", "roEw"]) {
-  assert.match(ro(id), /^\d{4}$/, id + " només xifres");
+  assert.match(ro(id), /^\d{4}$/, id + " digits only");
 }
 
 console.log("blade-runner/test.js: all assertions passed");

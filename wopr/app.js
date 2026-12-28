@@ -1,31 +1,31 @@
 "use strict";
-/* WOPR — WarGames (1983), per al dossier del Researcher
-   (wargames-1983.md, etiquetes A-/C/I) i els fotogrames de refs/wopr/.
+/* WOPR — WarGames (1983), per the Researcher dossier
+   (wargames-1983.md, tags A-/C/I) and the frames in refs/wopr/.
 
-   QUÈ FA AQUEST FITXER:
-   - un motor de terminal de teletip (lletra a lletra, cursor de bloc,
-     dues espais després de cada punt, línia en blanc entre torns, la
-     pantalla puja quan s'omple) compartit per S1 (cian) i S2 (verd);
-   - S1: seqüència documentada — logon amb «INDENTIFICATION NOT
-     RECOGNIZED BY SYSTEM» (ortografia de la pel·lícula, A-), Help,
-     llista de jocs, conversa amb Joshua, tria de bàndol amb contorns
-     vectorials discontinus, «AWAITING FIRST STRIKE COMMAND» amb línia
-     gruixuda i llista d'objectius;
-   - S2: text literal del dossier + taula de kill ratios + franja inferior
-     fixa amb els dos comptadors que compten (A-); «ZERO» talla a S3;
-   - S3: paret de pantalles — mapes vectorials, tres en ratlla, taula de
-     pèrdues, llista d'estratègies tot NONE, missatge final lletra a
-     lletra i marcadors taronja en segments;
-   - navegació entre vistes: pestanyes (chrome de fake-os) i F1/F2/F3;
-     DINS del vidre el ratolí no fa res (A-: «no se'n veu cap»).
+   WHAT THIS FILE DOES:
+   - a teletype terminal engine (letter by letter, block cursor,
+     two spaces after each dot, blank line between turns, the
+     screen scrolls when full) shared by S1 (cyan) and S2 (green);
+   - S1: documented sequence — logon with «INDENTIFICATION NOT
+     RECOGNIZED BY SYSTEM» (the film's spelling, A-), Help,
+     games list, conversation with Joshua, side choice with broken
+     vector contours, «AWAITING FIRST STRIKE COMMAND» with a thick
+     line and a targets list;
+   - S2: literal dossier text + kill ratio table + fixed bottom band
+     with the two counting clocks (A-); «ZERO» cuts to S3;
+   - S3: wall of screens — vector maps, tic tac toe, loss table,
+     strategies list all NONE, final message letter by
+     letter and orange segment counters;
+   - view navigation: tabs (fake-os chrome) and F1/F2/F3;
+     INSIDE the glass the mouse does nothing (A-: «none is seen»).
 
-   QUÈ FA DE PROPÒSIT NO FA:
-   - cap so, cap veu, cap reflexió del monitor (no documentat o Buit);
-   - les entrades no documentades reben cap resposta (no s'inventa res);
-   - les durades (ritme de teletip, fases de S3) són provisionals: el
-     dossier no mesura cap temps («Velocitat del text … Buit»).
+   WHAT IT DELIBERATELY DOES NOT DO:
+   - no sound, no voice, no monitor reflection (not documented or Gap);
+   - undocumented entries get no response (nothing is invented);
+   - durations (teletype rhythm, S3 phases) are provisional: the
+     dossier measures no timing («Text speed … Gap»).
 
-   Hooks d'inspecció (NO són UI de la pel·lícula): window.WOPR.* */
+   Inspection hooks (NOT film UI): window.WOPR.* */
 
 const $ = (id) => document.getElementById(id);
 
@@ -37,9 +37,9 @@ const views = {
   s3: { sec: $("view-s3"), tab: $("tab-s3") },
 };
 
-/* ---------- motor de terminal ---------- */
-const TYPE_MS = 24;   /* provisional: el dossier no mesura el ritme */
-const LINE_MS = 90;   /* provisional: separació entre línies */
+/* ---------- terminal engine ---------- */
+const TYPE_MS = 24;   /* provisional: the dossier does not measure the rhythm */
+const LINE_MS = 90;   /* provisional: spacing between lines */
 
 function makeTerm(output) {
   let cursor = null;
@@ -72,7 +72,7 @@ function makeTerm(output) {
     promptLn = null;
     promptBuf = null;
   }
-  /* tipa una línia lletra a lletra; text "" = línia en blanc instantània */
+  /* types a line letter by letter; text "" = instant blank line */
   function typeLine(text, cls, done, instant) {
     const ln = el("div", cls ? "ln " + cls : "ln");
     output.appendChild(ln);
@@ -141,7 +141,7 @@ function makeTerm(output) {
   };
 }
 
-/* ---------- navegació entre vistes ---------- */
+/* ---------- view navigation ---------- */
 let current = "s1";
 const inited = { s1: false, s2: false, s3: false };
 function setView(v) {
@@ -155,10 +155,10 @@ function setView(v) {
   if (!inited[v]) { inited[v] = true; INIT[v](); }
 }
 
-/* init lazy per vista (les funcions estan declarades més avall) */
+/* lazy init per view (the functions are declared below) */
 const INIT = { s1: () => s1Start(), s2: () => s2Start(), s3: () => s3Start() };
 
-/* ---------- S1: terminal de casa del David ---------- */
+/* ---------- S1: David's house terminal ---------- */
 const s1 = makeTerm($("s1Output"));
 let s1Stage = "boot";
 
@@ -179,8 +179,8 @@ const GAMES = [
   "DESERT WARFARE", "AIR-TO-GROUND ACTIONS", "THEATERWIDE TACTICAL WARFARE",
   "THEATERWIDE BIOTOXIC AND CHEMICAL WARFARE", "", "GLOBAL THERMONUCLEAR WAR",
 ];
-/* cua de la conversa amb Joshua (dossier SP 3:51-5:10). «FINE.» és Buit:
-   no vist en cap fotograma; el dossier el conserva a la seqüència. */
+/* queue of the conversation with Joshua (dossier SP 3:51-5:10). «FINE.» is a Gap:
+   not seen in any frame; the dossier keeps it in the sequence. */
 const CONV_QUEUE = [
   "HOW ARE YOU FEELING TODAY?",
   "EXCELLENT.  IT'S BEEN A LONG TIME.  CAN YOU EXPLAIN",
@@ -199,7 +199,7 @@ function s1Start(instant) {
     { text: "INDENTIFICATION NOT RECOGNIZED BY SYSTEM" },
     { text: "--CONNECTION TERMINATED--" },
   ], () => {
-    s1.clear(); /* després de TERMINATED, pantalla buida (A-) */
+    s1.clear(); /* after TERMINATED, empty screen (A-) */
     s1.prompt("LOGON:  ", s1Enter);
     s1Stage = "logon";
   }, instant);
@@ -236,7 +236,7 @@ function s1Enter(text) {
         });
       });
     } else {
-      /* entrada no documentada: cap resposta (no surt a la pel·lícula) */
+      /* undocumented entry: no response (not in the film) */
       s1.prompt("LOGON:  ", s1Enter);
     }
     return;
@@ -257,13 +257,13 @@ function s1Enter(text) {
   if (s1Stage === "side") {
     if (text.trim() === "1" || text.trim() === "2") {
       const chosen = s1SideLines[text.trim() === "1" ? 0 : 1];
-      if (chosen) chosen.classList.add("dim"); /* la triada s'apaga (A-, SP 5:21) */
-      setTimeout(() => s1Strike(), 1200); /* provisional: sense durada al dossier */
+      if (chosen) chosen.classList.add("dim"); /* the chosen one dims (A-, SP 5:21) */
+      setTimeout(() => s1Strike(), 1200); /* provisional: no duration in the dossier */
     }
     return;
   }
   if (s1Stage === "strike") {
-    s1.prompt("", s1Enter); /* objectius: cada línia es conserva tal qual */
+    s1.prompt("", s1Enter); /* targets: every line is kept as is */
     return;
   }
 }
@@ -326,14 +326,14 @@ function s1Strike(instant) {
   }, instant);
 }
 
-/* ---------- S2: terminal verd de NORAD ---------- */
+/* ---------- S2: NORAD green terminal ---------- */
 const s2 = makeTerm($("s2Output"));
 const elapsedEl = $("s2Elapsed");
 const remainingEl = $("s2Remaining");
 let s2Step = 0;
 let s2Zero = false;
 let countersTimer = null;
-let elapsedSec = 45 * 3600 + 34 * 60 + 8;   /* valors del dossier, provisionals */
+let elapsedSec = 45 * 3600 + 34 * 60 + 8;   /* dossier values, provisional */
 let remainingSec = 27 * 3600 + 58 * 60 + 26;
 
 function fmtHMS(s) {
@@ -350,11 +350,11 @@ function tickCounters() {
   remainingEl.textContent = "ESTIMATED TIME REMAINING  " + fmtHMS(remainingSec);
 }
 
-/* Taula de kill ratios: capçaleres i 49/72 MILLION del dossier (A-);
-   files MILITARY SUBS/TACTICAL AIRCRAFT/GROUND FORCES i percentatges
-   12/39/58/69/22/45/70/89 llegides per aquest worker del clip MC4
-   (0:30-0:34), provisionals fins a vistiplau. La disposició en columnes
-   és una aproximació (I). */
+/* Kill ratio table: headers and 49/72 MILLION from the dossier (A-);
+   MILITARY SUBS/TACTICAL AIRCRAFT/GROUND FORCES rows and percentages
+   12/39/58/69/22/45/70/89 read by this worker from the MC4 clip
+   (0:30-0:34), provisional until signed off. The column layout
+   is an approximation (I). */
 const KILL_TABLE = [
   ["g", "UNITED STATES / UNITS DESTROYED"],
   ["g", "MILITARY FORCES"],
@@ -435,7 +435,7 @@ function s2Run() {
 }
 function s2User() {
   s2.prompt("", (text) => {
-    void text; /* el David escriu lliurement; el guió avança igual */
+    void text; /* David types freely; the script advances anyway */
     s2Step += 1;
     s2Run();
   });
@@ -444,22 +444,22 @@ function s2ZeroPrompt() {
   s2.prompt("", (text) => {
     if (text.trim().toLowerCase() === "zero") {
       s2Zero = true;
-      setView("s3"); /* a la pel·lícula, ZERO talla a les pantalles grans */
+      setView("s3"); /* in the film, ZERO cuts to the big screens */
       return;
     }
-    s2ZeroPrompt(); /* qualsevol altra cosa: no es respon */
+    s2ZeroPrompt(); /* anything else: no response */
   });
 }
 
-/* ---------- S3: pantalles grans ---------- */
+/* ---------- S3: big screens ---------- */
 const NS = "http://www.w3.org/2000/svg";
 const boardEl = $("s3Board");
 const stratEl = $("s3Strat");
 const finalEl = $("s3Final");
 const countersEl = $("s3Counters");
 
-/* Llista d'estratègies del dossier (MC11); les tres últimes línies
-   llegides per aquest worker del clip MC11 (0:42-0:56), provisionals. */
+/* Strategies list from the dossier (MC11); the last three lines
+   read by this worker from the MC11 clip (0:42-0:56), provisional. */
 const STRATEGIES = [
   "USSR FIRST STRIKE", "U.S. FIRST STRIKE", "NATO / WARSAW PACT",
   "ARGENTINA ESCALATION", "ATLANTIC HEAVY", "ATLANTIC SUDDEN",
@@ -481,13 +481,13 @@ const FINAL_LINES = [
   "",
   "HOW ABOUT A NICE GAME OF CHESS?",
 ];
-/* partides de tres en ratlla: seqüència provisional (el dossier: Buit) */
+/* tic tac toe games: provisional sequence (dossier: Gap) */
 const BOARDS = [
   { n: 3, marks: [["X", 0, 0], ["O", 1, 1], ["X", 2, 0], ["O", 1, 2], ["X", 2, 2]] },
   { n: 3, marks: [["X", 0, 0], ["X", 0, 1], ["X", 0, 2], ["O", 1, 0], ["O", 2, 2]] },
   { n: 5, marks: [["X", 0, 0], ["O", 0, 4], ["X", 2, 2], ["O", 2, 3], ["X", 4, 0], ["O", 4, 4], ["X", 1, 1]] },
 ];
-const COUNTER_VALUES = ["8342", "3513", "9055", "4456", "8754", "6566"]; /* dossier, provisionals */
+const COUNTER_VALUES = ["8342", "3513", "9055", "4456", "8754", "6566"]; /* dossier, provisional */
 const SEGMENTS = {
   0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc",
   5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcfgd",
@@ -615,15 +615,15 @@ function s3Start() {
   buildCounters();
   buildStrat();
   drawBoard(0);
-  /* fases provisionals: el dossier no dona cap durada per a S3 */
+  /* provisional phases: the dossier gives no duration for S3 */
   setTimeout(() => { s3BoardIdx = 1; drawBoard(1); }, 6000);
   setTimeout(() => { s3BoardIdx = 2; drawBoard(2); }, 12000);
   setTimeout(typeFinal, 8000);
 }
 
-/* ---------- teclat global ---------- */
+/* ---------- global keyboard ---------- */
 window.addEventListener("keydown", (e) => {
-  /* F1/F2/F3: hooks d'inspecció per saltar de pantalla, no UI de la pel·lícula */
+  /* F1/F2/F3: inspection hooks to jump between screens, not film UI */
   if (e.key === "F1") { setView("s1"); e.preventDefault(); return; }
   if (e.key === "F2") { setView("s2"); e.preventDefault(); return; }
   if (e.key === "F3") { setView("s3"); e.preventDefault(); return; }
@@ -631,18 +631,18 @@ window.addEventListener("keydown", (e) => {
     const term = current === "s1" ? s1 : s2;
     if (term.key(e.key)) e.preventDefault();
   }
-  /* S3: a la pel·lícula no hi ha cap entrada en aquestes pantalles */
+  /* S3: in the film there is no input on these screens */
 });
 
-/* ---------- pestanyes (chrome de fake-os, no és UI de la pel·lícula) ---------- */
+/* ---------- tabs (fake-os chrome, not film UI) ---------- */
 $("tab-s1").addEventListener("click", () => setView("s1"));
 $("tab-s2").addEventListener("click", () => setView("s2"));
 $("tab-s3").addEventListener("click", () => setView("s3"));
 
-/* ---------- arrencada ---------- */
+/* ---------- boot ---------- */
 setView("s1");
 
-/* Hooks d'inspecció: no són UI de la pel·lícula. */
+/* Inspection hooks: not film UI. */
 window.WOPR = {
   setView,
   get view() { return current; },

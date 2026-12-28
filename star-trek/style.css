@@ -1,24 +1,24 @@
-/* LYRA — homenatge a Star Trek TNG (1987–94).
-   El disseny de pantalles de la sèrie és protegit per CBS: aquí només
-   hi ha principis del dossier (fons negre, blocs plans, extrems
-   arrodonits, majúscules estretes, poca animació) amb NOM, FORMES,
-   PALETA I TEXTOS PROPI. Els colzes de marc són arcs dibuixats de
-   nou (corbes de questó amb cap rodó i buits), no calcats.
-   Provisional (I): tots els valors de :root són de treball; la
-   tipografia de la sèrie no es coneix (dossier: Buit) i Barlow
-   Condensed és el substitut web triat aquí (I). */
+/* LYRA — a Star Trek TNG tribute (1987–94).
+   The series' screen design is protected by CBS: here there are only
+   dossier principles (black background, flat blocks, rounded
+   ends, narrow capitals, little animation) with OWN NAME, SHAPES,
+   PALETTE AND TEXTS. The frame elbows are arcs redrawn
+   (quest curves with a round head and gaps), not traced.
+   Provisional (I): all :root values are working values; the
+   series' typography is unknown (dossier: Gap) and Barlow
+   Condensed is the web substitute chosen here (I). */
 :root {
   --bg: #060606;
   --panel: #0b0b0c;
-  /* paleta pròpia (I): 5 pastels càlids i freds, no la de la sèrie */
-  --c-coral: #ef8f73;   /* càlid */
-  --c-butter: #e8c964;  /* càlid */
-  --c-teal: #6fc7cd;    /* fred */
-  --c-orchid: #b18cd9;  /* fred */
-  --c-mint: #7fd8a0;    /* dades verdes (A-: files en verd o blanc) */
+  /* own palette (I): 5 warm and cool pastels, not the series' */
+  --c-coral: #ef8f73;   /* warm */
+  --c-butter: #e8c964;  /* warm */
+  --c-teal: #6fc7cd;    /* cool */
+  --c-orchid: #b18cd9;  /* cool */
+  --c-mint: #7fd8a0;    /* green data (A-: rows in green or white) */
   --ink: #f2efe6;
   --ink-dim: #8d8a80;
-  --line: #9fd4e8;      /* línies blau clar de l'esquema (A-) */
+  --line: #9fd4e8;      /* light-blue diagram lines (A-) */
   --cond: "Barlow Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -28,7 +28,7 @@ body {
   font-family: var(--cond); text-transform: uppercase; overflow: hidden;
 }
 
-/* chrome de fake-os (no és UI del sistema) */
+/* fake-os chrome (not system UI) */
 nav.views {
   position: fixed; top: 0; left: 0; right: 0; z-index: 40;
   display: flex; gap: .75rem; align-items: center;
@@ -56,7 +56,7 @@ nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
   color: var(--ink-dim); font-size: .72rem; letter-spacing: .06em; opacity: .8; z-index: 5;
 }
 
-/* blocs plans de colors de la paleta (I) */
+/* flat blocks of palette colours (I) */
 .k-coral { background: var(--c-coral); }
 .k-butter { background: var(--c-butter); }
 .k-teal { background: var(--c-teal); }
@@ -70,7 +70,7 @@ nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
 .d-butter { color: var(--c-butter); }
 .d-coral { color: var(--c-coral); }
 
-/* ============ V1 consola tàctil plana ============ */
+/* ============ V1 flat touch console ============ */
 #view-v1 .console-wrap {
   position: absolute; inset: 6% 4% 16% 4%;
   perspective: 1100px;
@@ -99,7 +99,7 @@ nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
   background: rgba(11, 11, 12, .9);
 }
 
-/* ============ V2 panell mural de dades ============ */
+/* ============ V2 wall data panel ============ */
 #view-v2 .wall { position: absolute; inset: 5% 4%; }
 #view-v2 .frame { position: absolute; pointer-events: none; }
 #view-v2 .frame svg { width: 100%; height: 100%; display: block; }
@@ -127,7 +127,7 @@ nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
 #view-v2 .c-bl { bottom: 2%; left: 24%; }
 #view-v2 .c-br { bottom: 2%; right: 24%; }
 
-/* ============ V3 esquema de la nau ============ */
+/* ============ V3 ship diagram ============ */
 #view-v3 .schema-head {
   position: absolute; top: 3%; left: 4%; right: 4%;
   display: flex; gap: 1rem; align-items: baseline;
@@ -137,7 +137,7 @@ nav.views .sound { color: var(--ink-dim); font-size: .75rem; }
 #view-v3 .schema { position: absolute; inset: 9% 3% 8% 3%; }
 #view-v3 .schema svg { width: 100%; height: 100%; display: block; }
 
-/* ============ V4 taula de situació ============ */
+/* ============ V4 situation table ============ */
 #view-v4 .htable {
   position: absolute; left: 4%; right: 30%; top: 22%; bottom: 20%;
   background: var(--panel); border-radius: 16px;

@@ -1,56 +1,56 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENCOM OS — Tron: Legacy (2010) · fake-os</title>
-<!-- Tipografia: el dossier (Buit) no identifica cap font de producció.
-     (I) sans geomètrica petita en majúscules per als panells i
-     monoespaiada per als terminals. Substituts web triats aquí:
-     Rajdhani (panells), Michroma (logotip), Share Tech Mono (terminal).
-     Reserva de sistema si hi ha xarxa no. Tot marcat provisional a
-     style.css. Els textos de pantalla són propis del tribut; els noms
-     de producte «ENCOM OS» i «SolarOS 4.0.1» són els que autoritza
-     l'encàrrec (dossier: nom del sistema inventat a la pel·lícula). -->
+<!-- Typography: the dossier (Gap) does not identify any production font.
+     (I) small geometric sans in uppercase for the panels and
+     monospace for the terminals. Web substitutes chosen here:
+     Rajdhani (panels), Michroma (logo), Share Tech Mono (terminal).
+     System fallback if there is no network. Everything marked provisional in
+     style.css. The on-screen texts are the tribute's own; the product
+     names «ENCOM OS» and «SolarOS 4.0.1» are the ones the commission
+     authorises (dossier: system name invented in the film). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-s1">
-  <!-- Barra de navegació: chrome de fake-os, NO és UI de la pel·lícula.
-       A la pel·lícula les interfícies es fan servir amb els dits damunt
-       el vidre (taula, tàctil); aquí el teclat físic escriu ordres als
-       terminals S2/S4 i les pestanyes naveguen entre pantalles (també
-       F1-F4). El ratolí no respon: tot el que no és teclat o pestanya
-       és decoratiu. -->
-  <nav class="views" aria-label="Pantalles d'ENCOM OS">
-    <a class="back" href="../">← col·lecció</a>
+  <!-- Navigation bar: fake-os chrome, NOT film UI.
+       In the film the interfaces are used with the fingers on the
+       glass (table, touch); here the physical keyboard types commands into
+       the S2/S4 terminals and the tabs navigate between screens (also
+       F1-F4). The mouse does not respond: everything that is not keyboard or tab
+       is decorative. -->
+  <nav class="views" aria-label="ENCOM OS screens">
+    <a class="back" href="../">← collection</a>
     <span class="sys">ENCOM OS — Tron: Legacy (2010)</span>
-    <span class="tabs" role="tablist" aria-label="Pantalles">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · mur de la sala</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · taula de llum</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · tauleta i mòbil</button>
-      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · oficina amagada</button>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · boardroom wall</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · light table</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · tablet and phone</button>
+      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · hidden office</button>
     </span>
   </nav>
 
   <main class="stage" id="stage">
-    <!-- ============ S1. Mur de la sala de juntes ============ -->
-    <section class="view" id="view-s1" aria-label="S1 — mur de la sala de juntes">
+    <!-- ============ S1. Boardroom wall ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — boardroom wall">
       <div class="wall" id="s1Wall">
-        <!-- esquerra: indicadors amb barres grogues (A-) -->
+        <!-- left: indicators with yellow bars (A-) -->
         <div class="wall-col col-metrics">
           <h3 class="panel-h">WORLD METRICS</h3>
           <ul class="indicators" id="s1Indicators"></ul>
         </div>
-        <!-- centre-esquerra: globus de línies i punts (A-) -->
+        <!-- centre-left: globe of lines and dots (A-) -->
         <div class="wall-col col-globe">
           <div class="globe-logo" aria-hidden="true">ENCOM</div>
-          <canvas id="s1Globe" aria-label="globus de punts girant"></canvas>
+          <canvas id="s1Globe" aria-label="spinning dot globe"></canvas>
           <div class="globe-cities" id="s1GlobeCities" aria-hidden="true"></div>
         </div>
-        <!-- centre: vídeo i borsa (A-) -->
+        <!-- centre: video and stock (A-) -->
         <div class="wall-col col-center">
           <div class="panel">
             <h3 class="panel-h">PRESENTATION FEED</h3>
@@ -62,10 +62,10 @@
           <div class="panel">
             <h3 class="panel-h">WORLD STOCK INDEX</h3>
             <p class="stock-line">ENCOM <span class="green" id="s1StockVal">+27.4%</span> <span class="dim">YEAR-TO-DATE</span></p>
-            <canvas id="s1Stock" aria-label="gràfica de borsa blava"></canvas>
+            <canvas id="s1Stock" aria-label="blue stock chart"></canvas>
           </div>
         </div>
-        <!-- dreta: premsa, ciutat i compte enrere (A-) -->
+        <!-- right: press, city and countdown (A-) -->
         <div class="wall-col col-right">
           <div class="panel">
             <h3 class="panel-h">PRESS NETWORKS</h3>
@@ -88,8 +88,8 @@
       </div>
     </section>
 
-    <!-- ============ S2. Taula de llum + terminal eshell ============ -->
-    <section class="view" id="view-s2" aria-label="S2 — taula de llum i terminal eshell" hidden>
+    <!-- ============ S2. Light table + eshell terminal ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — light table and eshell terminal" hidden>
       <div class="table" id="s2Table">
         <div class="tbl-left">
           <div class="panel">
@@ -139,23 +139,23 @@ static int grid_ring(int id, int v) {
             <h3 class="panel-h">BUILD LOG</h3>
             <div class="mini-text" id="s2Build"></div>
           </div>
-          <div class="fingerprint" id="s2Fingerprint" aria-label="lector d'empremtes">
+          <div class="fingerprint" id="s2Fingerprint" aria-label="fingerprint reader">
             <span class="fp-ring"></span>
           </div>
         </div>
         <div class="tbl-bottom">
-          <div class="keyboard" id="s2Keyboard" aria-label="teclat dibuixat"></div>
+          <div class="keyboard" id="s2Keyboard" aria-label="drawn keyboard"></div>
           <div class="waves">
-            <canvas id="s2Wave" aria-label="ona"></canvas>
-            <canvas id="s2Mini1" aria-label="gràfica petita"></canvas>
-            <canvas id="s2Mini2" aria-label="gràfica petita"></canvas>
+            <canvas id="s2Wave" aria-label="wave"></canvas>
+            <canvas id="s2Mini1" aria-label="small chart"></canvas>
+            <canvas id="s2Mini2" aria-label="small chart"></canvas>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ S3. Tauleta i mòbil ============ -->
-    <section class="view" id="view-s3" aria-label="S3 — tauleta i mòbil" hidden>
+    <!-- ============ S3. Tablet and phone ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — tablet and phone" hidden>
       <div class="s3-wrap">
         <div class="tablet">
           <div class="tab-screen">
@@ -182,7 +182,7 @@ static int grid_ring(int id, int v) {
               <p class="tr-line">IN PROGRESS <b id="s3Progress">486,203</b></p>
               <p class="tr-line">YOUR SESSION <b class="big" id="s3Session">78%</b></p>
               <div class="tab-map" id="s3Map" aria-hidden="true"></div>
-              <canvas id="s3Graph" aria-label="gràfica petita"></canvas>
+              <canvas id="s3Graph" aria-label="small chart"></canvas>
             </div>
           </div>
         </div>
@@ -212,8 +212,8 @@ static int grid_ring(int id, int v) {
       </div>
     </section>
 
-    <!-- ============ S4. Terminal de l'oficina amagada (provisional, font C) ============ -->
-    <section class="view" id="view-s4" aria-label="S4 — terminal de l'oficina amagada" hidden>
+    <!-- ============ S4. Hidden office terminal (provisional, source C) ============ -->
+    <section class="view" id="view-s4" aria-label="S4 — hidden office terminal" hidden>
       <div class="desk" id="s4Desk">
         <div class="menubar" aria-hidden="true">
           <span>File</span><span>Edit</span><span>View</span><span>Terminal</span><span>Help</span>

@@ -11,7 +11,7 @@
    Eurostile-like wide face for tabs/buttons, Geneva-like italics for
    small labels, Chicago for Mac chrome, Monaco for code.
 
-   Layout: positions and sizes are the dossier's «S1: composició» table
+   Layout: positions and sizes are the dossier's «S1: composition» table
    (percentages of the lit screen, 1-2 point error). Screen is a fixed
    1280x960 (4:3 by inference I) scaled to the viewport, like S2. */
 
@@ -60,7 +60,7 @@
   --exp-red: #d23b2e;
   --tag-blue: #2f6fe0;
   --cone: rgba(210, 205, 170, .5);
-  /* illegible text (Buit): drawn as smudges, never invented words */
+  /* illegible text (Gap): drawn as smudges, never invented words */
   --smudge: rgba(20, 26, 40, .5);
   --smudge-on-dark: rgba(232, 236, 244, .35);
   /* fonts: all approximations (I), see header */

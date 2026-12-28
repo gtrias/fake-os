@@ -1,37 +1,37 @@
 "use strict";
-/* MU/TH/UR 6000 «Mother» — Alien (1979), per al dossier del Researcher
-   (alien-1979.md, etiquetes A-/B/C/I) i els fotogrames de refs/alien/.
+/* MU/TH/UR 6000 «Mother» — Alien (1979), per the Researcher dossier
+   (alien-1979.md, tags A-/B/C/I) and the frames in refs/alien/.
 
-   QUÈ FA AQUEST FITXER:
-   - S1: la seqüència documentada de la sala de Mother (A-): soroll
-     d'arrencada → taula «OVERMONITORING ADDRESS MATRIX» amb línia blanca
-     que la recorre → rètol «INTERFACE 2037» → indicador «INTERFACE 2037
-     READY FOR INQUIRY» subratllat → pregunta de l'usuari lletra a lletra
-     amb cursor de bloc → barra de llum que escombra la línia → resposta
-     de 1-5 línies en verd apagat. Els textos del tribut són PROPIS
-     (dossier: no transcriure els diàlegs); només en segueixen la forma:
-     peticions d'avaluació i d'opcions, «no ho puc calcular», «dades
-     insuficients», referències a ordres especials.
-   - S2: pantalles que s'encenen soles amb la nau buida (A-): rètol de
-     blocs de contorn (text no llegit, A-/C), taules verdes inclinades,
-     columnes blaves, matriu de 0/1 i cascos amb reflex vermell/blau
-     (decoratiu).
-   - S3: vectors blaus/cian (òrbita, planeta de filferro, quadrats que
-     giren), rellotge hh:mm:ss, relleu taronja i mapa de punts amb
-     detector de moviment (A-).
-   - S4: octàgon amb creu i comptador de 5 xifres; blau aturat,
-     vermell/taronja quan compta (A-).
-   - navegació entre vistes: pestanyes (chrome de fake-os) i F1-F4;
-     DINS de les pantalles el ratolí no fa res (no surt a la pel·lícula).
+   WHAT THIS FILE DOES:
+   - S1: the documented sequence of the Mother room (A-): boot
+     noise → «OVERMONITORING ADDRESS MATRIX» table with a white line
+     scanning it → «INTERFACE 2037» sign → underlined «INTERFACE 2037
+     READY FOR INQUIRY» indicator → user question letter by letter
+     with block cursor → light bar sweeping the line → answer
+     of 1-5 lines in dim green. The tribute texts are OWN
+     (dossier: do not transcribe the dialogue); they only follow its shape:
+     evaluation and option requests, «unable to compute», «insufficient
+     data», references to special orders.
+   - S2: screens that light up alone with the ship empty (A-): sign of
+     outline blocks (text not legible, A-/C), tilted green tables,
+     blue columns, 0/1 matrix and helmets with red/blue reflection
+     (decorative).
+   - S3: blue/cyan vectors (orbit, wire planet, spinning
+     squares), hh:mm:ss clock, orange relief and dot map with
+     motion detector (A-).
+   - S4: octagon with cross and 5-digit counter; blue stopped,
+     red/orange when counting (A-).
+   - view navigation: tabs (fake-os chrome) and F1-F4;
+     INSIDE the screens the mouse does nothing (not in the film).
 
-   QUÈ FA DE PROPÒSIT NO FA:
-   - cap so, cap veu; els reflexos dels cascos són decoratius;
-   - les durades (soroll, escaneig, ritme de text) són provisionals: el
-     dossier només dona ~10-15 lletres/s a ull (I);
-   - les lectures concretes de taules, codis i valors no surten a cap
-     fotograma llegible: són valors de treball marcats provisionals.
+   WHAT IT DELIBERATELY DOES NOT DO:
+   - no sound, no voice; the helmet reflections are decorative;
+   - durations (noise, scan, text rhythm) are provisional: the
+     dossier only gives ~10-15 letters/s by eye (I);
+   - the concrete readings of tables, codes and values do not appear in any
+     legible frame: they are working values marked provisional.
 
-   Hooks d'inspecció (NO són UI de la pel·lícula): window.MOTHER.* */
+   Inspection hooks (NOT film UI): window.MOTHER.* */
 
 const $ = (id) => document.getElementById(id);
 
@@ -44,17 +44,17 @@ const views = {
   s4: { sec: $("view-s4"), tab: $("tab-s4") },
 };
 
-/* ---------- utilitats ---------- */
-/* generador pseudoaleatori determinista (LCG): les captures de comparació
-   han de ser reproduïbles; el soroll de la pel·lícula no era determinista
-   però tampoc ho mesurem (provisional). */
+/* ---------- utilities ---------- */
+/* deterministic pseudo-random generator (LCG): comparison captures
+   must be reproducible; the film noise was not deterministic
+   but we do not measure it either (provisional). */
 function lcg(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 const GLYPHS = "01ABCDEF#$%&*+=<>/\\|:.·—";
 
-/* ---------- S1: sala de Mother ---------- */
+/* ---------- S1: Mother room ---------- */
 const s1Noise = $("s1Noise");
 const s1Matrix = $("s1Matrix");
 const s1MatrixCols = $("s1MatrixCols");
@@ -66,37 +66,37 @@ const s1Log = $("s1Log");
 const s1Typed = $("s1Typed");
 const s1Sweep = $("s1Sweep");
 
-/* Taula d'adreces: noms de subsistemes i codis PROVISIONALS (el dossier
-   només llegeix «atmosfera, navegació, interfície, coberta…» i no dona
-   codis llegibles). */
+/* Address table: subsystem names and PROVISIONAL codes (the dossier
+   only reads «atmosphere, navigation, interface, deck…» and gives no
+   legible codes). */
 const MATRIX_PAIRS = [
-  ["ATMOSFERA", "AT-114"], ["NAVEGACIO", "NV-207"],
-  ["INTERFICIE", "IF-2037"], ["COBERTA", "CB-004"],
-  ["PROPULSIO", "PR-330"], ["VIDA", "VD-118"],
-  ["SENSEORS", "SN-441"], ["COMUNICACIONS", "CX-090"],
-  ["REACTOR", "RX-770"], ["CAMPS DE FORÇA", "CF-512"],
-  ["MONITOR DE pont", "MP-016"], ["ESCOTELLERS", "EX-623"],
-  ["CARREC", "CG-284"], ["SISTEMES VITALS", "SV-118"],
-  ["DOCUMENTACIO", "DC-905"], ["CONTROL DE MASSA", "MS-337"],
+  ["ATMOSPHERE", "AT-114"], ["NAVIGATION", "NV-207"],
+  ["INTERFACE", "IF-2037"], ["DECK", "CB-004"],
+  ["PROPULSION", "PR-330"], ["LIFE", "VD-118"],
+  ["SENSORS", "SN-441"], ["COMMUNICATIONS", "CX-090"],
+  ["REACTOR", "RX-770"], ["FORCE FIELDS", "CF-512"],
+  ["BRIDGE MONITOR", "MP-016"], ["LIFEBOATS", "EX-623"],
+  ["CHARGE", "CG-284"], ["LIFE SUPPORT", "SV-118"],
+  ["DOCUMENTATION", "DC-905"], ["MASS CONTROL", "MS-337"],
 ];
 const MATRIX_ROWS = MATRIX_PAIRS.length / 2;
 
-/* Respostes del tribut: textos PROPIS en l'estil del dossier (forma dels
-   torns A-), no els diàlegs de la pel·lícula. */
-const RESP_EVAL = ["NO PUC CALCULAR AQUEST VALOR.", "DADES INSUFICIENTS."];
-const RESP_OPTIONS = ["NO PUC CALCULAR AQUEST VALOR.", "DADES INSUFICIENTS."];
+/* Tribute answers: OWN texts in the dossier style (shape of the
+   A- turns), not the film dialogue. */
+const RESP_EVAL = ["UNABLE TO COMPUTE THIS VALUE.", "INSUFFICIENT DATA."];
+const RESP_OPTIONS = ["UNABLE TO COMPUTE THIS VALUE.", "INSUFFICIENT DATA."];
 const RESP_ORDER = [
-  "ORDRE ESPECIAL D'EMERGENCIA REBUT.",
-  "NOMÉS VALID PER A L'OFICIAL CIENTIFIC.",
-  "", /* bloc separat (A-) */
-  "PRIORITAT: LA CONSULTA QUEDA REGISTRA.",
-  "ENQUAMENT LIMITAT ALS SISTEMA VITALS.",
+  "EMERGENCY SPECIAL ORDER RECEIVED.",
+  "VALID FOR THE SCIENCE OFFICER ONLY.",
+  "", /* separate block (A-) */
+  "PRIORITY: QUERY LOGGED.",
+  "QUERY LIMITED TO LIFE SUPPORT.",
 ];
-const RESP_DEFAULT = ["DADES INSUFICIENTS PER RESPONCRE."];
-const RESP_SINGLE = ["CONSULTA REGISTRA. CAP ACCIO NECESSARIA."];
+const RESP_DEFAULT = ["INSUFFICIENT DATA TO ANSWER."];
+const RESP_SINGLE = ["QUERY LOGGED. NO ACTION NEEDED."];
 
-const TYPE_MS = 75;        /* ~13 l/s: 10-15 l/s del dossier (I), provisional */
-const GAP_LINES_MS = 1800; /* pausa abans d'esborrar la pantalla (provisional) */
+const TYPE_MS = 75;        /* ~13 l/s: dossier 10-15 l/s (I), provisional */
+const GAP_LINES_MS = 1800; /* pause before erasing the screen (provisional) */
 
 let s1Stage = "boot"; /* boot | matrix | tag | ready | answer */
 let s1Buf = "";
@@ -110,7 +110,7 @@ function s1Line(text, cls) {
 }
 
 function s1BuildMatrix() {
-  if (s1MatrixCols.children.length) return; /* skipBoot no la duplica */
+  if (s1MatrixCols.children.length) return; /* skipBoot does not duplicate it */
   const rnd = lcg(2037);
   for (const [name, code] of MATRIX_PAIRS) {
     const p = document.createElement("div");
@@ -132,14 +132,14 @@ function s1ScanMatrix(done) {
   const step = () => {
     for (const p of pairs) p.classList.remove("scan");
     if (i >= MATRIX_PAIRS.length) { done(); return; }
-    /* una fila = dos parells (columnes de la graella) */
+    /* one row = two pairs (grid columns) */
     const row = Math.floor(i / 2);
     const pct = 14 + row * (72 / MATRIX_ROWS);
     s1MatrixScan.style.top = pct + "%";
     pairs[i].classList.add("scan");
     if (i + 1 < pairs.length) pairs[i + 1].classList.add("scan");
     i += 2;
-    setTimeout(step, 130); /* provisional: ritme d'escaneig del dossier (A-) */
+    setTimeout(step, 130); /* provisional: dossier scan rhythm (A-) */
   };
   step();
 }
@@ -160,7 +160,7 @@ function s1NoiseBurst(done) {
       out += ln + (r === 3 || r === 7 ? "\n" : "");
     }
     s1Noise.textContent = out;
-    if (burst < 5) setTimeout(tick, 220); /* provisional (A-: «dades que s'alineen») */
+    if (burst < 5) setTimeout(tick, 220); /* provisional (A-: «data that aligns») */
     else { s1Noise.textContent = ""; done(); }
   };
   tick();
@@ -195,14 +195,14 @@ function s1Start(instant) {
         s1Console.hidden = false;
         s1ShowIndicator();
         s1Stage = "ready";
-      }, 700); /* provisional: durada del rètol (A-) */
+      }, 700); /* provisional: sign duration (A-) */
     });
   });
 }
 
-/* posició vertical de la barra d'escombrat: índex de línia × alçada de línia */
+/* vertical position of the sweep bar: line index × line height */
 function s1SweepTop() {
-  const n = 2 /* indicador */ + s1Log.children.length;
+  const n = 2 /* indicator */ + s1Log.children.length;
   s1Sweep.style.top = n * 1.9 + "em";
 }
 
@@ -211,26 +211,26 @@ function s1Submit() {
   s1Buf = "";
   s1Typed.textContent = "";
   if (!text) return;
-  s1Line(text, "sent"); /* la línia enviada queda subratllada (A-, I) */
+  s1Line(text, "sent"); /* the sent line stays underlined (A-, I) */
   s1Stage = "answer";
   s1Sweep.hidden = false;
   s1SweepTop();
   s1Sweep.classList.remove("run");
-  void s1Sweep.offsetWidth; /* reinicia l'animació (I) */
+  void s1Sweep.offsetWidth; /* restarts the animation (I) */
   s1Sweep.classList.add("run");
   setTimeout(() => {
     s1Sweep.hidden = true;
     s1Sweep.classList.remove("run");
     s1Answer(pickAnswer(text));
-  }, 520); /* provisional: durada de la barra de llum (A-) */
+  }, 520); /* provisional: light bar duration (A-) */
 }
 
 function pickAnswer(q) {
   const t = q.toUpperCase();
-  if (t.includes("ORDRE ESPECIAL") || t.includes("OVERWRITE") || t.includes("CODI")) return RESP_ORDER;
-  if (t.includes("REFORÇ") || t.includes("ENHANCE")) return RESP_ORDER;
-  if (t.includes("AVALU") || t.includes("CALCUL") || t.includes("AVALUACIÓ")) return RESP_EVAL;
-  if (t.includes("OPCIÓ") || t.includes("OPCIO") || t.includes("ALTERNATIVA")) return RESP_OPTIONS;
+  if (t.includes("SPECIAL ORDER") || t.includes("OVERWRITE") || t.includes("CODE")) return RESP_ORDER;
+  if (t.includes("REINFORCE") || t.includes("ENHANCE")) return RESP_ORDER;
+  if (t.includes("EVALUATE") || t.includes("CALCULATE") || t.includes("ASSESS")) return RESP_EVAL;
+  if (t.includes("OPTION") || t.includes("ALTERNATIVE")) return RESP_OPTIONS;
   if (q.trim().endsWith("?") && q.trim().length <= 24) return RESP_SINGLE;
   return RESP_DEFAULT;
 }
@@ -241,7 +241,7 @@ function s1Answer(lines) {
   const nextLine = () => {
     if (idx >= lines.length) {
       setTimeout(() => {
-        /* la pantalla s'esborra i torna a començar per l'indicador (A-) */
+        /* the screen is erased and starts again from the indicator (A-) */
         while (s1Log.firstChild) s1Log.removeChild(s1Log.firstChild);
         s1ShowIndicator();
         s1Stage = "ready";
@@ -262,14 +262,14 @@ function s1Answer(lines) {
       c += 1;
       ln.textContent = text.slice(0, c);
       if (c < text.length) setTimeout(type, TYPE_MS);
-      else setTimeout(nextLine, 240); /* provisional: entre línies (A-) */
+      else setTimeout(nextLine, 240); /* provisional: between lines (A-) */
     };
     type();
   };
   nextLine();
 }
 
-/* ---------- S2: arrencada de la nau ---------- */
+/* ---------- S2: ship boot ---------- */
 function s2Start() {
   const table = $("s2Table");
   const rnd = lcg(1979);
@@ -300,18 +300,18 @@ function s2Start() {
     bits += "\n";
   }
   bin.textContent = bits;
-  /* les pantalles s'encenen soles, una darrere l'altra (A-) */
+  /* the screens light up alone, one after another (A-) */
   const order = ["s2Magenta", "s2Green", "s2Blue", "s2Bin"];
   order.forEach((id, i) => {
     setTimeout(() => $(id).classList.add("on"), 300 + i * 420); /* provisional */
   });
 }
 
-/* ---------- S3: pantalles del pont ---------- */
+/* ---------- S3: bridge screens ---------- */
 const s3Clock = $("s3Clock");
 const s3OrbitLbl = $("s3OrbitLbl");
 const ORBIT_LABELS = ["ORBIT INSERTION", "APPROACH PARK ORBIT", "PARK ORBIT"]; /* A- */
-let s3Sec = 7 * 3600 + 23 * 60 + 20; /* valor del fotograma UI 1:34 (A-), provisional */
+let s3Sec = 7 * 3600 + 23 * 60 + 20; /* value of the UI frame 1:34 (A-), provisional */
 let s3LabelIdx = 0;
 let s3Timer = null;
 let s3ClockTimer = null;
@@ -326,7 +326,7 @@ function s3FmtClock(t) {
 
 function s3Start() {
   const rnd = lcg(3);
-  /* columnes de dades a la dreta (A-) */
+  /* data columns at the right (A-) */
   const dcols = $("s3Dcols");
   for (let c = 0; c < 3; c++) {
     const col = document.createElement("div");
@@ -338,7 +338,7 @@ function s3Start() {
     col.textContent = out;
     dcols.appendChild(col);
   }
-  /* relleu de línies taronges amb pics (A-) */
+  /* orange line relief with peaks (A-) */
   const ridge = (seed, base, amp) => {
     const r2 = lcg(seed);
     let pts = "0," + (160 - base);
@@ -350,7 +350,7 @@ function s3Start() {
   };
   $("s3Ridge1").setAttribute("points", ridge(11, 30, 110));
   $("s3Ridge2").setAttribute("points", ridge(29, 12, 60));
-  /* mapa de punts groc-verd (A-) */
+  /* yellow-green dot map (A-) */
   const dots = $("s3MapDots");
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 14; c++) {
@@ -362,7 +362,7 @@ function s3Start() {
       dots.appendChild(el);
     }
   }
-  /* rellotge hh:mm:ss i rotació d'etiquetes orbitals (A-) */
+  /* hh:mm:ss clock and orbit label rotation (A-) */
   s3Clock.textContent = s3FmtClock(s3Sec);
   s3Timer = setInterval(() => {
     s3Sec += 1;
@@ -371,13 +371,13 @@ function s3Start() {
   s3ClockTimer = setInterval(() => {
     s3LabelIdx = (s3LabelIdx + 1) % ORBIT_LABELS.length;
     s3OrbitLbl.textContent = ORBIT_LABELS[s3LabelIdx];
-  }, 6000); /* provisional: ritme del cicle d'etiquetes (Buit al dossier) */
+  }, 6000); /* provisional: label cycle rhythm (Gap in the dossier) */
 }
 
-/* ---------- S4: autodestrucció ---------- */
+/* ---------- S4: self-destruction ---------- */
 const s4Screen = $("s4Screen");
 const s4Box = $("s4Box");
-let s4N = 10371; /* 5 xifres: valor del fotograma UI 4:20 (A-), provisional */
+let s4N = 10371; /* 5 digits: value of the UI frame 4:20 (A-), provisional */
 let s4Counting = false;
 let s4Timer = null;
 
@@ -389,7 +389,7 @@ function s4Render() {
 function s4Start(instant) {
   s4Render();
   if (instant) { s4Counting = true; s4Render(); return; }
-  /* comença comptant de seguida: la pel·lícula no mostra cap control (A-) */
+  /* starts counting right away: the film shows no control (A-) */
   setTimeout(() => {
     s4Counting = true;
     s4Render();
@@ -397,11 +397,11 @@ function s4Start(instant) {
       s4N -= 1;
       if (s4N <= 0) { clearInterval(s4Timer); s4Timer = null; }
       s4Render();
-    }, 260); /* provisional: ritme del comptador (Buit al dossier) */
+    }, 260); /* provisional: counter rhythm (Gap in the dossier) */
   }, 1200);
 }
 
-/* ---------- navegació entre vistes ---------- */
+/* ---------- view navigation ---------- */
 let current = "s1";
 const inited = { s1: false, s2: false, s3: false, s4: false };
 function setView(v) {
@@ -416,14 +416,14 @@ function setView(v) {
 }
 const INIT = { s1: () => s1Start(), s2: () => s2Start(), s3: () => s3Start(), s4: () => s4Start() };
 
-/* ---------- teclat global ---------- */
+/* ---------- global keyboard ---------- */
 window.addEventListener("keydown", (e) => {
   const k = e.key;
   if (k === "F1") { setView("s1"); e.preventDefault(); return; }
   if (k === "F2") { setView("s2"); e.preventDefault(); return; }
   if (k === "F3") { setView("s3"); e.preventDefault(); return; }
   if (k === "F4") { setView("s4"); e.preventDefault(); return; }
-  /* la sala de Mother és l'única pantalla amb teclat a la pel·lícula (A-) */
+  /* the Mother room is the only screen with a keyboard in the film (A-) */
   if (current !== "s1" || s1Stage !== "ready") return;
   if (k === "Enter") { s1Submit(); e.preventDefault(); return; }
   if (k === "Backspace") { s1Buf = s1Buf.slice(0, -1); s1Typed.textContent = s1Buf; e.preventDefault(); return; }
@@ -434,21 +434,21 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------- pestanyes (chrome de fake-os, no és UI de la pel·lícula) ---------- */
+/* ---------- tabs (fake-os chrome, not film UI) ---------- */
 $("tab-s1").addEventListener("click", () => setView("s1"));
 $("tab-s2").addEventListener("click", () => setView("s2"));
 $("tab-s3").addEventListener("click", () => setView("s3"));
 $("tab-s4").addEventListener("click", () => setView("s4"));
 
-/* ---------- arrencada ---------- */
+/* ---------- boot ---------- */
 setView("s1");
 
-/* Hooks d'inspecció: no són UI de la pel·lícula. */
+/* Inspection hooks: not film UI. */
 window.MOTHER = {
   get view() { return current; },
   get s1Stage() { return s1Stage; },
   setView,
-  /* salta la seqüència d'arrencada de S1 (per a captures deterministes) */
+  /* skips the S1 boot sequence (for deterministic captures) */
   skipBoot: () => s1Start(true),
   ask: (q) => { s1Buf = q.toUpperCase(); s1Typed.textContent = s1Buf; s1Submit(); },
   get s4Counting() { return s4Counting; },

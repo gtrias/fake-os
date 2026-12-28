@@ -1,46 +1,46 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WOPR — WarGames (1983) · fake-os</title>
-<!-- VT323: la tria dels fans per a terminals retro (etiqueta C del dossier).
-     La font real de la pel·lícula no està identificada (dossier «Punts oberts»).
-     Reserva monoespaiada si hi ha xarxa no. -->
+<!-- VT323: the fans' choice for retro terminals (dossier tag C).
+     The film's real font is not identified (dossier «Open points»).
+     Monospace fallback if there is no network. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-s1">
-  <!-- Barra de navegació: chrome de fake-os, NO és UI de la pel·lícula.
-       Dins de cada pantalla el ratolí no fa res (dossier S1: «Ratolí: no
-       n'hi ha», A-). Les pestanyes són navegació de la col·lecció i també
-       s'obren amb F1/F2/F3. -->
-  <nav class="views" aria-label="Pantalles del WOPR">
-    <a class="back" href="../">← col·lecció</a>
+  <!-- Navigation bar: fake-os chrome, NOT film UI.
+       Inside each screen the mouse does nothing (dossier S1: «Mouse: none
+       at all», A-). The tabs are collection navigation and also
+       open with F1/F2/F3. -->
+  <nav class="views" aria-label="WOPR screens">
+    <a class="back" href="../">← collection</a>
     <span class="sys">WOPR — WarGames (1983)</span>
-    <span class="tabs" role="tablist" aria-label="Pantalles">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · casa del David</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · terminal verd NORAD</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · pantalles grans NORAD</button>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · David's house</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · NORAD green terminal</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · NORAD big screens</button>
     </span>
   </nav>
 
   <main class="stage" id="stage">
-    <!-- ============ S1. Terminal de casa del David (cian) ============ -->
-    <section class="view" id="view-s1" aria-label="S1 — terminal de casa del David">
+    <!-- ============ S1. David's house terminal (cyan) ============ -->
+    <section class="view" id="view-s1" aria-label="S1 — David's house terminal">
       <div class="term cyan" id="s1Term">
         <div class="output" id="s1Output" aria-live="polite"></div>
         <div class="crt" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- ============ S2. Terminal verd de NORAD ============ -->
-    <section class="view" id="view-s2" aria-label="S2 — terminal verd de NORAD" hidden>
+    <!-- ============ S2. NORAD green terminal ============ -->
+    <section class="view" id="view-s2" aria-label="S2 — NORAD green terminal" hidden>
       <div class="term green" id="s2Term">
         <div class="output" id="s2Output" aria-live="polite"></div>
-        <div class="timebar" id="s2Timebar" aria-label="Comptadors de temps">
+        <div class="timebar" id="s2Timebar" aria-label="Time counters">
           <div class="tline" id="s2Elapsed">GAME TIME ELAPSED  45 HRS 34 MIN 08 SEC</div>
           <div class="tline" id="s2Remaining">ESTIMATED TIME REMAINING  27 HRS 58 MIN 26 SEC</div>
         </div>
@@ -48,14 +48,14 @@
       </div>
     </section>
 
-    <!-- ============ S3. Pantalles grans de NORAD ============ -->
-    <section class="view" id="view-s3" aria-label="S3 — pantalles grans de NORAD" hidden>
+    <!-- ============ S3. NORAD big screens ============ -->
+    <section class="view" id="view-s3" aria-label="S3 — NORAD big screens" hidden>
       <div class="wall">
         <div class="row">
-          <!-- A. LAUNCH DETECTION: mapa del món vectorial -->
+          <!-- A. LAUNCH DETECTION: vector world map -->
           <figure class="panel" id="s3pA" aria-label="LAUNCH DETECTION">
             <figcaption>LAUNCH DETECTION</figcaption>
-            <svg viewBox="0 0 400 220" role="img" aria-label="Mapa del món: EUA en blau, URSS en vermell, resta verd">
+            <svg viewBox="0 0 400 220" role="img" aria-label="World map: USA in blue, USSR in red, rest green">
               <g class="map-world">
                 <path d="M18,32 L88,18 L122,38 L112,68 L84,92 L58,78 L28,58 Z"/>
                 <path d="M96,112 L122,120 L116,172 L96,162 L86,130 Z"/>
@@ -82,10 +82,10 @@
             </svg>
           </figure>
 
-          <!-- B. RECOMMENDED TARGETS: mapa dels EUA amb zones -->
+          <!-- B. RECOMMENDED TARGETS: map of the USA with zones -->
           <figure class="panel" id="s3pB" aria-label="RECOMMENDED TARGETS">
             <figcaption>RECOMMENDED TARGETS</figcaption>
-            <svg viewBox="0 0 400 220" role="img" aria-label="Mapa dels EUA amb zones numerades i ciutats">
+            <svg viewBox="0 0 400 220" role="img" aria-label="Map of the USA with numbered zones and cities">
               <g class="us-outline">
                 <path d="M28,60 L60,40 L140,34 L240,30 L330,40 L360,60 L352,96 L330,130 L280,150 L200,158 L120,150 L60,120 L34,92 Z"/>
               </g>
@@ -114,34 +114,34 @@
             </svg>
           </figure>
 
-          <!-- C. COMMAND: tres en ratlla (quadrícula gruixuda, X/O blanques) -->
-          <figure class="panel" id="s3pC" aria-label="COMMAND — tres en ratlla">
+          <!-- C. COMMAND: tic tac toe (thick grid, white X/O) -->
+          <figure class="panel" id="s3pC" aria-label="COMMAND — tic tac toe">
             <figcaption>COMMAND</figcaption>
-            <svg id="s3Board" viewBox="0 0 220 220" role="img" aria-label="Tres en ratlla"></svg>
+            <svg id="s3Board" viewBox="0 0 220 220" role="img" aria-label="Tic tac toe board"></svg>
           </figure>
 
-          <!-- D. Taula de pèrdues (lletra verda) -->
+          <!-- D. Loss table (green lettering) -->
           <figure class="panel text-panel" id="s3pD" aria-label="FORCE LOSS PROJECTION">
             <figcaption class="green-cap">FORCE LOSS PROJECTION -- PERSONNEL</figcaption>
             <div class="ptext">USAF PERSONNEL BY COMMANDS, SOAs, AND DRUs</div>
           </figure>
 
-          <!-- E. Llista d'estratègies -->
+          <!-- E. Strategies list -->
           <figure class="panel text-panel" id="s3pE" aria-label="STRATEGY / WINNER">
-            <figcaption class="sr-only">ESTRATÈGIES</figcaption>
+            <figcaption class="sr-only">STRATEGIES</figcaption>
             <div class="strat" id="s3Strat"></div>
           </figure>
 
-          <!-- F. Missatge final -->
-          <figure class="panel text-panel" id="s3pF" aria-label="Missatge final">
-            <figcaption class="sr-only">MISSATGE FINAL</figcaption>
+          <!-- F. Final message -->
+          <figure class="panel text-panel" id="s3pF" aria-label="Final message">
+            <figcaption class="sr-only">FINAL MESSAGE</figcaption>
             <div class="final" id="s3Final"></div>
           </figure>
         </div>
 
-        <!-- Marcadors taronja en segments, amb etiqueta petita (Buit al
-             dossier: cap lectura) per sobre. Valors del dossier,
-             provisionals: a la pel·lícula els comptadors canvien. -->
+        <!-- Orange segment counters, with a small label (Gap in the
+             dossier: no reading) above. Dossier values,
+             provisional: in the film the counters change. -->
         <div class="counters" id="s3Counters" aria-hidden="true"></div>
       </div>
       <div class="crt wall-crt" aria-hidden="true"></div>

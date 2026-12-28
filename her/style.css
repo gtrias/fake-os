@@ -1,7 +1,7 @@
-/* ONA — paleta i chrome. Paleta càlida pròpia del tribut (recomanació
-   del dossier): provisional, no els valors mesurats als fotogrames
-   del clip (I). La pantalla no mostra text (A-): Quicksand només és
-   per al chrome i per als subtitols simulats de la veu. */
+/* ONA — palette and chrome. The tribute's own warm palette (dossier
+   recommendation): provisional, not the values measured on the clip's
+   frames (I). The screen shows no text (A-): Quicksand is only
+   for the chrome and for the simulated voice subtitles. */
 :root {
   --cream: #f6ecd9;
   --cream-deep: #e7d5ba;
@@ -13,7 +13,7 @@
   --ink: #4a382c;
   --muted: #8a7663;
   --line: rgba(74, 56, 44, 0.28);
-  --sans: "Quicksand", "Trebuchet MS", sans-serif; /* (I) substitut provisional */
+  --sans: "Quicksand", "Trebuchet MS", sans-serif; /* (I) provisional substitute */
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -27,7 +27,7 @@ body {
   line-height: 1.5;
 }
 
-/* ---- chrome (no és UI del sistema) ---- */
+/* ---- chrome (not system UI) ---- */
 .views {
   display: flex;
   align-items: center;
@@ -58,7 +58,7 @@ body {
 kbd { font: inherit; opacity: 0.55; }
 .sound { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); }
 
-/* ---- escenari i pantalla ---- */
+/* ---- stage and screen ---- */
 .stage { flex: 1; display: grid; min-height: 0; }
 .view {
   display: flex;
@@ -75,7 +75,7 @@ kbd { font: inherit; opacity: 0.55; }
   height: min(76vh, 680px);
   background: var(--cream);
   border-radius: 6px;
-  box-shadow: inset 0 0 140px rgba(146, 88, 48, 0.16); /* vinyeta càlida (I) */
+  box-shadow: inset 0 0 140px rgba(146, 88, 48, 0.16); /* warm vignette (I) */
   overflow: hidden;
 }
 .panel {
@@ -107,8 +107,8 @@ kbd { font: inherit; opacity: 0.55; }
 }
 .rest .trace path { stroke: var(--panel); opacity: 0.8; }
 
-/* escala d'icones de la cantonada: quadradets de contorn fi amb un
-   símbol simple, el primer vermell (A- 1:14–1:26); redibuixats (I) */
+/* corner icon scale: thin-outline little squares with a
+   simple symbol, the first red (A- 1:14–1:26); redrawn (I) */
 .ladder { position: absolute; left: 5%; bottom: 8%; width: 120px; height: 120px; }
 .icon {
   position: absolute;
@@ -123,7 +123,7 @@ kbd { font: inherit; opacity: 0.55; }
 .icon path { fill: none; stroke: var(--icon); stroke-width: 1.2; stroke-linecap: round; }
 .icon.red rect { stroke: var(--icon-red); stroke-width: 2.4; }
 
-/* subtitols que simulen la veu (I, provisional) */
+/* subtitles that simulate the voice (I, provisional) */
 .caption {
   position: absolute;
   left: 10%;

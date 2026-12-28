@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,23 +9,23 @@
 <body>
   <!-- One Macintosh screen (SuperMatch 20-T, ~4:3 by inference I), fixed
        1280x960, scaled to the viewport like S2. Positions and sizes are the
-       dossier's «S1: composició» table (percentages of the lit screen,
+       dossier's «S1: composition» table (percentages of the lit screen,
        1-2 point error). Every colour is a CSS variable in style.css: the
        edition (4K vs DVD) is not pinned, so none is definitive. Every text
        carries its dossier tag (A/A-/C/I); illegible text is drawn as
-       smudges (Buit), never invented.
+       smudges (Gap), never invented.
        Controls the film never shows operating carry data-decorative and
-       carry NO listeners (dossier «Buits / Funcionals»): clicking them does
+       carry NO listeners (dossier «Gaps / Functionals»): clicking them does
        nothing, by design. State changes come only from app.js keyboard
        hooks (inspection hooks, not film UI) and the provisional auto-demo.
        S5 (Nedry animation) is NOT built: placement, size, title and loop
-       are Buit in the dossier; deferred to a later phase.
+       are Gaps in the dossier; deferred to a later phase.
        Plan geometry is traced by eye from 01_53_58 / 01_54_04 / image02:
        an approximation, not a measured drawing (I). -->
   <div class="stage">
     <div class="screen state-unlocked" id="screen">
       <!-- Mac menu bar: light band; menu text illegible in every capture
-           (A), drawn as smudges (Buit). -->
+           (A), drawn as smudges (Gap). -->
       <header class="menubar" aria-hidden="true">
         <svg class="apple" viewBox="0 0 24 28" width="14" height="17">
           <path d="M12 7 C10 3 6 2 4 6 C1 11 3 19 7 23 C9 25 11 24 12 23 C13 24 15 25 17 23 C21 19 23 11 20 6 C18 2 14 3 12 7 Z"/>
@@ -39,12 +39,12 @@
       </header>
 
       <!-- Chassis: the blue-grey body the two columns sit on; the columns
-           are separated by this frame (dossier «marc blau»). -->
+           are separated by this frame (dossier «blue frame»). -->
       <div class="chassis" aria-hidden="true"></div>
 
       <!-- Left strip: location / main: / coords, three chips, area / entry:
            and codes (A, 1:53:58). The two last codes are illegible in every
-           capture (Buit): smudges. -->
+           capture (Gap): smudges. -->
       <div class="strip-left">
         <div class="block-black">
           <span>location</span>
@@ -73,7 +73,7 @@
            whitish grid, thick white walls, eight doors. -->
       <section class="viewer" id="viewer" aria-label="Control Room / Plan View">
         <svg class="plan" viewBox="0 0 540 677" role="img"
-             aria-label="Plànol del centre de visitants amb vuit portes">
+             aria-label="Plan of the visitor centre with eight doors">
           <defs>
             <pattern id="gridp" width="27" height="27" patternUnits="userSpaceOnUse">
               <path d="M27 0 H0 V27" fill="none" class="grid-line"/>
@@ -218,7 +218,7 @@
       </div>
 
       <!-- Right column tabs (A): first tab larger and active. Tabs and
-           buttons are decorative (Buit: nobody uses them on screen). -->
+           buttons are decorative (Gap: nobody uses them on screen). -->
       <div class="tabs-row tabs-top">
         <span class="tab tab-active" data-decorative="true" aria-disabled="true">VEHICLE <span class="burger" aria-hidden="true"></span></span>
         <span class="tab" data-decorative="true" aria-disabled="true">TOUR</span>
@@ -239,7 +239,7 @@
           </span>
         </div>
         <div class="mod-view">
-          <svg class="veh-top" viewBox="0 0 320 130" role="img" aria-label="Ford Explorer vist des de dalt">
+          <svg class="veh-top" viewBox="0 0 320 130" role="img" aria-label="Ford Explorer seen from above">
             <rect class="road" x="0" y="56" width="72" height="16"/>
             <circle class="road-dot" cx="10" cy="64" r="2"/><circle class="road-dot" cx="26" cy="64" r="2"/>
             <circle class="road-dot" cx="42" cy="64" r="2"/><circle class="road-dot" cx="58" cy="64" r="2"/>
@@ -285,7 +285,7 @@
       <!-- Reboot module (A, 1:53:58): square green icon with a quadrant
            disc, light box with the volume name. -->
       <section class="module mod-reboot" aria-label="REBOOTING SYSTEM">
-        <svg class="disk-icon" viewBox="0 0 64 64" role="img" aria-label="disc del volum NEDRYLAND">
+        <svg class="disk-icon" viewBox="0 0 64 64" role="img" aria-label="NEDRYLAND volume disc">
           <rect x="2" y="2" width="60" height="60" fill="none" class="disk-edge"/>
           <circle cx="32" cy="32" r="18" class="disk-cream"/>
           <path class="disk-black" d="M32,32 L32,14 A18,18 0 0 1 50,32 Z"/>
@@ -338,7 +338,7 @@
         <div class="row"><span class="pill pill-clear">CLEAR</span><span class="row-text">- Operator - Andres Ramirez dkhd</span></div>
       </section>
 
-      <!-- SYS ICONS bar (A): four Finder icons; labels illegible (Buit):
+      <!-- SYS ICONS bar (A): four Finder icons; labels illegible (Gap):
            smudges. -->
       <div class="sys-icons">
         <span class="sys-label">SYS ICONS</span>

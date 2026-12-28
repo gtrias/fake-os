@@ -1,49 +1,48 @@
-# ONA — comparacions contra els fotogrames de referència
+# ONA — comparisons against the reference frames
 
-Referències: fotogrames extrets amb ffmpeg del clip del dossier
-(`her-2013.md`, taula «Clips vistos»), descarregat amb yt-dlp:
-`f9Hg1x-Ctlw` (IN, 282 s) i `MewaWzkA9SU` (IO, 81 s), tots dos 720p.
-Els fotogrames viuen a `refs/her/` (prefix = clip; el temps és dins
-del clip). `in_00_01_t1` (caixa «OS¹»), `in_00_06_t6` (plànol ample
-del monitor), `in_01_20_t80` i els fotogrames d'IO (`io_*`, la mateixa
-escena amb subtítols) queden com a referències visuals del dossier.
+References: frames extracted with ffmpeg from the dossier clip
+(`her-2013.md`, «Clips viewed» table), downloaded with yt-dlp:
+`f9Hg1x-Ctlw` (IN, 282 s) and `MewaWzkA9SU` (IO, 81 s), both 720p.
+The frames live in `refs/her/` (prefix = clip; the time is within
+the clip). `in_00_01_t1` («OS¹» box), `in_00_06_t6` (wide monitor
+shot), `in_01_20_t80` and the IO frames (`io_*`, the same scene with
+subtitles) remain as the dossier's visual references.
 
-Captures fetes amb `capture.js` (Chrome headless via CDP, viewport
-1280x960, `deviceScaleFactor` 1.25 → PNG 1600x1200) amb
-`prefers-reduced-motion: reduce` per congelar les animacions
-provisionals; els estats es salten amb els hooks `window.HER.*`
-(chrome de fake-os, no del sistema).
+Captures made with `capture.js` (headless Chrome via CDP, viewport
+1280x960, `deviceScaleFactor` 1.25 → PNG 1600x1200) with
+`prefers-reduced-motion: reduce` to freeze the provisional
+animations; the states are skipped with the `window.HER.*` hooks
+(fake-os chrome, not the system's).
 
-Montatges `compare_*.png`: referència a l'esquerra, construcció a la
-dreta.
+`compare_*.png` montages: reference on the left, build on the right.
 
-- `compare_v1_install` — `in_01_16_t76` (IN 1:16, monitor amb el
-  rectangle i el traç) vs `v1`.
-- `compare_v3_voice` — `in_00_30_t30` (IN 0:30, preguntes per veu
-  amb la pantalla que no canvia) vs `v3-q`.
-- `compare_v3_circle` — `in_01_26_t86` (IN 1:26, el traç es tanca en
-  cercle) vs `v3-circle`.
-- `compare_v3_done` — `in_01_28_t88` (IN 1:28, pantalla crema amb
-  només la diagonal d'icones) vs `v3-done`.
-- `compare_v2_rest` — `in_01_28_t88` (IN 1:28) vs `v2`: la pantalla
-  de repòs és una extrapolació del tribut; el dossier té Buit per al
-  que es mostra després de la instal·lació.
+- `compare_v1_install` — `in_01_16_t76` (IN 1:16, monitor with the
+  rectangle and the trace) vs `v1`.
+- `compare_v3_voice` — `in_00_30_t30` (IN 0:30, voice questions
+  with the screen not changing) vs `v3-q`.
+- `compare_v3_circle` — `in_01_26_t86` (IN 1:26, the trace closes in
+  a circle) vs `v3-circle`.
+- `compare_v3_done` — `in_01_28_t88` (IN 1:28, cream screen with
+  only the icon diagonal) vs `v3-done`.
+- `compare_v2_rest` — `in_01_28_t88` (IN 1:28) vs `v2`: the rest
+  screen is a tribute extrapolation; the dossier has a Gap for what
+  is shown after the setup.
 
-## Diferències que queden (provisional, no inventat)
+## Differences that remain (provisional, not invented)
 
-- Paleta i tipografia: pròpies del tribut (I); els valors mesurats
-  als fotogrames i la font de la pel·lícula (dossier: Buit) no es
-  copien.
-- Traç: dibuix redibuixat (la checklist del dossier demana dibuix
-  propi, no el traç d'OS1); la cinta enrevessada i l'anell del film
-  no es reprodueixen.
-- Icones: quadradets de contorn fi redibuixats amb símbols simples
-  (A- els descriu; I els redibuixa); el seu significat és Buit al
+- Palette and typography: the tribute's own (I); the values measured
+  on the frames and the film's font (dossier: Gap) are not
+  copied.
+- Trace: redrawn drawing (the dossier checklist asks for own drawing,
+  not the OS1 trace); the film's tangled ribbon and ring are not
+  reproduced.
+- Icons: thin-outline little squares redrawn with simple symbols
+  (A- describes them; I redraws them); their meaning is a Gap in the
   dossier.
-- Veu: simulada amb subtitols de text; el diàleg de la pel·lícula no
-  es transcriu (I) i les preguntes són paràfrasis de les descripcions
-  d'A- (sociabilitat, veu d'home o de dona, relació amb la mare).
-- Ritmes i durades: provisionals (I); el so de la instal·lació no és
-  analitzat al dossier.
-- No construït: cap cara ni avatar (A-/C); la pantalla no respon a
-  cap entrada (la interacció és per veu).
+- Voice: simulated with text subtitles; the film's dialogue is not
+  transcribed (I) and the questions are paraphrases of the A- descriptions
+  (sociability, man's or woman's voice, relationship with the mother).
+- Rhythms and durations: provisional (I); the setup sound is not
+  analysed in the dossier.
+- Not built: no face or avatar (A-/C); the screen does not respond to
+  any input (the interaction is by voice).

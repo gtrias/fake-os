@@ -2,7 +2,7 @@
 
 ## Intent
 
-Reproduce the Macintosh NEDRYLAND interface that appears in Jurassic Park (1993), the system Nedry uses to control the park fences. The reference dossier is at `memory/research/so-jurassic-park-1993.md` (sections «S1: composició» and «S1: textos literals»). Reference screenshots are at `refs/s1/`.
+Reproduce the Macintosh NEDRYLAND interface that appears in Jurassic Park (1993), the system Nedry uses to control the park fences. The reference dossier is at `memory/research/so-jurassic-park-1993.md` (sections «S1: composition» and «S1: literal texts»). Reference screenshots are at `refs/s1/`.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -50,6 +50,6 @@ node s1/test.js
 
 ## Sources
 
-- Dossier: `memory/research/so-jurassic-park-1993.md` (sections «S1: composició», «S1: textos literals», «S1 per construir»)
+- Dossier: `memory/research/so-jurassic-park-1993.md` (sections «S1: composition», «S1: literal texts», «S1 to build»)
 - Screenshots: Fabien Sanglard, scifiinterfaces.com, archive.irixnet.org
 - Labels: A = seen in screenshot with timestamp; A- = without timestamp; C = third parties; I = inference

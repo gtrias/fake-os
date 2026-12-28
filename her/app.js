@@ -1,17 +1,17 @@
 "use strict";
-/* ONA — homenatge a Her (2013) per a fake-os.
-   Dossier del Researcher: her-2013.md (etiquetes A-/B/C/I, revisió
-   2027-01-26). Homenatge, no còpia: nom propi (ONA), paleta pròpia i
-   traç dibuixat de nou; el traç ondulat i la marca «OS1» són elements
-   identificatius de la pel·lícula i no es reprodueixen (recomanació
-   del dossier; la checklist demana dibuix propi, no el traç d'OS1).
-   Principis (A-): pantalla càlida quasi buida, un sol element que
-   respira, instal·lació per veu amb preguntes curtes i personals que
-   talla les respostes, assistent només de veu sense cara.
-   (I) paleta, tipografia, xilos, ritmes i subtitols simulats són
-   propis del tribut: el dossier té Buit per a la font i el so de la
-   pel·lícula, i el diàleg no es transcriu.
-   Hooks de chrome de fake-os (no UI del sistema): window.HER.* */
+/* ONA — a Her (2013) tribute for fake-os.
+   Researcher dossier: her-2013.md (tags A-/B/C/I, revision
+   2027-01-26). Tribute, not copy: own name (ONA), own palette and
+   redrawn trace; the wavy trace and the «OS1» mark are film
+   identifying elements and are not reproduced (dossier
+   recommendation; the checklist asks for own drawing, not the OS1 trace).
+   Principles (A-): warm almost-empty screen, a single element that
+   breathes, voice setup with short personal questions that
+   cut the answers, faceless voice-only assistant.
+   (I) palette, typography, chimes, rhythms and simulated subtitles are
+   the tribute's own: the dossier has a Gap for the film's font and sound,
+   and the dialogue is not transcribed.
+   Fake-os chrome hooks (not system UI): window.HER.* */
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,7 +22,7 @@ const ONA = {
   lastBeep: null,
 };
 
-/* ---- so: xilo suau al final de la càrrega (I, no analitzat) ---- */
+/* ---- sound: soft chime at the end of the loading (I, not analysed) ---- */
 let soundOn = true;
 let actx = null;
 function chime() {
@@ -47,22 +47,22 @@ function chime() {
       osc.start(t0);
       osc.stop(t0 + 0.65);
     });
-  } catch { /* el so és opcional i provisional */ }
+  } catch { /* sound is optional and provisional */ }
 }
 
-/* ---- traç: dibuix propi del tribut (checklist: no el traç d'OS1) ---- */
-/* Un sol traç que fa ones suaus com una cinta i es tanca en cercle
-   quan acaba la càrrega (principi A-). L'ona, l'amplitud i l'anell
-   són redibuixats (I): ones obertes i simètriques, no la cinta
-   enrevessada del film. */
+/* ---- trace: tribute's own drawing (checklist: not the OS1 trace) ---- */
+/* A single trace that makes smooth waves like a ribbon and closes in a circle
+   when the loading ends (A- principle). The wave, the amplitude and the ring
+   are redrawn (I): open and symmetric waves, not the film's
+   tangled ribbon. */
 const TRACE = { w: 640, h: 360, n: 56 };
 
 function tracePoint(u, phase, amp, morph) {
   const { w, h } = TRACE;
-  const env = Math.sin(Math.PI * u); /* estretiment als extrems */
+  const env = Math.sin(Math.PI * u); /* tapering at the ends */
   const x = w * (0.2 + 0.6 * u);
   const y = h / 2 + amp * env * Math.sin(u * Math.PI * 3.1 + phase);
-  const a = -Math.PI / 2 + u * Math.PI * 2; /* anell de tancament */
+  const a = -Math.PI / 2 + u * Math.PI * 2; /* closing ring */
   const r = Math.min(w, h) * 0.21;
   const cx = w / 2 + r * Math.cos(a);
   const cy = h / 2 + r * Math.sin(a);
@@ -82,7 +82,7 @@ function tracePath(phase, amp, morph) {
   return d;
 }
 
-/* ---- respir: un sol element que viu (principi del dossier) ---- */
+/* ---- breath: a single element that lives (dossier principle) ---- */
 const breath = {
   v1: { phase: 0.9, amp: 26, speed: 1, ampNow: 22 },
   v2: { phase: 0.5, amp: 15, speed: 0.45, ampNow: 13 },
@@ -95,7 +95,7 @@ function breathe(dt) {
   });
 }
 
-/* ---- creació ---- */
+/* ---- creation ---- */
 const SVG_NS = "http://www.w3.org/2000/svg";
 function sv(tag, attrs) {
   const n = document.createElementNS(SVG_NS, tag);
@@ -109,15 +109,15 @@ function el(tag, cls, text) {
   return n;
 }
 
-/* icones de la cantonada: quadradets de contorn fi amb un símbol
-   simple; el primer, vermell (A- 1:14–1:26). Redibuixats (I). */
+/* corner icons: thin-outline little squares with a simple
+   symbol; the first one, red (A- 1:14–1:26). Redrawn (I). */
 const ICON_SYMBOLS = [
-  "", /* 0: quadrat vermell planer */
+  "", /* 0: plain red square */
   "M 5 13 L 15 7", /* 1: diagonal */
-  "M 10 7.5 a 2.5 2.5 0 1 0 0.01 0", /* 2: cercle */
-  "M 10 9.6 a 0.5 0.5 0 1 0 0.01 0", /* 3: punt */
-  "M 10 6.5 L 10 13.5 M 6.5 10 L 13.5 10", /* 4: creu */
-  "M 6 13.5 L 13 6.5 L 14.5 8", /* 5: ploma */
+  "M 10 7.5 a 2.5 2.5 0 1 0 0.01 0", /* 2: circle */
+  "M 10 9.6 a 0.5 0.5 0 1 0 0.01 0", /* 3: dot */
+  "M 10 6.5 L 10 13.5 M 6.5 10 L 13.5 10", /* 4: cross */
+  "M 6 13.5 L 13 6.5 L 14.5 8", /* 5: pen */
 ];
 function buildIcon(i) {
   const d = el("div", i === 0 ? "icon red" : "icon");
@@ -161,32 +161,32 @@ function updateIcons(view, target) {
   screens[view].icons.forEach((ic, i) => ic.classList.toggle("up", i < target));
 }
 
-/* ============ V3. seqüència d'instal·lació per veu (simulada) ============ */
-/* Veu neutra que fa tres preguntes curtes i personals (descripcions
-   d'A-: sociabilitat, veu d'home o de dona, relació amb la mare),
-   talla les respostes abans qu acabin i demana que s'esperi (A-);
-   al final el traç es tanca en cercle, les icones pugen una a una i
-   el rectangle s'esvaeix deixa la pantalla crema (A- 1:14–1:26).
-   Els textos són paràfrasis propies: el dossier no transcriu el
-   diàleg (I, provisional). Cap cara ni avatar (A-/C). */
+/* ============ V3. voice setup sequence (simulated) ============ */
+/* Neutral voice asking three short personal questions (A- descriptions:
+   sociability, man's or woman's voice, relationship with the mother),
+   cutting the answers before they end and asking to wait (A-);
+   at the end the trace closes in a circle, the icons rise one by one and
+   the rectangle fades leaving the cream screen (A- 1:14–1:26).
+   The texts are own paraphrases: the dossier does not transcribe the
+   dialogue (I, provisional). No face or avatar (A-/C). */
 const SCRIPT = [
-  { id: "saluda", voice: "Hola. Abans de començar, tres preguntes curtes.", ms: 2400, reset: true },
-  { id: "q1", voice: "Com d'extrovertit ets?", ms: 2200 },
-  { id: "a1", user: "Doncs la veritat és que amb la gent nova", ms: 1700, cut: 0.62 },
-  { id: "w1", voice: "Un moment, si us plau.", ms: 1700 },
-  { id: "q2", voice: "Vols una veu d'home o de dona?", ms: 2200 },
-  { id: "a2", user: "La que vulguis, però prefereixo", ms: 1500, cut: 0.55 },
-  { id: "w2", voice: "Espera un segon.", ms: 1700 },
-  { id: "q3", voice: "Com és la teva relació amb la mare?", ms: 2400 },
-  { id: "a3", user: "És una relació complicada, diria jo", ms: 1700, cut: 0.6 },
-  { id: "w3", voice: "Ja estic aquí. Deixa'm carregar.", ms: 1900 },
+  { id: "greet", voice: "Hi. Before we start, three short questions.", ms: 2400, reset: true },
+  { id: "q1", voice: "How extroverted are you?", ms: 2200 },
+  { id: "a1", user: "Well the truth is that with new people", ms: 1700, cut: 0.62 },
+  { id: "w1", voice: "One moment, please.", ms: 1700 },
+  { id: "q2", voice: "Do you want a man's or a woman's voice?", ms: 2200 },
+  { id: "a2", user: "Any one you like, but I prefer", ms: 1500, cut: 0.55 },
+  { id: "w2", voice: "Hold on a second.", ms: 1700 },
+  { id: "q3", voice: "What is your relationship with your mother like?", ms: 2400 },
+  { id: "a3", user: "It's a complicated relationship, I would say", ms: 1700, cut: 0.6 },
+  { id: "w3", voice: "I'm here now. Let me load.", ms: 1900 },
   { id: "circle", morph: true, ms: 3200 },
   { id: "fade", fade: true, chime: true, ms: 2400 },
-  { id: "done", voice: "Gràcies per esperar. Estic aquí.", ms: 0 },
+  { id: "done", voice: "Thanks for waiting. I'm here.", ms: 0 },
 ];
 const CIRCLE = 10;
 const FADE = 11;
-const TYPE_MS = 70; /* (I) velocitat de teclat provisional */
+const TYPE_MS = 70; /* (I) provisional keyboard speed */
 
 let timers = [];
 let typeTimer = 0;
@@ -212,7 +212,7 @@ function setCaption(s, instant) {
       typeTimer = setInterval(() => {
         n++;
         capUser.textContent = s.user.slice(0, n);
-        if (n >= cut) clearInterval(typeTimer); /* el sistema talla la resposta */
+        if (n >= cut) clearInterval(typeTimer); /* the system cuts the answer */
       }, TYPE_MS);
     }
   }
@@ -272,7 +272,7 @@ function startSeq() {
 function jump(i) {
   clearTimers();
   resetSeqVisuals();
-  /* reprodueix la línia tallada: l'últim pas d'usuari abans de i (A-) */
+  /* replays the cut line: the last user step before i (A-) */
   for (let j = i; j >= 1; j--) {
     if (SCRIPT[j].user) {
       $("cap-user").textContent = cutText(SCRIPT[j]);
@@ -283,7 +283,7 @@ function jump(i) {
   drawTraces();
 }
 
-/* ============ navegació i dibuix (chrome) ============ */
+/* ============ navigation and drawing (chrome) ============ */
 const VIEWS = ["v1", "v2", "v3"];
 function setView(v) {
   ONA.state.view = v;
@@ -342,7 +342,7 @@ function boot() {
   }
 }
 
-/* hooks de chrome de fake-os per a proves i captures */
+/* fake-os chrome hooks for tests and captures */
 ONA.setView = setView;
 ONA.jump = jump;
 ONA.replay = startSeq;

@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (blade-runner/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar les animacions provisionals; els estats es salten amb els
-   hooks window.HACKERS.* (chrome de fake-os, no UI de la pel·lícula).
-   Ús: node capture.js <out.png> <estat>
-   estats: s1, s1-attack, s2, s2-attack, s3-launch, s3-attack,
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (blade-runner/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional animations; the states are skipped with the
+   window.HACKERS.* hooks (fake-os chrome, not film UI).
+   Usage: node capture.js <out.png> <state>
+   states: s1, s1-attack, s2, s2-attack, s3-launch, s3-attack,
    s3-davinci, collection */
 
 const { spawn } = require("node:child_process");
@@ -41,7 +41,7 @@ async function main() {
     } catch { /* el chrome encara arrenca */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -64,7 +64,7 @@ async function main() {
 
   const url = "http://127.0.0.1:" + HTTP_PORT + "/" + (state === "collection" ? "" : "hackers/");
   await send("Page.navigate", { url });
-  await sleep(900); /* càrrega */
+  await sleep(900); /* load */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr });
@@ -85,7 +85,7 @@ async function main() {
     await sleep(400);
   } else if (state === "s3-attack") {
     await evalJs("window.HACKERS.setView('s3'); window.HACKERS.launch()");
-    await sleep(1200); /* REDUCED: el personatge es queda a mig camí */
+    await sleep(1200); /* REDUCED: the character stays mid-way */
   } else if (state === "s3-davinci") {
     await evalJs("window.HACKERS.setView('s3'); window.HACKERS.launch(); window.HACKERS.infect()");
     await sleep(600);

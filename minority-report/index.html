@@ -1,64 +1,64 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIDRE — homenatge a Minority Report (2002) · fake-os</title>
-<!-- Homenatge, no còpia: el sistema porta nom propi (VIDRE) i dades i
-     textos propis; cap diàleg ni text de pantalla de la pel·lícula es
-     transcriu (recomanació del dossier del Researcher).
-     Principis (etiquetes A/A-/B/C/I del dossier minority-report-2002):
-     pantalla de vidre transparent i corbada, gran com una paret (A-);
-     fragments de visió en gris i blanc, sense marc i amb les vores
-     difuminades, que suren a diferents profunditats (A-); franja de
-     xifres petites a la vora de dalt (A-); fitxes de persones, llistes
-     de cerca i plànols de carrers i cases dibuixats de nou (A-); gestos
-     amplis de director d'orquestra amb guants negres i cap cursor (A-).
-     (I) la paleta de gris i blanc fred amb accents cian són valors de
-     treball de les mostres del dossier; la tipografia és desconeguda:
-     la monoestreta és provisional; el ritme de la deriva, les disposicions
-     i els llindars dels gestos no estan documentats. -->
+<title>VIDRE — a Minority Report (2002) tribute · fake-os</title>
+<!-- Tribute, not copy: the system carries its own name (VIDRE) and own data and
+     texts; no film dialogue or on-screen text is
+     transcribed (recommendation of the Researcher dossier).
+     Principles (dossier tags A/A-/B/C/I of minority-report-2002):
+     transparent curved glass screen, big as a wall (A-);
+     gray and white vision fragments, frameless with blurred
+     edges, floating at different depths (A-); a strip of
+     small digits at the top edge (A-); people cards, search lists
+     and redrawn street and house plans (A-); broad
+     conductor gestures with black gloves and no cursor (A-).
+     (I) the cold gray and white palette with cyan accents are working values
+     of the dossier samples; the typography is unknown:
+     the condensed mono is provisional; the drift rhythm, the layouts
+     and the gesture thresholds are not documented. -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="view-v1">
-  <!-- Navegació: chrome de fake-os, NO és UI del sistema. Pestanyes
-       F1-F3; la interacció dins del vidre és per gestos (A-). -->
-  <nav class="views" aria-label="Vistes de VIDRE">
-    <a class="back" href="../">← col·lecció</a>
-    <span class="sys">VIDRE — homenatge a Minority Report (2002)</span>
-    <span class="tabs" role="tablist" aria-label="Vistes">
-      <button type="button" id="tab-v1" role="tab" aria-selected="true">visió <kbd>F1</kbd></button>
-      <button type="button" id="tab-v2" role="tab" aria-selected="false">gestos <kbd>F2</kbd></button>
-      <button type="button" id="tab-v3" role="tab" aria-selected="false">dades <kbd>F3</kbd></button>
+  <!-- Navigation: fake-os chrome, NOT system UI. The
+       F1-F3 tabs; the interaction inside the glass is by gestures (A-). -->
+  <nav class="views" aria-label="VIDRE views">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">VIDRE — a Minority Report (2002) tribute</span>
+    <span class="tabs" role="tablist" aria-label="Views">
+      <button type="button" id="tab-v1" role="tab" aria-selected="true">vision <kbd>F1</kbd></button>
+      <button type="button" id="tab-v2" role="tab" aria-selected="false">gestures <kbd>F2</kbd></button>
+      <button type="button" id="tab-v3" role="tab" aria-selected="false">data <kbd>F3</kbd></button>
     </span>
   </nav>
 
   <main class="stage">
-    <!-- ============ V1. Pantalla de visió ============ -->
-    <section class="view" id="view-v1" aria-label="V1 — pantalla de visió">
+    <!-- ============ V1. Vision screen ============ -->
+    <section class="view" id="view-v1" aria-label="V1 — vision screen">
       <div class="glass" id="glass-v1">
         <div class="strip" id="strip-v1" aria-hidden="true"></div>
         <div class="layer" id="layer-v1"></div>
       </div>
-      <p class="note" data-decorative>pantalla de vidre transparent i corbada, gran com una paret; fragments en gris i blanc sense marc que suren a profunditats diferents; franja de xifres petites a la vora de dalt (A-)</p>
+      <p class="note" data-decorative>transparent curved glass screen, big as a wall; frameless gray and white fragments floating at different depths; a strip of small digits at the top edge (A-)</p>
     </section>
 
-    <!-- ============ V2. Interacció per gestos ============ -->
-    <section class="view" id="view-v2" aria-label="V2 — interacció per gestos" hidden>
+    <!-- ============ V2. Gesture interaction ============ -->
+    <section class="view" id="view-v2" aria-label="V2 — gesture interaction" hidden>
       <div class="glass" id="glass-v2">
         <div class="strip" id="strip-v2" aria-hidden="true"></div>
         <div class="layer" id="layer-v2"></div>
       </div>
-      <p class="note" data-decorative>cap cursor: clic = mà oberta atura, arrossegar = agafa i mou, escombrada ràpida = aparta, roda o pinça = amplia, gir de canell amb dos dits = gira (A-; llindars provisionals, I)</p>
+      <p class="note" data-decorative>no cursor: click = open hand stops, drag = grabs and moves, fast sweep = pushes away, wheel or pinch = zooms, wrist turn with two fingers = rotates (A-; provisional thresholds, I)</p>
     </section>
 
-    <!-- ============ V3. Panell de dades ============ -->
-    <section class="view" id="view-v3" aria-label="V3 — panell de dades" hidden>
+    <!-- ============ V3. Data panel ============ -->
+    <section class="view" id="view-v3" aria-label="V3 — data panel" hidden>
       <div class="glass" id="glass-v3">
         <div class="strip" id="strip-v3" aria-hidden="true"></div>
         <div class="panel" id="panel-v3"></div>
       </div>
-      <p class="note" data-decorative>llistes de cerca, fitxes de persones amb foto i plànols de carrers i cases dibuixats de nou, amb regle de coordenades a sota (A-; les dades són del tribut)</p>
+      <p class="note" data-decorative>search lists, people cards with photo and redrawn street and house plans, with a coordinate rule below (A-; the data are the tribute's own)</p>
     </section>
   </main>
   <script src="app.js"></script>

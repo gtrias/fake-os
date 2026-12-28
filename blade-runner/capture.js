@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (tron/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar les animacions provisionals; els estats es salten amb els
-   hooks window.ESPER.*.
-   Ús: node capture.js <out.png> <estat>
-   estats: idle, moving, zoom, print, collection */
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (tron/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional animations; the states are skipped with the
+   window.ESPER.* hooks.
+   Usage: node capture.js <out.png> <state>
+   states: idle, moving, zoom, print, collection */
 
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -37,10 +37,10 @@ async function main() {
       const list = await res.json();
       page = list.find((t) => t.type === "page");
       if (page) break;
-    } catch { /* el chrome encara arrenca */ }
+    } catch { /* chrome still booting */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -63,7 +63,7 @@ async function main() {
 
   const url = "http://127.0.0.1:" + HTTP_PORT + "/" + (state === "collection" ? "" : "blade-runner/");
   await send("Page.navigate", { url });
-  await sleep(1200); /* càrrega + foto */
+  await sleep(1200); /* load + photo */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr });
@@ -72,13 +72,13 @@ async function main() {
 
   if (state === "moving") {
     await evalJs("window.ESPER.command('move')");
-    await sleep(400); /* dins la seqüència: cian + creu desplaçada */
+    await sleep(400); /* inside the sequence: cyan + moved cross */
   } else if (state === "zoom") {
     await evalJs("window.ESPER.command('zoom')");
-    await sleep(800); /* rectangles concèntrics actius + salt d'enquadrament */
+    await sleep(800); /* concentric rectangles active + framing jump */
   } else if (state === "print") {
     await evalJs("window.ESPER.command('print')");
-    await sleep(1900); /* còpia fora de la ranura */
+    await sleep(1900); /* copy out of the slot */
   }
 
   const shot = await send("Page.captureScreenshot", { format: "png" });

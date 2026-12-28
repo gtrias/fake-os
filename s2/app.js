@@ -7,7 +7,7 @@
    inventing `help`, `ls`, `display`, `system` are NOT film-documented and
    are not presented as such here; help/history/echo/clear/exit/research
    are local fake-os conveniences only. Magic-word sequence: source C
-   (fan recreation), provisional. Ping IP readings: A-/I, digits dubtoses.
+   (fan recreation), provisional. Ping IP readings: A-/I, digits doubtful.
    Terminal font is Courier by inference (I); blue is not fixed (see
    --term-bg in style.css). Blocked gaps — magic word, order/duration of
    fences and doors, EXECUTE ?, system ready, Nedry S5 — are NOT
@@ -26,7 +26,7 @@ let histIndex = -1;
 let draft = "";
 let accessAttempts = 0;
 
-// Hosts from the ping still (0:40:49, A in set; readings A-/I, dubtoses).
+// Hosts from the ping still (0:40:49, A in set; readings A-/I, doubtful).
 const HOSTS = [
   { name: "mail.sgi.com", ip: "192.117.2.25" },
   { name: "tour.sgi.com", ip: "192.117.14.23" },
@@ -100,7 +100,7 @@ const commands = {
   research() {
     print("Provisional / still uncertain (dossier):");
     print("  • Magic-word sequence: source C (fan recreation), no frontal still — provisional.");
-    print("  • Ping IP digits: readings A-/I, dubtoses; host names end in .sgi.com.");
+    print("  • Ping IP digits: readings A-/I, doubtful; host names end in .sgi.com.");
     print("  • Terminal blue: #031640 (Sanglard) vs #082a84 (DVD) — neither definitive;");
     print("    working value lives in the --term-bg CSS variable.");
     print("  • Terminal font: Courier is an inference (I); stills show a Courier-like slab serif.");

@@ -1,15 +1,15 @@
 "use strict";
-/* LYRA — homenatge a Star Trek TNG (1987–94) per a fake-os.
-   Dossier del Researcher: star-trek-tng-lcars.md (etiquetes A-/B/C/I).
-   El disseny de pantalles de la sèrie és protegit per CBS: aquí no hi
-   ha nom, siluetes de colzes, paleta ni textos de la sèrie. Tot el
-   que no surt a cap fotograma va marcat com a provisional (I):
-   paleta, tipografia, pitets, disposicions.
-   Hooks de chrome de fake-os (no UI del sistema): window.LYRA.* */
+/* LYRA — a Star Trek TNG tribute (1987–94) for fake-os.
+   Researcher dossier: star-trek-tng-lcars.md (tags A-/B/C/I).
+   The series' screen design is protected by CBS: here there is no
+   name, elbow silhouettes, palette or texts of the series. Everything
+   that does not appear in any frame is marked as provisional (I):
+   palette, typography, beeps, layouts.
+   Fake-os chrome hooks (not system UI): window.LYRA.* */
 
 const $ = (id) => document.getElementById(id);
 
-/* colors: variables CSS provisionals amb el mateix nom a style.css */
+/* colours: provisional CSS variables with the same name in style.css */
 function cssVar(name, fallback) {
   if (typeof getComputedStyle === "function") {
     const v = getComputedStyle(document.documentElement).getPropertyValue(name);
@@ -18,14 +18,14 @@ function cssVar(name, fallback) {
   return fallback;
 }
 
-/* aleatorietat determinista (LCG): captures reproduïbles */
+/* deterministic randomness (LCG): reproducible captures */
 let _seed = 246813579;
 function rnd() {
   _seed = (_seed * 1103515245 + 12345) & 0x7fffffff;
   return _seed / 0x7fffffff;
 }
 
-/* ---- so: pitets quadrats curts (I, no analitzats al dossier) ---- */
+/* ---- sound: short square beeps (I, not analysed in the dossier) ---- */
 let soundOn = true;
 let actx = null;
 const LYRA = {
@@ -52,10 +52,10 @@ function beep(freq, dur) {
     gain.connect(actx.destination);
     osc.start();
     osc.stop(actx.currentTime + dur);
-  } catch { /* el so és opcional i provisional */ }
+  } catch { /* sound is optional and provisional */ }
 }
 
-/* ---- utilitats de creació ---- */
+/* ---- creation utilities ---- */
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -69,18 +69,18 @@ function sv(tag, attrs) {
   return n;
 }
 
-/* ============ V1. Consola tàctil plana (A- 1:12–1:19, 3:29) ============ */
-/* grups separats per barres de color; botons rectangulars arrodonits;
-   cap tecla física: només tocs (A-). Disposició i colors propis (I). */
+/* ============ V1. Flat touch console (A- 1:12–1:19, 3:29) ============ */
+/* groups separated by colour bars; rounded rectangular buttons;
+   no physical keys: only taps (A-). Layout and colours own (I). */
 const CONSOLE_GROUPS = [
   { bar: "k-butter", rows: [
-    [{ k: "k-butter", label: "escuts" }, { k: "k-teal", label: "sensors" }, { k: "k-butter" }, { k: "k-orchid", label: "fotons" }],
-    [{ k: "k-teal" }, { k: "k-butter", label: "potència" }, { k: "k-coral" }],
+    [{ k: "k-butter", label: "shields" }, { k: "k-teal", label: "sensors" }, { k: "k-butter" }, { k: "k-orchid", label: "photons" }],
+    [{ k: "k-teal" }, { k: "k-butter", label: "power" }, { k: "k-coral" }],
     [{ k: "k-butter" }, { k: "k-teal" }, { k: "k-orchid" }],
   ] },
   { bar: "k-teal", rows: [
     [{ k: "k-orchid", label: "nav" }, { k: "k-butter" }, { k: "k-butter" }, { k: "k-teal", label: "com" }],
-    [{ k: "k-butter" }, { k: "k-teal" }, { k: "k-coral", label: "vida" }, { k: "k-butter" }],
+    [{ k: "k-butter" }, { k: "k-teal" }, { k: "k-coral", label: "life" }, { k: "k-butter" }],
   ] },
   { bar: "k-coral", rows: [
     [{ k: "k-coral", label: "ops" }, { k: "k-teal" }, { k: "k-orchid" }, { k: "k-butter" }, { k: "k-teal" }],
@@ -88,7 +88,7 @@ const CONSOLE_GROUPS = [
   ] },
   { bar: "k-orchid", rows: [
     [{ k: "k-butter" }, { k: "k-butter", label: "comms" }, { k: "k-coral" }, { k: "k-teal", label: "tacs" }],
-    [{ k: "k-teal" }, { k: "k-orchid" }, { k: "k-butter", label: "escan" }, { k: "k-coral" }],
+    [{ k: "k-teal" }, { k: "k-orchid" }, { k: "k-butter", label: "scan" }, { k: "k-coral" }],
   ] },
 ];
 
@@ -118,13 +118,13 @@ function touchConsole(btn) {
   beep(560 + (i % 5) * 90, 0.05);
   btn.classList.toggle("lit");
   LYRA.touched++;
-  $("status").textContent = "toc: " + btn.getAttribute("data-label");
+  $("status").textContent = "touch: " + btn.getAttribute("data-label");
 }
 
-/* ============ V2. Panell mural de dades (A- 2:31–2:55, 3:29) ============ */
-/* marcs de corba dibuixats de nou: arcs de questó amb cap rodó i buits,
-   no els colzes de la sèrie. Barres arrodonides, xifres en verd/blanc
-   (A-), finestres petites a les cantonades (A-). */
+/* ============ V2. Wall data panel (A- 2:31–2:55, 3:29) ============ */
+/* frames with a redrawn curve: queston arcs with a round head and gaps,
+   not the series' elbows. Rounded bars, digits in green/white
+   (A-), small windows at the corners (A-). */
 function arcFrame(colorA, colorB) {
   const s = sv("svg", { viewBox: "0 0 200 160" });
   s.appendChild(sv("path", {
@@ -176,10 +176,10 @@ function buildWall() {
   root.appendChild(digits);
 
   const corners = [
-    ["c-tl", ["reg 04 · escan", "buit: 0", "cua: −0.02"]],
-    ["c-tr", ["reactor 84%", "deje 12 min", "fletxa γ"]],
-    ["c-bl", ["coblerts ok", "pressió 1.0", "llum: calma"]],
-    ["c-br", ["escan següent", "a 30 s", "nota: 7"]],
+    ["c-tl", ["reg 04 · scan", "gap: 0", "tail: −0.02"]],
+    ["c-tr", ["reactor 84%", "drift 12 min", "arrow γ"]],
+    ["c-bl", ["covers ok", "pressure 1.0", "light: calm"]],
+    ["c-br", ["scan next", "in 30 s", "note: 7"]],
   ];
   for (const [cls, lines] of corners) {
     const w = el("div", "corner " + cls);
@@ -189,11 +189,11 @@ function buildWall() {
   }
 }
 
-/* ============ V3. Esquema de la nau (A- 2:22–3:26) ============ */
-/* tall lateral en línies blau clar sobre negre amb etiquetes petites
-   (A-). El traç és una nau dibuixada per al tribut (I), no la de la
-   sèrie: casc allargat, bombarda al davant, cub a pop amb dos mòduls. */
-const SCHEMA_LABELS = ["pont", "proa", "casc", "eix", "cubs", "potència"];
+/* ============ V3. Ship diagram (A- 2:22–3:26) ============ */
+/* side section in light-blue lines on black with small labels
+   (A-). The trace is a ship drawn for the tribute (I), not the series':
+   elongated hull, bridge bulwark at the front, aft cube with two modules. */
+const SCHEMA_LABELS = ["bridge", "bow", "hull", "axis", "cubes", "power"];
 function buildSchema() {
   const root = $("schema");
   const line = cssVar("--line", "#9fd4e8");
@@ -202,32 +202,32 @@ function buildSchema() {
   const poly = (pts, w) => s.appendChild(sv("polygon", {
     points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: line, "stroke-width": w || 2,
   }));
-  /* casc allargat */
+  /* elongated hull */
   poly([[140, 290], [262, 246], [1178, 232], [1178, 318], [262, 332]]);
-  /* bombarda de pont */
+  /* bridge bulwark */
   poly([[430, 244], [472, 210], [562, 210], [602, 244]]);
-  /* cub de pop */
+  /* aft cube */
   poly([[1178, 204], [1462, 204], [1462, 336], [1178, 336]]);
-  /* dos mòduls (cubs) sota el cub */
+  /* two modules (cubes) under the cube */
   poly([[1222, 336], [1332, 336], [1332, 406], [1222, 406]]);
   poly([[1362, 336], [1452, 336], [1452, 392], [1362, 392]]);
-  /* línies de coberta amb marcatges */
+  /* deck lines with markings */
   for (const y of [262, 280, 298]) {
     s.appendChild(sv("line", { x1: 280, y1: y, x2: 1150, y2: y, stroke: line, "stroke-width": 1, opacity: .55 }));
     for (let x = 320; x < 1150; x += 70) {
       s.appendChild(sv("line", { x1: x, y1: y - 4, x2: x, y2: y + 4, stroke: line, "stroke-width": 1, opacity: .4 }));
     }
   }
-  /* eix vertical del cub */
+  /* vertical axis of the cube */
   s.appendChild(sv("line", { x1: 1318, y1: 204, x2: 1318, y2: 336, stroke: line, "stroke-width": 1, opacity: .6 }));
-  /* etiquetes petites amb línia guia (A-) */
+  /* small labels with guide line (A-) */
   const tags = [
-    ["pont", 516, 186, 516, 208],
-    ["proa", 150, 372, 200, 306],
-    ["casc", 700, 392, 700, 334],
-    ["eix", 1318, 170, 1318, 202],
-    ["cubs", 1277, 452, 1277, 408],
-    ["potència", 1408, 178, 1408, 202],
+    ["bridge", 516, 186, 516, 208],
+    ["bow", 150, 372, 200, 306],
+    ["hull", 700, 392, 700, 334],
+    ["axis", 1318, 170, 1318, 202],
+    ["cubes", 1277, 452, 1277, 408],
+    ["power", 1408, 178, 1408, 202],
   ];
   for (const [label, tx, ty, lx, ly] of tags) {
     s.appendChild(sv("line", { x1: tx, y1: ty + 6, x2: lx, y2: ly, stroke: dim, "stroke-width": 1 }));
@@ -238,16 +238,16 @@ function buildSchema() {
   root.appendChild(s);
 }
 
-/* ============ V4. Taula de situació (A- 1:49–1:58) ============ */
-/* taula horitzontal amb gràfics il·luminats (Colors plans, sense
-   ombres) i terminal vertical petit al costat (A-). */
+/* ============ V4. Situation table (A- 1:49–1:58) ============ */
+/* horizontal table with lit-up graphics (Flat colors, no
+   shadows) and a small vertical terminal beside it (A-). */
 function buildTable() {
   const root = $("htable");
   const pal = ["k-butter", "k-teal", "k-orchid", "k-coral", "k-mint"];
   const charts = [
-    { cap: "flux de potència", type: "bars" },
-    { cap: "escuts", type: "gauge" },
-    { cap: "sonsors", type: "bars" },
+    { cap: "power flux", type: "bars" },
+    { cap: "shields", type: "gauge" },
+    { cap: "sensors", type: "bars" },
   ];
   for (const c of charts) {
     const ch = el("button", "chart");
@@ -268,14 +268,14 @@ function buildTable() {
       s.appendChild(sv("path", { d: "M 15 85 A 85 85 0 0 1 120 8", fill: "none", stroke: cssVar("--c-butter", "#e8c964"), "stroke-width": 6, "stroke-linecap": "round" }));
       ch.appendChild(s);
     }
-    ch.appendChild(el("div", "readout d-mint", c.type === "gauge" ? "escuts 84%" : "flux 0.84"));
+    ch.appendChild(el("div", "readout d-mint", c.type === "gauge" ? "shields 84%" : "flux 0.84"));
     ch.addEventListener("click", () => touchChart(ch, c.cap));
     root.appendChild(ch);
     LYRA.charts = (LYRA.charts || 0) + 1;
   }
   const side = el("div", "chart");
-  side.appendChild(el("div", "cap", "situació"));
-  side.appendChild(el("div", "readout d-ink", "escan " + String(LYRA.scan).padStart(3, "0")));
+  side.appendChild(el("div", "cap", "situation"));
+  side.appendChild(el("div", "readout d-ink", "scan " + String(LYRA.scan).padStart(3, "0")));
   const plot = el("div", "plot");
   for (let i = 0; i < 4; i++) {
     const b = el("div", "cb " + pal[i % pal.length]);
@@ -286,16 +286,16 @@ function buildTable() {
   root.appendChild(side);
 
   const vt = $("vterm");
-  vt.appendChild(el("div", "vcap", "terminal lateral · (I)"));
+  vt.appendChild(el("div", "vcap", "side terminal · (I)"));
   const vrows = [
-    ["vrow", "lyra 4.2 · niu vespra"],
-    ["vrow alt", "curs: estable"],
+    ["vrow", "lyra 4.2 · vesper nest"],
+    ["vrow alt", "course: stable"],
     ["vrow", "reactor: 84%"],
     ["vblock k-teal", ""],
-    ["vrow alt", "llum: calma"],
+    ["vrow alt", "light: calm"],
     ["vblock k-butter", ""],
-    ["vrow", "deje: 12 min"],
-    ["vrow alt", "fletxa: γ"],
+    ["vrow", "drift: 12 min"],
+    ["vrow alt", "arrow: γ"],
   ];
   for (const [cls, txt] of vrows) vt.appendChild(el("div", cls, txt));
 }
@@ -304,10 +304,10 @@ function touchChart(ch, cap) {
   LYRA.touched++;
   LYRA.scan++;
   const side = $("htable").children[3];
-  side.children[1].textContent = "escan " + String(LYRA.scan).padStart(3, "0");
+  side.children[1].textContent = "scan " + String(LYRA.scan).padStart(3, "0");
 }
 
-/* ============ navegació (chrome) ============ */
+/* ============ navigation (chrome) ============ */
 const VIEWS = ["v1", "v2", "v3", "v4"];
 function setView(v) {
   if (!VIEWS.includes(v)) return;
@@ -335,7 +335,7 @@ function boot() {
   setView("v1");
 }
 
-/* hooks de chrome de fake-os per a proves i captures */
+/* fake-os chrome hooks for tests and captures */
 LYRA.setView = setView;
 LYRA.touchConsole = (btn) => touchConsole(btn);
 LYRA.buttons = () => consoleButtons;

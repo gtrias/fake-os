@@ -1,17 +1,17 @@
 "use strict";
-/* MATRIX — The Matrix (1999) i el nmap de The Matrix Reloaded (2003).
-   Dossier del Researcher: matrix-1999.md (etiquetes A-/B/C/I). Tot el
-   que no surt a cap captura o fotograma va marcat com a provisional.
-   Els textos de pantalla són propis del tribut: no es copien les
-   frases conegudes de la pel·lícula («Wake up, Neo…», «Follow the
-   white rabbit», «Knock, knock, Neo.»). (I) els glifs de la pluja són
-   dibuixats a mà per al tribut (trams angulars que aproximen el
-   katakana, alguns girats com en un mirall, barrejats amb xifres).
-   Hooks de chrome de fake-os (no UI de la pel·lícula): window.MATRIX.* */
+/* MATRIX — The Matrix (1999) and the nmap of The Matrix Reloaded (2003).
+   Researcher dossier: matrix-1999.md (tags A-/B/C/I). Everything
+   that does not appear in any capture or frame is marked as provisional.
+   The on-screen texts are the tribute's own: the film's known
+   phrases are not copied («Wake up, Neo…», «Follow the
+   white rabbit», «Knock, knock, Neo.»). (I) the rain glyphs are
+   hand-drawn for the tribute (angular strokes that approximate
+   katakana, some mirrored, mixed with digits).
+   Fake-os chrome hooks (not film UI): window.MATRIX.* */
 
 const $ = (id) => document.getElementById(id);
 
-/* colors: variables CSS provisionals amb el mateix nom a style.css */
+/* colours: provisional CSS variables with the same name in style.css */
 function cssVar(name, fallback) {
   if (typeof getComputedStyle === "function") {
     const v = getComputedStyle(document.documentElement).getPropertyValue(name);
@@ -20,7 +20,7 @@ function cssVar(name, fallback) {
   return fallback;
 }
 
-/* aleatorietat determinista (LCG): captures reproduïbles */
+/* deterministic randomness (LCG): reproducible captures */
 let _seed = 987654321;
 function rnd() {
   _seed = (_seed * 1103515245 + 12345) & 0x7fffffff;
@@ -37,9 +37,9 @@ function mix(a, b, t) {
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
-/* (I) glifs dibuixats a mà: trams en una graella 0..1 que aproximen
-   glifs angulars tipus katakana. No són caràcters unicode: es
-   dibuixen com a polilínies per al tribut. */
+/* (I) hand-drawn glyphs: strokes in a 0..1 grid that approximate
+   angular katakana-like glyphs. They are not unicode characters: they
+   are drawn as polylines for the tribute. */
 const GLYPH_STROKES = [
   [[0.1, 0.2, 0.9, 0.2], [0.6, 0.2, 0.4, 0.9]],
   [[0.2, 0.1, 0.2, 0.9], [0.2, 0.5, 0.8, 0.5]],
@@ -55,7 +55,7 @@ const GLYPH_STROKES = [
   [[0.1, 0.15, 0.9, 0.15], [0.5, 0.15, 0.5, 0.9], [0.2, 0.9, 0.8, 0.9]],
 ];
 
-/* (I) lletres del títol, trams dibuixats a mà */
+/* (I) title letters, hand-drawn strokes */
 const TITLE_STROKES = {
   M: [[0, 1, 0, 0], [0, 0, 0.5, 0.6], [0.5, 0.6, 1, 0], [1, 0, 1, 1]],
   A: [[0, 1, 0.5, 0], [0.5, 0, 1, 1], [0.18, 0.66, 0.82, 0.66]],
@@ -66,7 +66,7 @@ const TITLE_STROKES = {
 };
 const TITLE = "MATRIX";
 
-/* ---------------- motor de pluja de codi (S1 i S3) ---------------- */
+/* ---------------- code rain engine (S1 and S3) ---------------- */
 class Rain {
   constructor(canvas, opts = {}) {
     this.cv = canvas;
@@ -94,7 +94,7 @@ class Rain {
     const trail = 16 + Math.floor(rnd() * 12);
     const cells = [];
     for (let i = 0; i < trail; i++) cells.push(this.newCell());
-    const row = Math.floor(rnd() * rows); // cap repartit per la pantalla (pluja ja en marxa)
+    const row = Math.floor(rnd() * rows); // head spread over the screen (rain already running)
     return {
       row,
       headRow: row,
@@ -169,7 +169,7 @@ class Rain {
       ctx.strokeStyle = color;
       ctx.lineWidth = Math.max(1, s * 0.11);
       ctx.lineCap = "square";
-      if (cell.m) { // girat com en un mirall (A-)
+      if (cell.m) { // mirrored like in a mirror (A-)
         ctx.translate(x + s / 2, y + s / 2);
         ctx.scale(-1, 1);
         ctx.translate(-(x + s / 2), -(y + s / 2));
@@ -185,8 +185,8 @@ class Rain {
   }
 }
 
-/* ---------------- S1: obertura (pluja → títol) ---------------- */
-const OPEN_RAIN_END = 5.5; // (I) ritme provisional
+/* ---------------- S1: opening (rain → title) ---------------- */
+const OPEN_RAIN_END = 5.5; // (I) provisional rhythm
 const OPEN_FADE_END = 7.0;
 const OPEN_LETTER_STEP = 0.45;
 
@@ -200,7 +200,7 @@ const s1 = {
   },
   tick(dt) {
     this.t += dt;
-    if (this.phase() === "title") return; // títol sostingut
+    if (this.phase() === "title") return; // held title
     this.rain.step(dt);
   },
   render() {
@@ -246,9 +246,9 @@ const s1 = {
   replay() { this.t = 0; },
 };
 
-/* ---------------- S2: terminal verd que s'escriu sol ---------------- */
+/* ---------------- S2: green terminal that writes itself ---------------- */
 const S2_HEAD = "1999-12-26 02:47:13 · INBOUND · LINE 07 · SIG 42";
-/* textos propis del tribut (no les frases de la pel·lícula) */
+/* tribute's own texts (not the film phrases) */
 const S2_MSGS = [
   "SIGNAL ACQUIRED · ORIGIN MASKED · BUFFER 61%",
   "DECRYPTING PAYLOAD · LAYER 1/3 … OK",
@@ -269,7 +269,7 @@ const s2 = {
   typeMsg() {
     this.typing = true;
     this.chars = 0;
-    this.closeup = this.idx % 2 === 1; // el muntatge talla a primer pla (I)
+    this.closeup = this.idx % 2 === 1; // the edit cuts to close-up (I)
     $("s2close").hidden = !this.closeup;
     $("s2crt").hidden = this.closeup;
     this.tickType();
@@ -281,7 +281,7 @@ const s2 = {
       $("s2text").textContent = part;
       $("s2closeText").textContent = part;
       this.chars++;
-      setTimeout(() => this.tickType(), 40); // (I) velocitat provisional
+      setTimeout(() => this.tickType(), 40); // (I) provisional speed
     } else {
       this.typing = false;
       setTimeout(() => {
@@ -289,15 +289,15 @@ const s2 = {
         $("s2closeText").textContent = "";
         this.idx++;
         this.typeMsg();
-      }, 1500); // (I) pausa provisional
+      }, 1500); // (I) provisional pause
     }
   },
 };
 
-/* ---------------- S3: consola de la nau ---------------- */
-/* (A-) ~10-15 monitors penjats a altures diferents; la majoria amb
-   pluja, alguns amb gràfics blaus, mapes i retícules magenta/cian.
-   Disposició i quantitats: provisionals (I). */
+/* ---------------- S3: ship console ---------------- */
+/* (A-) ~10-15 monitors hung at different heights; most with
+   rain, some with blue graphics, maps and magenta/cyan reticles.
+   Layout and quantities: provisional (I). */
 const S3_MONITORS = [
   { x: 2, y: 5, w: 15, h: 26, kind: "rain" },
   { x: 18, y: 10, w: 12, h: 21, kind: "burst" },
@@ -321,7 +321,7 @@ function drawStaticMonitor(ctx, w, h, kind) {
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, w, h);
   const cx = w / 2, cy = h / 2;
-  if (kind === "burst") { // gràfics blaus (A-)
+  if (kind === "burst") { // blue graphics (A-)
     ctx.strokeStyle = cssVar("--s3-blue", "#38c8e8");
     ctx.lineWidth = 1.4;
     for (let a = 0; a < 12; a++) {
@@ -334,7 +334,7 @@ function drawStaticMonitor(ctx, w, h, kind) {
     ctx.beginPath();
     ctx.arc(cx, cy, w * 0.1, 0, Math.PI * 2);
     ctx.stroke();
-  } else if (kind === "map") { // mapes (A-)
+  } else if (kind === "map") { // maps (A-)
     ctx.strokeStyle = cssVar("--s3-blue", "#38c8e8");
     ctx.fillStyle = cssVar("--s3-blue", "#38c8e8");
     ctx.lineWidth = 1;
@@ -347,7 +347,7 @@ function drawStaticMonitor(ctx, w, h, kind) {
       ctx.fillRect(x - 3, h * 0.24 - 3, 6, 6);
       ctx.fillRect(x - 3, h * 0.62 - 3, 6, 6);
     }
-  } else { // retícules magenta i cian (A-)
+  } else { // magenta and cyan reticles (A-)
     ctx.lineWidth = 1.4;
     ctx.strokeStyle = cssVar("--s3-magenta", "#e040c0");
     ctx.beginPath(); ctx.arc(cx, cy, Math.min(w, h) * 0.34, 0, Math.PI * 2); ctx.stroke();
@@ -406,12 +406,12 @@ const s3 = {
   },
 };
 
-/* ---------------- S4: nmap / ssh de la Trinity (Reloaded) ---------------- */
-/* Estructura segons el dossier (A-/B): escaneig nmap amb port SSH
-   obert, exploit que reinicia la contrasenya de root, connexió ssh,
-   ordre per apagar nodes, «access granted», llista de nodes offline
-   i esquema de xarxa. Ordres unix reals (nmap, ssh) amb noms i
-   paràmetres propis del tribut (I). Verd blavós, no el verd de 1999. */
+/* ---------------- S4: Trinity's nmap / ssh (Reloaded) ---------------- */
+/* Structure according to the dossier (A-/B): nmap scan with an open SSH
+   port, exploit that resets the root password, ssh connection,
+   command to shut down nodes, «access granted», list of offline nodes
+   and network schema. Real unix commands (nmap, ssh) with the tribute's own names and
+   parameters (I). Bluish green, not the 1999 green. */
 const S4 = {
   stage: 0,
   buf: "",
@@ -437,7 +437,7 @@ const S4 = {
     $("s4schema").hidden = true;
     this.out.textContent = "";
     this.out_("NODE07 · SESSION UPLINK 7 · 03:41:22");
-    this.out_("// objectiu: trobar el node de la graella i apagar-lo");
+    this.out_("// objective: find the grid node and shut it down");
     this.sync();
   },
   sync() {
@@ -463,7 +463,7 @@ const S4 = {
       this.warnOpen = false;
       $("s4warn").hidden = true;
       if (e.key === "y" || e.key === "Y") this.shutdown();
-      else this.out_("shutdown abortat. torna a executar nodectl per reintentar.");
+      else this.out_("shutdown aborted. run nodectl again to retry.");
       return;
     }
     if (!$("s4schema").hidden) {
@@ -504,22 +504,22 @@ const S4 = {
     }
   },
   scan() {
-    this.out_("Starting tribute scan · nmap 2.54BETA25"); // versió real (B)
+    this.out_("Starting tribute scan · nmap 2.54BETA25"); // real version (B)
     this.out_("Scanning 10.7.0.0/24 …");
     this.out_("PORT      STATE  SERVICE");
     this.out_("22/tcp    open   ssh");
     this.out_("OS detection: signature unknown.");
     this.out_("1 host up: 10.7.0.4 — ssh reachable.");
-    this.out_("// següent: reinicia l'accés root a 10.7.0.4");
+    this.out_("// next: reset root access at 10.7.0.4");
     this.stage = 1;
   },
   exploit() {
-    /* (I) nom d'eina propi del tribut; l'exploit SSH1 CRC32 és real (B) */
+    /* (I) tool name is the tribute's own; the SSH1 CRC32 exploit is real (B) */
     this.out_("rootreset v0.3 — ssh1 crc32 exploit");
     this.out_("negotiating … ssh1 OK");
     this.out_("overflow crc32 … OK");
     this.out_("root password reset: accepted");
-    this.out_("// següent: ssh root@10.7.0.4");
+    this.out_("// next: ssh root@10.7.0.4");
     this.stage = 2;
   },
   ssh() {
@@ -535,18 +535,18 @@ const S4 = {
     setTimeout(() => {
       $("s4grant").hidden = true;
       this.stage = 3;
-      this.out_("// següent: nodectl per apagar la graella");
+      this.out_("// next: nodectl to shut down the grid");
       this.sync();
-    }, 1200); // (I) durada provisional
+    }, 1200); // (I) provisional duration
   },
   shutdown() {
-    /* l'avís i el (y/n) són estructura de la pel·lícula (A-); el text és propi */
+    /* the warning and the (y/n) are film structure (A-); the text is own */
     this.out_("nodectl --grid t3 --range 21-40");
     this.out_("node 21 … offline");
     this.out_("node 22 … offline");
     this.out_("node 23 … offline");
     this.out_("node 24 … offline");
-    this.out_("sector t3 disconnectat.");
+    this.out_("sector t3 disconnected.");
     this.stage = 4;
     this.schema();
   },
@@ -585,7 +585,7 @@ const S4 = {
   },
 };
 
-/* ---------------- navegació i bucle ---------------- */
+/* ---------------- navigation and loop ---------------- */
 const state = { view: "s1" };
 const REDUCED = typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -618,7 +618,7 @@ function init() {
       S4.key(e);
       if (e.key.length === 1 || e.key === "Enter" || e.key === "Backspace") e.preventDefault();
     }
-    /* S2: cap reacció a tecles de l'usuari — la màquina escriu sola (A-) */
+    /* S2: no reaction to user keys — the machine writes alone (A-) */
   });
   window.addEventListener("resize", () => { s1.rain.resize(); });
   setView("s1");
@@ -638,7 +638,7 @@ function init() {
   requestAnimationFrame(loop);
 }
 
-/* hooks de chrome per a captures i proves */
+/* chrome hooks for captures and tests */
 window.MATRIX = {
   state,
   setView,

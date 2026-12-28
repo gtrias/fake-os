@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (alien/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar les animacions provisionals; els estats es salten amb els
-   hooks window.TRON.*.
-   Ús: node capture.js <out.png> <estat>
-   estats: s1, s1-zero, s2, s2-hack, s3, s4, s4-root, collection */
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (alien/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional animations; the states are skipped with the
+   window.TRON.* hooks.
+   Usage: node capture.js <out.png> <state>
+   states: s1, s1-zero, s2, s2-hack, s3, s4, s4-root, collection */
 
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -39,7 +39,7 @@ async function main() {
     } catch { /* no llest encara */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -61,7 +61,7 @@ async function main() {
 
   const url = "http://127.0.0.1:8731/" + (state === "collection" ? "" : "tron/");
   await send("Page.navigate", { url });
-  await sleep(1200); /* càrrega + fonts */
+  await sleep(1200); /* load + fonts */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true });
@@ -69,7 +69,7 @@ async function main() {
   };
 
   if (state === "s1") {
-    /* deixa córrer el compte enrere uns instants (provisional) */
+    /* let the countdown run for a moment (provisional) */
     await sleep(600);
   } else if (state === "s1-zero") {
     await evalJs("window.TRON.setCountdown(0)");
@@ -82,7 +82,7 @@ async function main() {
     await sleep(200);
   } else if (state === "s3") {
     await evalJs("window.TRON.setView('s3')");
-    await sleep(2500); /* la barra de pujada avança (provisional) */
+    await sleep(2500); /* the upload bar advances (provisional) */
   } else if (state === "s4") {
     await evalJs("window.TRON.setView('s4')");
     await evalJs("window.TRON.run4('whoami'); window.TRON.run4('uname -a')");
