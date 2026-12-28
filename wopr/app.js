@@ -615,7 +615,7 @@ function s3Start() {
   buildCounters();
   buildStrat();
   drawBoard(0);
-  /* fases provisionals: el dossier no dona cap durada per a S3 */
+  /* provisional phases: the dossier gives no duration for S3 */
   setTimeout(() => { s3BoardIdx = 1; drawBoard(1); }, 6000);
   setTimeout(() => { s3BoardIdx = 2; drawBoard(2); }, 12000);
   setTimeout(typeFinal, 8000);

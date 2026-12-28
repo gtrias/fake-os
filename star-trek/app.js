@@ -177,7 +177,7 @@ function buildWall() {
 
   const corners = [
     ["c-tl", ["reg 04 · scan", "gap: 0", "tail: −0.02"]],
-    ["c-tr", ["reactor 84%", "deje 12 min", "arrow γ"]],
+    ["c-tr", ["reactor 84%", "drift 12 min", "arrow γ"]],
     ["c-bl", ["covers ok", "pressure 1.0", "light: calm"]],
     ["c-br", ["scan next", "in 30 s", "note: 7"]],
   ];
@@ -294,7 +294,7 @@ function buildTable() {
     ["vblock k-teal", ""],
     ["vrow alt", "light: calm"],
     ["vblock k-butter", ""],
-    ["vrow", "deje: 12 min"],
+    ["vrow", "drift: 12 min"],
     ["vrow alt", "arrow: γ"],
   ];
   for (const [cls, txt] of vrows) vt.appendChild(el("div", cls, txt));
