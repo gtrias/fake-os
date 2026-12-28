@@ -49,6 +49,11 @@
     "en.wikipedia.org": { name: "Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     "halopedia.org": { name: "Halopedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     "destinypedia.com": { name: "Destinypedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "de.wikipedia.org": { name: "German Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "fr.wikipedia.org": { name: "French Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "es.wikipedia.org": { name: "Spanish Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "it.wikipedia.org": { name: "Italian Wikipedia", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    "cyberacme.wiki": { name: "CyberAcme", license: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
   };
 
   const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

@@ -39,7 +39,7 @@ async function check([url, items]) {
 }
 
 // These hosts ask for "Crawl-delay: 1" in robots.txt: one request at a time, with a pause.
-const SLOW = new Set(["www.halopedia.org", "www.destinypedia.com"]);
+const SLOW = new Set(["www.halopedia.org", "www.destinypedia.com", "cyberacme.wiki"]);
 const queue = [...bySource].filter(([url]) => !SLOW.has(new URL(url).host));
 const slow = [...bySource].filter(([url]) => SLOW.has(new URL(url).host));
 await Promise.all([
