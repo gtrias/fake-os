@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GARBELL — a Severance tribute (2022–) · fake-os</title>
+<!-- Tribute, not copy: the series' company name, globe logo, file names,
+     founder figure and music are not used. GARBELL ("sieve" in Catalan),
+     its hexagonal mesh mark, the file names and the reward animation are
+     the tribute's own. Layout, proportions, line weights, colours and
+     digit motion are measured on frames of the series rectified to a
+     1600x1240 plane (refs/severance-mdr/rect_*.jpg, tag A-). What no
+     frame shows is tagged (I) in app.js and in docs/severance-mdr.html. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-index">
+  <!-- Navigation: fake-os chrome, NOT system UI. -->
+  <nav class="views" aria-label="GARBELL views">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">GARBELL — a Severance tribute (2022–)</span>
+    <span class="tabs">
+      <button type="button" id="tab-index" aria-pressed="true">files <kbd>F1</kbd></button>
+      <button type="button" id="tab-refine" aria-pressed="false">refine <kbd>F2</kbd></button>
+      <button type="button" id="tab-done" aria-pressed="false">100% <kbd>F3</kbd></button>
+      <button type="button" id="tab-reward" aria-pressed="false">reward <kbd>F4</kbd></button>
+    </span>
+  </nav>
+
+  <main class="office">
+    <div class="monitor">
+      <!-- Shell traced over refs/severance-mdr/rect_sc_00_04_monitor.jpg:
+           same units as that image (1700x880), cropped to the cabinet. -->
+      <svg class="shell" viewBox="80 10 1410 860" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="shellG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cdd4cd"/><stop offset=".12" stop-color="#b3bbb6"/>
+            <stop offset=".85" stop-color="#a3aca8"/><stop offset="1" stop-color="#c3cac5"/>
+          </linearGradient>
+          <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#082a3c"/><stop offset=".6" stop-color="#051d2c"/>
+            <stop offset="1" stop-color="#041724"/>
+          </linearGradient>
+          <radialGradient id="knobG" cx=".4" cy=".4"><stop offset="0" stop-color="#1b2a30"/>
+            <stop offset=".6" stop-color="#05090b"/><stop offset="1" stop-color="#0a1318"/></radialGradient>
+        </defs>
+        <!-- side dial -->
+        <path d="M122 404H100q-13 0 -13 14V548q0 17 15 17h18z" fill="#142433"/>
+        <!-- off-white cabinet: bowed sides, split at mid height -->
+        <path d="M206 30 Q800 21 1398 28 Q1434 30 1443 66 Q1466 200 1473 412 V462 Q1468 660 1449 804 Q1440 854 1398 858 H196 Q160 858 151 814 Q122 640 115 462 V436 Q124 200 152 74 Q162 33 206 30Z" fill="url(#shellG)"/>
+        <path d="M115 436 l22 -12 M115 458 l24 -14 M1473 432 l-42 20 M1473 462 h-20" stroke="#26322f" stroke-width="3" fill="none"/>
+        <!-- dark bezel and inset face -->
+        <path d="M212 56 Q800 46 1384 52 Q1416 54 1424 88 Q1450 250 1455 440 Q1450 640 1428 792 Q1420 830 1384 832 H208 Q176 832 168 796 Q142 640 136 456 Q142 250 160 98 Q168 58 212 56Z" fill="#05121a"/>
+        <path d="M197 98 L1389 91 Q1386 440 1380 783 L208 789 Q188 440 197 98Z" fill="url(#faceG)" stroke="#12384c" stroke-width="2"/>
+        <!-- camera eye over the tube -->
+        <circle cx="661" cy="108" r="25" fill="#06141c"/><circle cx="661" cy="108" r="16" fill="url(#knobG)"/>
+        <!-- jack at the lower right -->
+        <ellipse cx="1221" cy="665" rx="24" ry="16" fill="#02080c"/><circle cx="1227" cy="668" r="14" fill="url(#knobG)"/>
+      </svg>
+      <div class="tube">
+        <canvas id="screen" tabindex="0" role="application"
+          aria-label="GARBELL number refinement terminal" aria-describedby="help"></canvas>
+      </div>
+    </div>
+    <!-- fake-os chrome: the keys, and buttons for touch -->
+    <div class="desk">
+      <p id="help" class="help"></p>
+      <div class="pads">
+        <button type="button" id="padPrev" aria-label="Previous card">↑</button>
+        <button type="button" id="padNext" aria-label="Next card">↓</button>
+        <button type="button" id="padOut" aria-label="Zoom out">−</button>
+        <button type="button" id="padIn" aria-label="Zoom in">+</button>
+        <button type="button" id="padGroup">next group</button>
+        <button type="button" id="padOk">open file</button>
+      </div>
+    </div>
+    <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

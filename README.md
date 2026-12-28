@@ -20,6 +20,7 @@ static HTML/CSS/JS, served as-is.
 | ONA | Tribute to Her (2013) | `her/` — available |
 | VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
 | ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
+| GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
 
 ## Archive / encyclopedia
 
@@ -207,6 +208,17 @@ minority-report/
   test.js       DOM stub test (node minority-report/test.js)
   capture.js    Deterministic captures with headless Chrome via CDP
   compare/      Captures and montages against the reference frames
+severance-mdr/
+  index.html    Monitor traced in SVG around one canvas; F1-F4 tabs and
+                the buttons under the monitor are chrome
+  style.css     Office and chrome; two OFL font subsets embedded, so the
+                page makes no network requests
+  app.js        Card index, digit sheet with lens and groups, five boxes,
+                100% box and reward, drawn on a 1600x1240 plane measured
+                on rectified frames (A-); time moves only through step()
+  test.js       DOM stub test (node severance-mdr/test.js)
+  capture.js    Deterministic captures with headless Chrome via CDP
+  compare/      Montages against the reference frames
 catalog/       Reference catalog: entries (*.jsonl), verification
                 (verify.mjs, verified.json), page generator
                 (build.mjs → data.json) and the browsable page
@@ -229,6 +241,7 @@ python3 -m http.server 8000
 # http://localhost:8000/star-trek/  LYRA interface
 # http://localhost:8000/her/  ONA interface
 # http://localhost:8000/minority-report/  VIDRE interface
+# http://localhost:8000/severance-mdr/  GARBELL interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
