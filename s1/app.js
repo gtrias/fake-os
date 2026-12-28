@@ -22,10 +22,10 @@
    WHAT IT DELIBERATELY DOES NOT DO:
    - visible controls (tabs, HOLD/QUIT/NEW/NEXT/transport, security/power/
      fence, menu bar, SYS ICONS) carry data-decorative and NO listeners:
-     the film never shows them operating (dossier «Buits / Funcionals»),
+     the film never shows them operating (dossier «Gaps / Functionals»),
      so clicking them must do nothing.
    - no magic word, no EXECUTE ? collapse, no tour/paddock views, no S5
-     Nedry: those are Buit or deferred in the dossier. Not invented here. */
+     Nedry: those are Gaps or deferred in the dossier. Not invented here. */
 
 const screen = document.getElementById("screen");
 const speedPill = document.getElementById("speedPill");
@@ -35,7 +35,7 @@ const STATES = ["unlocked", "reboot", "secured", "system-secured", "stopped"];
 const KEYMAP = { "1": "unlocked", "2": "reboot", "3": "secured", "4": "system-secured", "5": "stopped" };
 
 /* provisional demo: hold on the main view, then the film's ending.
-   Durations not documented (dossier: temps = provisional). */
+   Durations not documented (dossier: timing = provisional). */
 const DEMO = [
   { state: "secured", at: 12000 },
   { state: "system-secured", at: 3000 },
