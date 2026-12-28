@@ -1,0 +1,183 @@
+/* TRIA — tribute to the MAGI screens of Neon Genesis Evangelion (1995).
+   Colours sampled from the frames of refs/eva-magi/ (dossier tag A-).
+   Values marked (I) are working values. */
+
+:root {
+  --mint: #5be892;          /* panel in deliberation, IN 1:59 */
+  --mint-check: #65ecb4;    /* square lit in the self-check, IN 1:43 */
+  --blue: #5a9edd;          /* panel after the vote, IN 2:02 */
+  --red: #a80e00;           /* captured panel, VZ 0:02 / IN 2:02 */
+  --navy: #0b1f4d;          /* outline of the blocks and partitions (I) */
+  --orange: #f26b05;        /* connectors, council */
+  --amber: #fda516;         /* text and frame, self-check */
+  --text: #e8701f;          /* text, council */
+  --teal: #51d1b6;          /* double rules */
+  --outline: #e2401f;       /* outline of panels and sheet (I) */
+  --status-on: #f4ba52;     /* status box while deliberating, IN 2:00 */
+  --status-off: #a10d03;    /* status box dimmed or resolved */
+  --pale: #ffece5;          /* bars of the sync graph */
+
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --serif: "Century Schoolbook", "New Century Schoolbook", C059, "Times New Roman", "Liberation Serif", serif;
+  --chrome: 14.5rem;        /* height left for bar and console */
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: #d8d2cc;
+  font: 14px/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+[hidden] { display: none !important; }
+
+/* ---- fake-os chrome: navigation and console ---- */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+  padding: .5rem .9rem;
+  background: #101113;
+  border-bottom: 1px solid #2a2623;
+}
+.back { color: #8fcf9f; text-decoration: none; }
+.sys { color: #a59d96; }
+.tabs { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+button, input {
+  font: inherit;
+  color: #e6ded7;
+  background: #181615;
+  border: 1px solid #4a3c31;
+  border-radius: 2px;
+  padding: .35rem .65rem;
+  min-height: 2rem;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--orange); }
+button[aria-selected="true"], button[aria-pressed="true"], button[aria-current="true"] {
+  color: #ffc68a;
+  border-color: var(--orange);
+  background: #2a1a0e;
+}
+button:disabled { opacity: .45; cursor: default; border-color: #4a3c31; }
+:focus-visible { outline: 2px solid #ffd9a8; outline-offset: 2px; }
+kbd {
+  font: 600 .8em ui-monospace, monospace;
+  color: #ffb469;
+  margin-right: .25em;
+}
+.console {
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: .5rem .9rem 1rem;
+  display: grid;
+  gap: .5rem;
+  justify-items: center;
+}
+.readout { margin: 0; min-height: 1.4em; text-align: center; color: #d0a27a; }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.password, .slider { display: flex; align-items: center; gap: .5rem; }
+.password input { width: 9rem; }
+.slider input { width: min(20rem, 45vw); padding: 0; accent-color: var(--orange); }
+
+/* ---- the screen: 4:3, like the frames ---- */
+.screen {
+  position: relative;
+  width: min(100vw, calc((100vh - var(--chrome)) * 4 / 3));
+  min-width: min(100vw, 320px);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000;
+}
+.screen svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.screen svg.shot { transform-origin: 0 0; }
+svg text { user-select: none; }
+.hit { cursor: pointer; }
+
+.sans { font-family: var(--sans); }
+.serif { font-family: var(--serif); font-weight: 700; }
+
+/* ---- S1 council ---- */
+.council { --panel-stroke: var(--outline); }
+.sheet-line { fill: none; stroke: var(--outline); stroke-width: 3; }
+.rule { fill: none; stroke: var(--teal); stroke-width: 3; }
+.link { stroke: var(--orange); stroke-width: 19; }
+.ink-council { fill: var(--text); }
+.ink-check { fill: var(--amber); }
+/* the close-up of the series shows no data next to the panel (A-, VZ 0:02) */
+.close .ink-council { visibility: hidden; }
+.panel-outline { fill: none; stroke: var(--panel-stroke); stroke-width: 4; }
+.panel .base { fill: var(--mint); }
+.panel.blue .base { fill: var(--blue); }
+.panel.red .base { fill: var(--red); }
+.panel .name { fill: #05060c; stroke: #05060c; stroke-width: 4; }
+.panel.red .name { opacity: .85; }
+.panel.dark .base, .panel.dark .name, .panel.dark .cells { visibility: hidden; }
+.cells .edge { stroke: var(--navy); stroke-width: 6; fill: none; }
+.cells .fill.red { fill: var(--red); stroke: var(--red); stroke-width: 1; }
+.cells .fill.blue { fill: var(--blue); stroke: var(--blue); stroke-width: 1; }
+.cells .void { fill: #040206; }
+.cells .cuts { fill: none; stroke: #081235; stroke-width: 3; opacity: .8; }
+
+.status-box rect { fill: none; stroke: currentColor; stroke-width: 5; }
+.status-box path { fill: currentColor; }
+.status-box { color: var(--status-off); }
+.status-box.on { color: var(--status-on); }
+.status-box.off { visibility: hidden; }
+
+/* ---- S2 self-check ---- */
+.check-frame { fill: none; stroke: var(--amber); stroke-width: 11; }
+.check-ring { fill: none; stroke: #f79315; stroke-width: 4; }
+.unit .base { fill: #000; stroke: #f79315; stroke-width: 5; }
+.unit .label { visibility: hidden; fill: #020503; }
+.unit.lit .base { fill: var(--mint-check); }
+.unit.lit .label { visibility: visible; }
+
+/* ---- S3 cards ---- */
+.card-svg { cursor: pointer; }
+.pulse-a { animation: pulse-a 1.2s infinite; }
+.pulse-b { animation: pulse-b 1.2s infinite; opacity: 0; }
+@keyframes pulse-a { 0%, 45% { opacity: 1; } 65%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pulse-b { 0%, 45% { opacity: 0; } 65%, 90% { opacity: 1; } 100% { opacity: 0; } }
+.fade-word { animation: fade-word 1.4s infinite; }
+@keyframes fade-word { 0%, 35% { opacity: 1; } 75%, 92% { opacity: 0; } 100% { opacity: 1; } }
+.alert-word { animation: alert-word 1.8s infinite; }
+@keyframes alert-word { 0%, 50% { opacity: 1; } 72%, 100% { opacity: 0; } }
+.caution { opacity: 0; animation: caution 1.8s infinite; }
+@keyframes caution { 0%, 78% { opacity: 0; } 80%, 98% { opacity: 1; } 100% { opacity: 0; } }
+/* The word crosses 2100 units in 3.15 s, measured at IN 0:05. */
+.marquee { animation: marquee 3.15s linear infinite; }
+@keyframes marquee { to { transform: translateX(-2100px); } }
+.cursor { animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+.spread rect { transform-box: view-box; transform-origin: 0 556px; animation: spread 2.4s infinite alternate; }
+@keyframes spread { from { transform: scaleY(.72); } to { transform: scaleY(1.06); } }
+.board { animation: board 14s linear infinite; }
+@keyframes board { to { transform: translateY(2160px); } }
+
+/* ---- S4 sync ---- */
+.wave { fill: none; stroke-width: 3; mix-blend-mode: screen; }
+.wave.blue { stroke: #4a5cf0; }
+.wave.crimson { stroke: #c02a4a; }
+.wave.trail { stroke: #4e0a05; stroke-width: 11; }
+.synced .wave { stroke: #c9a198; stroke-width: 4; }
+.synced .wave.trail { stroke: none; }
+.graph { touch-action: pan-y; cursor: ew-resize; }
+.pale { stroke: var(--pale); fill: none; }
+.pale-ink { fill: var(--pale); }
+
+@media (max-width: 640px) {
+  .views { padding: .4rem .6rem; }
+  .sys { order: 3; width: 100%; font-size: 12px; }
+  .tabs { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .console { padding: .5rem .6rem 1rem; }
+  .screen { width: 100vw; }
+  button { min-height: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen * { animation: none !important; }
+}

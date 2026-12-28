@@ -22,6 +22,7 @@ static HTML/CSS/JS, served as-is.
 | ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
 | GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
 | CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
+| TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
 
 ## Archive / encyclopedia
 
@@ -219,6 +220,18 @@ severance-mdr/
                 on rectified frames (A-); time moves only through step()
   test.js       DOM stub test (node severance-mdr/test.js)
   capture.js    Deterministic captures with headless Chrome via CDP
+eva-magi/
+  index.html    Four separable views (S1 council, S2 self-check, S3 warning
+                cards, S4 sync graph) and the console with the commands
+  style.css     Sampled colors in CSS variables (`:root`); 360 px layout;
+                no motion with prefers-reduced-motion
+  shapes.js     Traced shapes: kanji outlines (Noto Serif JP, OFL),
+                stages of the breach, circuit, color stripes
+  app.js        Vote, breach block by block, counter-program, cameras with
+                the perspective of the frames, cards, password, phase
+  test.js       DOM stub test (node eva-magi/test.js)
+  capture.js    Captures with headless Chrome via CDP; fails on console
+                errors and on requests to other origins
   compare/      Montages against the reference frames
 catalog/       Reference catalog: entries (*.jsonl), verification
                 (verify.mjs, verified.json), page generator
@@ -243,6 +256,7 @@ python3 -m http.server 8000
 # http://localhost:8000/her/  ONA interface
 # http://localhost:8000/minority-report/  VIDRE interface
 # http://localhost:8000/severance-mdr/  GARBELL interface
+# http://localhost:8000/eva-magi/  TRIA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
@@ -909,3 +923,16 @@ Provisional in VIDRE:
   transcribed;
 - not built: the precogs in the pool, the wooden ball with the
   name, the sound; the cursor is not there by design (A-).
+
+## TRIA — Tribute to Neon Genesis Evangelion (1995)
+
+Base: Researcher's dossier `evangelion-nerv-magi.md` (labels A/A-/B/C/I,
+revised 2027-01-28). The dossier recommends a homage with **own name, logo
+and texts**: the three sages, the kanji and the codes are the tribute's.
+Layout, proportions and colors are measured on the frames after correcting
+their perspective. Commands, measurements, what is provisional and what is
+not built: [docs/eva-magi.md](docs/eva-magi.md).
+
+Test: `node eva-magi/test.js`.
+Captures: `node eva-magi/capture.js <out-dir>` (all states) or
+`--probe 360 <out.png>` (narrow screen), with the repo served on port 8741.

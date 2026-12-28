@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIA — tribute to Neon Genesis Evangelion (1995) · fake-os</title>
+<!-- No webfonts and no network requests: the kanji are SVG outlines
+     (shapes.js) and the Latin text uses the system's Helvetica/Arial. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="view-s1">
+  <!-- Navigation bar: fake-os chrome, not from the series. -->
+  <nav class="views" aria-label="TRIA screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">TRIA — tribute to Neon Genesis Evangelion (1995)</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-s1" class="tab" role="tab" aria-controls="view-s1" aria-selected="true">F1 Council</button>
+      <button type="button" id="tab-s2" class="tab" role="tab" aria-controls="view-s2" aria-selected="false">F2 Self-check</button>
+      <button type="button" id="tab-s3" class="tab" role="tab" aria-controls="view-s3" aria-selected="false">F3 Warnings</button>
+      <button type="button" id="tab-s4" class="tab" role="tab" aria-controls="view-s4" aria-selected="false">F4 Sync</button>
+    </span>
+  </nav>
+
+  <main>
+    <!-- ============ S1. Council: vote, breach, counter-program ============ -->
+    <section class="view" id="view-s1" role="tabpanel" aria-labelledby="tab-s1">
+      <div class="screen" id="s1Screen"></div>
+      <div class="console">
+        <p class="readout" id="s1Status" role="status" aria-live="polite"></p>
+        <div class="keys" role="group" aria-label="Council commands">
+          <button type="button" id="s1Vote"><kbd>P</kbd> Put to the vote</button>
+          <button type="button" id="s1Breach"><kbd>B</kbd> Let the intruder in</button>
+          <button type="button" id="s1Enter"><kbd>Enter</kbd> Run counter-program</button>
+        </div>
+        <div class="keys" role="group" aria-label="Vote of each sage">
+          <button type="button" id="s1Sage1" aria-pressed="false"></button>
+          <button type="button" id="s1Sage2" aria-pressed="false"></button>
+          <button type="button" id="s1Sage3" aria-pressed="false"></button>
+          <button type="button" id="s1Camera"><kbd>C</kbd> Camera: flat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S2. Self-check: three squares lit in turn ============ -->
+    <section class="view" id="view-s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
+      <div class="screen" id="s2Screen"></div>
+      <div class="console">
+        <p class="readout" id="s2Status" role="status" aria-live="polite"></p>
+        <div class="keys" role="group" aria-label="Self-check commands">
+          <button type="button" id="s2Run"><kbd>Space</kbd> Hold</button>
+          <button type="button" id="s2Unit1" aria-pressed="false"><kbd>1</kbd> MERIDIAN</button>
+          <button type="button" id="s2Unit2" aria-pressed="false"><kbd>2</kbd> ASTROLABE</button>
+          <button type="button" id="s2Unit3" aria-pressed="false"><kbd>3</kbd> VESPER</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ S3. Full-screen warning cards ============ -->
+    <section class="view" id="view-s3" role="tabpanel" aria-labelledby="tab-s3" hidden>
+      <div class="screen" id="s3Screen"></div>
+      <div class="console">
+        <form class="password" id="s3Form" hidden>
+          <label for="s3Input">Password</label>
+          <input id="s3Input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="submit"><kbd>Enter</kbd> Send</button>
+        </form>
+        <p class="readout" id="s3Status" role="status" aria-live="polite"></p>
+        <div class="keys" id="s3Cards" role="group" aria-label="Warning cards"></div>
+      </div>
+    </section>
+
+    <!-- ============ S4. Synchronisation graph ============ -->
+    <section class="view" id="view-s4" role="tabpanel" aria-labelledby="tab-s4" hidden>
+      <div class="screen" id="s4Screen"></div>
+      <div class="console">
+        <p class="readout" id="s4Status" role="status" aria-live="polite"></p>
+        <div class="keys">
+          <label class="slider" for="s4Phase"><kbd>←</kbd> <kbd>→</kbd> Phase
+            <input id="s4Phase" type="range" min="-300" max="300" step="5" value="20"></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

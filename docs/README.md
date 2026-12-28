@@ -67,6 +67,10 @@ Each system has a documentation post with the following structure:
 
 - [CARMINE](terminator-t800-vision.md): Tribute to the T-800's vision with its own name, texts, code, and lettering.
 
+### Neon Genesis Evangelion (1995)
+
+- [TRIA](eva-magi.md): Tribute to the MAGI voting system with its own names and text.
+
 ## Methodology
 
 All tributes follow the same methodology:
