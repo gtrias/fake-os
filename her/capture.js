@@ -1,11 +1,11 @@
 "use strict";
-/* Captures deterministes amb Chrome headless via CDP (WebSocket natiu de
-   Node). Patró del repo (matrix/capture.js): viewport 1280x960,
-   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion per
-   congelar les animacions provisionals; els estats es salten amb els
-   hooks window.HER.* (chrome de fake-os, no UI del sistema).
-   Ús: node capture.js <out.png> <estat> [port]
-   estats: v1, v2, v3, v3-q, v3-cut, v3-circle, v3-done, collection */
+/* Deterministic captures with headless Chrome via CDP (native Node
+   WebSocket). Repo pattern (matrix/capture.js): viewport 1280x960,
+   deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
+   freeze the provisional animations; the states are skipped with the
+   window.HER.* hooks (fake-os chrome, not system UI).
+   Usage: node capture.js <out.png> <state> [port]
+   states: v1, v2, v3, v3-q, v3-cut, v3-circle, v3-done, collection */
 
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -29,7 +29,7 @@ const chrome = spawn("google-chrome-stable", [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  /* espera el endpoint CDP */
+  /* wait for the CDP endpoint */
   let page = null;
   for (let i = 0; i < 60; i++) {
     try {
@@ -37,10 +37,10 @@ async function main() {
       const list = await res.json();
       page = list.find((t) => t.type === "page");
       if (page) break;
-    } catch { /* el chrome encara arrenca */ }
+    } catch { /* chrome still booting */ }
     await sleep(250);
   }
-  if (!page) throw new Error("CDP endpoint no respon");
+  if (!page) throw new Error("CDP endpoint not responding");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
@@ -63,7 +63,7 @@ async function main() {
 
   const url = "http://127.0.0.1:" + HTTP_PORT + "/" + (state === "collection" ? "" : "her/");
   await send("Page.navigate", { url });
-  await sleep(900); /* càrrega */
+  await sleep(900); /* load */
 
   const evalJs = async (expr) => {
     const r = await send("Runtime.evaluate", { expression: expr });
