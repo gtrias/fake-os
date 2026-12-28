@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ca">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,21 +9,21 @@
 <body>
 <main class="stage">
 
-  <section class="controls" aria-label="Ordres (simulació de veu)">
-    <p class="controls-title">ORDRES — simulació de veu · ordres pròpies del tribut, no de la pel·lícula</p>
+  <section class="controls" aria-label="Commands (voice simulation)">
+    <p class="controls-title">COMMANDS — voice simulation · commands are the tribute's own, not the film's</p>
     <div class="btn-row">
-      <button type="button" id="btn-move"  data-cmd="move">MOU <kbd>M</kbd></button>
-      <button type="button" id="btn-zoom"  data-cmd="zoom">AMPLIA <kbd>Z</kbd></button>
-      <button type="button" id="btn-stop"  data-cmd="stop">ATURA'T <kbd>T</kbd></button>
-      <button type="button" id="btn-back"  data-cmd="back">ENRERE <kbd>R</kbd></button>
-      <button type="button" id="btn-print" data-cmd="print">IMPRIMEIX <kbd>P</kbd></button>
+      <button type="button" id="btn-move"  data-cmd="move">MOVE <kbd>M</kbd></button>
+      <button type="button" id="btn-zoom"  data-cmd="zoom">ZOOM <kbd>Z</kbd></button>
+      <button type="button" id="btn-stop"  data-cmd="stop">STOP <kbd>T</kbd></button>
+      <button type="button" id="btn-back"  data-cmd="back">BACK <kbd>R</kbd></button>
+      <button type="button" id="btn-print" data-cmd="print">PRINT <kbd>P</kbd></button>
     </div>
-    <label class="sound"><input type="checkbox" id="soundToggle" checked> so mecànic (provisional)</label>
-    <p class="controls-note">A la pel·lícula les ordres són de veu i la màquina només respon amb so;
-    aquí les ordres escrites simulen aquesta veu. El botó de so i les dreceres de teclat són chrome
-    de fake-os. Cap ordre produeix errors ni text a la pantalla.</p>
+    <label class="sound"><input type="checkbox" id="soundToggle" checked> mechanical sound (provisional)</label>
+    <p class="controls-note">In the film the commands are by voice and the machine only responds with sound;
+    here the written commands simulate that voice. The sound button and the keyboard shortcuts are fake-os
+    chrome. No command produces errors or text on the screen.</p>
   </section>
-  <section class="rig" aria-label="Màquina Esper (tribut)">
+  <section class="rig" aria-label="Esper machine (tribute)">
     <div class="housing">
       <span class="screw s-tl" data-decorative></span>
       <span class="screw s-tr" data-decorative></span>
@@ -34,7 +34,7 @@
       <div class="vents vents-r" data-decorative></div>
 
       <div class="topline">
-        <span class="plate">ESPER-7 · UNITAT D'ANÀLISI FOTOGRÀFICA</span>
+        <span class="plate">ESPER-7 · PHOTOGRAPHIC ANALYSIS UNIT</span>
         <span class="lamps" data-decorative>
           <i class="lamp lamp-power"></i>
           <i class="lamp lamp-run" id="lampRun"></i>
@@ -46,7 +46,7 @@
         <div class="screen" id="screen">
           <div class="feed" id="feed">
             <img id="photo" src="photo.jpg"
-                 alt="Foto del tribut: carrer de ciutat sota la pluja, dona amb gabardina sota un far">
+                 alt="Tribute photo: city street in the rain, woman in a trench coat under a streetlight">
           </div>
           <div class="grain" data-decorative></div>
           <div class="scanlines" data-decorative></div>
@@ -73,8 +73,8 @@
       <div class="slot" id="slot" data-decorative></div>
 
       <div class="print" id="print" hidden>
-        <div class="print-img"><img id="printImg" src="photo.jpg" alt="Còpia instantània de la cara ampliada"></div>
-        <div class="print-caption">ESPER-7 · CÒPIA EN PAPER</div>
+        <div class="print-img"><img id="printImg" src="photo.jpg" alt="Instant copy of the enlarged face"></div>
+        <div class="print-caption">ESPER-7 · PAPER PRINT</div>
       </div>
     </div>
   </section>
