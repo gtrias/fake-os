@@ -1,5 +1,9 @@
 .*
 wrangler.toml
-catalog
+catalog/*
+!catalog/index.html
+!catalog/catalog.js
+!catalog/catalog.css
+!catalog/data.json
 capture*.js
 test.js

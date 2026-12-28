@@ -38,6 +38,39 @@ a collection page:
 
 All static and client-side only: no build step, no backend.
 
+## Reference catalog
+
+`catalog/` is a verified catalog of references to computer systems in
+fiction: one JSON object per line in `catalog/entries/*.jsonl` (name,
+kind, work, franchise, year, medium, description, source, quote,
+optional `year_source`). `catalog/verified.json` records the entries
+whose quote and work title were confirmed against their source.
+
+The browsable page is `catalog/index.html` (published at `/catalog/`).
+It is generated from the data: never hand-edit the page or its data
+file.
+
+- `node catalog/verify.mjs` fetches each pending source and updates
+  `verified.json`.
+- `node catalog/check.mjs` prints the offline counts of valid, unique,
+  verified entries (`METRIC references=…`).
+- `node catalog/build.mjs` regenerates `catalog/data.json`, the data
+  file the page fetches, from the valid, unique, verified entries, and
+  updates the count on the home page. The output is deterministic
+  (stable order, no timestamps); it fails on invalid entries.
+
+The page builds its attribution from the source hosts present in the
+data. When a new wiki appears in the entries, read the licence on that
+wiki's own copyright page and add it to `WIKI_LICENSES` in
+`catalog/catalog.js`; do not assume the licence.
+
+After adding or verifying entries, run `node catalog/build.mjs` and
+commit `catalog/data.json` and `index.html` together with the entries:
+the site has no build step, so the generated file must be committed.
+Only the page files (`catalog/index.html`, `catalog.js`,
+`catalog.css`, `catalog/data.json`) are deployed; `.assetsignore`
+keeps the entries and the tooling out.
+
 ## Structure
 
 ```
@@ -173,6 +206,10 @@ minority-report/
   test.js       DOM stub test (node minority-report/test.js)
   capture.js    Deterministic captures with headless Chrome via CDP
   compare/      Captures and montages against the reference frames
+catalog/       Reference catalog: entries (*.jsonl), verification
+                (verify.mjs, verified.json), page generator
+                (build.mjs → data.json) and the browsable page
+                (index.html, catalog.js, catalog.css)
 ```
 
 ## Run locally
@@ -191,6 +228,7 @@ python3 -m http.server 8000
 # http://localhost:8000/star-trek/  LYRA interface
 # http://localhost:8000/her/  ONA interface
 # http://localhost:8000/minority-report/  VIDRE interface
+# http://localhost:8000/catalog/  reference catalog
 ```
 
 ## S2 terminal commands
