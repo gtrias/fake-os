@@ -6,6 +6,8 @@ let count = 0; const test = (name, f) => { f(); count++; console.log("ok   " + n
 
 /* ---- a small DOM: tree, simple selectors, focus, clicks that bubble ---- */
 const VOID = /^(meta|link|input|br|hr|img|path|circle|stop|fe(Image|Flood|MergeNode|DisplacementMap|ColorMatrix|Blend))$/;
+/* A selector is taken apart once: the page looks for its elements in every frame. */
+const cuts = new Map(), cut = (sel) => { if (!cuts.has(sel)) cuts.set(sel, sel.split(",").map((s) => s.trim().split(/\s+/).map((p) => ({ tag: /^([a-z]+)?/i.exec(p)[1]?.toUpperCase(), rest: [...p.matchAll(/#([\w-]+)|\.([\w-]+)|\[([\w-]+)(?:="([^"]*)")?\]/g)] })))); return cuts.get(sel); };
 function page(storage = {}) {
   const queue = {}, on = (o) => (type, f) => { ((o.handlers ??= {})[type] ??= []).push(f); };
   let document;
@@ -22,11 +24,12 @@ function page(storage = {}) {
     set innerHTML(html) { if (this.kids.some((k) => k instanceof El && k.contains(document.activeElement))) document.activeElement = document.body; this.kids = []; parse(html, this); }
     setAttribute(k, v) { this.attrs[k] = String(v); } getAttribute(k) { return this.attrs[k] ?? null; } append(e) { e.parent = this; this.kids.push(e); }
     contains(n) { for (; n; n = n.parent) if (n === this) return true; return false; }
-    all() { return this.children.flatMap((k) => [k, ...k.all()]); }
-    one(sel) { const m = /^([a-z]+)?/i.exec(sel); return (!m[1] || m[1].toUpperCase() === this.tagName) && [...sel.matchAll(/#([\w-]+)|\.([\w-]+)|\[([\w-]+)(?:="([^"]*)")?\]/g)].every(([, id, c, a, v]) => (id ? this.id === id : c ? this.classes().includes(c) : a in this.attrs && (v === undefined || this.attrs[a] === v))); }
-    matches(sel) { return sel.split(",").some((s) => { const parts = s.trim().split(/\s+/); if (!this.one(parts.pop())) return false; let n = this.parent; while (parts.length) { const p = parts.pop(); while (n && !n.one(p)) n = n.parent; if (!n) return false; n = n.parent; } return true; }); }
+    all(out = []) { for (const k of this.kids) if (k instanceof El) { out.push(k); k.all(out); } return out; }
+    find(f) { for (const k of this.kids) if (k instanceof El) { const e = f(k) ? k : k.find(f); if (e) return e; } return null; }
+    one({ tag, rest }) { return (!tag || tag === this.tagName) && rest.every(([, id, c, a, v]) => (id ? this.id === id : c ? this.classes().includes(c) : a in this.attrs && (v === undefined || this.attrs[a] === v))); }
+    matches(sel) { return cut(sel).some((parts) => { let i = parts.length - 1; if (!this.one(parts[i])) return false; for (let n = this.parent; i > 0; n = n.parent) { if (!n) return false; if (n.one(parts[i - 1])) i--; } return true; }); }
     closest(sel) { for (let n = this; n; n = n.parent) if (n.matches(sel)) return n; return null; }
-    querySelectorAll(sel) { return this.all().filter((e) => e.matches(sel)); } querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+    querySelectorAll(sel) { return this.all().filter((e) => e.matches(sel)); } querySelector(sel) { return this.find((e) => e.matches(sel)); }
     checkVisibility() { for (let n = this; n; n = n.parent) if (n.hidden) return false; return true; }
     fire(type, more = {}) { const e = { type, target: this, stopPropagation() { this.stopped = true; }, preventDefault() { this.prevented = true; }, ...more }; for (let n = this; n && !e.stopped; n = n.parent) { n["on" + type]?.(e); if (!e.stopped) for (const f of n.handlers?.[type] || []) f(e); } return e; }
     focus() { if (!this.checkVisibility() || (this.tagName !== "BUTTON" && this.tagName !== "A" && !("tabindex" in this.attrs))) return; document.activeElement = this; this.fire("focusin"); }
@@ -40,9 +43,9 @@ function page(storage = {}) {
     }
   }
   document = { activeElement: null, createElement: (t) => new El(t) }; const root = new El("root"); parse(read("index.html").replace(/<script[^>]*><\/script>/g, ""), root); document.body = root.querySelector("body"); document.activeElement = document.body;
-  document.getElementById = (id) => root.querySelector("#" + id);
-  const w = { document, matchMedia: () => ({ matches: false }), localStorage: { getItem: (k) => storage[k] ?? null, setItem: (k, v) => { storage[k] = v; } }, requestAnimationFrame() {}, setTimeout: (f) => f(), devicePixelRatio: 1, console, Uint8ClampedArray };
-  w.window = w; w.addEventListener = on(queue); const box = vm.createContext(w); for (const f of ["core.js", "knots.js", "scene.js", "knotview.js", "app.js"]) vm.runInContext(read(f), box, f);
+  document.getElementById = (id) => root.find((e) => e.id === id);
+  const w = { document, matchMedia: () => ({ matches: false }), localStorage: { getItem: (k) => storage[k] ?? null, setItem: (k, v) => { storage[k] = v; } }, requestAnimationFrame() {}, setTimeout: (f) => f(), devicePixelRatio: 1 };
+  w.window = w; w.addEventListener = on(queue); for (const f of ["core.js", "knots.js", "scene.js", "knotview.js", "app.js"]) vm.compileFunction(read(f), Object.keys(w), { filename: f })(...Object.values(w));   /* in a vm context every use of Math is far slower */
   const $ = document.getElementById, X = w.SARGIT, wait = (s) => { for (let i = 0; i < s * 60; i++) X.advance(1 / 60); };
   /** A key as a browser gives it: the page first, then what the browser does by itself. */
   function key(k) {
