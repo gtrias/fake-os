@@ -49,14 +49,17 @@ BALMA (Catalan for a shelter under a rock) rebuilds two screens of the laborator
 | Next step | `Enter` | the orange button |
 | Raise the hand, pull apart | `↑`, `→` | drag over her chest, or button |
 | Choose a bone, take it | `←` `→`, `Enter`, or `1` … `9` | touch it |
-| Length and height of the wave | arrows, held | drag over the wall, or the two sliders |
+| Length and height of the wave | arrows, held | drag over the wall, the two sliders, or their − and + buttons |
 | Ask her | `1` `2` `3` | hexagons at the right of her head, or buttons |
 | Beat the sand | `B` | touch the sand, or button |
 | Go to a place | `1` `2` `3` | touch its light, or button |
 | Move the hand; down and up | arrows; `Space` | drag over the sand |
+| Take the hand to the next place; sweep there | `N`; `S` | buttons |
 | Back to the valley | `Esc` | button |
 | Read the signs | `R` | button in the bar |
 | Wall, bed, sand, glass | `F1` … `F4` | tabs |
+
+The whole story also works with `Tab` and `Enter` alone. When an action goes away, the focus goes to the next one, or to the picture when there is none. `Tab` goes round in the tribute, and `Shift`+`Tab` from the picture leads out to the bar.
 
 ```bash
 node black-panther-wakanda/test.js                         # needs Chrome

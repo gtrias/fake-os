@@ -44,8 +44,8 @@
         <p id="text" role="status"></p>
       </div>
       <div class="tune" id="tune" hidden>
-        <label>Length <input type="range" id="length" min="0" max="100" step="1"></label>
-        <label>Height <input type="range" id="height" min="0" max="100" step="1"></label>
+        <div><label for="length">Length</label> <button type="button" id="shorter" aria-label="Shorter wave">−</button> <input type="range" id="length" min="0" max="100" step="1"> <button type="button" id="longer" aria-label="Longer wave">+</button></div>
+        <div><label for="height">Height</label> <button type="button" id="lower" aria-label="Lower wave">−</button> <input type="range" id="height" min="0" max="100" step="1"> <button type="button" id="higher" aria-label="Higher wave">+</button></div>
         <p class="closed">Closed <i role="progressbar" id="closed" aria-label="How far the bone is closed" aria-valuemin="0" aria-valuemax="100"><b></b></i></p>
       </div>
       <form class="name" id="name" hidden autocomplete="off">

@@ -25,7 +25,7 @@
   const CYAN = "#b7e3eb", LINE = "#8bc2cb", DIM = "#49828d", ORANGE = "#f0a878", HOT = "#ffd9b8";
   const hexagon = (x, y, r, squeeze = 1) => Array.from({ length: 6 }, (_, i) => [x + Math.cos(Math.PI / 6 + i * Math.PI / 3) * r * squeeze, y + Math.sin(Math.PI / 6 + i * Math.PI / 3) * r]);
 
-  function brush(doc, box, S) {
+  function paper(doc, box, S) {
     const c = doc.createElement("canvas"); c.width = Math.round(box.w * S); c.height = Math.round(box.h * S); const x = c.getContext("2d"); x.setTransform(S, 0, 0, S, -box.l * S, -box.t * S); x.lineJoin = "round"; x.lineCap = "round";
     const go = (pts, shut) => { x.beginPath(); pts.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a, b)); if (shut) x.closePath(); };
     const line = (pts, w, colour = CYAN, glow = .12, shut = false) => { x.save(); x.strokeStyle = colour; x.lineWidth = w; if (glow) { x.shadowColor = colour; x.shadowBlur = glow * S; } go(pts, shut); x.stroke(); x.restore(); };
@@ -149,7 +149,8 @@ void main() { vec3 v = normalize(-w), N = normalize(n); if (dot(N, v) < 0.) N = 
   /* Where the nine bones are: from the chest up, then apart. In pixels of the frame. */
   const spine = (i, raise, spread) => { const k = i - 4, gap = 23.8 + 27 * ease(spread); return { x: 1441 + k * gap - 40 * ease(spread), y: 545 - 156 * ease(raise) + k * k * .55 * ease(raise) - 26 * ease(spread), size: 25 * (1 + .30 * ease(spread)) }; };
 
-  function make(gl, doc) {
+  function make(gl, doc, px = 1) {
+    const fine = Math.max(.12, px), brush = (d, b, S) => paper(d, b, S * fine);
     const quad = GL.mesh(gl, [[0, 2, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])]]), tile = GL.program(gl, VS_TILE, FS_TILE), sheet = GL.program(gl, VS_SHEET, FS_SHEET), bay = GL.program(gl, VS_BAY, FS_BAY), bones = GL.program(gl, VS_BONE, FS_BONE);
     /* tiles */
     const spots = []; for (let r = -17; r <= 14; r++) for (let c = -6; c <= 24; c++) { const u = Math.sqrt(3) * (c + (r & 1) / 2), v = 1 + 1.5 * r; if (u < 41) spots.push([u, v]); }
@@ -160,7 +161,7 @@ void main() { vec3 v = normalize(-w), N = normalize(n); if (dot(N, v) < 0.) N = 
     const deep = brush(doc, BOX, 44), rim = brush(doc, BOX, 100), box = brush(doc, BOX, 100), live = brush(doc, LIVE, 100), side = brush(doc, SIDE, 100), heat = brush(doc, HEAT, 100); paintDeep(deep);
     const tx = { deep: GL.texture(gl, deep.c), rim: GL.texture(gl), box: GL.texture(gl), live: GL.texture(gl, null, { mips: false }), side: GL.texture(gl), heat: GL.texture(gl), bay: GL.texture(gl, null, { straight: true }) };
     let drawn = "", slow = "";
-    const sh = GL.shell(bone, [-.7, -.75, -1.4], [.8, 2.3, 1.4], .062), vertebra = GL.mesh(gl, [[0, 3, sh.pos], [1, 3, sh.nor]], sh.idx);
+    const sh = GL.shell(bone, [-.7, -.75, -1.4], [.8, 2.3, 1.4], px < 1 ? .17 : .062), vertebra = GL.mesh(gl, [[0, 3, sh.pos], [1, 3, sh.nor]], sh.idx);
     function frame(view, s) {
       const r = Math.round(s.read * 12) / 12, key = [r, s.heal >= 1, Math.round(s.heal * 20)].join(); if (key !== drawn) { drawn = key; rim.clear(); paintRim(rim, r); tx.rim.set(rim.c); box.clear(); paintBox(box, r); paintWarm(box, r, s); tx.box.set(box.c); }
       paintLive(live, s, r); tx.live.set(live.c); const k2 = [s.your, s.near.toFixed(2), s.heal.toFixed(2), s.tuning, r, s.calm ? 0 : Math.round(s.clock * 12)].join(); if (k2 !== slow) { slow = k2; paintSide(side, s); tx.side.set(side.c); paintHeat(heat, s, r); tx.heat.set(heat.c); }
@@ -181,6 +182,6 @@ void main() { vec3 v = normalize(-w), N = normalize(n); if (dot(N, v) < 0.) N = 
     }
     return { frame, picture(img) { tx.bay.set(img); } };
   }
-  const api = { make, at, px, under, axes, spine, bone, T, BOX, LENS, DEEP, hexagon, brush };
+  const api = { make, at, px, under, axes, spine, bone, T, BOX, LENS, DEEP, hexagon, brush: paper };
   if (typeof module !== "undefined") module.exports = api; else root.WALL = api;
 })(typeof window !== "undefined" ? window : globalThis);

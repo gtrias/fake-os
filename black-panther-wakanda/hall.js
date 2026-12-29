@@ -12,7 +12,7 @@
   const BACK = [820, 165, 1186, 320].map((v) => v * K);
   const LETTERS = Object.keys(GLYPHS.strokes);
 
-  function atlas(doc) { const c = doc.createElement("canvas"); c.width = c.height = 1024; const x = c.getContext("2d"), n = 6, s = 1024 / n; LETTERS.forEach((k, i) => { x.save(); x.translate((i % n) * s, Math.floor(i / n) * s); x.shadowColor = "#fff"; x.shadowBlur = 16; GLYPHS.write(x, k, s * .5 - .31 * s * .62, s * .19, s * .62, { colour: "#fff", weight: .13 }); x.restore(); }); return c; }
+  function atlas(doc, wide) { const c = doc.createElement("canvas"); c.width = c.height = wide; const x = c.getContext("2d"), n = 6, s = wide / n; LETTERS.forEach((k, i) => { x.save(); x.translate((i % n) * s, Math.floor(i / n) * s); x.shadowColor = "#fff"; x.shadowBlur = 16; GLYPHS.write(x, k, s * .5 - .31 * s * .62, s * .19, s * .62, { colour: "#fff", weight: .13 }); x.restore(); }); return c; }
 
   /* Room without the light: ceiling with ribs, beams, floor, a dark end. Pixels of the frame. */
   function room(doc) {
@@ -45,9 +45,9 @@ void main() { float d = max(1., abs(f.x - wall.x)); vec2 g = pane.z > .5 ? vec2(
     float bright = (.25 + .95 * h * h) * (1. - calm); vec3 ink = mix(vec3(.06, .46, .78), vec3(.62, .93, 1.), h2 * h + .4 * step(.82, h)); col += ink * m * bright * (k == 2 || k == 6 ? .75 : .95); a = min(1., a + m * bright * .5); }
   col = col * (1. - nm.a) + nm.rgb; a = max(a, nm.a); float w = pane.z > .5 ? 3. : clamp(d * .013, 1.5, 24.); if (pane.w > .5) w *= .55; col += vec3(.42, .86, 1.) * (smoothstep(w, w * .55, edge) + .35 * exp(-edge / (w * 1.6))); a = max(a, smoothstep(w * 1.5, w * .5, edge)); o = vec4(col * a * dim, a); }`;
 
-  function make(gl, doc) {
-    const quad = GL.mesh(gl, [[0, 2, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])]]), back = GL.program(gl, VS, FS), pane = GL.program(gl, PVS, PFS), r = room(doc), tx = { room: GL.texture(gl, r.c), atlas: GL.texture(gl, atlas(doc)), names: GL.texture(gl) };
-    const sheet = doc.createElement("canvas"); sheet.width = 2048; sheet.height = 1024; let last = "";
+  function make(gl, doc, px = 1) {
+    const quad = GL.mesh(gl, [[0, 2, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])]]), back = GL.program(gl, VS, FS), pane = GL.program(gl, PVS, PFS), r = room(doc), tx = { room: GL.texture(gl, r.c), atlas: GL.texture(gl, atlas(doc, px < 1 ? 256 : 1024)), names: GL.texture(gl) };
+    const sheet = doc.createElement("canvas"); const fine = px < 1 ? .25 : 1; sheet.width = 2048 * fine; sheet.height = 1024 * fine; sheet.getContext("2d").scale(fine, fine); let last = "";
     /* The list of names lies on the near panes of the left wall. Along the wall it is spaced by log, so that far lines do not shrink twice. */
     function names(list, you, read) { const k = [list, you, read].join("|"); if (k === last) return; last = k; const x = sheet.getContext("2d"); x.clearRect(0, 0, 2048, 1024); x.shadowColor = "#5fd3ff"; x.shadowBlur = 14; const put = (s, a, b, h, w, c) => { const full = GLYPHS.width(s, h); x.save(); x.translate(a, b); if (full > w) x.scale(w / full, 1); GLYPHS.write(x, s, 0, 0, h, { read, weight: .13, colour: c }); x.restore(); };
       list.forEach((n, i) => put(n, i % 2 ? 890 : 70, 60 + Math.floor(i / 2) * 150, 84, i % 2 ? 560 : 730, "#d9f8ff")); if (you) put(you, 1500, 380, 170, 480, "#ffd2a6"); /* the gap between two panes is at 850 */ tx.names.set(sheet); }
