@@ -347,6 +347,10 @@ Each system has a documentation post with the following structure:
 
 - [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
 
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
+
 ## Methodology
 
 All tributes follow the same methodology:
