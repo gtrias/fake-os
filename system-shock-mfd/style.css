@@ -1,0 +1,71 @@
+/* CARLINGA. The screen itself is drawn by art.js and app.js, with its colours there.
+   This file places the picture, the buttons over it and our own chrome. */
+:root { --ink: #a9a9c9; --dim: #7f7fa3; --lit: #e3df00; --metal: #23233f; --edge: #535377; --ground: #0b0b13; }
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--ground); color: var(--ink); font: 400 15px/1.4 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+main button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+kbd { font: inherit; color: #d7d7ef; }
+
+#next, #hint { margin: 0; max-width: 100%; text-align: center; }
+#next { color: #d7d7ef; min-height: 1.4em; }
+#next b { color: var(--lit); font-weight: 400; margin-right: .5em; }
+#next button { margin-left: 1em; padding: 2px 12px; border: 1px solid var(--edge); }
+#hint { color: var(--dim); font-size: 13px; }
+
+/* 320 x 200 fills a 4:3 screen, as on the monitors of 1994. */
+#stage { position: relative; --ox: 0; --oy: 0; --ow: 320; --oh: 200; aspect-ratio: 4 / 3; width: min(100%, calc((100vh - 45px - 80px) * 4 / 3)); min-width: 640px; background: #000; }
+#screen { position: absolute; inset: 0; width: 100%; height: 100%; }
+.part > canvas, .icons canvas, .pad { display: none; }
+
+.hit { position: absolute; left: calc((var(--x) - var(--ox)) / var(--ow) * 100%); top: calc((var(--y) - var(--oy)) / var(--oh) * 100%); width: calc(var(--w) / var(--ow) * 100%); height: calc(var(--h) / var(--oh) * 100%); }
+#view { --x: 28; --y: 24; --w: 268; --h: 109; cursor: crosshair; touch-action: none; outline: 0; }
+#stage.full #view { --x: 0; --y: 0; --w: 320; --h: 200; }
+#stage.busy #view { cursor: pointer; }
+button.hit:hover { background: rgb(227 223 0 / 12%); }
+button.hit span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main :focus-visible { outline: 2px solid var(--lit); outline-offset: 0; }
+#view:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px rgb(227 223 0 / 55%); }
+
+#keys { position: absolute; z-index: 5; inset: 8% 12% auto; max-height: 84%; overflow: auto; padding: 16px 20px; background: rgb(11 11 19 / 95%); border: 1px solid var(--edge); font-size: 14px; }
+#keys h2 { margin: 0 0 8px; font: inherit; color: var(--lit); }
+#keys dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+#keys dd { margin: 0; }
+#keys p { margin: 12px 0; }
+#keys button { min-height: 32px; padding: 4px 14px; border: 1px solid var(--edge); }
+
+/* ---- narrow: the same picture in pieces ---- */
+@media (max-width: 700px) {
+  main { justify-content: flex-start; padding: 6px 0 12px; }
+  #next { padding: 0 10px; font-size: 14px; }
+  #hint, #screen { display: none; }
+  #stage { width: 100%; min-width: 0; aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--ground); }
+  .part { position: relative; grid-column: 1 / -1; }
+  .part > canvas { display: block; width: 100%; height: 100%; }
+  .top { order: 1; --ox: 0; --oy: 0; --ow: 320; --oh: 25; aspect-ratio: 320 / 30; }
+  .scene { order: 2; --ox: 28; --oy: 24; --ow: 268; --oh: 108; aspect-ratio: 268 / 129.6; }
+  .full .scene { --ox: 0; --oy: 0; --ow: 320; --oh: 200; aspect-ratio: 4 / 3; }
+  .icons { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, 1fr); }
+  .icons .hit { position: static; width: auto; height: auto; aspect-ratio: 15 / 16.8; }
+  .icons canvas { display: block; width: 100%; height: 100%; }
+  .pad { order: 4; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 0 4px; }
+  .pad button { min-height: 44px; border: 1px solid var(--edge); background: var(--metal); color: #d7d7ef; font-size: 14px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .pad [aria-label] { font-size: 22px; line-height: 1; }
+  .pad button:active { background: var(--edge); }
+  .mid { order: 5; --ox: 86; --oy: 138; --ow: 148; --oh: 62; aspect-ratio: 148 / 74.4; }
+  .left { order: 6; --ox: 7; --oy: 138; --ow: 76; --oh: 60; aspect-ratio: 76 / 72; grid-column: 1; }
+  .right { order: 7; --ox: 236; --oy: 138; --ow: 76; --oh: 60; aspect-ratio: 76 / 72; grid-column: 2; }
+  .fn { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  .fn-left { order: 8; grid-column: 1; } .fn-right { order: 9; grid-column: 2; }
+  .fn .hit { position: static; width: auto; height: 36px; background: #678f67; color: #0b0b13; border: 1px solid #4f3733; }
+  .fn .hit[aria-pressed="true"] { background: #1b1be3; color: #fff; }
+  .fn .hit span { position: static; width: auto; height: auto; clip-path: none; font-size: 11px; }
+  .full .top, .off { display: none; }
+  .net .icons, .net .mid, .net .left, .net .right, .net .fn { display: none; }
+  #keys { position: static; order: 0; grid-column: 1 / -1; max-height: none; padding: 12px; }
+  #keys dl { grid-template-columns: 1fr; gap: 0; } #keys dd { margin-bottom: 6px; }
+  #keys button, #next button { min-height: 40px; }
+}

@@ -191,6 +191,10 @@ Each system has a documentation post with the following structure:
 
 - [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
 
+### System Shock (1994)
+
+- [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
