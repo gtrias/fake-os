@@ -143,6 +143,10 @@ Each system has a documentation post with the following structure:
 
 - [RONDA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
 
+### Hacknet (2015)
+
+- [FURGA](hacknet-os.md): Homage to the hacker desktop, its ports, its memory and its trace, with its own name, machines, people, programs, and text.
+
 ### Westworld, season 1 (2016)
 
 - [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
@@ -150,6 +154,10 @@ Each system has a documentation post with the following structure:
 ### Escape from New York (1981)
 
 - [ESTEL](escape-ny-glider.md): Homage to the glider's navigation screen, the control room, and the opening map, with its own name, city, roofs, and words.
+
+### Hypnospace Outlaw (2019)
+
+- [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
 
 ## Methodology
 

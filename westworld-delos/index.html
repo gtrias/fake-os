@@ -6,18 +6,22 @@
 <title>ARGILA — a workshop of artificial people · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- fake-os chrome: navigation, message lines and buttons under the screens are not film UI -->
-  <nav class="views" aria-label="ARGILA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">ARGILA — a workshop of artificial people</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" id="tab-profile" role="tab" aria-controls="view-profile" data-do="view:profile">F1 · Profile</button>
-      <button type="button" id="tab-field" role="tab" aria-controls="view-field" data-do="view:field">F2 · Handset</button>
-      <button type="button" id="tab-room" role="tab" aria-controls="view-room" data-do="view:room">F3 · Watch room</button>
-    </span>
-    <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+  <nav class="site-bar" aria-label="ARGILA screens">
+    <a href="../">← collection</a>
+    <strong>ARGILA</strong>
+    <a href="../docs/westworld-delos.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-profile" role="tab" aria-controls="view-profile" data-do="view:profile">F1 · Profile</button>
+        <button type="button" id="tab-field" role="tab" aria-controls="view-field" data-do="view:field">F2 · Handset</button>
+        <button type="button" id="tab-room" role="tab" aria-controls="view-room" data-do="view:room">F3 · Watch room</button>
+      </span>
+      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+    </div>
   </nav>
 
   <main>

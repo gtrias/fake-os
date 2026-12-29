@@ -131,7 +131,7 @@ press("Enter"); assert.strictEqual(S.view, "profile"); assert.strictEqual(S.who,
 
 /* ---- narrow, and nothing of the series on the screens ---- */
 media.narrow = true; for (const v of ["profile", "field", "room"]) { act("view:" + v); A.redraw("all"); draw(); } assert.match($("loupe").innerHTML, /Temper|Quick mind/);
-const all = ["index.html", "people.js", "shapes.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join() + A.wheelSvg() + A.radarSvg() + $("base").html + $("head").html + $("nodes").html;
+const all = ["index.html", "people.js", "shapes.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join().replace("../docs/westworld-delos.html", "") + A.wheelSvg() + A.radarSvg() + $("base").html + $("head").html + $("nodes").html;
 assert.doesNotMatch(all, /delos|westworld|sweetwater|maeve|dolores|bernard|bulk apperception|\bhost\b|\bmaze\b/i);
 assert.doesNotMatch(["index.html", "style.css", "app.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join().replace(/http:\/\/www\.w3\.org\S*/g, ""), /https?:\/\//, "no network requests");
 

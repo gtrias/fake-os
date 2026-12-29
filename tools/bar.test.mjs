@@ -1,5 +1,5 @@
 // Opens every tribute in headless Chrome at 1440 and 360 px and uses its bar: node tools/bar.test.mjs [slug …]
-// Fails on a missing bar, a broken link, a control that the bar covers or pushes out, or a console error.
+// Fails on a missing bar, a broken link, a control that the bar covers or pushes out, sideways scroll, or a console error.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sleep, withChrome } from "./chrome.mjs";
@@ -65,6 +65,8 @@ await withChrome(async ({ send, run, open, problems }) => {
     const quiet = await run(`document.querySelector(".site-bar").matches(".quiet")`);
     let wrong = await run(LAYOUT);
     ok(!wrong.length, `${at} layout`, wrong);
+    const wide = await run(`document.documentElement.scrollWidth`);
+    ok(wide <= width, `${at} sideways scroll`, wide);
     if (quiet) {
       await press(".site-bar > button", touch);
       ok(await isOpen(), `${at} the button opens the links`);
