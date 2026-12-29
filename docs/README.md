@@ -147,6 +147,10 @@ Each system has a documentation post with the following structure:
 
 - [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
 
+### Hypnospace Outlaw (2019)
+
+- [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
