@@ -33,12 +33,15 @@ evening from the first errand to the last.
 
 ## How to use it
 
-1. **Next**, at the bottom, always says what comes next. `Enter` does it while nothing else has the focus.
+1. **Next**, at the bottom, always says what comes next. `N` goes to that control, and `Enter` presses it. With no name you begin as guest.
 2. Errand House has the errands, the programs and the parts. You start with 650 credits.
 3. The small map opens the big one (`M`). Click the machine you want to reach and the stops on the way.
 4. The large icon opens the programs (`P`). Take one and drop it on its target. `Esc` puts it away.
 5. `<` and `>` beside a running program give it less or more of the processor.
 6. Sweep the log, then press Disconnect (`D`).
+
+`Tab` goes round inside the desktop, in reading order. `Shift+Tab` before the first
+control leads out to the bar of the site.
 
 | Program | Drop it on | Time alone |
 |---|---|---|

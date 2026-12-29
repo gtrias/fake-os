@@ -84,7 +84,7 @@
     const b = ui.boot;
     if (b.at === "line" || b.at === "form") return `<svg class="wires at${b.at === "form" ? " far" : ""}" viewBox="${slim.matches ? "215 188 400 240" : "0 0 640 480"}" aria-hidden="true" ${at(0, 0, 640, 480)}>${ART.defs}<g class="near">${b.at === "line" ? `<text x="264" y="209">you</text>${ART.monitor(239, 213)}<text x="262" y="275">[Localhost]</text><path d="M288 236H331"/>${ART.lock(346, 236, 16, "key")}` : ""}</g><path class="join" d="M357 247L455 345"/><g class="other">${b.at === "line" ? `<path d="M482 356H513"/>${ART.lock(466, 356, 16)}` : ""}${ART.monitor(514, 336, true)}<text x="539" y="331">192.0.2.10</text><text x="540" y="401">The front desk of</text><text x="540" y="413">Errand House</text><path class="hook" d="M488 392H484V416H488M592 392H596V416H592"/></g></svg><div class="dial at" hidden ${at(390, 160, 120, 140)}>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<i data-n="${n}">${n}</i>`).join("")}<span class="bar"></span></div>`
       + (b.at === "line" ? `<p class="plain at" id="said" ${at(280, 452, 340, 12)}></p>` : title("Errand House", "Who runs errands for us tonight?") + `<label class="field at" ${at(80, 140, 360, 20)}><span class="bar">Your name</span><input data-form="name" placeholder="Fill this in" autocomplete="off" spellcheck="false" maxlength="16"></label><p class="plain at" ${at(90, 212, 330, 90)}>We fetch things, delete things and put things right on machines that do not belong to us. It pays. Any name will do: it stays on this screen and nowhere else.</p>${button("begin", "Begin", [270, 340, 100, 18])}`);
-    if (b.at === "load") return `<p class="plain at" ${at(190, 181, 300, 12)}>Fetching your desktop</p><div class="load at" ${at(190, 210, 200, 15)}><i></i></div><p class="plain at" id="percent" ${at(150, 211, 36, 12)}></p><p class="plain at" id="part" ${at(200, 231, 300, 12)}></p>`;
+    if (b.at === "load") return `<p class="plain at" ${at(190, 181, 300, 12)}>Fetching the desktop of ${esc(S.name)}</p><div class="load at" ${at(190, 210, 200, 15)}><i></i></div><p class="plain at" id="percent" ${at(150, 211, 36, 12)}></p><p class="plain at" id="part" ${at(200, 231, 300, 12)}></p>`;
     return `<ul class="checks at" ${at(30, 131, 450, 260)}>${T.boot.checks.map((x) => `<li hidden><span>${x}</span><span>[OK]</span></li>`).join("")}</ul>`;
   }
   function overScreen() {
@@ -139,7 +139,7 @@
   const fill = (el, html) => changed(el, html) && (el.innerHTML = html, true);
   const seen = (el) => el && desk.contains(el) && el.checkVisibility({ visibilityProperty: true }) && !el.disabled && !el.closest("[inert]");
   function hinted() {
-    if (ui.boot) return ui.boot.at === "form" ? $('[data-do="begin"]') : $("#skip");
+    if (ui.boot) return ui.boot.at === "form" ? $('[data-form="name"]') : $("#skip");
     const what = G.next()?.[1]; if (!what) return null; const [verb, ...rest] = what.split(" "), arg = rest.join(" "), first = (...list) => list.map((s) => $(s)).find(seen);
     if (verb === "programs") return first(`[data-do="take ${arg}"]`, `[data-group="${P[arg].group}"]`, "#programs");
     if (verb === "target") return $$(`[data-target="${rest[0]}"]`).filter(seen).find((e) => !rest[1] || e.dataset.arg === rest.slice(1).join(" ")) || first("[data-target]", '[data-do="show analyser"]');
@@ -158,7 +158,7 @@
     pane.dataset.screen = screen; pane.inert = ui.map;
     const pick = ui.boot ? bootScreen() : screen === "over" ? overScreen() : screen === "restart" ? title("Start over?", "Your errands and your money will be gone") + button("restart yes", "Start over", [80, 130, 100, 16]) + button("restart no", "Go on", [200, 130, 100, 16]) : screens[screen]();
     if (fill(pane, pick) && before !== screen) { pane.classList.remove("fresh"); void pane.offsetWidth; pane.classList.add("fresh"); if (slim.matches && !ui.boot && pane.getBoundingClientRect().top < 0) pane.scrollIntoView(); }
-    if (ui.boot) { for (const e of $$("[data-form]")) if (e.value !== ui.name) e.value = ui.name; $("#next").textContent = ""; fill($("#next"), ui.boot.at === "form" ? "Write a name, then press Begin." : `<button type="button" id="skip" data-do="skip">Skip the start</button>`); refocus(); return; }
+    if (ui.boot) { for (const e of $$("[data-form]")) if (e.value !== ui.name) e.value = ui.name; fill($("#next"), ui.boot.at === "form" ? "Write a name and press Begin. With no name you begin as guest." : `<button type="button" id="skip" data-do="skip">Skip the start</button>`); refocus(); return; }
     /* Fields keep what was written; the state knows it. */
     for (const e of $$("#pane [data-form]")) { const f = e.dataset.form, v = f === "user" ? S.user : f === "code" ? S.code : S.form[f] ?? (f === "grade" ? S.machines[c.id].value : ""); if (e.value !== v) e.value = v; }
     const speeds = [[0, "pause", "Pause"], [1, "s1", "Normal speed"], [3, "s3", "Three times as fast"], [8, "s8", "Eight times as fast"]];
@@ -179,7 +179,7 @@
     for (const e of $$(".hint")) e.classList.remove("hint"); const hint = hinted(); hint?.classList.add("hint");
     if (changed("next", G.next()?.[0] || "")) { const text = G.next()?.[0] || ""; $("#next").textContent = text; if (text) live(text); }
     $("#guide").hidden = !G.next();
-    ART.map($("#small")); if (ui.map) ART.map($("#big")); refocus(); paint(true);
+    ART.map($("#small")); if (ui.map) ART.map($("#big")); paint(true); refocus();
     /* The focus stays on the same control. When that is gone it goes to the next thing to do, never to the page. */
     function refocus() { if (!inside || seen(document.activeElement) && document.activeElement !== desk) return; const same = key && $$(key).find(seen); (same || (seen(hinted()) ? hinted() : null) || [...$$("#map button"), ...$$("#pane button, #pane input")].find(seen) || desk).focus({ preventScroll: !slim.matches }); ui.parked = document.activeElement === desk; }
   }
@@ -269,12 +269,15 @@
   document.addEventListener("click", (e) => { const el = e.target.closest("[data-do], [data-target], #sound"); ui.byKey = !e.detail; if (el?.id === "sound") { act({ dataset: { do: "sound" } }); return; } if (el && desk.contains(el)) act(el, e); else if (ui.menu && !e.target.closest("#menu")) { leaveMenu(); draw(); } });
   desk.addEventListener("input", (e) => { const f = e.target.dataset.form; if (!f) return; if (f === "name") ui.name = e.target.value; else if (f === "user" || f === "code") { S[f] = e.target.value; draw(); } else { S.form[f] = e.target.value; draw(); } });
   desk.addEventListener("focusin", (e) => { if (e.target.dataset.form === "grade") e.target.select(); });
+  /* Tab goes round inside the desktop, from the first control one reads to the last. Shift+Tab before the first one leads out to the bar. */
+  const controls = () => $$("#desk :is(button, input, [tabindex='0'])").filter((e) => e.tabIndex >= 0 && seen(e));
   addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.(".site-bar")) { const list = controls(); if (list.length && (!list.includes(e.target) || e.target === list.at(-1))) { e.preventDefault(); list[0].focus(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.(".site-bar")) return; const field = e.target.matches?.("input"), k = e.key;
     if (k === "Escape") { if (S.hand) S.hand = null; else if (ui.menu) leaveMenu(); else if (ui.map) ui.map = false; else if (ui.restart) ui.restart = false; else return; draw(); wake(); return; }
     if (k === "Enter" && (field || e.target === desk || e.target === document.body)) { e.preventDefault(); ui.byKey = true; const f = e.target.dataset.form; if (!f && hinted()?.dataset.form && !S.hand) return hinted().focus(); if (S.hand?.needs === "code" && f === "code") return act(e.target); act(f === "name" ? $('[data-do="begin"]') : f === "user" || f === "code" ? $('[data-do="login"]') : f === "grade" ? $('[data-do="commit"]') : f ? $('[data-do="send"]') : hinted()); return; }
     if (field || ui.boot || S.over || e.repeat) return;
-    ui.byKey = true; if (k === "p") act($("#programs")); else if (k === "m") act({ dataset: { do: "map" } }); else if (k === "d" && S.conn) act($("#disconnect")); else return; e.preventDefault(); if (k === "p" && ui.menu) (seen(hinted()) && hinted().closest("#menu") ? hinted() : $("#menu button")).focus();
+    ui.byKey = true; if (k === "p") act($("#programs")); else if (k === "m") act({ dataset: { do: "map" } }); else if (k === "d" && S.conn) act($("#disconnect")); else if (k === "n") { if (seen(hinted())) hinted().focus(); } else return; e.preventDefault(); if (k === "p" && ui.menu) (seen(hinted()) && hinted().closest("#menu") ? hinted() : $("#menu button")).focus();
   });
   /* The groups of programs open under the pointer, as in the frames. */
   $("#menu").addEventListener("pointerover", (e) => { const g = e.target.closest?.("[data-group]")?.dataset.group; if (g && e.pointerType === "mouse" && ui.menu !== g) { ui.menu = g; draw(); } });
