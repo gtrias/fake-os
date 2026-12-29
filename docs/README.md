@@ -311,6 +311,10 @@ Each system has a documentation post with the following structure:
 
 - [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
 
+### Ready Player One (2018)
+
+- [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
+
 ## Methodology
 
 All tributes follow the same methodology:
