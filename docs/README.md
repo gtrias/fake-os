@@ -155,6 +155,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTEL](escape-ny-glider.md): Homage to the glider's navigation screen, the control room, and the opening map, with its own name, city, roofs, and words.
 
+### TIS-100 (2015)
+
+- [TELER](tis-100.md): Homage to the parallel debugger, its grid of nodes, its list of puzzles, and its start, with its own name, language, cards, notes, and lettering.
+
 ### Hypnospace Outlaw (2019)
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
