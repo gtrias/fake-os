@@ -61,7 +61,7 @@ const SCREENS = (() => {
     const S = F.S, x = shipX(S, m), y = x > 872 ? along(WHITE, x) + 4 * Math.max(0, 1 - (x - 871) / 40) : 276, near = S.stage === "tune" ? F.near() : S.dish === 2 ? 1 : 0;
     layer(g, "map", k, ALL, (q) => {
       box(q, ...ALL, D.bg); head(q, 84, 1430, 92, "SHIP GROUND TRACK", 1); box(q, ...MAP, "#1b202a"); q.save(); q.beginPath(); q.rect(...MAP); q.clip(); land(q); q.fillStyle = "#3a404c"; q.fill(); q.save(); q.clip();
-      q.drawImage(lights(), ...MAP); q.restore(); q.shadowColor = "rgba(170,186,210,.6)"; q.shadowBlur = 4 * k; q.strokeStyle = "rgba(132,146,168,.62)"; q.lineWidth = 1.3; land(q); q.stroke(); q.shadowBlur = 0; q.restore();
+      q.drawImage(lights(), ...MAP); q.restore(); q.lineJoin = "round"; for (const [c, l] of [["rgba(150,166,190,.13)", 6], ["rgba(132,146,168,.66)", 1.4]]) { q.strokeStyle = c; q.lineWidth = l; q.stroke(); } q.restore();
       for (const x2 of [84, 1430]) { box(q, x2 - 1.4, 123, 2.8, 620, D.axis); for (let i = 0; i <= 19; i++) box(q, x2 === 84 ? 84 : 1424, 125 + i * 32.4, i % 2 ? 4 : 8, 1.6, D.axis); } box(q, 84, 742, 1346, 2, D.axis);
       for (const cx of [428, 756, 1084]) for (const cy of [434, 613]) { box(q, cx - 14, cy - .8, 28, 1.6, "#34444e"); box(q, cx - .8, cy - 14, 1.6, 28, "#34444e"); } for (const cx of [472, 600, 785, 911]) for (const cy of [157, 711]) { ring(q, cx, cy, 5.4, "#7d8489", 1.5); dot(q, cx + 27, cy, 1.7, "#7d8489"); dot(q, cx + 44, cy, 1.7, "#7d8489"); }
       for (const [a, cy] of [[508, 434], [876, 434], [143, 613]]) { box(q, a, cy - .7, 42, 1.4, "#7c3b34"); dot(q, a + 56, cy, 2, D.hot); box(q, a + 66, cy - .7, 36, 1.4, "#7c3b34"); }
