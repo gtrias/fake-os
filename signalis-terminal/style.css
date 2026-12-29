@@ -1,0 +1,58 @@
+:root {
+  --ground: #050606;
+  --panel: #0e1112;
+  --rule: #2b3233;
+  --text: #cfd4d0;
+  --soft: #97a09d;
+  --orange: #f0883c;
+  --green: #5cf800;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--ground); color: var(--text); font: 15px/1.45 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* The picture is 640 × 360 and fills what the panel leaves. */
+#stage { flex: 1; min-height: 270px; display: grid; place-items: center; container-type: size; }
+.pane { position: relative; width: min(100cqw, 100cqh * 16 / 9); overflow: hidden; }
+.pane canvas { display: block; width: 100%; height: auto; }
+.spot { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 2px; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.spot:hover { box-shadow: inset 0 0 0 1px #ffffff40; }
+.spot:disabled { cursor: default; box-shadow: none; }
+.spot:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; box-shadow: 0 0 0 1px #000, 0 0 0 5px #000a; z-index: 1; }
+
+#panel { flex: none; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px 32px; padding: 12px 20px 14px; background: var(--panel); border-top: 1px solid var(--rule); min-height: 150px; }
+#panel p, #panel h1 { margin: 0; }
+#panel h1 { font-size: 15px; font-weight: 700; color: var(--orange); }
+#goal { color: #f0f2ee; }
+#note { margin-top: 4px !important; color: var(--soft); font-size: 14px; }
+#state { display: flex; flex-direction: column; gap: 4px; }
+#say { min-height: 1.45em; color: var(--green); }
+#say.bad { color: #ff9a78; }
+#bag { margin-top: 4px !important; font-size: 14px; }
+#keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+#keys button { min-height: 40px; padding: 6px 16px; font: inherit; color: inherit; background: #1a1f20; border: 1px solid #56605e; border-radius: 3px; cursor: pointer; touch-action: manipulation; }
+#keys button:hover { border-color: currentColor; }
+#keys button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+#next { background: var(--orange) !important; border-color: var(--orange) !important; color: #160a02 !important; font-weight: 700 !important; }
+/* The bar has no look for a machine that is not reached yet. */
+nav.site-bar button:disabled { opacity: .4; cursor: default; background: none; border-color: var(--rule); }
+[hidden] { display: none !important; }
+noscript p { padding: 16px; }
+
+/* Narrow: the same picture cut into pieces that a finger can use. */
+@media (max-width: 700px) {
+  html, body { height: auto; }
+  body { font-size: 16px; }
+  #stage { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; min-height: 0; container-type: normal; padding: 4px 0; align-items: center; }
+  .pane { width: 100%; grid-column: span var(--span, 12); }
+  /* What to do comes before the picture; the answer of the machine stays at the bottom edge. */
+  #panel, #words { display: contents; }
+  main > *, #words > * { flex: none; }
+  #name { padding: 10px 12px 0; } #goal { padding: 2px 12px 8px; }
+  #stage { order: 1; } #state { order: 2; position: sticky; bottom: 0; z-index: 2; gap: 6px; padding: 8px 12px 10px; background: var(--panel); border-block: 1px solid var(--rule); }
+  #note { order: 3; padding: 6px 12px 0; } #bag { order: 4; padding: 0 12px 20px; }
+  #keys { padding: 0; }
+  #keys button { min-height: 44px; }
+}

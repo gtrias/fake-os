@@ -207,6 +207,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
 
+### Space: 1999 (1975–77)
+
+- [OBAGA](space-1999-moonbase-alpha.md): Homage to the big green screen, the keys without labels, the paper slips, the hand communicator, the monitors, and the punched cards, with its own name, world, people, story, texts, face, and lettering.
+
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
@@ -255,6 +259,10 @@ Each system has a documentation post with the following structure:
 
 - [CALIU](westworld-gunslinger-pov.md): Homage to the block vision of the robot, with its own name, park, people, machines, animals, and texts, two kinds of sight, and five lost visitors to find before the gate closes.
 
+### Black Panther (2018)
+
+- [BALMA](black-panther-wakanda.md): Homage to the healing wall and the sand table, with its own name, valley, people, signs, and texts, a broken bone to close with sound, and eleven people to find in the sand.
+
 ### Starship Troopers (1997)
 
 - [ESTIMA](starship-troopers-nav.md): Homage to the navigation screens of the bridge, with real positions of the planets, own boat, ports, lettering, and texts.
@@ -266,6 +274,26 @@ Each system has a documentation post with the following structure:
 ### Heart of Darkness (1998)
 
 - [NIU](heart-of-darkness-os.md): Homage to the computer of the tree house, with its own name, boy, goat, ship, things, files, and texts, a prompt that can be taught new words, and a flight to finish.
+
+### Signalis (2022)
+
+- [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
+
+### Elite Dangerous (2014)
+
+- [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
+
+### Watch Dogs (2014)
+
+- [FANALER](ctos-profiler.md): Homage to the profiler of the game, with its own name, square, thirty people, faces, facts, wires, and texts, and an evening on which two of them can be helped.
+
+### Titanfall 2 (2016)
+
+- [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
+
+### Black Mirror: Nosedive (2016)
+
+- [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
 
 ## Methodology
 
