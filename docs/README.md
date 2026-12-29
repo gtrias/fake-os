@@ -167,6 +167,10 @@ Each system has a documentation post with the following structure:
 
 - [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
 
+### Emily Is Away (2015)
+
+- [CORDILL](emily-is-away-im.md): Homage to the instant messenger of the game, with its own name, friends, story, pictures, lettering, and desktop.
+
 ## Methodology
 
 All tributes follow the same methodology:
