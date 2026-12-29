@@ -1,0 +1,82 @@
+/* TALAIA: colours of the drawings are in shapes.js, sampled on the frames.
+   Typeface: Rajdhani, SIL Open Font License (line-OFL.txt). The film's is
+   Blender, a commercial one, according to an animator of the team. */
+@font-face { font-family: "Table Line"; font-weight: 500; src: url("line-medium.woff2") format("woff2"); }
+@font-face { font-family: "Table Line"; font-weight: 600; src: url("line-semibold.woff2") format("woff2"); }
+@font-face { font-family: "Table Line"; font-weight: 700; src: url("line-bold.woff2") format("woff2"); }
+
+:root {
+  --bg: #0c0c0c;
+  --cyan: #8fd6e2;
+  --line: #4e646b;
+  --hot: #fe6b4b;
+  --chrome: 13.5rem;               /* height left for bar, message and buttons */
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #070809; color: #c3d6da; font: 500 1rem/1.45 "Table Line", ui-sans-serif, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+
+/* ---- fake-os chrome ---- */
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem .9rem; border-bottom: 1px solid #22323a; }
+.back { color: var(--cyan); }
+.sys { color: #8ca2a9; }
+.tabs { display: flex; gap: .4rem; margin-left: auto; }
+button { font: inherit; color: #d5e6e9; background: #131c20; border: 1px solid #38505a; border-radius: 3px; padding: .3rem .7rem; min-height: 2.2rem; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--cyan); }
+button:disabled { opacity: .45; cursor: default; }
+button[aria-selected="true"], button[aria-pressed="true"] { color: #0c0c0c; background: var(--cyan); border-color: var(--cyan); }
+:focus-visible { outline: 3px solid #f0f3cc; outline-offset: 2px; }
+svg { font-weight: 600; }
+svg :focus { outline: none; }
+svg :focus-visible { outline: 2px solid #f0f3cc; outline-offset: 1px; }
+
+main { padding: .5rem .9rem 1.5rem; }
+.say, .console, .table, .screen { width: min(100%, calc((100vh - var(--chrome)) * 16 / 9)); min-width: min(100%, 22rem); margin-inline: auto; }
+.say { margin-block: 0 .5rem; min-height: 1.45em; color: #e7f1ee; }
+.console { padding-top: .7rem; }
+.keys { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .5rem; }
+.console section, .facts { margin: 0 0 .5rem; }
+.hint { margin: 0; color: #8ca2a9; max-width: 80ch; }
+kbd { font: inherit; color: #d5e6e9; border: 1px solid #38505a; border-radius: 2px; padding: 0 .3em; }
+
+/* ---- the table ---- */
+.table { position: relative; display: grid; grid-template-columns: 246fr 906fr 128fr; background: var(--bg); overflow: hidden; }
+.table svg, .screen svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.map { touch-action: pan-y; cursor: crosshair; }
+.map .fallen { cursor: grab; touch-action: none; }
+.press { cursor: pointer; }
+.press:hover { filter: brightness(1.3); }
+.on .lamp { fill: var(--hot); }
+.on .lampText { fill: #171210; }
+#arrowLeft, #arrowRight { color: #3c4e55; }
+#arrowLeft.lit, #arrowRight.lit { color: var(--hot); }
+
+/* dark glass, then the sides, then the map: about half a second each */
+.table[data-power="off"] svg { opacity: 0; visibility: hidden; }
+.table[data-power="on"] .side { animation: wake .45s steps(5) both; }
+.table[data-power="on"] .map { animation: wake .5s .28s steps(6) both; }
+@keyframes wake { from { opacity: 0; } 40% { opacity: .55; } 55% { opacity: .3; } to { opacity: 1; } }
+.glass { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 0; color: #7ba3ac; font-size: 1.25rem; letter-spacing: .08em;
+  background: linear-gradient(155deg, #15191b 0%, #0b0c0d 32%, #0a0b0b 60%, #121617 100%); }
+.glass span { border-block: 1px solid var(--line); padding: .5rem 1.2rem; }
+
+/* 1.2 s a cycle, read on the published sequence */
+.blink { animation: blink 1.2s linear infinite; }
+@keyframes blink { 0% { opacity: .12; } 22% { opacity: .72; } 45%, 82% { opacity: 1; } 100% { opacity: .12; } }
+
+.screen { background: #0a0a0a; overflow: hidden; }
+#shipSvg { cursor: ew-resize; touch-action: pan-y; }
+#droneSvg { cursor: none; touch-action: none; }
+
+@media (max-width: 46rem) {
+  main { padding-inline: .5rem; }
+  .views { padding-inline: .5rem; }
+  .tabs { margin-left: 0; }
+  .say { min-height: 2.9em; }
+  .table { grid-template-columns: 246fr 128fr; }
+  .table .map { grid-column: 1 / -1; order: -1; }
+  .pad button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink, .table[data-power="on"] .side, .table[data-power="on"] .map { animation: none; }
+}

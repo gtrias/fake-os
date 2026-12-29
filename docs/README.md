@@ -107,6 +107,10 @@ Each system has a documentation post with the following structure:
 
 - [BALANDRA](walle-axiom.md): Tribute to the screens aboard the ship, with its own name, emblem, lettering, and text.
 
+### Oblivion (2013)
+
+- [TALAIA](oblivion-tower-desk.md): Tribute to the light table of the tower, the ship's display and the drone's view, with its own name, map, pictograms, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:
