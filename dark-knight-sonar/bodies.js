@@ -2,7 +2,7 @@
 /* People as closed shells: limbs are joined by a smooth distance field, and naive surface nets turn it into triangles.
    They look towards -z. No face, no badge: a person here is a shape and a voice. */
 (function () {
-  const STEPS = 8, CELL = .038;
+  const STEPS = 8, CELL = typeof window !== "undefined" && window.SOTAVEU_PX ? .076 : .038;   // coarse with the small canvas of the test, see resize in app.js
   /* Joints [x, y, z] of a standing person 1.75 m tall; a pose changes some of them. */
   const base = () => ({ head: [0, 1.63, -.02], neck: [0, 1.47, .01], chest: [0, 1.27, 0], hip: [0, .97, 0], shoulder: .19, eL: [-.27, 1.13, .03], eR: [.27, 1.13, .03], hL: [-.27, .87, -.06], hR: [.27, .87, -.06], kL: [-.1, .52, -.02], kR: [.1, .52, -.02], fL: [-.11, .06, 0], fR: [.11, .06, 0], coat: 0, bag: 0 });
   const POSES = {
