@@ -135,6 +135,10 @@ Each system has a documentation post with the following structure:
 
 - [TORB](goldeneye-severnaya.md): Homage to the programmer's terminal, the control room, and the visor, with its own name, office, harbours, and emblem.
 
+### Hypnospace Outlaw (2019)
+
+- [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
