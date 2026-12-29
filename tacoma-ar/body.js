@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA, the figures: a body made of lofted tubes over a skeleton, worked out again for each picture, and the
+/* TRACES, the figures: a body made of lofted tubes over a skeleton, worked out again for each picture, and the
    bright seams over it. Seen in the frames (A-): full of one colour, cut in thin level slices, paler skin, dark
    boots, seams along the limbs and a cross on the face. The letter of each figure is ours. */
 (() => {

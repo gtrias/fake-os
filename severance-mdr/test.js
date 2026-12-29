@@ -46,11 +46,12 @@ function boot({ width = 1280, reduced = false } = {}) {
   Object.assign(win, { innerWidth: width, devicePixelRatio: 1,
     matchMedia: () => ({ matches: reduced, addEventListener() {} }) });
   const sandbox = {
-    window: win, Math, Map, Set, Promise, console,
+    window: win,
     document: { body, getElementById: get, createElement: (t) => new El(t) },
     requestAnimationFrame: (fn) => frames.push(fn),
   };
-  vm.runInNewContext(source, sandbox, { filename: "app.js" });
+  /* in a vm context every use of a global, Math for one, is far slower */
+  vm.compileFunction(source, Object.keys(sandbox), { filename: "app.js" })(...Object.values(sandbox));
   const G = win.GARBELL, S = G.state;
   const page = {
     G, S, get, body, frames,

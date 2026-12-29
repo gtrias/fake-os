@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA, the rules: the plan of the house, the clock of the recording, where the visitor stands, what is heard,
+/* TRACES, the rules: the plan of the house, the clock of the recording, where the visitor stands, what is heard,
    what is known, and the report. No page and no picture here, so that test.js can use it alone. */
 (() => {
   const S = typeof module !== "undefined" ? require("./story.js") : STORY;
@@ -34,6 +34,13 @@
   const AIR = .07, airy = (x, y, open) => { for (const k in ROOMS) if (inside(ROOMS[k], x, y, AIR)) return true; const hole = ([a, b, c, d], over) => over ? inside([a, b, c - AIR * 2, d + AIR * 2], x, y) : inside([a - AIR * 2, b + AIR * 2, c, d], x, y); return hole(DOORS.kitchen) || hole(DOORS.workshop, true) || hole(HATCH) || (open && hole(DOORS.lamp)); };
   function sees(x0, y0, x1, y1, open) { const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / .1); for (let i = 0; i <= n; i++) if (!airy(mix(x0, x1, i / n), mix(y0, y1, i / n), open)) return false; return true; }
 
+  /* the rooms that can be seen from here: rays over the plan. The hall holds the frames of all doors, so it is always there */
+  function seen(x, y, a, half, open) {
+    const o = new Set([zoneOf(x, y) ?? "hall", "hall"]), N = 120;
+    for (let i = 0; i <= N && o.size < 4; i++) { const d = a + (i / N * 2 - 1) * half, s = Math.sin(d) * .14, k = Math.cos(d) * .14; for (let n = 1, u = x + s, v = y + k; n < 160 && airy(u, v, open); n++, u += s, v += k) { const z = zoneOf(u, v); if (z) o.add(z); } }
+    return o;
+  }
+
   /* ---- ways: a grid of 20 cm, breadth first, then the corners that are not needed go ---- */
   const G = .2, X0 = -11.2, Y0 = -.8, NX = 110, NY = 64, cell = (x, y) => Math.round((y - Y0) / G) * NX + Math.round((x - X0) / G), spot = (i) => [X0 + (i % NX) * G, Y0 + Math.floor(i / NX) * G];
   let FREE = null;
@@ -65,8 +72,8 @@
     const a = keys[i], b = keys[i + 1] ?? a, d = b.t > a.t ? mix(a.d, b.d, clamp((t - a.t) / (b.t - a.t))) : a.d;
     return { id, x: now.x, y: now.y, a: Math.atan2(sx, sy), v, d, poses, zone: zoneOf(now.x, now.y) };
   }
-  function helper(t) { let i = 0; while (i < FLOAT.length - 2 && t >= FLOAT[i + 1][0]) i++; const a = FLOAT[i], b = FLOAT[i + 1], k = ease((t - a[0]) / (b[0] - a[0])), x = mix(a[1], b[1], k), y = mix(a[2], b[2], k); return { id: "sereno", x, y, h: mix(a[3], b[3], k), zone: zoneOf(x, y) ?? "hall" }; }
-  const where = (id, t) => id === "sereno" ? helper(t) : person(id, t);
+  function helper(t) { let i = 0; while (i < FLOAT.length - 2 && t >= FLOAT[i + 1][0]) i++; const a = FLOAT[i], b = FLOAT[i + 1], k = ease((t - a[0]) / (b[0] - a[0])), x = mix(a[1], b[1], k), y = mix(a[2], b[2], k); return { id: "warden", x, y, h: mix(a[3], b[3], k), zone: zoneOf(x, y) ?? "hall" }; }
+  const where = (id, t) => id === "warden" ? helper(t) : person(id, t);
 
   const NOISE = "¤¬¦§±¶»¿÷×ßøþæ†‡=+<>{}[]|/\\", hash = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
   /* pieces of a text, damaged or not. The letters that are lost are never in the page */
@@ -199,6 +206,6 @@
       if (sight && f.free <= 0 && d > .5) { this.eyes = d < 6; if (this.eyes) this.face(p.x, p.y, p.h ? p.h - .3 : 1.42, this.calm ? 1 : Math.min(1, dt * 4)); }
     }
   }
-  const CORE = { Game, ROOMS, DOORS, HATCH, SOLIDS, EYE, SPEED, zoneOf, free, sees, way, person, helper, where, pieces, clamp, mix, ease, turn, hash };
+  const CORE = { Game, ROOMS, DOORS, HATCH, SOLIDS, EYE, SPEED, zoneOf, free, sees, seen, way, person, helper, where, pieces, clamp, mix, ease, turn, hash };
   if (typeof module !== "undefined") module.exports = CORE; else window.CORE = CORE;
 })();

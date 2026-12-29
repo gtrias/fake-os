@@ -1,4 +1,4 @@
-# PETJADA — homage to the augmented reality of Tacoma (2017)
+# TRACES — homage to the augmented reality of Tacoma (2017)
 
 ## Intent
 
@@ -8,7 +8,7 @@ to be seen several times. The reference dossier is `memory/research/tacoma-ar.md
 `refs/tacoma-ar/`.
 
 It is a homage, not a copy. The name, the house, the people, the assistant, the story, the texts, the signs on
-the figures and the sounds are the tribute's own. *Petjada* is Catalan for footprint.
+the figures and the sounds are the tribute's own.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -45,8 +45,8 @@ Two minutes. The lamp goes out at 01:18.
 | From | Kitchen | Hall | Workshop | Lamp room |
 |---|---|---|---|---|
 | 00:00 | supper, all four | | | |
-| 00:35 | Jon and Sereno count birds | Bruna calls Ada (00:40) | Teo alone with the fuses (00:41) | |
-| 01:02 | | Jon looks for the key (01:09) | Ada on the radio | Bruna and Sereno (01:04) |
+| 00:35 | Jon and Warden count birds | Bruna calls Ada (00:40) | Teo alone with the fuses (00:41) | |
+| 01:02 | | Jon looks for the key (01:09) | Ada on the radio | Bruna and Warden (01:04) |
 | 01:15 | | | Jon and Teo accuse each other | **the lever**, and what the log will say |
 | 01:47 | | Bruna at the door | the others | |
 
@@ -85,8 +85,9 @@ python3 tacoma-ar/compare/compare.py <out-dir>
 
 A figure is worked out from the second alone, so going back needs no memory of what was shown. Its depth is
 drawn first and its colour after: only the skin shows, never the tubes inside. A picture of a quarter of the size
-holds only the light; blurred, it is added at the end. On a slow machine the picture gets coarser and the
-recording keeps its time.
+holds only the light; blurred, it is added at the end. Only the rooms and the people that can be seen
+are drawn. The picture starts coarse and grows while the machine keeps up. On a slow one it rests after each
+picture, so that keys are answered first, and the recording keeps its time. `capture.js <dir> visit` measures it.
 
 ## Measures
 

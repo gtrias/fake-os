@@ -1,4 +1,4 @@
-# PETJADA — comparisons against the reference frames
+# TRACES — comparisons against the reference frames
 
 The frame is at the left, the tribute at the right. Scenes are shown as they are; the flat panels have their
 perspective corrected in both pictures. `compare.py` has the corners.

@@ -1,11 +1,11 @@
 "use strict";
-/* PETJADA, the picture: WebGL 1. The rooms are solid and dark; the figures, the panels and the helper are light.
+/* TRACES, the picture: WebGL 1. The rooms are solid and dark; the figures, the panels and the helper are light.
    Order: rooms, then each figure from far to near (its depth first, so only its skin shows and not its inside),
    then what is glass. A small second picture holds only the light; blurred, it is added at the end. */
 (() => {
   const C = window.CORE, S = window.STORY, { clamp, mix, hash } = C, TAU = Math.PI * 2;
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  let gl, canvas, P = {}, rooms, body, dyn, quad, tex = {}, glowA, glowB, cam = null, W = 0, H = 0, scale = 1, lost = false;
+  let gl, canvas, P = {}, rooms, body, dyn, quad, tex = {}, glowA, glowB, cam = null, W = 0, H = 0, scale = 1, lost = false, version = 0;
 
   const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute float m;uniform mat4 vp;uniform vec3 shift;varying vec3 P,N,Co;varying float Mt;void main(){P=p+shift;N=n;Co=c;Mt=m;gl_Position=vp*vec4(P,1.);}`;
   const NOISE = `float h1(float x){return fract(sin(x*127.1)*43758.5453);}float h2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
@@ -24,7 +24,7 @@
    else if(m==10.){float q=step(.6,nn.y)*smoothstep(.42,.75,vn(P.xz*2.6+4.)*.7+vn(P.xz*7.)*.35),g=h2(floor(P.xz*330.));float fl=q*step(.55-q*.4,g*vn(P.xz*46.)*1.5);b=mix(b*(.85+.25*vn(P.xz*30.)),vec3(.95,.9,.78),fl*.8);gloss=.5*(1.-q);sh=26.;}
    else if(m==7.){float g=fract(u.y/.055);b=mix(vec3(.16,.17,.16),b,smoothstep(.35,.6,g));}
    vec3 li=amb*(1.1+.5*nn.y),sp=vec3(0.);
-   for(int i=0;i<6;i++){vec3 d=L[i].xyz-P;float r=length(d);d/=r;float w=clamp(1.-r/L[i].w,0.,1.);w*=w/(.35+r*r*.32);li+=Lc[i]*w*(max(dot(nn,d),0.)*.85+.15);sp+=Lc[i]*w*pow(max(dot(nn,normalize(d+V)),0.),sh)*gloss;}
+   for(int i=0;i<6;i++){vec3 d=L[i].xyz-P;float r=length(d);d/=r;float w=clamp(1.-r/L[i].w,0.,1.);if(w<=0.)continue;w*=w/(.35+r*r*.32);li+=Lc[i]*w*(max(dot(nn,d),0.)*.85+.15);sp+=Lc[i]*w*pow(max(dot(nn,normalize(d+V)),0.),sh)*gloss;}
    float o=1.;if(nn.y>.6&&P.y<.12){o=texture2D(ao,vec2((P.x+11.5)/22.,(-P.z+1.)/13.)).r;}else{o=.55+.45*smoothstep(0.,.55,P.y);}
    vec3 k=b*li*o+sp*o;float d=length(eye-P);k+=vec3(.010,.011,.0095)*smoothstep(1.,9.,d);
    k=k*3.0;k=(k*(2.51*k+.03))/(k*(2.43*k+.59)+.14);gl_FragColor=vec4(pow(k,vec3(1./2.2)),1.);}`;
@@ -65,7 +65,7 @@
   }
 
   /* ---------- the drawn panels ---------- */
-  const FONT = "Petjada, Quicksand, sans-serif", sheet = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.textBaseline = "middle"; g.textAlign = "center"; g.lineJoin = "round"; f(g, w, h); return c; };
+  const FONT = "Traces, Quicksand, sans-serif", sheet = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.textBaseline = "middle"; g.textAlign = "center"; g.lineJoin = "round"; f(g, w, h); return c; };
   const cutbox = (g, x, y, w, h, k) => { g.beginPath(); for (const [a, b] of [[x + k, y], [x + w - k, y], [x + w, y + k], [x + w, y + h - k], [x + w - k, y + h], [x + k, y + h], [x, y + h - k], [x, y + k]]) g.lineTo(a, b); g.closePath(); };
   const space = (g, v) => { if ("letterSpacing" in g) g.letterSpacing = v; };
   const sign = (text, edge = "#dff4ff", w = 640) => sheet(w, 150, (g) => { cutbox(g, 14, 14, w - 28, 122, 26); g.fillStyle = "rgba(8,14,22,.86)"; g.fill(); g.shadowColor = edge; g.shadowBlur = 14; g.lineWidth = 5; g.strokeStyle = edge; g.stroke(); g.shadowBlur = 8; g.shadowColor = "#fff"; g.fillStyle = "#f2f4f6"; g.font = `600 66px ${FONT}`; space(g, "5px"); g.fillText(text, w / 2, 79); });
@@ -92,14 +92,16 @@
   const badge = (letter, c) => sheet(256, 256, (g) => { g.strokeStyle = c; g.shadowColor = c; g.shadowBlur = 14; g.lineWidth = 6; g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(128 + Math.sin(i / 6 * TAU) * 108, 128 - Math.cos(i / 6 * TAU) * 108); g.closePath(); g.stroke(); g.fillStyle = c; g.font = `400 128px ${FONT}`; g.fillText(letter, 128, 136); });
   const open = () => sheet(300, 180, (g) => { cutbox(g, 12, 12, 276, 156, 26); g.fillStyle = "rgba(10,14,16,.8)"; g.fill(); g.shadowColor = "#fff"; g.shadowBlur = 12; g.strokeStyle = "#fff"; g.lineWidth = 6; g.stroke(); g.fillStyle = "#fff"; g.font = `400 66px ${FONT}`; g.fillText("Open", 150, 94); });
   function paint() {
-    if (!gl) return; upload(sign("KITCHEN", "#9fe8b0"), "kitchen"); upload(sign("WORKSHOP", "#f0b070"), "workshop"); upload(sign("LAMP ROOM", "#b48cf0"), "lamp"); upload(sign("HALL", "#a8e4f8", 420), "hall"); upload(sign("LAMP ON", "#a8f0d0", 460), "on"); upload(sign("LAMP OUT", "#ff3048", 460), "off"); upload(open(), "open"); upload(alert(false), "alert0"); upload(alert(true), "alert1"); for (let i = 0; i < 3; i++) upload(chart(i), "chart" + i); for (const id of S.IDS) { upload(damaged(S.PEOPLE[id].tint), "desk-" + id); upload(badge(S.PEOPLE[id].name[0], S.PEOPLE[id].tint), "badge-" + id); }
+    if (!gl) return; version++; upload(sign("KITCHEN", "#9fe8b0"), "kitchen"); upload(sign("WORKSHOP", "#f0b070"), "workshop"); upload(sign("LAMP ROOM", "#b48cf0"), "lamp"); upload(sign("HALL", "#a8e4f8", 420), "hall"); upload(sign("LAMP ON", "#a8f0d0", 460), "on"); upload(sign("LAMP OUT", "#ff3048", 460), "off"); upload(open(), "open"); upload(alert(false), "alert0"); upload(alert(true), "alert1"); for (let i = 0; i < 3; i++) upload(chart(i), "chart" + i); for (const id of S.IDS) { upload(damaged(S.PEOPLE[id].tint), "desk-" + id); upload(badge(S.PEOPLE[id].name[0], S.PEOPLE[id].tint), "badge-" + id); }
   }
 
   function target(old) { if (old) { gl.deleteFramebuffer(old.f); gl.deleteTexture(old.t); if (old.r) gl.deleteRenderbuffer(old.r); } const w = Math.max(16, Math.round(W / 4)), h = Math.max(16, Math.round(H / 4)), t = gl.createTexture(), f = gl.createFramebuffer(), r = gl.createRenderbuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, r); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t, f, r, w, h }; }
 
+  /* things first, walls last: what a table hides is then not worked out */
+  const nearFirst = (v) => { const o = new Float32Array(v.length); for (let i = 0; i < v.length; i += 30) o.set(v.subarray(i, i + 30), v.length - 30 - i); return o; };
   function setup() {
     on = 0; tex = {}; glowA = glowB = null; P = { solid: program(VS, SOLID, [["p", 3], ["n", 3], ["c", 3], ["m", 1]]), fig: program(FV, FIG, [["p", 3], ["n", 3], ["z", 1]]), line: program(LV, LF, [["p", 3], ["c", 4]]), tex: program(TV, TF, [["p", 3], ["uv", 2]]), post: program(QV, QF, [["p", 2]]) };
-    const h = window.HOUSE.build(); rooms = Object.entries(h.rooms).map(([name, v]) => ({ name, n: v.length / 10, b: stat(v), L: window.HOUSE.LIGHTS[name === "door" ? "hall" : name], amb: window.HOUSE.AMBIENT[name] })); shadows(h.shade); quad = stat(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])); dyn = gl.createBuffer(); body = { v: gl.createBuffer(), i: gl.createBuffer(), n: 0 }; paint(); W = H = 0;
+    const h = window.HOUSE.build(); rooms = Object.entries(h.rooms).map(([name, v]) => ({ name, n: v.length / 10, b: stat(nearFirst(v)), L: window.HOUSE.LIGHTS[name === "door" ? "hall" : name], amb: window.HOUSE.AMBIENT[name] })); shadows(h.shade); quad = stat(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1])); dyn = gl.createBuffer(); body = { v: gl.createBuffer(), i: gl.createBuffer(), n: 0 }; paint(); W = H = 0;
   }
   function init(el) {
     canvas = el; try { gl = canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" }); } catch { gl = null; } if (!gl) return false;
@@ -156,17 +158,17 @@
   function pass(st, figs, list, glow) {
     let u = use(P.solid); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(u.vp, false, cam.m); gl.uniform3fv(u.eye, cam.E); gl.uniform1f(u.glow, glow ? 1 : 0); if (u.time) gl.uniform1f(u.time, st.time); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.ao); gl.uniform1i(u.ao, 0);
-    for (const r of rooms) { use(P.solid, r.b); gl.uniform3f(u.shift, 0, 0, r.name === "door" ? -st.door * 1.42 : 0); gl.uniform3fv(u.amb, r.amb); gl.uniform4fv(u.L, r.L.flatMap(([x, y, h, d]) => [x, h, -y, d])); gl.uniform3fv(u.Lc, r.L.flatMap((l) => l.slice(4))); gl.drawArrays(gl.TRIANGLES, 0, r.n); }
+    for (const r of st.rooms) { use(P.solid, r.b); gl.uniform3f(u.shift, 0, 0, r.name === "door" ? -st.door * 1.42 : 0); gl.uniform3fv(u.amb, r.amb); gl.uniform4fv(u.L, r.L.flatMap(([x, y, h, d]) => [x, h, -y, d])); gl.uniform3fv(u.Lc, r.L.flatMap((l) => l.slice(4))); gl.drawArrays(gl.TRIANGLES, 0, r.n); }
     gl.enable(gl.BLEND);
     if (!glow) { gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); const o = []; shafts(o); lines(o); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
     for (const f of figs) {
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); if (!glow && !st.shard) lines(f.lines, .3);
       u = use(P.fig, null); gl.bindBuffer(gl.ARRAY_BUFFER, body.v); gl.bufferData(gl.ARRAY_BUFFER, f.m.verts, gl.DYNAMIC_DRAW); use(P.fig, body.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, body.i); if (!body.n) { const t = window.BODY.triangles(f.m.parts); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, t, gl.STATIC_DRAW); body.n = t.length; }
       gl.uniformMatrix4fv(u.vp, false, cam.m); gl.uniform3fv(u.eye, cam.E); gl.uniform3fv(u.tint, f.tint); gl.uniform1f(u.talk, st.talk[f.id]); gl.uniform1f(u.held, st.held); gl.uniform1f(u.seed, f.tint[1] * 7); gl.uniform1f(u.glow, glow ? 1 : 0); gl.uniform1f(u.shard, st.shard ? 1 : 0);
-      if (!st.shard) { gl.depthMask(true); gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, body.n, gl.UNSIGNED_SHORT, 0); gl.colorMask(true, true, true, true); gl.depthMask(false); }
-      if (glow) gl.blendFunc(gl.ONE, gl.ZERO); gl.drawElements(gl.TRIANGLES, body.n, gl.UNSIGNED_SHORT, 0); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!st.shard) lines(f.lines, (glow ? .8 : 1) * (1 - st.talk[f.id] * (1 - st.held)));
+      if (glow) gl.depthMask(true); else if (!st.shard) { gl.depthMask(true); gl.colorMask(false, false, false, false); gl.drawElements(gl.TRIANGLES, body.n, gl.UNSIGNED_SHORT, 0); gl.colorMask(true, true, true, true); gl.depthMask(false); }
+      if (glow) gl.blendFunc(gl.ONE, gl.ZERO); gl.drawElements(gl.TRIANGLES, body.n, gl.UNSIGNED_SHORT, 0); gl.depthMask(false); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (!st.shard) lines(f.lines, (glow ? .8 : 1) * (1 - st.talk[f.id] * (1 - st.held)));
     }
-    gl.depthMask(false); if (st.on) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE); const o = []; night(o, st); lines(o, glow ? .2 : 1); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); const q = []; helper(q, st.helper, st.calm ? 1 : st.time, st.talk.sereno); lines(q, glow ? .45 + st.talk.sereno * .4 : 1); }
+    gl.depthMask(false); if (st.on) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE); const o = []; night(o, st); lines(o, glow ? .2 : 1); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); const q = []; helper(q, st.helper, st.calm ? 1 : st.time, st.talk.warden); lines(q, glow ? .45 + st.talk.warden * .4 : 1); }
     for (const b of list) { send(plane(b)); u = use(P.tex, dyn); gl.uniformMatrix4fv(u.vp, false, cam.m); gl.bindTexture(gl.TEXTURE_2D, tex[b.name]); gl.uniform1i(u.t, 0); gl.uniform4f(u.k, ...(glow ? b.tint.map((q) => q * .3) : b.tint), b.k); gl.drawArrays(gl.TRIANGLES, 0, 6); }
     gl.depthMask(true);
   }
@@ -175,12 +177,16 @@
   function size() { const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(window.devicePixelRatio || 1, 1.75) * scale; return [Math.max(2, Math.round(w * d)), Math.max(2, Math.round(h * d)), w, h]; }
   function draw(st) {
     const [w, h, cw, ch] = size(); cam = camera(st.me, cw || 2, ch || 2, st.eye); if (!gl || lost || gl.isContextLost()) return;
-    if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; glowA = target(glowA); glowB = target(glowB); }
-    const figs = st.figures ? S.IDS.map((id) => { const p = C.person(id, st.pose), f = (p.x - cam.E[0]) * cam.F[0] + (-p.y - cam.E[2]) * cam.F[2]; return { id, p, f, d: Math.hypot(p.x - cam.E[0], p.y + cam.E[2]) }; }).filter((f) => f.f > -1).sort((a, b) => b.d - a.d).map((f) => { const who = S.PEOPLE[f.id], tint = rgb(who.tint), m = window.BODY.make(who, f.p, { t: st.pose, talk: st.talk[f.id] }), ls = [], c = [...tint.map((q) => mix(q, 1, .62 - st.held * .3)), .95]; if (!st.shard) for (const l of m.lines) ribbon(ls, l, .0032 + st.held * .0012, c); return { ...f, m, tint, lines: ls }; }) : [];
+    if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; glowA = target(glowA); glowB = target(glowB); st.keep = false; }
+    /* only what can be seen: rooms, the nearest first, and people in them. Looking up or down, the view is wider on the plan */
+    const wide = Math.min(Math.PI, Math.atan(cam.ty * cam.as) + .06 + Math.abs(st.me.p) * 1.2), here = C.seen(st.me.x, st.me.y, st.me.a, wide, st.open || st.door > 0), first = C.zoneOf(st.me.x, st.me.y) ?? "hall", rank = (q) => q.name === first ? 0 : q.name === "door" ? 1 : q.name === "hall" ? 2 : 3;
+    st.rooms = rooms.filter((q) => q.name === "door" || here.has(q.name)).sort((a, b) => rank(a) - rank(b));
+    const inView = (f) => { const u = (f.p.x - cam.E[0]) * cam.R[0] + (-f.p.y - cam.E[2]) * cam.R[2]; return Math.abs(u) < Math.max(0, f.f) * cam.ty * cam.as * 1.15 + 1.1; };
+    const figs = st.figures ? S.IDS.map((id) => { const p = C.person(id, st.pose), f = (p.x - cam.E[0]) * cam.F[0] + (-p.y - cam.E[2]) * cam.F[2]; return { id, p, f, d: Math.hypot(p.x - cam.E[0], p.y + cam.E[2]) }; }).filter((f) => f.f > -1 && here.has(f.p.zone) && inView(f)).sort((a, b) => b.d - a.d).map((f) => { const who = S.PEOPLE[f.id], tint = rgb(who.tint), m = window.BODY.make(who, f.p, { t: st.pose, talk: st.talk[f.id] }), ls = [], c = [...tint.map((q) => mix(q, 1, .62 - st.held * .3)), .95]; if (!st.shard) for (const l of m.lines) ribbon(ls, l, .0032 + st.held * .0012, c); return { ...f, m, tint, lines: ls }; }) : [];
     const list = boards(st, figs);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, glowA.f); gl.viewport(0, 0, glowA.w, glowA.h); pass(st, figs, list, true); gl.disable(gl.BLEND);
-    for (const k of [1, 2.2]) { gl.bindFramebuffer(gl.FRAMEBUFFER, glowB.f); gl.viewport(0, 0, glowB.w, glowB.h); post(0, glowA.t, { d: [k / glowA.w, 0] }); gl.bindFramebuffer(gl.FRAMEBUFFER, glowA.f); post(0, glowB.t, { d: [0, k / glowA.h] }); }
+    if (!st.keep) { gl.bindFramebuffer(gl.FRAMEBUFFER, glowA.f); gl.viewport(0, 0, glowA.w, glowA.h); pass(st, figs, list, true); gl.disable(gl.BLEND);
+    for (const k of [1, 2.2]) { gl.bindFramebuffer(gl.FRAMEBUFFER, glowB.f); gl.viewport(0, 0, glowB.w, glowB.h); post(0, glowA.t, { d: [k / glowA.w, 0] }); gl.bindFramebuffer(gl.FRAMEBUFFER, glowA.f); post(0, glowB.t, { d: [0, k / glowA.h] }); } }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); pass(st, figs, list, false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); post(1, glowA.t, { amount: 1.05 }); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); if (st.grain > 0) post(2, null, { amount: st.grain, time: st.time }); if (st.blocks > 0) post(3, null, { amount: st.blocks, time: st.time }); gl.disable(gl.BLEND);
   }
-  window.VIEW = { init, draw, project, ground, paint, ring, wrap, get ok() { return !!gl && !lost; }, get scale() { return scale; }, set scale(v) { scale = v; } };
+  window.VIEW = { init, draw, project, ground, paint, ring, wrap, get version() { return version; }, get ok() { return !!gl && !lost; }, get scale() { return scale; }, set scale(v) { scale = v; } };
 })();

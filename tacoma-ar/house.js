@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA, the house: four rooms built from plain shapes, in metres. Own rooms. The view through the workshop
+/* TRACES, the house: four rooms built from plain shapes, in metres. Own rooms. The view through the workshop
    door and the one over the kitchen counter are laid out over two frames (see docs/tacoma-ar.md).
    One vertex = place (3), normal (3), colour (3), material (1). Plan x, y and height h; the picture uses x, h, -y. */
 (() => {

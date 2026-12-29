@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA, the recording: four people and a helper in a house with a lamp, two minutes of one evening.
+/* TRACES, the recording: four people and a helper in a house with a lamp, two minutes of one evening.
    Data only: who is where at each second, what is said, what is on each desktop. Own people, place and texts.
    Plan in metres: x to the east, y to the north. Angles in degrees, 0 = north, 90 = east. */
 const STORY = (() => {
@@ -12,7 +12,7 @@ const STORY = (() => {
     ada: { name: "Ada Renn", job: "Radio", tint: "#b04ade", edge: "#a070c0", veil: "#6c3c9c", tall: 1.7, wide: 1.06, hair: 1.12 },
     jon: { name: "Jon Vila", job: "Cook", tint: "#5ee268", edge: "#70c080", veil: "#3c8a4c", tall: 1.8, wide: 1.1, hair: 1.0 },
   };
-  const IDS = Object.keys(PEOPLE), HELPER = { name: "Sereno", job: "Voice of the House", edge: "#70c8b8" };
+  const IDS = Object.keys(PEOPLE), HELPER = { name: "Warden", job: "Voice of the House", edge: "#70c8b8" };
 
   /* ---- where they are. at(t, x, y, angle, pose) stands; go(t, [x, y] ...) walks, and gives the time of arrival ---- */
   const PACE = 1.35;
@@ -56,10 +56,10 @@ const STORY = (() => {
     ["k5", "bruna", "kitchen", 17.2, 21.4, "That lamp hasn't been dark in ninety years. Not for a bird, not for a bearing."],
     ["k6", "teo", "kitchen", 21.8, 23.8, "Then one night it stops by itself.", "bearing"],
     ["k7", "bruna", "kitchen", 24.2, 25.4, "Not tonight. Eat."],
-    ["k8", "jon", "kitchen", 35, 37.2, "How many tonight, Sereno?"],
-    ["k9", "sereno", "kitchen", 37.6, 42, "Sixty-one have hit the glass since dusk. One every nine seconds.", "birds"],
+    ["k8", "jon", "kitchen", 35, 37.2, "How many tonight, Warden?"],
+    ["k9", "warden", "kitchen", 37.6, 42, "Sixty-one have hit the glass since dusk. One every nine seconds.", "birds"],
     ["k10", "jon", "kitchen", 42.4, 44.8, "If she won't do it, I will."],
-    ["k11", "sereno", "kitchen", 45.2, 49.4, "The lever is in the lamp room. I would have to write your name."],
+    ["k11", "warden", "kitchen", 45.2, 49.4, "The lever is in the lamp room. I would have to write your name."],
     ["k12", "jon", "kitchen", 49.8, 51.2, "Write it, then."],
     ["h1", "bruna", "hall", 40.6, 42.2, "Ada. A word."],
     ["h2", "bruna", "hall", 46, 48, "Who is at sea tonight?"],
@@ -80,15 +80,15 @@ const STORY = (() => {
     ["w10", "ada", "workshop", 87.4, 91.2, "Sit down, both of you. An old lamp, an old fuse. It happens.", "fuse"],
     ["w11", "jon", "workshop", 92, 94.4, "You don't look surprised, Ada."],
     ["w12", "ada", "workshop", 94.8, 97.2, "I'm on the radio. I'm never surprised."],
-    ["l1", "sereno", "lamp", 64.4, 67, "Keeper. The key is in your hand."],
+    ["l1", "warden", "lamp", 64.4, 67, "Keeper. The key is in your hand."],
     ["l2", "bruna", "lamp", 67.4, 69.4, "How many are out there now?", "birds"],
-    ["l3", "sereno", "lamp", 69.8, 73, "Hundreds. They go round the light and can't leave it.", "birds"],
+    ["l3", "warden", "lamp", 69.8, 73, "Hundreds. They go round the light and can't leave it.", "birds"],
     ["l4", "bruna", "lamp", 73.4, 76.2, "Ninety years. Forgive me, old thing."],
-    ["l5", "sereno", "lamp", 79.4, 81.6, "The lamp is out. What do I write?", "lever"],
+    ["l5", "warden", "lamp", 79.4, 81.6, "The lamp is out. What do I write?", "lever"],
     ["l6", "bruna", "lamp", 82, 83.6, "Write: a fuse.", "lever"],
-    ["l7", "sereno", "lamp", 84, 86.4, "It was not a fuse. It was you.", "lever"],
+    ["l7", "warden", "lamp", 84, 86.4, "It was not a fuse. It was you.", "lever"],
     ["l8", "bruna", "lamp", 86.8, 91, "The office reads the log. It doesn't read the birds. A fuse.", "lever"],
-    ["l9", "sereno", "lamp", 91.4, 95.4, "A fuse. Nothing has hit the glass for ten seconds. They are leaving.", "birds"],
+    ["l9", "warden", "lamp", 91.4, 95.4, "A fuse. Nothing has hit the glass for ten seconds. They are leaving.", "birds"],
     ["l10", "bruna", "lamp", 95.8, 98.4, "Eleven minutes. Then we light it again."],
     ["f1", "bruna", "hall", 107, 109, "It's a fuse. Nobody goes up.", "fuse"],
     ["f2", "teo", "workshop", 109.3, 111.3, "I change a fuse in two minutes.", "fuse"],

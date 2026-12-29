@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA, the desktops: the one of each person, tinted with their colour, and the visitor's own, in grey.
+/* TRACES, the desktops: the one of each person, tinted with their colour, and the visitor's own, in grey.
    Places from the frames of an open desktop (A-); faces, icons and texts are ours. */
 (() => {
   const C = window.CORE, S = window.STORY, TAU = Math.PI * 2, $ = (id) => document.getElementById(id);
@@ -54,7 +54,7 @@
   }
   function pick(i) {
     const who = G.desk, f = S.DESKS[who].files[i]; if (busy >= 0) return; if (G.read.has(who + i)) { G.pick(i); render("icon-" + i); return; }
-    if (G.read.has(who + i + "x")) return; busy = i; G.file = -1; render("icon-" + i); const done = () => { busy = -1; if (G.desk !== who) return; G.pick(i); if (f.icon === "broken") { G.read.add(who + i + "x"); G.file = -1; } render("icon-" + i); window.PETJADA?.changed(); }; if (window.PETJADA?.held || G.calm) done(); else timer = setTimeout(done, 1100);
+    if (G.read.has(who + i + "x")) return; busy = i; G.file = -1; render("icon-" + i); const done = () => { busy = -1; if (G.desk !== who) return; G.pick(i); if (f.icon === "broken") { G.read.add(who + i + "x"); G.file = -1; } render("icon-" + i); window.TRACES?.changed(); }; if (window.TRACES?.held || G.calm) done(); else timer = setTimeout(done, 1100);
   }
 
   /* ---- the visitor's own ---- */
@@ -70,11 +70,11 @@
   }
   const stamp = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   function card() {
-    if (G.ending) { const [h, t] = S.ENDS[G.ending]; return el("article", { class: "end" }, el("h2", {}, h), el("p", {}, t), el("button", { type: "button", class: "key", id: "again", onclick: () => window.PETJADA.restart() }, "Begin again")); }
+    if (G.ending) { const [h, t] = S.ENDS[G.ending]; return el("article", { class: "end" }, el("h2", {}, h), el("p", {}, t), el("button", { type: "button", class: "key", id: "again", onclick: () => window.TRACES.restart() }, "Begin again")); }
     if (G.own === "letter") return el("article", { class: "paper" }, el("span", { class: "face", html: face("office") }), el("header", {}, el("p", {}, "FROM: Harbour Office"), el("h2", {}, "re: Eleven minutes")), el("p", {}, `${G.name},`), el("p", {}, `${S.NIGHTS} nights ago the great lamp of the Outer Light was dark from 20:41 to 20:52. Its log says: a fuse. The fuse that came with the log is whole.`), el("p", {}, "The house keeps the traces of the people who live in it. Walk with them. Tell us who turned the lamp off, and why."), el("p", {}, "The Harbour Office"));
     if (G.own === "pass") return el("article", { class: "paper pass" }, el("div", { class: "photo", html: face("you") }), el("dl", {}, ...[["Name", G.name], ["Work", "Reader of houses"], ["House", "The Outer Light"], ["Voices heard", `${S.LINES.filter((l) => G.whole(l)).length} of ${S.LINES.length}`], ["Files restored", `${[...G.read].filter((k) => !k.endsWith("x")).length} of 8`]].flatMap(([a, b]) => [el("dt", {}, a), el("dd", {}, b)])), el("p", { class: "foot" }, "Pass for one evening"));
     if (G.own === "report") return report();
-    const m = G.missing; return el("div", { class: "round" }, el("div", { html: rings() }).firstChild, el("p", { class: "say" }, "Once round is the evening. White: voices you have heard."), el("button", { type: "button", class: "key go", id: "go", disabled: !m, onclick: () => { G.visit(m); window.PETJADA.closed(); } }, m ? `Go to voices you have not heard: ${NAMES[m.room].toLowerCase()}, ${stamp(m.from)}` : "You have heard every voice"));
+    const m = G.missing; return el("div", { class: "round" }, el("div", { html: rings() }).firstChild, el("p", { class: "say" }, "Once round is the evening. White: voices you have heard."), el("button", { type: "button", class: "key go", id: "go", disabled: !m, onclick: () => { G.visit(m); window.TRACES.closed(); } }, m ? `Go to voices you have not heard: ${NAMES[m.room].toLowerCase()}, ${stamp(m.from)}` : "You have heard every voice"));
   }
   function report() {
     const row = (what, list) => el("div", { class: "row" }, ...list.map(([id, text]) => el("button", { type: "button", id: `${what}-${id}`, "aria-pressed": String(G.answer[what] === id), onclick: () => { G.choose(what, id); render(`${what}-${id}`); } }, text))), saw = (f) => el("b", { class: G.facts.has(f) ? null : "no" }, G.facts.has(f) ? "seen" : "not seen yet"), right = G.verdict === "right";

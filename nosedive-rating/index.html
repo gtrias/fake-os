@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFALAC — one day of stars on Almond Row · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="roman.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the screens. -->
+  <nav class="site-bar" aria-label="AFALAC screens">
+    <a href="../">← collection</a>
+    <strong>AFALAC</strong>
+    <a href="../docs/nosedive-rating.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-day" role="tab" aria-selected="true" aria-controls="day">Phone <kbd>F1</kbd></button>
+        <button type="button" id="tab-glass" role="tab" aria-selected="false" aria-controls="glass">Profile <kbd>F2</kbd></button>
+        <button type="button" id="tab-wall" role="tab" aria-selected="false" aria-controls="wall">Wall <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" data-view="day">
+    <h1 class="sr-only">AFALAC: one day of stars on Almond Row</h1>
+
+    <!-- S1: the phone, and whoever stands in front of you. -->
+    <section id="day" aria-label="Phone">
+      <canvas id="near" aria-hidden="true"></canvas>
+      <canvas id="far" aria-hidden="true"></canvas>
+      <div id="top">
+        <p id="clock"></p>
+        <p id="card">Supper on the roof, seven o’clock. <b>The door opens at 4.4.</b> <span id="have"></span></p>
+      </div>
+
+      <div id="phone">
+        <div class="screen" id="screen">
+          <header>
+            <canvas id="face" width="240" height="240" aria-hidden="true"></canvas>
+            <p id="name"></p>
+            <p id="score"><span></span><small></small></p>
+          </header>
+          <canvas id="photo" aria-hidden="true"></canvas>
+          <div id="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5V21.5H2.5V4H13"/><path class="pen" d="M8.5 15.8 9.6 11.6 17.4 3.8 20.4 6.8 12.6 14.6Z M18.4 2.8 20 1.2 23 4.2 21.4 5.8Z"/></svg>
+            <p id="ghost" aria-hidden="true"><span></span><i></i></p>
+            <textarea id="text" rows="2" maxlength="29" spellcheck="false" autocomplete="off" inputmode="none" aria-label="Write about your breakfast. Enter posts it." autofocus></textarea>
+            <p id="caption"></p>
+          </div>
+          <div id="box">
+            <div id="keys" role="group" aria-label="Letters"></div>
+            <div id="rate">
+              <p id="ask"></p>
+              <div id="stars" role="radiogroup" aria-label="Stars"></div>
+              <button type="button" id="give">Give</button>
+            </div>
+            <button type="button" id="visit"></button>
+          </div>
+          <div id="result">
+            <p id="after"></p>
+            <ul id="moves"></ul>
+            <button type="button" id="on">Go on</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="line"></p>
+      <div id="talk">
+        <p id="who"></p>
+        <p id="said"></p>
+        <div class="acts">
+          <button type="button" id="stay">Stay a little</button>
+          <button type="button" id="leave">Go on</button>
+          <button type="button" id="up">Pick the phone up</button>
+        </div>
+      </div>
+      <button type="button" id="down">Put the phone down <kbd>D</kbd></button>
+      <div id="fly" aria-hidden="true"></div>
+    </section>
+
+    <!-- S3: the profile on a sheet of glass. -->
+    <section id="glass" aria-label="Profile" hidden>
+      <div class="pane"><div class="in">
+        <div class="main">
+          <header>
+            <canvas id="big" width="300" height="300" aria-hidden="true"></canvas>
+            <p class="name" id="gname"></p>
+            <p class="num"><span id="gone"></span><small id="gtwo"></small></p>
+            <p class="job" id="gjob"></p>
+          </header>
+          <div class="tabs" role="tablist" aria-label="Profile" id="gtabs"></div>
+          <div id="gbody" role="tabpanel"></div>
+        </div>
+        <aside>
+          <label for="find">Find</label>
+          <div class="find"><input id="find" type="text" autocomplete="off" spellcheck="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></div>
+          <h2>Rising today</h2><div id="rising"></div>
+          <h2>Highest on the row</h2><div id="highest"></div>
+          <div class="menu"><button type="button" id="mphone">Phone</button><button type="button" id="mwall">The wall</button><button type="button" id="mkeeps">What it keeps</button></div>
+        </aside>
+      </div></div>
+      <div class="stand" aria-hidden="true"></div>
+    </section>
+
+    <!-- S4: the wall of the Office of Standing. -->
+    <section id="wall" aria-label="Wall" hidden>
+      <div class="scroller"><div class="board" id="board">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <div class="me"><canvas id="mine" width="240" height="240" aria-hidden="true"></canvas><p id="wname"></p></div>
+        <p class="num"><span id="wone"></span><small id="wtwo"></small><i>Meetings</i></p>
+        <p class="outer" id="outer" aria-hidden="true">Outer ring</p>
+        <div id="nodes" role="group" aria-label="People on the wall"></div>
+      </div></div>
+      <div class="strip">
+        <p id="wsay" role="status"></p>
+        <div class="acts"><button type="button" id="cut"></button><button type="button" id="curve"></button><button type="button" id="out"></button></div>
+      </div>
+    </section>
+
+    <!-- Seven o'clock. -->
+    <section id="end" aria-label="Seven o’clock" hidden>
+      <canvas id="supper" aria-hidden="true"></canvas>
+      <div id="seats" role="group" aria-label="The table"></div>
+      <div class="words">
+        <h2 id="etitle"></h2><p id="etext"></p><p id="esaid" role="status"></p>
+        <div class="acts"><button type="button" id="knock"></button><button type="button" id="godown">Put the phone down and go to the street</button><button type="button" id="see">See your day</button><button type="button" id="again">Another day</button></div>
+      </div>
+    </section>
+    <p id="live" class="sr-only" role="status"></p>
+  </main>
+  <script src="story.js"></script>
+  <script src="wall.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
