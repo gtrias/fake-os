@@ -1,0 +1,44 @@
+/* HEARSAY — the desk under the map. Colours of the picture: roofs #437989, streets #313b40, red #e00000, green #00c000, letters #ccd4d4. */
+:root { --ink: #ccd4d4; --dim: #8fa3a8; --line: #24383f; --cyan: #74b3c4; --desk: #070c0e; --red: #ff5a52; --green: #5ed698; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #000; color: var(--ink); font: 400 15px/1.45 "Hearsay Sans", sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#room { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#screen { flex: 1; min-height: 240px; width: 100%; display: block; background: #000; outline: none; touch-action: manipulation; }
+#screen:focus-visible { box-shadow: inset 0 0 0 2px var(--cyan); }
+#desk { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 250px; gap: 0 28px; padding: 14px 20px 16px; background: var(--desk); border-top: 1px solid var(--line); min-height: 186px; }
+h2, dt { margin: 0; font-size: 12px; font-weight: 400; letter-spacing: .04em; color: var(--dim); }
+p { margin: 0; text-wrap: pretty; }
+#said { margin-top: 4px; font-size: 19px; line-height: 1.35; color: #f0f5f5; min-height: 2.7em; }
+#heard { margin-top: 8px; color: var(--dim); min-height: 1.45em; }
+#heard b { font-weight: 700; color: #fff; }
+#heard.wrong b { color: var(--red); }
+#now { min-height: 4.35em; max-width: 68ch; }
+#keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+button { font: inherit; }
+#desk button { min-height: 44px; padding: 8px 14px; background: #0e191d; color: var(--ink); border: 1px solid #3b5761; border-radius: 3px; cursor: pointer; touch-action: manipulation; }
+#desk button:hover { border-color: var(--cyan); background: #14262c; }
+#desk button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#desk button.first { background: #17434f; border-color: var(--cyan); color: #fff; }
+#desk button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #061014; }
+#desk kbd { margin-left: 6px; font: inherit; font-size: 12px; opacity: .72; }
+#facts { display: flex; flex-direction: column; gap: 8px; }
+#facts dl { margin: 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+dd { margin: 0; font-size: 19px; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#next { font-size: 15px; line-height: 1.65; }
+dd.late { color: var(--red); }
+#desk #facts button { font-size: 13px; min-height: 40px; padding: 6px 10px; text-align: left; }
+@media (max-width: 1000px) { #desk { grid-template-columns: 1fr 1.2fr; } #facts { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 10px; } #facts dl { flex: 1 1 260px; } }
+@media (max-width: 700px) {
+  html, body { height: auto; min-height: 100%; }
+  #screen { flex: none; height: 46svh; min-height: 250px; }
+  #desk { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+  #said { font-size: 17px; }
+  #now { min-height: 0; }
+  #keys button { flex: 1 1 40%; padding: 8px 6px; }
+  #keys kbd, #facts kbd { display: none; }
+  #facts button { flex: 1 1 45%; }
+}
+@media (max-height: 760px) and (min-width: 701px) { #desk { min-height: 0; padding-block: 8px 10px; } #said { font-size: 17px; } }
+@media (prefers-reduced-motion: no-preference) { #desk button { transition: background .12s, border-color .12s; } }
