@@ -299,6 +299,10 @@ Each system has a documentation post with the following structure:
 
 - [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
 
+### Animal Crossing: New Horizons (2020)
+
+- [SKERRY](nookphone.md): Homage to the island phone of the game, with its own name, island, people, icons, fifty small animals and texts, and a first day that ends with the phone in the pocket.
+
 ### The Net (1995)
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
