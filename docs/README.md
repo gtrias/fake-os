@@ -343,6 +343,10 @@ Each system has a documentation post with the following structure:
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
 
+### Star Wars: X-Wing (1993)
+
+- [LONGSPUR](xwing-cockpit.md): Homage to the fighter cockpit of the game, with its own name, craft, painting, lettering, places, and texts, two radars that tell the truth, and a slow tug that must not be lost.
+
 ## Methodology
 
 All tributes follow the same methodology:
