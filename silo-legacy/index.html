@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARGINALIA — a reading slate, and a line that somebody left in a book · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the slate. -->
+  <nav class="site-bar" aria-label="MARGINALIA screens">
+    <a href="../">← collection</a>
+    <strong>MARGINALIA</strong>
+    <a href="../docs/silo-legacy.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-shelf" aria-controls="glass">Shelf <kbd>F1</kbd></button>
+        <button type="button" role="tab" id="tab-sheet" aria-controls="glass">Sheet <kbd>F2</kbd></button>
+        <button type="button" role="tab" id="tab-count" aria-controls="glass">Count <kbd>F3</kbd></button>
+        <button type="button" role="tab" id="tab-ring" aria-controls="glass">Ring <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="desk">
+    <h1 class="sr-only">MARGINALIA: the reading slate of the Osier Bank rooms</h1>
+    <div id="slate"><canvas id="glass" tabindex="0" role="application" aria-label="The slate" aria-describedby="now"></canvas></div>
+    <section id="hand" aria-label="Controls">
+      <p id="now" role="status"></p>
+      <div id="keys"></div>
+      <form id="leave" hidden>
+        <label for="line">Your line for the next one</label>
+        <input id="line" maxlength="60" autocomplete="off" spellcheck="false">
+        <output id="own" for="line"></output>
+      </form>
+    </section>
+    <div id="aloud" class="sr-only"></div>
+  </main>
+  <noscript><p>This page draws its slate with JavaScript.</p></noscript>
+  <script src="texts.js"></script>
+  <script src="archive.js"></script>
+  <script src="pen.js"></script>
+  <script src="room.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

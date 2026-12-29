@@ -371,6 +371,10 @@ Each system has a documentation post with the following structure:
 
 - [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
 
+### Silo (2023–)
+
+- [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
+
 ## Methodology
 
 All tributes follow the same methodology:
