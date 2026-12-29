@@ -239,6 +239,10 @@ Each system has a documentation post with the following structure:
 
 - [CAPARRUT](red-dwarf-holly.md): Homage to the talking head of the ship computer, with its own face, ship, people, jokes and voice, a moon that is not there, and a box with two buttons to get home.
 
+### Death Stranding (2019)
+
+- [CORRIOL](cuff-links.md): Homage to the wrist map of the game, with its own name, computed relief, houses, people, things, signs, lettering, and texts, and three errands to walk.
+
 ## Methodology
 
 All tributes follow the same methodology:
