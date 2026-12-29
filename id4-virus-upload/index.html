@@ -6,18 +6,22 @@
 <title>MINVA — the signal that gets shorter · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation, consoles and status lines are fake-os chrome, not film UI. -->
-  <nav class="views" aria-label="MINVA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">MINVA — a countdown inside a signal</span>
-    <span class="tabs">
-      <button type="button" id="tab1" data-do="view1" aria-pressed="true">Laptop <kbd>F1</kbd></button>
-      <button type="button" id="tab2" data-do="view2" aria-pressed="false">Feed table <kbd>F2</kbd></button>
-      <button type="button" id="tab3" data-do="view3" aria-pressed="false">Eight lines <kbd>F3</kbd></button>
-      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound</button>
-    </span>
+  <nav class="site-bar" aria-label="MINVA screens">
+    <a href="../">← collection</a>
+    <strong>MINVA</strong>
+    <a href="../docs/id4-virus-upload.html">sheet</a>
+    <div class="site-bar-tools">
+      <span>
+        <button type="button" id="tab1" data-do="view1" aria-pressed="true">Laptop <kbd>F1</kbd></button>
+        <button type="button" id="tab2" data-do="view2" aria-pressed="false">Feed table <kbd>F2</kbd></button>
+        <button type="button" id="tab3" data-do="view3" aria-pressed="false">Eight lines <kbd>F3</kbd></button>
+        <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound</button>
+      </span>
+    </div>
   </nav>
 
   <main>

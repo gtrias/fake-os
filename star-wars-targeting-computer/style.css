@@ -14,14 +14,6 @@ body { margin: 0; background: #020808; color: #cfd6cf; font-family: ui-sans-seri
 button { font: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- navigation chrome (not film UI) ---- */
-.views {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
-  padding: .45rem .9rem; background: #0a1414; border-bottom: 1px solid #1d3133; font-size: .85rem;
-}
-.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
-.views .sys { color: #93a3a0; }
-
 /* ---- the picture ---- */
 .shot {
   --w: 1920; --h: 808; --left: 0; --top: 0;
@@ -79,7 +71,7 @@ button.key:active { filter: brightness(1.5); }
 .deck .fire[aria-disabled="false"] { color: #fff; border-color: #f83008; background: #7a1604; }
 .deck kbd { font: inherit; font-size: .78em; opacity: .75; }
 .deck .status { flex: 1 1 100%; margin: 0; min-height: 2.8em; line-height: 1.4; }
-.views a:focus-visible, .deck button:focus-visible { outline: 2px solid #ffe98a; outline-offset: 2px; }
+.deck button:focus-visible { outline: 2px solid #ffe98a; outline-offset: 2px; }
 
 /* Narrow screens: only the monitor; the deck has every control. */
 @media (max-width: 640px) {

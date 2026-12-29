@@ -7,17 +7,21 @@
 <!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation bar: fake-os chrome, not from the film. -->
-  <nav class="views" aria-label="BESSONA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">BESSONA — tribute to Blade Runner 2049 (2017)</span>
-    <button type="button" id="sound" aria-pressed="false">Sound off</button>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" role="tab" id="tab-archive" aria-controls="view-archive">F1 Strand archive</button>
-      <button type="button" role="tab" id="tab-dash" aria-controls="view-dash">F2 Patrol craft</button>
-    </span>
+  <nav class="site-bar" aria-label="BESSONA screens">
+    <a href="../">← collection</a>
+    <strong>BESSONA</strong>
+    <a href="../docs/br2049-lapd.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-archive" aria-controls="view-archive">F1 Strand archive</button>
+        <button type="button" role="tab" id="tab-dash" aria-controls="view-dash">F2 Patrol craft</button>
+      </span>
+    </div>
   </nav>
 
   <main>

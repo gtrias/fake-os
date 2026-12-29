@@ -1380,7 +1380,7 @@ function frame(now) {
 
 for (const id in VIEWS) {
   const tab = document.createElement("button");
-  set(tab, { type: "button", role: "tab", id: "tab-" + id, class: "tab", "aria-controls": "view-" + id });
+  set(tab, { type: "button", role: "tab", id: "tab-" + id, "aria-controls": "view-" + id });
   tab.textContent = `${VIEWS[id].key} ${VIEWS[id].name}`;
   tab.addEventListener("click", () => show(id));
   $("tabs").appendChild(tab);

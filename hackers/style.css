@@ -11,7 +11,6 @@
 :root {
   --ink: #05060c;            /* screen black (A-: black background on S2/S3) */
   --blue-deep: #0a1030;
-  --blue: #2040a0;           /* A- sample pixels MC 1:16 */
   --blue-2: #2040c0;         /* A- sample pixels MC 1:16 */
   --cyan: #3ae3ea;           /* provisional (I) */
   --magenta: #e34fd0;        /* provisional (I) */
@@ -39,36 +38,11 @@ body {
   color: var(--paper);
   font-family: var(--font-mono);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ---- navigation bar: fake-os chrome ---- */
-.views {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 14px;
-  background: #0b0e1e;
-  border-bottom: 1px solid #232a4d;
-  font-size: 12px;
-}
-.views .back { color: var(--cyan); text-decoration: none; }
-.views .sys { color: #93a0c8; letter-spacing: 1px; }
-.views .tabs { display: flex; gap: 6px; margin-left: auto; }
-.views button {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--paper);
-  background: #141a36;
-  border: 1px solid #2c3560;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-.views button[aria-selected="true"] { background: var(--blue); border-color: var(--cyan); }
-.views .atk[aria-pressed="true"] { background: var(--atk-red); border-color: var(--atk-red); }
-.views kbd, .keys-note kbd {
+.keys-note kbd {
   font-family: var(--font-mono);
   font-size: 10px;
   border: 1px solid #3a4470;
@@ -77,7 +51,7 @@ body {
   color: #9fb0d8;
 }
 
-.stage { position: absolute; inset: 41px 0 0 0; }
+.stage { position: relative; flex: 1; min-height: 0; }
 .view { position: absolute; inset: 0; }
 .view[hidden] { display: none; }
 

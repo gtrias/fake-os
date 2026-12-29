@@ -32,17 +32,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- navigation chrome (not game UI) ---- */
-.views { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; padding: .35rem .9rem; background: #101013; border-bottom: 1px solid #26272c; }
-.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
-.views .tabs { display: flex; gap: .3rem; }
-.views button { padding: .25rem .6rem; border: 1px solid #34353b; color: #b8b8be; }
-.views button[aria-pressed="true"] { border-color: #9a9aa2; color: #fff; }
-.views kbd { font: inherit; opacity: .6; }
-.views #sound { margin-left: auto; }
-
-@media (max-width: 480px) { .views kbd { display: none; } }
-
 /* ---- the stage ---- */
 .frame { position: relative; container-type: inline-size; width: min(100%, max(860px, (100dvh - 46px) * 16 / 9)); margin: 0 auto; }
 .stage { --u: calc(100cqw / 1920); position: relative; aspect-ratio: 16 / 9; overflow: hidden; line-height: 1; font-size: calc(26 * var(--u)); user-select: none; -webkit-user-select: none; }
