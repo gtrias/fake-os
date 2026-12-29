@@ -62,7 +62,8 @@ starship-titanic-pet/
 └── compare/        # Frame and tribute side by side
 ```
 
-- **The talker:** a sentence becomes a set of words. Synonyms become one word, contractions are opened, and one slip is forgiven in a word of five letters or more. Each subject has sets of words that must all be there, or a turn of phrase. The set with the most telling words wins. Then the robot's part of the evening may answer; if not, the next line of that subject does. A subject asked more often than it has lines makes the robot notice.
+- **The talker:** a sentence becomes a set of words. Synonyms become one word, contractions are opened, and one slip (two letters swapped, one missing, one too many) is forgiven in a word of five letters or more, unless it is an everyday word. Each subject has sets of words that must all be there, or a turn of phrase. The set with the most telling words wins; a greeting or a "please" gives way to the question that comes with it. Then the robot's part of the evening may answer; if not, the next line of that subject does. A subject asked more often than it has lines makes the robot notice.
+- **The invitation:** it opens the door, so loose words are not enough. Only turns of phrase such as "with me", "join me", "together" or "keep me company" count, clause by clause, and a "not" before them turns them round. The rule prefers to miss an invitation than to hear one that was not there. `test.js` holds more than 400 sentences with the subject expected for each.
 - **The pictures:** a small ray tracer in one C++ file, with spheres, boxes and cones, in the taste of 1998. The room is drawn once with Pomfret and once with the door open. Who comes in, the chair, and the mouths are parts laid over it.
 - **A slow machine:** no canvas and no WebGL. The page changes a picture or a style only when something happens. When nobody speaks, no timer runs.
 - **`prefers-reduced-motion`:** mouths, notes, needles and the opening do not move.

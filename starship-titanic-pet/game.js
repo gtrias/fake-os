@@ -57,7 +57,7 @@ function evening() {
     pomfret(r) {
       const id = r.subject, asked = S.ask === "reason", why = r.got.has("reason") && !/\breasons?\b/.test(r.flat);
       S.ask = null;
-      if (id === "invite") { if (r.not && !/because|so (that )?you|why/.test(r.flat)) return [line("uninvited")]; if (S.reason) return [line("invited")]; S.reason = true; return check([line("invite")]); }
+      if (id === "invite") { if (S.reason) return [line("invited")]; S.reason = true; return check([line("invite")]); }
       if (id === "inside") { S.inside = true; S.ask = "reason"; return [line("inside")]; }
       if (id === "collar" && S.tie === "worn") return [own("Blue. With stripes. I approve of your neck. Only of your neck.")];
       if (id === "collar" && S.tie === "bag") return [line("thing_tie")];
@@ -66,7 +66,7 @@ function evening() {
       if (id === "need" || id === "open") { S.ask = "reason"; const m = missing(); return [m.length === 3 ? line(id) : own(`Still closed. You have been busy, I see. I still need ${m.join(" and ")}.`)]; }
       if (id === "reason" && !why) { S.ask = "reason"; return [line("reason")]; }
       // A reason, but about the visitor: "because ...", or a sentence nobody else can place after he asked for one.
-      if (why || (asked && (id === null || id === "hungry"))) { S.ask = "reason"; return [id === "hungry" ? line("hungry") : line("badreason", { w: r.strange.at(-1) || r.words.at(-1) })]; }
+      if (why || (asked && ((id === null && !/\byou\b/.test(r.flat)) || id === "hungry"))) { S.ask = "reason"; return [id === "hungry" ? line("hungry") : line("badreason", { w: r.strange.at(-1) || r.words.at(-1) })]; }
       return null;
     },
     tansy(r) {
