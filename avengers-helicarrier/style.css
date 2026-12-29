@@ -1,0 +1,66 @@
+:root { --ink: #e4e6ec; --dim: #a9adb9; --amber: #f0c83a; --red: #c8304a; --dark: #0b0f16; --text: "Airglow Text", "Arial Narrow", sans-serif; --head: "Airglow Head", Impact, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--dark); color-scheme: dark; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--dark); color: var(--ink); font: 500 18px/1.35 var(--text); -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+#stage { flex: 1; min-height: 0; display: flex; flex-direction: column; outline: none; }
+#view { order: 1; flex: 1; min-height: 340px; position: relative; overflow: hidden; }
+#room { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shot { position: absolute; inset: 0; }
+
+/* the glass */
+.sheet { position: absolute; border-radius: 1.1% / 1.8%; background: rgba(12, 16, 23, .72); box-shadow: inset 0 0 0 3px #e4ecf4, inset 0 0 0 5px rgba(104, 160, 164, .6), 0 0 16px rgba(190, 226, 236, .34); }
+/* the two black arms that hold a sheet */
+.sheet::before, .sheet::after { content: ""; position: absolute; z-index: 1; bottom: -3%; width: 3.4%; height: 44%; border-radius: 26% 26% 0 0 / 5% 5% 0 0; background: linear-gradient(90deg, #020304, #171b20 40%, #06080a 62%, #000); pointer-events: none; }
+.sheet::before { left: -2.1%; } .sheet::after { right: -2.7%; }
+.sheet canvas, .inside { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet canvas { pointer-events: none; }
+.inside { overflow: hidden; border-radius: inherit; }
+#map { position: absolute; max-width: none; user-select: none; opacity: .88; mask: linear-gradient(#000 88%, transparent), linear-gradient(90deg, rgba(0, 0, 0, .2) 3%, #000 12%); mask-composite: intersect; }
+#ground { position: absolute; inset: 0; -webkit-mask: linear-gradient(transparent 12%, #000 34%); mask: linear-gradient(transparent 12%, #000 34%); }
+#ground canvas { inset: auto; left: 0; top: 0; width: 1500px; height: 1200px; transform-origin: 0 0; }
+.side { opacity: .8; }
+.side.left { transform: perspective(1400px) rotateY(24deg); transform-origin: 100% 50%; }
+.side.right { transform: perspective(1400px) rotateY(-24deg); transform-origin: 0 50%; }
+#middle { position: absolute; inset: 15% 6% 3% 11%; border: 0; border-radius: 12px; background: none; cursor: crosshair; touch-action: none; }
+#spots button { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 4px; touch-action: manipulation; }
+#spots button:hover { background: rgba(255, 255, 255, .07); }
+.behind .sheet { transform: scaleX(-1); } .behind .side { visibility: hidden; }
+#view :focus-visible { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 6px rgba(0, 0, 0, .6); }
+#middle:focus-visible { outline-offset: -4px; box-shadow: none; }
+
+/* deck and desk */
+#deck canvas, #desk canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#deck > div, #desk > div { position: absolute; left: 0; top: 0; }
+#seats button { position: absolute; display: flex; align-items: flex-end; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+#seats span { padding: 0 7px; background: rgba(9, 24, 27, .92); border: 1px solid #4f9d97; color: #c4ece7; font-size: 15px; line-height: 20px; transform: translateY(50%); }
+#seats .flight span { background: rgba(48, 28, 6, .94); border-color: #e09a3a; color: #ffe0b0; }
+#seats [aria-pressed="true"] span { box-shadow: 0 0 0 2px #fff; }
+
+/* the guide: what to do now */
+#guide { order: 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 12px 28px 16px; min-height: 124px; background: linear-gradient(#141922, #0d1118); border-top: 1px solid #3c4350; }
+#title { margin: 0 0 2px; font: 900 25px/1.1 var(--head); letter-spacing: .04em; color: #fff; }
+#text { margin: 0; max-width: 62ch; color: #d3d6df; } #text b { font-weight: 500; color: var(--amber); }
+#acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#acts button, #crew button { min-height: 40px; padding: 5px 14px; border: 1px solid #757b8a; border-radius: 3px; background: #232a36; cursor: pointer; touch-action: manipulation; }
+#acts button:hover, #crew button:hover { border-color: #fff; }
+#acts .first { background: var(--amber); border-color: var(--amber); color: #1d1604; }
+#guide :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#clock { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 9px; } #hour { display: inline-block; min-width: 3.1em; font: 900 22px/1 var(--head); letter-spacing: .05em; color: var(--amber); }
+#turn { width: 100%; height: 34px; accent-color: var(--amber); direction: rtl; touch-action: none; }
+#crew { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#crew button { min-height: 34px; padding: 2px 10px; border-color: #3f8a85; background: #0c2224; color: #bfe6e1; } #crew .flight { border-color: #d98f34; background: #38210a; color: #ffdcaa; } #crew [aria-pressed="true"] { box-shadow: 0 0 0 2px #fff; }
+.none { padding: 20px; }
+
+@media (max-width: 700px) {
+  #stage { flex: none; } #view { flex: none; min-height: 0; height: calc(100vw * 1.55); }
+  #view.half { height: calc(100vw * 1.15); }
+  .side { display: none; }
+  #guide { order: 2; display: block; padding: 10px 12px 18px; font-size: 17px; } .do { margin-top: 10px; } #title { font-size: 22px; }
+  #acts button { min-height: 44px; } #crew button { min-height: 40px; }
+}
+@media (max-width: 700px) { #seats span { font-size: 12px; line-height: 16px; padding: 0 3px; } }
+
+/* the pose of the film frame, for the comparisons: 1920 x 1080 */
+.film .site-bar, .film #guide, .film .side { display: none; } .film #stage { flex: none; } .film #view { flex: none; width: 1920px; height: 1080px; } .film #pane { left: 0 !important; top: 0 !important; width: 1600px !important; height: 960px !important; transform-origin: 0 0; }

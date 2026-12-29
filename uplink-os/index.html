@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DETOUR — a desktop that goes the long way round · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- This bar is fake-os chrome, not part of the desktop. -->
+  <nav class="site-bar" aria-label="fiction-os">
+    <a href="../">← collection</a>
+    <strong>DETOUR</strong>
+    <a href="../docs/uplink-os.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">DETOUR</h1>
+    <div class="desk" id="desk" tabindex="-1" role="group" aria-label="Desktop. Enter does the next step.">
+      <div class="top" id="top">
+        <button type="button" class="ico at" id="quit" data-do="restart" aria-label="Start over" data-help="Close this gateway and start over" style="--x:3;--y:3;--w:13;--h:13"></button>
+        <div class="bar at" id="clock" style="--x:20;--y:3;--w:147;--h:14"></div>
+        <div class="bar at" id="ip" style="--x:170;--y:3;--w:90;--h:14"></div>
+        <div class="speeds" id="speeds" role="group" aria-label="Speed of time"></div>
+        <div class="cpu" aria-hidden="true"><span class="at" style="--x:337;--y:0;--w:80;--h:10">CPU usage</span><span class="ruler at" style="--x:336;--y:11;--w:104;--h:10"><b>0</b><i></i><b>50</b><i></i><b>100</b></span></div>
+        <div class="tools" id="tools" role="group" aria-label="Programs that run"></div>
+      </div>
+
+      <section class="pane" id="pane" aria-label="Screen"></section>
+
+      <section class="side" id="side" aria-label="Line">
+        <button type="button" class="mini at" id="world" data-do="map" aria-label="Map of the world (M)" data-help="Open the map and plan a route" style="--x:452;--y:3;--w:185;--h:98"><canvas id="small" aria-hidden="true"></canvas><svg id="small-route" viewBox="0 0 594 315" aria-hidden="true"></svg></button>
+        <button type="button" class="bar at" id="disconnect" data-do="disconnect" aria-keyshortcuts="d" data-help="Cut the connection to the other end" style="--x:452;--y:102;--w:185;--h:14">Disconnect</button>
+      </section>
+
+      <section class="panel at" id="panel" aria-label="Panel" style="--x:452;--y:128;--w:185;--h:300"></section>
+
+      <section class="world" id="map" aria-label="Map" hidden>
+        <div class="sheet at" style="--x:23;--y:50;--w:594;--h:315"><canvas id="big" aria-hidden="true"></canvas><svg id="route" viewBox="0 0 594 315" aria-hidden="true"></svg><div class="spots" id="spots"></div></div>
+        <p class="at" id="sum" style="--x:23;--y:369;--w:390;--h:14"></p>
+        <button type="button" class="bar at" data-do="unmap" data-help="Close the map and keep the route" style="--x:430;--y:370;--w:80;--h:14">Cancel</button>
+        <button type="button" class="bar at" data-do="connect" id="connect" data-help="Connect to the last machine of the route" style="--x:518;--y:370;--w:80;--h:14">Connect</button>
+        <button type="button" class="ico at" data-do="unroute" id="unroute" aria-label="Empty the route" data-help="Take every machine out of the route" style="--x:605;--y:371;--w:12;--h:12"></button>
+      </section>
+
+      <div class="work" id="work"></div>
+      <div class="hand" id="hand" hidden></div>
+
+      <footer class="foot">
+        <div class="guide at" id="guide" style="--x:227;--y:438;--w:266;--h:24"><b>Next<kbd>N</kbd></b><span id="next"></span></div>
+        <div class="menu" id="menu" hidden></div>
+        <div class="icons" id="icons">
+          <button type="button" class="ico big at" id="programs" data-do="programs" aria-expanded="false" aria-keyshortcuts="p" aria-label="Programs (P)" data-help="Run a program" style="--x:3;--y:410;--w:53;--h:53"></button>
+          <button type="button" class="ico at" data-do="show parts" aria-label="This machine" data-help="What this machine is made of" style="--x:60;--y:438;--w:24;--h:24"></button>
+          <button type="button" class="ico at" data-do="show memory" aria-label="Memory" data-help="Programs and files in your memory" style="--x:87;--y:438;--w:24;--h:24"></button>
+          <button type="button" class="ico at" data-do="show person" aria-label="You" data-help="What the house thinks of you" style="--x:114;--y:438;--w:24;--h:24"></button>
+          <button type="button" class="ico at" data-do="show money" aria-label="Money" data-help="Your account" style="--x:141;--y:438;--w:24;--h:24"></button>
+          <button type="button" class="ico at" data-do="show mail" aria-label="Messages" data-help="The newest message" style="--x:168;--y:438;--w:24;--h:24"></button>
+          <button type="button" class="ico at" data-do="show analyser" aria-label="Line analyser" data-help="What stands between you and the other end" style="--x:195;--y:438;--w:24;--h:24"></button>
+        </div>
+        <div class="tray" id="tray"></div>
+        <div class="trace" id="trace" hidden><button type="button" class="ico" id="speaker" data-do="sound" aria-label="Sound"></button><span class="sum"></span><button type="button" class="ico" data-do="take watch" aria-label="Stop Trace_Watch"></button></div>
+        <p class="help at" id="help" aria-hidden="true" style="--x:10;--y:467;--w:480;--h:11"></p>
+      </footer>
+      <div class="sr-only" id="live" role="status"></div>
+    </div>
+    <noscript><p class="no-script">This desktop needs JavaScript. The <a href="../docs/uplink-os.html">sheet</a> can be read without it.</p></noscript>
+  </main>
+  <script src="land.js"></script>
+  <script src="texts.js"></script>
+  <script src="game.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

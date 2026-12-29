@@ -291,9 +291,17 @@ Each system has a documentation post with the following structure:
 
 - [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
 
+### Uplink (2001)
+
+- [DETOUR](uplink-os.md): Homage to the gateway of a hacker for hire, its map with a route of stops, its code lock and its trace, with its own name, agency, errands, machines and texts.
+
 ### Black Mirror: Nosedive (2016)
 
 - [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
+
+### Animal Crossing: New Horizons (2020)
+
+- [SKERRY](nookphone.md): Homage to the island phone of the game, with its own name, island, people, icons, fifty small animals and texts, and a first day that ends with the phone in the pocket.
 
 ### The Net (1995)
 
@@ -302,6 +310,17 @@ Each system has a documentation post with the following structure:
 ### The Batman (2022)
 
 - [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
+### Tacoma (2017)
+
+- [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
+
+### The Avengers (2012)
+
+- [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
+
+### Dune (2021)
+
+- [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
 
 ## Methodology
 
