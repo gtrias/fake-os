@@ -171,6 +171,10 @@ Each system has a documentation post with the following structure:
 
 - [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
 
+### Mass Effect (2007)
+
+- [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
+
 ## Methodology
 
 All tributes follow the same methodology:
