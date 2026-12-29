@@ -411,6 +411,10 @@ Each system has a documentation post with the following structure:
 
 - [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
 
+### No Time to Die (2021)
+
+- [TAILORBIRD](no-time-to-die-lab.md): Homage to the microscope console of the laboratory, with its own name, menders, patients, code, and texts: 313 tiny needles sew a wing, a seed, a letter, and an egg, and one of them is out of step.
+
 ## Methodology
 
 All tributes follow the same methodology:

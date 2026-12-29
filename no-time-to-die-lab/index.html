@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAILORBIRD — one of 313 tiny menders is out of step · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar is fiction-os chrome, not from the film. -->
+  <nav class="site-bar" aria-label="TAILORBIRD screens">
+    <a href="../">← collection</a>
+    <strong>TAILORBIRD</strong>
+    <a href="../docs/no-time-to-die-lab.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-zoom" role="tab" aria-controls="zoom" aria-selected="true">Zoom <kbd>1</kbd></button>
+        <button type="button" id="tab-clean" role="tab" aria-controls="clean" aria-selected="false">Cleaning <kbd>2</kbd></button>
+        <button type="button" id="tab-check" role="tab" aria-controls="check" aria-selected="false">Check <kbd>3</kbd></button>
+        <button type="button" id="tab-valves" role="tab" aria-controls="valves" aria-selected="false">Valves <kbd>4</kbd></button>
+        <button type="button" id="tab-thread" role="tab" aria-controls="thread" aria-selected="false">Thread <kbd>5</kbd></button>
+        <button type="button" id="tab-tanks" role="tab" aria-controls="tanks" aria-selected="false">Tanks <kbd>6</kbd></button>
+      </span>
+      <button type="button" id="hold" aria-pressed="false">Hold <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1">
+    <h1 class="sr-only">TAILORBIRD: the microscope of a room where very small things are mended</h1>
+    <!-- What to do now. It comes first for the keyboard and stands under the screen. -->
+    <section id="desk" aria-label="What to do now">
+      <div id="words"><p id="goal"></p><p id="said" aria-live="polite"></p><p id="now" role="status"></p></div>
+      <div id="do"></div>
+    </section>
+    <!-- The six screens are filled by app.js from screens.js. -->
+    <div id="glass">
+      <section class="screen" id="zoom" aria-label="Zoom: the live picture"></section>
+      <section class="screen" id="clean" aria-label="Cleaning: the picture and two logs" hidden></section>
+      <section class="screen" id="check" aria-label="Step check" hidden></section>
+      <section class="screen" id="valves" aria-label="Valves" hidden></section>
+      <section class="screen" id="thread" aria-label="Thread" hidden></section>
+      <section class="screen" id="tanks" aria-label="Tank room" hidden></section>
+    </div>
+  </main>
+  <noscript><p>This page draws its screens with JavaScript.</p></noscript>
+  <script src="core.js"></script>
+  <script src="scope.js"></script>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
