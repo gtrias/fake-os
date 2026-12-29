@@ -103,6 +103,10 @@ Each system has a documentation post with the following structure:
 
 - [LLUERNA](aperture-still-alive.md): Homage to the end credits terminal with its own name, letter, list, and drawings.
 
+### WALL·E (2008)
+
+- [BALANDRA](walle-axiom.md): Tribute to the screens aboard the ship, with its own name, emblem, lettering, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

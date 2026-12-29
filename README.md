@@ -31,6 +31,7 @@ static HTML/CSS/JS, served as-is.
 | GRANA | Tribute to the dashboard of *Knight Rider*, seasons 3–4 (1984–86) | `kitt-dash/` — available |
 | GALENA | Tribute to the Codec, *Metal Gear Solid* (1998) | `mgs-codec/` — available |
 | LLUERNA | Tribute to the end credits of *Portal* (2007) | `aperture-still-alive/` — available |
+| BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
 
 ## Archive / encyclopedia
 
@@ -265,6 +266,7 @@ python3 -m http.server 8000
 # http://localhost:8000/minority-report/  VIDRE interface
 # http://localhost:8000/severance-mdr/  GARBELL interface
 # http://localhost:8000/eva-magi/  TRIA interface
+# http://localhost:8000/walle-axiom/  BALANDRA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
