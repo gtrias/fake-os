@@ -1,0 +1,68 @@
+/* COAX. The monitor is measured on film frame 03, the desk is after the cabinet of film frame 012; both without a brand plate. */
+:root { --beige: #a99a7e; --beige-hi: #cdbfa2; --beige-lo: #6d614c; --slate: #26323a; --slate-hi: #4b5a63; --slate-lo: #121a1f; --amber: #ffc34d; --paper: #e9dfc6; --ink: #2a241a; --say: #e6efe9; --soft: #a9bbb4; --lit: #ff4a3a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; background: #10161a; color: var(--say); font: 400 16px/1.45 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+[hidden] { display: none !important; }
+p, h1, ol { margin: 0; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 23vw, 360px); gap: 24px; align-items: center; padding: 16px 24px;
+  background: radial-gradient(60% 80% at 4% 40%, #4a1e18 0, #4a1e1800 100%), radial-gradient(50% 60% at 100% 100%, #26343c 0, #26343c00 100%), linear-gradient(#141b20, #0d1215); }
+main:focus { outline: none; }
+main:focus-visible .well { box-shadow: 0 0 0 3px #bff5d4; }
+
+/* --u is one unit of the straightened frame. */
+#set { container-type: inline-size; justify-self: center; width: min(100%, calc((100vh - 45px - 32px) * 1760 / 1222)); }
+.case { --u: calc(100cqw / 1760); display: flex; gap: calc(24 * var(--u)); padding: calc(70 * var(--u)) calc(76 * var(--u)) calc(80 * var(--u)) calc(70 * var(--u)); border-radius: calc(34 * var(--u)); position: relative;
+  background: linear-gradient(100deg, #0000 60%, #0003), linear-gradient(var(--beige-hi), var(--beige) 8%, #9b8c70 88%, var(--beige-lo)); box-shadow: inset 0 2px 2px #fff5, inset 0 -6px 14px #0005, 0 24px 50px #000a; }
+.case::before { content: ""; position: absolute; inset: calc(34 * var(--u)) calc(44 * var(--u)) calc(42 * var(--u)) calc(36 * var(--u)); border-radius: calc(46 * var(--u)); background: linear-gradient(90deg, #16201d, #0c1211 30%, #1b2124 88%, #232a2d); box-shadow: inset 0 4px 14px #000c, 0 1px 0 #fff3; }
+.well { position: relative; margin: calc(40 * var(--u)) 0 calc(40 * var(--u)) calc(80 * var(--u)); width: calc(1350 * var(--u)); aspect-ratio: 1350 / 992; border-radius: calc(40 * var(--u)) / calc(34 * var(--u)); overflow: hidden; background: #071013; box-shadow: 0 0 calc(70 * var(--u)) #3fb06a55; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; }
+/* Lines of the tube, the darker corners and one reflection. */
+.glass { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(118deg, #cfe9ff12 0, #cfe9ff08 22%, #0000 23%), radial-gradient(120% 120% at 50% 50%, #0000 62%, #0007 100%), repeating-linear-gradient(#0000 0 2px, #00000038 2px 3px); box-shadow: inset 0 0 calc(40 * var(--u, 1px)) #000a; }
+.strip { position: relative; width: calc(160 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: calc(58 * var(--u)); padding-bottom: calc(110 * var(--u)); }
+.led { width: calc(17 * var(--u)); height: calc(23 * var(--u)); border-radius: 50%; background: #7fe3dc; box-shadow: 0 0 calc(16 * var(--u)) #7fe3dc; margin-bottom: calc(6 * var(--u)); }
+.knob { width: calc(80 * var(--u)); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #3b4245, #12171a 62%); box-shadow: 0 calc(5 * var(--u)) calc(9 * var(--u)) #000c, inset 0 0 0 1px #0008; position: relative; }
+.knob.half::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: linear-gradient(160deg, #b9c0bd 50%, #1b2022 50%); }
+.knob.sun::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; border: calc(3 * var(--u)) solid #b9c0bd; outline: calc(4 * var(--u)) dotted #b9c0bd; outline-offset: calc(5 * var(--u)); }
+
+#desk { display: flex; flex-direction: column; gap: 16px; padding: 18px; border-radius: 6px; background: linear-gradient(var(--slate-hi) 0 1px, var(--slate) 1px, #1b252b); box-shadow: 0 18px 36px #0008; }
+#tag { position: relative; padding: 14px 16px 12px 40px; background: var(--paper); color: var(--ink); border-radius: 2px 8px 8px 2px; font-family: "Courier Prime", "Courier New", Courier, monospace; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 18px), 0 18px); }
+#tag::before { content: ""; position: absolute; left: 14px; top: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--slate); box-shadow: 0 0 0 3px #b9a67c; }
+#tag h1 { font-size: 21px; line-height: 1.2; font-weight: 700; margin: 2px 0 6px; } #tag p { font-size: 15px; line-height: 1.35; } #count, #from { color: #665a42; } #from { margin-top: 6px; }
+#say { min-height: 5.6em; font-size: 18px; line-height: 1.4; text-wrap: pretty; }
+#keys { display: flex; gap: 10px; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+#desk button { min-height: 48px; padding: 8px 14px; border: 0; border-radius: 4px; background: #dfe6e0; color: #17201d; font-weight: 600; box-shadow: inset 0 -4px 0 #0003, 0 2px 4px #0008; }
+#desk button:hover { filter: brightness(1.08); } #desk button:active { transform: translateY(1px); box-shadow: inset 0 -2px 0 #0003, 0 1px 2px #0008; }
+#desk #act { flex: 1; background: var(--amber); } #desk #act.let { background: #ff6a4d; }
+#desk #act[aria-disabled="true"] { background: #566068; color: #dfe6e0; cursor: default; }
+#desk kbd { font: inherit; font-size: 13px; font-weight: 400; margin-left: 4px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #bff5d4; outline-offset: 3px; }
+#homes { display: grid; gap: 8px; } #homes button { text-align: left; background: var(--amber); }
+#lever { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 14px 8px; background: var(--slate-lo); border-radius: 4px; }
+#lever label { font-weight: 600; } #figures { height: 30px; } #figures svg { display: block; height: 30px; } #lever input { grid-column: 1 / 3; }
+input[type="range"] { appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #05080a; box-shadow: inset 0 1px 3px #000, 0 1px 0 #fff2; }
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: #05080a; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 24px; height: 36px; margin-top: -14px; border-radius: 4px; background: linear-gradient(90deg, #c9d2cf 0 40%, #20282b 40% 60%, #c9d2cf 60%); box-shadow: 0 2px 5px #000b; }
+input[type="range"]::-moz-range-thumb { width: 24px; height: 36px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #c9d2cf 0 40%, #20282b 40% 60%, #c9d2cf 60%); }
+#lever.off { opacity: .62; }
+#log { padding: 12px 0 0; list-style: none; border-top: 1px solid var(--slate-hi); display: grid; gap: 10px; } #log li { font-size: 15px; line-height: 1.4; color: var(--soft); } #log b { color: var(--say); font-weight: 600; }
+
+@media (min-width: 901px) and (max-height: 800px) { #desk { gap: 11px; padding: 14px; } #say { font-size: 16px; min-height: 5.6em; } #log li { font-size: 14px; } #tag { padding-block: 9px 8px; } #tag p { font-size: 14px; } }
+/* One below the other: the monitor first, then what is said, the key and the lever. */
+@media (max-width: 900px) {
+  main { display: block; padding: 0 0 20px; }
+  #set { width: min(100%, calc((100vh - 330px) * 1.42)); min-width: min(100%, 560px); margin: 0 auto; padding: 12px; }
+  #desk { max-width: 640px; margin: 0 auto; background: none; box-shadow: none; padding: 0 14px; gap: 12px; } #say { min-height: 4.2em; font-size: 17px; }
+  .case { box-shadow: none; } #tag { order: 5; } #log { order: 4; }
+}
+@media (max-width: 900px) and (min-width: 561px) and (max-height: 560px) { /* a phone on its side */
+  main { display: grid; grid-template-columns: 56% 1fr; gap: 0; align-items: start; } #set { width: min(100%, calc((100vh - 60px) * 1.44)); min-width: 0; padding: 8px; } #desk { margin: 0; padding-top: 8px; } #say { font-size: 16px; min-height: 5.6em; }
+}
+@media (max-width: 560px) {
+  #set { width: 100%; min-width: 0; padding: 8px 8px 4px; }
+  .case { padding: 10px; border-radius: 12px; justify-content: center; background: linear-gradient(var(--beige-hi), var(--beige) 8%, var(--beige-lo)); } .case::before { inset: 5px; border-radius: 12px; } .strip { display: none; }
+  #homes { grid-template-columns: repeat(3, 1fr); } #desk #homes button { padding: 6px 8px 9px; text-align: center; line-height: 1.25; }
+  .well { margin: 0; width: min(100%, calc((100vh - 400px) * 708 / 884), 520px); min-width: 240px; aspect-ratio: 708 / 884; border-radius: 14px; }
+}

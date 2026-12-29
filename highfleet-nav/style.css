@@ -1,0 +1,45 @@
+/* DUNEGLASS. The panels are painted on canvases by metal.js and console.js; here is where they stand. */
+:root { --ink: #e9e1cb; --dim: #b5a88c; --deck: #1b1a18; --line: #4a4337; --amber: #e0cc69; --copper: #a9743a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #100f0e; color: var(--ink); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; font: 400 16px/1.4 "DIN Alternate", "Bahnschrift", "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+#stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; outline: none; }
+
+#console { position: relative; overflow: hidden; background: #171614; flex: none; }
+.panel { position: absolute; pointer-events: none; transition: transform .42s cubic-bezier(.2, .75, .2, 1); }
+.inner { position: absolute; pointer-events: none; } :is(.panel, .inner) > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#p-glass { pointer-events: auto; transition: none; } #glass { cursor: crosshair; outline: none; touch-action: none; }
+.panel > button, .panel > [role="slider"] { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: transparent; font-size: 0; pointer-events: auto; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.panel > .round { border-radius: 50%; } .panel > [role="slider"] { cursor: grab; } .panel > [role="slider"]:active { cursor: grabbing; }
+.panel > :is(button, [role="slider"]):hover { background: rgba(255, 236, 190, .07); }
+.panel > :is(button, [role="slider"]):focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; box-shadow: 0 0 0 5px #100f0e99; }
+#p-glass:has(#glass:focus-visible)::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 3px var(--amber); }
+.panel.away { visibility: hidden; transition: transform .42s cubic-bezier(.2, .75, .2, 1), visibility 0s .42s; }
+#zoom { display: none; }
+
+#desk { width: 100%; flex: 1 0 auto; min-height: 58px; display: flex; align-items: center; gap: 8px 24px; padding: 6px max(16px, calc(50vw - var(--half, 960px) + 12px)); background: var(--deck); border-top: 1px solid var(--line); }
+#words { flex: 1; min-width: 0; } #words p { margin: 0; text-wrap: pretty; }
+#heard { color: var(--dim); font-size: 14px; min-height: 1.4em; } #heard b { color: var(--copper); filter: brightness(1.25); font-weight: 600; letter-spacing: .04em; margin-right: .5em; }
+#now { color: var(--ink); font-size: 17px; }
+#do { display: flex; gap: 8px; flex: none; }
+#do button { min-height: 42px; padding: 6px 14px; border: 1px solid #7a6844; border-radius: 4px; background: #39322a; color: var(--ink); font: inherit; font-size: 15px; white-space: nowrap; cursor: pointer; touch-action: manipulation; user-select: none; }
+#do button:first-child { background: #7d5426; border-color: #c08a45; color: #fff6e2; }
+#do button:hover { filter: brightness(1.18); } #do button[aria-pressed="true"] { background: var(--amber); color: #201b10; }
+#do button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+#do kbd { font: inherit; font-size: 12px; opacity: .72; margin-left: 6px; }
+
+/* Narrow: the panels in a column, the chart first; the sentence stays at the bottom of the window. */
+.narrow #console { width: 100% !important; height: auto !important; overflow: visible; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 8px; align-items: center; }
+.narrow .panel { position: relative; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; aspect-ratio: var(--w) / var(--h); transform: none !important; grid-column: span 12; z-index: 0 !important; }
+.narrow :is(#p-foot, #p-base, .panel.away) { display: none; }
+.narrow.listening #p-glass { display: none; }
+.narrow #p-glass { order: -2; } .narrow #p-radio { order: -1; } .narrow #glass { touch-action: pan-y; } .narrow .tooling #glass, .narrow #glass.tooling { touch-action: none; }
+.narrow #p-phone { grid-column: span 5; } .narrow #p-tower { grid-column: span 7; } .scanning.narrow #p-tower { grid-column: span 12; order: -1; } .narrow #p-pouch { grid-column: span 6; } .narrow #p-thrust { grid-column: span 6; }
+.narrow .panel:not(#p-glass) { overflow: hidden; } .narrow .panel > button:not(.round) { touch-action: manipulation; }
+.narrow #desk { position: sticky; bottom: 0; z-index: 20; flex: none; flex-direction: column; align-items: stretch; padding: 8px 12px 10px; box-shadow: 0 -10px 24px #000a; }
+.narrow #now { font-size: 16px; min-height: 2.8em; } .narrow #heard { min-height: 2.8em; } .narrow #do { min-height: 46px; } .narrow #do button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 4px 6px; white-space: normal; line-height: 1.15; } .narrow #do kbd { display: none; }
+.narrow #zoom { display: flex; gap: 6px; position: absolute; right: 8px; top: 8px; pointer-events: auto; } #zoom button { width: 40px; height: 40px; border: 1px solid #e8e8e0aa; border-radius: 4px; background: #2b3236cc; color: #fff; font: 600 20px/1 system-ui; }
+
+@media (prefers-reduced-motion: reduce) { .panel, .panel.away { transition: none; } }
