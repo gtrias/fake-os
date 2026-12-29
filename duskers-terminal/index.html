@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GARFI — four drones and a dead ship · fake-os</title>
+<!-- No network requests outside this folder: letters, plans, points and sounds are our own. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar: fake-os chrome, not from the game. -->
+  <nav class="site-bar" aria-label="GARFI screens">
+    <a href="../">← collection</a>
+    <strong>GARFI</strong>
+    <a href="../docs/duskers-terminal.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-wreck" role="tab" aria-selected="true" aria-controls="wreck">Wreck</button>
+        <button type="button" id="tab-stars" role="tab" aria-selected="false" aria-controls="stars">Stars</button>
+        <button type="button" id="tab-crew" role="tab" aria-selected="false" aria-controls="crew">Drones</button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+      <button type="button" id="again" aria-label="New game" title="New game">New</button>
+    </div>
+  </nav>
+
+  <main id="stage" data-screen="text">
+    <h1 class="sr-only">GARFI, a terminal that sends drones into abandoned ships</h1>
+
+    <!-- S1 and S2: the plan or the eyes of a drone, cards and console -->
+    <section id="wreck" aria-label="Wreck" data-eye="no" hidden>
+      <div id="view">
+        <svg id="plan" role="group" aria-label="Plan of the wreck. Doors and rooms are buttons."></svg>
+        <canvas id="eye" role="img" aria-label="What the drone sees" hidden></canvas>
+        <div id="zoom"><button type="button" id="zoom-in" aria-label="Closer">+</button><button type="button" id="zoom-out" aria-label="Farther">-</button><button type="button" id="zoom-fit" aria-label="Whole plan">[ ]</button></div>
+        <dl id="meter"></dl>
+        <p id="alarm" hidden></p>
+      </div>
+      <div id="hold" aria-label="Aboard GARFI"></div>
+      <div id="cards"></div>
+      <p id="hint" aria-live="polite"></p>
+      <div id="keys" role="group" aria-label="Orders with the pointer"></div>
+      <section id="console" aria-label="Console">
+        <div class="head"><i></i><b>Console</b><i></i><button type="button" id="max" aria-pressed="false">Max</button></div>
+        <div id="log" tabindex="-1">
+          <div id="lines" role="log" aria-live="polite"></div>
+          <form id="entry" autocomplete="off">
+            <span class="typed" aria-hidden="true"><i class="p">&gt;</i> <span id="before"></span><span id="cursor"> </span><span id="after"></span><mark id="ghost"></mark></span>
+            <input id="line" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Order. help lists them.">
+          </form>
+        </div>
+        <span class="bar up" aria-hidden="true"><i id="thumb-y"></i></span>
+        <span class="bar flat" aria-hidden="true"><i id="thumb-x"></i></span>
+      </section>
+      <p id="quote">Press ' to hide the signs</p>
+    </section>
+
+    <!-- S3: where to go -->
+    <section id="stars" aria-label="Stars" hidden></section>
+
+    <!-- S4: the drones before boarding -->
+    <section id="crew" aria-label="Drones" hidden></section>
+
+    <!-- S5: text in the curved monitor -->
+    <section id="text" aria-label="Terminal">
+      <div class="tube">
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"><path d="M18 14Q500 -2 982 14Q1004 310 982 606Q500 622 18 606Q-4 310 18 14Z"/></svg>
+        <div id="page" role="log" aria-live="polite"></div>
+        <div id="docking" hidden><b>Docking</b><i></i></div>
+      </div>
+    </section>
+    <p id="say" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="ship.js"></script>
+  <script src="view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

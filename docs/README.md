@@ -159,6 +159,10 @@ Each system has a documentation post with the following structure:
 
 - [TELER](tis-100.md): Homage to the parallel debugger, its grid of nodes, its list of puzzles, and its start, with its own name, language, cards, notes, and lettering.
 
+### The Martian (2015)
+
+- [ROVELL](martian-hermes.md): Homage to the ship consoles, the image receiver, the diary cameras, the habitat, the rover, and the mission control wall, with its own name, people, ship, pod, maps, texts, and lettering.
+
 ### Hypnospace Outlaw (2019)
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
@@ -170,6 +174,26 @@ Each system has a documentation post with the following structure:
 ### Her Story (2015)
 
 - [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
+
+### Duskers (2016)
+
+- [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
+
+### Emily Is Away (2015)
+
+- [CORDILL](emily-is-away-im.md): Homage to the instant messenger of the game, with its own name, friends, story, pictures, lettering, and desktop.
+
+### Event[0] (2016)
+
+- [ARNA](kaizen-terminal.md): Homage to the ship's terminal, its lock and its broken pictures, with its own name, ship, people, talk, figure, brand, and texts.
+
+### Orwell (2016)
+
+- [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
+
+### Half-Life (1998)
+
+- [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
 
 ### Mass Effect (2007)
 
