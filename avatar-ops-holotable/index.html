@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLINDAR — sleep here, wake up there · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="LLINDAR screens">
+    <a href="../">← collection</a>
+    <strong>LLINDAR</strong>
+    <a href="../docs/avatar-ops-holotable.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-glass" role="tab" aria-controls="glass" aria-selected="true">Glass <kbd>F1</kbd></button>
+        <button type="button" id="tab-pod" role="tab" aria-controls="pod" aria-selected="false">Pod <kbd>F2</kbd></button>
+        <button type="button" id="tab-table" role="tab" aria-controls="table" aria-selected="false">Table <kbd>F3</kbd></button>
+        <button type="button" id="tab-log" role="tab" aria-controls="log" aria-selected="false">Log <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <h1 class="sr-only">LLINDAR, a link room and an operations table</h1>
+  <main class="stage" id="stage">
+    <!-- The glass with the head. Units: the frame turned the right way round, 1280 x 720. -->
+    <section class="screen glass" id="glass" role="tabpanel" aria-labelledby="tab-glass">
+      <div class="pane">
+        <canvas id="room" aria-hidden="true"></canvas>
+        <canvas id="head" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div class="hits" id="hits" role="group" aria-label="Places on the brain"></div>
+      </div>
+      <div class="slices" id="slices" aria-hidden="true"></div>
+      <div class="menu" id="menu" role="group" aria-label="Layers of the glass"><div class="plate"><span>BODY MAP</span></div><p class="bar">LAYERS <span>▸▸</span></p></div>
+      <div class="views" id="views" role="group" aria-label="View"><p>VIEW</p></div>
+      <ol class="tabs" id="tabs" aria-label="Areas"></ol>
+    </section>
+
+    <!-- The monitor of the pod: three windows. -->
+    <section class="screen pod" id="pod" role="tabpanel" aria-labelledby="tab-pod" hidden>
+      <canvas id="wires" aria-hidden="true"></canvas>
+      <canvas id="cam" role="img" aria-label="Camera on the sleeper"></canvas>
+      <canvas id="column" role="img" aria-label="Stages of the link"></canvas>
+      <canvas id="right" role="img" aria-label="Readings and rhythms"></canvas>
+      <button type="button" class="enlarge" id="enlarge" hidden aria-label="Enlarge what she sees"></button>
+    </section>
+
+    <!-- The table: the isle as a cloud. -->
+    <section class="screen table" id="table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <canvas id="isle" width="1280" height="716" tabindex="0" role="application" aria-label="Isle on the table. Arrow keys move the flag, Q and E turn the isle, Enter plants the flag."></canvas>
+    </section>
+
+    <!-- The log: a layer over the camera. -->
+    <section class="screen log" id="log" role="tabpanel" aria-labelledby="tab-log" hidden>
+      <canvas id="desk" width="1280" height="716" aria-hidden="true"></canvas>
+      <div class="ears" role="group" aria-label="Log">
+        <button type="button" id="ear-cam" aria-pressed="true"><span>CAMERA</span></button><button type="button" id="ear-old" aria-pressed="false"><span>EARLIER</span></button><button type="button" id="ear-keep"><span>KEEP</span></button><button type="button" id="ear-todo" aria-pressed="false"><span>TO DO</span></button>
+      </div>
+      <p class="rec" id="rec">REC</p>
+      <ul class="sheet" id="sheet" hidden></ul>
+      <div class="card">
+        <p class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 36V15a15 15 0 0 1 30 0v21h-6V15a9 9 0 0 0-18 0v21zM16 36V22h8v14z"/></svg><b>LLINDAR</b></p>
+        <div class="badge"><canvas id="photo" width="84" height="96" aria-hidden="true"></canvas><p>LINK<br>STATE<strong id="state">ASLEEP</strong></p></div>
+        <dl id="data"></dl>
+      </div>
+    </section>
+
+    <button type="button" class="eyes" id="eyes" hidden aria-label="What the other body sees. Press to make it small."><canvas id="far" width="400" height="225"></canvas><i class="lid up"></i><i class="lid down"></i><span id="far-note"></span></button>
+  </main>
+
+  <!-- Guide: built on the status strip above the head in the film's glass; its words are fake-os chrome. -->
+  <section class="deck" aria-label="What to do">
+    <p class="unit" aria-hidden="true">POD<b>4</b></p>
+    <div class="task" role="status"><h2 id="title"></h2><p id="text"></p></div>
+    <div class="acts" id="acts"></div>
+    <div class="gauges" aria-hidden="true"><p><span>LINK</span><i id="g-link"></i><b id="n-link"></b></p><p><span>PULSE</span><i id="g-pulse"></i><b id="n-pulse"></b></p></div>
+  </section>
+
+  <script src="ground.js"></script>
+  <script src="core.js"></script>
+  <script src="glass.js"></script>
+  <script src="pod.js"></script>
+  <script src="table.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

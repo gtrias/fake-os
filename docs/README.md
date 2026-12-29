@@ -191,6 +191,10 @@ Each system has a documentation post with the following structure:
 
 - [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
 
+### Colossus: The Forbin Project (1970)
+
+- [PENYAL](colossus.md): Homage to the control room of the film, with its own name, texts, second machine and common language.
+
 ### Half-Life (1998)
 
 - [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
@@ -202,6 +206,22 @@ Each system has a documentation post with the following structure:
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
+
+### Avatar (2009)
+
+- [LLINDAR](avatar-ops-holotable.md): Homage to the link room and the operations table, with its own name, sleeper, head, isle, texts, and errand.
+
+### Alien: Isolation (2014)
+
+- [FRESSA](alien-isolation-terminals.md): Homage to the motion tracker, the green terminals and the rewiring console, with its own name, depot, people, plan, story, marks, and lettering.
+
+### System Shock (1994)
+
+- [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
+
+### Johnny Mnemonic (1995)
+
+- [TERANYINA](johnny-mnemonic-cyberspace.md): A dark city of data, crossed with two gloves to find a lost fax.
 
 ## Methodology
 
