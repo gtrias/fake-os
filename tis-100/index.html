@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TELER — a loom of twelve small computers · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- This bar and the text at the end are fake-os chrome, not part of the machine. -->
+  <nav class="site-bar" aria-label="TELER screens">
+    <a href="../">← collection</a>
+    <strong>TELER</strong>
+    <a href="../docs/tis-100.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-start" role="tab" aria-selected="true">Start <kbd>F1</kbd></button>
+        <button type="button" id="tab-cards" role="tab" aria-selected="false">Cards <kbd>F2</kbd></button>
+        <button type="button" id="tab-bench" role="tab" aria-selected="false">Bench <kbd>F3</kbd></button>
+        <button type="button" id="tab-book" role="tab" aria-selected="false">Handbook <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">TELER</h1>
+    <div class="screen" id="screen">
+      <div class="views" id="views">
+
+        <section class="view start" id="view-start" aria-label="Start">
+          <div class="lines" id="start-lines"></div>
+          <div class="mark" id="mark"></div>
+          <button type="button" class="skip" id="skip">PRESS ANY KEY TO GO ON</button>
+        </section>
+
+        <section class="view cards" id="view-cards" aria-label="Cards" hidden>
+          <div class="side">
+            <h2 class="title" id="cards-title"></h2>
+            <div class="programs" id="programs"></div>
+            <div class="charts" id="charts"></div>
+          </div>
+          <div class="rack" id="rack"></div>
+        </section>
+
+        <section class="view bench" id="view-bench" aria-label="Bench" hidden>
+          <h2 class="title" id="bench-title"></h2>
+          <div class="ask box" id="ask"><div id="goal"></div><p id="say" role="status"></p></div>
+          <div class="grid" id="grid"></div>
+          <div class="load" id="load"></div>
+          <div class="controls" id="controls" role="group" aria-label="Run"></div>
+        </section>
+
+        <section class="view book" id="view-book" aria-label="Handbook" hidden></section>
+      </div>
+      <div class="dim" id="dim" hidden></div>
+      <div class="window" id="window" role="dialog" aria-modal="true" aria-labelledby="window-title" hidden></div>
+      <div class="edge" aria-hidden="true"></div>
+    </div>
+    <!-- On a narrow screen a node opens here, large enough to write in it. -->
+    <div class="sheet" id="sheet" hidden></div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>This is a loom made of twelve small computers that work in step. Each one has a few lines of its own and does them from top to bottom, again and again. A node can only pass a number to a neighbour that takes it; until then, both wait. A card asks for something: turn the numbers of IN into the numbers of OUT. Write lines in the nodes, press PLAY or FAST, and the loom compares what comes out with what the card wants.</p>
+      <p>Press a node to write in it. The handbook has all thirteen words. White means that a node works, grey that it waits, red that something is wrong.</p>
+      <p>Keys: <kbd>Ctrl</kbd> and an arrow go to the next node, <kbd>F7</kbd> one step, <kbd>F8</kbd> play, <kbd>F9</kbd> fast, <kbd>Esc</kbd> stop, and <kbd>Esc</kbd> again goes back to the cards. Your programs stay in this browser.</p>
+    </details>
+  </main>
+  <script src="letters.js"></script>
+  <script src="core.js"></script>
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

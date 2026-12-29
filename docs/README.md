@@ -155,6 +155,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTEL](escape-ny-glider.md): Homage to the glider's navigation screen, the control room, and the opening map, with its own name, city, roofs, and words.
 
+### TIS-100 (2015)
+
+- [TELER](tis-100.md): Homage to the parallel debugger, its grid of nodes, its list of puzzles, and its start, with its own name, language, cards, notes, and lettering.
+
 ### Hypnospace Outlaw (2019)
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
@@ -162,6 +166,14 @@ Each system has a documentation post with the following structure:
 ### Deus Ex (2000)
 
 - [NERVI](deus-ex-hud.md): Homage to the display, the menus, and the terminals, with its own name, depot, people, implants, icons, typefaces, and texts.
+
+### Her Story (2015)
+
+- [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
+
+### Duskers (2016)
+
+- [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
 
 ### Event[0] (2016)
 
