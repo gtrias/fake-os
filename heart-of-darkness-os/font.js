@@ -69,5 +69,5 @@
     return out;
   }
   const api = { GLYPHS: G, CONSOLE, measure, draw, trace, of, wrap, step };
-  if (typeof module !== "undefined") module.exports = api; else root.NIU_FONT = api;
+  if (typeof module !== "undefined") module.exports = api; else root.NEST_FONT = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

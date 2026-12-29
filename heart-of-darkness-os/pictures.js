@@ -1,7 +1,7 @@
 "use strict";
 /* What is drawn in 2D over or into the house: the yellow label, the films, the sky of the flight and the green ball. */
 (function (root) {
-  const F = root.NIU_FONT;
+  const F = root.NEST_FONT;
   const BIG = { sx: 4.5, sy: 3, line: 8.6, gap: 2.4, space: 15, r: 7 }, PILL = { sx: 4, sy: 2.5, line: 4.6, gap: 3, space: 12, r: 5 }, CREAM = "#efe6cc";
   const YELLOW = "#f8f860", RED = "#d8501c";
   const tri = (c, p) => { c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fill(); };
@@ -90,5 +90,5 @@
       } else { c.strokeStyle = "#5a665a"; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -126); c.lineTo(0, 126); c.moveTo(-126, 0); c.lineTo(126, 0); c.stroke(); } }
     const h = c.createRadialGradient(-34, -46, 2, -34, -46, 60); h.addColorStop(0, "rgba(255,255,255,.5)"); h.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = h; c.fillRect(-128, -128, 256, 256); c.restore();
   }
-  root.NIU_PICTURES = { words, pill, label, films, FILMS, sky, radar, figAt, BIG };
+  root.NEST_PICTURES = { words, pill, label, films, FILMS, sky, radar, figAt, BIG };
 })(typeof globalThis !== "undefined" ? globalThis : this);

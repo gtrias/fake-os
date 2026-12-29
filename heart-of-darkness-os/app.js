@@ -1,9 +1,9 @@
 "use strict";
-/* NIU, the page: scenes, camera, keys, pointer and time. The machine is in core.js, its glass in screen.js,
-   the tree house in room.js. window.NIU is for tests and captures; it is not part of the machine. */
+/* NEST, the page: scenes, camera, keys, pointer and time. The machine is in core.js, its glass in screen.js,
+   the tree house in room.js. window.NEST is for tests and captures; it is not part of the machine. */
 (function () {
-  const N = NIU_CORE, V = NIU_SCREEN, R = NIU_ROOM, P = NIU_PICTURES, A = NIU_SOUND, G = NIU_GEO, T = NIU_THINGS, $ = (id) => document.getElementById(id);
-  const canvas = $("house"), over = $("over"), stage = $("stage"), line = $("line"), KEEP = "niu-house";
+  const N = NEST_CORE, V = NEST_SCREEN, R = NEST_ROOM, P = NEST_PICTURES, A = NEST_SOUND, G = NEST_GEO, T = NEST_THINGS, $ = (id) => document.getElementById(id);
+  const canvas = $("house"), over = $("over"), stage = $("stage"), line = $("line"), KEEP = "nest-house";
   const still = matchMedia("(prefers-reduced-motion: reduce)"); let calm = still.matches; still.addEventListener?.("change", () => { calm = still.matches; dirty = true; });
   const store = { get() { try { return localStorage.getItem(KEEP); } catch { return null; } }, set(v) { try { v === null ? localStorage.removeItem(KEEP) : localStorage.setItem(KEEP, v); } catch { /* private window */ } } };
   let s = N.restore(store.get() ?? ""), dirty = true, held = false, fast = false;
@@ -12,7 +12,7 @@
   /* ----- what is on the picture ----- */
   const STOPS = ["computer", "arm", "cupboard", "ship", "pictures", "off"], NAMES = { computer: "Computer", arm: "Robot arm", cupboard: "Cupboard", ship: "Ship", pictures: "Pictures", off: "Switch off" }, WALK = { "computer arm": .75, "arm cupboard": .9, "cupboard ship": 1.5, "ship pictures": 1.3, "pictures off": 1.3, "off computer": 1.5 };
   const M = { scene: "boot", stop: 0, label: "", open: 0, labelOn: false, okOn: true, press: 0, t: 0 };
-  const tube = { open: 0, wash: 0, flash: 0, dot: 0 }, C = { rows: [], queue: [], prompt: false, line: "", shown: 0, more: false, act: null, first: false, writing: false }, W = { id: N.ORDER[0], spin: 20, fly: null }, K = { at: "wind", spin: 20 }, L = { step: 0, shown: 0 }, D = { at: 0, t: 0, open: 0, press: 0 };
+  const tube = { open: 0, wash: 0, flash: 0, dot: 0 }, C = { rows: [], queue: [], ahead: [], prompt: false, line: "", shown: 0, more: false, act: null, first: false, writing: false }, W = { id: N.ORDER[0], spin: 20, fly: null }, K = { at: "wind", spin: 20 }, L = { step: 0, shown: 0 }, D = { at: 0, t: 0, open: 0, press: 0 };
   let glass = "blank", cam = R.eyeOf("computer"), zones = ["A"], script = null, flight = null, fade = 1, squeeze = null;
   const H = { reels: 0, film: 0, lid: 0, touch: 0, green: false, night: false, open: 0, wash: 0, spark: s.spark, loaded: s.loaded, passed: s.passed, done: s.done, beam: false, handle: 0, sw: [false, false, false], stick: 0, push: 0, needle: 205, little: 60, live: false, red: false, blue: false, carry: null, arm: null };
   const SK = { docked: true, hatch: 0, white: 0, live: false, sweep: 0, on: false };
@@ -33,8 +33,8 @@
   function* labelOn(text, ok = true) { M.label = text; M.labelOn = true; M.okOn = ok; M.press = 0; yield* over_(.25, (t) => { M.open = t; }); M.open = 1; }
 
   /* ----- scenes and their controls ----- */
-  const DECK = { boot: "console", console: "console", things: "things", settings: "settings", room: "room", walk: "room", cupboard: "cupboard", ship: "ship", fly: "fly", pictures: "pictures", off: "off" }, FIRST = { console: "line", things: "pick", settings: "set-ok", room: "open", cupboard: "hand", ship: "lever", fly: "home", pictures: "film-play", off: "wake" };
-  const TAB = { boot: "computer", console: "computer", things: "computer", settings: "computer", room: "room", walk: "room", pictures: "room", off: "room", cupboard: "cupboard", ship: "ship", fly: "ship" };
+  const DECK = { boot: "console", console: "console", coming: "console", things: "things", settings: "settings", room: "room", walk: "room", cupboard: "cupboard", ship: "ship", fly: "fly", pictures: "pictures", off: "off" }, FIRST = { console: "line", things: "pick", settings: "set-ok", room: "open", cupboard: "hand", ship: "lever", fly: "home", pictures: "film-play", off: "wake" };
+  const TAB = { boot: "computer", console: "computer", coming: "computer", things: "computer", settings: "computer", room: "room", walk: "room", pictures: "room", off: "room", cupboard: "cupboard", ship: "ship", fly: "ship" };
   function scene(name) {
     const f = document.activeElement, before = DECK[M.scene], deck = DECK[name]; M.scene = name; M.steer = null;
     for (const d of Object.keys(FIRST)) $("deck-" + d).hidden = d !== deck;
@@ -42,10 +42,10 @@
     if (before !== deck && (!f || f === document.body || f.closest?.(".deck"))) $(FIRST[deck]).focus({ preventScroll: true });
     A.ambient(tube.open && !["fly", "ship"].includes(name) ? 1 : 0, name === "fly" ? .7 : 0); words(); dirty = true;
   }
-  const plainly = (t) => t.replace(/ {3}(.+?)(?= {3}|$)/g, " “$1”").replace(/ {2,}/g, " "); // on the glass three spaces mark a word to type
+  const plainly = (t) => t.replace(/ {3}(.+?)(?: {3}|$)/g, " “$1” ").trimEnd(); // on the glass three spaces mark a word to type
   const say = (t) => { t = plainly(t); if ($("say").textContent !== t) $("say").textContent = t; };
   const tell = (t) => { const p = document.createElement("p"); p.textContent = t.split("\n").map(plainly).join("\n"); $("log").append(p); while ($("log").childNodes.length > 30) $("log").firstChild.remove(); };
-  const hints = () => N.hint(s).map(plainly).join(" ").replace(/”(?= \S)/g, "”,");
+  const hints = () => N.hint(s).map(plainly).join(" ").replace(/”(?= (?:then|type))/g, "”,");
   function paper() { const all = N.steps(s), next = all.findIndex((x) => !x[1]); $("list").replaceChildren(...all.map(([t, ok], i) => { const li = document.createElement("li"); li.textContent = t; if (ok) li.className = "done"; if (i === next) li.setAttribute("aria-current", "step"); return li; })); }
   /* Buttons with the words that help now */
   function words() {
@@ -64,7 +64,7 @@
     if (!short) {
       Object.assign(C, { rows: [], first: true, typing: true, prompt: false, more: false, shown: 1e9 }); glass = "console"; yield calm ? 0 : .3; C.rows = V.rows(["BARK ROM version 0.37Q"]); A.play.line(); yield calm ? 0 : .7;
       C.rows.push(...V.rows([">get up, lazy machine"])); C.shown = 1; yield* type(">get up, lazy machine"); yield calm ? 0 : .25; C.rows.push(...V.rows([">OK"])); C.shown = 1e9; A.play.yes(); yield calm ? .4 : .5; glass = "blank"; yield calm ? 0 : .25;
-      fast = false; glass = "mission"; L.step = 0; A.play.line(); yield calm ? 0 : .25; L.step = 1; A.play.line(); yield calm ? 0 : .25; L.step = 2; M.wait = true; say("Press Enter."); tell("MISSION FIG. HURRY 10. Press Enter."); while (M.wait) { yield .05; fast = false; } A.play.yes();
+      fast = false; glass = "mission"; L.step = 0; A.play.line(); yield calm ? 0 : .25; L.step = 1; A.play.line(); yield calm ? 0 : .25; L.step = 2; M.wait = !C.ahead.length; if (M.wait) say("Press Enter."); tell("MISSION FIG. HURRY 10. Press Enter."); while (M.wait) { yield .05; fast = false; } A.play.yes(); fast = C.ahead.length > 0; // a line is waiting: no more ceremony
       glass = "cursor"; yield calm ? 0 : .7; const all = V.LIST.reduce((n, [k, v]) => n + k.length + v.length, 15); glass = "list"; for (L.shown = 0; L.shown <= all && !calm; L.shown += 1) { A.play.letter(); yield 1 / 26; } L.shown = 1e9; tell("branches OK. electricity OK. ship UNFINISHED. SUPPER IN 52 min"); yield 1.1; glass = "blank"; yield calm ? 0 : .25;
     }
     fast = false; C.first = C.typing = false; C.rows = []; toConsole(short ? [s.name ? { big: s.name } : "hello again.", ...N.hint(s)] : s.done || s.loaded.length ? ["hello" + (s.name ? " " + s.name : "") + ". you came back.", ...N.hint(s)] : N.enter(s, "read me").out);
@@ -73,30 +73,42 @@
 
   /* ----- the console ----- */
   function toConsole(out, echo) { glass = "console"; say(""); scene("console"); C.prompt = false; C.first = C.typing = false; H.night = false; if (echo) C.rows.push(...V.rows([echo])); print(out); }
-  function print(out, { slow = false, act = null, page = false } = {}) {
-    const rows = V.rows(out), size = rows.reduce((n, r) => n + r.n, 0); if (size >= V.ROWS - 1 || page) C.rows = []; C.queue = rows; C.act = act; C.slow = slow; C.shown = 1e9; C.more = false; C.prompt = !rows.length; C.used = 0;
+  function print(out, { slow = false, act = null, page = false, echo = [] } = {}) {
+    const rows = V.rows(out), size = rows.reduce((n, r) => n + r.n, 0); if (size >= V.ROWS - 1 || page) C.rows = [...echo]; C.queue = rows; // a long answer needs the whole glass; the echo goes when the last line comes
+    C.act = act; C.slow = slow; C.shown = 1e9; C.more = false; C.prompt = !rows.length; C.used = 0;
     const text = (r) => r.text ?? (r.items ? r.items.map((i) => i.item).join(", ") : r.big ?? (r.pic ? "a map: the tree, the hens, the tower, the quarry and fig" : `${r.k}: ${r.v}`)); if (rows.length) tell(rows.map(text).join("\n")); if (s.set.sound !== "off" && C.slow) A.play.line(); words(); dirty = true;
     if (!rows.length) finish();
   }
   const length = (r) => (r.text ?? (r.k ? r.k + r.v : r.big ?? "")).length;
   function room_(n) { while (C.rows.reduce((k, r) => k + r.n, 0) + n > V.ROWS - 1) C.rows.shift(); }
   function flow(dt) { // the letters come out one after the other
+    if (C.prompt && !script && C.ahead.length) { const next = C.ahead.shift(); if (next.trim() || s.writing) obey(next); return; }
     if (C.prompt || C.more || (!C.queue.length && C.shown >= 1e9)) return; const last = C.rows[C.rows.length - 1];
     if (C.shown < 1e9) { C.shown += dt * (C.slow ? 60 : 130) * (fast ? 99 : 1); C.typing = true; dirty = true; if (last && C.shown < length(last) && !calm) return; C.shown = 1e9; if (C.slow && !calm && !fast) { C.rest = .16; if (last?.ok === false) A.play.no(); else A.play.line(); } if (!C.queue.length) { C.typing = false; finish(); return; } }
     if (C.rest > 0 && !fast) { C.rest -= dt; return; }
-    const next = C.queue[0]; if (C.used + next.n > V.ROWS - 1) { C.more = true; C.typing = fast = false; words(); dirty = true; return; }
+    const next = C.queue[0]; if (C.used + next.n > V.ROWS - 1 && C.ahead.length) C.used = 0; // somebody has gone on: the page rolls
+    else if (C.used + next.n > V.ROWS - 1) { C.more = true; C.typing = fast = false; words(); dirty = true; return; }
     C.queue.shift(); C.used += next.n; room_(next.n); C.rows.push(next); C.shown = 0; dirty = true;
   }
   function finish() { C.prompt = true; C.typing = fast = false; dirty = true; words(); const act = C.act; C.act = null; if (act) { C.prompt = false; run((function* () { yield calm ? .3 : .55; go(act); })()); } }
+  /* A line is obeyed when the machine is ready. Until then it waits its turn in C.ahead, and the machine writes faster. */
   function enter(text) {
+    if (M.scene === "console" && C.prompt && !script && !C.ahead.length) { obey(text); return; }
+    if (text.trim() || C.ahead.length) C.ahead.push(text); hurry();
+  }
+  function hurry() {
     if (M.scene === "boot") { if (M.wait) M.wait = false; else fast = true; return; }
-    if (script) return;
-    if (C.more) { C.more = false; C.rows = []; C.used = 0; A.play.key(); words(); return; }
-    if (!C.prompt) { fast = true; return; }
-    line.value = C.line = ""; if (!text.trim() && !s.writing) { A.play.no(); say(hints()); return; }
-    if (past[0] !== text && text.trim()) past.unshift(text); at = -1; A.play.key(); const was = s.writing; room_(1); C.rows.push(...V.rows([(was ? "" : ">") + text.trim()]).map((r) => ({ ...r, dim: true })));
+    if (script || C.prompt) return;
+    if (C.more) { C.more = false; if (!C.ahead.length) C.rows = []; C.used = 0; A.play.key(); words(); return; }
+    fast = true;
+  }
+  /* The line is open from the moment the camera goes to the glass (coming). */
+  function submit() { const text = line.value; line.value = C.line = ""; dirty = true; enter(text); }
+  function obey(text) {
+    if (!text.trim() && !s.writing) { A.play.no(); say(hints()); return; }
+    if (past[0] !== text && text.trim()) past.unshift(text); at = -1; A.play.key(); const was = s.writing, said = (was ? "" : ">") + text.trim(), echo = V.rows([said]).map((r) => ({ ...r, dim: true })); room_(1); C.rows.push(...echo); tell(said);
     const r = N.enter(s, text); if (r.act === "clear") C.rows = []; if (r.act === "restart") { s = N.fresh(); sync(); store.set(null); paper(); C.rows = []; run(boot(false)); return; }
-    C.writing = !!s.writing; sync(); save(); print(r.out, { slow: r.slow, act: r.act === "clear" ? null : r.act }); say("");
+    C.writing = !!s.writing; sync(); save(); print(r.out, { slow: r.slow, act: r.act === "clear" ? null : r.act, echo }); say("");
   }
   const past = []; let at = -1;
   function sync() { H.spark = s.spark; H.loaded = s.loaded; H.passed = s.passed; H.done = s.done; A.set(s.set.sound); $("sound").setAttribute("aria-pressed", String(s.set.sound !== "off")); for (const b of document.querySelectorAll("[data-set]")) { const k = b.dataset.set; b.textContent = `${{ control: "Controls", wind: "Wind", sound: "Sound" }[k]}: ${N.SETTINGS[k].find((o) => o[0] === s.set[k])[1]}`; } dirty = true; }
@@ -113,7 +125,7 @@
   function* bring() { // the arm takes the six things, one after the other
     N.load(s); sync(); save(); scene("walk"); say("The arm brings the six things to the ship."); zones = ["A"]; yield* fly("arm", .8); H.loaded = []; const pose = (a, b, sec) => over_(sec, (t) => { H.arm = a.map((v, i) => v + (b[i] - v) * ease(t)); });
     for (const id of s.loaded) { A.play.arm(); yield* pose(H.arm ?? R.REST, GRAB[0], .22); H.carry = id; yield* pose(GRAB[0], GRAB[1], .3); H.carry = null; A.play.put(); H.loaded = [...H.loaded, id]; }
-    yield* pose(GRAB[1], R.REST, .25); H.arm = null; sync(); yield calm ? .5 : .1; yield* fly("screen", .8); C.rows = []; toConsole(["six things, all in the ship.", ...N.hint(s)]);
+    yield* pose(GRAB[1], R.REST, .25); H.arm = null; sync(); yield calm ? .5 : .1; scene("coming"); yield* fly("screen", .8); C.rows = []; toConsole(["six things, all in the ship.", ...N.hint(s)]);
   }
 
   /* ----- the settings ----- */
@@ -137,7 +149,7 @@
       else if (stop === "cupboard") yield* toGlove(); else if (stop === "ship") yield* toShip(); else if (stop === "pictures") yield* toFilms(); else yield* night();
     })());
   }
-  function* toScreen(what) { const on = tubeOn(), look = fly("screen", .9); let r = on.next(), q = look.next(), w = r.value ?? 0; while (!r.done || !q.done) { yield 1 / 60; if (!q.done) q = look.next(); if (!r.done) { w -= 1 / 60; if (w <= 0) { r = on.next(); w = r.value ?? 0; } } } if (what) goScreen(what); else { C.rows = []; toConsole([s.name ? `hello ${s.name}.` : "hello.", ...N.hint(s)]); } }
+  function* toScreen(what) { if (!what) scene("coming"); const on = tubeOn(), look = fly("screen", .9); let r = on.next(), q = look.next(), w = r.value ?? 0; while (!r.done || !q.done) { yield 1 / 60; if (!q.done) q = look.next(); if (!r.done) { w -= 1 / 60; if (w <= 0) { r = on.next(); w = r.value ?? 0; } } } if (what) goScreen(what); else { C.rows = []; toConsole([s.name ? `hello ${s.name}.` : "hello.", ...N.hint(s)]); } }
   function goScreen(what) { if (what === "things") { glass = "things"; W.fly = null; scene("things"); chooser(); } else { glass = "settings"; K.at = "wind"; scene("settings"); say("Three settings of this machine. They are real."); } }
 
   /* ----- the cupboard ----- */
@@ -179,7 +191,7 @@
     if (flight.there) run(got()); dirty = true;
   }
   function* got() { const first = !s.done; keysDown.clear(); M.steer = null; A.play.goat(); N.land(s, flight); sync(); save(); say(`Fig is on board. ${s.trip} seconds.`); tell("Fig is on board."); yield* labelOn("Meh!", false); yield 1.8; M.labelOn = false; yield* dip(() => { place("ship"); }); A.play.song(); yield* labelOn("Home", false); yield 2; yield* labelOff(); M.labelOn = false; yield* dip(() => { place("computer"); }); yield* toScreenOn(first); }
-  function* toScreenOn(first) { yield* fly("screen", .1); yield* tubeOn(); C.rows = []; toConsole([...N.enter(s, "read log").out, ...(first ? ["there is a new film in   pictures"] : [])]); }
+  function* toScreenOn(first) { scene("coming"); yield* fly("screen", .1); yield* tubeOn(); C.rows = []; toConsole([...N.enter(s, "read log").out, ...(first ? ["there is a new film in   pictures"] : [])]); }
   function climb() { if (!["ship", "fly"].includes(M.scene) || (script && M.scene === "ship")) return; script = null; SK.white = 0; keysDown.clear(); M.steer = null; run((function* () { M.labelOn = false; scene("walk"); yield* dip(() => { place("ship"); H.push = 0; H.live = false; }); yield* toRoom("ship"); })()); }
 
   /* ----- the films, the switch ----- */
@@ -203,15 +215,21 @@
       if (what === "cupboard") yield* toGlove(); else if (what === "ship") yield* toShip(); else if (what === "pictures") yield* toFilms(); else yield* toRoom(stop);
     })());
   }
-  function escape() { if (M.scene === "boot") { enter(""); return; } if (M.scene === "console") { if (C.line) { line.value = C.line = ""; dirty = true; } else go("room"); return; } if (script && M.scene !== "fly") return; if (M.scene === "things" || M.scene === "settings") go("computer"); else if (M.scene === "cupboard") { if (H.lid === 1) run(shut()); else run((function* () { M.labelOn = false; yield* fly("cupboard", .6); yield* toRoom("cupboard"); })()); } else if (M.scene === "ship" || M.scene === "fly") { script = null; climb(); } else if (M.scene === "pictures") closeFilms(); else if (M.scene === "room") go("computer"); }
+  function escape() { if (M.scene === "boot") { hurry(); return; } if (M.scene === "console") { if (C.line || C.ahead.length) { line.value = C.line = ""; C.ahead = []; dirty = true; } else go("room"); return; } if (script && M.scene !== "fly") return; if (M.scene === "things" || M.scene === "settings") go("computer"); else if (M.scene === "cupboard") { if (H.lid === 1) run(shut()); else run((function* () { M.labelOn = false; yield* fly("cupboard", .6); yield* toRoom("cupboard"); })()); } else if (M.scene === "ship" || M.scene === "fly") { script = null; climb(); } else if (M.scene === "pictures") closeFilms(); else if (M.scene === "room") go("computer"); }
   function wake() { if (M.scene === "off" && !script) run(boot(true)); }
 
   /* ----- drawing ----- */
-  let house = null, view = { w: 0, h: 0, k: 1, x: 0 }, quality = 1; const flat = document.createElement("canvas"), sky = document.createElement("canvas"), ball = document.createElement("canvas"); flat.width = V.WIDTH; flat.height = V.HEIGHT; sky.width = 1024; sky.height = 576; ball.width = ball.height = 256;
+  let house = null, view = { w: 0, h: 0, k: 1, x: 0 }; const flat = document.createElement("canvas"), sky = document.createElement("canvas"), ball = document.createElement("canvas"); flat.width = V.WIDTH; flat.height = V.HEIGHT; sky.width = 1024; sky.height = 576; ball.width = ball.height = 256;
   const fc = flat.getContext("2d"), sc = sky.getContext("2d"), bc = ball.getContext("2d"), oc = over.getContext("2d");
-  /* A slow computer gets a smaller picture, but never on the glass: there only the glass is painted again, and it is for reading. */
+  /* A slow computer gets a smaller picture. The glass at rest has its own scale: only the glass is painted again, and it is for reading.
+     One picture above 400 ms lowers the scale at once, six slow ones too; it grows after twenty quick ones, if the bigger picture would still be quick. */
+  const scales = { move: { q: 1, limit: 45, least: 380 }, rest: { q: 1, limit: 120, least: 380 } }; for (const p of Object.values(scales)) Object.assign(p, { slow: 0, quick: 0, wait: 10, not: 0 });
+  function judge(cost, p) {
+    const q = p.q; if (cost > 400) p.q *= Math.max(.5, Math.sqrt(200 / cost)); else if (cost > p.limit) { p.quick = 0; if (++p.slow > 5) { p.slow = 0; p.q *= .8; } } else { p.slow = Math.max(0, p.slow - .25); if (cost * 1.9 < p.limit && ++p.quick > 20 && M.t > p.not && p.q < 1) p.q *= 1.25; }
+    p.q = Math.max(.1, Math.min(1, p.q)); if (p.q === q) return; if (p.q < q) { p.not = M.t + p.wait; p.wait = Math.min(300, p.wait * 2); } p.slow = p.quick = 0; size();
+  }
   const glassRests = () => ["console", "things", "settings"].includes(M.scene) && tube.open === 1 && !tube.wash; let rested = false;
-  function size() { const w = stage.clientWidth || 640, h = stage.clientHeight || 480, dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(dpr, Math.sqrt(1.9e6 / (w * h))); over.width = Math.round(w * dpr); over.height = Math.round(h * dpr); const q = glassRests() ? 1 : Math.min(1, Math.max(quality, 380 / (h * k))), a = Math.round(w * k * q), b = Math.round(h * k * q); if (canvas.width !== a || canvas.height !== b) { canvas.width = a; canvas.height = b; } view = { w, h, k: h / 480, x: (w - 640 * h / 480) / 2, dpr }; dirty = true; }
+  function size() { const w = stage.clientWidth || 640, h = stage.clientHeight || 480, dpr = Math.min(devicePixelRatio || 1, 2), k = Math.min(dpr, Math.sqrt(1.9e6 / (w * h))); over.width = Math.round(w * dpr); over.height = Math.round(h * dpr); const p = scales[glassRests() ? "rest" : "move"], q = Math.min(1, Math.max(p.q, p.least / (h * k))), a = Math.round(w * k * q), b = Math.round(h * k * q); if (canvas.width !== a || canvas.height !== b) { canvas.width = a; canvas.height = b; } view = { w, h, k: h / 480, x: (w - 640 * h / 480) / 2, dpr }; dirty = true; }
   const beat = () => calm || Math.floor(M.t * 2.7) % 2 === 0;
   function glassState() { const c = { calm, cursor: beat() }; if (glass === "console") return { mode: glass, ...C, ...c, line: C.line, writing: C.writing }; if (glass === "mission") return { mode: glass, step: L.step, ...c }; if (glass === "list") return { mode: glass, shown: L.shown }; if (glass === "things") return { mode: glass, id: W.id, spin: W.spin, fly: W.fly, blink: beat(), pack: s.pack, full: s.pack.length === N.SLOTS && !W.fly }; if (glass === "settings") return { mode: glass, at: K.at, spin: K.spin, set: s.set }; return { mode: glass, ...c }; }
   function draw() {
@@ -237,7 +255,7 @@
   }
 
   /* ----- every picture ----- */
-  let before = 0, slow = 0;
+  let before = 0, rest = 0, unseen = false; document.addEventListener?.("visibilitychange", () => { unseen = true; }); // a hidden page has no pictures: its next cost says nothing
   function step(dt, real = dt) {
     M.t += dt; tick(dt); if (M.scene === "console") flow(dt); holding(real); flying(dt);
     if (M.scene === "things" && !calm) { W.spin += dt * 62; dirty = true; } if (M.scene === "settings" && !calm) { K.spin += dt * 110; dirty = true; } if (M.scene === "pictures") { if (!calm) H.film += dt; D.t += dt; dirty = true; if (H.beam && s.set.sound !== "off" && Math.floor(M.t * 8) !== Math.floor((M.t - dt) * 8)) A.play.letter(); }
@@ -246,9 +264,9 @@
   function frame(now) {
     if (held) return; const real = Math.min(1, (now - before) / 1000 || 0), dt = Math.min(.25, real); before = now; step(dt, real);
     const cost = house ? house.view.busy() : -1; if (cost !== Infinity) {
-      if (glassRests() !== rested) { rested = !rested; if (quality < 1) size(); }
-      if (cost > 45 && !rested) { if (++slow > 5 && quality > .35) { quality *= .8; slow = 0; size(); } } else if (cost >= 0) slow = Math.max(0, slow - .25);
-      if (dirty) { dirty = false; draw(); house?.view.mark(); }
+      if (cost >= 0) { if (!unseen) judge(cost, scales[rested ? "rest" : "move"]); unseen = false; rest = cost > 45 ? now + Math.min(400, cost) / 2 : 0; } // a slow computer gets time for the keys too
+      if (glassRests() !== rested) { rested = !rested; size(); }
+      if (dirty && now >= rest) { dirty = false; draw(); house?.view.mark(); }
     }
     requestAnimationFrame(frame);
   }
@@ -260,9 +278,9 @@
     if (e.ctrlKey || e.metaKey || e.altKey || inBar(e.target)) return; if (k === "Escape") { e.preventDefault(); escape(); return; }
     const sc = M.scene, button = e.target.closest?.("button"), text = e.target === line, go_ = (fn) => { e.preventDefault(); fn(); };
     if (sc === "off") { if (!["Tab", "Shift"].includes(k)) go_(wake); return; }
-    if (sc === "boot") { if (k === "Enter" || k === " ") go_(() => enter("")); else if (k.length === 1) { if (!M.wait) fast = true; if (!text) e.preventDefault(); } return; }
+    if (sc === "boot") { if (k === "Enter") go_(submit); else if (k === " " && !C.line) go_(hurry); else if (k.length === 1) { if (!M.wait) fast = true; if (!text) line.focus({ preventScroll: true }); } return; }
     if (sc === "console") {
-      if (text) { if (k === "ArrowUp" || k === "ArrowDown") go_(() => { at = Math.max(-1, Math.min(past.length - 1, at + (k === "ArrowUp" ? 1 : -1))); line.value = C.line = past[at] ?? ""; dirty = true; }); else if (k === "Tab" && !e.shiftKey) { const c = N.complete(s, line.value); if (c) go_(() => { line.value = C.line = c; dirty = true; }); } else if (k !== "Enter" && k.length === 1 && !C.prompt) { if (C.more) { if (k === " ") go_(() => enter("")); } else fast = true; } }
+      if (text) { if (k === "ArrowUp" || k === "ArrowDown") go_(() => { at = Math.max(-1, Math.min(past.length - 1, at + (k === "ArrowUp" ? 1 : -1))); line.value = C.line = past[at] ?? ""; dirty = true; }); else if (k === "Tab" && !e.shiftKey) { const c = N.complete(s, line.value); if (c) go_(() => { line.value = C.line = c; dirty = true; }); } else if (k !== "Enter" && k.length === 1 && !C.prompt) { if (C.more) { if (k === " " && !C.line) go_(hurry); } else fast = true; } }
       else if (k.length === 1 && k !== " ") { line.focus({ preventScroll: true }); if (!C.prompt) fast = true; } return;
     }
     const press_ = (k === "Enter" || k === " ") && !button, arrow = { ArrowLeft: -1, ArrowRight: 1 }[k];
@@ -279,9 +297,9 @@
   addEventListener("blur", () => { keysDown.clear(); M.steer = null; hand(false); });
 
   /* ----- buttons ----- */
-  $("ask").addEventListener("submit", (e) => { e.preventDefault(); enter(line.value); });
-  line.addEventListener("input", () => { if (M.scene === "boot" || !C.prompt) { line.value = C.line; return; } C.line = line.value; A.play.key(); dirty = true; });
-  $("words").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || script) return; if (!C.prompt && !C.more) { fast = true; return; } const w = b.dataset.line; line.focus({ preventScroll: true }); enter(w); });
+  $("ask").addEventListener("submit", (e) => { e.preventDefault(); submit(); });
+  line.addEventListener("input", () => { C.line = line.value; A.play.key(); dirty = true; });
+  $("words").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || script) return; if (e.detail > 1) { hurry(); return; } const w = b.dataset.line; line.focus({ preventScroll: true }); enter(w); });
   const click = (id, f) => $(id).addEventListener("click", f);
   click("prev", () => thing(-1)); click("next", () => thing(1)); click("pick", take); click("back", () => drop()); click("leave", () => { go("computer"); print(N.enter(s, "read ship").out, { page: true }); });
   for (const b of document.querySelectorAll("[data-set]")) { b.addEventListener("click", () => change(b.dataset.set)); b.addEventListener("focus", () => setting(b.dataset.set)); } click("set-ok", () => change("ok")); $("set-ok").addEventListener("focus", () => setting("ok"));
@@ -299,7 +317,7 @@
   const toFlat = (x, y) => { const q = [(x - 311.6) / 320, (y - 252.1) / 320], r = q[0] ** 2 + q[1] ** 2, k = 1 + .00433 * r + .03046 * r * r; return [311.6 + (x - 311.6) * k, 252.1 + (y - 252.1) * k]; };
   const toPanel = (x, y) => { const [cx, cy, d] = [cam.x, cam.y, cam.z], k = (d - 30) / 640; return [320 + cx + (x - 320) * k, 240 - cy + (y - 240) * k]; };
   function what(x, y) { // what is under the pointer: a function to call, or nothing
-    const c = M.scene; if (c === "boot") return () => enter(""); if (c === "console") return () => { if (C.more || !C.prompt) enter(""); line.focus({ preventScroll: true }); }; if (c === "off") return wake;
+    const c = M.scene; if (c === "boot") return hurry; if (c === "console") return () => { hurry(); line.focus({ preventScroll: true }); }; if (c === "off") return wake;
     if (c === "things") { const [a, b] = toFlat(x, y); for (let i = 0; i < N.SLOTS; i++) { const q = V.BOX(i); if (a > q.x && a < q.x + q.w && b > q.y && b < q.y + q.h) return i < s.pack.length ? () => drop(i) : null; } const q = V.WINDOW; if (a > q.x && a < q.x + q.w && b > q.y && b < q.y + q.h) return a < q.x + 60 ? () => thing(-1) : a > q.x + q.w - 60 ? () => thing(1) : take; return null; }
     if (c === "settings") { const [a, b] = toFlat(x, y); for (const [k, , px] of V.PANEL) if (Math.abs(a - px) < 86 && b > 105 && b < 312) return () => { mark(k); change(k); }; return near(a, b, 320, 380, 62) ? () => change("ok") : null; }
     if (c === "room") { if (y > 380) { if (x < 200) return () => walk(-1); if (x > 440) return () => walk(1); return open_; } if (x < 70) return () => walk(-1); if (x > 570) return () => walk(1); return open_; }
@@ -314,9 +332,9 @@
   addEventListener("pointerup", () => { M.steer = null; if (M.scene === "cupboard") hand(false); }); addEventListener("pointercancel", () => { M.steer = null; hand(false); });
 
   /* ----- begin ----- */
-  let lost = 0;
-  function make() { try { house = R.build(canvas); } catch (e) { console.warn(e); house = null; } if (house) { house.fed = house.fedF = false; if (house.view.soft) quality = .5; } canvas.hidden = !house; }
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); house = null; dirty = true; lost++; }); canvas.addEventListener("webglcontextrestored", () => { make(); dirty = true; });
-  window.NIU = { get s() { return s; }, set s(v) { s = v; sync(); paper(); }, M, C, W, K, H, D, SK, tube, get flight() { return flight; }, get script() { return script; }, get cam() { return cam; }, get glass() { return glass; }, get house() { return house; }, get lost() { return lost; }, N, go, enter, tab, walk, open: open_, take, thing, hand, flick, lever, steer: (v) => { M.steer = v; }, draw: () => { size(); draw(); }, step, hold: () => { held = true; }, pass(sec) { for (let t = 0; t < sec; t += 1 / 60) step(1 / 60); }, restart() { run(boot(false)); }, rush() { for (let i = 0; i < 4000 && (script || C.queue.length || C.shown < 1e9) && !C.more && !M.wait; i++) { fast = true; step(1 / 30); } fast = false; }, toFlat };
+  let lost = 0, tries = 0; // a busy computer may refuse WebGL at the start: ask again a few times
+  function make() { try { house = R.build(canvas); } catch (e) { console.warn(e); house = null; } if (house) { house.fed = house.fedF = false; if (house.view.soft) { scales.move.least = 240; scales.move.q = scales.rest.q = .1; } } canvas.hidden = !house; dirty = true; if (!house && tries++ < 4) setTimeout(() => { if (!house) { make(); size(); } }, 1500 * tries); }
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); house = null; dirty = true; lost++; }); canvas.addEventListener("webglcontextrestored", () => { tries = 0; make(); size(); });
+  window.NEST = { get s() { return s; }, set s(v) { s = v; sync(); paper(); }, M, C, W, K, H, D, SK, tube, get flight() { return flight; }, get script() { return script; }, get cam() { return cam; }, get glass() { return glass; }, get house() { return house; }, get lost() { return lost; }, scales, N, go, enter, judge, tab, walk, open: open_, take, thing, hand, flick, lever, steer: (v) => { M.steer = v; }, draw: () => { size(); draw(); }, async drawn() { for (let i = 0; i < 100 && !house; i++) await new Promise((r) => setTimeout(r, 100)); size(); draw(); draw(); house?.view.gl.readPixels(0, 0, 1, 1, 6408, 5121, new Uint8Array(4)); for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame); }, step, hold: () => { held = true; for (const p of Object.values(scales)) p.q = 1; }, pass(sec) { for (let t = 0; t < sec; t += 1 / 60) step(1 / 60); }, restart() { run(boot(false)); }, rush() { for (let i = 0; i < 4000 && (script || C.queue.length || C.shown < 1e9) && !C.more && !M.wait; i++) { fast = true; step(1 / 30); } fast = false; }, toFlat };
   flight = N.flight(s.set); make(); sync(); paper(); size(); new ResizeObserver(size).observe(stage); line.focus({ preventScroll: true }); run(boot(false)); requestAnimationFrame((t) => { before = t; frame(t); });
 })();

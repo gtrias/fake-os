@@ -29,7 +29,7 @@
     ship: "THE SHIP. what is missing, one of each:\n1 something that pushes\n2 something to come down slowly\n3 something to see with at night\n4 something that shows the way\n5 something to tie fig with\n6 something that makes fig come\nand the spark. it is in the cupboard.\nto choose, type   things",
     cupboard: "THE CUPBOARD knows my hand and no other hand. but it takes friends.\ntype   friend   and your name.\nthen go to the cupboard, put your hand on the glove and keep it there until the green lamp.\nthe spark is in the jar. i caught it on the 3rd of august, in the storm. do not shake it.",
     fig: "FIG. goat. 3 years old. brown, with one white ear.\nlikes: carrots, string, the washing.\ndoes not like: turnips, the postman.\neats wool. does not eat wet rope.\nthe last thing she ate here: the string.",
-    diary: "monday. NIU 1 burned. NIU 2 was a shoe box. this is NIU 3.\ntuesday. hung the old bath from the branch. it is a ship now.\nthursday. first flight, as far as the hen house. sorry, hens.\nfriday. finished the kite. it is wider than the shed. fig helped.\nsaturday. no kite. no fig.",
+    diary: "monday. NEST 1 burned. NEST 2 was a shoe box. this is NEST 3.\ntuesday. hung the old bath from the branch. it is a ship now.\nthursday. first flight, as far as the hen house. sorry, hens.\nfriday. finished the kite. it is wider than the shed. fig helped.\nsaturday. no kite. no fig.",
     rules: "RULES OF THE TREE\n1 knock three times.\n2 grown-ups must ask first.\n3 no shoes on the ship.\n4 who breaks it mends it.\n5 fig may come in, but not near the wires.",
     machine: "HOW IT WORKS. the glass is granny's television. the keys are from a typewriter, from the dump.\nit remembers with 64 biscuit tins. three still have biscuits.\nif it smells of toast, turn it off.\nit only knows the words i taught it. you can teach it too:\nteach pirate = where is my parrot",
     map: { pic: "map" },
@@ -48,12 +48,12 @@
   const ALIAS = {};
   for (const [w, , more] of WORDS) for (const a of [w, ...more.split(" ")]) ALIAS[a] ??= w;
   const TALK = [
-    [/^(hello|hi|hey|hola|good (morning|evening|night)|bon dia)\b/, (s) => `hello${s.name ? " " + s.name : ""}. knock three times next time.`],
+    [/^(hello|hi|hey|hola|good (morning|evening|night))\b/, (s) => `hello${s.name ? " " + s.name : ""}. knock three times next time.`],
     [/^(knock)( knock)*/, (s, l) => ((l.match(/knock/g) || []).length === 3 ? "come in. you know the rules." : "three times. it is rule 1.")],
-    [/\bwho are you\b|^who$|your name/, () => "i am NIU 3. quim made me. NIU is a nest, where he comes from."],
+    [/\bwho are you\b|^who$|your name/, () => "i am NEST 3. quim made me. it is a nest, and we are up a tree."],
     [/\bwhere\b.*\bquim\b|^quim\b/, () => "on the water tower. he has a sandwich and the big lamp."],
     [/\bwhere\b.*\bfig\b|^(fig|goat)$/, (s) => (s.done ? "in the kitchen. she has found the washing." : "over the quarry, under a kite, still chewing.")],
-    [/\b(thanks|thank you|gracies|merci)\b/, () => "you are welcome. quim taught me to say that."],
+    [/\b(thanks|thank you|merci)\b/, () => "you are welcome. quim taught me to say that."],
     [/^please\b/, () => "that is a nice word. now say what you want."],
     [/^sorry\b/, () => "it does not matter. nothing burned."],
     [/^(yes|ok|okay)$/, () => "good."], [/^no$/, () => "then no."],
@@ -257,5 +257,5 @@
   function land(s, f) { s.done = true; s.trip = Math.round(f.t); return s; }
 
   const api = { NEEDS, THINGS, ORDER, SLOTS, FILES, WORDS, ALIAS, SETTINGS, NEAR, fresh, restore, enter, complete, report, thingsRight, steps, hint, pick, putBack, load, turnSetting, files, sum, near, flight, fly, land };
-  if (typeof module !== "undefined") module.exports = api; else root.NIU_CORE = api;
+  if (typeof module !== "undefined") module.exports = api; else root.NEST_CORE = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

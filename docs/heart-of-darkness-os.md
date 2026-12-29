@@ -1,4 +1,4 @@
-# NIU — homage to the tree house computer of Heart of Darkness (1998)
+# NEST — homage to the tree house computer of Heart of Darkness (1998)
 
 ## Intent
 
@@ -8,7 +8,7 @@ house around it as its desktop. The reference dossier is `memory/research/heart-
 frames are in `refs/heart-of-darkness-os/`.
 
 It is a homage, not a copy. The name, the boy, the goat, the ship, the cupboard, the icons, the letters, the
-things and every text are the tribute's own. *Niu* is Catalan for nest.
+things and every text are the tribute's own. NEST has its letters cut out of eggs.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -49,6 +49,11 @@ the first `Enter` makes the start faster; neither reaches the bar. `test.js` say
 typed is ever run), a game with a number, big letters, and `teach`, which gives it a new word. A word it does
 not know is named in the answer, with the nearest one it does know.
 
+Nothing typed while it writes is lost. The letters stay on the line, `Enter` puts the line in a queue, and each
+one is obeyed in order, with its echo, as soon as the machine is ready; also during the start, and while the
+camera comes back to the glass. If a line waits, a long answer rolls instead of asking for (ENTER). `Esc`
+forgets the queue. `test.js` types two lines during the start and one during a long answer.
+
 **The goal.** Six needs; for each, one thing that works and one that only seems to. `check` says which is
 which and why. The place is kept in the browser. The flight always ends: `test.js` flies it in the three
 winds, with both controls, from four starts, in less than a minute.
@@ -82,6 +87,14 @@ node heart-of-darkness-os/capture.js <out-dir> [state ... | visit | phone | mous
 ```
 
 `pairs` writes `compare/` again.
+
+`visit` is a whole visit in real time. On a loaded machine without a graphics card it has taken eight minutes, so give
+it no shorter limit; if it is stopped from outside, it says so.
+
+**The scale of the picture.** Without a graphics card a picture of the tree house costs about four times more at
+565 lines than at 240, so there it starts at 240 lines (380 on the glass, which is for reading). A picture above
+400 ms lowers the scale at once, and so do six above 45 ms; after twenty quick ones it grows, if the bigger
+picture would still be quick. If WebGL is refused or lost, the page asks again.
 
 ## The frames
 

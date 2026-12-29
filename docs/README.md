@@ -273,7 +273,7 @@ Each system has a documentation post with the following structure:
 
 ### Heart of Darkness (1998)
 
-- [NIU](heart-of-darkness-os.md): Homage to the computer of the tree house, with its own name, boy, goat, ship, things, files, and texts, a prompt that can be taught new words, and a flight to finish.
+- [NEST](heart-of-darkness-os.md): Homage to the computer of the tree house, with its own name, boy, goat, ship, things, files, and texts, a prompt that can be taught new words, and a flight to finish.
 
 ### Signalis (2022)
 

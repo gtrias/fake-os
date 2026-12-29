@@ -105,5 +105,5 @@
     out.push(idx); return out;
   }
   const api = { flat, I, mul, move, scale, turn, point, dir, place, box, lathe, cyl, ball, torus, tube, plate, triangles, face, norm, cross, sub };
-  if (typeof module !== "undefined") module.exports = api; else root.NIU_GEO = api;
+  if (typeof module !== "undefined") module.exports = api; else root.NEST_GEO = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

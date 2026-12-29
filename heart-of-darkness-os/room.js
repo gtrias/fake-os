@@ -2,7 +2,7 @@
 /* The tree house, built solid. Places are read from the frames: at(px, py, z) is the point that the camera of a
    station sees at that px of the recording, z units in front of its wall. 1 unit is 1 px at z = 0. */
 (function (root) {
-  const G = root.NIU_GEO, T = root.NIU_THINGS, F = root.NIU_FONT, { Zone, quad } = root.NIU_GL;
+  const G = root.NEST_GEO, T = root.NEST_THINGS, F = root.NEST_FONT, { Zone, quad } = root.NEST_GL;
   const { move, turn, scale, box, lathe, cyl, ball, torus, tube, plate } = G;
   const X = (d) => turn("x", d), Y = (d) => turn("y", d), Z = (d) => turn("z", d);
   /* the PlayStation recording is 640 x 450 for a 4:3 picture: its y grows by 480 / 450 */
@@ -248,7 +248,7 @@
   function eyeOf(name) { const [z, x, y, d] = STATIONS[name], [yaw, o] = PLACES[z], p = G.point(G.mul(move(...o), Y(yaw)), [x, y, d]); return { x: p[0], y: p[1], z: p[2], yaw, zone: z }; }
 
   function build(canvas) {
-    const view = root.NIU_GL.start(canvas); if (!view) return null;
+    const view = root.NEST_GL.start(canvas); if (!view) return null;
     drawSigns(); const zones = { A: wallA(), B: shipZone(), C: filmZone(), D: switchZone(), F: panelZone() };
     STATIONS.inside = ["A", zones.A.inside[0], zones.A.inside[1], 470];
     for (const [k, z] of Object.entries(zones)) { const [yaw, o] = PLACES[k]; z.matrix = G.mul(move(...o), Y(yaw)); view.build(z); }
@@ -276,5 +276,5 @@
     s.sw.forEach((v, i) => { on(P, "sw" + i + "1", v); on(P, "sw" + i + "0", !v); }); home(P, "lever", Z(s.stick), X(24 - 58 * s.push)); home(P, "needle", Z(s.needle)); home(P, "little", Z(s.little)); on(P, "ok1", s.live); on(P, "ok0", !s.live);
     on(P, "red1", s.red); on(P, "red0", !s.red); on(P, "blue1", s.blue); on(P, "blue0", !s.blue); P.look.glows[0].v = s.red ? .7 : 0; P.look.glows[1].v = s.live ? .3 : 0;
   }
-  root.NIU_ROOM = { build, pose, REST, eyeOf, arm, STATIONS, GLASS, BALL, SWITCHES, LEVER, SA, CLOSE, at };
+  root.NEST_ROOM = { build, pose, REST, eyeOf, arm, STATIONS, GLASS, BALL, SWITCHES, LEVER, SA, CLOSE, at };
 })(typeof globalThis !== "undefined" ? globalThis : this);

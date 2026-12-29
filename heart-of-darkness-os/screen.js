@@ -2,7 +2,7 @@
 /* What the green monitor shows, flat and in one colour: the glass bends it and turns it green (room.js).
    Places are px of the frames, 640 x 480, after taking the bend of the glass out. Light is a grey from 0 to 1. */
 (function (root) {
-  const F = root.NIU_FONT, T = root.NIU_THINGS, G = root.NIU_GEO, N = root.NIU_CORE;
+  const F = root.NEST_FONT, T = root.NEST_THINGS, G = root.NEST_GEO, N = root.NEST_CORE;
   const LEFT = 18, WIDTH = 596, TOP = 164, STEP = 30, ROWS = 10;
   const grey = (v) => { const k = Math.round(Math.max(0, Math.min(1, v)) * 255); return `rgb(${k},${k},${k})`; };
   const BODY = F.CONSOLE, SMALL = { sx: 2.05, sy: 2.95, line: 3, gap: 2.7, space: 8 };
@@ -14,7 +14,7 @@
   const rule = (c, y, v = .5) => { c.fillStyle = grey(v); c.fillRect(8, y - 1.2, 624, 2.4); };
   function hollow(c, s, x, y) { text(c, s, x, y, .5, HOLLOW); c.strokeStyle = "#000"; const st = { ...HOLLOW, line: 5.2, sx: HOLLOW.sx, gap: HOLLOW.gap + 3.4 }; F.draw(c, s, x + 1.7, y - 1.7, st); }
 
-  /* The name of the machine: letters cut out of eggs, because niu is a nest */
+  /* The name of the machine: letters cut out of eggs */
   function egg(c, letter, x, y, w, h, tilt, v = 1) {
     c.save(); c.translate(x, y); c.rotate(tilt); c.fillStyle = grey(v); c.beginPath();
     c.moveTo(0, -h / 2); c.bezierCurveTo(w * .3, -h / 2, w / 2, -h * .06, w / 2, h * .14); c.bezierCurveTo(w / 2, h * .38, w * .27, h / 2, 0, h / 2);
@@ -25,8 +25,8 @@
     }
     c.restore();
   }
-  const NEST = [["N", 56, 90, 37, 63, -.1], ["I", 99, 79, 37, 63, .12], ["U", 142, 86, 38, 63, -.04], ["3", 189, 76, 39, 63, .08]];
-  function header(c, t = 0) { for (const [l, x, y, w, h, a] of NEST) egg(c, l, x, y, w, h, a + Math.sin(t * 2 + x) * .03); text(c, "HOME-MADE", 243, 114, 1, { ...BODY, sx: 2.75, line: 3.8, gap: 3.6 }); text(c, "MACHINE", 430, 114, 1, { ...BODY, sx: 2.75, line: 3.8, gap: 3.6 }); rule(c, 129); }
+  const EGGS = [["N", 56, 90, 37, 63, -.1], ["E", 99, 79, 37, 63, .12], ["S", 142, 86, 38, 63, -.04], ["T", 189, 76, 39, 63, .08]];
+  function header(c, t = 0) { for (const [l, x, y, w, h, a] of EGGS) egg(c, l, x, y, w, h, a + Math.sin(t * 2 + x) * .03); text(c, "HOME-MADE", 243, 114, 1, { ...BODY, sx: 2.75, line: 3.8, gap: 3.6 }); text(c, "MACHINE", 430, 114, 1, { ...BODY, sx: 2.75, line: 3.8, gap: 3.6 }); rule(c, 129); }
 
   /* ----- the console ----- */
   /* Turns the answer of the machine into rows. A row is { n: height in lines, ... } */
@@ -108,7 +108,7 @@
   };
   const PANEL = [["control", "CONTROLS", 138, 178], ["wind", "WIND", 315, 172], ["sound", "SOUND", 511, 174]];
   function settings(c, S) {
-    [["N", 110, 52], ["I", 151, 56], ["U", 192, 50], ["3", 233, 56]].forEach(([l, x, y], i) => egg(c, l, x, y, 33, 50, [-.1, .1, -.04, .08][i], .86));
+    [["N", 110, 52], ["E", 151, 56], ["S", 192, 50], ["T", 233, 56]].forEach(([l, x, y], i) => egg(c, l, x, y, 33, 50, [-.1, .1, -.04, .08][i], .86));
     const W = { sx: 5.1, sy: 2.3, line: 5.4, gap: 3, space: 12, r: 5 }; text(c, "HOME-MADE", 297, 56, .86, W); text(c, "MACHINE", 297, 79, .86, W); rule(c, 91, .66);
     for (const [k, name, x, y] of PANEL) {
       const on = S.at === k, i = N.SETTINGS[k].findIndex((o) => o[0] === S.set[k]), lum = on ? 1 : .52;
@@ -128,5 +128,5 @@
     else if (S.mode === "things") things(c, S); else if (S.mode === "settings") settings(c, S);
     else if (S.mode === "cursor" && S.cursor) { c.fillStyle = "#fff"; c.fillRect(86, 107, 16, 24); }
   }
-  root.NIU_SCREEN = { paint, rows, ROWS, WIDTH: 1360, HEIGHT: 1040, BOX, WINDOW, PANEL, LIST, egg, SMALL, FAT, LABEL };
+  root.NEST_SCREEN = { paint, rows, ROWS, WIDTH: 1360, HEIGHT: 1040, BOX, WINDOW, PANEL, LIST, egg, SMALL, FAT, LABEL };
 })(typeof globalThis !== "undefined" ? globalThis : this);

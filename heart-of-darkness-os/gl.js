@@ -2,7 +2,7 @@
 /* A small renderer (WebGL 2): one lamp with shadows, planks and metal made of noise, patches of sun, and the
    glass of the monitor. It draws the zones that room.js builds. No libraries, no pictures from files. */
 (function (root) {
-  const G = root.NIU_GEO;
+  const G = root.NEST_GEO;
   const VERT = `#version 300 es
   layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec3 aC; layout(location=3) in vec3 aM; layout(location=4) in vec3 aL; layout(location=5) in vec2 aU;
   uniform mat4 uView, uZone, uPart, uSun; out vec3 vP, vN, vC, vL, vW, vS; out vec2 vU; flat out vec3 vM; invariant gl_Position;
@@ -144,5 +144,5 @@
     function busy() { if (!fence) return -1; const r = gl.clientWaitSync(fence, 0, 0); if (r === gl.TIMEOUT_EXPIRED && performance.now() - since < 4000) return Infinity; gl.deleteSync(fence); fence = null; return performance.now() - since; } // -1: nothing was going on
     return { gl, build, draw, picture, soft, mark, busy };
   }
-  root.NIU_GL = { start, Zone, quad };
+  root.NEST_GL = { start, Zone, quad };
 })(typeof globalThis !== "undefined" ? globalThis : this);

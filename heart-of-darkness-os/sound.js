@@ -22,5 +22,5 @@
     arm: () => tone(210, .3, .06, "sawtooth", 330), goat: () => { for (let i = 0; i < 7; i++) tone(520 - i * 12, .07, .16, "sawtooth", 470 - i * 12, i * .075); }, song: () => [523, 659, 784, 659, 1047].forEach((f, i) => tone(f, .16, .12, "square", f, i * .15)),
   };
   function ambient(h, w) { if (!ctx) return; hum.g.setTargetAtTime(h * .02, ctx.currentTime, .1); wind.g.setTargetAtTime(w * .3, ctx.currentTime, .3); wind.f.setTargetAtTime(300 + w * 500, ctx.currentTime, .4); }
-  root.NIU_SOUND = { set, play, ambient, resume: () => { if (level) begin()?.resume(); } };
+  root.NEST_SOUND = { set, play, ambient, resume: () => { if (level) begin()?.resume(); } };
 })(typeof globalThis !== "undefined" ? globalThis : this);

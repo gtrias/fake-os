@@ -1,5 +1,5 @@
 "use strict";
-/* NIU: the machine without its picture, a whole visit on a stand-in for the browser, the keyboard on a fresh
+/* NEST: the machine without its picture, a whole visit on a stand-in for the browser, the keyboard on a fresh
    visit, and what must not be in the files. The page is used in Chrome, by keyboard and by finger, in capture.js.
    Run: node heart-of-darkness-os/test.js */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
@@ -55,7 +55,7 @@ const words = (r) => r.out.map((o) => (typeof o === "string" ? o : o.text ?? o.i
 /* ---- the page, on a stand-in for the browser ---- */
 const HTML = read("index.html");
 function page({ calm = false, kept = null } = {}) {
-  const noop = () => {}, ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k.startsWith?.("create") ? () => ({ addColorStop: noop }) : noop), set: (t, k, v) => ((t[k] = v), true) }), all = [], byId = {}, listen = {}, store = new Map(kept ? [["niu-house", kept]] : []);
+  const noop = () => {}, ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k.startsWith?.("create") ? () => ({ addColorStop: noop }) : noop), set: (t, k, v) => ((t[k] = v), true) }), all = [], byId = {}, listen = {}, store = new Map(kept ? [["nest-house", kept]] : []);
   class El {
     constructor(tag, at = {}) { Object.assign(this, { tag, id: at.id ?? "", attrs: at, childNodes: [], hidden: "hidden" in at, on: {}, style: {}, dataset: {}, value: "", clientWidth: 960, clientHeight: 540, _t: "" }); for (const k in at) if (k.startsWith("data-")) this.dataset[k.slice(5)] = at[k]; }
     get textContent() { return this._t + this.childNodes.map((c) => c.textContent).join(""); } set textContent(t) { this._t = t; this.childNodes = []; }
@@ -68,7 +68,7 @@ function page({ calm = false, kept = null } = {}) {
   const document = { body, activeElement: body, getElementById: (id) => { assert.ok(byId[id], `no #${id} in the page`); return byId[id]; }, createElement: (t) => new El(t), querySelectorAll: (q) => all.filter((e) => q.match(/^\[data-([a-z]+)\]$/)?.[1] in e.dataset), querySelector: (q) => { const [, k, v] = /^\[data-([a-z]+)="(.*)"\]$/.exec(q); return all.find((e) => e.dataset[k] === v); } };
   const w = { document, console, Math, JSON, Date, performance, setTimeout: (f) => f(), devicePixelRatio: 1, matchMedia: () => ({ matches: calm }), localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) }, requestAnimationFrame: noop, ResizeObserver: class { observe() {} }, addEventListener: (k, f) => (listen[k] ??= []).push(f) }; w.window = w.globalThis = w; vm.createContext(w);
   for (const [, f] of HTML.matchAll(/<script src="([^"]+)"/g)) vm.runInContext(read(f), w, { filename: f });
-  const X = w.NIU, key = (k, more = {}) => { let stopped = false; const target = document.activeElement, e = { key: k, target, preventDefault() { stopped = true; }, ...more }; for (const f of listen.keydown) f(e); if (!stopped && target.tag === "button" && (k === "Enter" || k === " ")) target.click({ detail: 0 }); if (!stopped && target.tag === "input") { if (k === "Enter") byId.ask.on.submit[0]({ preventDefault: noop }); else if (k.length === 1) { target.value += k; for (const f of target.on.input) f({ target }); } } return stopped; }, up = (k) => { for (const f of listen.keyup) f({ key: k, target: document.activeElement, preventDefault: noop }); };
+  const X = w.NEST, key = (k, more = {}) => { let stopped = false; const target = document.activeElement, e = { key: k, target, preventDefault() { stopped = true; }, ...more }; for (const f of listen.keydown) f(e); if (!stopped && target.tag === "button" && (k === "Enter" || k === " ")) target.click({ detail: 0 }); const now = document.activeElement; if (!stopped && now.tag === "input") { if (k === "Enter") byId.ask.on.submit[0]({ preventDefault: noop }); else if (k.length === 1) { now.value += k; for (const f of now.on.input) f({ target: now }); } } return stopped; }, up = (k) => { for (const f of listen.keyup) f({ key: k, target: document.activeElement, preventDefault: noop }); };
   return { X, w, document, byId, all, store, key, up, listen, type: (t) => { for (const c of t) key(c); key("Enter"); X.pass(9); } };
 }
 /* a fresh visit: the first Tab and the first Enter belong to the machine, not to the bar */
@@ -82,6 +82,22 @@ for (const calm of [false, true]) {
   const { X, key } = page(); let t = 0, line = 0, open = 0, first = 0, last = 0; const go = () => { X.step(1 / 60); t += 1 / 60; }; while (t < 20 && !X.M.wait) { go(); if (!line && X.tube.open > 0) line = t; if (!open && X.tube.open === 1 && X.tube.wash < .02) open = t; const row = X.C.rows[1]; if (row && X.C.shown > 1 && X.C.shown < 30) { first ||= t; last = t; } }
   assert.ok(open - line > .8 && open - line < 1.3, `opens in ${open - line} s`); const speed = 20 / (last - first); assert.ok(speed > 8 && speed < 10.5, `${speed} letters a second`); key("Enter"); X.pass(12); X.go("room"); t = 0; while (t < 3 && (X.tube.open || X.tube.dot)) go(); assert.ok(t > .6 && t < .9, `closes in ${t} s`);
 }
+/* what is typed while the machine writes is never lost */
+{
+  const write = (key, t) => { for (const c of t) key(c); key("Enter"); }, said = (p) => p.byId.log.childNodes.map((n) => n.textContent), echoes = (p) => said(p).filter((t) => t[0] === ">");
+  for (const calm of [false, true]) for (const start of [0, .3, 1.5, 4, 9, 12]) { // two lines during the start, one during a long answer
+    const p = page({ calm }), { X, key, byId } = p; X.pass(start); write(key, "help"); X.pass(.4); write(key, "dir"); for (let i = 0; i < 1800 && echoes(p).length < 1; i++) X.step(1 / 60); assert.deepStrictEqual(echoes(p), [">help"], `typed at ${start} s`);
+    X.step(1 / 60); assert.ok(calm || X.C.rows[0].text === ">help", "the echo is on the glass"); write(key, "fig"); for (const c of "che") key(c); assert.strictEqual(byId.line.value, "che"); X.pass(20); assert.deepStrictEqual(echoes(p), [">help", ">dir", ">fig"]); const all = said(p); for (const [q, a] of [[">help", /restart/], [">dir", /diary/], [">fig", /over the quarry/]]) assert.match(all[all.indexOf(q) + 1], a, `${q} has its answer`);
+    assert.ok(X.C.prompt && !X.C.more, "no page waits when somebody has gone on"); assert.strictEqual(byId.line.value, "che", "and the letters of the next line are still there"); write(key, "ck"); X.pass(6); assert.strictEqual(said(p).at(-1), "the ship is empty. type “things” to choose.");
+  }
+  const p = page(), { X, key, byId, document } = p; X.pass(12); key("Enter"); X.pass(14); write(key, "help"); X.pass(6); assert.ok(X.C.more); for (const c of "read fig") key(c); assert.ok(X.C.more, "a blank in a line does not turn the page"); key("Enter"); X.pass(6); assert.match(said(p).at(-1), /eats wool/); write(key, "room"); X.pass(6); key("F1"); assert.strictEqual(document.activeElement, byId.line, "the line is open while the camera comes"); write(key, "2+3"); X.pass(9); assert.match(said(p).at(-1), /5/);
+  write(key, "write poem"); for (const l of ["one", "", "two", "."]) write(key, l); X.pass(9); assert.strictEqual(X.s.notes.poem, "one\n\ntwo"); write(key, "help"); write(key, "dir"); key("Escape"); X.pass(9); assert.strictEqual(echoes(p).at(-1), ">help", "Escape forgets the lines that wait");
+}
+/* the scale of the picture: one very slow picture lowers it, quick ones raise it, and it does not swing */
+{
+  const { X } = page(), p = X.scales.move, many = (n, cost) => { for (let i = 0; i < n; i++) { X.M.t += .05; X.judge(typeof cost === "function" ? cost(p.q) : cost, p); } }; many(1, 401); assert.ok(p.q < .75 && p.q > .5); many(1, 5000); assert.ok(p.q < .4); const low = p.q; many(5, 100); assert.strictEqual(p.q, low); many(2, 100); assert.ok(p.q < low, "six slow ones"); many(4000, 10); assert.strictEqual(p.q, 1);
+  let turns = 0, was = p.q, down = true; many(6000, (q) => { if (q !== was) { const d = q < was; if (d !== down) turns++; down = d; was = q; } return 90 * q * q; }); assert.ok(90 * p.q * p.q <= 45 && turns <= 2, `${turns} turns`);
+}
 /* a whole visit, only with keys */
 {
   const { X, document, byId, key, up, type, store } = page(), at = () => document.activeElement, wait = (s = 6) => X.pass(s); wait(14); key("Enter"); wait(14); type("read ship"); assert.match(byId.log.textContent, /something that pushes/); type("friend Anna"); type("things"); assert.strictEqual(X.M.scene, "things"); assert.strictEqual(at(), byId.pick);
@@ -89,7 +105,7 @@ for (const calm of [false, true]) {
   type("room"); wait(); assert.strictEqual(X.M.scene, "room"); assert.strictEqual(at(), byId.open); key("ArrowRight"); wait(3); key("ArrowRight"); wait(3); assert.strictEqual(byId.open.textContent, "Cupboard"); key("Enter"); wait(3); assert.strictEqual(X.M.scene, "cupboard"); key("Enter"); wait(.5); up("Enter"); wait(2); assert.strictEqual(X.H.lid, 0, "too short"); key("Enter"); wait(5); up("Enter"); assert.strictEqual(X.H.lid, 1); key("Enter"); wait(6); assert.ok(X.s.spark); assert.strictEqual(X.M.scene, "room");
   key("F1"); wait(5); type("check"); assert.ok(X.s.passed); type("ship"); wait(5); assert.strictEqual(X.M.scene, "ship"); key("ArrowUp"); wait(1); assert.strictEqual(X.M.scene, "ship", "the lever is dead without the switches"); for (const k of "123") key(k); assert.ok(X.H.live); key("ArrowUp"); wait(4); assert.strictEqual(X.M.scene, "fly");
   const held = new Set(); for (let i = 0; i < 60 * 80 && !X.flight.there; i++) { const { x, y } = X.flight, want = [x > .1 ? "ArrowRight" : x < -.1 ? "ArrowLeft" : "", y > .1 ? "ArrowUp" : y < -.1 ? "ArrowDown" : ""]; for (const k of [...held]) if (!want.includes(k)) { up(k); held.delete(k); } for (const k of want) if (k && !held.has(k)) { key(k); held.add(k); } X.step(1 / 60); }
-  assert.ok(X.s.done, "Fig is on board"); wait(14); assert.strictEqual(X.M.scene, "console"); assert.match(byId.log.textContent, /pilot: Anna/); assert.strictEqual(byId.list.childNodes.filter((l) => l.className === "done").length, 4); assert.ok(JSON.parse(store.get("niu-house")).done);
+  assert.ok(X.s.done, "Fig is on board"); wait(14); assert.strictEqual(X.M.scene, "console"); assert.match(byId.log.textContent, /pilot: Anna/); assert.strictEqual(byId.list.childNodes.filter((l) => l.className === "done").length, 4); assert.ok(JSON.parse(store.get("nest-house")).done);
   type("settings"); assert.strictEqual(X.M.scene, "settings"); key("ArrowLeft"); key("Enter"); assert.strictEqual(X.s.set.control, "kite"); key("ArrowRight"); key("ArrowRight"); assert.strictEqual(X.s.set.sound, "off", "sound is off until somebody asks"); key("Enter"); assert.strictEqual(byId.sound.getAttribute("aria-pressed"), "true"); byId.sound.click(); assert.strictEqual(X.s.set.sound, "off"); key("ArrowDown"); key("Enter"); wait(4); assert.strictEqual(X.M.scene, "console");
   type("off"); wait(5); assert.strictEqual(X.M.scene, "off"); key("x"); wait(9); assert.strictEqual(X.M.scene, "console"); key("Escape"); wait(3); assert.strictEqual(X.M.scene, "room"); for (const k of ["F4", "F3", "F2", "F1"]) { key(k); wait(5); } assert.strictEqual(X.M.scene, "console");
   // every corner of the house in any order, and every key in it, without a crash
@@ -100,4 +116,4 @@ for (const calm of [false, true]) {
   const files = fs.readdirSync(__dirname).filter((f) => /\.(html|css|js)$/.test(f) && !["test.js", "capture.js"].includes(f)), code = files.map(read).join("\n").replaceAll("docs/heart-of-darkness-os.html", ""); const sheet = fs.existsSync(path.join(__dirname, "../sheets/heart-of-darkness-os.html"));
   for (const word of ["heart of darkness", "\\bandy\\b", "whisky", "amigo", "darkland", "prototype", "buddy", "v1wa", "defcon", "amazing studio", "infogrames", "interplay", "canyon", "vicious", "servant", "master of", "chahi", "broughton"]) assert.ok(!new RegExp(word, "i").test(code), `${word} is in the files`); assert.ok(!/https?:\/\/|url\(|@import|refs\//.test(code), "nothing from outside"); assert.ok(sheet === false || !/<img|refs\/|compare\//.test(read("../sheets/heart-of-darkness-os.html")), "the sheet shows no frame");
 }
-console.log("ok: things, machine, files, flight, letters, a whole visit with the keyboard, and the homage rules");
+console.log("ok: things, machine, files, flight, letters, lines typed ahead, the scale of the picture, a whole visit with the keyboard, and the homage rules");

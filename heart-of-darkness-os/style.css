@@ -1,4 +1,4 @@
-/* NIU: the page around the picture. The picture itself is drawn by room.js and screen.js. */
+/* NEST: the page around the picture. The picture itself is drawn by room.js and screen.js. */
 :root {
   --night: #0b0c08; --board: #1a1810; --edge: #4a4430; --paper: #e8e0c4; --ink: #2b2618;
   --glass: #003808; --light: #00f800; --chosen: #40e868; --label: #f8f860; --pill: #081070;

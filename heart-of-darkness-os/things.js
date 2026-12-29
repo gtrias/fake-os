@@ -1,7 +1,7 @@
 "use strict";
 /* What there is in the tree house: twelve things as solids, about 200 units high, and how the monitor draws them. */
 (function (root) {
-  const G = typeof module !== "undefined" ? require("./geo.js") : root.NIU_GEO;
+  const G = typeof module !== "undefined" ? require("./geo.js") : root.NEST_GEO;
   const { place, move, turn, scale, box, lathe, cyl, ball, torus, tube, plate } = G;
   const X = (d) => turn("x", d), Yt = (d) => turn("y", d), Z = (d) => turn("z", d);
   const arc = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
@@ -77,5 +77,5 @@
     }
   }
   const api = { IDS: Object.keys(MAKE), solid, wires };
-  if (typeof module !== "undefined") module.exports = api; else root.NIU_THINGS = api;
+  if (typeof module !== "undefined") module.exports = api; else root.NEST_THINGS = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
