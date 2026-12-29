@@ -347,6 +347,10 @@ Each system has a documentation post with the following structure:
 
 - [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
 
+### Silo (2023–)
+
+- [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
+
 ## Methodology
 
 All tributes follow the same methodology:
