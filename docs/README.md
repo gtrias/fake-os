@@ -446,6 +446,10 @@ Each system has a documentation post with the following structure:
 
 - [WALLFLOWER](night-trap-scat.md): Homage to the surveillance console, with its own name, house, guests, rules, and texts: a birthday party in eight rooms, always two moments at once, an album to fill, and a cake that keeps moving.
 
+### Fatal Frame (2001–)
+
+- [LATENT](fatal-frame-camera-obscura.md): Homage to the viewfinder of the old camera of the games, with its own name, ornament, signs, house, people and texts: a ring that fills while the light stays in it, eight photographs for somebody who has forgotten them, and a second camera in the window seat.
+
 ## Methodology
 
 All tributes follow the same methodology:
