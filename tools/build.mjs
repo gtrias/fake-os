@@ -35,6 +35,8 @@ function loadSystems(entries) {
     for (const file of [`${s.slug}/index.html`, `sheets/${s.sheet}.html`, `thumbs/${s.slug}.webp`, `thumbs/${s.slug}-full.webp`]) {
       if (!existsSync(join(ROOT, file))) bad(`missing ${file}`);
     }
+    const tribute = join(ROOT, s.slug, "index.html");
+    if (existsSync(tribute) && !/<title>[^<]+ · fiction-os<\/title>/.test(readFileSync(tribute, "utf8"))) bad(`the title of ${s.slug}/index.html must end with “ · fiction-os”`);
     systems.push(s);
   });
   // The order of the collection: by year, then by name. The order of the lines does not matter.
