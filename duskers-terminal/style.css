@@ -1,10 +1,10 @@
-/* GARFI: layout, type and colours.
+/* GRAPNEL: layout, type and colours.
    One --u is one pixel of the reference frame, which is 1600 px wide. Positions
    and colours of the wreck screen are measured on the lossless frame; those of
    the stars and the drones, on the official stills. */
-@font-face { font-family: "Garfi Mono"; src: url("mono.woff") format("woff"); font-display: block; }
-@font-face { font-family: "Garfi Wide"; src: url("wide.woff") format("woff"); font-display: block; }
-@font-face { font-family: "Garfi Block"; src: url("block.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Grapnel Mono"; src: url("mono.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Grapnel Wide"; src: url("wide.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Grapnel Block"; src: url("block.woff") format("woff"); font-display: block; }
 
 :root {
   --u: calc(min(100vw / 1600, (100dvh - 45px) / 900));
@@ -17,14 +17,14 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: #000; }
-body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--reply); font: 400 var(--small)/1.2 "Garfi Mono", ui-monospace, monospace; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--reply); font: 400 var(--small)/1.2 "Grapnel Mono", ui-monospace, monospace; -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 p, dl, dd { margin: 0; }
 b, i, mark { font-weight: 400; font-style: normal; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.wide { font-family: "Garfi Wide", sans-serif; }
+.wide { font-family: "Grapnel Wide", sans-serif; }
 
 /* faint lines, 9.8 px apart in the frame, from 2 to 7 of 255 */
 #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: repeating-linear-gradient(#070807 0 calc(6.2 * var(--u)), #020202 calc(7.4 * var(--u)) calc(9.2 * var(--u)), #070807 calc(9.8 * var(--u))); }
@@ -36,7 +36,7 @@ b, i, mark { font-weight: 400; font-style: normal; }
 #eye { background: #000; touch-action: none; cursor: crosshair; }
 #plan { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 #plan.dragged { cursor: grabbing; }
-#plan text { font-family: "Garfi Mono", monospace; text-anchor: middle; pointer-events: none; }
+#plan text { font-family: "Grapnel Mono", monospace; text-anchor: middle; pointer-events: none; }
 #plan [role="button"] { cursor: pointer; outline: none; }
 #plan .hit { fill: transparent; stroke: none; }
 #plan .halo { fill: none; stroke: none; }
@@ -76,9 +76,9 @@ b, i, mark { font-weight: 400; font-style: normal; }
 #quote { position: absolute; left: 0; width: calc(1060 * var(--u)); text-align: center; bottom: calc(6 * var(--u)); color: #9aa0a4; pointer-events: none; font-size: var(--small); }
 [data-eye="yes"] #quote, [data-eye="yes"] #zoom { display: none; }
 
-/* ---- aboard GARFI, cards ---- */
+/* ---- aboard GRAPNEL, cards ---- */
 #hold { position: absolute; left: calc(850 * var(--u)); top: calc(8 * var(--u)); width: calc(308 * var(--u)); height: calc(82 * var(--u)); background: #000; border: calc(2 * var(--u)) solid #5f5f5f; color: #ddd; }
-#hold h2 { margin: 0; height: calc(18 * var(--u)); border-bottom: 1px solid #5f5f5f; text-align: center; font: 400 max(9px, calc(11.5 * var(--u)))/1.5 "Garfi Wide", sans-serif; }
+#hold h2 { margin: 0; height: calc(18 * var(--u)); border-bottom: 1px solid #5f5f5f; text-align: center; font: 400 max(9px, calc(11.5 * var(--u)))/1.5 "Grapnel Wide", sans-serif; }
 #hold div { display: grid; grid-template-columns: 22fr 114fr 22fr 114fr; gap: calc(3 * var(--u)); padding: calc(9 * var(--u)) calc(4 * var(--u)); }
 #hold span { border: 1px solid #7f7f7f; height: calc(24 * var(--u)); display: flex; align-items: center; padding-left: calc(4 * var(--u)); font-size: max(10px, calc(13 * var(--u))); white-space: nowrap; }
 [data-eye="yes"] #hold { display: none; }
@@ -87,9 +87,9 @@ b, i, mark { font-weight: 400; font-style: normal; }
 .card:nth-child(3) { left: calc(1177.5 * var(--u)); top: calc(218 * var(--u)); } .card:nth-child(4) { left: calc(1393.5 * var(--u)); top: calc(218 * var(--u)); }
 .card.active { border-left-color: #a4c5d5; }
 .card .who { position: relative; display: block; width: 100%; height: calc(61.5 * var(--u)); }
-.card .no { position: absolute; left: 0; top: 0; width: calc(60 * var(--u)); height: calc(47.5 * var(--u)); border: max(1px, calc(1.4 * var(--u))) solid #a4c5d5; color: var(--cyan); display: grid; place-content: center; font: 400 calc(25 * var(--u))/1 "Garfi Block", monospace; padding-top: calc(5 * var(--u)); letter-spacing: -.02em; }
+.card .no { position: absolute; left: 0; top: 0; width: calc(60 * var(--u)); height: calc(47.5 * var(--u)); border: max(1px, calc(1.4 * var(--u))) solid #a4c5d5; color: var(--cyan); display: grid; place-content: center; font: 400 calc(25 * var(--u))/1 "Grapnel Block", monospace; padding-top: calc(5 * var(--u)); letter-spacing: -.02em; }
 .card .name { position: absolute; left: calc(65 * var(--u)); top: calc(20 * var(--u)); font-size: max(12px, calc(16.4 * var(--u))); line-height: 1; }
-.card .hp { position: absolute; left: calc(64 * var(--u)); top: calc(43 * var(--u)); font: 400 max(9.5px, calc(12 * var(--u)))/1 "Garfi Wide", sans-serif; color: #c8c8c8; }
+.card .hp { position: absolute; left: calc(64 * var(--u)); top: calc(43 * var(--u)); font: 400 max(9.5px, calc(12 * var(--u)))/1 "Grapnel Wide", sans-serif; color: #c8c8c8; }
 .card.active .name { color: var(--green); } .card.hurt .hp { color: var(--yellow); } .card.dead :is(.name, .hp) { color: var(--orange); } .card.dead .no { color: #777; }
 .card .up { display: grid; grid-template-columns: calc(35.4 * var(--u)) 1fr; gap: 1px; width: calc(183 * var(--u)); height: calc(27.7 * var(--u)); margin-top: calc(5 * var(--u)); line-height: 1; }
 .card .up span { border: max(1px, calc(1.2 * var(--u))) solid var(--slot); display: flex; align-items: center; padding-left: calc(5 * var(--u)); white-space: nowrap; font-size: max(10.5px, calc(13 * var(--u))); }
@@ -109,8 +109,8 @@ b, i, mark { font-weight: 400; font-style: normal; }
 #console { position: absolute; left: calc(1072.4 * var(--u)); top: calc(604.3 * var(--u)); width: calc(514.6 * var(--u)); height: calc(284.6 * var(--u)); background: #000; border: max(1px, calc(1.5 * var(--u))) solid var(--edge); z-index: 3; }
 #console .head { position: absolute; left: calc(2.4 * var(--u)); right: calc(3 * var(--u)); top: 0; height: calc(12 * var(--u)); display: flex; align-items: center; }
 #console .head i { flex: 1; height: calc(4 * var(--u)); border: solid var(--bar); border-width: max(1px, calc(1.2 * var(--u))) 0; }
-#console .head b { font: 400 calc(9.5 * var(--u))/1 "Garfi Wide", sans-serif; letter-spacing: calc(2.4 * var(--u)); text-transform: uppercase; color: #b8ccd8; padding: 0 0 0 calc(2 * var(--u)); }
-#max { position: relative; margin-left: calc(3 * var(--u)); width: calc(41 * var(--u)); height: calc(9.5 * var(--u)); background: var(--max); color: #bfe4f4; text-align: center; font: 400 calc(8 * var(--u))/1 "Garfi Wide", sans-serif; text-transform: uppercase; }
+#console .head b { font: 400 calc(9.5 * var(--u))/1 "Grapnel Wide", sans-serif; letter-spacing: calc(2.4 * var(--u)); text-transform: uppercase; color: #b8ccd8; padding: 0 0 0 calc(2 * var(--u)); }
+#max { position: relative; margin-left: calc(3 * var(--u)); width: calc(41 * var(--u)); height: calc(9.5 * var(--u)); background: var(--max); color: #bfe4f4; text-align: center; font: 400 calc(8 * var(--u))/1 "Grapnel Wide", sans-serif; text-transform: uppercase; }
 #max::after { content: ""; position: absolute; inset: -9px -2px -6px -10px; }
 #log { position: absolute; left: calc(1 * var(--u)); top: calc(13 * var(--u)); right: calc(12.5 * var(--u)); bottom: calc(15.5 * var(--u)); overflow: auto; scrollbar-width: none; border: 1px solid #595959; font-size: var(--type); line-height: 1; cursor: text; overscroll-behavior: contain; }
 #log::-webkit-scrollbar { display: none; }
@@ -133,19 +133,19 @@ b, i, mark { font-weight: 400; font-style: normal; }
 /* ---- stars and drones: a sheet of 1600 × 900 ---- */
 .sheet { position: absolute; left: 50%; top: 50%; width: calc(1600 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); }
 .at { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
-#stars { background: #000; color: #70d0f0; font-family: "Garfi Wide", sans-serif; letter-spacing: .05em; }
+#stars { background: #000; color: #70d0f0; font-family: "Grapnel Wide", sans-serif; letter-spacing: .05em; }
 .pane { border: max(1px, calc(2 * var(--u))) solid #c4eef4; background: rgba(0, 0, 0, .5); }
-.key-b { border: max(1px, calc(2 * var(--u))) solid #48b8d8; color: #70d8f0; text-align: center; background: #000; font: 400 max(10px, calc(15.5 * var(--u)))/1 "Garfi Wide", sans-serif; white-space: nowrap; }
+.key-b { border: max(1px, calc(2 * var(--u))) solid #48b8d8; color: #70d8f0; text-align: center; background: #000; font: 400 max(10px, calc(15.5 * var(--u)))/1 "Grapnel Wide", sans-serif; white-space: nowrap; }
 .key-b:not(:disabled):hover, .key-b.on { background: #0068d0; color: #d8f8ff; border-color: #70d8f0; } .key-b:disabled { border-color: #45606a; color: #6b8088; }
 #sky { width: 100%; height: 100%; display: block; }
-#chart { position: absolute; inset: 0; width: 100%; height: 100%; } #chart text { font-family: "Garfi Mono", monospace; paint-order: stroke; stroke: #000; stroke-width: 4px; } #chart .name { font-family: "Garfi Wide", sans-serif; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; } #chart text { font-family: "Grapnel Mono", monospace; paint-order: stroke; stroke: #000; stroke-width: 4px; } #chart .name { font-family: "Grapnel Wide", sans-serif; }
 #chart [role="button"] { cursor: pointer; outline: none; } #chart [role="button"]:focus-visible .halo { stroke: #fff; stroke-width: 2; }
 #stars .dim { color: #55869c; font-size: max(9.5px, calc(13.5 * var(--u))); } #stars .title { font-size: max(10px, calc(14.5 * var(--u))); color: #a8c4cc; text-align: center; }
 #stars dl { font-size: max(10.5px, calc(14 * var(--u))); line-height: 1.12; } #stars dt { color: #60b8d8; } #stars dd { color: #c0e0e8; padding-left: calc(46 * var(--u)); margin-bottom: calc(5 * var(--u)); }
-#stars .count { display: flex; align-items: center; justify-content: space-between; padding: 0 calc(10 * var(--u)); font: 400 max(11px, calc(16.5 * var(--u)))/1 "Garfi Mono", monospace; color: #70d8f0; }
-.mini { display: grid; place-content: center; border: max(1px, calc(1.6 * var(--u))) solid #8aa; font: 400 calc(18 * var(--u))/1 "Garfi Block", monospace; color: #08f8f8; } .mini.gone { color: #667; }
+#stars .count { display: flex; align-items: center; justify-content: space-between; padding: 0 calc(10 * var(--u)); font: 400 max(11px, calc(16.5 * var(--u)))/1 "Grapnel Mono", monospace; color: #70d8f0; }
+.mini { display: grid; place-content: center; border: max(1px, calc(1.6 * var(--u))) solid #8aa; font: 400 calc(18 * var(--u))/1 "Grapnel Block", monospace; color: #08f8f8; } .mini.gone { color: #667; }
 
-#crew { background: #000; color: #ddd; font-family: "Garfi Wide", sans-serif; }
+#crew { background: #000; color: #ddd; font-family: "Grapnel Wide", sans-serif; }
 #crew .out { border: max(1px, calc(2.5 * var(--u))) solid #8c8c8c; box-shadow: inset 0 0 0 calc(2 * var(--u)) #000, inset 0 0 0 calc(3.5 * var(--u)) #4c4c4c; }
 #crew .rules { border: solid #2c5883; border-width: max(1px, calc(2 * var(--u))) 0; }
 #crew .tag { border: max(1px, calc(1.8 * var(--u))) solid #ddd; background: #000; display: grid; place-content: center; font-size: max(10px, calc(18 * var(--u))); white-space: nowrap; }
@@ -154,12 +154,12 @@ b, i, mark { font-weight: 400; font-style: normal; }
 #crew .stripes { border: max(1px, calc(1.6 * var(--u))) solid #183078; background: repeating-linear-gradient(135deg, transparent 0 calc(18 * var(--u)), #14266a calc(18.5 * var(--u)) calc(20 * var(--u))); }
 #crew .stripes.grey { border: max(1px, calc(2 * var(--u))) solid #999; background: repeating-linear-gradient(135deg, transparent 0 calc(22 * var(--u)), #555 calc(22.5 * var(--u)) calc(24 * var(--u))); }
 .dcard { background: #000; border: max(1px, calc(1.6 * var(--u))) solid #183078; color: #888; } .dcard.on { border-color: #28b8c0; } .dcard.on .n { color: #08f8f8; } .dcard.on .name { color: var(--green); }
-.dcard .n, .big-n { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(55 * var(--u)); height: calc(49 * var(--u)); border: max(1px, calc(1.8 * var(--u))) solid #ddd; display: grid; place-content: center; padding-top: calc(6 * var(--u)); font: 400 calc(27 * var(--u))/1 "Garfi Block", monospace; letter-spacing: -.03em; background: #000; }
+.dcard .n, .big-n { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(55 * var(--u)); height: calc(49 * var(--u)); border: max(1px, calc(1.8 * var(--u))) solid #ddd; display: grid; place-content: center; padding-top: calc(6 * var(--u)); font: 400 calc(27 * var(--u))/1 "Grapnel Block", monospace; letter-spacing: -.03em; background: #000; }
 .dcard .name { position: absolute; left: calc(64 * var(--u)); top: calc(18 * var(--u)); font-size: max(9.5px, calc(16 * var(--u))); } .dcard .hp { position: absolute; left: calc(64 * var(--u)); top: calc(39 * var(--u)); font-size: max(9.5px, calc(15 * var(--u))); color: #ddd; }
 .dcard svg { position: absolute; left: calc(38 * var(--u)); top: calc(66 * var(--u)); width: calc(92 * var(--u)); height: calc(92 * var(--u)); }
 .dcard .s { position: absolute; left: calc(13 * var(--u)); width: calc(140 * var(--u)); height: calc(24 * var(--u)); border: max(1px, calc(1.4 * var(--u))) solid #888; display: flex; align-items: center; padding-left: calc(24 * var(--u)); color: #ddd; font-size: max(9px, calc(13 * var(--u))); }
 #crew svg { fill: none; stroke: #ddd; stroke-width: .022; overflow: visible; }
-#crew .mono { font-family: "Garfi Mono", monospace; font-size: max(11.5px, calc(17.5 * var(--u))); }
+#crew .mono { font-family: "Grapnel Mono", monospace; font-size: max(11.5px, calc(17.5 * var(--u))); }
 #crew .slotrow { display: flex; align-items: center; padding: 0 calc(9 * var(--u)); white-space: nowrap; color: #888; } #crew .slotrow.on { color: #fff; }
 #crew .slotrow.on::before, #crew .slotrow.on::after { content: ""; position: absolute; top: 0; bottom: 0; width: calc(12 * var(--u)); border: solid #fff; border-width: max(1.5px, calc(2.6 * var(--u))); } #crew .slotrow.on::before { left: 0; border-right: 0; } #crew .slotrow.on::after { right: 0; border-left: 0; }
 #crew .item { white-space: nowrap; color: #888; display: flex; align-items: center; } #crew .item:not(:disabled) { color: #ddd; } #crew .item:not(:disabled):hover, #crew .slotrow:hover { color: var(--cyan); }

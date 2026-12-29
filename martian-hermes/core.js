@@ -1,5 +1,5 @@
 "use strict";
-/* ROVELL: what happens, without a page. Time moves only through step().
+/* YOLK: what happens, without a page. Time moves only through step().
    A camera on the ground turns to 16 signs, 0 to F. Two signs are one letter. */
 (function (root) {
   const SIGNS = 16, BOARD = 16, PLACES = 17;         /* the 17th place is the board where she writes */

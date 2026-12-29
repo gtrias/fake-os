@@ -1,10 +1,10 @@
-# ARNA — homage to the ship's terminal of Event[0] (2016)
+# MOTH — homage to the ship's terminal of Event[0] (2016)
 
 ## Intent
 
 Rebuild the terminal of Event[0] as one sees it when sitting down at it, and give the visitor somebody to talk to. The dossier is `memory/research/kaizen-terminal.md`; the frames are in `refs/kaizen-terminal/`.
 
-The dossier asks for a homage. Layout, colours, pace and blinks are measured. The name, the ship, its people, the story, every text, the brand of the case, the figure on the screen and the broken pictures are the tribute's. *Arna* is Catalan for moth.
+The dossier asks for a homage. Layout, colours, pace and blinks are measured. The name, the ship, its people, the story, every text, the brand of the case, the figure on the screen and the broken pictures are the tribute's. MOTH is the little moth drawn in the corner of the screen: the one that goes to every lamp.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -26,7 +26,7 @@ The dossier asks for a homage. Layout, colours, pace and blinks are measured. Th
 ## The visit
 
 1. Press the blue button.
-2. ARNA wants a name, or an honest refusal, before she talks about doors.
+2. MOTH wants a name, or an honest refusal, before she talks about doors.
 3. She will not open the lamp room. Ask why.
 4. Answer her reason.
 5. The lock wants four figures, new in each visit. She knows both halves without knowing the whole.

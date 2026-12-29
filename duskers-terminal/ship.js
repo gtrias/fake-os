@@ -1,5 +1,5 @@
 "use strict";
-/* GARFI, the wreck: rooms, doors, drones, what lives there, and the orders.
+/* GRAPNEL, the wreck: rooms, doors, drones, what lives there, and the orders.
    No screen here: app.js draws it, test.js plays it.
 
    Lengths are in units of half a door. In the reference frame a door is 43 px

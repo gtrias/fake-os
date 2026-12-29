@@ -1,10 +1,10 @@
 "use strict";
-/* ARNA: the talk, the lock, the letters, and a whole visit through the page with a small DOM stub.
+/* MOTH: the talk, the lock, the letters, and a whole visit through the page with a small DOM stub.
    Run: node kaizen-terminal/test.js      Real keys and touches in Chrome: node kaizen-terminal/capture.js <dir> visits */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
 const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 for (const f of ["talk.js", "works.js", "case.js", "broken.js"]) vm.runInThisContext(read(f), { filename: f });
-const { createMind, SAY } = ARNA_TALK, { createLock, createGrid, LIMIT } = ARNA_WORKS;
+const { createMind, SAY } = MOTH_TALK, { createLock, createGrid, LIMIT } = MOTH_WORKS;
 const seeded = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
 let count = 0; const test = (name, fn) => { fn(); count++; console.log("ok   " + name); };
 const mind = (...lines) => { const m = createMind({ year: "71", cabin: "26", clock: () => "04:12" }); lines.forEach((l) => m.say(l)); return m; };
@@ -31,7 +31,7 @@ test("the door opens only for a known, polite person who asked why and promised"
 test("her mood changes the answers, and an apology repairs it", () => {
   const m = mind("I am Ada"), kind = m.say("how are you").lines[0]; m.say("you stupid machine"); assert.equal(m.mood(), "cross");
   const cold = m.say("how are you").lines[0]; assert.notEqual(cold, kind); assert.equal(cold, SAY.how.cross);
-  const n = mind("I am Ada", "why is the door shut", "I promise", "you idiot"); assert.equal(n.say("open the door").act, null, "a cross ARNA opens nothing"); n.say("sorry"); assert.notEqual(n.mood(), "cross"); assert.equal(n.say("open the door").act, "lock");
+  const n = mind("I am Ada", "why is the door shut", "I promise", "you idiot"); assert.equal(n.say("open the door").act, null, "a cross MOTH opens nothing"); n.say("sorry"); assert.notEqual(n.mood(), "cross"); assert.equal(n.say("open the door").act, "lock");
   assert.equal(topic("you are not stupid", "I am Ada"), "kind"); const liar = mind("I am Ada"); const before = liar.s.trust; liar.say("I am the captain"); assert.ok(liar.s.trust < before);
 });
 test("she says so when she does not understand, and names the word", () => {
@@ -75,7 +75,7 @@ const page = (reduce = false) => {
   const ids = {}, doc = new El("document"); doc.getElementById = (id) => (ids[id] ??= new El(id === "line" ? "input" : "div")); doc.createElement = (t) => new El(t);
   Object.assign(globalThis, { document: doc, window: globalThis, matchMedia: (q) => ({ matches: reduce && q.includes("reduced-motion") }), ResizeObserver: class { observe() {} }, requestAnimationFrame: () => 0, getSelection: () => "" });
   for (let i = 0; i < 4; i++) doc.getElementById("digits").append(new El("b"));
-  vm.runInThisContext(read("app.js"), { filename: "app.js" }); const A = globalThis.ARNA; A.start({ year: "71", cabin: "26", random: seeded(5) });
+  vm.runInThisContext(read("app.js"), { filename: "app.js" }); const A = globalThis.MOTH; A.start({ year: "71", cabin: "26", random: seeded(5) });
   const run = (s) => { for (let i = 0; i < s * 50; i++) A.step(.02); }, quiet = () => { for (let i = 0; i < 4000 && A.s.busy; i++) A.step(.02); assert.ok(!A.s.busy, "it settles"); };
   const key = (k, target) => doc.fire("keydown", { key: k, target }), chip = (t) => { const b = ids.chips.children.find((c) => c.textContent === t); assert.ok(b, `button “${t}” in: ${ids.chips.children.map((c) => c.textContent).join(" | ")}`); b.fire("click"); };
   return { A, ids, run, quiet, key, chip, log: () => ids.log.textContent };
@@ -95,7 +95,7 @@ test("page: a whole visit, with a wrong code, a lost grid and a kept promise", (
   p.run(70); assert.match(p.log(), /slower/); p.quiet(); assert.equal(p.A.s.view, "grid"); const g = p.A.s.grid; assert.ok(g.seconds > 60);
   for (const w of ["goodnight", "alone", "sleep"]) for (const c of w) p.key(c); for (const t of ["dark", "stay"]) p.ids.letters.fire("click", { target: p.ids.letters.children[g.words.find((w) => w.text === t).at[0]] }); assert.equal(g.left(), 0);
   p.run(4); p.quiet(); assert.equal(p.ids.stage.dataset.door, "open"); assert.match(p.log(), /still here to say it/); p.chip("Light the lamp."); p.quiet(); p.run(1); assert.equal(p.A.s.asleep, true); assert.equal(p.ids.stage.dataset.room, "lit"); assert.equal(p.A.s.power, "off");
-  p.chip("Press the blue button"); p.run(.3); p.quiet(); assert.match(p.log(), /You pressed it\. Ada/); assert.equal(p.A.s.mind.mood(), "after"); say("is the tug coming?"); assert.match(p.log(), /Agulla has turned/); p.chip("Start over"); assert.equal(p.A.s.power, "off"); assert.equal(p.log(), "");
+  p.chip("Press the blue button"); p.run(.3); p.quiet(); assert.match(p.log(), /You pressed it\. Ada/); assert.equal(p.A.s.mind.mood(), "after"); say("is the tug coming?"); assert.match(p.log(), /Needle has turned/); p.chip("Start over"); assert.equal(p.A.s.power, "off"); assert.equal(p.log(), "");
 });
 test("page: reduced motion gives whole answers; the blue button off and on keeps the talk", () => {
   const p = page(true); p.key("Enter"); p.run(.04); p.quiet(); p.A.send("hello"); p.A.step(.02); assert.ok(!p.A.s.busy); assert.match(p.log(), /Good evening/); const before = p.log(); p.ids.blue.fire("click"); p.run(1); p.quiet(); assert.ok(p.log().startsWith(before)); assert.match(p.log(), /practise/); assert.equal(p.A.s.power, "on");
