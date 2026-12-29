@@ -287,6 +287,10 @@ Each system has a documentation post with the following structure:
 
 - [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
 
+### Black Mirror: Nosedive (2016)
+
+- [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
+
 ## Methodology
 
 All tributes follow the same methodology:
