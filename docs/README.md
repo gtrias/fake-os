@@ -379,6 +379,10 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### 2036 Origin Unknown (2018)
+
+- [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
+
 ## Methodology
 
 All tributes follow the same methodology:
