@@ -18,7 +18,7 @@ const HTML = read("index.html"), CODE = ["clips.js", "scenes.js", "app.js"];
 const attrs = (name) => [...HTML.matchAll(new RegExp(`${name}="(\\w+)"`, "g"))].map((m) => m[1]);
 
 function open({ reduced = false, stored = null } = {}) {
-  const ids = new Map(), listeners = {}, store = new Map(stored ? [["escolta", stored]] : []);
+  const ids = new Map(), listeners = {}, store = new Map(stored ? [["listen", stored]] : []);
   let now = 0, frames = [], timers = [], audio = 0, drawn = 0;
   const list = () => { const set = new Set(); return { toggle: (k, on) => (on ? set.add(k) : set.delete(k)), contains: (k) => set.has(k) }; };
   const pen = new Proxy({}, { get: (t, k) => (k in t ? t[k] : k === "getImageData" ? (_x, _y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : k.startsWith?.("create") ? () => ({ addColorStop() {} }) : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
@@ -57,7 +57,7 @@ function open({ reduced = false, stored = null } = {}) {
   for (const f of CODE) vm.runInContext(read(f), context, { filename: f });
   const pass = (ms) => { for (const end = now + ms; now < end;) { now = Math.min(end, now + 20); const due = frames; frames = []; for (const f of due) f(now); const ready = timers.filter(([t]) => t <= now); timers = timers.filter(([t]) => t > now); for (const [, f] of ready) f(); } };
   const p = {
-    E: window.ESCOLTA, T: window.TAPES, $, document, pass, store, audio: () => audio, drawn: () => drawn, get S() { return window.ESCOLTA.S; },
+    E: window.LISTEN, T: window.TAPES, $, document, pass, store, audio: () => audio, drawn: () => drawn, get S() { return window.LISTEN.S; },
     key: (key) => { const e = { key, target: document.activeElement, preventDefault() { this.prevented = true; } }; listeners.keydown(e); return e; },
     press: (attr, v) => buttons[attr].find((b) => b.getAttribute(attr) === v).fire("click"),
     look: (q) => { $("query").value = q; $("search").fire("submit"); pass(900); return p.shown(); },
@@ -147,7 +147,7 @@ const same = (a, b, why) => assert.deepStrictEqual([...a], [...b], why);
   proofs[0].childNodes[0].fire("click"); assert.match($("t-clip").textContent, /cut 30/, "each answer leads to its clip");
   keep.fire("click"); assert.strictEqual($("verdict").textContent, p.T.ENDINGS.keep); assert.ok(send);
   /* the visit is kept; what is stored does not have to be ours */
-  const q = open({ stored: p.store.get("escolta") }); assert.strictEqual(q.S.ending, "keep"); assert.strictEqual(q.$("verdict").textContent, p.T.ENDINGS.keep);
+  const q = open({ stored: p.store.get("listen") }); assert.strictEqual(q.S.ending, "keep"); assert.strictEqual(q.$("verdict").textContent, p.T.ENDINGS.keep);
   q.$("again").fire("click"); assert.strictEqual(q.S.ending, ""); assert.deepStrictEqual([...q.S.seen], []); assert.ok(!q.$("w-text").hidden);
   assert.strictEqual(open({ stored: "not json" }).$("query").value, "BELL");
 }

@@ -1,4 +1,4 @@
-/* CORRIOL — every drawing, as plain descriptions [tag, attributes, …children] that app.js turns into SVG.
+/* FOOTPATH — every drawing, as plain descriptions [tag, attributes, …children] that app.js turns into SVG.
    All of it is the tribute's own: signs, things, people and the one who carries. */
 "use strict";
 

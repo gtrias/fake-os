@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, plus real runs by keyboard and by
-   pointer. States are set through window.REBROT (not game UI).
+   pointer. States are set through window.SPROUT (not game UI).
    Usage: node halo-mjolnir-hud/capture.js <out-dir> [state ...] */
 const { spawn } = require("node:child_process");
 const fs = require("node:fs");
@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
 
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const origin = `http://127.0.0.1:${server.address().port}`, profile = fs.mkdtempSync("/tmp/capture-rebrot-");
+  const origin = `http://127.0.0.1:${server.address().port}`, profile = fs.mkdtempSync("/tmp/capture-sprout-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu", "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
     const debug = await new Promise((resolve, reject) => {
@@ -69,7 +69,7 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: width < 640 });
       await send("Page.navigate", { url: `${origin}/halo-mjolnir-hud/` });
-      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.REBROT", returnByValue: true })).result?.value; i++) await sleep(100);
+      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.SPROUT", returnByValue: true })).result?.value; i++) await sleep(100);
       await sleep(150);
     };
     for (const d of ["Page", "Runtime", "Log", "Network"]) await send(d + ".enable");
@@ -77,7 +77,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [script, width = 1920, whole = false] = [].concat(STATES[name]);
       await open(width, whole ? (width < 640 ? 740 : 900) : 1400, whole ? 2 : 1, !whole);
-      await run(`{ const R = window.REBROT, S = R.S; S.frozen = true; ${script} R.display(); if (S.view === 'field') { R.track(0); if (${name === "contacts"}) { R.wave(56, 1); } else if (${!whole}) R.wave(56, 0); } R.paint(); }`);
+      await run(`{ const R = window.SPROUT, S = R.S; S.frozen = true; ${script} R.display(); if (S.view === 'field') { R.track(0); if (${name === "contacts"}) { R.wave(56, 1); } else if (${!whole}) R.wave(56, 0); } R.paint(); }`);
       await sleep(whole ? 300 : 120);
       const box = await run(`(() => { const e = document.documentElement, r = ${whole ? "{ x: 0, y: 0, width: innerWidth, height: e.scrollHeight }" : "document.getElementById('stage').getBoundingClientRect()"}; return { x: r.x, y: r.y, width: r.width, height: r.height, over: e.scrollWidth - innerWidth }; })()`);
       const { over, ...rect } = box; if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
@@ -91,13 +91,13 @@ async function main() {
       const mouse = (type, x, y) => send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons: type === "mouseReleased" ? 0 : 1, clickCount: 1 });
       const at = (selector) => run(`(() => { const e = document.querySelector('${selector}'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width }; })()`);
       const click = async (selector, ms = 30) => { const p = await at(selector); await mouse("mousePressed", p.x, p.y); await sleep(ms); await mouse("mouseReleased", p.x, p.y); await sleep(60); };
-      const get = (e) => run(`(() => { const S = REBROT.S; return ${e}; })()`), until = async (e, ms) => { for (let t = 0; t < ms; t += 50) { if (await get(e)) return true; await sleep(50); } return false; };
+      const get = (e) => run(`(() => { const S = SPROUT.S; return ${e}; })()`), until = async (e, ms) => { for (let t = 0; t < ms; t += 50) { if (await get(e)) return true; await sleep(50); } return false; };
       const holdUntil = async (k, code, vk, e) => { await keyEvent('keyDown', k, code, vk); const ok = await until(e, 8000); await keyEvent('keyUp', k, code, vk); return ok; };
       const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) problems.push(what); };
       for (const [width, reduce] of [[1440, false], [360, true]]) {
         const tag = `${width} px${reduce ? ", reduced motion" : ""}: `;
         await open(width, width < 640 ? 740 : 900, 1, reduce);
-        await run("REBROT.S.world.strays.forEach((o) => { o.next = 1e9; })");      /* quiet strays, so the count is exact */
+        await run("SPROUT.S.world.strays.forEach((o) => { o.next = 1e9; })");      /* quiet strays, so the count is exact */
         await holdUntil(" ", "Space", 32, "S.suit.tools[0].mag <= 50");
         const left = await get("S.suit.tools[0].mag"); want(left >= 30 && left <= 50, `${tag}Space fires; ${left} of 60 left`);
         want(await run("document.getElementById('left').getAttribute('d').split('M').length - 1") === left, tag + "the drawn rounds agree");
@@ -115,11 +115,11 @@ async function main() {
         await hold("F2", "F2", 113, 30); want(await until("S.wake.stage === 'look'", 40000), tag + "F2 wakes the suit");
         for (const [k, vk, name] of [["ArrowLeft", 37, 1], ["ArrowRight", 39, 2]]) { await keyEvent("keyDown", k, k, vk); want(await until(`S.wake.look === ${name}`, 4000), `${tag}${k} finds lamp ${name}`); await keyEvent("keyUp", k, k, vk); }
         for (let i = 0; i < 3 && (await get("S.wake.stage")) === "look"; i++) {        /* the other two by tapping the lamp */
-          const q = await run(`(() => { const S = REBROT.S, b = document.getElementById('stage').getBoundingClientRect(), f = .62 * Math.max(b.width, b.height * 1.3), [x, y, z] = SCENE.LAMPS[SUIT.LOOKS[S.wake.look]], r = SUIT.relative(S.me, x, z); return { x: b.x + b.width / 2 + f * r.x / r.z, y: b.y + b.height / 2 - f * Math.tan(Math.atan2(y - 1.65, r.z) - S.me.pitch) }; })()`);
+          const q = await run(`(() => { const S = SPROUT.S, b = document.getElementById('stage').getBoundingClientRect(), f = .62 * Math.max(b.width, b.height * 1.3), [x, y, z] = SCENE.LAMPS[SUIT.LOOKS[S.wake.look]], r = SUIT.relative(S.me, x, z); return { x: b.x + b.width / 2 + f * r.x / r.z, y: b.y + b.height / 2 - f * Math.tan(Math.atan2(y - 1.65, r.z) - S.me.pitch) }; })()`);
           await mouse("mousePressed", q.x, q.y); await mouse("mouseReleased", q.x, q.y); await until(`S.wake.look > ${i + 2} || S.wake.stage !== "look"`, 4000);
         }
         want(await get("S.wake.stage === 'walk'"), tag + "tapping the lamps ends the look test");
-        await run("REBROT.S.me.yaw = 0"); { const q = await at("#deck-wake [data-hold=ahead]"); await mouse("mousePressed", q.x, q.y); await until("S.wake.stage !== 'walk'", 9000); await mouse("mouseReleased", q.x, q.y); } want(await until("S.wake.stage === 'ready'", 20000), tag + "walking to the ring fills the shield");
+        await run("SPROUT.S.me.yaw = 0"); { const q = await at("#deck-wake [data-hold=ahead]"); await mouse("mousePressed", q.x, q.y); await until("S.wake.stage !== 'walk'", 9000); await mouse("mouseReleased", q.x, q.y); } want(await until("S.wake.stage === 'ready'", 20000), tag + "walking to the ring fills the shield");
         await click("#next"); want(await until("S.wake.struck && S.wake.shield === 0", 3000), tag + "Continue starts the spark test"); want(await until("S.wake.stage === 'done'", 30000), tag + "the shield returns");
         await click("#next"); want(await get("S.view === 'field' && !S.has.tool && !S.has.tracker"), tag + "outside, only shield and health");
         await run("document.activeElement.blur(); scrollTo(0, 0)"); want(await holdUntil("w", "KeyW", 87, "S.has.tool"), tag + "the crate gives the riveter"); want(await until("S.has.tracker", 15000), tag + "the tracker comes last");

@@ -45,7 +45,7 @@ function open({ width = 1920, height = 1140, reduced = false } = {}) {
   const context = vm.createContext({ window, document, console, Math });
   for (const f of CODE) vm.runInContext(read(f), context, { filename: f });
   $("stage").kids = [$("hits"), $("word")]; for (const k of $("stage").kids) k.parent = $("stage");
-  const B = window.BECAINA;
+  const B = window.CATNAP;
   const p = {
     B, $, window, document, audio: () => audio, get S() { return B.S; },
     buttons: () => $("hits").kids.map((k) => k.textContent),
@@ -109,7 +109,7 @@ for (const size of [{}, { width: 360, height: 740 }]) {
     assert.match(p.look(), ["desmond", "cocoa", "gloves", "sheep"].includes(id) ? lamp : id === "shop" ? /Buy something/ : follow, id);
   }
   B.lookFor("whopper"); assert.match(p.look(), /Open one of the pages found/); B.lookFor("zebra"); assert.match(p.look(), /No page has that word/);
-  B.go("wilf"); p.enter("Your rounds"); assert.match(p.look(), /Round 1 is open/); p.enter("Show the desk"); assert.match(p.look(), /This is your desk/); p.enter("Browser: Becaina Roamer"); assert.match(p.look(), follow);
+  B.go("wilf"); p.enter("Your rounds"); assert.match(p.look(), /Round 1 is open/); p.enter("Show the desk"); assert.match(p.look(), /This is your desk/); p.enter("Browser: Catnap Roamer"); assert.match(p.look(), follow);
   B.go("desmond"); p.key("l"); assert.match(p.look(), /Choose the rule/); p.key("1"); assert.match(p.look(), /Lamp lit for COPYING/); p.key("Escape"); assert.match(p.look(), lamp, "the lamp is out again");
   B.chooseRule(0); p.enter(/A striped marrow/); p.pass(3500); p.enter("TAKE 40 WINKS"); assert.match(p.look(), /40 winks/); p.pass(2700); assert.match(p.look(), /A letter from the LAMP OFFICE/);
   B.go("wilf"); assert.match(p.look(), /A new letter is waiting/); p.enter("A letter from the LAMP OFFICE"); assert.match(p.look(), /press Go to Lantern Square/); B.go("wilf"); assert.match(p.look(), follow);

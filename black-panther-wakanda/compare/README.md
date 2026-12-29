@@ -1,10 +1,10 @@
-# BALMA — comparisons against the reference frames
+# GROTTO — comparisons against the reference frames
 
 References in `../../refs/black-panther-wakanda/`. Addresses and rules in
 [docs/black-panther-wakanda.md](../../docs/black-panther-wakanda.md).
 
 Captures made with `node black-panther-wakanda/capture.js <out-dir>`: headless Chrome, the clock
-stopped through `window.BALMA`, the guide hidden. Top (or left): the reference. Bottom (or right): the tribute.
+stopped through `window.GROTTO`, the guide hidden. Top (or left): the reference. Bottom (or right): the tribute.
 
 | Montage | Reference | Notes |
 |---|---|---|

@@ -1,5 +1,5 @@
 "use strict";
-/* GARBELL — a Severance tribute (2022–).
+/* SIEVE — a Severance tribute (2022–).
    Tags: A- seen in a frame of a clip (refs/severance-mdr/), I inference.
 
    Everything inside the tube is drawn on one canvas, on a plane of
@@ -58,8 +58,8 @@
   const NAMES = '"MDR Names", ui-sans-serif, system-ui, sans-serif';
 
   /* Own file names (the series uses town names too: other towns). */
-  const FILES = ["Arbeca", "Beget", "Canejan", "Durro", "Espot", "Farrera", "Isil",
-    "Mura", "Olot", "Prades", "Rupit", "Siurana", "Tavertet", "Unarre", "Vilada"];
+  const FILES = ["Alston", "Bibury", "Cawood", "Dunster", "Eyam", "Foxton", "Ilkley",
+    "Malham", "Olney", "Penrith", "Rydal", "Settle", "Tintern", "Ulpha", "Wooler"];
   const SHARES = [34, 33, 33];   /* three groups fill a box (I) */
 
   /* ================= state ================= */
@@ -517,7 +517,7 @@
     g.stroke();
     g.fillStyle = C.head;
     g.fillRect(cx - rx + 14, cy - 21 + bend(cx, cy), rx * 2 - 28, 44);
-    text("GARBELL", cx, cy + 16, { size: 47, weight: 800, align: "center", width: 186 });
+    text("SIEVE", cx, cy + 16, { size: 47, weight: 800, align: "center", width: 140 });
     g.restore();
   }
 
@@ -1131,7 +1131,7 @@
     step, draw, setView, openFile, sendGroup, nextGroup, zoom, moveCursor,
     complete, digitAt, cellX, cellY, size, lens, bend, unbend,
   };
-  window.GARBELL = api;
+  window.SIEVE = api;
 
   resetSheet();
   S.seed = 101 + S.file * 17;

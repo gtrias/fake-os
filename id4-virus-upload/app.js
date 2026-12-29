@@ -1,8 +1,8 @@
 "use strict";
-/* MINVA — homage to the laptop countdown of Independence Day (1996).
+/* WANE — homage to the laptop countdown of Independence Day (1996).
    Coordinates are pixels of the squared stills, 1280 x 960 (A-). The film does
    not explain its tools: what each one does here is the tribute's (I).
-   window.MINVA.* are hooks for tests and captures. */
+   window.WANE.* are hooks for tests and captures. */
 (() => {
   const $ = (id) => document.getElementById(id);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -400,7 +400,7 @@
   for (const t of ["pointerup", "pointercancel"]) $("lines").addEventListener(t, () => { held = -1; });
 
   drawDesk(); drawOver(); drawRaw(); LAPTOP.reset(); pick(0, 5); LEVELS.reset(); view(1);
-  window.MINVA = { S, act, PASSES, TOTAL, face, upright,
+  window.WANE = { S, act, PASSES, TOTAL, face, upright,
     /* A still clock and picture, to compare with a still. */
     pose(ms, more = {}) { stop(); Object.assign(S, more); S.clock = "hold"; S.left = ms; show(face(ms)); drawTools(); } };
 })();

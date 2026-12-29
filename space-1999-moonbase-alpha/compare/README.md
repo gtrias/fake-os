@@ -1,4 +1,4 @@
-# OBAGA — comparisons against the reference frames
+# NORTHSLOPE — comparisons against the reference frames
 
 Each picture has the frame at the left, with its perspective corrected, and the tribute at the right, with the
 same crop. `compare.py` has the points of each frame. Every measure of the tribute was read on these

@@ -3,7 +3,7 @@
    are made here from noise and strokes; no photograph is used. */
 (function (root) {
   const W = 3604, H = 340, STEP = W / 17;             /* the whole turn, and one place of the ring */
-  const HAND = '"Rovell Hand", "Comic Sans MS", cursive', LOG = '"Rovell Log", "Courier New", monospace';
+  const HAND = '"Yolk Hand", "Comic Sans MS", cursive', LOG = '"Yolk Log", "Courier New", monospace';
   const HEX = "0123456789ABCDEF";
   const surface = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
   let land = null;

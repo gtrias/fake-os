@@ -1,8 +1,8 @@
-# ESTIMA — tribute to the navigation screens of Starship Troopers (1997)
+# RECKONING — tribute to the navigation screens of Starship Troopers (1997)
 
 ## Intent
 
-ESTIMA (Catalan for "dead reckoning", and for "fondness") rebuilds the navigation screens of *Starship Troopers*: the plot of the planets, the course analysis, the drive, the collision alarm and the landing. It is a homage: the layout, the proportions, the colours and the times come from frames and from the studio's own films. The name, the boat, the ports, the lettering, the planet pictures and the texts are its own, and it carries post instead of soldiers.
+RECKONING (after *dead reckoning*: finding your place from speed, time and heading) rebuilds the navigation screens of *Starship Troopers*: the plot of the planets, the course analysis, the drive, the collision alarm and the landing. It is a homage: the layout, the proportions, the colours and the times come from frames and from the studio's own films. The name, the boat, the ports, the lettering, the planet pictures and the texts are its own, and it carries post instead of soldiers.
 
 ## Goals
 
@@ -25,7 +25,7 @@ ESTIMA (Catalan for "dead reckoning", and for "fondness") rebuilds the navigatio
 | `voyage.js` | what each port asks, the rock, the ground, the end of the voyage; without a page |
 | `paint.js` | everything on canvas: plot, stars, drive, scope, ground, parcels, chart, planet pictures |
 | `app.js` | screens, controls, clock, sound |
-| `fonts.py` | draws the lettering and writes `estima-*.woff`; needs fontTools, only to change the letters |
+| `fonts.py` | draws the lettering and writes `reckoning-*.woff`; needs fontTools, only to change the letters |
 
 - **One unit.** `--u` is one pixel of the studio's 500 × 375 picture of a whole screen, so every place in `style.css` is a measured number.
 - **The camera.** Each frame of the studio's film was fitted with eight ellipses that share one set of radii. Centre, scale, tilt and roll are the table `FILM` in `paint.js`. Any port ends where Jupiter ends in the film.

@@ -1,4 +1,4 @@
-# CORDILL — homage to the messenger of Emily Is Away (2015)
+# TWINE — homage to the messenger of Emily Is Away (2015)
 
 ## Intent
 
@@ -9,7 +9,7 @@ has to write after choosing it. Reference dossier:
 
 The dossier says that names, emblem, icons, people, texts and sounds of the game
 are protected, and that its desktop imitates a well-known photograph. This one is
-called **CORDILL** (*string*, in Catalan): a telephone of two tins. The people,
+called **TWINE** (strong string): a telephone of two tins. The people,
 the story, the pictures, the letters and the village on the desktop are our own.
 Layout, proportions, colours and pauses follow the game.
 
@@ -67,7 +67,7 @@ emily-is-away-im/
 ├── style.css      every length is counted in dots of the game's screen
 ├── story.js       five evenings, answers, cards, ends
 ├── app.js         windows, conversation, writing, colours, sound
-├── cordill.ttf    our lettering
+├── twine.ttf    our lettering
 ├── lettering.py   draws it; only needed to change a letter
 ├── test.js        DOM-stub tests
 ├── capture.js     captures, montages and real runs in headless Chrome
@@ -89,15 +89,15 @@ those of the game; the shapes were drawn anew.
 **An answer** in `story.js` is `[label, message, reply, { near, set, note }]`, and
 any text may be a function of what was chosen before.
 
-**The visit** is kept in the browser's own storage, under the key `cordill`, at the
+**The visit** is kept in the browser's own storage, under the key `twine`, at the
 start of each evening.
 
 **Tests and captures:**
 
 ```bash
 node emily-is-away-im/test.js
-node emily-is-away-im/capture.js /tmp/cordill           # every screen
-node emily-is-away-im/capture.js --play /tmp/cordill    # five evenings with keys, mouse and touch
+node emily-is-away-im/capture.js /tmp/twine           # every screen
+node emily-is-away-im/capture.js --play /tmp/twine    # five evenings with keys, mouse and touch
 node emily-is-away-im/capture.js --compare              # the montages; needs ffmpeg
 ```
 

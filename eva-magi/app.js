@@ -1,12 +1,12 @@
 "use strict";
-/* TRIA — tribute to the MAGI screens of Neon Genesis Evangelion (1995).
+/* TRIAD — tribute to the MAGI screens of Neon Genesis Evangelion (1995).
    Names, kanji and texts are the tribute's own; positions, proportions and
    colours are measured on the frames of refs/eva-magi/ after correcting
    their perspective (docs/eva-magi.md explains how).
    Units: S1 uses the corrected sheet (left panel = 595 x 479 units);
    S2, S3 and S4 use the pixels of the 1440 x 1080 frames. */
 (() => {
-  const { GLYPHS, BREACH, CIRCUIT, STRIPES } = window.TRIA_SHAPES;
+  const { GLYPHS, BREACH, CIRCUIT, STRIPES } = window.TRIAD_SHAPES;
   const REDUCED = !!(window.matchMedia
     && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const $ = (id) => document.getElementById(id);
@@ -114,7 +114,7 @@
   };
 
   const s1Svg = svgRoot($("s1Screen"), `${SHEET.x} ${SHEET.y} ${SHEET.w} ${SHEET.h}`, "council",
-    "Council sheet: ASTROLABE 2 at the top, VESPER 3 at the left and MERIDIAN 1 at the right, joined around the word TRIA");
+    "Council sheet: ASTROLABE 2 at the top, VESPER 3 at the left and MERIDIAN 1 at the right, joined around the word TRIAD");
   const s1Texts = {};
   let s1Status;
 
@@ -138,7 +138,7 @@
 
     /* connectors, square to the cuts they join */
     el(s1Svg, "path", { class: "link", d: "M470,694 L538,620 M929,694 L861,620 M590,875 H804" });
-    fit(s1Svg, "TRIA", 606, 787, 724, 781, { class: "serif ink-council" });
+    fit(s1Svg, "TRIAD", 606, 787, 724, 781, { class: "serif ink-council" });
 
     const defs = el(s1Svg, "defs");
     for (const n of [2, 3, 1]) {
@@ -171,7 +171,7 @@
   function drawData() {
     s1Texts.code.textContent = `CASE : ${s1.caseNo}`;
     const breach = ["breach", "cornered", "recovery"].includes(s1.phase);
-    const rows = ["UNIT:TRIA_SYS", `EXTENT:${breach ? 6144 : 4096}`, "LIVE_MODE:OFF", "WEIGHT:AAA"];
+    const rows = ["UNIT:TRIAD_SYS", `EXTENT:${breach ? 6144 : 4096}`, "LIVE_MODE:OFF", "WEIGHT:AAA"];
     s1Texts.lines.forEach((node, i) => { node.textContent = rows[i]; });
   }
   function drawPanel(n) {
@@ -465,12 +465,12 @@
     glyph(svg, "裁", 952, 1091, 165, 263, ink);
     glyph(svg, "定", 1121, 1262, 165, 263, ink);
     fit(svg, "CASE : 107", 163, 436, 305, 364, { class: "sans ink-check", stroke: "#fda516", "stroke-width": 3 });
-    ["UNIT:TRIA_SYS", "EXTENT:2048", "LIVE_MODE:ON", "WEIGHT:A__"].forEach((row, i) => {
+    ["UNIT:TRIAD_SYS", "EXTENT:2048", "LIVE_MODE:ON", "WEIGHT:A__"].forEach((row, i) => {
       const top = 393 + i * 37.4;
       cells(svg, row, 171, 20.2, top, top + 27, 0.8, "ink-check");
     });
     el(svg, "circle", { cx: 723, cy: 592, r: 295, class: "check-ring" });
-    fit(svg, "TRIA", 612, 831, 555, 608, { class: "serif ink-check" });
+    fit(svg, "TRIAD", 612, 831, 555, 608, { class: "serif ink-check" });
     /* [centre, turn, number box, name box]; the name always faces the ring */
     const place = {
       2: [723, 299.5, 0, [-46, 42, -121, -14], [-143, 145, 107, 143]],
@@ -842,7 +842,7 @@
   window.addEventListener("resize", applyCamera);
 
   /* Inspection hooks for the test and the captures (fake-os chrome). */
-  window.TRIA = {
+  window.TRIAD = {
     get view() { return view; },
     s1, s2, s3, s4, setView, setCamera, showCard, setPhase, runCheck,
     /* freezes a moment of the council for the captures */

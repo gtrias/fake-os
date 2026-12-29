@@ -18,18 +18,18 @@ const STATES = {
   helm_auto: ["helm", "", "helmScreen", 1120],
   helm_manual: ["helm", "document.getElementById('helmManual').click()", "helmScreen", 1120],
   boat_calm: ["boat", "document.getElementById('boatReset').click()", "boatScreen", 1520],
-  boat_armed: ["boat", "document.getElementById('boatArm').click(); BALANDRA.setCount(18)", "boatScreen", 1520],
+  boat_armed: ["boat", "document.getElementById('boatArm').click(); SLOOP.setCount(18)", "boatScreen", 1520],
   chair_page: ["chair", "", "chairScreen", 1240],
   chair_call: ["chair", "document.getElementById('chairCall').click()", "chairScreen", 1240],
   jump: ["jump", "", "jumpScreen", 1100],
   visor_collect: ["visor", "", "visorScreen", 1366],
-  visor_charge: ["visor", "BALANDRA.setHeading(215); document.getElementById('visorCharge').click(); BALANDRA.setPower(3)", "visorScreen", 1366],
-  visor_alert: ["visor", "document.getElementById('visorCollect').click(); BALANDRA.setHeading(123); BALANDRA.setPower(6); document.getElementById('visorAlert').click()", "visorScreen", 1366],
+  visor_charge: ["visor", "SLOOP.setHeading(215); document.getElementById('visorCharge').click(); SLOOP.setPower(3)", "visorScreen", 1366],
+  visor_alert: ["visor", "document.getElementById('visorCollect').click(); SLOOP.setHeading(123); SLOOP.setPower(6); document.getElementById('visorAlert').click()", "visorScreen", 1366],
   probe_idle: ["probe", "", "probeScreen", 1100],
-  probe_result: ["probe", "BALANDRA.setProbeTime(1720)", "probeScreen", 1100],
-  probe_match: ["probe", "BALANDRA.setProbeTime(2640)", "probeScreen", 1100],
+  probe_result: ["probe", "SLOOP.setProbeTime(1720)", "probeScreen", 1100],
+  probe_match: ["probe", "SLOOP.setProbeTime(2640)", "probeScreen", 1100],
   gauge: ["gauge", "", "gaugeScreen", 760],
-  gauge_warning: ["gauge", "BALANDRA.setGauge(0)", "gaugeScreen", 760],
+  gauge_warning: ["gauge", "SLOOP.setGauge(0)", "gaugeScreen", 760],
 };
 
 const args = process.argv.slice(2);
@@ -41,7 +41,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-balandra-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-sloop-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -95,16 +95,16 @@ async function main() {
   if (probe) {
     const views = [];
     for (const v of ["bridge", "helm", "boat", "chair", "jump", "visor", "probe", "gauge"]) {
-      await run(`BALANDRA.show('${v}')`);
+      await run(`SLOOP.show('${v}')`);
       await sleep(200);
-      views.push(await run("({view: BALANDRA.view, scrollWidth: document.documentElement.scrollWidth, inner: innerWidth, height: document.documentElement.scrollHeight})"));
+      views.push(await run("({view: SLOOP.view, scrollWidth: document.documentElement.scrollWidth, inner: innerWidth, height: document.documentElement.scrollHeight})"));
       await shoot(probe.out.replace(/\.png$/, `_${v}.png`));
     }
     console.log(JSON.stringify(views));
   } else {
     fs.mkdirSync(outDir, { recursive: true });
     for (const [name, [view, code, id, width]] of Object.entries(STATES)) {
-      await run(`BALANDRA.show('${view}'); ${code}; (() => { const n = document.getElementById('${id}'); n.style.cssText += ';width:${width}px;min-width:${width}px;max-width:none;flex:none;border-radius:0;box-shadow:none'; n.scrollIntoView({ block: 'center' }); })()`);
+      await run(`SLOOP.show('${view}'); ${code}; (() => { const n = document.getElementById('${id}'); n.style.cssText += ';width:${width}px;min-width:${width}px;max-width:none;flex:none;border-radius:0;box-shadow:none'; n.scrollIntoView({ block: 'center' }); })()`);
       await sleep(200);
       const clip = await run(`(() => { const r = document.getElementById('${id}').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; })()`);
       await shoot(path.join(outDir, name + ".png"), clip);

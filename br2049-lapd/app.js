@@ -1,5 +1,5 @@
 "use strict";
-/* BESSONA: two police screens after Blade Runner 2049 (2017), for a force,
+/* TWIN: two police screens after Blade Runner 2049 (2017), for a force,
    a case and records of our own. Every shape is placed in the pixels of its
    frame (1750 x 729), after correcting its perspective. What each control
    does, the order of the states and all timing are provisional: see
@@ -147,7 +147,7 @@
     text(f, "207D: INDEX PLATES BURNT", 637, 346, 14.5, 12.1, { "stroke-width": 2.4 });
     text(f, "?READ BY EYE", 637, 368, 14.5, 12.1, { "stroke-width": 2.4 });
     [["V", 257], ["3", 273], [".", 288], ["1", 305]].forEach(([c, y]) => text(f, c, 1085, y, 9, 8, { "stroke-width": 1.9 }));
-    text(f, "SALOBRE HARBOUR WATCH", 620, 434, 7, 7.4, { "stroke-width": 1.2 });
+    text(f, "SALTERN HARBOUR WATCH", 620, 434, 7, 7.4, { "stroke-width": 1.2 });
     box(f, 803, 433, 83, 9, { fill: "currentColor", opacity: 0.75 });
     text(f, "FOR SWORN READERS ONLY", 904, 434, 7, 7.75, { "stroke-width": 1.2 });
     press(box(g, 498, 177, 706, 394, { fill: "transparent" }), "Read the films by eye", readByEye);
@@ -633,7 +633,7 @@
     panel.lcd = group(g);
     for (const x of [613, 812]) box(panel.lcd, x, 344, 154.5, 37, { rx: 3, fill: lcd, stroke: "#0b2a5c", "stroke-width": 1.5 });
     const white = { color: "#b9e2ec", "stroke-width": 1.7, "stroke-linecap": "butt" };
-    text(panel.lcd, "SALOBRE", 655, 349, 10.5, 8.6, white);
+    text(panel.lcd, "SALTERN", 655, 349, 10.5, 8.6, white);
     text(panel.lcd, "HARBOUR WATCH", 634, 364, 10.5, 8.6, white);
     text(panel.lcd, "CRAFT REG.", 843, 349, 10.5, 8.6, white);
     text(panel.lcd, "H30417", 860, 364, 10.5, 8.6, white);
@@ -771,7 +771,7 @@
     path(m, Array.from({ length: 24 }, (_, i) => `M${80 + i * 62} 70l-31 54l31 54l31 -54z`).join(""), { stroke: "var(--line)", "stroke-width": 1.5, opacity: 0.25 });
     for (let i = 0; i < 4; i++) path(m, "M800 520L786 350L852 372Z", { fill: "#d6b05a", transform: `rotate(${i * 90 + 20} 800 520)` });
     path(m, "M782 560L764 690H836L818 560", { stroke: "#d6b05a", "stroke-width": 10 });
-    text(m, "MOLINET", 800 - 7 * 21, 740, 42, 42, { color: "#d6b05a", "stroke-width": 8 });
+    text(m, "MILLRACE", 800 - 8 * 21, 740, 42, 42, { color: "#d6b05a", "stroke-width": 8 });
     text(m, "LIFT ENGINES SINCE 1961", 800 - 23 * 8, 830, 16, 16, { color: "#d6b05a", opacity: 0.7 });
   }
   function drawEngines() {
@@ -1029,5 +1029,5 @@
   open("archive");
 
   /* fake-os inspection hooks, not from the film */
-  window.BESSONA = { open, archive: arc, dash, get view() { return view; }, moving: () => jobs.size > 0 };
+  window.TWIN = { open, archive: arc, dash, get view() { return view; }, moving: () => jobs.size > 0 };
 })();

@@ -58,7 +58,7 @@ function open({ reduced = false, narrow = false } = {}) {
   const context = vm.createContext({ window, console, document: { getElementById: $, createElementNS: (_, t) => new El(t) } });
   for (const file of ["shapes.js", "app.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, file), "utf8"), context, { filename: file });
   return {
-    app: window.BESSONA, $, context, window,
+    app: window.TWIN, $, context, window,
     films: vm.runInContext("FILMS", context),
     say: () => $("archiveSay").textContent,
     tell: () => $("dashSay").textContent,

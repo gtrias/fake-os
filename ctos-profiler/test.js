@@ -1,5 +1,5 @@
 "use strict";
-/* Test for ctos-profiler (FANALER). First the rules without a page: walks, sight, the wires, the evening from beginning to end,
+/* Test for ctos-profiler (LAMPLIGHTER). First the rules without a page: walks, sight, the wires, the evening from beginning to end,
    the card at the end, and names that must stay out. Then the page in headless Chrome: a fresh visit by keyboard, the card's
    decoding against the measured half second, jumps, the whole evening by keys and by pointer, 360 px, reduced motion, console.
    Run: node ctos-profiler/test.js            (rules only: --rules) */
@@ -61,18 +61,18 @@ if (process.argv.includes("--rules")) process.exit(0);
     const click = async (sel) => { const [x, y] = await run(`(() => { const e = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.checkVisibility()); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`); for (const t of ["mouseMoved", "mousePressed", "mouseReleased"]) await point(x, y, t); await sleep(30); };
     /* The clock is moved by hand, so that a slow machine sees the same evening. */
     const load = async (width, reduce) => { await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] }); await send("Emulation.setDeviceMetricsOverride", { width, height: 740, deviceScaleFactor: 1, mobile: false }); await open("/ctos-profiler/"); };
-    const hold = () => run("window.requestAnimationFrame = () => 0; FANALER.S.frozen = FANALER.S.blind = true; 1"), go = (s, dt) => run(`FANALER.run(${s}, ${dt || 1 / 30}); 1`), S = (what) => run(`(() => { const F = FANALER, S = F.S, G = F.game.G; return ${what}; })()`), text = (id) => run(`document.getElementById("${id}").textContent`);
+    const hold = () => run("window.requestAnimationFrame = () => 0; LAMPLIGHTER.S.frozen = LAMPLIGHTER.S.blind = true; 1"), go = (s, dt) => run(`LAMPLIGHTER.run(${s}, ${dt || 1 / 30}); 1`), S = (what) => run(`(() => { const F = LAMPLIGHTER, S = F.S, G = F.game.G; return ${what}; })()`), text = (id) => run(`document.getElementById("${id}").textContent`);
 
     /* A fresh visit: nothing is clicked. */
     await load(1440); assert.equal(await run("document.activeElement.id"), "stage"); await hold(); assert.ok(await S("S.sel && !document.getElementById('card').hidden"), "a card is there at once");
     await key("Tab"); assert.ok(await run("!!document.activeElement.closest('#stage') && document.activeElement.id !== 'stage' && document.activeElement.checkVisibility()"), "the first Tab stays in the tribute"); const act = await run("document.activeElement.dataset.act"), who = await S("S.sel"); await key("Enter");
     assert.ok(await S(act === "read" ? `G.read["${who}"] === 1` : "S.follow === true"), "the first Enter acts on that person"); assert.equal(await run("location.pathname"), "/ctos-profiler/");
     /* What a screen reader is told: full stops, one at a time. */
-    assert.deepEqual(await run(`Object.keys(TEXTS.things).concat(TEXTS.people.map((p) => p.id)).filter((id) => { const F = FANALER; F.choose(id); const said = () => /[.!?][”)]?[.]|[^.!?”)]$/.test(document.getElementById("live").textContent); let bad = said(); if (TEXTS.things[id]) return bad; F.deed("read"); bad ||= said(); F.deed("ask"); return bad || said(); })`), []); passed("no line for a screen reader ends in two full stops");
+    assert.deepEqual(await run(`Object.keys(TEXTS.things).concat(TEXTS.people.map((p) => p.id)).filter((id) => { const F = LAMPLIGHTER; F.choose(id); const said = () => /[.!?][”)]?[.]|[^.!?”)]$/.test(document.getElementById("live").textContent); let bad = said(); if (TEXTS.things[id]) return bad; F.deed("read"); bad ||= said(); F.deed("ask"); return bad || said(); })`), []); passed("no line for a screen reader ends in two full stops");
     await load(1440); await hold(); const one = await S("S.sel"); await key("Enter"); assert.ok(await S(`S.follow || G.read["${one}"] === 1`), "Enter alone acts too"); passed("fresh visit: the first Tab and the first Enter act inside the tribute");
 
     /* The card: half a second, wrong signs at the end, then the clean text. */
-    await run("FANALER.choose('moss'); 1"); const strip = () => run("[...document.querySelectorAll('#lines p')].map((p) => p.dataset.now)"); await go(.05, .01); assert.deepEqual(new Set(await strip()), new Set([""]), "boxes begin empty");
+    await run("LAMPLIGHTER.choose('moss'); 1"); const strip = () => run("[...document.querySelectorAll('#lines p')].map((p) => p.dataset.now)"); await go(.05, .01); assert.deepEqual(new Set(await strip()), new Set([""]), "boxes begin empty");
     await go(.25, .01); const half = await strip(); assert.ok(half[1].length > 5 && half[1].length < 30 && /[%*\/$xX_]{1,3}$/.test(half[1]), half[1]); await go(.3, .01); assert.deepEqual((await strip()).slice(0, 3), ["Moss, Winnie", "Lifts more than her doctor knows", "Age: 74"]); passed("the card is written in half a second, with wrong signs at the end of the line");
 
     /* Arrows choose, a jump lasts a second, Esc goes back. */

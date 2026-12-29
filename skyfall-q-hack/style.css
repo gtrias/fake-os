@@ -1,7 +1,7 @@
-/* MADEIXA. Colours and places come from the frames; see docs/skyfall-q-hack.md. The wall is laid out in its own
+/* SKEIN. Colours and places come from the frames; see docs/skyfall-q-hack.md. The wall is laid out in its own
    units, 1900 x 1000, inside a room of 1440 x 608; app.js moves the camera over the room. */
 :root { --field: #1c2b3d; --line: #4b9fdc; --band: #4384ad; --lit: #3aa5cd; --glow: #8fd8ee; --text: #e3ebee; --ink: #0f2438; --red: #bd3a50; --amber: #e39a35;
-  --title: "Madeixa Title", sans-serif; --label: "Madeixa Label", sans-serif; --mono: "Madeixa Mono", monospace; }
+  --title: "Skein Title", sans-serif; --label: "Skein Label", sans-serif; --mono: "Skein Mono", monospace; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: #0d141b; color: var(--text); font: 15px/1.45 var(--title); }

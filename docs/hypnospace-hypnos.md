@@ -1,4 +1,4 @@
-# BECAINA — homage to the desktop and the web of Hypnospace Outlaw (2019)
+# CATNAP — homage to the desktop and the web of Hypnospace Outlaw (2019)
 
 ## Intent
 
@@ -9,7 +9,7 @@ dossier: `memory/research/hypnospace-hypnos.md`. Frames:
 `refs/hypnospace-hypnos/`.
 
 The dossier says that names, logos, zones, pages, characters, icons, phrases and
-music are protected. This one is called **BECAINA** (a nap, in Catalan). It
+music are protected. This one is called **CATNAP** (a short sleep). It
 belongs to Ottoline Mattress & Network, who made beds until the beds began to
 talk to each other. Zones, sleepers, rules, pictures, tunes and letters are our
 own. Composition, proportions and colours follow the game.
@@ -100,8 +100,8 @@ two pixels a dot. The pages are laid out again for that width.
 
 ```bash
 node hypnospace-hypnos/test.js
-node hypnospace-hypnos/capture.js /tmp/becaina          # all states
-node hypnospace-hypnos/capture.js --play /tmp/becaina   # the whole way, with real keys, mouse and touch
+node hypnospace-hypnos/capture.js /tmp/catnap          # all states
+node hypnospace-hypnos/capture.js --play /tmp/catnap   # the whole way, with real keys, mouse and touch
 ```
 
 ## Motion and sound

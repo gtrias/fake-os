@@ -97,5 +97,5 @@
   window.addEventListener("resize", size); window.ResizeObserver && new window.ResizeObserver(size).observe(stage); size(); speak(); glass.focus({ preventScroll: true }); window.setTimeout(start, 30);
 
   /* For the tests and the captures; not part of the net. */
-  window.TERANYINA = { get G() { return G(); }, R, tick, show, speak, size, key, set hand(v) { hand = v; byKeys = !v; }, freeze: (v = true) => { frozen = v; }, calm: (v) => { calm = v; }, get ready() { return ready; }, get view() { return A.view; } };
+  window.COBWEB = { get G() { return G(); }, R, tick, show, speak, size, key, set hand(v) { hand = v; byKeys = !v; }, freeze: (v = true) => { frozen = v; }, calm: (v) => { calm = v; }, get ready() { return ready; }, get view() { return A.view; } };
 })();

@@ -1,4 +1,4 @@
-// Captures of AFALAC in headless Chrome: node nosedive-rating/capture.js <out-dir> [state …]
+// Captures of FLATTERY in headless Chrome: node nosedive-rating/capture.js <out-dir> [state …]
 //   node nosedive-rating/capture.js --play <out-dir>   plays one day from a fresh visit with real keys, without the hooks
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
@@ -40,7 +40,7 @@ for (const s of ["write", "rate", "result", "orla", "talk", "glass", "wall", "st
     if (play) return visit();
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [script, width = 1440, height = 900] = STATES[name], began = Date.now(); await size(width, height); await open("/nosedive-rating/");
-      await run(`(async () => { const A = AFALAC, S = A.S; S.frozen = true; await document.fonts.ready; document.getElementById("far").style.transition = "none"; ${script} A.render(); })()`); await sleep(150);
+      await run(`(async () => { const A = FLATTERY, S = A.S; S.frozen = true; await document.fonts.ready; document.getElementById("far").style.transition = "none"; ${script} A.render(); })()`); await sleep(150);
       const over = await run("document.documentElement.scrollWidth - innerWidth"); await shot(name); console.log(name, `${Date.now() - began} ms`, over > 0 ? `sideways ${over}` : "", ...problems.splice(0));
     }
 

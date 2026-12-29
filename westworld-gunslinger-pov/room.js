@@ -1,4 +1,4 @@
-/* CALIU: the night desk, drawn from numbers on a picture of 1920 x 800. Cabinets, posts, desk and hoods keep the places
+/* EMBER: the night desk, drawn from numbers on a picture of 1920 x 800. Cabinets, posts, desk and hoods keep the places
    read on the still of the control room. Nobody sits here, and the hoods are turned a little more towards the visitor,
    because in the still their pictures are seen from the side. Two canvases lie in the hoods and one in the cabinets. */
 "use strict";

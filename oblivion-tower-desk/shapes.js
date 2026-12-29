@@ -151,7 +151,7 @@ function tableLeft() {
     tag(30.5, 246.9, 45.8, 12.1, "MISSION:", 6.3, "#6b9099", C.box, { len: 39.5 }) + text(80.8, 253, "SEAGRASS SOWING WATCH", 6.4, C.cyan, { len: 140 }) +
     /* pilot */
     post(27, 283, 322) + post(117.2, 283.4, 322, [302.8]) + post(167.2, 283.4, 322, [302.8]) +
-    text(38, 291, `PILOT Nº <tspan fill="${C.cream}">08</tspan>`, 8.2, C.text, { len: 62 }) + text(36.8, 303.4, "CALL SIGN: MESTRAL", 5, C.text, { len: 61.4 }) +
+    text(38, 291, `PILOT Nº <tspan fill="${C.cream}">08</tspan>`, 8.2, C.text, { len: 62 }) + text(36.8, 303.4, "CALL SIGN: SIROCCO", 5, C.text, { len: 61.4 }) +
     line(36.8, 314.3, 79.2, 314.3, "#5f8f9f", 2.2) + line(79.2, 314.3, 97.5, 314.3, C.cream, 2.2) + line(36.8, 311, 36.8, 317) + line(97.5, 311, 97.5, 317) + [42, 48, 55, 61, 67, 73, 85, 91].map((x) => line(x, 312.4, x, 316.2, C.bg, 0.6)).join("") + fill("M67.5 307.6H73.5L70.5 311.2Z", C.hot) +
     [["64", "P", 291.5], ["41", "G", 302.3], ["18", "R", 313.2]].map(([a, b, y]) => text(135.6, y, a, 5.6, "#7d979e", { a: "middle" }) + text(150, y, b, 5.6, C.text, { a: "middle" })).join("") +
     line(143.7, 288, 143.7, 316, C.dim) + rule(127, 157.6, 157.6, 296.7, C.dim) + rule(127, 157.6, 157.6, 307.6, C.dim) + g(ICON.ship(C.white, 1.12), { transform: "translate(201 302.5)" }) +
@@ -231,7 +231,7 @@ function tableMap() {
       /* title, watch, readout of the pointed cell */
       line(266.6, 24.2, 400.3, 24.2, "#7f9ea7") + line(400.3, 24.2, 428, 24.2, C.node) + line(266.6, 24.2, 266.6, 33.3, "#7f9ea7") + [266.6, 400.3, 428].map((x) => dot(x, 24.2, 0.95)).join("") + dot(266.6, 33.3, 0.95) +
       [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => i === 1 && j === 1 ? ring(289.3, 45.5, 2.5, C.soft, 1) : dot(280.8 + i * 8.5, 37 + j * 8.5, 1.8, [[C.cyan, C.dark, C.cream], [C.dark, "", C.hot], [C.deep, C.white, C.dark]][i][j]))).join("") +
-      word("TALAIA", 314.5, 38.3, 9.8, "#86a9b2", { gap: 62, w: 1.5 }) + text(400, 34.7, "BUILD 31.4", 2, C.soft, { ls: 0.1 }) + rule(315, 400.3, 428, 50.6, "#7f9ea7") +
+      word("WATCHTOWER", 314.5, 38.3, 7.6, "#86a9b2", { gap: 24, w: 1.3 }) + text(400, 34.7, "BUILD 31.4", 2, C.soft, { ls: 0.1 }) + rule(315, 400.3, 428, 50.6, "#7f9ea7") +
       rule(767.8, 838, 886, 24.2, "#5f7981", C.node) + rule(768, 838, 886, 50.6, C.node, "#5f7981") +
       path("M772.7 42.5C776 34 780 34 783 42.5", "#7ba3ac", 2.2) + path("M779 42.5C782 36.5 786 36.5 789 42.5", C.hot, 2.2) + word("WATCH", 794.5, 38.3, 9.8, C.soft, { gap: 20, w: 1.1 }) + g(word("2417", 851, 38.3, 9.8, "#86a9b2", { gap: 24, w: 1.35 })) +
       rule(1012, 1098, 1134, 24.2, "#5f7981", C.node) + [34.4, 39.2, 44].map((y, i) => text(1017, y, "", 3.4, "#5b93a2", { id: "cell" + i, ls: 0.12 })).join("") +

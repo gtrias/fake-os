@@ -1,4 +1,4 @@
-# FANALER — comparisons against the reference frames
+# LAMPLIGHTER — comparisons against the reference frames
 
 References, in `../../refs/ctos-profiler/`, fetched one by one with an agent name that says what it is, after reading the robots.txt of each host:
 

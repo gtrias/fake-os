@@ -1,13 +1,13 @@
 "use strict";
-/* CALAIX without its page: the disk, the story, the talk and the rules of the two games. */
+/* DRAWER without its page: the disk, the story, the talk and the rules of the two games. */
 const CORE = (() => {
   /* ---- the story: one number that only goes up ---- */
   const STEP = { CALL: 0, SPIDER: 1, KEEPER: 2, SHUT: 3, CELLAR: 4, WAITED: 5, LETTER: 6, OPEN: 7 };
-  const WORD = "GARSA";
+  const WORD = "MAGPIE";
   const says = (word) => word.toUpperCase().replace(/[^A-Z]/g, "") === WORD;
 
   const PAPERS = {
-    "hello.txt": ["CALAIX 4.2", "A chest of drawers for your papers.", "", "Arrows choose, ENTER opens, ESC goes back.", "", "Put each thing in its own drawer. I will look after it.", "Do not leave me on for nothing."],
+    "hello.txt": ["DRAWER 4.2", "A chest of drawers for your papers.", "", "Arrows choose, ENTER opens, ESC goes back.", "", "Put each thing in its own drawer. I will look after it.", "Do not leave me on for nothing."],
     "1987-06.txt": ["June 1987", "", "Dear Joan,", "the new computer is as big as a suitcase and it hums. I have put all our papers in it, one drawer for each thing.", "Every night it asks me if it may close. I always say: not yet.", "", "O."],
     "1987-09.txt": ["September 1987", "", "Dear Joan,", "there is rain in the attic. A spider lives in the window and I can not sweep her out. If I look at her, she stops, and I could swear that the rain stops too.", "I am making a small game about her. The first wall is easy. I have never got to the top of the third.", "", "O."],
     "1988-02.txt": ["February 1988", "", "Dear Joan,", "I have locked the cellar with the name of our boat. You painted it on her side yourself, so you will know it.", "If you forgot: there is a picture of her in here, somewhere.", "I told the machine to wait for you.", "", "O."],

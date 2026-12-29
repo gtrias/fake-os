@@ -1,4 +1,4 @@
-# ONA — comparisons against the reference frames
+# WAVE — comparisons against the reference frames
 
 References: frames extracted with ffmpeg from the dossier clip
 (`her-2013.md`, «Clips viewed» table), downloaded with yt-dlp:

@@ -1,8 +1,8 @@
-/* CALIU: every word of the tribute. Places, people and lines are its own. */
+/* EMBER: every word of the tribute. Places, people and lines are its own. */
 "use strict";
 const TEXTS = {
-  park: "Saltamartí Park",
-  intro: "Closing time at Saltamartí Park. The gate counted five more people in than out. You are Caliu, the oldest guide. Your eyes give three thousand blocks and no more. Find the five and send them home.",
+  park: "Grasshopper Park",
+  intro: "Closing time at Grasshopper Park. The gate counted five more people in than out. You are Ember, the oldest guide. Your eyes give three thousand blocks and no more. Find the five and send them home.",
   kinds: { visitor: "Visitor", machine: "Machine", fire: "Fire", animal: "Animal" },
   main: { next: "Look for someone", closer: "Go closer", look: "Look longer", other: "Look for the next one", gate: "Walk to the gate", stop: "Stop here", book: "Open the round book", again: "Another evening" },
   sight: { colour: "Full colour: shapes and clothes, while there is light.", heat: "Infrared: heat only. Yellow is warm, dark red is cold." },

@@ -1,5 +1,5 @@
 "use strict";
-/* SARGIT: the machine that is looked after, without a page. Chips and their budget, stores, archive, duties. */
+/* TWILL: the machine that is looked after, without a page. Chips and their budget, stores, archive, duties. */
 (function (root) {
   const KINDS = ["system", "stitch", "hem", "help", "part"];
   const KIND_NAMES = { system: "System", stitch: "Stitch", hem: "Hem", help: "Help", part: "Part" };

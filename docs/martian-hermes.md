@@ -1,10 +1,10 @@
-# ROVELL — tribute to the screens of The Martian (2015)
+# YOLK — tribute to the screens of The Martian (2015)
 
 ## Intent
 
 Bring together the ship consoles and the image receiver of The Martian, and give the visitor something to finish with them: spell a word to somebody on Mars, and fetch her. The reference dossier is `memory/research/martian-hermes.md`. The reference frames are in `refs/martian-hermes/`.
 
-The dossier asks for a homage with its own name, logo and texts. The layout, proportions and colours are measured on the frames. The name, the people, the places, the ship, the pod, the maps and the texts are the tribute's. *Rovell* is the Catalan word for rust.
+The dossier asks for a homage with its own name, logo and texts. The layout, proportions and colours are measured on the frames. The name, the people, the places, the ship, the pod, the maps and the texts are the tribute's. *Yolk* is the yellow centre of an egg, small and round, kept safe inside a shell.
 
 ## Goals / Non-goals / Anti-goals
 

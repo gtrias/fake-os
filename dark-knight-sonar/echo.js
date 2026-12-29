@@ -93,5 +93,5 @@ void main(){ vec2 u = vU; float band = floor(u.y * 70.); u.x += uShake * (step(.
     }
     return { draw, mesh, ready: (n) => n in bodies };
   }
-  const ECHO = { create, camera, program, cube, buffer, WAVES }; if (typeof module !== "undefined") module.exports = ECHO; else window.SOTAVEU_ECHO = ECHO;
+  const ECHO = { create, camera, program, cube, buffer, WAVES }; if (typeof module !== "undefined") module.exports = ECHO; else window.UNDERTONE_ECHO = ECHO;
 })();

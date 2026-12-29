@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIVET — fiction-os</title>
+<meta name="description" content="A pale head with a tunnel of light in its glass ran a river weir alone last night. It explains what it did, but only to a whole question.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="TRIVET controls">
+  <a href="../">← collection</a>
+  <strong>TRIVET</strong>
+  <a href="../docs/2036-origin-unknown-arti.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="stage" tabindex="0" aria-label="TRIVET, at Fennick Weir. Enter asks the question as it stands.">
+  <div id="front">
+    <canvas id="view" role="img" aria-label="A round white head on a tube, with a black glass. Inside the glass, a triangle of light."></canvas>
+    <div id="slot"></div>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <form id="ask" autocomplete="off">
+    <section id="left">
+      <p id="state"><b id="clock">06:00</b> <span id="count"></span></p>
+      <p id="note">TRIVET ran Fennick Weir alone last night. It never lies, and it never offers. Put a whole question to it. Then sign each line, or change it, before seven.</p>
+      <fieldset id="what" data-side="0"><legend>What it did</legend><div class="list"></div></fieldset>
+    </section>
+    <section id="right">
+      <div id="facts"><h2>On the sheet</h2><ul></ul></div>
+      <fieldset id="alt" data-side="1"><legend>Rather than what</legend><div class="list"></div></fieldset>
+    </section>
+    <section id="base">
+      <fieldset id="who" data-side="2"><legend>For whom</legend><div class="list"></div></fieldset>
+      <div id="put"><p id="question"></p><button type="submit" id="go">Ask</button></div>
+    </section>
+  </form>
+  <section id="steps" aria-label="What TRIVET has said" hidden><h2></h2><ol></ol></section>
+  <section id="verdict" aria-label="Your answer" hidden>
+    <button type="button" id="deeper">Go deeper</button>
+    <button type="button" id="stand">Let it stand</button>
+    <button type="button" id="change"></button>
+  </section>
+  <section id="report" aria-label="The sheet at 07:20" hidden><h2>The sheet at 07:20</h2><ul></ul></section>
+  <section id="sum" aria-label="How you asked" hidden><h2>How you asked</h2><dl></dl><button type="button" id="over">Ask the night again</button></section>
+</main>
+<noscript><p>This tribute needs JavaScript: the head is drawn, and the answers are chosen, by the browser.</p></noscript>
+<script src="story.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

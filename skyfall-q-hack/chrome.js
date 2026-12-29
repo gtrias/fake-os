@@ -2,7 +2,7 @@
 /* What is round the net: grid, rulers, header and footer of the screens, and the four side monitors.
    Positions are measured on the corrected frame of the wall, in units of 1900 x 1000. */
 (function (root) {
-  const CORE = root.CORE || require("./core.js"), { MONO, LABEL } = root.NET || require("./net.js"), TITLE = '"Madeixa Title", sans-serif', TAU = Math.PI * 2;
+  const CORE = root.CORE || require("./core.js"), { MONO, LABEL } = root.NET || require("./net.js"), TITLE = '"Skein Title", sans-serif', TAU = Math.PI * 2;
   const C = { field: "#1c2b3d", low: "#17283b", head: "#2c5576", band: "#4384ad", ruler: "#3b7da6", line: "#4b9fdc", soft: "#3a78ab", pale: "#d6e4ec", text: "#e3ebee", ink: "#0f2438", foot: "#0f4a74", panel: "#14618c", lit: "#3aa5cd", glow: "#8fd8ee" };
   const noise = (n, t = 0) => { const v = Math.sin(n * 127.1 + t * 311.7) * 43758.5453; return v - Math.floor(v); };
   const say = (ctx, s, x, y, size, colour = C.text, font = LABEL, align = "left") => { ctx.font = `${font === TITLE ? 600 : 400} ${size}px ${font}`; ctx.textAlign = align; ctx.fillStyle = colour; ctx.fillText(s, x, y); };
@@ -41,7 +41,7 @@
     ["FILE 1", "FILE 2", "FILE 3", "WHITE", "RED", "MAP"].forEach((s, i) => { const x = 1201 + (i % 3) * 43, y = i < 3 ? 12 : 37, on = i < 3 ? i < solved : [o.phase === "white", o.phase === "solve", ["map", "end"].includes(o.phase)][i - 3], here = i < 3 && i === level && !on; box(ctx, x, y, 38, 20, on ? C.glow : "#17324b", here ? "#fff" : C.line, 1.8); say(ctx, s, x + 19, y + 13, 7.4, on ? C.ink : C.pale, LABEL, "center"); });
     box(ctx, 1345, 12, 424, 18, C.band, C.line); ["CONSOLE", "THREAD", "WHOLE CITY"].forEach((s, i) => say(ctx, s, [1352, 1430, 1500][i], 25, 9.6));
     [["WINDER", code(4)], ["LINE", "OPEN"], ["COUNT", String(o.touches ?? 0).padStart(3, "0")], ["LAST FORM", o.form || "-"]].forEach(([a, b], i) => { const x = [1348, 1420, 1482, 1560][i]; say(ctx, a, x, 44, 7.6, C.band); if (i === 1) box(ctx, x - 3, 47, 50, 12, C.lit); say(ctx, b, x, 56, 8.6); });
-    say(ctx, "MADEIXA", 1880, 30, 12, C.pale, LABEL, "right"); say(ctx, "UNWIND", 1880, 52, 8.6, C.band, LABEL, "right");
+    say(ctx, "SKEIN", 1880, 30, 12, C.pale, LABEL, "right"); say(ctx, "UNWIND", 1880, 52, 8.6, C.band, LABEL, "right");
   }
 
   /* footer. On the wall the buttons in the middle are real ones, so their place is left free */

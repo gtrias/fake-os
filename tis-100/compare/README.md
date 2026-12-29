@@ -1,4 +1,4 @@
-# TELER — comparisons against the reference frames
+# LOOM — comparisons against the reference frames
 
 References in `../../refs/tis-100/`: four stills of the Steam page (`ss_`), nineteen
 frames of the official trailer on Steam (`tr_`, with the second) and the still of
@@ -6,7 +6,7 @@ Wikipedia (`wp`, the same moment as `ss_8ac71a`). Nothing comes from YouTube.
 Addresses and rules in [docs/tis-100.md](../../docs/tis-100.md).
 
 Captures made with `node tis-100/capture.js <out-dir>`: headless Chrome, the
-screen at 1366 x 768, dot for dot, the clock stopped through `window.TELER`.
+screen at 1366 x 768, dot for dot, the clock stopped through `window.LOOM`.
 Left: the game, without the line of advertising under the stills. Right: the tribute.
 
 | Montage | Frame | Note |

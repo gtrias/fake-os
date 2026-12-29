@@ -1,10 +1,10 @@
-# RESCLOSA — homage to the wall relay and base terminals of Doom (2016)
+# WEIR — homage to the wall relay and base terminals of Doom (2016)
 
 ## Intent
 
 Rebuild the security relay that the player touches in the first minutes of Doom, with its measured layout and times, and the terminals, signs, visor and menus of the same base. The dossier is `memory/research/uac-terminal.md`; the frames are in `refs/uac-terminal/`.
 
-The dossier asks for a homage. Places, proportions, colours and times are measured. The name, the mark, the station, its people, its accident, the map, the pictures, the icons and every text are the tribute's. *Resclosa* is Catalan for a sluice or a weir.
+The dossier asks for a homage. Places, proportions, colours and times are measured. The name, the mark, the station, its people, its accident, the map, the pictures, the icons and every text are the tribute's. A *weir* is a low dam that holds water back and lets some of it pass.
 
 ## Goals / Non-goals / Anti-goals
 

@@ -1,5 +1,5 @@
 "use strict";
-/* CALAIX: the rules, the disk, the whole story by its keys, and what must not be in the files.
+/* DRAWER: the rules, the disk, the whole story by its keys, and what must not be in the files.
    The page itself is used in Chrome, by keyboard and by finger, in capture.js (story, phone, calm, flash).
    Run: node pios-superhot/test.js */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
@@ -30,7 +30,7 @@ for (let s = 0; s <= 7; s++) for (const dir of ["", "LETTERS", "PICTURES", "GAME
 const names = (dir, s) => CORE.list(dir, s).filter(Boolean).map((f) => f.name), open = (dir, name, s) => CORE.list(dir, s).find((f) => f?.name === name)?.open[0];
 assert.strictEqual(names("", 1)[0], "spider.exe"); assert.ok(!names("", 0).includes("spider.exe") && !names("", 3).includes("spider.exe"));
 assert.deepStrictEqual([0, 3, 4].map((s) => open("", "CELLAR", s)), ["shut", "lock", "files"]); assert.deepStrictEqual([4, 6].map((s) => open("CELLAR", "last.txt", s)), ["shut", "paper"]);
-assert.ok(CORE.says(" garsa ") && CORE.says("GARSA") && !CORE.says("") && !CORE.says("garsas")); assert.ok(PAPERS["1988-02.txt"].join(" ").includes("picture"), "the letter leads to the picture"); assert.ok(read("pictures.js").includes("G A R S A"), "and the picture has the word");
+assert.ok(CORE.says(" magpie ") && CORE.says("MAGPIE") && !CORE.says("") && !CORE.says("magpies")); assert.ok(PAPERS["1988-02.txt"].join(" ").includes("picture"), "the letter leads to the picture"); assert.ok(read("pictures.js").includes("M A G P I E"), "and the picture has the word");
 for (let s = 0; s <= 7; s++) assert.ok(CORE.note(s).text, "there is always a note that says what to do");
 const everything = [...Object.values(PAPERS).flat(), ...TALKS.flat().map((m) => m[1])].join(""); for (const c of new Set(everything)) assert.ok(FONT[c], `no glyph for ${c}`);
 for (const g of Object.values(FONT)) assert.ok(g.length === 16 && g.every((r) => r >= 0 && r < 256));
@@ -46,9 +46,9 @@ function page({ calm = false, store = new Map() } = {}) {
   const els = {}, document = { body: new El("body"), documentElement: new El(), getElementById: (id) => (els[id] ??= new El(id)), querySelector: () => new El(), createElement: (t) => { const e = new El("", t); e.getContext = () => { const c = new Proxy({}, { get: (_, k) => (k === "canvas" ? e : typeof k === "string" ? () => ({ addColorStop() {} }) : undefined), set: () => true }); return c; }; return e; } }; document.activeElement = document.body;
   document.getElementById("screen").getContext = document.createElement("canvas").getContext;
   const w = { document, console, Math, Date, JSON, addEventListener: (t, f) => { heard[t] = f; }, matchMedia: () => ({ matches: calm, addEventListener() {} }), devicePixelRatio: 1, requestAnimationFrame() {}, ResizeObserver: class { observe() {} }, localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } }; w.window = w; vm.createContext(w);
-  vm.runInContext(["font.js", "core.js", "pictures.js", "screen.js", "app.js"].map(read).join("\n"), w, { filename: "calaix.js" });
+  vm.runInContext(["font.js", "core.js", "pictures.js", "screen.js", "app.js"].map(read).join("\n"), w, { filename: "drawer.js" });
   const press = (key, more = {}) => { let stopped = false; heard.keydown({ key, preventDefault() { stopped = true; }, ...more }); return stopped; };
-  return { A: w.CALAIX, document, els, press, store, click: (id) => els[id].on.click({}) };
+  return { A: w.DRAWER, document, els, press, store, click: (id) => els[id].on.click({}) };
 }
 {
   const p = page(), { A, document, press } = p, name = () => A.view.name, until = (f, most = 60) => { for (let t = 0; t < most && !f(); t += .1) A.run(.1); assert.ok(f(), String(f)); };
@@ -64,13 +64,13 @@ function page({ calm = false, store = new Map() } = {}) {
   { const before = A.text(); A.run(5); assert.strictEqual(A.text(), before, "five seconds without a key: not one drop moves"); }
   climb(0); assert.ok(A.saved().best[0] === solve(WALLS[0]).length); until(() => name() === "cut"); until(() => name() === "line"); assert.ok(A.view.script[0][0] === "k", "somebody else is on the line"); talk();
   assert.strictEqual(A.saved().step, STEP.SHUT); assert.strictEqual(A.view.list()[A.view.at].name, "CELLAR"); press("Enter"); assert.strictEqual(name(), "lock"); assert.strictEqual(document.activeElement.id, "word");
-  p.els.word.value = "mar"; press("Enter"); assert.strictEqual(name(), "noise"); until(() => name() === "lock"); assert.ok(A.text().includes("PICTURES")); p.els.word.value = "Garsa"; press("Enter"); assert.strictEqual(A.saved().step, STEP.CELLAR); assert.strictEqual(document.activeElement.id, "screen", "the keyboard comes back to the machine");
+  p.els.word.value = "mar"; press("Enter"); assert.strictEqual(name(), "noise"); until(() => name() === "lock"); assert.ok(A.text().includes("PICTURES")); p.els.word.value = "Magpie"; press("Enter"); assert.strictEqual(A.saved().step, STEP.CELLAR); assert.strictEqual(document.activeElement.id, "screen", "the keyboard comes back to the machine");
   press("Enter"); climb(1); climb(2); until(() => name() === "line");
   until(() => A.view.script[A.view.i]?.[2] === "pulls" || (A.view.script[A.view.i]?.[0] === "y" && (press(A.view.typed >= A.view.script[A.view.i][1].length ? "Enter" : "g"), false)));
   for (let i = 0; i < 10; i++) press("g"); const top = A.view.typed; A.run(12); assert.ok(A.view.typed < top && A.view.typed >= top - 6, "the keeper takes some letters back, never all"); talk();
   assert.strictEqual(A.saved().step, STEP.LETTER); press("Enter"); press("x"); A.paint(); assert.ok(A.text().includes("Ofelia")); press("Enter"); assert.strictEqual(A.saved().step, STEP.OPEN, "every drawer is open");
   assert.strictEqual(page({ store: p.store }).A.saved().step, STEP.OPEN, "the place in the story stays"); p.click("again"); assert.strictEqual(A.saved().step, 0); assert.strictEqual(name(), "boot"); assert.strictEqual(document.activeElement.id, "screen");
-  p.store.set("calaix", "{broken"); assert.strictEqual(page({ store: p.store }).A.saved().step, 0);
+  p.store.set("drawer", "{broken"); assert.strictEqual(page({ store: p.store }).A.saved().step, 0);
   A.at(3); A.files("SETUP", "Glow"); press("ArrowLeft"); assert.strictEqual(A.saved().glow, .9); press("ArrowRight"); press("Escape"); assert.strictEqual(A.view.path, "");
   for (const [dir, s] of [["LETTERS", 3], ["PICTURES", 3], ["GAMES", 6]]) for (const f of names(dir, s).filter((x) => x !== "/..")) { A.at(s); A.files(dir, f); press("Enter"); A.run(.2); press("Escape"); if (name() !== "files") { press("Escape"); } assert.strictEqual(name(), "files", `${f} opens and closes`); }
   // Hold on to the machine: every place of the glass goes back to its own cell.
@@ -85,6 +85,6 @@ function page({ calm = false, store = new Map() } = {}) {
 const html = read("index.html"), after = html.slice(html.indexOf('id="screen"')); assert.ok(html.indexOf('class="site-bar"') < html.indexOf('id="screen"')); assert.ok(!/<a /.test(after), "no link after the screen: Tab and Enter stay in the tribute");
 const own = (html.replace(/<a href="\.\.\/docs[^>]*>/, "") + ["style.css", "app.js", "core.js", "font.js", "pictures.js", "screen.js"].map(read).join("\n")).replace(/docs\/pios-superhot\.md/g, "");
 for (const no of [/super\s*hot/i, /\bpi\s?os\b/i, /omni/i, /guru/i, /file commander/i, /hot\s?switch/i, /mind control/i, /tree dude/i, /readme/i, /replays/i, /\w\.art\b/, /the core\b/i, /TRANSFER.MESSAGE/i, /INCOMING/i, /CHAT ENDED/i, /UPLOADING/i, /UP-FOL/, />FOLDER</, /--FILE->/, /"SUPER"|"HOT"/]) assert.ok(!no.test(own), `not ours: ${no}`);
-assert.ok(!/https?:\/\//.test(own), "no requests outside"); assert.ok(!systems().some((s) => s.homage === "CALAIX" && s.slug !== "pios-superhot"), "the name is new");
+assert.ok(!/https?:\/\//.test(own), "no requests outside"); assert.ok(!systems().some((s) => s.homage === "DRAWER" && s.slug !== "pios-superhot"), "the name is new");
 function systems() { return fs.readFileSync(path.join(__dirname, "../systems.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l)); }
 console.log("pios-superhot: ok");

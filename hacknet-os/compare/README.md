@@ -1,4 +1,4 @@
-# FURGA — comparisons against the reference frames
+# BURROW — comparisons against the reference frames
 
 References: frames in `../../refs/hacknet-os/`. Nothing comes from YouTube.
 Sources and measures in [docs/hacknet-os.md](../../docs/hacknet-os.md).

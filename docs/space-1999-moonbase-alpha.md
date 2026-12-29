@@ -1,4 +1,4 @@
-# OBAGA — homage to the main computer of Space: 1999 (1975–77)
+# NORTHSLOPE — homage to the main computer of Space: 1999 (1975–77)
 
 ## Intent
 
@@ -9,7 +9,7 @@ reference dossier is `memory/research/space-1999-moonbase-alpha.md`. The frames 
 `refs/space-1999-moonbase-alpha/`.
 
 It is a homage, not a copy. The name, the world, the people, the story, all the texts, the face, the signs
-and the lettering are the tribute's own. *Obaga* is Catalan for the side of a valley that gets no sun.
+and the lettering are the tribute's own. A *north slope* is the side of a valley that gets no sun.
 
 ## Goals / Non-goals / Anti-goals
 

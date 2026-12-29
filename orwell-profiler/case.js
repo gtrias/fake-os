@@ -1,5 +1,5 @@
 "use strict";
-/* MIRALL — the case. People, places, texts and rules are our own; none comes from the game.
+/* MIRROR — the case. People, places, texts and rules are our own; none comes from the game.
    In a text, [[id|words]] is a fragment that the system has marked. */
 (() => {
   const HOLDS = 7;              // what a file holds

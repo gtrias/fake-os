@@ -1,9 +1,9 @@
 "use strict";
-/* FURGA: what is drawn by hand. Letters of blocks, one picture for each program,
+/* BURROW: what is drawn by hand. Letters of blocks, one picture for each program,
    the network, the room behind the panels and the strip under the memory.
    The pictures follow the kind and the rhythm of those in the recording, with
    the tribute's own figures and texts. */
-const FURGA_ART = (() => {
+const BURROW_ART = (() => {
   /* ---- block letters: 4 x 5 blocks, 57 x 71 px in the clock of the still ---- */
   const GLYPHS = {
     0: "1111 1001 1011 1101 1111", 1: "0110 1110 0110 0110 0110", 2: "1111 0001 1111 1000 1111", 3: "1111 0001 0111 0001 1111", 4: "1001 1001 1111 0001 0001",
@@ -196,4 +196,4 @@ const FURGA_ART = (() => {
 
   return { sign, blocks, PICTURES, WALLS, spot, strip, MACHINE, LOCK, GLYPHS };
 })();
-if (typeof module !== "undefined") module.exports = FURGA_ART;
+if (typeof module !== "undefined") module.exports = BURROW_ART;

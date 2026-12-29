@@ -1,4 +1,4 @@
-/* Captures of CORDILL in headless Chrome. From the root of the repo:
+/* Captures of TWINE in headless Chrome. From the root of the repo:
      node emily-is-away-im/capture.js <out-dir>           every screen at 1920 × 1080, two at 360 px
      node emily-is-away-im/capture.js --play <out-dir>    five evenings with real keys, mouse and touch
      node emily-is-away-im/capture.js --compare           montages in compare/ (needs ffmpeg and refs/) */
@@ -9,7 +9,7 @@ const { join } = require("node:path");
 const assert = require("node:assert");
 
 const HERE = __dirname, REFS = join(HERE, "..", "refs", "emily-is-away-im");
-const NAMES = `const C = CORDILL, $ = (i) => document.getElementById(i); $("nick").value = "paperboat"; $("name").value = "Alex"; $("nick").dispatchEvent(new Event("input"));`;
+const NAMES = `const C = TWINE, $ = (i) => document.getElementById(i); $("nick").value = "paperboat"; $("name").value = "Alex"; $("nick").dispatchEvent(new Event("input"));`;
 const CHAT = `${NAMES} $("sign").requestSubmit(); $("icon-ok").click(); C.line(); C.halt(); C.chat(); C.halt(); $("typing").textContent = ""; C.hint(""); document.activeElement.blur();`;
 const SAY = (...lines) => lines.map((l) => (l[0] === ">" ? `C.put("paperboat", ${JSON.stringify(l.slice(1))});` : `C.put("tinkite", ${JSON.stringify(l)});`)).join("");
 const ASK = (...l) => `C.choices(${JSON.stringify(l.map((x) => [x, x, ""]))}); C.hint("");`;
@@ -67,29 +67,29 @@ async function play(out) {
       else for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
     };
     const until = async (test) => { for (let i = 0; i < 400; i++) { if (await run(test)) return; await sleep(25); } throw new Error("waited for " + test); };
-    const phase = (p) => until(`CORDILL.phase === "${p}"`);
+    const phase = (p) => until(`TWINE.phase === "${p}"`);
 
     for (const how of ["keyboard", "mouse", "touch"]) {
       const touch = how === "touch";
       await send("Emulation.setDeviceMetricsOverride", { width: touch ? 360 : 1280, height: touch ? 740 : 800, deviceScaleFactor: 1, mobile: touch });
       await send("Emulation.setTouchEmulationEnabled", { enabled: touch });
-      await open("/emily-is-away-im/"); await run("localStorage.clear()"); await open("/emily-is-away-im/"); await run("CORDILL.scale = .04");
+      await open("/emily-is-away-im/"); await run("localStorage.clear()"); await open("/emily-is-away-im/"); await run("TWINE.scale = .04");
       if (how === "keyboard") { for (const c of "kestrel") await key(c); await key("Tab"); await key("Tab"); for (const c of "Noa") await key(c); await key("Enter"); await key("Enter"); await key("Enter"); }
       else { for (const q of ["#any-nick", "#any-name", "#enter", "#grid button:nth-child(5)", "#icon-ok", "#date-go"]) { await point(q, touch); await sleep(60); } }
       for (let evening = 0; evening < 5; evening++) {
-        if (evening) { await until("CORDILL.S.evening === " + evening); }
+        if (evening) { await until("TWINE.S.evening === " + evening); }
         for (;;) {
-          await until(`["choose", "over"].includes(CORDILL.phase)`);
-          if (await run(`CORDILL.phase === "over"`)) break;
-          if (how === "keyboard") { await key("1"); while (await run(`CORDILL.phase === "write"`)) await key("f"); await key("Enter"); }
-          else { await point("#reply button:nth-child(2)", touch); while (await run(`CORDILL.phase === "write"`)) await point("#reply", touch); await phase("full"); await point("#send", touch); }
+          await until(`["choose", "over"].includes(TWINE.phase)`);
+          if (await run(`TWINE.phase === "over"`)) break;
+          if (how === "keyboard") { await key("1"); while (await run(`TWINE.phase === "write"`)) await key("f"); await key("Enter"); }
+          else { await point("#reply button:nth-child(2)", touch); while (await run(`TWINE.phase === "write"`)) await point("#reply", touch); await phase("full"); await point("#send", touch); }
         }
         if (how === "keyboard") await key("Enter"); else await point("#reply button", touch);
       }
-      await until(`CORDILL.front === "w-end"`); await sleep(100);
+      await until(`TWINE.front === "w-end"`); await sleep(100);
       console.log(how, "→", await run(`document.getElementById("end-name").textContent`));
       writeFileSync(join(out, `play_${how}.png`), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
-      await point("#again-last", touch); await until(`CORDILL.phase === "choose"`);
+      await point("#again-last", touch); await until(`TWINE.phase === "choose"`);
     }
     assert.deepEqual(problems, []);
     console.log("no console errors, no outside requests");
@@ -97,7 +97,7 @@ async function play(out) {
 }
 
 async function compare() {
-  const dir = mkdtempSync(join(tmpdir(), "cordill-")), to = join(HERE, "compare");
+  const dir = mkdtempSync(join(tmpdir(), "twine-")), to = join(HERE, "compare");
   await captures(dir); mkdirSync(to, { recursive: true });
   const ff = (...a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a]);
   for (const [name, [, frame]] of Object.entries(STATES)) if (frame) ff("-i", join(REFS, frame), "-i", join(dir, name + ".png"), "-filter_complex", "[0]scale=1280:720[a];[1]scale=1280:720[b];[a][b]hstack", "-q:v", "3", join(to, `compare_${name}.jpg`));

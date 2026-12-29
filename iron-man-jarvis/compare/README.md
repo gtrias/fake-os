@@ -1,4 +1,4 @@
-# GREGAL — comparisons against the reference frames
+# GALE — comparisons against the reference frames
 
 References: frames of the clips FF (`PvYhZT99g1s`), GF (`PjJofEuSA78`), HT
 (`GRCRCzrcAdc`) and BM (`Fbn49boptJg`), downloaded with yt-dlp and cut with
@@ -7,7 +7,7 @@ frames are in `../../refs/iron-man-jarvis/`, named by clip second.
 
 Captures made with `node iron-man-jarvis/capture.js <out-dir>`: headless
 Chrome, picture of exactly 1920x800, `prefers-reduced-motion: reduce`, states
-set with the `window.GREGAL.*` hooks (not film UI).
+set with the `window.GALE.*` hooks (not film UI).
 
 Each `compare_*.jpg`: frame on the left (without its black bars), build on the
 right, same scale.

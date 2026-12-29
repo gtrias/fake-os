@@ -1,4 +1,4 @@
-/* CORRIOL — the relief. Heights, streams and trails are computed from one seed, and the map, the slope under the
+/* FOOTPATH — the relief. Heights, streams and trails are computed from one seed, and the map, the slope under the
    sight, the cost of a route and the walk all read the same numbers. No DOM here. Units are metres; x goes east,
    y goes south. */
 "use strict";

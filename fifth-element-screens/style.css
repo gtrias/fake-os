@@ -1,13 +1,13 @@
-/* FILAT — a homage to the screens of The Fifth Element (1997).
+/* YARN — a homage to the screens of The Fifth Element (1997).
    Colours and positions are measured on the corrected frames of
    refs/fifth-element-screens/ (A-), unless a line says (I). */
-@font-face { font-family: "Filat Mono"; src: url(mono.woff) format("woff"); font-display: block; }   /* B612 Mono, subset: fonts-OFL.txt */
-@font-face { font-family: "Filat Wide"; src: url(wide.woff) format("woff"); font-display: block; }   /* Michroma, subset: fonts-OFL.txt */
+@font-face { font-family: "Yarn Mono"; src: url(mono.woff) format("woff"); font-display: block; }   /* B612 Mono, subset: fonts-OFL.txt */
+@font-face { font-family: "Yarn Wide"; src: url(wide.woff) format("woff"); font-display: block; }   /* Michroma, subset: fonts-OFL.txt */
 
 :root {
   --ink: #000; --text: #79c070; --bright: #78c870; --key: #2d6427; --key-on: #3f7a38; --key-ink: #0f320d; --bar: #62ca5c;
   --alert: #c2502f; --alert-ink: #ece4ee;
-  --sans: "Helvetica Neue", Arimo, "Liberation Sans", Arial, sans-serif; --mono: "Filat Mono", ui-monospace, monospace;
+  --sans: "Helvetica Neue", Arimo, "Liberation Sans", Arial, sans-serif; --mono: "Yarn Mono", ui-monospace, monospace;
   --room: #0b0d0c; --deck: #d6ddd3; --quiet: #93a08f; --edge: #35403a;
 }
 * { box-sizing: border-box; }

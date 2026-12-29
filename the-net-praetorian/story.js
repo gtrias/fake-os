@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA: who sits where, what nine desks wrote in one hour, and what counts as an answer. No DOM here.
+/* FOOTPRINT: who sits where, what nine desks wrote in one hour, and what counts as an answer. No DOM here.
    Everything is invented. Addresses come from the ranges kept for documentation (RFC 5737), names end in .example. */
 (function (root) {
   const sec = (t) => { const [m, s] = t.split(":").map(Number); return m * 60 + s; };

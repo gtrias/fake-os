@@ -1,5 +1,5 @@
 "use strict";
-/* TALAIA, a homage to the light table of the tower in Oblivion (2013).
+/* WATCHTOWER, a homage to the light table of the tower in Oblivion (2013).
    One small world behind three screens: drones over a coast, a ship, and what
    a fallen drone sees. Times marked GIF are read on the sequences published by
    scifiinterfaces; the rest is the tribute's own. */
@@ -479,7 +479,7 @@
     put("analyzing", "text", e.phase === "analyze" ? "ANALYZING" : "");
     show("octagon", e.phase !== "clear");
     put("whoMatch", "text", e.phase === "clear" ? "98% MATCH" : e.phase === "refused" ? "NO MATCH" : e.phase === "analyze" ? `${Math.min(97, Math.floor(e.t / 16.5))}%` : "");
-    put("whoName", "text", e.phase === "clear" ? "MESTRAL, PILOT 08" : e.phase === "refused" ? "UNKNOWN, FOUR LEGS" : "");
+    put("whoName", "text", e.phase === "clear" ? "SIROCCO, PILOT 08" : e.phase === "refused" ? "UNKNOWN, FOUR LEGS" : "");
     const beat = e.phase === "analyze" && !still ? Math.floor(e.t / 80) : e.phase;
     if (last.get("teeth") !== beat) {
       last.set("teeth", beat);
@@ -704,6 +704,6 @@
   drawSwitches();
   put("feed_map", "class", "on");
   go("table");
-  window.TALAIA = { S, step, go, run, power, fall, pick, carry, drop, receive, look, verdict, closed, bearing, drawMarks, drawCursor, drawSwitches, feed, said: () => [say, saidBy] };
+  window.WATCHTOWER = { S, step, go, run, power, fall, pick, carry, drop, receive, look, verdict, closed, bearing, drawMarks, drawCursor, drawSwitches, feed, said: () => [say, saidBy] };
   window.requestAnimationFrame(frameStep);
 })();

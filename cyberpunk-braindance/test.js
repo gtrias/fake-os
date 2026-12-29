@@ -56,7 +56,7 @@ function load({ reduced = false, width = 1920, paint = false } = {}) {
   /* painting is slow and only one part looks at the picture */
   if (!paint) window.SCENE.render = (ctx, t) => window.SCENE.world(t);
   run(app, "app.js", { window, document, SCENE: window.SCENE });
-  const C = window.CALITJA, none = new El("body");
+  const C = window.HAZE, none = new El("body");
   const key = (type, k, on = none, more = {}) => { let stopped = false; window.on[type]({ key: k, target: on, preventDefault() { stopped = true; }, ...more }); return stopped; };
   const point = (type, id, more = {}) => document.on[type]({ target: id ? ids.get(id) : none, button: 0, clientX: 0, clientY: 0, preventDefault() {}, ...more });
   return {

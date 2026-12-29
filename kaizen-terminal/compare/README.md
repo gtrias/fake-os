@@ -1,4 +1,4 @@
-# ARNA — comparisons against the reference frames
+# MOTH — comparisons against the reference frames
 
 References: frames in `../../refs/kaizen-terminal/`. Nothing comes from YouTube. Sources in [docs/kaizen-terminal.md](../../docs/kaizen-terminal.md).
 

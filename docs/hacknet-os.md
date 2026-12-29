@@ -1,4 +1,4 @@
-# FURGA — homage to the hacker desktop of Hacknet (2015)
+# BURROW — homage to the hacker desktop of Hacknet (2015)
 
 ## Intent
 
@@ -9,8 +9,8 @@ reference dossier is `memory/research/hacknet-os.md`. The frames are in
 `refs/hacknet-os/`.
 
 It is a homage, not a copy. The name, the machines, the people, the programs,
-the theme names, every figure and all texts are the tribute's own. *Furga* is
-Catalan: “it rummages”, or “poke about!”.
+the theme names, every figure and all texts are the tribute's own. A burrow is a hole
+that an animal digs: here, the attic from which you poke into other machines.
 
 ## Goals / Non-goals / Anti-goals
 

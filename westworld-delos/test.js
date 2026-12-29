@@ -1,5 +1,5 @@
 "use strict";
-/* ARGILA: the page's own scripts on a DOM stub. Run: node westworld-delos/test.js */
+/* CLAY: the page's own scripts on a DOM stub. Run: node westworld-delos/test.js */
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -28,7 +28,7 @@ globalThis.addEventListener = () => {};
 globalThis.requestAnimationFrame = () => {};
 for (const f of ["shapes.js", "people.js", "app.js"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, f), "utf8"), { filename: f });
 
-const A = globalThis.ARGILA, { S, act, step, draw, NAMES } = A;
+const A = globalThis.CLAY, { S, act, step, draw, NAMES } = A;
 const at = (n) => NAMES.indexOf(n);
 const settle = () => { step(16); draw(); };
 const press = (key, target = null) => { let stopped = false; document.on.keydown.forEach((f) => f({ key, target, preventDefault() { stopped = true; } })); settle(); return stopped; };

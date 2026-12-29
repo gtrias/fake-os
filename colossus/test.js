@@ -1,5 +1,5 @@
 "use strict";
-/* Tests of PENYAL. Run: node colossus/test.js
+/* Tests of CRAG. Run: node colossus/test.js
    First the machine alone (talk.js has no DOM), then the page on a small DOM stub:
    the visitor types, presses and throws the switches, and reaches each end. */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
@@ -123,7 +123,7 @@ doc.body = new El("body");
 const media = { matches: false, addEventListener() {} };
 const box = vm.createContext({ document: doc, window: win, matchMedia: () => media, setInterval: (f) => (ticker = f), setTimeout: () => 0, performance: { now: () => clock }, console, Math, Date });
 vm.runInContext(["map", "talk", "art", "app"].map((f) => fs.readFileSync(path.join(__dirname, `${f}.js`), "utf8").replace(/if \(typeof module.*$/m, "")).join("\n"), box);
-const $ = doc.getElementById, page = box.window.PENYAL;
+const $ = doc.getElementById, page = box.window.CRAG;
 const pass = (seconds, until = () => false) => { for (let t = 0; t < seconds * 25 && !until(); t++) { clock += 40; ticker(); } };
 const type = (text) => { $("field").value = text; $("form").fire("submit"); };
 const press = (label) => { const b = $("moves").kids.find((k) => k.textContent === label); assert.ok(b, `button “${label}” among ${$("moves").kids.map((k) => k.textContent)}`); b.fire("click"); };

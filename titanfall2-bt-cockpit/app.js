@@ -1,12 +1,12 @@
-/* BASTAIX: the clock, the picture, the keys and the sound. */
-const BASTAIX = (() => {
+/* PORTER: the clock, the picture, the keys and the sound. */
+const PORTER = (() => {
   const { clamp, mix, ease } = KIT, { LINK, HABITS, ASK } = STORY, $ = (id) => document.getElementById(id);
   const quiet = matchMedia("(prefers-reduced-motion: reduce)"), slim = matchMedia("(max-width: 700px)"), view = $("view"), c = view.getContext("2d");
   let S = STORY.fresh(), held = false, last = 0, dirty = true, keysDown = new Set();
   const still = () => quiet.matches;
 
   /* ---- words ---- */
-  const say = (text, seconds = 2 + text.length * .062) => { S.sub = text; S.subFor = seconds; $("sub").textContent = text ? `BASTAIX: ${text}` : ""; $("sub").hidden = !text; };
+  const say = (text, seconds = 2 + text.length * .062) => { S.sub = text; S.subFor = seconds; $("sub").textContent = text ? `PORTER: ${text}` : ""; $("sub").hidden = !text; };
   const put = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text; };
   const WORDS = {
     open: ["Get Elna Roure out of the storm.", "She is alone on the roof of the weir house. This is the machine that will carry her, and it does not know you yet."],
