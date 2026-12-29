@@ -30,6 +30,7 @@ static HTML/CSS/JS, served as-is.
 | TORNADA | Tribute to the time circuits, *Back to the Future* (1985) | `bttf-time-circuits/` — available |
 | GRANA | Tribute to the dashboard of *Knight Rider*, seasons 3–4 (1984–86) | `kitt-dash/` — available |
 | GALENA | Tribute to the Codec, *Metal Gear Solid* (1998) | `mgs-codec/` — available |
+| VETLLA | Tribute to the terminal of the Swan station, *Lost* (2004–2010) | `lost-swan/` — available |
 
 ## Archive / encyclopedia
 

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETLLA — tribute to a green terminal that must be fed · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT part of the terminal. -->
+  <nav class="views" aria-label="Collection">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">VETLLA · lock house on a salt canal</span>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">VETLLA terminal</h1>
+
+    <!-- The set. Drawing units: the dark recess of the monitor is 1000 x 600,
+         its corner is 0,0. Every number is read on the corrected frame. -->
+    <div class="set" id="set" tabindex="-1" role="group" aria-label="Terminal and keyboard">
+      <svg class="scene" viewBox="-60 -105 1125 1430" aria-hidden="true">
+        <defs>
+          <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfefe"/><stop offset=".72" stop-color="#eaf8f7"/><stop offset="1" stop-color="#8fa79c"/></linearGradient>
+          <linearGradient id="face" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b4a22"/><stop offset=".07" stop-color="#53694f"/><stop offset=".9" stop-color="#577264"/><stop offset="1" stop-color="#3a5528"/></linearGradient>
+          <linearGradient id="post" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d776f"/><stop offset=".45" stop-color="#3b6051"/><stop offset="1" stop-color="#1d5239"/></linearGradient>
+          <linearGradient id="sill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b7a78"/><stop offset="1" stop-color="#8fb0b2"/></linearGradient>
+          <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5a4f"/><stop offset=".6" stop-color="#244b3e"/><stop offset="1" stop-color="#38564f"/></linearGradient>
+          <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeef5"/><stop offset=".35" stop-color="#ddfafb"/><stop offset="1" stop-color="#d6f4f7"/></linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fada8" stop-opacity="0"/><stop offset=".3" stop-color="#8fada8" stop-opacity=".85"/><stop offset=".72" stop-color="#8fada8" stop-opacity=".75"/><stop offset="1" stop-color="#8fada8" stop-opacity="0"/></linearGradient>
+          <radialGradient id="glass" cx=".72" cy=".3" r=".8"><stop offset="0" stop-color="#010b09"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <radialGradient id="lamp"><stop offset="0" stop-color="#ffc9d2"/><stop offset=".35" stop-color="#dd6b80"/><stop offset=".6" stop-color="#8a1226"/><stop offset="1" stop-color="#4a0010" stop-opacity="0"/></radialGradient>
+          <filter id="halo" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="soft" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation=".7"/></filter>
+        </defs>
+
+        <!-- monitor face -->
+        <path fill="url(#face)" d="M-46 -60H1047V652q0 8 -8 8H-38q-8 0 -8 -8Z"/>
+        <path fill="url(#bevel)" d="M-46 -50V-70q0 -28 30 -28H1017q30 0 30 28V-50Z"/>
+        <path fill="url(#shine)" d="M-46 -50H1047L1000 -7H0Z"/>
+        <path fill="#9db8ae" d="M0 -7H1000V0H0Z"/>
+        <path fill="#7f9b83" opacity=".5" d="M-46 648H1047V652q0 8 -8 8H-38q-8 0 -8 -8Z"/>
+        <path fill="#030504" d="M0 0H1000V600H0Z"/>
+        <!-- mould round the tube: thin line, sill and post -->
+        <path fill="url(#glass)" d="M26 30H750L722 560H48Z"/>
+        <path fill="#626b68" d="M21 42h5L48 560H39Z"/>
+        <path fill="url(#sill)" d="M42 562 700 552 745 584 36 586Z"/>
+        <path fill="url(#post)" d="M748 18H758V578L712 556Q736 420 748 18Z"/>
+        <path fill="#16382a" opacity=".55" d="M330 0H760V34Q560 14 330 0Z"/>
+
+        <!-- side panel: plate, lamp, two compartments -->
+        <path fill="url(#plate)" d="M757 285H972V382H757Z"/>
+        <g fill="none" stroke="#0b1e17" stroke-width="4.5">
+          <circle cx="795" cy="334" r="30"/>
+          <path d="M795 313q-15 17 -9 28q9 12 18 0q6 -11 -9 -28ZM776 352h38M832 319H970M832 351H970"/>
+        </g>
+        <text x="832" y="342" font-size="17" textLength="136" fill="#0b1e17" class="print">LOCK HOUSE 5</text>
+        <path fill="none" stroke="#121917" stroke-width="5" d="M764 390V576H968V440M862 392V576"/>
+        <path fill="none" stroke="#2c3934" stroke-width="3" d="M770 577H966V480"/>
+        <circle cx="902" cy="407" r="17" fill="url(#lamp)"/>
+
+        <!-- the only text of the screen -->
+        <g id="tube">
+          <path id="textHalo" fill="#43f74d" opacity=".75" filter="url(#halo)"/>
+          <g filter="url(#soft)">
+            <path id="textEdge" fill="#6af57e" stroke="#4fe763" stroke-width="1.6"/>
+            <path id="textCore" fill="#a3f0b2" opacity=".8"/>
+          </g>
+          <g id="cursor">
+            <path id="cursorHalo" fill="#1fae2c" opacity=".8" filter="url(#halo)"/>
+            <path id="cursorEdge" fill="#6af57e" stroke="#4fe763" stroke-width="1.6"/>
+            <path id="cursorCore" fill="#a3f0b2" opacity=".8"/>
+          </g>
+        </g>
+
+        <!-- stand -->
+        <path fill="#050203" d="M-40 660H1040V697H-40Z"/>
+        <path fill="#63795f" d="M-50 726H1060V792H-50Z"/>
+        <path fill="#bcd8d8" d="M-34 696H1044L1060 728H-50Z"/>
+        <path fill="#060303" d="M20 772H992q16 0 20 22L1024 830H-8L2 794q4 -22 18 -22Z"/>
+
+        <!-- keyboard deck: units of its own plane, one key = 53.7 -->
+        <g transform="translate(20 814) scale(.95)">
+          <path fill="#6c8e8e" d="M-28 100H1036V498q0 28 -28 28H0q-28 0 -28 -28Z"/>
+          <path fill="url(#deck)" d="M-16 -4q2 -20 22 -20H1000q20 0 22 20L1032 118V462q0 26 -26 26H2q-26 0 -26 -26V118Z"/>
+          <path fill="#accfd3" d="M-20 81H1028L1032 118H-24Z"/>
+          <path fill="none" stroke="#7f9fa5" stroke-width="3" d="M95 -20V128M912 -20V128M45 193H962"/>
+          <path fill="#f4ffff" d="M385 -14H665V28H385Z"/>
+          <path fill="#0a0d0e" d="M385 -24H665V-12H385Z"/>
+          <text x="525" y="19" font-size="27" text-anchor="middle" letter-spacing="9" fill="#41605d" class="print">VETLLA</text>
+          <path fill="#859a9c" d="M196 160H898V402H182V266H169V213H196Z"/>
+        </g>
+      </svg>
+      <div id="keys" class="keys" role="group" aria-label="Keyboard"></div>
+      <p class="sr-only" id="spoken"></p>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT part of the terminal. -->
+    <section class="desk" aria-label="Controls">
+      <p class="lead">Every round, someone types the sequence here and presses EXECUTE before the time runs out. This round is yours.</p>
+      <dl class="facts">
+        <div><dt>Sequence</dt><dd id="sequence"></dd></div>
+        <div><dt>Time left</dt><dd id="time" role="timer" aria-live="off"></dd></div>
+      </dl>
+      <p class="status" id="status" role="status"></p>
+      <div class="pad" id="pad" role="group" aria-label="Keypad"></div>
+      <div class="buttons">
+        <button type="button" id="skip" class="main"></button>
+        <button type="button" id="hold" aria-pressed="false">Hold the clock</button>
+        <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      </div>
+      <p class="hint"><kbd>0</kbd>–<kbd>9</kbd> and <kbd>Space</kbd> type · <kbd>Backspace</kbd> or <kbd>←</kbd> takes one back · <kbd>Enter</kbd> is EXECUTE</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

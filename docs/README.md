@@ -99,6 +99,10 @@ Each system has a documentation post with the following structure:
 
 - [GALENA](mgs-codec.md): Tribute to the Codec radio with its own name, portraits, frequencies, and talks.
 
+### Lost (2004–2010)
+
+- [VETLLA](lost-swan.md): Tribute to the green terminal of the hatch with its own name, station, sequence, and times.
+
 ## Methodology
 
 All tributes follow the same methodology:
