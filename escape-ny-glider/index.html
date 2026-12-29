@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESTEL — a glider over a dark city · fake-os</title>
+<!-- Homage; the film is named only in the data sheet. -->
+<!-- No webfonts and no network requests: the lettering is drawn in letters.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Bar of the collection, not film interface: site/bar.css. -->
+  <nav class="site-bar" aria-label="ESTEL screens">
+    <a href="../">← collection</a>
+    <strong>ESTEL</strong>
+    <a href="../docs/escape-ny-glider.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="pause" aria-pressed="false">Pause <kbd>P</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-map" aria-controls="view-map" aria-selected="true">Island <kbd>I</kbd></button>
+        <button type="button" role="tab" id="tab-flight" aria-controls="view-flight" aria-selected="false">Flight <kbd>F</kbd></button>
+        <button type="button" role="tab" id="tab-room" aria-controls="view-room" aria-selected="false">Control room <kbd>C</kbd></button>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <!-- The opening map -->
+    <section class="view" id="view-map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="screen" id="mapScreen"></div>
+      <div class="console">
+        <p class="say">The bridges of Noctera are shut and its lights are out. Tonight a glider without engine carries medicine to one of its roofs.</p>
+        <p class="keys"><button type="button" class="main" id="go">Fly the glider</button></p>
+      </div>
+    </section>
+
+    <!-- The navigation screen of the glider -->
+    <section class="view" id="view-flight" role="tabpanel" aria-labelledby="tab-flight" hidden>
+      <div class="screen" id="stage">
+        <canvas id="city" aria-hidden="true"></canvas>
+        <canvas id="glass" role="img" aria-label="View from the glider: the city in green lines, a blue cross and a red dot on the roof to reach"></canvas>
+      </div>
+      <div class="console">
+        <p class="say" id="say" role="status" aria-live="polite"></p>
+        <p class="keys" role="group" aria-label="Views">
+          <button type="button" id="view-nose" aria-pressed="true">1 Nose</button>
+          <button type="button" id="view-tail" aria-pressed="false">2 Tail</button>
+          <button type="button" id="view-port" aria-pressed="false">3 Port</button>
+          <button type="button" id="view-starboard" aria-pressed="false">4 Starboard</button>
+          <button type="button" id="view-down" aria-pressed="false">5 Down</button>
+        </p>
+        <p class="keys" role="group" aria-label="Controls">
+          <button type="button" id="left" aria-label="Bank left">←</button>
+          <button type="button" id="up" aria-label="Nose up">↑</button>
+          <button type="button" id="down" aria-label="Nose down">↓</button>
+          <button type="button" id="right" aria-label="Bank right">→</button>
+          <button type="button" id="brake" aria-pressed="false">B Brake</button>
+          <button type="button" id="help" aria-pressed="true">H Help me fly</button>
+          <button type="button" id="auto" aria-pressed="false">O Autopilot</button>
+          <button type="button" id="again">R Start again</button>
+          <button type="button" id="other">N Other roof</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- The control room: neon map, wall of lamps, round radars -->
+    <section class="view" id="view-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+      <div class="screen neon" id="neonScreen"></div>
+      <div class="bank">
+        <canvas id="lamps" role="img" aria-label="Wall of lamps. Each row is a figure of the flight in binary; press a panel to read it."></canvas>
+        <canvas id="radars" role="img" aria-label="Two round radars: echoes around the glider, and its way down seen from the side"></canvas>
+      </div>
+      <div class="console">
+        <p class="say" id="roomSay" role="status" aria-live="polite"></p>
+        <p class="keys" role="group" aria-label="Roof to reach">
+          <button type="button" id="roof-0" aria-pressed="true">Roof 1 North star</button>
+          <button type="button" id="roof-1" aria-pressed="false">Roof 2 Long street</button>
+          <button type="button" id="read">L Read the lamps</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="city.js"></script>
+  <script src="letters.js"></script>
+  <script src="flight.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
