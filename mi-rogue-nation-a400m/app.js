@@ -153,7 +153,8 @@
     large(false); m.took = performance.now() - t0; adapt(); m.full = true; side();
   };
   const adapt = () => { if (m.took > 400 && m.scale > .45) m.scale = Math.max(.45, m.scale * .6); };
-  const draw = () => { if (!m.raf) { if (!before || performance.now() - before > 200) before = performance.now(); m.raf = requestAnimationFrame(frame); } };
+  // Before the first show() there is no view to draw: the size of the room can be reported while the fonts still load.
+  const draw = () => { if (!m.raf && fly.to) { if (!before || performance.now() - before > 200) before = performance.now(); m.raf = requestAnimationFrame(frame); } };
 
   /* ---- sound: a few own tones, off until asked for ---- */
   let audio = null; const TONES = { ok: [[880, 0, .05]], no: [[196, 0, .12], [174, .1, .16]], done: [[523, 0, .12], [659, .1, .12], [784, .2, .26]] };

@@ -535,8 +535,9 @@ Run every command from the root of the repo.
 
 1. Build the tribute in `<slug>/` (lower case, digits and hyphens). Do not share
    code between systems until it repeats. Every page has the same bar at the top,
-   from `site/bar.css`; do not write another one. Load it after the page's own
-   styles:
+   from `site/bar.css`; do not write another one. The `<title>` ends with
+   ` · fiction-os`; the build stops if it does not. Load the bar after the page's
+   own styles:
 
    ```html
    <link rel="stylesheet" href="style.css">

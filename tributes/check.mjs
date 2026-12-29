@@ -20,6 +20,14 @@ const systems = new Set();
 let done = 0;
 let invalid = 0;
 
+// Why a test failed: "timeout", or the first line that names an error, else the first line of the error output.
+function reason({ error, status, signal, stdout, stderr }) {
+  if (error) return error.code === "ETIMEDOUT" ? "timeout" : error.message;
+  const lines = `${stderr}\n${stdout}`.split("\n").map((line) => line.trim()).filter(Boolean);
+  const line = lines.find((l) => /^(FAIL|\w*Error)\b/.test(l)) ?? stderr.split("\n").find((l) => l.trim())?.trim();
+  return line ?? `no message, ${signal ?? `code ${status}`}`;
+}
+
 const isFile = (path) => existsSync(join(root, path)) && statSync(join(root, path)).size > 0;
 
 for (const entry of entries) {
@@ -42,8 +50,8 @@ for (const entry of entries) {
   }
   if (!home.includes(`${slug}/`)) problems.push("not linked from the home page");
   if (problems.length === 0) {
-    const run = spawnSync(process.execPath, [`${slug}/test.js`], { cwd: root, timeout: 60_000 });
-    if (run.status !== 0) problems.push("test fails");
+    const run = spawnSync(process.execPath, [`${slug}/test.js`], { cwd: root, timeout: 60_000, encoding: "utf8" });
+    if (run.error || run.status !== 0) problems.push(`test fails: ${reason(run)}`);
   }
   if (problems.length) {
     invalid += 1;

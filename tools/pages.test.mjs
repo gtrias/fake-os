@@ -31,15 +31,10 @@ const CONTRAST = `(async () => {
 })()`;
 
 // Loads every image, also one that a script adds meanwhile. Returns those with no picture after 15 seconds.
-// A Chrome that has just started sometimes cancels image requests by itself (ERR_ABORTED), so those are asked for again.
 const MISSING_IMAGES = `(async () => {
-  for (let start = Date.now(), again = start + 1000; ;) {
+  for (const start = Date.now(); ;) {
     const missing = [...document.images].filter((i) => { i.loading = "eager"; return !i.naturalWidth; });
     if (!missing.length || Date.now() > start + 15000) return missing.map((i) => i.currentSrc || i.outerHTML);
-    if (Date.now() > again) {
-      again += 1000;
-      for (const i of missing) if (i.complete) i.src = i.src;
-    }
     await new Promise((r) => setTimeout(r, 50));
   }
 })()`;

@@ -137,7 +137,8 @@
   still.addEventListener("change", () => { run.clear(); old = null; paint(); });
   globalThis.MARGINALIA = {
     W, S, act: act_, get frames() { return frames; }, get took() { return paint.took; }, get heavy() { return heavy; }, moving, paint, layout, blocks: () => blocks, hits: () => hits, part,
-    freeze() { frozen = true; heavy = false; if (asked) cancelAnimationFrame(asked); asked = 0; }, skip(s) { step(s); paint(); }, settle() { listen(); run.clear(); old = null; paint(); },
+    /* A picture that was asked for is drawn now, or the one of the view before would stay. */
+    freeze() { frozen = true; heavy = false; if (asked) { cancelAnimationFrame(asked); asked = 0; paint(); } }, skip(s) { step(s); paint(); }, settle() { listen(); run.clear(); old = null; paint(); },
   };
   words(); layout(); paint(); glass.focus({ preventScroll: true });
   document.fonts.load('500 10px "Slate Mono"').then(() => Promise.all(['700 10px "Slate Mono"', 'italic 500 10px "Slate Mono"', '400 10px "Slip Mono"'].map((f) => document.fonts.load(f)))).then(() => { P.forget(); layout(); paint(); globalThis.MARGINALIA.ready = true; });
