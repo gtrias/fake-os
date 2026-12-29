@@ -279,6 +279,10 @@ Each system has a documentation post with the following structure:
 
 - [FANALER](ctos-profiler.md): Homage to the profiler of the game, with its own name, square, thirty people, faces, facts, wires, and texts, and an evening on which two of them can be helped.
 
+### The Net (1995)
+
+- [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
+
 ## Methodology
 
 All tributes follow the same methodology:
