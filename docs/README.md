@@ -399,6 +399,9 @@ Each system has a documentation post with the following structure:
 
 - [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
 
+### The Operator (2024)
+
+- [PLUMBLINE](the-operator-fbi.md): Homage to the desktop of the game, with its own agency, seal, people, case, and texts: a register that is wrong about a person, and a line that joins a question to its answer.
 ### Nauticrawl (2019)
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
@@ -410,6 +413,18 @@ Each system has a documentation post with the following structure:
 ### Spy (2015)
 
 - [HEARSAY](spy-cia-basement.md): Homage to the guidance map of the film, with its own name, town, streets, people, errands, and texts: a red way, a green way, and a man with a tuba who hears about half of what he is told.
+
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
+
+### Electric Dreams: Impossible Planet (2017)
+
+- [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
+
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
 
 ## Methodology
 

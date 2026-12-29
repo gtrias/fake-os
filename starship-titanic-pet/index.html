@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUTTONHOLE — talk your way in to supper · fiction-os</title>
+<meta name="description" content="A talking panel on the liner Immoderate. A stubborn steward stands between you and supper; write to him until he opens the door.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body data-skin="stone" data-mode="natter">
+<nav class="site-bar" aria-label="BUTTONHOLE">
+  <a href="../">← collection</a>
+  <strong>BUTTONHOLE</strong>
+  <a href="../docs/starship-titanic-pet.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="group" aria-label="Face of the panel">
+      <button type="button" data-skin="stone" aria-pressed="true">Stone</button>
+      <button type="button" data-skin="silver" aria-pressed="false">Silver</button>
+      <button type="button" data-skin="wood" aria-pressed="false">Red wood</button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <div id="stage">
+    <div id="scene">
+      <img id="room" src="pictures/room.webp" alt="" width="1200" height="680">
+      <img id="supper" alt="" width="1200" height="680" hidden>
+      <img id="left" class="part" alt="" hidden>
+      <img id="back" class="part" alt="" hidden>
+      <img id="mouth" class="part" alt="" hidden>
+      <svg viewBox="0 0 1200 680" aria-hidden="true">
+        <g id="hands" stroke="#14101a" stroke-linecap="round"><line id="hour" x1="896" y1="92" x2="896" y2="66" stroke-width="6"/><line id="minute" x1="896" y1="92" x2="896" y2="54" stroke-width="3.5"/><circle cx="896" cy="88" r="4" fill="#d9a94e" stroke="none"/></g>
+        <g id="notes" fill="#fff1c4" stroke="#4b2747" stroke-width="1.5" hidden><path d="M1100 236v-40l24-6v38a10 7 0 1 1-5-6v-22l-14 4v32a10 7 0 1 1-5 0z"/><path d="M1052 170v-34a22 22 0 0 0 14 14v8a22 22 0 0 1-9-6v24a10 7 0 1 1-5-6z"/><path d="M1108 128v-30l20-5v29a8 6 0 1 1-4-5v-16l-12 3v24a8 6 0 1 1-4 0z"/></g>
+      </svg>
+      <button type="button" class="robot" id="room-pomfret" data-who="pomfret" aria-label="Talk to Pomfret, the steward at the door"></button>
+      <button type="button" class="robot" id="room-guest" hidden></button>
+    </div>
+    <section id="panel" aria-label="The panel in your buttonhole">
+      <div id="face">
+        <svg id="dials" viewBox="0 0 20 108" aria-hidden="true"></svg>
+        <div id="natter" class="mode">
+          <div id="portrait" class="well"><i></i></div>
+          <button type="button" class="arrow up" id="log-up" aria-label="Earlier lines"><svg viewBox="0 0 9 22"><path class="lit" d="M5 1.8 9 21H1.4z"/><path d="M4.5 1 8.4 20.4H.8z"/></svg></button>
+          <button type="button" class="arrow down" id="log-down" aria-label="Later lines"><svg viewBox="0 0 9 22"><path class="lit" d="M5 21 9 2H1.4z"/><path d="M4.5 20.4 8.4 1.2H.8z"/></svg></button>
+          <div id="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="-1"></div>
+          <form id="ask" autocomplete="off"><label for="say">Write to <span id="to">Pomfret</span></label><input id="say" type="text" maxlength="160" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send"><span id="dots" aria-hidden="true" hidden>...</span></form>
+          <button type="button" class="well call" id="call-tansy" data-call="tansy" aria-pressed="false" aria-label="Call Tansy, the tea robot" title="Call Tansy, the tea robot"><i></i></button>
+          <button type="button" class="well call" id="call-barnaby" data-call="barnaby" aria-pressed="false" aria-label="Call Barnaby, the baggage robot" title="Call Barnaby, the baggage robot"><i></i></button>
+        </div>
+        <div id="pockets" class="mode" hidden></div>
+        <div id="meddler" class="mode" hidden></div>
+        <div id="modes" role="group" aria-label="Drawings of the panel">
+          <button type="button" id="mode-natter" data-mode="natter" aria-pressed="true" aria-label="Natter: talk" title="Natter (F1)"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.8"/><path d="M3.4 6.6Q7 11.5 10.6 6.6zM5 4h.1M9 4h.1"/></svg></button>
+          <button type="button" id="mode-pockets" data-mode="pockets" aria-pressed="false" aria-label="Pockets: what you carry" title="Pockets (F2)"><svg viewBox="0 0 14 14"><path d="M1.2 2v6.5L7 12.6l5.8-4.1V2M1.2 5.2H4M10 5.2h2.8"/></svg></button>
+          <button type="button" id="mode-meddler" data-mode="meddler" aria-pressed="false" aria-label="Meddler: work the room" title="Meddler (F3)"><svg viewBox="0 0 14 14"><path d="M1.5 12.4h11M4 12V9.6h6V12M7 9.4 10 3.6"/><circle cx="10.6" cy="2.6" r="1.5"/></svg></button>
+          <button type="button" id="mode-stairs" data-mode="stairs" aria-label="Fourth drawing" title="Fourth drawing"><svg viewBox="0 0 14 14"><path d="M1 12.4h3.2V9.2h3V6h3V2.8H13"/></svg></button>
+          <button type="button" id="mode-window" data-mode="window" aria-label="Fifth drawing" title="Fifth drawing"><svg viewBox="0 0 14 14"><path d="M1.6 12.4V6.6a5.4 5.2 0 0 1 10.8 0v5.8zM1.6 8.2h10.8M7 1.6v10.8"/></svg></button>
+        </div>
+      </div>
+      <span id="tab" aria-hidden="true">Natter</span>
+    </section>
+  </div>
+  <section id="card" aria-label="Your evening">
+    <p id="goal"><b>You want supper.</b> Talk Pomfret into opening the door.</p>
+    <ul id="list"><li id="has-tie">a collar</li><li id="has-chit">a signed chit</li><li id="has-reason">a reason</li></ul>
+    <div id="tools"><button type="button" id="hint">Hint</button><button type="button" id="again">Start again</button></div>
+    <p id="clue" role="status"></p>
+  </section>
+</main>
+<noscript>Pomfret needs JavaScript to say no.</noscript>
+<script src="talk.js"></script>
+<script src="lines.js"></script>
+<script src="game.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

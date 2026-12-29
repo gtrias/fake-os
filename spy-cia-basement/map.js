@@ -73,12 +73,12 @@
   }
 
   /* The town of the cyan screens, without anything that moves. */
-  function town(g, L, { block, glow, dim = 1 }) {
+  function town(g, L, { block, glow, dim = 1, quick }) {
     const { W, H, k } = L; g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
     streets(g, L, CYAN); if (block) red(g, L, block, glow, dim < .8 ? 1 : .45, [[26, .12], [12, .2], [1, .22]]);
     blocks(g, L, CYAN, dim); if (block) red(g, L, block, glow, dim < .8 ? .8 : .3, [[44, .05], [20, .08]]);
     grid(g, L, "rgba(206,212,212,.55)"); names(g, L, "rgba(205,214,214,.85)");
-    g.fillStyle = "rgba(150,190,200,.13)"; const s = 20 * k; for (let y = s / 2; y < H; y += s) for (let x = s / 2; x < W; x += s) g.fillRect(x | 0, y | 0, 1, 1);
+    g.fillStyle = "rgba(150,190,200,.13)"; const s = 20 * k; if (!quick) for (let y = s / 2; y < H; y += s) for (let x = s / 2; x < W; x += s) g.fillRect(x | 0, y | 0, 1, 1);
     g.drawImage(squares(W, H, k, L.cam.pitch > .1 ? .7 : .84, 9, "#000"), 0, 0); over(g, W, H, k);
   }
 
@@ -111,11 +111,11 @@
   function haze(g, W, H, k, spots, more) {
     if (!more) { g.fillStyle = "#232532"; g.fillRect(0, 0, W, H); } for (const [x, y, r, c] of spots) { const X = W * x, Y = H * y, G = g.createRadialGradient(X, Y, 0, X, Y, r * H); G.addColorStop(0, `rgba(${c})`); G.addColorStop(1, `rgba(${c.replace(/,[^,]*$/, ",0")})`); g.fillStyle = G; g.fillRect(0, 0, W, H); }
   }
-  function greyTown(g, L, { spots, dim = 1, edge = .82, lit = null, mode }) {
+  function greyTown(g, L, { spots, dim = 1, edge = .82, lit = null, mode, quick }) {
     const { W, H, k } = L; haze(g, W, H, k, spots); const pts = [...SHORE.near.map((p) => L(...p)), ...[...SHORE.far].reverse().map((p) => L(...p))].filter(Boolean); if (pts.length > 4) poly(g, pts, mode === "far" ? "rgba(168,172,160,.42)" : "rgba(150,156,140,.24)");
     g.lineJoin = "round"; for (const [q, w, a] of [[SHORE.near, 16, .55], [SHORE.mid, 5, .3], [SHORE.far, 18, .5]]) { const s = q.map((p) => L(...p)).filter(Boolean); if (s.length > 1) { g.strokeStyle = `rgba(206,204,196,${a})`; g.lineWidth = Math.max(1, w * L.scale * .6); g.beginPath(); trace(g, s, false); g.stroke(); } }
     const far = mode === "far" ? 1.25 : 1; for (const [kind, w, a] of [[0, 4, .13], [1, 6, .26], [2, 9, .7]]) { g.strokeStyle = `rgba(214,210,202,${a * far})`; g.lineWidth = Math.max(kind === 2 ? 1.5 : .6, w * L.scale); g.beginPath(); for (const [p, q, t] of FAR.lines) if (t === kind) { const s = L(...p), e = L(...q); if (s && e) { g.moveTo(s[0], s[1]); g.lineTo(e[0], e[1]); } } g.stroke(); }
-    g.fillStyle = `rgba(206,206,190,${mode === "far" ? .3 : .12})`; for (const [x, y, s, a] of FAR.specks) { const p = L(x, y, s); if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue; const r = Math.max(1, s * F * k / p[2] * (mode === "far" ? .45 : 1)); g.globalAlpha = .4 + a * .9 > 1 ? 1 : .4 + a * .6; g.fillRect(p[0], p[1], r * (1 + a), r * .7); } g.globalAlpha = 1;
+    g.fillStyle = `rgba(206,206,190,${mode === "far" ? .3 : .12})`; const bins = [[], [], []]; for (let i = 0; i < FAR.specks.length; i += quick ? 3 : 1) { const [x, y, s, a] = FAR.specks[i], p = L(x, y, s); if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue; const r = Math.max(1, s * F * k / p[2] * (mode === "far" ? .45 : 1)); bins[a * 3 | 0].push([p[0], p[1], r * (1 + a), r * .7]); } bins.forEach((b, i) => { g.globalAlpha = .5 + i * .2; g.beginPath(); for (const q of b) g.rect(...q); g.fill(); }); g.globalAlpha = 1;
     const G = mode === "far" ? { ...GREY, street: "rgba(236,228,222,.95)", alpha: .2 } : mode === "target" ? { ...GREY, street: "rgba(222,216,208,.62)", alpha: .5 } : GREY; streets(g, L, G, mode === "far" ? .5 : mode === "target" ? .5 : 1); blocks(g, L, G, dim, lit); if (mode !== "far") grid(g, L, "rgba(214,214,204,.2)");
     if (mode === "far") { g.save(); g.translate(W * .5, H * .48); g.scale(1, .4); const D = g.createRadialGradient(0, 0, H * .46, 0, 0, H * 1.12); D.addColorStop(0, "rgba(18,18,24,0)"); D.addColorStop(.45, "rgba(18,18,24,.7)"); D.addColorStop(1, "rgba(18,18,24,.95)"); g.fillStyle = D; g.fillRect(-W, -H * 2, W * 2, H * 4); g.restore(); haze(g, W, H, k, spots, true); }
     g.drawImage(squares(W, H, k, edge, 21, "#15161b"), 0, 0); const V = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .86); V.addColorStop(0, "rgba(16,16,20,0)"); V.addColorStop(1, `rgba(9,9,12,${mode === "far" ? .35 : .9})`); g.fillStyle = V; g.fillRect(0, 0, W, H); over(g, W, H, k);
