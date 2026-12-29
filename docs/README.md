@@ -335,6 +335,10 @@ Each system has a documentation post with the following structure:
 
 - [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
 
+### Watchmen (2019)
+
+- [NIGHTJAR](watchmen-owlship.md): Homage to the flight screens of the airship, with its own name, codes, map, town, people and texts: a wheel with a screen in its middle, a window with one lamp, five more screens, and a night of flood with twelve people on the roofs.
+
 ### Ready Player One (2018)
 
 - [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
@@ -342,6 +346,14 @@ Each system has a documentation post with the following structure:
 ### Wing Commander (1990)
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
+
+### Not For Broadcast (2022)
+
+- [CUTAWAY](not-for-broadcast-desk.md): Homage to the vision desk of the game, with its own name, programme, people, goat, and texts, four cameras that go out two seconds later, and a surprise that one viewer must not see yet.
+
+### The Hunger Games: Mockingjay – Part 1 (2014)
+
+- [HOLDFAST](mockingjay-d13.md): Homage to the command screens of the film, with its own name, mountain, people, and texts, a round amber scope that hears footsteps, and a door that closes on whoever was counted wrong until it opens again.
 
 ### Pacific Rim: Uprising (2018)
 
@@ -358,6 +370,14 @@ Each system has a documentation post with the following structure:
 ### Avenue 5 (2020)
 
 - [LUSTRE DECK](avenue5-bridge.md): Homage to the two bridges of the series, with its own name, ship, lettering and texts: seven golden screens that do nothing useful, and a small damp deck with the course, a red warning and a hull scan.
+
+### Doctor Who (2005–2010)
+
+- [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
+
+### Silo (2023–)
+
+- [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
 ## Methodology
 
