@@ -1,7 +1,7 @@
-/* FANALER. Sizes are pixels of the frames at 1920 × 1080, times --k, which app.js sets from the window. */
+/* LAMPLIGHTER. Sizes are pixels of the frames at 1920 × 1080, times --k, which app.js sets from the window. */
 :root {
   --name: #f0f0f0; --fact: #f8f8f8; --strip: #080808; --grey: #a0a0a0; --cyan: #30c0f0; --red: #d03838; --lime: #c0d038; --hang: #f82830; --k: 1;
-  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; --mono: "Fanaler Mono", ui-monospace, monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; --mono: "Lamplighter Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }

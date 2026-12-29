@@ -1,4 +1,4 @@
-/* FANALER — everybody on the square and everything that is said. Plain data, all of it invented for this tribute.
+/* LAMPLIGHTER — everybody on the square and everything that is said. Plain data, all of it invented for this tribute.
    route: [x, y, seconds to stay] in metres; one point = stands there, facing `face` (degrees, 0 = north).
    look: s skin 0–4, h hair, style, coat, legs, and what one carries. note: what one learns if one offers help. */
 "use strict";

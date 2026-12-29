@@ -1,12 +1,12 @@
-# TIMONERA — homage to the cockpit of Elite Dangerous (2014)
+# WHEELHOUSE — homage to the cockpit of Elite Dangerous (2014)
 
 ## Intent
 
 Homage to the holographic instruments of a ship's cockpit in *Elite Dangerous*, by Frontier Developments. Reference dossier: `memory/research/elite-dangerous-cockpit.md`. Frames: `refs/elite-dangerous-cockpit/`.
 
-The names, ships, makers, stations, logos, ranks and texts of the game are protected, and its three energy columns with a reset are its mark. This one is called **TIMONERA** (wheelhouse, in Catalan). Its ship, port, worlds, people, orders, texts, icons, lettering and sounds are our own. Composition, colours and measured times follow the frames.
+The names, ships, makers, stations, logos, ranks and texts of the game are protected, and its three energy columns with a reset are its mark. This one is called **WHEELHOUSE**, after the small house on a deck where a ship is steered. Its ship, port, worlds, people, orders, texts, icons, lettering and sounds are our own. Composition, colours and measured times follow the frames.
 
-There is no fight. The visitor delivers two loads: twelve crates of lemons to the port of Candela, and eight crates of fig saplings to a greenhouse on Cendra, one jump away.
+There is no fight. The visitor delivers two loads: twelve crates of lemons to the port of Tallow, and eight crates of fig saplings to a greenhouse on Cinder, one jump away.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -33,12 +33,12 @@ There is no fight. The visitor delivers two loads: twelve crates of lemons to th
 
 ## The visit
 
-1. **Ask.** `Enter` asks Candela for a berth. Four minutes.
+1. **Ask.** `Enter` asks Tallow for a berth. Four minutes.
 2. **Fly.** Turn to the berth (or let the ship turn), hold `W`. The ship slows down by itself near the berth.
 3. **Hover.** At 340 m the scanner turns into the platform. Legs out, slide over the red rings, hold `S`. The mark is 12 m wide to each side.
 4. **Deliver.** The bay opens and the crates go out. The menu of the berth has the next order.
 5. **Jump.** Set the course on the chart, take off, fly 1.8 km away, jump.
-6. **Land on Cendra.** The scanner turns into the red disc; the rings of the field are on it.
+6. **Land on Cinder.** The scanner turns into the red disc; the rings of the field are on it.
 
 A bump costs 30% of the skin, which mends. Without skin, or with the legs in on a berth, a crate cracks. The end says how many arrived whole and how long it took.
 
@@ -68,7 +68,7 @@ A bump costs 30% of the skin, which mends. Without skin, or with the legs in on 
 elite-dangerous-cockpit/
 ├── index.html    # Bar, window, panel, chart, strip of controls
 ├── style.css     # Panels, chart and strip, 360 px
-├── type.py       # Draws the two typefaces: timonera.woff, timonera-figures.woff
+├── type.py       # Draws the two typefaces: wheelhouse.woff, wheelhouse-figures.woff
 ├── flight.js     # The rules, without a page: places, scanner, ship, berth, jump, orders
 ├── shapes.js     # The port, the ship and the greenhouse; lit, and as holograms
 ├── view.js       # The two canvases: window and dashboard

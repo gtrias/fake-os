@@ -14,40 +14,40 @@
 
   /* Systems of the chart: light years, colour of the sun, and a line about each. */
   const SYSTEMS = [
-    { id: "trespins", name: "TRES PINS", at: [0, 0, 0], sun: "yellow", note: "Three suns, one of them awake. Candela turns in its light.", people: "41,000", trade: "Kitchens, lamps", home: "candela" },
-    { id: "salobre", name: "SALOBRE", at: [1.9, .9, -5.8], sun: "orange", note: "A dry world, Cendra, with one greenhouse on it.", people: "19", trade: "Saplings", home: "hort" },
-    { id: "espigol", name: "ESPIGOL", at: [-4.4, 1.6, 2.7], sun: "blue", note: "Nobody lives here. A survey lamp still blinks.", people: "0", trade: "None" },
-    { id: "margallo", name: "MARGALLO", at: [4.1, -2.2, 3.5], sun: "red", note: "A small red sun and a lot of gravel.", people: "0", trade: "Gravel" },
-    { id: "ginebre", name: "GINEBRE", at: [-3.6, -1.9, -4.9], sun: "yellow", note: "Good light, no ground to stand on.", people: "0", trade: "None" },
-    { id: "savina", name: "SAVINA", at: [6.2, 2.6, -2.4], sun: "white", note: "An old white sun, very small and very far from supper.", people: "0", trade: "None" },
-    { id: "fonoll", name: "FONOLL", at: [-7.8, 2.9, -7.2], sun: "red", note: "Out of reach of this ship.", people: "300", trade: "Ice" },
-    { id: "morera", name: "MORERA", at: [9.5, 1.2, 6.8], sun: "yellow", note: "Out of reach of this ship.", people: "5,200", trade: "Paper" },
-    { id: "canyar", name: "CANYAR", at: [-10.5, -1.4, 6.1], sun: "red", note: "Out of reach of this ship.", people: "80", trade: "Reeds" },
-    { id: "llentiscle", name: "LLENTISCLE", at: [5.2, -1, -11.5], sun: "orange", note: "Beyond Salobre: one jump more.", people: "0", trade: "None" },
-    { id: "romani", name: "ROMANI", at: [-1.8, 3.2, 10.4], sun: "blue", note: "Out of reach of this ship.", people: "12", trade: "Letters" },
-    { id: "arbocer", name: "ARBOCER", at: [12.2, 3, -7.4], sun: "white", note: "Out of reach of this ship.", people: "0", trade: "None" },
+    { id: "threepines", name: "THREE PINES", at: [0, 0, 0], sun: "yellow", note: "Three suns, one of them awake. Tallow turns in its light.", people: "41,000", trade: "Kitchens, lamps", home: "tallow" },
+    { id: "saltern", name: "SALTERN", at: [1.9, .9, -5.8], sun: "orange", note: "A dry world, Cinder, with one greenhouse on it.", people: "19", trade: "Saplings", home: "garden" },
+    { id: "lavender", name: "LAVENDER", at: [-4.4, 1.6, 2.7], sun: "blue", note: "Nobody lives here. A survey lamp still blinks.", people: "0", trade: "None" },
+    { id: "palmetto", name: "PALMETTO", at: [4.1, -1, 3.5], sun: "red", note: "A small red sun and a lot of gravel.", people: "0", trade: "Gravel" },
+    { id: "juniper", name: "JUNIPER", at: [-3.6, -1.9, -4.9], sun: "yellow", note: "Good light, no ground to stand on.", people: "0", trade: "None" },
+    { id: "savin", name: "SAVIN", at: [6.2, 2.6, -2.4], sun: "white", note: "An old white sun, very small and very far from supper.", people: "0", trade: "None" },
+    { id: "fennel", name: "FENNEL", at: [-7.8, 2.9, -7.2], sun: "red", note: "Out of reach of this ship.", people: "300", trade: "Ice" },
+    { id: "mulberry", name: "MULBERRY", at: [9.5, 1.2, 6.8], sun: "yellow", note: "Out of reach of this ship.", people: "5,200", trade: "Paper" },
+    { id: "reedbed", name: "REEDBED", at: [-10.5, -1.4, 6.1], sun: "red", note: "Out of reach of this ship.", people: "80", trade: "Reeds" },
+    { id: "mastic", name: "MASTIC", at: [5.2, -1, -11.5], sun: "orange", note: "Beyond Saltern: one jump more.", people: "0", trade: "None" },
+    { id: "rosemary", name: "ROSEMARY", at: [-1.8, 3.2, 10.4], sun: "blue", note: "Out of reach of this ship.", people: "12", trade: "Letters" },
+    { id: "arbutus", name: "ARBUTUS", at: [12.2, 3, -7.4], sun: "white", note: "Out of reach of this ship.", people: "0", trade: "None" },
   ];
   const system = (id) => SYSTEMS.find((s) => s.id === id);
   const lightYears = (a, b) => len(sub(system(a).at, system(b).at));
 
-  /* The deck of Candela has four berths in a row. */
+  /* The deck of Tallow has four berths in a row. */
   const DECK = { y: -420, z: -1500, xs: [-240, -80, 80, 240] };
   const round = (cx, cy, cz, rx, rz, speed, phase) => (t) => [cx + rx * Math.cos(phase + t * speed), cy, cz + rz * Math.sin(phase + t * speed)];
   const fixed = (...p) => () => p;
   const CONTACTS = {
-    trespins: [
-      { id: "candela", name: "CANDELA", kind: "station", what: "LANTERN PORT", lines: ["TRES PINS", "KITCHENS AND LAMPS"], at: fixed(0, 0, 0), size: 900 },
+    threepines: [
+      { id: "tallow", name: "TALLOW", kind: "station", what: "LANTERN PORT", lines: ["THREE PINES", "KITCHENS AND LAMPS"], at: fixed(0, 0, 0), size: 900 },
       { id: "lamp1", name: "LANE LAMP 1", kind: "buoy", what: "LAMP", lines: ["MARKS THE LANE", "TO THE BERTHS"], at: fixed(-260, -160, -4300), size: 14 },
       { id: "lamp2", name: "LANE LAMP 2", kind: "buoy", what: "LAMP", lines: ["MARKS THE LANE", "TO THE BERTHS"], at: fixed(300, -300, -3000), size: 14 },
-      { id: "gavina", name: "GAVINA", kind: "ship", what: "MAIL BOAT", lines: ["PILOT: OTILIA SERRA", "LETTERS"], at: round(0, 340, -700, 1900, 900, .045, 1.2), size: 30 },
-      { id: "baldufa", name: "BALDUFA", kind: "ship", what: "TUG", lines: ["PILOT: BIEL MAS", "IDLE"], at: round(700, 60, -1700, 500, 700, -.06, .4), size: 30 },
-      { id: "esquella", name: "ESQUELLA", kind: "ship", what: "WATER CARRIER", lines: ["PILOT: ROSA VENT", "WATER"], at: round(-300, -520, -5200, 900, 1100, .035, 4.6), size: 34 },
-      { id: "forquilla", name: "FORQUILLA", kind: "ship", what: "KITCHEN SKIFF", lines: ["PILOT: PAU OLI", "FORKS"], at: round(-900, 420, -2600, 420, 500, .07, 3), size: 26 },
+      { id: "seagull", name: "SEAGULL", kind: "ship", what: "MAIL BOAT", lines: ["PILOT: OTILIA SERRA", "LETTERS"], at: round(0, 340, -700, 1900, 900, .045, 1.2), size: 30 },
+      { id: "whirligig", name: "WHIRLIGIG", kind: "ship", what: "TUG", lines: ["PILOT: BIEL MAS", "IDLE"], at: round(700, 60, -1700, 500, 700, -.06, .4), size: 30 },
+      { id: "cowbell", name: "COWBELL", kind: "ship", what: "WATER CARRIER", lines: ["PILOT: ROSA VENT", "WATER"], at: round(-300, -520, -5200, 900, 1100, .035, 4.6), size: 34 },
+      { id: "salad fork", name: "SALAD FORK", kind: "ship", what: "KITCHEN SKIFF", lines: ["PILOT: PAU OLI", "FORKS"], at: round(-900, 420, -2600, 420, 500, .07, 3), size: 26 },
     ],
-    salobre: [
-      { id: "hort", name: "HORT SIS", kind: "field", what: "GREENHOUSE", lines: ["CENDRA", "SAPLINGS, FIGS"], at: fixed(0, 0, 0), size: 90 },
-      { id: "mast", name: "WIND MAST", kind: "buoy", what: "MAST", lines: ["CENDRA", "NO WIND TODAY"], at: fixed(-520, 40, 420), size: 20 },
-      { id: "tisores", name: "TISORES", kind: "ship", what: "CROP SKIFF", lines: ["PILOT: MIREIA COSTA", "PRUNING"], at: round(260, 180, 100, 700, 520, .08, 2), size: 24 },
+    saltern: [
+      { id: "garden", name: "GARDEN SIX", kind: "field", what: "GREENHOUSE", lines: ["CINDER", "SAPLINGS, FIGS"], at: fixed(0, 0, 0), size: 90 },
+      { id: "mast", name: "WIND MAST", kind: "buoy", what: "MAST", lines: ["CINDER", "NO WIND TODAY"], at: fixed(-520, 40, 420), size: 20 },
+      { id: "scissors", name: "SCISSORS", kind: "ship", what: "CROP SKIFF", lines: ["PILOT: MIREIA COSTA", "PRUNING"], at: round(260, 180, 100, 700, 520, .08, 2), size: 24 },
     ],
   };
   const contactsOf = (id) => CONTACTS[id] || [
@@ -55,28 +55,28 @@
   ];
 
   const ORDERS = [
-    { system: "trespins", to: "candela", goods: "LEMONS", crates: 12, who: "NURI PLA", desk: "KITCHEN OF CANDELA", line: "Twelve crates of lemons for the kitchen of Candela." },
-    { system: "salobre", to: "hort", goods: "FIG SAPLINGS", crates: 8, who: "TOMEU RAS", desk: "GREENHOUSE HORT SIS", line: "Eight crates of fig saplings for the greenhouse on Cendra.", offer: "Tomeu has another load for you." },
+    { system: "threepines", to: "tallow", goods: "LEMONS", crates: 12, who: "NURI PLA", desk: "KITCHEN OF TALLOW", line: "Twelve crates of lemons for the kitchen of Tallow." },
+    { system: "saltern", to: "garden", goods: "FIG SAPLINGS", crates: 8, who: "TOMEU RAS", desk: "GREENHOUSE GARDEN SIX", line: "Eight crates of fig saplings for the greenhouse on Cinder.", offer: "Tomeu has another load for you." },
   ];
 
   function enter(S, id) {
     Object.assign(S, { system: id, contacts: contactsOf(id), mode: "fly", jump: null, berth: null, ask: null, course: null, aim: null, v: 60, throttle: 0, vel: [0, 0, 0], pitch: 0, roll: 0, spin: 0, tip: 0, rose: 0 });
-    if (id === "trespins") { S.p = [-2570, 980, -5118]; S.yaw = .5; S.pitch = -.225; }
-    else if (id === "salobre") { S.p = [-900, 1650, -3900]; S.yaw = .12; S.pitch = -.1; }
+    if (id === "threepines") { S.p = [-2570, 980, -5118]; S.yaw = .5; S.pitch = -.225; }
+    else if (id === "saltern") { S.p = [-900, 1650, -3900]; S.yaw = .12; S.pitch = -.1; }
     else { S.p = [0, 0, -4200]; S.yaw = 0; }
     S.target = S.contacts[0].id;
   }
   function fresh() {
     const S = { t: 0, clock: 16 * 3600 + 21 * 60 + 9, legs: false, skin: 100, hull: 100, fuel: 1, heat: .27, shares: [3, 3, 3, 3], range: 8000, order: 0, crates: ORDERS[0].crates, whole: ORDERS[0].crates, unload: null, bumps: 0, hit: -9, done: [], log: [], over: false };
-    enter(S, "trespins"); say(S, "Twelve crates of lemons aboard"); return S;
+    enter(S, "threepines"); say(S, "Twelve crates of lemons aboard"); return S;
   }
   const say = (S, text) => { S.log.push({ text, t: S.t }); if (S.log.length > 40) S.log.shift(); };
 
   /* ---------- where things are ---------- */
   const orderOf = (S) => ORDERS[S.order] || null;
   const home = (S) => S.contacts[0];
-  const ground = (S) => S.system === "salobre";
-  function pad(S) { return S.berth ? (home(S).id === "candela" ? [DECK.xs[S.berth.n - 1], DECK.y, DECK.z] : [0, 0, 0]) : null; }
+  const ground = (S) => S.system === "saltern";
+  function pad(S) { return S.berth ? (home(S).id === "tallow" ? [DECK.xs[S.berth.n - 1], DECK.y, DECK.z] : [0, 0, 0]) : null; }
   function place(S, id) { if (S.berth && id === home(S).id) return pad(S); const c = S.contacts.find((q) => q.id === id); return c.at(S.t); }
   function axes(yaw, pitch, roll) {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
@@ -105,7 +105,7 @@
   const starWay = (S, to) => { const d = sub(system(to).at, system(S.system).at), l = len(d); return d.map((v) => v / l); };
   /* Turn needed to point at something: [right, up]. */
   function off(S, what) { const [y, p] = heading(what === "star" ? starWay(S, S.course) : sub(place(S, what), S.p)); return [turn(y - S.yaw), p - S.pitch]; }
-  const tooNear = (S) => ground(S) ? S.p[1] < JUMP.height : S.system === "trespins" && len(S.p) < JUMP.clear;
+  const tooNear = (S) => ground(S) ? S.p[1] < JUMP.height : S.system === "threepines" && len(S.p) < JUMP.clear;
   const top = (S) => 90 + 50 * S.shares[0];
 
   /* ---------- what the pilot can do; each answers with a line, or nothing ---------- */
@@ -115,7 +115,7 @@
       if (S.ask !== null) return "Wait for the answer.";
       if (S.mode !== "fly" || !["station", "field"].includes(home(S).kind)) return "Nobody here gives berths.";
       if (distance(S, home(S).id) > 7500) return "Too far to ask.";
-      S.ask = TIME.answer; S.target = home(S).id; say(S, `Asking ${home(S).name === "CANDELA" ? "Candela" : "Hort Sis"} for a berth`); return "";
+      S.ask = TIME.answer; S.target = home(S).id; say(S, `Asking ${home(S).name === "TALLOW" ? "Tallow" : "Garden Six"} for a berth`); return "";
     },
     legs(S) { if (S.mode === "down") return "The ship stands on them."; if (S.mode === "jump") return "Not during a jump."; S.legs = !S.legs; say(S, S.legs ? "Legs out" : "Legs in"); return ""; },
     align(S) { if (S.mode !== "fly") return ""; S.aim = S.course && !wantsBerth(S) ? "star" : S.target; return ""; },
@@ -147,7 +147,7 @@
     if (crate && S.whole > 0 && S.crates > 0) S.whole--;
     say(S, text);
   }
-  /* The hull of Candela and its deck, as simple bodies. */
+  /* The hull of Tallow and its deck, as simple bodies. */
   function hits(p) {
     const flat = Math.hypot(p[0], p[1]), ringAway = Math.hypot(flat - 900, p[2]);
     if (ringAway < 100 || (flat < 170 && Math.abs(p[2]) < 620)) return true;
@@ -158,7 +158,7 @@
   /* hold: x and y from -1 to 1 (right, up), fast and slow from 0 to 1 (up and down in a hover). */
   function step(S, dt, hold = {}) {
     const h = { x: 0, y: 0, fast: 0, slow: 0, ...hold }; S.t += dt; S.clock += dt;
-    if (S.ask !== null && (S.ask -= dt) <= 0) { S.ask = null; const n = home(S).id === "candela" ? 3 : 1; S.berth = { n, left: TIME.berth }; S.target = home(S).id; S.aim = null; say(S, `Berth ${n} is yours`); }
+    if (S.ask !== null && (S.ask -= dt) <= 0) { S.ask = null; const n = home(S).id === "tallow" ? 3 : 1; S.berth = { n, left: TIME.berth }; S.target = home(S).id; S.aim = null; say(S, `Berth ${n} is yours`); }
     if (S.berth && S.mode !== "down" && S.mode !== "rise" && (S.berth.left -= dt) <= 0) { S.berth = null; if (S.mode === "hover") { S.mode = "fly"; S.v = S.throttle = 0; } say(S, "The berth went to another ship. Ask again"); }
     S.skin = Math.min(100, S.skin + dt * .5 * S.shares[2]);
     const work = S.mode === "jump" ? .62 : S.mode === "down" ? .2 : .24 + .2 * Math.abs(S.v) / 290; S.heat += (work - S.heat) * Math.min(1, dt * .5);
@@ -176,7 +176,7 @@
     if (away < 1700) want = Math.min(want, Math.max(55, (away - 200) * .16)); /* the ship slows down by itself near its berth */
     S.v += (want - S.v) * Math.min(1, dt * (want < S.v ? 1.1 : .7)); S.fuel = Math.max(.1, S.fuel - dt * S.throttle * .0006);
     const f = axes(S.yaw, S.pitch, 0)[2], q = S.p.map((v, i) => v + f[i] * S.v * dt);
-    if (ground(S) ? q[1] < 3 : S.system === "trespins" && hits(q)) { bump(S, ground(S) ? "Bump. That was the ground" : "Bump. That was Candela"); S.v = 0; S.throttle = 0; S.aim = null; if (ground(S)) { S.p[1] = 25; S.pitch = .1; } else S.p = S.p.map((v, i) => v - f[i] * 40); }
+    if (ground(S) ? q[1] < 3 : S.system === "threepines" && hits(q)) { bump(S, ground(S) ? "Bump. That was the ground" : "Bump. That was Tallow"); S.v = 0; S.throttle = 0; S.aim = null; if (ground(S)) { S.p[1] = 25; S.pitch = .1; } else S.p = S.p.map((v, i) => v - f[i] * 40); }
     else S.p = q;
     if (S.berth && distance(S, home(S).id) < HOVER.from) { S.mode = "hover"; S.vel = f.map((v) => v * Math.min(S.v, 24)); S.vel[1] = Math.min(0, S.vel[1]); S.throttle = 0; S.aim = null; say(S, "Over the berth: hovering"); }
   }
@@ -235,7 +235,7 @@
   }
   /* The next useful thing: a sentence for the visitor and, when a button can do it, its name and its action. */
   function guide(S) {
-    const o = orderOf(S), here = home(S), n = here.name === "CANDELA" ? "Candela" : "Hort Sis";
+    const o = orderOf(S), here = home(S), n = here.name === "TALLOW" ? "Tallow" : "Garden Six";
     if (S.over) return { id: "over", say: "Both orders are delivered. The day is done.", button: "Another day", act: "again" };
     if (S.mode === "jump") return { id: "jumping", say: { align: "The ship turns to the star.", charge: "The jump is charging.", count: "Counting down.", dark: "Between two suns.", exit: "The brake is on." }[S.jump.phase], button: ["align", "charge", "count"].includes(S.jump.phase) ? "Call it off" : "Jumping", act: "jump", wait: !["align", "charge", "count"].includes(S.jump.phase) };
     if (S.mode === "rise") return { id: "rise", say: "Going up.", button: "Going up", wait: true };

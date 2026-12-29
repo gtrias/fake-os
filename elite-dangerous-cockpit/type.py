@@ -1,4 +1,4 @@
-"""Draws the two typefaces of TIMONERA and writes them as .woff files.
+"""Draws the two typefaces of WHEELHOUSE and writes them as .woff files.
 They are the tribute's own: a skeleton of lines, wide and square like the lettering of
 the frames, once with letters as wide as they need and once with every sign as wide as
 the next, for the figures. Needs fonttools; run it only to change a letter:
@@ -123,5 +123,5 @@ def build(name, cap, x, d, s, wide, gap, space, radius, narrow=1, step=None):
 
 
 if __name__ == "__main__":
-    build("Timonera", 700, 520, -165, 98, 462, 94, 320, 200)
-    build("Timonera Figures", 700, 520, -165, 94, 450, 90, 320, 170, step=640)
+    build("Wheelhouse", 700, 520, -165, 98, 462, 94, 320, 200)
+    build("Wheelhouse Figures", 700, 520, -165, 94, 450, 90, 320, 170, step=640)

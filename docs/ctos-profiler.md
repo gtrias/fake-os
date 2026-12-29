@@ -1,10 +1,10 @@
-# FANALER — homage to the profiler of Watch Dogs (2014)
+# LAMPLIGHTER — homage to the profiler of Watch Dogs (2014)
 
 ## Intent
 
 Rebuild the card that Watch Dogs puts beside whoever one looks at, with the screens around it, and turn what it is for: not to take something from a stranger, but to notice who needs help. The dossier is `memory/research/ctos-profiler.md`; the frames are in `refs/ctos-profiler/`.
 
-The dossier asks for a homage. The places, colours and times of the card and of the jump are measured. The name, the square, its people, faces, facts, messages, signs and letters are the tribute's. *Fanaler* is Catalan for a lamplighter: somebody who walks through a town at evening, looks at everybody and leaves a light on.
+The dossier asks for a homage. The places, colours and times of the card and of the jump are measured. The name, the square, its people, faces, facts, messages, signs and letters are the tribute's. A *lamplighter* is somebody who walks through a town at evening, looks at everybody and leaves a light on.
 
 ## Goals / Non-goals / Anti-goals
 

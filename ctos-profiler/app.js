@@ -1,4 +1,4 @@
-/* FANALER — the page: pointer, keys, the card, jumps between cameras, the wires, the opening, the call, the end. */
+/* LAMPLIGHTER — the page: pointer, keys, the card, jumps between cameras, the wires, the opening, the call, the end. */
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id), stage = $("stage"), T = TEXTS, Q = SQUARE;
@@ -248,8 +248,8 @@
   function loop(now) { const ms = Math.min(100, now - last || 16); last = now; if (!S.frozen) { tick(ms / 1000); view?.pace(ms); } requestAnimationFrame(loop); }
   addEventListener("resize", size); new ResizeObserver(size).observe(stage);
   dress(); size(); refreshTask(); seenNow = spots(); aimFirst(); stage.focus({ preventScroll: true });
-  document.fonts?.load("12px 'Fanaler Mono'").catch(() => {}); requestAnimationFrame(loop);
+  document.fonts?.load("12px 'Lamplighter Mono'").catch(() => {}); requestAnimationFrame(loop);
 
   /* For tests and captures; not part of the screen. */
-  window.FANALER = { S, get game() { return game; }, get seen() { return seenNow; }, tick, jump, choose, deed, goTo, openMap, endFilm, finish, openEast, enterNet, turnNode, get view() { return view; }, run(s, dt = 1 / 30) { S.blind = true; for (let t = 0; t < s; t += dt) tick(dt); S.blind = false; } };
+  window.LAMPLIGHTER = { S, get game() { return game; }, get seen() { return seenNow; }, tick, jump, choose, deed, goTo, openMap, endFilm, finish, openEast, enterNet, turnNode, get view() { return view; }, run(s, dt = 1 / 30) { S.blind = true; for (let t = 0; t < s; t += dt) tick(dt); S.blind = false; } };
 })();

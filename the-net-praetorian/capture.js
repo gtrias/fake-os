@@ -1,5 +1,5 @@
 "use strict";
-/* Captures with headless Chrome, one browser for all states. States come from window.PETJADA (not part of the screen).
+/* Captures with headless Chrome, one browser for all states. States come from window.FOOTPRINT (not part of the screen).
    Usage: node the-net-praetorian/capture.js <out-dir> [state ...]   (default: every state; they fail on a console error)
           node the-net-praetorian/capture.js <out-dir> --play         (a whole visit by keys alone, with nothing known but the words on the page)
    The capture is the desk alone, 640 x 480, at twice its size; names that begin with page- or small- take the whole window. */
@@ -25,7 +25,7 @@ const STATES = {
 /* A visit as a stranger would make it: real keys, real time, no hooks. It reads the note, asks for a hint when it does not know, and does what is said. */
 async function play({ send, run, open, problems }, sleep) {
   const VK = { Enter: 13, Tab: 9, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 }; let keys = 0; const t0 = Date.now();
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(window, "PETJADA", { set() {}, get() { throw new Error("no hook here"); } });` });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(window, "FOOTPRINT", { set() {}, get() { throw new Error("no hook here"); } });` });
   await send("Emulation.setFocusEmulationEnabled", { enabled: true }); await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }); await open("/the-net-praetorian/");
   const key = async (k) => { keys++; const p = { key: k, code: k, windowsVirtualKeyCode: VK[k] || k.toUpperCase().charCodeAt(0) }; await send("Input.dispatchKeyEvent", { type: "keyDown", ...p, text: k === "Enter" ? "\r" : k.length === 1 ? k : undefined }); await send("Input.dispatchKeyEvent", { type: "keyUp", ...p }); await sleep(40); };
   const see = () => run(`(() => { const t = (i) => document.getElementById(i).innerText.trim(), a = document.activeElement; return { goal: t("goal"), say: t("say"), at: a.innerText || a.getAttribute("aria-label") || a.id, id: a.id, desk: t("whose"), view: [...document.querySelectorAll(".win, .page")].find((e) => !e.hidden).id }; })()`);
@@ -50,7 +50,7 @@ async function play({ send, run, open, problems }, sleep) {
     for (const id of wanted.length ? wanted : Object.keys(STATES)) {
       const whole = /^(page|small)-/.test(id), small = id.startsWith("small-");
       await send("Emulation.setDeviceMetricsOverride", { width: small ? 360 : id === "page-square" ? 1024 : whole ? 1440 : 1800, height: small ? 760 : id === "page-square" ? 900 : whole ? 900 : 1049, deviceScaleFactor: 1, mobile: small });
-      await open("/the-net-praetorian/"); await run(`(async () => { await document.fonts.ready; const P = PETJADA; P.freeze(); ${STATES[id]} })()`); await sleep(350);
+      await open("/the-net-praetorian/"); await run(`(async () => { await document.fonts.ready; const P = FOOTPRINT; P.freeze(); ${STATES[id]} })()`); await sleep(350);
       const box = whole ? null : await run("(() => { const r = document.getElementById('desk').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })()"), over = await run("document.documentElement.scrollWidth - innerWidth"); if (over > 0) console.log(id, "sideways", over);
       const tall = small ? await run("document.documentElement.scrollHeight") : 0;
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: small, ...(box ? { clip: { ...box, scale: 1280 / box.width } } : small ? { clip: { x: 0, y: 0, width: 360, height: tall, scale: 1 } } : {}) });
