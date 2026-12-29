@@ -917,7 +917,7 @@
 
   /* ---- size: whole multiples of the grid, and a narrower grid on a phone ---- */
   function fit() {
-    const vw = document.documentElement.clientWidth || 960, room = (window.innerHeight || 600) - 46, wide = vw >= 960; let w = 480, h = 270;
+    const vw = document.documentElement.clientWidth || 960, room = (window.innerHeight || 600) - ($("bar").offsetHeight || 46), wide = vw >= 960; let w = 480, h = 270;
     if (wide) scaleTo = clamp(Math.min(Math.floor(vw / 480), Math.floor((room - 4) / 270)), 2, 8); else { scaleTo = 2; w = Math.min(480, Math.floor(vw / 2)); h = clamp(Math.floor((room - 46) / 2), 160, w >= 400 ? 270 : 380); }
     narrow = w < 330; top = narrow ? 12 : 0;
     if (w !== W || h !== H || !image) { W = w; H = h; px = new Uint32Array(W * H); const c = $("screen"); c.width = W; c.height = H; ctx = c.getContext("2d"); image = new window.ImageData(new Uint8ClampedArray(px.buffer), W, H); laid = null; }

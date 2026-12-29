@@ -218,7 +218,7 @@ for (const width of [1920, 360]) {
   const all = (HTML + CODE.map(read).join("\n") + read("style.css")).replaceAll("hypnospace-hypnos", "");
   for (const name of [/hypnos/i, /merchantsoft/i, /professor/i, /enforcer/i, /hypnocoin/i, /tendershoot/i, /teentopia/i, /goodtime/i, /open eyed/i, /coolpunk/i, /the cafe/i, /gumshoe|gooper/i, /zane/i, /squisher/i, /dreamsettler/i, /seepage/i, /\bHSPD\b/i, /outlaw/i, /quickcheck/i]) assert.ok(!name.test(all), `${name} is in the interface`);
   assert.ok(!/https?:\/\//.test(all), "no address of another host");
-  assert.match(HTML, /<a class="back" href="\.\.\/">/);
+  assert.match(HTML, /<nav class="site-bar"[^>]*>\s*<a href="\.\.\/">/);
 }
 
 console.log("ok — hypnospace-hypnos");

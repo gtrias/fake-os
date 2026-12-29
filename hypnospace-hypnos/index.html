@@ -7,14 +7,18 @@
 <!-- No webfonts and no network requests: letters and pictures are drawn by letters.js and pictures.js. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
-  <!-- Navigation bar and the line at the bottom: fake-os chrome, not from the game. -->
-  <nav class="views" aria-label="Collection">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">BECAINA · homage to the desktop of a 2019 game</span>
-    <button type="button" id="sound" aria-pressed="false">Sound off</button>
-    <button type="button" id="again">Start again</button>
+  <!-- The bar and the line at the bottom: fake-os chrome, not from the game. -->
+  <nav class="site-bar" id="bar" aria-label="BECAINA">
+    <a href="../">← collection</a>
+    <strong>BECAINA</strong>
+    <a href="../docs/hypnospace-hypnos.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" id="again">Start again</button>
+    </div>
   </nav>
 
   <main>
