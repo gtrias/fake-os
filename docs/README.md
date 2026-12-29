@@ -339,6 +339,10 @@ Each system has a documentation post with the following structure:
 
 - [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
 
+### Wing Commander (1990)
+
+- [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
+
 ## Methodology
 
 All tributes follow the same methodology:
