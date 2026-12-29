@@ -418,6 +418,10 @@ Each system has a documentation post with the following structure:
 
 - [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
 
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
+
 ## Methodology
 
 All tributes follow the same methodology:
