@@ -1,0 +1,53 @@
+/* MUDLARK. The panel is drawn on a canvas; here are the hands on it, the note and the words. */
+:root { --ink: #dfe9ee; --soft: #9fb3c0; --line: #35506a; --light: #8fdcf6; --amber: #ffb870; --paper: #cfc4a6; --pen: #241f1a; --font: "Avenir Next", "Segoe UI", "Helvetica Neue", "Noto Sans", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { background: #06060b; }
+body { margin: 0; height: 100vh; height: 100dvh; min-height: 560px; display: flex; flex-direction: column; background: #06060b; color: var(--ink); font: 400 15px/1.4 var(--font); }
+main { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#stage { position: absolute; inset: 0; outline: none; }
+canvas { display: block; width: 100%; height: 100%; }
+
+/* one button on every lever and switch, without a look of its own */
+#hands button { position: absolute; margin: 0; padding: 0; border: 0; border-radius: 8px; background: none; color: transparent; font-size: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#hands [role="slider"] { touch-action: none; }
+#hands button:hover { background: rgba(160, 220, 255, .07); }
+#hands button:focus-visible { outline: 2px solid var(--light); outline-offset: 1px; }
+#hands .hint { box-shadow: 0 0 0 2px var(--amber), 0 0 22px 4px rgba(255, 160, 80, .55); }
+#hands .away { visibility: hidden; }
+
+#card, #said { position: absolute; }
+#card { padding: 12px 14px 12px; background: linear-gradient(172deg, #d8cdb0, #b9ad8e); color: var(--pen); transform: rotate(-.8deg); box-shadow: 0 10px 26px #000, inset 0 0 40px rgba(90, 66, 30, .3); }
+#card::before { content: ""; position: absolute; top: -9px; left: 44%; width: 40px; height: 17px; border-radius: 3px; background: linear-gradient(#8a92a4, #3a3f4e); box-shadow: 0 2px 4px rgba(0, 0, 0, .6); }
+h1 { margin: 0 0 5px; font-size: calc(18px * var(--k, 1)); line-height: 1.2; font-weight: 700; }
+#note p { margin: 0 0 6px; font-size: calc(14px * var(--k, 1)); line-height: 1.38; } #note p:last-child { text-align: right; font-style: italic; margin: -2px 6px 6px; }
+#help { display: flex; flex-wrap: wrap; gap: 6px; }
+#card button { min-height: 32px; padding: 4px 8px; border: 1px solid #5b4e33; border-radius: 3px; background: #2a2620; color: #f3ead2; font: 600 calc(13px * var(--k, 1))/1.2 var(--font); cursor: pointer; }
+#card button:hover { background: #453c2c; } #card button:focus-visible { outline: 3px solid #12506e; outline-offset: 2px; }
+#card #again { background: #8a3f10; }
+[hidden] { display: none !important; }
+kbd { font: inherit; font-size: 11px; opacity: .8; margin-left: 4px; }
+
+#said { padding: 10px 14px; border-left: 2px solid var(--line); background: rgba(6, 8, 15, .86); }
+h2 { margin: 0 0 4px; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--soft); min-height: 1.3em; }
+#say { margin: 0 0 8px; min-height: 2.8em; } #count { margin: 0; font-size: 13px; color: var(--soft); }
+
+/* leaning in: only the words stay, below the picture */
+.lean #card { display: none; }
+.lean #said { left: 50% !important; right: auto !important; top: auto !important; bottom: 10px; width: min(760px, 92%) !important; transform: translateX(-50%); }
+.lean #say { min-height: 1.4em; } .lean #count { display: none; }
+
+/* not enough room beside the instruments: the words go below */
+.below body, body.below { height: auto; min-height: 100vh; }
+.below main { overflow: visible; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 16px; }
+.below #stage { position: relative; inset: auto; grid-column: 1 / -1; }
+.below #card, .below #said { position: relative; inset: auto !important; width: auto !important; margin: 0 14px; }
+.below.lean #said { grid-column: 1 / -1; transform: none; bottom: 0; }
+
+@media (max-width: 700px) {
+  body.below { display: block; }
+  .below main { display: flex; flex-direction: column; gap: 12px; padding: 14px 0 0; }
+  .below #card { order: -1; margin: 0 12px; transform: none; }
+  .below #said, .below.lean #said { position: sticky; bottom: 0 !important; margin: 0; padding: 8px 12px 10px; border: 0; border-top: 1px solid var(--line); background: #080b13; }
+  #say { min-height: 4.2em; margin: 0; } #count { position: absolute; right: 12px; top: 8px; font-size: 12px; } h2 { padding-right: 96px; }
+  #card button { min-height: 44px; } #card kbd { display: none; }
+}
