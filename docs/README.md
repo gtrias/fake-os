@@ -175,6 +175,10 @@ Each system has a documentation post with the following structure:
 
 - [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
 
+### Half-Life (1998)
+
+- [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
