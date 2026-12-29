@@ -87,6 +87,10 @@ Each system has a documentation post with the following structure:
 
 - [BRASSARD](pip-boy.md): Homage to the Pip-Boy, with its own name, figure, world, and text.
 
+### WALL·E (2008)
+
+- [BALANDRA](walle-axiom.md): Tribute to the screens aboard the ship, with its own name, emblem, lettering, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

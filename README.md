@@ -27,6 +27,7 @@ static HTML/CSS/JS, served as-is.
 | GUALDA | Tribute to the targeting computer, *Star Wars* (1977) | `star-wars-targeting-computer/` — available |
 | GREGAL | Tribute to Iron Man (2008), the helmet HUD and the workshop | `iron-man-jarvis/` — available |
 | BRASSARD | Tribute to the Pip-Boy, *Fallout 3* (2008) and *Fallout 4* (2015) | `pip-boy/` — available |
+| BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
 
 ## Archive / encyclopedia
 
@@ -261,6 +262,7 @@ python3 -m http.server 8000
 # http://localhost:8000/minority-report/  VIDRE interface
 # http://localhost:8000/severance-mdr/  GARBELL interface
 # http://localhost:8000/eva-magi/  TRIA interface
+# http://localhost:8000/walle-axiom/  BALANDRA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
