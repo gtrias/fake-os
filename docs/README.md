@@ -399,6 +399,10 @@ Each system has a documentation post with the following structure:
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
 
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
+
 ## Methodology
 
 All tributes follow the same methodology:
