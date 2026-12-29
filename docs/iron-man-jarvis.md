@@ -89,7 +89,7 @@ node iron-man-jarvis/capture.js <out-dir> [state ...]
 
 - Dossier: `memory/research/iron-man-2008-jarvis.md`
 - Clips: [FF, first flight](https://www.youtube.com/watch?v=PvYhZT99g1s), [GF, Gulmira](https://www.youtube.com/watch?v=PjJofEuSA78), [HT, light table](https://www.youtube.com/watch?v=GRCRCzrcAdc), [BM, building the armour](https://www.youtube.com/watch?v=Fbn49boptJg), [F22, phone call](https://www.youtube.com/watch?v=_873UeiwnVA)
-- Stills: [scifiinterfaces, first-person view](https://scifiinterfaces.com/2015/07/21/iron-man-hud-1-person-view/) and [second-person view](https://scifiinterfaces.com/2015/07/29/iron-man-hud-2-person-view/), [HUDS+GUIS](https://www.hudsandguis.com/2011/01/23/ironman-hud-part-1)
+- Stills: [scifiinterfaces, first-person view](https://scifiinterfaces.com/2015/07/21/iron-man-hud-1-person-view/) and [second-person view](https://scifiinterfaces.com/2015/07/29/iron-man-hud-2-person-view/)
 - Production: [Before & After, the oral history of the original HUD](https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud)
 - Font: [Michroma](https://github.com/googlefonts/Michroma-font), SIL Open Font License 1.1
 - Labels: A- = seen in a frame without film time; B = production material; C = third parties; I = inference

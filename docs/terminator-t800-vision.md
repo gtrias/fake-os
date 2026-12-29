@@ -83,6 +83,5 @@ Measured on the 1080p stream at 30 fps:
 - Dossier: `memory/research/terminator-1984-hud.md`
 - Main clip: [Classic Terminator HUD Evolution (1984–2003)](https://www.youtube.com/watch?v=hMl3D_J9wOs)
 - Second clips: [The Terminator Termo-Vision Compilation](https://www.youtube.com/watch?v=CZlEiD6Nmnc), [Terminator Vision](https://www.youtube.com/watch?v=v0vbTHd04gE)
-- Still: [HUDS+GUIS, The evolution of Machine Vision](https://www.hudsandguis.com/2011/01/02/terminator-the-evolution-of-machine-vision)
 - On the code: [Michael Steil, The 6502 in "The Terminator"](https://www.pagetable.com/?p=64)
 - Labels: A- = seen in a frame without film time; B = production material; C = third parties; I = inference
