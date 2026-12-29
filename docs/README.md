@@ -235,6 +235,10 @@ Each system has a documentation post with the following structure:
 
 - [RESCLOSA](uac-terminal.md): Homage to the wall relay and base terminals of the game, with its own name, station, people, accident, map, icons, and texts.
 
+### Red Dwarf (1988)
+
+- [CAPARRUT](red-dwarf-holly.md): Homage to the talking head of the ship computer, with its own face, ship, people, jokes and voice, a moon that is not there, and a box with two buttons to get home.
+
 ## Methodology
 
 All tributes follow the same methodology:

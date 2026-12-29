@@ -82,7 +82,7 @@ await withChrome(async ({ send, run, open, problems }) => {
     ok(String(await names()) === "KITT dashboard" && await search() === "?q=kitt", `${at}/ and a search find KITT`, await names());
     await run("history.replaceState(null, '', '/')");
     await open("/?medium=series&decade=1980");
-    ok((await value(".path")) === "~/series/1980s $" && (await names()).length === 2, `${at}the address sets the filters and the path`, await value(".path"));
+    ok((await value(".path")) === "~/series/1980s $" && (await names()).length === systems.filter((s) => s.medium === "Series" && s.year >= 1980 && s.year < 1990).length, `${at}the address sets the filters and the path`, await value(".path"));
     ok(await run(`[...document.querySelectorAll('[name=decade]')].reduce((n, b) => n + +b.parentNode.querySelector("output").textContent, 0)`) === systems.filter((s) => s.medium === "Series").length, `${at}the counts of a group follow the other groups`);
     if (width === 360) {
       ok(!await run(`document.querySelector(".facets").checkVisibility()`), `${at}the filters are folded`);
