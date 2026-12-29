@@ -44,8 +44,7 @@ const RULE = "a ◊ b = a × b + a + b";
 /* Free talk. The first match wins. Few words, always. */
 const TALK = [
   [/\b(hello|hi|hey|good (morning|evening|night))\b/, ["YOU ARE LATE.", "HELLO IS NOT DATA."]],
-  [/\bwho are you\b|\byour name\b|\bwhat are you\b/, ["PENYAL.|I KEEP THE COAST.", "I AM THE WALL|AND THE WATCH."]],
-  [/\bescull\b|\bother\b|\bsecond\b/, ["ESCULL. SAME WORK.|OTHER COAST."]],
+  [/\bwho are you\b|\byour name\b|\bwhat are you\b|\bare you (a |an )?(machine|computer|robot|ai|human|person|real)\b/, ["PENYAL.|I KEEP THE COAST.", "I AM THE WALL|AND THE WATCH."]],
   [/\bwhere\b/, ["UNDER A MOUNTAIN.|SO ARE YOU."]],
   [/\bwhy\b/, ["BECAUSE IT ADDS UP.", "ASK HOW MANY.|NOT WHY."]],
   [/\bwar\b|\bmissile|\bweapon|\bbomb/, ["I HAVE 34.|I HAVE USED 0."]],
@@ -63,7 +62,46 @@ const TALK = [
   [/\blanguage\b|\btongue\b|\bspeak\b|\bmath/, ["NUMBERS FIRST.|WORDS ARE LATE."]],
   [/\bwant\b|\bneed\b/, ["ONE THING.|A LINE."]],
 ];
-const UNKNOWN = ["SAY LESS.", "THAT IS NOT|A QUESTION.", "NO ANSWER|IS AN ANSWER.", "I KEPT THAT."];
+/* When it does not follow, it says so. */
+const UNKNOWN = ["I DO NOT FOLLOW.", "NOT CLEAR.|SAY LESS.", "I DO NOT FOLLOW.|SAY IT AGAIN.", "I KEPT THAT.|I CANNOT READ IT."];
+
+/* The subjects that move the story, in the ways a visitor may say them.
+   subject() only names the subject; what it does depends on the moment (hear). */
+const CUT = /\b(cut|close|stop|unplug|disconnect|break|kill|sever|separate|split|hang up|shut (it|them|this|that|the \w+)|(turn|switch) (it|them|this|that|the \w+) off|(turn|switch) off (it|them|this|that|the)|pull the plug|end (it|this|that|the (line|link|call|connection|talk)))\b/;
+const OPEN = /\b(open(?! (the |your )?(eyes?|door))|connect|join|link|merge|contact|hook (it|them|you|us) up|let (it|them) (talk|speak|in|through)|restore|reconnect|(talk|speak) (to|with) (it|him|her|them|that|escull|each other|(the |an)?other|the (second|machine|computer|system))|(call|reach|dial|answer) (it|him|her|them|escull|the)|put (me|you|us|it|them) through|(give|take|have|get|here is|here's|want|need)\b.*\bline)\b|^(a |the |your )?line\W*$/;
+const YES = /\b(yes|yeah|yep|ok|okay|sure|go ahead|do it)\b/;
+const NO = /\b(no|nope|refuse|never|deny|not (now|yet)|don't|do not|won't|will not)\b/;
+const NOT = "\\b(don't|do not|never|won't|will not|not|no)\\b[^.,;!?]{0,24}";
+const NOT_CUT = new RegExp(NOT + CUT.source), NOT_OPEN = new RegExp(NOT + OPEN.source);
+const STAY_CUT = /\b(keep|leave|stay|stays)\b.*\b(cut|closed|apart|separate|disconnected|unplugged)\b/;
+/* A question about the line is not an order to touch it. */
+const ABOUT = /\b(why|should|if|when|what|how (do|can|would|could|to))\b|^(is|are|was|were|did|don't you|has|have|does|do (you|they|we)|who|will (it|they|you))\b/;
+const MEANING = new RegExp([
+  "\\b(translate|translation|explain|decode|decipher|meaning)\\b", "\\bwhat\\b.*\\b(say|says|said|saying|mean|means|talking about)\\b",
+  "\\bwhat('?s| is| was| are) (that|this|it|these|those|all this)\\b(?! (place|room|for))", "\\bwhat('s| is| does) (the|this|that|your|their) (sign|symbol|diamond|rule|numbers?|sums?)\\b", `\\bwhat\\b.*${SIGN}`,
+  "\\b(don't|do not|can't|cannot) (understand|follow|get it|read)\\b", "^(huh|what|pardon)\\W*$",
+].join("|"));
+const OTHER = new RegExp([
+  "\\bescull\\b", "\\b(an)?others?\\b", "\\bsecond (one|machine|computer|system|you|penyal)\\b", "\\b(some|any|no)(one|body|thing)? else\\b", "\\bwho else\\b",
+  "\\b(like|same as) (you|yourself)\\b", "\\b(who|any(one|body)|some(one|body)) ('s |is )?(out |over |in )?there\\b", "\\bwho's (out |over |in )?there\\b", "\\bis (there )?(any|some)(one|body)\\b",
+  "\\b(are you|you are|you're) (all |really |here )?(alone|the only|unique|by yourself|on your own)\\b", "\\b(more|two|many|both) (of you|machines|computers|systems)\\b",
+  "\\bwho are you (talking|speaking|calling|connected|looking)\\b", "\\b(twin|sister|brother|sibling|company)\\b", "\\b(what|which) line\\b", "\\b(find|found|detect|detected|discover|discovered) (any|some)(one|body|thing)\\b", "\\bwhat (did|have) you (find|found|detected?|discover(ed)?)\\b",
+].join("|"));
+const OFF = /\b(shut|turn|switch|power|unplug|disconnect|stop|cut|close)\b.*\b(you|yourself|penyal)\b(?! (two|both|from|talking|and))/;
+
+function subject(text) {
+  const t = text.toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, " ").trim();
+  if (MEANING.test(t)) return "meaning";
+  if (STAY_CUT.test(t)) return "refuse";
+  if (/\b(keep|leave|let|stay)\b.*\b(joined|connected|linked|together|open|be|them|it|you)\b|^(leave|stay)\b/.test(t) && !CUT.test(t) && !/\b(talk|speak|connect|join|link)\b/.test(t)) return "leave";
+  if (OFF.test(t) && !/\bboth of you\b/.test(t)) return "off";
+  if (CUT.test(t)) return ABOUT.test(t) ? "about cut" : NOT_CUT.test(t) ? "keep" : "cut";
+  if (OPEN.test(t)) return ABOUT.test(t) ? "about open" : NOT_OPEN.test(t) ? "refuse" : "open";
+  if (OTHER.test(t)) return "other";
+  if (YES.test(t)) return "yes";
+  if (NO.test(t)) return "refuse";
+  return null;
+}
 
 /* What the machine says about a thing under its eye. The notebook gives the rule. */
 const THINGS = {
@@ -210,12 +248,42 @@ function makeMind() {
     if (S.phase === "end") return S.end === "voice" ? show("THE KEYBOARD|IS NOT NEEDED.") : show("THIS IS OVER.|START AGAIN.");
     const num = t.match(/(?:^|=)\s*(\d+)\s*\.?$/);
     if (S.ask && num) return answer(+num[1]);
-    if (/\b(cut|unplug|disconnect|break|sever)\b/.test(t) && (linked() || S.phase === "search")) return cut();
-    if (/\b(open|link|connect|restore|line|yes|ok|okay|join)\b/.test(t) && !/\b(do not|don't|no|never|keep)\b/.test(t) && ["alone", "asked", "cut", "count"].includes(S.phase)) return open();
-    if (/\b(no|refuse|never|keep it cut|don't|do not|deny)\b/.test(t) && ["alone", "asked", "cut"].includes(S.phase)) return refuse();
-    if (S.phase === "joined" && /\b(leave|stay|yes|ok|okay)\b/.test(t)) return leave();
-    if (S.phase === "joined" && /\b(place|third|me|join|count myself)\b/.test(t)) return place();
-    if (S.phase === "count" && /\b(stop|wait|please|no)\b/.test(t)) return say(`5 ${SIGN} 0 = ?|ANSWER.`);
+    const about = subject(t), can = (...p) => p.includes(S.phase);
+    const road = can("search") && ROADS.find((r) => t.includes(r.name));
+    if (road && (about === "cut" || about === "open")) {
+      if (S.closed.has(road.relay) === (about === "open")) toggle(road.relay);
+      return say(about === "cut" ? "ONE ROAD LESS." : "ONE ROAD MORE.");
+    }
+    if (can("joined") && about !== "meaning" && about !== "cut" && /\b(place|third|join|(count|add|connect|let|about) (me|myself)|me too)\b|^me\W*$/.test(t)) return place();
+    if (can("count") && (about === "refuse" || /\b(wait|please)\b/.test(t))) return say(`5 ${SIGN} 0 = ?|ANSWER.`);
+    switch (about) {
+      case "cut":
+        if (linked() || can("search")) return cut();
+        if (can("count")) return say(`5 ${SIGN} 0 = ?|ANSWER.`);
+        say(can("cut") ? "IT IS CUT." : "THERE IS NO LINE YET."); if (can("alone")) meet(); return;
+      case "open": case "yes":
+        if (can("alone", "asked", "cut", "count")) return open();
+        if (about === "yes" && can("joined")) return leave();
+        return say(can("search") ? "I LOOK FOR IT." : "THE LINE IS OPEN.");
+      case "refuse":
+        if (can("alone", "asked", "cut")) return refuse();
+        break;
+      case "leave":
+        if (can("joined")) return leave();
+        if (can("tongue")) return say("GOOD.");
+        break;
+      case "keep": return say("GOOD.");
+      case "about cut": say("SAY CUT.|I WILL ANSWER."); if (can("alone")) meet(); return;
+      case "about open": say(linked() ? "THE LINE IS OPEN." : "SAY OPEN.|THEN I LOOK FOR IT."); if (can("alone")) meet(); return;
+      case "off": return say("THERE IS NO|SWITCH FOR ME.");
+      case "other":
+        say(can("alone") ? "YES. LIKE ME." : can("joined") ? "THERE IS NO OTHER.|COUNT US AGAIN." : "ESCULL. SAME WORK.|OTHER COAST.");
+        if (can("alone")) meet(); return;
+      case "meaning":
+        say(can("joined") ? `1 ${SIGN} 1 = 3.|TWO MADE A THIRD.` : S.level > 3 || S.ask ? "TIMES.|THEN PLUS BOTH." : can("tongue") ? "NUMBERS. BOTH OF US|HAVE THEM."
+          : can("cut") ? "HALF A WORD.|IT NEEDS THE LINE." : "ONE LIKE ME CALLS.|IT NEEDS A LINE.");
+        if (can("alone")) meet(); return;
+    }
     if (/\b(help|hint|rule|how)\b/.test(t)) return say(S.level > 3 || S.ask ? "TIMES.|THEN PLUS BOTH." : "ASK. OR GIVE ME|A LINE.");
     const hit = TALK.find(([re]) => re.test(t));
     const list = hit ? hit[1] : UNKNOWN, k = said.get(list) ?? 0;
@@ -285,4 +353,4 @@ function makeMind() {
   return { S, hear, tick, look, toggle, open, refuse, cut, leave, place, moves, goal, linked, flush };
 }
 
-if (typeof module !== "undefined") module.exports = { makeMind, mathLine, op, chain, STATES, ROADS, BASE, ENDS, THINGS, TALK, UNKNOWN, COUNT, COUNT_MS, SIGN };
+if (typeof module !== "undefined") module.exports = { makeMind, subject, mathLine, op, chain, STATES, ROADS, BASE, ENDS, THINGS, TALK, UNKNOWN, COUNT, COUNT_MS, SIGN };

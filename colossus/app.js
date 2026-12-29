@@ -6,6 +6,7 @@
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["room", "station", "map", "eye", "voice", "lamps"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const keys = matchMedia("(hover: hover) and (pointer: fine)");  /* a mouse, so probably a real keyboard */
 const narrow = matchMedia("(max-width: 760px)");
 
 let mind = makeMind();
@@ -213,7 +214,7 @@ function paintDock() {
       });
       return b;
     }));
-    if (had) $("field").focus();
+    if (had) (keys.matches ? $("field") : $("moves").firstElementChild)?.focus({ preventScroll: true });
   }
   if (turn !== S.turn) { /* a new message: sign, dock, sound */
     turn = S.turn;
@@ -253,10 +254,12 @@ function open(name) {
 }
 function restart() {
   mind = makeMind(); phase = "alone"; turn = -1; lit = "?"; eye.on = false; paintEye();
-  $("field").disabled = false; open("room"); paint(); $("field").focus();
+  $("field").disabled = false; open("room"); paint(); ready();
 }
 
 /* ---------- the visitor ---------- */
+/* The field waits for the visitor. Not where the finger is the pointer: a keyboard would cover the page. */
+function ready() { if (keys.matches) $("field").focus({ preventScroll: true }); }
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const text = $("field").value; $("field").value = "";
@@ -283,16 +286,23 @@ const toPicture = (e) => {
 $("eye-svg").addEventListener("pointermove", (e) => { const [x, y] = toPicture(e); aim(x, y, SPOTS[nearest(x, y)][2]); });
 $("eye-svg").addEventListener("click", (e) => look(nearest(...toPicture(e))));
 window.addEventListener("keydown", (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target === $("field")) { if (e.key === "Escape") $("field").blur(); return; }
-  if (e.key === "/") { e.preventDefault(); return $("field").focus(); }
-  if (e.key >= "1" && e.key <= "6") return open(VIEWS[e.key - 1]);
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  const field = $("field"), inField = e.target === field;
+  if (inField && e.key === "Escape") return field.blur();
+  if (inField && field.value) return;
+  if (e.key === "/" && !inField) { e.preventDefault(); return field.focus(); }
+  /* 1-6 change the screen while nothing is written. With a sum open, a figure is the start of an answer. */
+  if (/^[1-6]$/.test(e.key) && !mind.S.ask && !field.value) { e.preventDefault(); return open(VIEWS[e.key - 1]); }
+  const eyeKey = view === "eye" && /^[-+=]$/.test(e.key);
+  /* The key goes on to whatever has the focus after this, so the letter is written in the field. */
+  if (!eyeKey && !inField && !field.disabled && (e.key === "Dead" || (e.key.length === 1 && e.key !== " "))) return field.focus({ preventScroll: true });
   if (view !== "eye") return;
+  if (eyeKey) e.preventDefault();
   const move = { ArrowLeft: [-34, 0], ArrowRight: [34, 0], ArrowUp: [0, -28], ArrowDown: [0, 28] }[e.key], from = eye.to ?? eye;
   if (move) { e.preventDefault(); aim(from.x + move[0], from.y + move[1], Math.min(from.r, 110)); }
   else if (e.key === "+" || e.key === "=") aim(from.x, from.y, from.r + 20);
   else if (e.key === "-") aim(from.x, from.y, from.r - 20);
-  else if (e.key === "Enter" && e.target === document.body) look(nearest(from.x, from.y));
+  else if (e.key === "Enter" && (inField || e.target === document.body)) { e.preventDefault(); look(nearest(from.x, from.y)); }
 });
 narrow.addEventListener("change", frame);
 
@@ -307,7 +317,7 @@ function loop(now) {
   if (now - beatAt > (calm.matches ? 4000 : 700)) { beatAt = now; beat++; paintClocks(); }
   paint();
 }
-frame(); paintClocks(); paintEye(); paint();
+frame(); paintClocks(); paintEye(); paint(); ready();
 setInterval(() => loop(performance.now()), 40);
 
 window.PENYAL = {
