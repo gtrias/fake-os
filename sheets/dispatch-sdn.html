@@ -1,0 +1,99 @@
+<h1>CALLBOARD — tribute to the dispatch desk of Dispatch</h1>
+<p class="subtitle">One evening, ten telephone calls, and eight neighbours with odd talents</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Dispatch</td></tr>
+      <tr><th>Year</th><td>2025, in eight episodes from 22 October to 12 November (C)</td></tr>
+      <tr><th>Created by</th><td>AdHoc Studio (B). Directed by Nick Herman, Dennis Lenart and Chris Rebbert, design by Charles Marcolim, art by Derek Stratton (C).</td></tr>
+      <tr><th>System</th><td>The console of a dispatcher: a cream terminal with a map of the city, a row of eight people and a card for each call (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions and colours were measured on stills (A-). The city, the people, the calls, the signs, the names and the texts are the tribute’s. No duration could be measured.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#006060" title="map (A-)"></span><span class="swatch" style="background:#e8c860" title="buildings of a call (A-)"></span><span class="swatch" style="background:#d86840" title="pin (A-)"></span><span class="swatch" style="background:#6060f8" title="title of a call (A-)"></span><span class="swatch" style="background:#f0e0d0" title="paper (A-)"></span><span class="swatch" style="background:#1880a0" title="busy (A-)"></span><span class="swatch" style="background:#306850" title="resting (A-)"></span><span class="swatch" style="background:#e07840" title="returning (A-)"></span></span>
+        #006060, #e8c860, #d86840, #6060f8, #f0e0d0, #1880a0, #306850, #e07840, sampled on the stills (A-).</td></tr>
+      <tr><th>Typography</th><td>A squarish condensed sans and, in the titles, a wide geometric one; not identified in any source. The tribute uses Rajdhani and Orbitron, two open faces that look the same to us (I).</td></tr>
+      <tr><th>Behavior</th><td>The visitor listens to a tape, decides what is needed, chooses who goes, sees the chance and sends them. Later they ring back. By keyboard, mouse and touch; a card can also be pulled into the call. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>dispatch-sdn/</code> · <a href="../dispatch-sdn/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Dispatch, a former superhero works in an office and sends other heroes to emergencies. His terminal shows a wire model of the city in blue-green. Round pins stand over the places that ask for help, and their buildings turn gold. Below, eight cards show who is busy, resting or on the way back. A call opens as three panels: the caller, a five-sided figure with places for the heroes, and what the job asks for.</p>
+  <h3>How the interactive version works</h3>
+  <p>CALLBOARD is the telephone desk of Halcyon Bay, a harbour town of our own. Nobody here has powers. A piano tuner hears what is loose in any machine; a choir leader can make a crowd breathe together. Ten calls come in one evening, and a call is not always about what it says first. The visitor picks one of three readings, and the five-sided figure shows the need of that reading. The people who are chosen draw their own figure over it. The part they cover is the chance.</p>
+  <p>That percentage is true only if the reading is right. When the neighbours ring back, a marker falls somewhere in the figure of the real need. If it lands on the covered part, it went well. Some answers come back later in the night: a nurse who got to work, an organ that plays or does not. Once, lightning gets into the wires and the screen turns red. The evening ends with a night log, and other evenings give some calls another meaning.</p>
+  <p>The clock waits while a card is open, so there is always time to read. The hooks <code>window.CALLBOARD.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Three stills from the Steam page (<code>steam</code>, 1920 × 1080) and ten frames of its two trailers (<code>trailer</code>, with the second).</p>
+  <ul class="frames">
+    <li><code>steam_map</code>: the whole screen from the front. Map with three pins, two heroes on the move, eight cards. The main source of the layout.</li>
+    <li><code>steam_call</code>: a call open over the darkened map, with one of three places taken.</li>
+    <li><code>steam_red</code>: the red screen, with a net of wires, a ball of fire, the player and a box with four arrows.</li>
+    <li><code>trailer_map_047</code>: the whole map, with a tick on a call that has ended.</li>
+    <li><code>trailer_slots_049</code>: a card is dropped into a call, and its figure appears.</li>
+    <li><code>trailer_send_051</code>: the small window with an orange bar while heroes leave.</li>
+    <li><code>trailer_shapes_087</code>, <code>trailer_chance_088</code>: the pale figure of the call, the gold one of the heroes, and 44% on red.</li>
+    <li><code>trailer_result_055</code>, <code>trailer_back_056</code>: 74% and 78%, the dark strip with the result, cards of heroes on their way back.</li>
+    <li><code>trailer_pin_090</code>: a pin and two heroes with a blue trail.</li>
+    <li><code>trailer_alarm_076</code>: the city in red fog. Not built.</li>
+    <li><code>trailer_terminal_078</code>: the cream terminal on its desk, starting. Not built.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a still or in the edited trailers · <span class="lbl lb">B</span> official material · <span class="lbl lc">C</span> press and third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Places and sizes of the map, the cards, the three panels, the side keys and both bars</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_map, steam_call; measured on the stills</td></tr>
+<tr><td>Curve of the glass</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>one formula fitted to the corners of the panels and the frame of the map, within about 3 px of 1920</td></tr>
+<tr><td>Point of view of the map: a lens of 1620 px that looks down 39°</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>solved from the directions of the streets in steam_map</td></tr>
+<tr><td>Buildings as pale lines on blue-green; gold with a white edge where somebody calls</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_map; every building here is our own</td></tr>
+<tr><td>Pins with a white ring that is partly used up</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_map; that the ring is the time left is our reading (I)</td></tr>
+<tr><td>Small round portraits with a yellow or blue trail</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_map, trailer_pin_090; blue for going and yellow for coming back is ours</td></tr>
+<tr><td>Three states on the cards: blue, green, orange; the green one fills up</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_map; own words</td></tr>
+<tr><td>A card is dragged into the call</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer_slots_049</td></tr>
+<tr><td>Pale and gold figures, a marker that ends on one of them, the percentage</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer_shapes_087, trailer_chance_088, trailer_result_055</td></tr>
+<tr><td>The chance is the covered part of the pale figure</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>fits what the trailers show; no source gives the rule</td></tr>
+<tr><td>Small window with an orange bar when they leave, about one second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer_send_051; the time is from an edited trailer</td></tr>
+<tr><td>Red screen: wires, knots, a ball of fire, a box with four arrows</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_red; our net is another one, and its rules are ours</td></tr>
+<tr><td>Three readings of a call, and that one is right</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; in the game this panel only lists what the job asks for</td></tr>
+<tr><td>HANDS, CALM, LEGS, WORDS, WITS and their signs</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own</td></tr>
+<tr><td>Name CALLBOARD, Halcyon Bay, neighbours, portraits, callers, calls, sign</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the sound of the game was not studied</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Every duration: how often calls come, how long people walk, work and rest. The trailers only have cuts of one to three seconds.</li>
+<li>What happens when nobody answers a call. Here it goes into the night log.</li>
+<li>That the chance is shown before sending. In the trailers it is seen together with the marker.</li>
+<li>Rules of the red screen. Here it goes step by step and nothing moves by itself. The game has quick events there (C) that we did not copy.</li>
+<li>Words beside the five signs, the letter keys, the line of news on the map and the list of the night: ours, so that a first visit can be understood.</li>
+<li>Cream edge round the glass: the stills are black there. The colour comes from the terminal in the trailer.</li>
+<li>Not built: the start of the terminal, because there is no still of it; the city in red fog; the levels and skills of the heroes; the dialogues.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/dispatch-sdn.md</code></li>
+<li>Stills and trailers: <a href="https://store.steampowered.com/app/2592160/">Steam, Dispatch</a></li>
+<li>People, dates and engine: <a href="https://en.wikipedia.org/wiki/Dispatch_(video_game)">Wikipedia</a></li>
+<li>Typefaces: <a href="https://github.com/google/fonts/tree/main/ofl/rajdhani">Rajdhani</a> and <a href="https://github.com/google/fonts/tree/main/ofl/orbitron">Orbitron</a>, SIL Open Font License</li>
+<li>Documentation post: <a href="dispatch-sdn.md">dispatch-sdn.md</a></li>
+  </ul>
+</section>

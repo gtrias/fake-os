@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUNEGLASS — somebody is lost, and you have a radio, a ruler and a ship · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the ship. -->
+  <nav class="site-bar" aria-label="DUNEGLASS screens">
+    <a href="../">← collection</a>
+    <strong>DUNEGLASS</strong>
+    <a href="../docs/highfleet-nav.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="hold" aria-pressed="false">Hold time <kbd>Space</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1">
+    <h1 class="sr-only">DUNEGLASS: the chart table of the mail ship Slow Margaret</h1>
+    <!-- The panels and their controls are made by app.js from console.js. -->
+    <div id="console"></div>
+    <section id="desk" aria-label="What to do now">
+      <div id="words"><p id="heard" aria-live="polite"></p><p id="now" role="status"></p></div>
+      <div id="do"></div>
+    </section>
+  </main>
+  <noscript><p>This page draws its console with JavaScript.</p></noscript>
+  <script src="letters.js"></script>
+  <script src="metal.js"></script>
+  <script src="search.js"></script>
+  <script src="chart.js"></script>
+  <script src="console.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
