@@ -1,0 +1,59 @@
+/* SOTAVEU. The guide is a pane of the wall: night-blue glass with light in its rims. Colours from BUF 005 and 007 (A-). */
+:root { --night: #021433; --deep: #010a1a; --mid: #24508a; --pale: #a9c6e4; --rim: #cde3ef; --hot: #f2f6fa; --amber: #ffcf8a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #000; color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--hot); font: 400 18px/1.35 "Sotaveu", "Arial Narrow", Arial, sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+main { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 560px; }
+.stage { position: absolute; inset: 0; overflow: hidden; background: #000; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline: none; }
+#view:focus-visible { box-shadow: inset 0 0 0 2px var(--mid); }
+.stage:has(#view:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--mid); pointer-events: none; }
+
+.mark { position: absolute; left: 0; top: 0; border: 2px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px #000, 0 0 14px 2px rgb(205 227 239 / .75); pointer-events: none; }
+.tags b { position: absolute; left: -13px; top: -26px; width: 26px; height: 24px; background: var(--hot); color: var(--deep); font-weight: 700; font-size: 17px; line-height: 24px; text-align: center; border-radius: 2px; pointer-events: none; }
+.tags b::after { content: ""; position: absolute; left: 12px; top: 24px; width: 2px; height: 10px; background: var(--hot); }
+.tags b.no { background: var(--mid); color: var(--hot); }
+.veil { position: absolute; inset: 0; background: var(--rim); opacity: 0; pointer-events: none; }
+.veil.cut { animation: cut .5s ease-out; }
+@keyframes cut { from { opacity: .55; } to { opacity: 0; } }
+.fail { position: absolute; inset: 25% 10% auto; margin: 0; font-size: 20px; }
+
+.guide { position: relative; margin: auto auto 28px; width: min(1040px, calc(100% - 48px)); display: grid; grid-template-columns: 1fr auto; gap: 6px 36px; align-items: end; padding: 18px 24px 20px; background: rgb(2 14 36 / .86); border: 1px solid var(--rim); border-bottom-width: 5px; border-right-width: 3px; border-radius: 2px; pointer-events: auto; }
+/* the two pins at the top, at 11% and 89% as on every pane (BUF 007) */
+.guide::before, .guide::after { content: ""; position: absolute; top: -26px; width: 5px; height: 34px; background: linear-gradient(#6f7468, #cfd4c6 60%, #fff 78%); clip-path: polygon(35% 0, 65% 0, 65% 40%, 100% 45%, 100% 78%, 65% 78%, 65% 100%, 35% 100%, 35% 78%, 0 78%, 0 45%, 35% 40%); }
+.guide::before { left: 11%; } .guide::after { right: 11%; }
+.words { max-width: 64ch; min-height: 116px; align-self: start; }
+h2 { margin: 0 0 4px; font-size: 27px; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+#text { margin: 0; text-wrap: pretty; }
+.here { margin: 8px 0 0; color: var(--pale); } .here:empty { display: none; }
+.side { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 14px; }
+.tide { display: flex; align-items: center; gap: 14px; } .tide p { margin: 0; color: var(--pale); white-space: nowrap; }
+.tide b { color: var(--hot); font-size: 24px; font-feature-settings: "tnum"; } .tide b.short { color: var(--amber); }
+.guide button { font: inherit; color: var(--hot); background: rgb(36 80 138 / .35); border: 1px solid #5b86b4; border-radius: 2px; min-height: 40px; padding: 6px 14px; cursor: pointer; touch-action: manipulation; }
+.guide button:hover:not(:disabled) { background: var(--mid); border-color: var(--rim); }
+.guide button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.guide button:disabled { opacity: .45; cursor: default; }
+.guide button[aria-pressed="true"] { background: var(--rim); color: var(--deep); border-color: #fff; }
+.guide .tide button { min-height: 32px; padding: 3px 10px; font-size: 16px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.acts button { font-weight: 600; } .acts kbd { font: inherit; font-weight: 400; font-size: 15px; margin-left: 9px; opacity: .75; }
+.acts button:first-child:not(.way):not([aria-pressed]) { background: var(--rim); color: var(--deep); border-color: #fff; }
+.acts button:first-child:not(.way):not([aria-pressed]):hover:not(:disabled) { background: #fff; }
+.acts .way { min-width: 46px; padding: 6px 10px; }
+.voices { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: v; display: grid; gap: 6px; }
+.voices li { counter-increment: v; display: flex; gap: 10px; align-items: center; }
+.voices li::before { content: counter(v); flex: none; width: 26px; height: 26px; line-height: 26px; text-align: center; font-weight: 700; background: var(--hot); color: var(--deep); border-radius: 2px; }
+.voices button { flex: 1; text-align: left; min-height: 34px; padding: 3px 12px; } .voices button.no { color: var(--pale); border-style: dashed; }
+
+@media (max-width: 860px) {
+  main { min-height: 0; }
+  .stage { position: relative; flex: 1 0 auto; height: max(270px, 42vh); }
+  .guide { margin: 0; width: 100%; grid-template-columns: 1fr; gap: 14px; padding: 16px 16px 22px; border-width: 5px 0 0; background: var(--night); }
+  .guide::before, .guide::after { display: none; }
+  .words { min-height: 128px; } h2 { font-size: 24px; }
+  .side { align-items: stretch; flex-direction: column; } .tide { justify-content: space-between; }
+  .acts { justify-content: flex-start; } .acts button { flex: 1 1 auto; min-height: 46px; } .acts kbd { display: none; } .guide .tide button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .veil.cut { animation: none; } }
