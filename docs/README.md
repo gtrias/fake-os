@@ -123,6 +123,10 @@ Each system has a documentation post with the following structure:
 
 - [MINVA](id4-virus-upload.md): Homage to the laptop countdown and two office monitors, with its own name, signal, icons, and text.
 
+### Blade Runner 2049 (2017)
+
+- [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
+
 ## Methodology
 
 All tributes follow the same methodology:
