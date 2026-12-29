@@ -127,6 +127,10 @@ Each system has a documentation post with the following structure:
 
 - [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
 
+### Battlestar Galactica, the miniseries (2003)
+
+- [TALAIA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
+
 ## Methodology
 
 All tributes follow the same methodology:
