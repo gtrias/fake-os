@@ -66,7 +66,8 @@ black-mirror-granular/
 - **Circles.** Radii, scales and rulers were measured on `pp_console_bee` and are drawn in its pixels.
 - **Camera.** In `pp_map_yellow` a hexagon is 22 px wide near the top and 54 px near the bottom, and its height against its width grows with it. That gives a horizon 379 px above a picture 1440 wide, a lens of 1049 px and an angle of 36.8°. `valley.js` looks at another valley with it.
 - **Dance.** Heading and length are computed from the places in metres, so bee, map and table cannot disagree. An hour of sun is 15°, and Low Hollow lies 15° from Mill Meadow, at the same distance.
-- **Time.** The Hum screen draws about ten pictures a second, the table moves every 0.6 s. The next picture waits until the last one is on the screen, and longer when that was slow, so a key is answered first. With an open card, or on the map at rest, nothing is drawn.
+- **Time.** A picture is made in turns of a few milliseconds on a canvas that is not on the screen, and put there when it is whole: the large graph in four turns, the bee in six, the map in three. The stems and the scale have a canvas of their own that changes only when a bee comes home; the table is painted only when it has a new line. With an open card, or on the map at rest, nothing is drawn.
+- **A key goes first.** No turn begins before the words that answer a key are on the screen. On the Hum screen the chosen group is a light over the graph, so a key paints no graph at all, only the dotted waves; the curves stand still for a fifth of a second. On a slow machine the bee and the map jump to their place.
 - **Focus.** One button always holds the next step and never goes away. Under an open card everything is `inert`, and `Tab` goes round inside the card.
 - **`prefers-reduced-motion`:** still curves, dusk comes at once, the bee and the map jump to their place, the way home is told in the card.
 

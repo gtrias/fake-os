@@ -49,55 +49,61 @@ const VALLEY = (() => {
   }
 
   /* Ground, roads, roofs and layers. on: a set of layer names. */
-  function ground(c, w, h, d, L, o) {
+  function ground(c, w, h, d, L, o, part) {
     const { above } = o.cam, on = o.on, px = Math.max(d * .75, L.s), trace = (pts, z = 0) => { pts.forEach(([x, y], i) => { const [a, b] = L.to(x, y, z); if (i) c.lineTo(a, b); else c.moveTo(a, b); }); };
     const fill = (pts, ink, z) => { c.fillStyle = ink; c.beginPath(); trace(pts, z); c.closePath(); c.fill(); }, line = (ink, l, f) => { c.strokeStyle = ink; c.lineWidth = l * px; c.beginPath(); f(); c.stroke(); };
     const text = (t, x, y, size, ink, align = "left") => { c.font = `${Math.max(size * L.s, size * .8 * d)}px Tube, monospace`; c.textAlign = align; c.fillStyle = ink; c.fillText(t, x, y); };
-    const night = c.createRadialGradient(w / 2, h / 2, h * .1, w / 2, h / 2, w * .62); night.addColorStop(0, above ? "#191a1e" : "#141515"); night.addColorStop(1, above ? "#0a0b0c" : "#070808"); c.fillStyle = night; c.fillRect(0, 0, w, h);
-    for (const f of FIELDS) { fill(f, above ? "rgba(16,30,32,.45)" : "rgba(16,38,42,.62)"); }
-    line(`rgba(150,170,170,${above ? .035 : .075})`, .8, () => { for (let x = -700; x <= 700; x += 20) trace([[x, -260], [x, 100], [x, 760]]); for (let y = -260; y <= 760; y += 20) trace([[-700, y], [700, y]]); });
-    /* A little dirt, so that the dark is not flat. */
-    c.fillStyle = "rgba(120,130,130,.05)"; for (let i = 0; i < 1500; i++) { const [x, y, k] = L.to(-640 + 1280 * noise(i, 21), -230 + 900 * noise(i, 22)); c.fillRect(x, y, (2 + 9 * noise(i, 23)) * k * .5, (1 + 2 * noise(i, 24)) * px); }
+    if (part === 0) {
+      const night = c.createRadialGradient(w / 2, h / 2, h * .1, w / 2, h / 2, w * .62); night.addColorStop(0, above ? "#191a1e" : "#141515"); night.addColorStop(1, above ? "#0a0b0c" : "#070808"); c.fillStyle = night; c.fillRect(0, 0, w, h);
+      for (const f of FIELDS) { fill(f, above ? "rgba(16,30,32,.45)" : "rgba(16,38,42,.62)"); }
+      line(`rgba(150,170,170,${above ? .035 : .075})`, .8, () => { for (let x = -700; x <= 700; x += 20) trace([[x, -260], [x, 100], [x, 760]]); for (let y = -260; y <= 760; y += 20) trace([[-700, y], [700, y]]); });
+      /* A little dirt, so that the dark is not flat. */
+      c.fillStyle = "rgba(120,130,130,.05)"; for (let i = 0; i < 1500; i++) { const [x, y, k] = L.to(-640 + 1280 * noise(i, 21), -230 + 900 * noise(i, 22)); c.fillRect(x, y, (2 + 9 * noise(i, 23)) * k * .5, (1 + 2 * noise(i, 24)) * px); }
 
-    const sides = (p, e) => { const l = [], r = []; for (let i = 0; i < p.length; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / q * e, (b[0] - a[0]) / q * e]; l.push([p[i][0] + n[0], p[i][1] + n[1]]); r.push([p[i][0] - n[0], p[i][1] - n[1]]); } return [l, r]; };
-    const round = (p) => { let q = p; for (let k = 0; k < 3; k++) { const n = [q[0]]; for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]]; n.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } n.push(q.at(-1)); q = n; } return q; };
-    { const [l, r] = sides(round(STREAM), 6); fill([...l, ...r.reverse()], "rgba(20,48,56,.6)"); }
-    const beds = ROADS.map((r) => sides(round(r.p), r.w)), teal = above ? "rgba(28,92,96,.9)" : "rgba(88,152,158,.9)";
-    for (const [l, r] of beds) line(teal, 1.4, () => { trace(l); trace(r); });
-    for (const [l, r] of beds) fill([...l.map((p, i) => [p[0] * .86 + r[i][0] * .14, p[1] * .86 + r[i][1] * .14]), ...r.map((p, i) => [p[0] * .86 + l[i][0] * .14, p[1] * .86 + l[i][1] * .14]).reverse()], above ? "#0c0f10" : "#111516");
+      const sides = (p, e) => { const l = [], r = []; for (let i = 0; i < p.length; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / q * e, (b[0] - a[0]) / q * e]; l.push([p[i][0] + n[0], p[i][1] + n[1]]); r.push([p[i][0] - n[0], p[i][1] - n[1]]); } return [l, r]; };
+      const round = (p) => { let q = p; for (let k = 0; k < 3; k++) { const n = [q[0]]; for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]]; n.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } n.push(q.at(-1)); q = n; } return q; };
+      { const [l, r] = sides(round(STREAM), 6); fill([...l, ...r.reverse()], "rgba(20,48,56,.6)"); }
+      const beds = ROADS.map((r) => sides(round(r.p), r.w)), teal = above ? "rgba(28,92,96,.9)" : "rgba(88,152,158,.9)";
+      for (const [l, r] of beds) line(teal, 1.4, () => { trace(l); trace(r); });
+      for (const [l, r] of beds) fill([...l.map((p, i) => [p[0] * .86 + r[i][0] * .14, p[1] * .86 + r[i][1] * .14]), ...r.map((p, i) => [p[0] * .86 + l[i][0] * .14, p[1] * .86 + l[i][1] * .14]).reverse()], above ? "#0c0f10" : "#111516");
 
-    for (const p of PANELS) { fill(p, "#1b1b1c", 1); line("rgba(120,120,120,.28)", .8, () => { for (let i = 0; i <= 4; i++) { trace([[p[0][0], p[0][1] + i * 6], [p[1][0], p[1][1] + i * 6]], 1); } for (let i = 0; i <= 3; i++) trace([[p[0][0] + i * 4.33, p[0][1]], [p[0][0] + i * 4.33, p[3][1]]], 1); }); }
-    for (const [p, z] of ROOFS) {
-      if (!above) { fill(p.map(([x, y]) => [x + 5, y - 6]), "rgba(0,0,0,.55)"); for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], [x, y] = L.to(...a, z), [x2, y2] = L.to(...b, z), [x3, y3] = L.to(...b), [x4, y4] = L.to(...a); c.fillStyle = "#0c0d0d"; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.lineTo(x3, y3); c.lineTo(x4, y4); c.fill(); } }
-      fill(p, above ? "rgba(18,58,60,.55)" : "#211c1d", above ? 0 : z); line(above ? "rgba(36,120,122,.8)" : "rgba(96,166,172,.95)", 1.5, () => { trace([...p, p[0]], above ? 0 : z); });
+      for (const p of PANELS) { fill(p, "#1b1b1c", 1); line("rgba(120,120,120,.28)", .8, () => { for (let i = 0; i <= 4; i++) { trace([[p[0][0], p[0][1] + i * 6], [p[1][0], p[1][1] + i * 6]], 1); } for (let i = 0; i <= 3; i++) trace([[p[0][0] + i * 4.33, p[0][1]], [p[0][0] + i * 4.33, p[3][1]]], 1); }); }
+      for (const [p, z] of ROOFS) {
+        if (!above) { fill(p.map(([x, y]) => [x + 5, y - 6]), "rgba(0,0,0,.55)"); for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], [x, y] = L.to(...a, z), [x2, y2] = L.to(...b, z), [x3, y3] = L.to(...b), [x4, y4] = L.to(...a); c.fillStyle = "#0c0d0d"; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.lineTo(x3, y3); c.lineTo(x4, y4); c.fill(); } }
+        fill(p, above ? "rgba(18,58,60,.55)" : "#211c1d", above ? 0 : z); line(above ? "rgba(36,120,122,.8)" : "rgba(96,166,172,.95)", 1.5, () => { trace([...p, p[0]], above ? 0 : z); });
+      }
+      /* What makes each place itself. */
+      const tint = above ? "rgba(70,120,120,.28)" : "rgba(120,170,172,.4)", dot = (x, y, r) => { const [a, b, k] = L.to(x, y); c.moveTo(a + r * k, b); c.ellipse(a, b, r * k, r * k * (above ? 1 : .64), 0, 0, 7); };
+      line(tint, 1, () => {
+        for (let i = 0; i < 48; i++) dot(-188 + (i % 8) * 11, 226 + Math.floor(i / 8) * 11, 3.6);
+        for (const r of [10, 20, 31, 43]) dot(-241, 85, r);
+        trace(Array.from({ length: 12 }, (_, i) => [320 + 6 * Math.sin(i * 1.7), -2 + i * 8])); trace(Array.from({ length: 12 }, (_, i) => [323 + 6 * Math.sin(i * 1.7), -2 + i * 8]));
+        for (let i = 0; i < 40; i++) dot(238 + (i % 8) * 6, -122 + Math.floor(i / 8) * 7, 1.6);
+        for (let i = 0; i < 9; i++) trace([[158, 206 + i * 5.5], [238, 206 + i * 5.5]], above ? 0 : 6);
+        dot(-274, 22, 6); for (let i = 0; i < 9; i++) { const a = 30 + i * 9; trace([[a, -150], [a + 6, -190]]); }
+      });
+
+      if (on.has("wind")) line("rgba(222,222,222,.42)", 1.2, () => { for (let x = -480; x <= 520; x += 46) for (let y = -190; y <= 480; y += 46) { const quiet = Math.hypot(x - 60, y + 150) < 45, l = quiet ? 3 : parseInt(o.E.air("wall", "wind"), 10) * 2.4, a = [x + (y / 46 % 2) * 20, y]; trace([a, [a[0] + l * .3, a[1] - l]]); trace([[a[0] + l * .3 - l * .2, a[1] - l * .78], [a[0] + l * .3, a[1] - l], [a[0] + l * .3 + l * .14, a[1] - l * .72]]); } });
+      return;
     }
-    /* What makes each place itself. */
-    const tint = above ? "rgba(70,120,120,.28)" : "rgba(120,170,172,.4)", dot = (x, y, r) => { const [a, b, k] = L.to(x, y); c.moveTo(a + r * k, b); c.ellipse(a, b, r * k, r * k * (above ? 1 : .64), 0, 0, 7); };
-    line(tint, 1, () => {
-      for (let i = 0; i < 48; i++) dot(-188 + (i % 8) * 11, 226 + Math.floor(i / 8) * 11, 3.6);
-      for (const r of [10, 20, 31, 43]) dot(-241, 85, r);
-      trace(Array.from({ length: 12 }, (_, i) => [320 + 6 * Math.sin(i * 1.7), -2 + i * 8])); trace(Array.from({ length: 12 }, (_, i) => [323 + 6 * Math.sin(i * 1.7), -2 + i * 8]));
-      for (let i = 0; i < 40; i++) dot(238 + (i % 8) * 6, -122 + Math.floor(i / 8) * 7, 1.6);
-      for (let i = 0; i < 9; i++) trace([[158, 206 + i * 5.5], [238, 206 + i * 5.5]], above ? 0 : 6);
-      dot(-274, 22, 6); for (let i = 0; i < 9; i++) { const a = 30 + i * 9; trace([[a, -150], [a + 6, -190]]); }
-    });
-
-    if (on.has("wind")) line("rgba(222,222,222,.42)", 1.2, () => { for (let x = -480; x <= 520; x += 46) for (let y = -190; y <= 480; y += 46) { const quiet = Math.hypot(x - 60, y + 150) < 45, l = quiet ? 3 : parseInt(o.E.air("wall", "wind"), 10) * 2.4, a = [x + (y / 46 % 2) * 20, y]; trace([a, [a[0] + l * .3, a[1] - l]]); trace([[a[0] + l * .3 - l * .2, a[1] - l * .78], [a[0] + l * .3, a[1] - l], [a[0] + l * .3 + l * .14, a[1] - l * .72]]); } });
     const hex = (x, y, r, z = 0, k = 1) => { for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 3, [m, n] = L.to(x + Math.cos(a) * r * k, y + Math.sin(a) * r * k, z); if (i) c.lineTo(m, n); else c.moveTo(m, n); } };
 
-    if (o.view === "signal") {
-      const quiet = o.bare ? [] : o.E.C.quiet ?? [], rows = [0, 1, 2, 3].map(() => new Path2D()); SEEDS.forEach(([x, y, a, k, id], i) => { if (quiet.includes(id) && i % 17) return; const [m, n] = L.to(x, y), l = 4.3 * L.s, p = rows[Math.max(0, Math.min(3, Math.floor(k * 4)))], u = [Math.cos(a) * l, Math.sin(a) * l]; p.moveTo(m + u[0], n + u[1]); p.lineTo(m, n); p.lineTo(m - u[1] * .8, n + u[0] * .8); });
-      rows.forEach((p, i) => { c.strokeStyle = `rgba(226,228,232,${[.42, .52, .64, .8][i]})`; c.lineWidth = Math.max(.7, L.s); c.stroke(p); });
-      for (const p of NIGHT.PLACES) { if (quiet.includes(p.id)) continue; const [x, y] = L.to(p.x, p.y), r = 19 * L.s, g = c.createRadialGradient(x, y, r * .1, x, y, r); g.addColorStop(0, "rgba(255,60,84,.95)"); g.addColorStop(.45, "rgba(214,14,46,.85)"); g.addColorStop(1, "rgba(150,0,20,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); line("rgba(255,110,130,.8)", 1.2, () => { for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 3; c.lineTo(x + Math.cos(a) * 9 * L.s, y + Math.sin(a) * 9 * L.s); } }); }
-    }
-    if (o.view === "flags") {
-      const pen = new Path2D(), bars = new Path2D(); c.fillStyle = "rgba(204,198,48,.82)"; c.font = `${Math.max(8.4 * L.s, 7 * d)}px Tube, monospace`; c.textAlign = "left";
-      for (const [x, y, kind, t] of FLAGS) {
-        const [m, n, k] = L.to(x, y); if (m < -20 || n < -10 || m > w + 20 || n > h + 30) continue; const q = Math.max(.72, Math.min(1.12, k / (3.4 * L.s))) * L.s, r = 3.9 * q, b = n - 13 * q; bars.moveTo(m, n); bars.lineTo(m, b + r);
-        if (kind === 0) { pen.moveTo(m, b - r * 1.25); pen.lineTo(m + r * 1.1, b + r * .8); pen.lineTo(m - r * 1.1, b + r * .8); pen.closePath(); } else if (kind === 1) { pen.moveTo(m + r, b); pen.arc(m, b, r, 0, 7); } else pen.rect(m - r * .95, b - r * .95, r * 1.9, r * 1.9);
-        c.fillText(t, m + 2.5 * q, n + 1.5 * q);
+    if (part === 1) {
+      if (o.view === "signal") {
+        const quiet = o.bare ? [] : o.E.C.quiet ?? [], rows = [0, 1, 2, 3].map(() => new Path2D()); SEEDS.forEach(([x, y, a, k, id], i) => { if (quiet.includes(id) && i % 17) return; const [m, n] = L.to(x, y), l = 4.3 * L.s, p = rows[Math.max(0, Math.min(3, Math.floor(k * 4)))], u = [Math.cos(a) * l, Math.sin(a) * l]; p.moveTo(m + u[0], n + u[1]); p.lineTo(m, n); p.lineTo(m - u[1] * .8, n + u[0] * .8); });
+        rows.forEach((p, i) => { c.strokeStyle = `rgba(226,228,232,${[.42, .52, .64, .8][i]})`; c.lineWidth = Math.max(.7, L.s); c.stroke(p); });
+        for (const p of NIGHT.PLACES) { if (quiet.includes(p.id)) continue; const [x, y] = L.to(p.x, p.y), r = 19 * L.s, g = c.createRadialGradient(x, y, r * .1, x, y, r); g.addColorStop(0, "rgba(255,60,84,.95)"); g.addColorStop(.45, "rgba(214,14,46,.85)"); g.addColorStop(1, "rgba(150,0,20,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); line("rgba(255,110,130,.8)", 1.2, () => { for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 3; c.lineTo(x + Math.cos(a) * 9 * L.s, y + Math.sin(a) * 9 * L.s); } }); }
       }
-      c.strokeStyle = "rgba(190,190,120,.6)"; c.lineWidth = Math.max(.7, L.s); c.stroke(bars); c.strokeStyle = "rgba(226,218,60,.95)"; c.lineWidth = Math.max(.8, 1.15 * L.s); c.stroke(pen);
+      if (o.view === "flags") {
+        const pen = new Path2D(), bars = new Path2D(); c.fillStyle = "rgba(204,198,48,.82)"; c.font = `${Math.max(8.4 * L.s, 7 * d)}px Tube, monospace`; c.textAlign = "left";
+        for (const [x, y, kind, t] of FLAGS) {
+          const [m, n, k] = L.to(x, y); if (m < -20 || n < -10 || m > w + 20 || n > h + 30) continue; const q = Math.max(.72, Math.min(1.12, k / (3.4 * L.s))) * L.s, r = 3.9 * q, b = n - 13 * q; bars.moveTo(m, n); bars.lineTo(m, b + r);
+          if (kind === 0) { pen.moveTo(m, b - r * 1.25); pen.lineTo(m + r * 1.1, b + r * .8); pen.lineTo(m - r * 1.1, b + r * .8); pen.closePath(); } else if (kind === 1) { pen.moveTo(m + r, b); pen.arc(m, b, r, 0, 7); } else pen.rect(m - r * .95, b - r * .95, r * 1.9, r * 1.9);
+          c.fillText(t, m + 2.5 * q, n + 1.5 * q);
+        }
+        c.strokeStyle = "rgba(190,190,120,.6)"; c.lineWidth = Math.max(.7, L.s); c.stroke(bars); c.strokeStyle = "rgba(226,218,60,.95)"; c.lineWidth = Math.max(.8, 1.15 * L.s); c.stroke(pen);
+      }
+      return;
     }
     if (on.has("hives") && !above) COMBS.forEach(([x, y], g) => {
       const away = o.E.group === g && o.E.stage !== "home"; for (const [k, l, a] of [[1.35, 3.4, .95], [.92, 1.2, .8], [.62, 1.2, .55]]) line(`rgba(${away ? "120,116,60" : "226,205,46"},${a})`, l, () => hex(x, y, 5, 9, k)); const [m, n] = L.to(x, y, 9); if (on.has("places")) text(String(g), m, n + 4 * L.s, 13, away ? "#99966a" : "#fbf8b4", "center");
@@ -138,14 +144,18 @@ const VALLEY = (() => {
     say(at(cam.y + 172), 27 * px, T(238), "left"); say(at(cam.y - 172), 27 * px, T(582), "left"); say(at(cam.y), 90 * px, T(398), "right"); say(at(cam.x), w - 12 * px, T(184), "right"); say(at(cam.x - 104), w - 12 * px, T(635), "right");
   }
 
-  const back = typeof document === "undefined" ? null : document.createElement("canvas"); let kept = "";
-  function draw(canvas, o) {
-    const g = HUM.fit(canvas); if (!g) return;
+  const back = typeof document === "undefined" ? null : document.createElement("canvas"); let kept = "", making = "";
+  const draw = (canvas, o) => { let i = 0; do i = turn(canvas, o, i); while (i); };
+  /* The ground in three turns: land and roads, flags or clouds, names and marks. The last one puts it on the screen and says 0. */
+  function turn(canvas, o, part) {
+    const g = HUM.fit(canvas); if (!g) return 0;
     const { c, w, h, d } = g, L = lens(w, h, o.cam), key = [w, h, o.view, o.cam.x, o.cam.y, o.cam.back, o.cam.above, o.place, o.bare, [...o.on].sort(), o.E.number, o.E.stage, o.E.group].join();
-    if (key !== kept) { kept = key; back.width = w; back.height = h; const b = back.getContext("2d", { willReadFrequently: true }); ground(b, w, h, d, L, o); b.fillStyle = "rgba(0,0,0,.13)"; for (let y = 0; y < h; y += 3) b.fillRect(0, y, w, 1); marks(b, w, h, d, o.cam.above ? ABOVE : o.cam, w / d < 700); }
+    if (part && (back.width !== w || back.height !== h)) return 0;
+    if (part || key !== kept) { if (part === 0) { kept = ""; making = key; back.width = w; back.height = h; } const b = back.getContext("2d", { willReadFrequently: true }); ground(b, w, h, d, L, o, part); if (part < 2) { b.getImageData(0, 0, 1, 1); return part + 1; } kept = making; b.fillStyle = "rgba(0,0,0,.13)"; for (let y = 0; y < h; y += 3) b.fillRect(0, y, w, 1); marks(b, w, h, d, o.cam.above ? ABOVE : o.cam, w / d < 700); }
     c.drawImage(back, 0, 0);
     /* The way home: from the place to the roof of the group, a loose string of lights. */
     if (o.flight != null) { const p = NIGHT.place(o.E.place), q = COMBS[o.E.C.group]; bees(c, L, Math.max(d, L.s), (i) => { const k = Math.max(0, Math.min(1, o.flight * 1.5 - i * .02)), s = k * k * (3 - 2 * k), b = Math.sin(s * Math.PI) * (12 + 8 * Math.sin(i * 1.9)); return [p.x + (q[0] - p.x) * s + b, p.y + (q[1] - p.y) * s + b * .6]; }, 7); }
+    return 0;
   }
   /* The place under a point of the canvas (css px), or null. */
   function hit(canvas, x, y, cam, reach = 44) {
@@ -154,5 +164,5 @@ const VALLEY = (() => {
     return best;
   }
   const from = (canvas, x, y, cam) => { const r = canvas.getBoundingClientRect(); return lens(r.width, r.height, cam).from(x, y); };
-  return { draw, hit, from, lens, LENS };
+  return { draw, turn, hit, from, lens, LENS };
 })();

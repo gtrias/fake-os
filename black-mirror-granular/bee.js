@@ -109,6 +109,7 @@ const BEE = (() => {
     const a = [.32, .78, 1.86], k = [.98, 1.92, 2.3], pts = [k, [1.35, 2.02, 2.5], [1.72, 1.98, 2.7], [2.06, 1.82, 2.86], [2.36, 1.56, 3.0], [2.58, 1.24, 3.1]]; ring(a, [0, 0, 1], .15, 12); ring(a, [0, 0, 1], .09, 10); sleeve(a, k, .07, .06, 7, 3); tone = 1; ball(k, .1, 46); tone = 0; for (let i = 1; i < pts.length; i++) sleeve(pts[i - 1], pts[i], .062, .058, 7, 2); ring(pts.at(-1), [0, 0, 1], .05, 8);
   }));
 
+  const size = () => PARTS.reduce((n, p) => n + p.lines.reduce((m, l) => m + l.length / 9, 0), 0);
   const ANCHOR = { wings: [-2.5, 2.62, -1], eyes: [1.5, .62, 1.7], clock: [0, 1.5, 1.7], feelers: [-2.06, 1.82, 2.86], baskets: [3.54, -1.05, -.4], cell: [0, -2.0, .1] };
   const SHADE = [.13, .24, .37, .52, .72];
 
@@ -117,9 +118,12 @@ const BEE = (() => {
   function board(w, h) { const [x, y, a, b] = w < h * 1.15 ? NARROW : VIEW, s = Math.min(w / a, h / b), dx = (w - a * s) / 2, dy = (h - b * s) / 2; return { s, x: (v) => dx + (v - x) * s, y: (v) => dy + (v - y) * s, narrow: w < h * 1.15 }; }
   const anchors = (w, h, spin) => { const v = board(w, h), L = lens(v, spin), all = {}; for (const [k, p] of Object.entries(ANCHOR)) all[k] = L.put(L.turn(...p)); return all; };
 
-  function wire(c, view, spin, show, chosen) {
-    const L = lens(view, spin), px = Math.max(.8, view.s), order = PARTS.map((p) => [p, L.turn(0, 0, p.z)[2]]).sort((a, b) => a[1] - b[1]);
+  /* A quarter of the strokes at a time, from the back to the front. */
+  const SHARE = 4;
+  function wire(c, view, spin, show, chosen, share) {
+    const L = lens(view, spin), px = Math.max(.8, view.s), order = PARTS.map((p) => [p, L.turn(0, 0, p.z)[2]]).sort((a, b) => a[1] - b[1]), all = size() / SHARE; let sum = 0;
     for (const [p] of order) {
+      const mine = Math.min(SHARE - 1, Math.floor(sum / all)) === share; sum += p.lines[0].length / 9 + p.lines[1].length / 9; if (!mine) continue;
       if (show.off.includes(p.key)) continue;
       c.fillStyle = "rgba(20,20,21,.8)";
       if (show.solid) for (const [m, r] of p.shells) {
@@ -143,26 +147,33 @@ const BEE = (() => {
   }
 
   /* The drawing board. dance: degrees from the sun, or null; off: reading against the usual, -1 to 1. */
-  function draw(canvas, o) {
-    const g = HUM.fit(canvas); if (!g) return;
-    const { c, w, h, d } = g, v = board(w, h), X = v.x, Y = v.y, px = Math.max(d * .8, v.s), S = (x) => x * v.s;
+  const draw = (canvas, o) => { let i = 0; do i = turn(canvas, o, i); while (i); };
+  /* One turn of the picture on a second canvas; the last one puts it on the screen and says 0. */
+  const work = document.createElement("canvas");
+  function turn(canvas, o, part) {
+    const g = HUM.fit(canvas); if (!g) return 0;
+    const { w, h, d } = g; if (work.width !== w || work.height !== h) { if (part) return 0; work.width = w; work.height = h; }
+    const c = work.getContext("2d", { willReadFrequently: true }), done = () => { c.getImageData(0, 0, 1, 1); return part + 1; }, v = board(w, h), X = v.x, Y = v.y, px = Math.max(d * .8, v.s), S = (x) => x * v.s;
     const pen = (a, l = 1) => { c.strokeStyle = `rgba(214,214,214,${a})`; c.lineWidth = l * px; }, go = (f) => { c.beginPath(); f(); c.stroke(); }, line = (x, y, x2, y2) => { c.moveTo(X(x), Y(y)); c.lineTo(X(x2), Y(y2)); }, ring = (x, y, r, a = 0, b = 6.2832) => { c.moveTo(X(x) + S(r) * Math.cos(a), Y(y) + S(r) * Math.sin(a)); c.arc(X(x), Y(y), S(r), a, b); };
     const dot = (x, y, r = 2.6) => { c.fillStyle = "#f2f2f2"; c.beginPath(); c.arc(X(x), Y(y), r * px, 0, 7); c.fill(); }, say = (t, x, y, align = "left", ink = "#e4e4e4") => { c.fillStyle = ink; c.textAlign = align; c.font = `${Math.max(11.5 * d, 12.5 * v.s)}px Desk, monospace`; c.fillText(t, X(x), Y(y)); };
     const polar = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [MID[0] + Math.cos(a) * r, MID[1] + Math.sin(a) * r]; };
-    c.fillStyle = "#161616"; c.fillRect(0, 0, w, h);
-    if (o.show.grid) {
-      pen(.095); go(() => { for (let x = 104.5; x < 1178; x += 28.9) line(x, 75, x, 728); for (let y = 106; y < 730; y += 28.9) line(46, y, 1176, y); for (let x = 44; x < 1180; x += 33.17) { line(x, 45, x, 52); line(x, 716, x, 733); } });
-      pen(.5, 1.6); go(() => { line(27, 45, 1183, 45); line(27, 45, 27, 86); line(27, 708, 27, 749); line(27, 749, 1183, 749); line(14, 790.5, 1183, 790.5); }); pen(.42, 1.2); go(() => { ring(27, 90, 4.4); ring(27, 704, 4.4); ring(1179, 90, 4.4); for (let x = 27; x < 1160; x += 33.17) { ring(x, 770, 4.4); line(x, 774.4, x, 799); } });
-      c.setLineDash([6 * px, 5 * px]); pen(.16); go(() => { line(1179, 95, 1179, 728); line(184.6, 178, 184.6, 720); line(147.5, 364, 147.5, 730); line(251, 378, 251, 730); }); pen(.27); go(() => { line(92, 285, 575, 285); line(80, 346, 266, 346); line(80, 528, 420, 528); line(640, 114, 1074, 114); line(836, 231, 1055, 231); line(500, 579, 1055, 579); line(560, 695, 1074, 695); }); c.setLineDash([]);
-      pen(.27); go(() => { line(14, 169.5, 176, 169.5); ring(184.6, 169.5, 8.6); line(14, 360, 143, 360); ring(147.5, 360, 4.4); line(14, 368, 242, 368); ring(251, 368, 8.6); line(27, 119, 27, 675); });
-    }
     const loops = o.show.rings && !v.narrow;
-    if (loops) {
-      /* The family of circles at the left: nested, all touching. */
-      c.save(); c.beginPath(); c.rect(X(25), 0, w, h); c.clip(); pen(.9, 1.5); go(() => ring(79, 406.5, 121.7)); pen(.32); go(() => { ring(79, 345.6, 61); ring(79, 467.4, 61); ring(79, 376, 30.4); ring(79, 353.5, 8); ring(79, 368, 7.6); ring(79, 364.5, 4); ring(79, 391, 15.4); }); c.restore();
-      for (const y of [284.8, 345.4, 375.8, 406.4, 528]) { c.fillStyle = "#161616"; pen(.95, 1.4); c.beginPath(); c.arc(X(79), Y(y), 1.9 * px, 0, 7); c.fill(); c.stroke(); }
+    if (part === 0) {
+      c.fillStyle = "#161616"; c.fillRect(0, 0, w, h);
+      if (o.show.grid) {
+        pen(.095); go(() => { for (let x = 104.5; x < 1178; x += 28.9) line(x, 75, x, 728); for (let y = 106; y < 730; y += 28.9) line(46, y, 1176, y); for (let x = 44; x < 1180; x += 33.17) { line(x, 45, x, 52); line(x, 716, x, 733); } });
+        pen(.5, 1.6); go(() => { line(27, 45, 1183, 45); line(27, 45, 27, 86); line(27, 708, 27, 749); line(27, 749, 1183, 749); line(14, 790.5, 1183, 790.5); }); pen(.42, 1.2); go(() => { ring(27, 90, 4.4); ring(27, 704, 4.4); ring(1179, 90, 4.4); for (let x = 27; x < 1160; x += 33.17) { ring(x, 770, 4.4); line(x, 774.4, x, 799); } });
+        c.setLineDash([6 * px, 5 * px]); pen(.16); go(() => { line(1179, 95, 1179, 728); line(184.6, 178, 184.6, 720); line(147.5, 364, 147.5, 730); line(251, 378, 251, 730); }); pen(.27); go(() => { line(92, 285, 575, 285); line(80, 346, 266, 346); line(80, 528, 420, 528); line(640, 114, 1074, 114); line(836, 231, 1055, 231); line(500, 579, 1055, 579); line(560, 695, 1074, 695); }); c.setLineDash([]);
+        pen(.27); go(() => { line(14, 169.5, 176, 169.5); ring(184.6, 169.5, 8.6); line(14, 360, 143, 360); ring(147.5, 360, 4.4); line(14, 368, 242, 368); ring(251, 368, 8.6); line(27, 119, 27, 675); });
+      }
+      if (loops) {
+        /* The family of circles at the left: nested, all touching. */
+        c.save(); c.beginPath(); c.rect(X(25), 0, w, h); c.clip(); pen(.9, 1.5); go(() => ring(79, 406.5, 121.7)); pen(.32); go(() => { ring(79, 345.6, 61); ring(79, 467.4, 61); ring(79, 376, 30.4); ring(79, 353.5, 8); ring(79, 368, 7.6); ring(79, 364.5, 4); ring(79, 391, 15.4); }); c.restore();
+        for (const y of [284.8, 345.4, 375.8, 406.4, 528]) { c.fillStyle = "#161616"; pen(.95, 1.4); c.beginPath(); c.arc(X(79), Y(y), 1.9 * px, 0, 7); c.fill(); c.stroke(); }
+      }
+      return done();
     }
-    wire(c, v, o.spin, o.show, o.part);
+    if (part <= SHARE) { wire(c, v, o.spin, o.show, o.part, part - 1); return done(); }
     if (o.show.rings) {
       pen(.62, 1.4); go(() => ring(...MID, 291)); pen(.3); go(() => { ring(...MID, 278); ring(...MID, 334); });
       pen(.55); go(() => { for (let i = 0; i < 120; i++) line(...polar(i * 3 + 1, 291), ...polar(i * 3 + 1, 295.5)); }); pen(.28, 1.1); go(() => { for (let i = 0; i < 72; i++) { line(...polar(i * 5 + 2, 367), ...polar(i * 5 + 1.6, 371.5)); if (i % 2) ring(...MID, 301, i * .0873, i * .0873 + .05); } });
@@ -184,6 +195,7 @@ const BEE = (() => {
       for (const [x, yy] of [[1074.5, 114], [1055.4, 231], [1055.4, 579], [1074.5, 695]]) { c.fillStyle = "#161616"; pen(.95, 1.4); c.beginPath(); c.arc(X(x), Y(yy), 2.5 * px, 0, 7); c.fill(); c.stroke(); }
       say("+1.00", 1078, 107, "right"); say("+0.60", 1058, 224, "right"); say("-0.60", 1058, 596, "right"); say("-1.00", 1078, 713, "right");
     }
+    g.c.drawImage(work, 0, 0); return 0;
   }
-  return { draw, anchors, board, PARTS, size: () => PARTS.reduce((n, p) => n + p.lines.reduce((m, l) => m + l.length / 9, 0), 0) };
+  return { draw, turn, anchors, board, PARTS, size };
 })();

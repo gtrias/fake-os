@@ -430,6 +430,10 @@ Each system has a documentation post with the following structure:
 
 - [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
 
+### No Time to Die (2021)
+
+- [TAILORBIRD](no-time-to-die-lab.md): Homage to the microscope console of the laboratory, with its own name, menders, patients, code, and texts: 313 tiny needles sew a wing, a seed, a letter, and an egg, and one of them is out of step.
+
 ### Electric Dreams: Impossible Planet (2017)
 
 - [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
@@ -437,6 +441,22 @@ Each system has a documentation post with the following structure:
 ### Starship Titanic (1998)
 
 - [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
+
+### Mission: Impossible – Rogue Nation (2015)
+
+- [LONGHAND](mi-rogue-nation-a400m.md): Homage to the aircraft tablet of the film, with its own name, aircraft, crew, cargo, rules and texts: a ramp stuck half open, a captain who has to say yes, and a ring that must stay cold.
+
+### Night Trap (1992)
+
+- [WALLFLOWER](night-trap-scat.md): Homage to the surveillance console, with its own name, house, guests, rules, and texts: a birthday party in eight rooms, always two moments at once, an album to fill, and a cake that keeps moving.
+
+### Fatal Frame (2001–)
+
+- [LATENT](fatal-frame-camera-obscura.md): Homage to the viewfinder of the old camera of the games, with its own name, ornament, signs, house, people and texts: a ring that fills while the light stays in it, eight photographs for somebody who has forgotten them, and a second camera in the window seat.
+
+### The Journeyman Project (1993; remake 1997)
+
+- [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
 
 ## Methodology
 

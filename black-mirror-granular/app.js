@@ -57,7 +57,7 @@ const SKEP = (() => {
   function roam(list, i, go = true) { list.forEach((b, k) => { b.tabIndex = k === i ? 0 : -1; }); if (go) list[i].focus(); }
 
   /* ---- what the visitor does ---- */
-  function pickGroup(g) { U.pick = (g + 8) % 8; if (groups.includes(document.activeElement)) groups[U.pick].focus(); hum(); paint(U.view === "hum" ? voice : null); }
+  function pickGroup(g) { U.pick = (g + 8) % 8; if (groups.includes(document.activeElement)) groups[U.pick].focus(); hum(); if (!U.held) piece = 4; paint(); }
   function pickBee(i) { E.bee = (i + 25) % 25; if (minis.includes(document.activeElement)) minis[E.bee].focus(); paint(null); }
   function pickLine(i) { U.line = Math.max(0, Math.min(E.log.length - 1, i)); paint(null); $("lines").children[U.line].scrollIntoView({ block: "nearest" }); }
   function lookAt(id) { E.look(id); U.turning = false; U.goal = { ...POSE[id] }; const r = E.read(id); E.said = `${r.name}: ${r.value}. ${r.odd ? `Usual is ${r.usual}. ` : ""}${r.say}`; paint(); }
@@ -114,14 +114,14 @@ const SKEP = (() => {
   /* The ring on the kettle that calls bees home, and their flight. */
   function home() {
     U.view = "valley"; U.picture = "flags"; const p = NIGHT.place(E.place), d = Math.hypot(p.x, p.y); sail = null; U.cam = { x: p.x / 2, y: p.y / 2 + 10, back: Math.max(1, d / 165) }; bell();
-    if (calm.matches) { U.flight = null; U.cam = { x: 0, y: 40 }; paint(); open("end"); return; }
+    if (calm.matches) { U.flight = null; U.cam = { x: 0, y: 40 }; open("end", ask); return; }
     U.flight = 0; paint(); $("next").focus();
   }
   function evening(n) {
     if (n > NIGHT.CASES.length) { open("all"); return; }
     if (n === 1) U.tries = U.solved = 0;
     E = NIGHT.evening(n); Object.assign(U, { view: "hum", pick: 0, line: 0, place: n % 2 ? "meadow" : "wall", listening: false, flight: null, picture: "flags", spin: { ...FRONT }, goal: { ...FRONT }, turning: false, cam: {} }); { const p = NIGHT.place(U.place); U.cam = { x: p.x, y: p.y }; }
-    U.layers = new Set(["hives", "places", "dance"]); paint(); $("lines").scrollTop = 0; hum(); open("start");
+    U.layers = new Set(["hives", "places", "dance"]); hum(); open("start", ask, true);
   }
 
   /* ---- cards ---- */
@@ -136,8 +136,8 @@ const SKEP = (() => {
       (() => { const d = el("div", { id: "why" }); NIGHT.REASONS.forEach((r, i) => { const b = button("", () => because(r.id), "", `why-${r.id}`); b.append(el("b", {}, String(i + 1)), el("span", {}, r.text), el("small", {}, r.help)); b.disabled = E.ruled.includes(r.id); d.append(b); }); return d; })(),
       el("div", { className: "row" }, button("Look around first", () => close(), "plain", "later"))],
     end: () => ["SKEP 1.02", el("h3", {}, `${E.time()}. All 200 are home.`), el("p", {}, E.C.end.replace("{time}", E.time())), el("p", {}, E.tries === 1 ? "You were right the first time." : `You were right at the ${["", "", "second", "third", "fourth", "fifth", "sixth"][E.tries]} try. They did not mind.`),
-      el("div", { className: "row" }, button(E.number < NIGHT.CASES.length ? "Next evening" : "Close the desk", () => { close(false); evening(E.number + 1); }, "do", "ok"), button("Stay a little", () => close(), "plain", "stay"))],
-    all: () => ["SKEP 1.03", el("h3", {}, "It is summer."), el("p", {}, U.solved === 6 ? `Six evenings, six reasons, and every bee slept at home. You needed ${U.tries} answers. The cherries were late, and very sweet.` : `You brought a group home on ${U.solved} of six evenings; on the others somebody else had the desk. The cherries were late, and very sweet.`), el("div", { className: "row" }, button("Begin again", () => { close(false); evening(1); }, "do", "ok"))],
+      el("div", { className: "row" }, button(E.number < NIGHT.CASES.length ? "Next evening" : "Close the desk", () => evening(E.number + 1), "do", "ok"), button("Stay a little", () => close(), "plain", "stay"))],
+    all: () => ["SKEP 1.03", el("h3", {}, "It is summer."), el("p", {}, U.solved === 6 ? `Six evenings, six reasons, and every bee slept at home. You needed ${U.tries} answers. The cherries were late, and very sweet.` : `You brought a group home on ${U.solved} of six evenings; on the others somebody else had the desk. The cherries were late, and very sweet.`), el("div", { className: "row" }, button("Begin again", () => evening(1), "do", "ok"))],
     notes: () => ["NOTES", el("h3", {}, `Evening ${E.number}, ${E.date}, ${E.time()}`), E.group === null ? el("p", {}, "Nothing yet. One of the eight groups does not come home; the Hum screen shows which.") : facts(),
       el("p", {}, `Marked in the hive log: ${E.log[U.line].at} ${E.log[U.line].text}`), el("div", { className: "row" }, button("Close", () => close(), "do", "ok"))],
     keys: () => ["KEYS", (() => { const d = el("dl"); for (const [k, v] of [["Enter", "the next step, on the button at the bottom"], ["← →", "next group, part of the bee, or place"], ["↑ ↓", "hive log; next bee; on the map, next place"], ["0 … 7", "a group, on the Hum screen"], ["F1 F2 F3", "Hum, Bee, Valley"], ["W", "say why, when they are found"], ["N", "notes"], ["M", "sound, off at the start"], ["H", "this list"], ["Esc", "close"], ["Pointer", "turn the bee and pull the map; click a group, a part, a place"]]) { const t = el("dt"); t.append(el("kbd", {}, k)); d.append(t, el("dd", {}, v)); } return d; })(),
@@ -145,11 +145,13 @@ const SKEP = (() => {
   };
   /* A card covers the desk, never the bar above it. */
   const below = () => { $("veil").style.top = `${Math.max(0, document.querySelector(".site-bar").getBoundingClientRect().bottom)}px`; };
-  function open(kind) {
+  /* later: the card is the answer to the key, and the screen behind it changes one moment after it. */
+  function open(kind, draw = null, later = false) {
     if (kind === "keys") U.fromStart = U.card === "start"; U.card = kind; const [title, ...body] = CARDS[kind](); $("card").replaceChildren(el("h2", { id: "card-title" }, title), el("div", {}, ...body)); $("veil").hidden = false; below(); $("guide").inert = $("screen").inert = true;
-    const first = $("card").querySelector(kind === "why" ? "#why button:not(:disabled)" : "button"); first.focus(); $("veil").scrollTop = 0; paint();
+    const first = $("card").querySelector(kind === "why" ? "#why button:not(:disabled)" : "button"); first.focus(); $("veil").scrollTop = 0;
+    if (!later || U.held) paint(draw); else requestAnimationFrame(() => setTimeout(() => paint(draw)));
   }
-  function close(focus = true) { U.card = null; $("veil").hidden = true; $("guide").inert = $("screen").inert = false; paint(); if (focus) $("next").focus({ preventScroll: true }); }
+  function close(focus = true) { U.card = null; $("veil").hidden = true; $("guide").inert = $("screen").inert = false; paint(null); if (focus) $("next").focus({ preventScroll: true }); }
   function escape() { if (!U.card) return; if (U.card === "keys" && U.fromStart) open("start"); else if (U.card === "all" || U.card === "start") $("ok").click(); else close(); }
   $("veil").addEventListener("pointerdown", (e) => { if (e.target === $("veil") && ["why", "notes", "keys", "end"].includes(U.card)) escape(); });
 
@@ -164,23 +166,39 @@ const SKEP = (() => {
   }
   const voice = () => HUM.dots($("dots"), U.t, U.plain ? NIGHT.VOICES.hive : E.voice(U.pick));
   const table = () => HUM.table($("table"), U.row, { col: E.group ?? 3, row: 14 });
-  function bee() { const known = E.group !== null && E.stage !== "home"; BEE.draw($("wire"), { spin: U.spin, show: U.show, part: U.plain ? null : ({ eyes: "eyes" }[E.part] ?? E.part), dance: known && U.danceOn && !U.plain ? E.dance() : null, off: E.part ? E.read(E.part).off : 0 }); }
-  function map() { VALLEY.draw($("map"), { E, on: U.layers, view: U.picture, cam: lens(), place: U.bare ? null : U.place, bare: U.bare, flight: U.flight }); }
+  const beeNow = () => { const known = E.group !== null && E.stage !== "home"; return { spin: { ...U.spin }, show: { ...U.show, off: [...U.show.off] }, part: U.plain ? null : E.part, dance: known && U.danceOn && !U.plain ? E.dance() : null, off: E.part ? E.read(E.part).off : 0 }; };
+  const mapNow = () => ({ E, on: new Set(U.layers), view: U.picture, cam: { ...lens() }, place: U.bare ? null : U.place, bare: U.bare, flight: U.flight });
+  const bee = () => BEE.draw($("wire"), beeNow()), map = () => VALLEY.draw($("map"), mapNow());
+  /* A picture is made in turns of a few milliseconds, with a pause for keys between them. ask() wants a new one; a picture that
+     has begun is finished first, so that a key held down cannot stop it. */
+  let piece = 0, wanted = false, scene = null, spent = 0, waiting = 0;
+  function ask() { if (U.held) timed(pictures); else wanted = true; }
+  function turn() {
+    const t = performance.now(), V = U.view;
+    if (piece === 0) { scene = { V, now: V === "bee" ? beeNow() : V === "valley" ? mapNow() : null }; spent = 0; wanted = false; }
+    /* Hum: four turns for the large graph, then the waves and the table. */
+    if (scene.V !== V) { piece = 0; wanted = true; return; }
+    if (V === "hum") { if (piece < 4) piece = HUM.turn($("big"), U.t, E, piece) || 4; else { voice(); table(); piece = 0; } }
+    else if (V === "bee") { piece = BEE.turn($("wire"), scene.now, piece); if (!piece) { pins(scene.now.spin); table(); } }
+    else piece = VALLEY.turn($("map"), scene.now, piece);
+    spent += performance.now() - t; if (!piece) U.cost = U.cost * .5 + spent * .5;
+  }
+  const same = (e, k, v) => { if (e.getAttribute(k) !== v) e.setAttribute(k, v); };
 
   /* Everything that is text or state, and then the pictures that change with it. */
-  function paint(draw = pictures) {
+  function paint(draw = ask) {
     $("screen").dataset.view = U.view; $("valley").dataset.picture = U.picture;
     for (const v of VIEWS) $(`tab-${v}`).setAttribute("aria-selected", String(v === U.view));
     const [label] = step(); put($("next"), label); put($("say"), advice());
     const stage = ["group", "place", "why", "home"].indexOf(E.stage), odd = E.seen.some((id) => E.read(id).odd), done = [stage > 0, stage > 0 && (odd || stage === 3), stage > 1, stage > 2], now = done.indexOf(false);
-    $("steps").replaceChildren(...["Which group?", "What is odd?", "Where?", "Why?"].map((t, i) => { const l = el("li", { className: done[i] ? "done" : i === now ? "now" : "" }, `${i + 1} ${t}`); if (i === now) l.setAttribute("aria-current", "step"); return l; }));
+    const at = done.join(); if ($("steps").dataset.at !== at) { $("steps").dataset.at = at; $("steps").replaceChildren(...["Which group?", "What is odd?", "Where?", "Why?"].map((t, i) => { const l = el("li", { className: done[i] ? "done" : i === now ? "now" : "" }, `${i + 1} ${t}`); if (i === now) l.setAttribute("aria-current", "step"); return l; })); }
     put($("where"), `VALE/HIVE HOUSE/DESK#2170/${E.date}/${E.time()}`); put($("hour"), E.time());
     if (U.view === "hum") {
-      const title = $("path-hive"); title.replaceChildren(`$VALE`, el("span", {}, "/HIVE_HOUSE"), `/GROUPS_0-7/LIVE/$F`, ...(U.plain ? [] : [el("b", {}, `${E.count()} of 200 home`)]));
-      groups.forEach((b, g) => { b.setAttribute("aria-checked", String(g === U.pick && !U.plain)); b.tabIndex = g === U.pick ? 0 : -1; b.setAttribute("aria-label", `Group ${g}, ${Math.round(E.home(g) * 25)} of 25 home`); });
-      const V = E.voice(U.pick); $("heard").replaceChildren(...(U.plain ? [] : [el("b", {}, `Group ${U.pick}, ${V.hz} Hz. `), V.say]));
-      if ($("lines").dataset.of !== String(E.number)) { $("lines").dataset.of = E.number; $("lines").replaceChildren(...E.log.map((l, i) => { const e = el("li", { id: `line-${i}`, role: "option" }, el("i", {}, `${l.no} ${l.at} ${l.who.padEnd(7)}`), l.text); e.onclick = () => pickLine(i); return e; })); }
-      [...$("lines").children].forEach((e, i) => e.setAttribute("aria-selected", String(i === U.line))); $("lines").setAttribute("aria-activedescendant", `line-${U.line}`);
+      const title = $("path-hive"), home = U.plain ? "" : `${E.count()} of 200 home`; if (title.dataset.of !== `${home}.`) { title.dataset.of = `${home}.`; title.replaceChildren(`$VALE`, el("span", {}, "/HIVE_HOUSE"), `/GROUPS_0-7/LIVE/$F`, ...(home ? [el("b", {}, home)] : [])); }
+      groups.forEach((b, g) => { same(b, "aria-checked", String(g === U.pick && !U.plain)); same(b, "tabindex", g === U.pick ? "0" : "-1"); same(b, "aria-label", `Group ${g}, ${Math.round(E.home(g) * 25)} of 25 home`); });
+      const V = E.voice(U.pick), says = `${U.plain}${U.pick}${V.say}`; if ($("heard").dataset.of !== says) { $("heard").dataset.of = says; $("heard").replaceChildren(...(U.plain ? [] : [el("b", {}, `Group ${U.pick}, ${V.hz} Hz. `), V.say])); }
+      if ($("lines").dataset.of !== String(E.number)) { $("lines").dataset.of = E.number; $("lines").scrollTop = 0; $("lines").replaceChildren(...E.log.map((l, i) => { const e = el("li", { id: `line-${i}`, role: "option" }, el("i", {}, `${l.no} ${l.at} ${l.who.padEnd(7)}`), l.text); e.onclick = () => pickLine(i); return e; })); }
+      [...$("lines").children].forEach((e, i) => same(e, "aria-selected", String(i === U.line))); $("lines").setAttribute("aria-activedescendant", `line-${U.line}`);
     }
     if (U.view === "bee") {
       const g = E.group ?? U.pick; put($("path-bee"), path(g));
@@ -193,36 +211,49 @@ const SKEP = (() => {
       const cells = $("match").querySelectorAll("td"); [short(a), b ? short(b) : "-", b ? `${gap}°` : "-", `${a.run.toFixed(1)} s`, b ? `${b.run.toFixed(1)} s` : "-", b ? rest.toFixed(1) : "-"].forEach((t, i) => { put(cells[i], t); cells[i].className = b && (i === 2 ? gap === 0 : i === 5 ? rest < .05 : false) ? "fit" : ""; });
       put($("spot"), p.name); put($("spot-at").querySelector("dd"), `${p.x}.0 / ${p.y}.0`);
     }
-    if (draw) timed(draw); start();
+    if (draw) draw(); start();
   }
   /* The six marks lie on the parts of the bee, also when it turns. */
-  function pins() {
-    const r = $("wire").getBoundingClientRect(); if (!r.width) return; const at = BEE.anchors(r.width, r.height, U.spin), top = $("wire").offsetTop, inner = getComputedStyle($("parts")).position === "absolute" ? 0 : top;
+  function pins(spin = U.spin) {
+    const r = $("wire").getBoundingClientRect(); if (!r.width) return; const at = BEE.anchors(r.width, r.height, spin), top = $("wire").offsetTop, inner = getComputedStyle($("parts")).position === "absolute" ? 0 : top;
     marks.forEach((b, i) => { const id = partKeys[i], [x, y] = at[id], q = E.read(id); b.style.left = `${Math.max(b.offsetWidth / 2, Math.min(r.width - b.offsetWidth / 2, x))}px`; b.style.top = `${Math.max(b.offsetWidth / 2, Math.min(r.height - b.offsetWidth / 2, y)) + inner}px`; b.className = `${x > r.width * .5 ? "left" : ""} ${E.seen.includes(id) ? "read" : ""}`; b.setAttribute("aria-pressed", String(E.part === id)); put(b.firstChild, E.part === id ? `${q.name}  ${q.value}\nusual   ${q.usual}` : q.name); });
   }
 
   /* ---- time ---- */
-  let last = 0, timer = 0, beat = 0, rest = 0;
-  /* On a slow machine the curves stand still for a moment after a key or a press: the answer to it goes first. */
-  for (const type of ["keydown", "pointerdown"]) window.addEventListener(type, () => { if (U.cost > 40 && !quick()) rest = performance.now() + 450; }, true);
-  const busy = () => { if (U.card || document.hidden) return false; const s = U.spin, g = U.goal; if (U.view === "bee" && (U.turning || Math.abs(s.yaw - g.yaw) + Math.abs(s.pitch - g.pitch) + Math.abs(s.zoom - g.zoom) > .002)) return true; return Boolean(sail) || U.flight !== null || (!calm.matches && U.view !== "valley"); };
+  let last = 0, timer = 0, beat = 0, rest = 0, hush = false;
+  /* The curves stand still for a moment after a key or a press: the answer to it goes first. */
+  for (const type of ["keydown", "pointerdown"]) window.addEventListener(type, () => { 
+    rest = performance.now() + (U.cost > 40 ? 450 : 200); if (hush) return;
+    /* No turn of a picture begins before the words that answer the key are on the screen. */
+    hush = true; requestAnimationFrame(() => setTimeout(() => { hush = false; start(); }));
+  }, true);
+  const busy = () => { if (document.hidden) return false; if (wanted || piece) return true; if (U.card) return false; const s = U.spin, g = U.goal; if (U.view === "bee" && (U.turning || Math.abs(s.yaw - g.yaw) + Math.abs(s.pitch - g.pitch) + Math.abs(s.zoom - g.zoom) > .002)) return true; return Boolean(sail) || U.flight !== null || (!calm.matches && U.view !== "valley"); };
   const quick = () => sail || U.flight !== null || (U.view === "bee" && (U.turning || Math.abs(U.spin.yaw - U.goal.yaw) + Math.abs(U.spin.pitch - U.goal.pitch) + Math.abs(U.spin.zoom - U.goal.zoom) > .002));
-  function start() { if (timer || U.held || !busy()) return; last = performance.now(); timer = setTimeout(frame, 40); }
+  function start() { if (timer || hush || U.held || !busy()) return; last = performance.now(); timer = setTimeout(frame, wanted ? 0 : 40); }
   /* The next picture waits until this one is on the screen, and longer when that was slow, so that a key is answered first. */
   function frame() {
-    timer = 0; if (U.held || !busy()) return; const n = performance.now(); if (n < rest) { last = n; timer = setTimeout(frame, rest - n); return; } tick(Math.min(400, n - last)); last = n; if (!busy()) return;
-    timer = -1; requestAnimationFrame(() => requestAnimationFrame(() => { const spent = performance.now() - n; if (timer !== -1) return; U.cost = Math.max(U.cost, spent * .6); timer = setTimeout(frame, Math.max(quick() ? 8 : 100 - spent, spent * 2)); }));
+    timer = 0; if (U.held || hush || !busy()) return; const n = performance.now(); if (n < rest && !quick() && !wanted && (U.view === "hum" ? piece !== 4 : !piece)) { last = n; timer = setTimeout(frame, rest - n); return; } tick(Math.min(400, n - last)); last = n; if (!busy()) return;
+    if (piece) { const took = performance.now() - n; timer = setTimeout(frame, quick() || wanted ? Math.min(took, 12) : Math.max(12, took * 2)); return; }
+    timer = -1; requestAnimationFrame(() => requestAnimationFrame(() => { const took = performance.now() - n; if (timer !== -1) return; timer = setTimeout(frame, quick() || wanted ? 4 : Math.max(60 - took, took)); }));
+  }
+  /* One step of what moves by itself: the bee that turns, the map that glides, the bees on their way home. Says if it moved. */
+  function move(s) {
+    let moved = false;
+    if (U.view === "bee") {
+      if (U.turning && !calm.matches) U.goal.yaw += s * .5; const k = calm.matches || U.cost > 60 ? 1 : 1 - Math.exp(-s * 7); moved = quick(); for (const a of ["yaw", "pitch", "zoom"]) { U.spin[a] += (U.goal[a] - U.spin[a]) * k; if (Math.abs(U.goal[a] - U.spin[a]) < .002) U.spin[a] = U.goal[a]; }
+    }
+    if (sail) { moved = true; sail.k = Math.min(1, sail.k + s / .7); const q = U.cost > 60 ? 1 : sail.k, e = q * q * (3 - 2 * q); U.cam = { x: sail.from.x + (sail.to.x - sail.from.x) * e, y: sail.from.y + (sail.to.y - sail.from.y) * e }; if (q >= 1) sail = null; }
+    if (U.flight !== null) { moved = true; U.flight = Math.min(1, U.flight + s / 6); if (U.flight >= 1) { U.flight = null; U.cam = { x: 0, y: 40 }; open("end", ask); } }
+    return moved;
   }
   function tick(ms) {
-    if (U.card) return; const s = ms / 1000; if (!calm.matches) U.t += s; let text = false;
-    if (U.listening && U.view === "hum" && E.stage === "group" && E.fill < 1) { E.dusk(s / 14); text = true; }
-    if (U.view === "bee") {
-      if (U.turning && !calm.matches) U.goal.yaw += s * .5; const k = calm.matches || U.cost > 120 ? 1 : 1 - Math.exp(-s * 7), close = quick(); for (const a of ["yaw", "pitch", "zoom"]) { U.spin[a] += (U.goal[a] - U.spin[a]) * k; if (Math.abs(U.goal[a] - U.spin[a]) < .002) U.spin[a] = U.goal[a]; } if (close) { timed(bee); pins(); }
+    if (!U.card) {
+      const s = ms / 1000; if (!calm.matches) U.t += s; waiting += s;
+      if (U.listening && U.view === "hum" && E.stage === "group" && E.fill < 1) { E.dusk(s / 14); if (!U.held && (U.bees !== E.count() || E.fill >= 1)) { U.bees = E.count(); paint(null); } }
+      if (!calm.matches && U.view !== "valley") { beat += ms; if (beat > 620) { beat = 0; U.row += 1; if (U.view === "bee" && !piece && !U.held) table(); } }
+      if (piece === 0 || U.held) { if (move(waiting)) wanted = !U.held; waiting = 0; }
     }
-    if (sail) { sail.k = Math.min(1, sail.k + s / .7); const q = U.cost > 120 ? 1 : sail.k, e = q * q * (3 - 2 * q); U.cam = { x: sail.from.x + (sail.to.x - sail.from.x) * e, y: sail.from.y + (sail.to.y - sail.from.y) * e }; if (q >= 1) sail = null; timed(map); }
-    if (U.flight !== null) { U.flight = Math.min(1, U.flight + s / 6); timed(map); if (U.flight >= 1) { U.flight = null; U.cam = { x: 0, y: 40 }; open("end"); return; } }
-    if (!calm.matches && U.view !== "valley") { beat += ms; if (beat > 620) { beat = 0; U.row += 1; if (U.view === "bee") table(); } }
-    if (U.view === "hum") { if (text) paint(); else timed(pictures); }
+    if (!U.held && (piece || wanted || (U.view === "hum" && !U.card && !calm.matches))) turn();
   }
 
   /* ---- keys ---- */
@@ -251,7 +282,7 @@ const SKEP = (() => {
     else if (U.view === "bee") { if (a[0]) { const i = partKeys.indexOf(E.part); lookAt(partKeys[(i < 0 ? (a[0] > 0 ? 0 : 5) : i + a[0] + 6) % 6]); if (marks.includes(at)) $(`part-${E.part}`).focus(); } else pickBee(E.bee + a[1]); }
     else nextPlace(a[0] + a[1]);
   });
-  $("next").onclick = () => { step()[1](); if (!U.card) paint(); };
+  $("next").onclick = () => { step()[1](); if (!U.card) paint(U.view === "hum" ? ask : null); };
   for (const v of VIEWS) $(`tab-${v}`).onclick = () => { if (U.card) { if (U.card === "start") { U.listening = true; } if (U.card !== "all") close(false); } show(v); };
   $("m-evening").onclick = () => evening(E.number + 1); $("m-notes").onclick = () => open("notes"); $("m-window").onclick = () => show(VIEWS[(VIEWS.indexOf(U.view) + 1) % 3]); $("m-help").onclick = () => open("keys");
   $("look").onclick = look; $("before").onclick = () => nextPlace(-1); $("after").onclick = () => nextPlace(1); $("sound").onclick = () => sound();
@@ -263,12 +294,12 @@ const SKEP = (() => {
     canvas.addEventListener("pointermove", (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from[2] += Math.abs(dx) + Math.abs(dy); if (from[2] > 4) move(dx, dy, e); from[0] = e.clientX; from[1] = e.clientY; });
     canvas.addEventListener("pointerup", (e) => { if (from) up(from[2] > 4, e); from = null; }); canvas.addEventListener("pointercancel", () => { from = null; });
   }
-  drag($("wire"), (dx, dy) => { U.turning = false; U.goal = { ...U.goal, yaw: U.goal.yaw + dx * .008, pitch: Math.max(-1.2, Math.min(1.2, U.goal.pitch + dy * .008)) }; U.spin = { ...U.goal }; timed(bee); pins(); }, () => {});
-  drag($("map"), (dx, dy) => { if (U.picture === "signal") return; const c = $("map"), r = c.getBoundingClientRect(), a = VALLEY.from(c, r.width / 2 - dx, r.height / 2 - dy, U.cam); sail = null; U.cam = { x: Math.max(-420, Math.min(420, a[0])), y: Math.max(-200, Math.min(380, a[1])) }; timed(map); }, (moved, e) => {
+  drag($("wire"), (dx, dy) => { U.turning = false; U.goal = { ...U.goal, yaw: U.goal.yaw + dx * .008, pitch: Math.max(-1.2, Math.min(1.2, U.goal.pitch + dy * .008)) }; U.spin = { ...U.goal }; ask(); start(); }, () => {});
+  drag($("map"), (dx, dy) => { if (U.picture === "signal") return; const c = $("map"), r = c.getBoundingClientRect(), a = VALLEY.from(c, r.width / 2 - dx, r.height / 2 - dy, U.cam); sail = null; U.cam = { x: Math.max(-420, Math.min(420, a[0])), y: Math.max(-200, Math.min(380, a[1])) }; ask(); start(); }, (moved, e) => {
     if (moved && U.picture !== "signal") { let best = null; for (const p of NIGHT.PLACES) { const d = Math.hypot(p.x - U.cam.x, p.y - U.cam.y); if (!best || d < best[0]) best = [d, p.id]; } goPlace(best[1]); return; }
     const r = $("map").getBoundingClientRect(), id = VALLEY.hit($("map"), e.clientX - r.left, e.clientY - r.top, lens()); if (id) goPlace(id);
   });
-  let sized = 0; new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(() => { below(); timed(pictures); if (U.view === "bee") pins(); }); }).observe($("screen"));
+  let sized = 0; new ResizeObserver(() => { cancelAnimationFrame(sized); sized = requestAnimationFrame(() => { below(); ask(); start(); if (U.view === "bee") pins(); }); }).observe($("screen"));
   document.addEventListener("visibilitychange", () => { start(); if (audio) audio.ctx[document.hidden ? "suspend" : "resume"](); });
 
   /* ---- sound: own synthesis, off until asked for ---- */

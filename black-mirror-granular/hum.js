@@ -28,16 +28,25 @@ const HUM = (() => {
     return !rough ? y + 2.2 * Math.sin(x / 47 - t * .9) * Math.min(1, (x - 212) / 60) : BASE - (BASE - y) * (1 + .13 * Math.sin(t * 1.9 + Math.floor(x / 9) * 1.7));
   }
 
-  /* What does not move, the stems and the scale, is kept on a canvas of its own until a bee comes home. */
-  const floor = document.createElement("canvas"); let laid = "";
-  function big(canvas, t, E) {
-    const g = fit(canvas); if (!g) return;
-    const { w, h, d } = g; let { c } = g; const X = (x) => (x - BOX[0]) / BOX[2] * w, Y = (y) => (y - BOX[1]) / BOX[3] * h, px = Math.max(1, w / 1172), line = (x, y, x2, y2) => { c.moveTo(X(x), Y(y)); c.lineTo(X(x2), Y(y2)); };
+  /* What does not move, the stems and the scale, is kept on a canvas of its own until a bee comes home. The rest is made in
+     three turns on a second canvas, so that a key never waits for more than one of them, and put on the screen when it is
+     whole. big() does all turns at once; turn() does one and says which one is next, 0 when the picture is on the screen. */
+  const floor = document.createElement("canvas"), work = document.createElement("canvas"); let laid = "", when = 0;
+  const big = (canvas, t, E) => { let i = 0; do i = turn(canvas, t, E, i); while (i); };
+  function turn(canvas, t, E, part) {
+    const g = fit(canvas); if (!g) return 0;
+    const { w, h, d } = g; if (part && (work.width !== w || work.height !== h)) return 0;
+    let c = work.getContext("2d", { willReadFrequently: true }); const X = (x) => (x - BOX[0]) / BOX[2] * w, Y = (y) => (y - BOX[1]) / BOX[3] * h, px = Math.max(1, w / 1172), line = (x, y, x2, y2) => { c.moveTo(X(x), Y(y)); c.lineTo(X(x2), Y(y2)); };
     const cross = (x, y, s) => { const a = X(x), b = Y(y); c.moveTo(a - s, b); c.lineTo(a + s, b); c.moveTo(a, b - s); c.lineTo(a, b + s); };
     const stroke = (rgb, a, l, f) => { c.strokeStyle = `rgba(${rgb},${a})`; c.lineWidth = l * px; c.beginPath(); f(); c.stroke(); };
-    const key = [w, h, E.number, E.fill, E.stage].join(), screen = c;
-    if (key !== laid) { laid = key; floor.width = w; floor.height = h; c = floor.getContext("2d", { willReadFrequently: true }); base(); c = screen; }
-    c.drawImage(floor, 0, 0);
+    /* Reading one point back makes the canvas paint now, in this turn, and not all of it in the last one. */
+    const done = (next) => { c.getImageData(0, 0, 1, 1); return next; };
+    if (part === 0) {
+      when = t; if (work.width !== w || work.height !== h) { work.width = w; work.height = h; }
+      const key = [w, h, E.number, E.fill, E.stage].join(); if (key === laid) return 1;
+      laid = key; if (floor.width !== w || floor.height !== h) { floor.width = w; floor.height = h; } c = floor.getContext("2d", { willReadFrequently: true }); base(); return done(1);
+    }
+    t = when; if (part === 1) c.drawImage(floor, 0, 0);
 
     function base() {
       c.fillStyle = "#161616"; c.fillRect(0, 0, w, h);
@@ -64,13 +73,17 @@ const HUM = (() => {
     /* The surface: a fan of curves, close together at the top. */
     const xs = []; for (let x = 38; x <= 566; x += x < 212 ? 2 : 4) xs.push(x);
     const top = xs.map((x) => height(x, t)), low = BASE - 5, N = 27;
-    for (let k = 1; k < N; k++) {
+    for (let k = part === 1 ? 1 : 15; k < (part === 1 ? 15 : part === 2 ? N : 0); k++) {
       const q = k / N, s = 1 - (1 - q) ** 2.3;
       stroke("205,205,205", .1 + .34 * q ** 2.4, 1, () => { for (let i = 0; i < xs.length; i++) { const y = low - s * (low - top[i]); if (i) c.lineTo(X(xs[i]), Y(y)); else c.moveTo(X(xs[i]), Y(y)); } });
     }
-    const haze = c.createLinearGradient(0, Y(230), 0, Y(BASE - 3)); haze.addColorStop(0, "rgba(226,226,226,.5)"); haze.addColorStop(1, "rgba(200,200,200,.02)");
-    c.strokeStyle = haze; c.lineWidth = px; c.beginPath(); for (let x = 38; x < 215; x += 1.6) line(x, height(x, t), x, BASE - 3); c.stroke();
-    stroke(INK, .42, 1, () => { for (let x = 208; x < 566; x += 2.42) { const y = height(x, t); line(x, y - 3.6, x, y + 11); } });
+    if (part === 1) return done(2);
+    if (part === 2) {
+      const haze = c.createLinearGradient(0, Y(230), 0, Y(BASE - 3)); haze.addColorStop(0, "rgba(226,226,226,.5)"); haze.addColorStop(1, "rgba(200,200,200,.02)");
+      c.strokeStyle = haze; c.lineWidth = px; c.beginPath(); for (let x = 38; x < 215; x += 1.6) line(x, height(x, t), x, BASE - 3); c.stroke();
+      stroke(INK, .42, 1, () => { for (let x = 208; x < 566; x += 2.42) { const y = height(x, t); line(x, y - 3.6, x, y + 11); } });
+      return done(3);
+    }
     stroke(INK, .22, 1, () => { for (let i = 88; i < xs.length; i++) { if (i > 88) c.lineTo(X(xs[i]), Y(top[i] - 2.4)); else c.moveTo(X(xs[i]), Y(top[i] - 2.4)); } });
     stroke("236,236,236", .95, 2, () => { for (let i = 0; i < xs.length; i++) if (i) c.lineTo(X(xs[i]), Y(top[i] + 1)); else c.moveTo(X(xs[i]), Y(top[i] + 1)); });
     stroke("240,240,240", .8, 1.1, () => { for (let i = 1; i < 88; i++) if (top[i] < 294 && top[i] <= top[i - 1] + 3) cross(xs[i], top[i] - .5, 5 * px); });
@@ -87,6 +100,7 @@ const HUM = (() => {
     stroke("190,190,200", .8, 1.7, () => { line(24, 312, 541, 312); smooth(c, [[X(10), Y(315)], [X(150), Y(314)], [X(300), Y(316)], [X(390), Y(318)], [X(470), Y(315)], [X(578), Y(315.4)]]); });
     stroke("150,150,156", .9, 1.7, () => smooth(c, [[X(10), Y(317.6)], [X(160), Y(317)], [X(300), Y(319)], [X(400), Y(321)], [X(480), Y(318.6)], [X(590), Y(318.6)]]));
     stroke("84,196,190", 1, 1.8, () => { for (let x = 69; x < 530; x += 50.8) { cross(x, 312, 3.6 * px); cross(x + 16, 312, 3.6 * px); } });
+    g.c.drawImage(work, 0, 0); return 0;
   }
 
   /* Nineteen dotted waves between two poles. The voice of a group sets their height, speed and tremble. */
@@ -120,8 +134,10 @@ const HUM = (() => {
     const base = noise(row, 1), v = (base < .16 ? .3 + base * 3 : base > .985 ? 8.5 : .6 + base * 4.4) * (.72 + .5 * noise(row, col + 5) + col * .06);
     return String(Math.round(Math.min(v, 15.4) * 100) / 100);
   }
+  let shown = "";
   function table(canvas, first, lit) {
     const g = fit(canvas); if (!g) return;
+    const news = [g.w, g.h, first, lit.col, lit.row, document.fonts.status].join(); if (news === shown) return; shown = news;
     const { c, w, h, d } = g, wide = w / d, size = Math.max(wide / 247 * 14.2, 11) * d, pitch = size * .852, rows = Math.ceil(h / pitch), column = w * .1096;
     c.font = `${size}px Tube, monospace`; c.textBaseline = "middle";
     for (let r = 0; r < rows; r++) {
@@ -132,5 +148,5 @@ const HUM = (() => {
   /* A tiny chart: a ring, twelve bars, a line under them. */
   const mini = (v) => `<svg viewBox="0 0 40 19" aria-hidden="true"><circle cx="4" cy="11.6" r="3.6"/><path d="M0 18h40"/>${v.map((q, i) => `<rect x="${8.3 + i * 2.62}" y="${(15.8 - q * 14.6).toFixed(1)}" width="1.7" height="${(q * 14.6).toFixed(1)}"/>`).join("")}</svg>`;
 
-  return { big, dots, table, mini, fit };
+  return { big, turn, dots, table, mini, fit };
 })();

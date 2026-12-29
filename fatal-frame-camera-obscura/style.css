@@ -1,0 +1,64 @@
+:root {
+  color-scheme: dark;
+  --ink: #050402;          /* shadows of the frame (measured) */
+  --bronze: #2c2518;       /* frame, middle tone (measured) */
+  --edge: #5b4a33;         /* lit wood (measured) */
+  --relief: #9b8c71;       /* light relief (measured) */
+  --paper: #d9d2c4;
+  --dim: #aba18d;
+  --gold: #fbdd9b;         /* ring at the right moment (measured) */
+  --lamp: #e0644f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Liberation Serif", serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #000; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--paper); font: 17px/1.45 var(--serif); }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+/* The picture is as large as the window allows with the words under it. */
+#stage { --w: min(100vw, max(560px, (100dvh - 45px - 218px) * 16 / 9)); position: relative; flex: none; width: var(--w); aspect-ratio: 16 / 9; overflow: hidden; background: #000; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#stage.drag { cursor: grabbing; }
+#stage.over { cursor: pointer; }
+#plane { position: absolute; inset: 0; }
+#plane > * { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#flash { opacity: 0; background: radial-gradient(ellipse 62% 66% at 50% 50%, #fff 72%, #e9f0ff 84%, #6c7cb8 100%); }
+
+#desk { width: min(100% - 32px, 1060px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 32px; padding: 14px 0 16px; align-items: start; }
+#words { grid-row: span 2; min-height: 104px; }
+h1 { margin: 0 0 2px; font-size: 22px; line-height: 1.25; font-weight: 600; color: #efe8d9; text-wrap: balance; }
+#say { margin: 0; max-width: 64ch; text-wrap: pretty; }
+#read { margin: 2px 0 0; color: var(--dim); font-size: 15px; min-height: 1.45em; }
+#acts, #rooms { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+#desk button { min-height: 44px; padding: 8px 14px; font: inherit; font-size: 16px; line-height: 1.2; color: var(--paper); background: #17130c; border: 1px solid var(--edge); border-radius: 5px; cursor: pointer; touch-action: manipulation; }
+#desk button:hover { background: var(--bronze); border-color: var(--relief); }
+#desk button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#desk #act { background: var(--relief); border-color: var(--relief); color: #14100a; font-weight: 700; }
+#desk #act:hover { background: #b9a988; }
+#desk #act.now { background: var(--gold); border-color: var(--gold); }
+#rooms button[aria-pressed="true"] { border-color: var(--relief); background: var(--bronze); color: #fff; }
+#rooms button i { display: inline-block; width: 8px; height: 8px; margin-left: 7px; border-radius: 50%; background: var(--lamp); }
+kbd { font: inherit; font-size: .82em; color: var(--dim); }
+#album { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+#desk #album button { display: block; min-height: 0; padding: 4px; background: #ece6d8; border-color: #ece6d8; border-radius: 1px; }
+#desk #album button:hover { background: #fff; }
+#album canvas { display: block; width: 78px; height: 52px; }
+#keys { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; color: var(--dim); }
+noscript p { padding: 24px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  /* The dark sides of the frame go: units 262 to 1726 of 1920 fill the width. */
+  #stage { width: 100vw; height: calc(100vw * 1080 / 1464); aspect-ratio: auto; }
+  #plane { inset: 0 auto 0 calc(100vw * -262 / 1464); width: calc(100vw * 1920 / 1464); }
+  #desk { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-top: 12px; }
+  #words { min-height: 0; }
+  h1 { font-size: 20px; }
+  #acts, #rooms { justify-content: flex-start; }
+  #act { flex: 1 0 100%; min-height: 50px !important; }
+  #acts button:not(#act) { flex: 1 1 auto; }
+  #rooms { display: grid; grid-template-columns: 1fr 1fr; }
+  #keys kbd, #acts kbd { display: none; }
+  #keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #flash { display: none; } }
