@@ -32,7 +32,7 @@ function page(reduced = false) {
   });
   win.window = win;
   for (const [, src] of HTML.matchAll(/<script src="([^"]+)"/g)) new Function("window", "document", read(src))(win, win.document);
-  const E = win.ESTEL;
+  const E = win.KITE;
   return {
     E, $: (id) => ids.get(id), city: win.CITY, flight: win.FLIGHT, letters: win.LETTERS,
     down: (key) => win.fire("keydown", { key, target: null }), up: (key) => win.fire("keyup", { key }),

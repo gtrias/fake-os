@@ -1,5 +1,5 @@
 "use strict";
-/* BECAINA: homage to the desktop and the browser of a 2019 game. Name, company,
+/* CATNAP: homage to the desktop and the browser of a 2019 game. Name, company,
    zones, pages, sleepers, helper, tunes and pictures are the tribute's own.
    Everything is drawn dot by dot on a grid of 480 × 270, the grid of the game.
    Measures and colours come from the lossless pictures of its press kit and
@@ -247,7 +247,7 @@
     if (letters && r && S.letter === r.id) return "Read the letter, then press Go to Lantern Square under it to start looking.";
     if (unread) return unread.id === "copy" ? ASLEEP : "A new letter is waiting: open the Lamplighter board to read it.";
     if (w === "board") return r ? `Round ${ROUNDS.indexOf(r) + 1} is open. Go back to the browser and look for the page that breaks the rule.` : "No round is open. Go back to the browser and walk around, or spend your winks at the Night Shop.";
-    if (!w) return "This is your desk. Open Becaina Roamer to walk through the pages, or the Lamplighter board to read your letters.";
+    if (!w) return "This is your desk. Open Catnap Roamer to walk through the pages, or the Lamplighter board to read your letters.";
     if (S.aim !== null) return lampLine();
     if (S.panel === "rules") return "Choose the rule that is broken.";
     const { page, items } = current();
@@ -457,7 +457,7 @@
   function web() {
     const t = T(), y = top, lay = current(), p = lay.page, bw = W - 17, by = y + 35, bh = H - 2 - by;
     cover(0, 0, W, H, { front: "web" });
-    whole("web", "BECAINA ROAMER", "web", true);
+    whole("web", "CATNAP ROAMER", "web", true);
     /* path */
     rect(20, y + 9, 8, 9, t.face); blit(UI.home, 20, y + 11); hit("home", "Home: Lantern Square", 20, y + 9, 9, 9, () => go("square"));
     within(30, y + 10, W - 62, 8, () => text(p.zone ? `>> ${ZONES[p.zone]} >> ${S.page === p.zone || (p.zone === "bunk" && S.page === "bunk9") ? "MAIN" : p.by.toUpperCase()}` : `>> SEARCH >> ${S.page.slice(1).toUpperCase()}`, 31, y + 11, t.pathInk));
@@ -741,7 +741,7 @@
   /* ---- drawing: the desk ---- */
   const wallName = (n) => `wall:${n}:${W}:${H}`;
   const deskIcons = () => [
-    ["files", "Files", () => open("files")], ["settings", "Settings", () => { S.draft = { theme: S.theme, wall: S.wall, trail: S.trail }; S.tabOf = 0; open("settings"); }], ["board", "Lamplighter board", () => open("board")], ["web", "Browser: Becaina Roamer", () => open("web")],
+    ["files", "Files", () => open("files")], ["settings", "Settings", () => { S.draft = { theme: S.theme, wall: S.wall, trail: S.trail }; S.tabOf = 0; open("settings"); }], ["board", "Lamplighter board", () => open("board")], ["web", "Browser: Catnap Roamer", () => open("web")],
     ...(owns("mothilda") ? [["moth", "Mothilda, the helper", callHelper]] : []), ...(owns("radio") ? [["radio", "Night Radio", () => open("radio")]] : []), ...(owns("roller") ? [["roller", "Lint Roller", roll]] : []),
   ];
   function desk() {
@@ -936,7 +936,7 @@
   window.setTimeout(() => { [wallName("quilt"), "icon:web", "icon:board", "icon:files", "icon:settings", "icon:bin", "marrow", "bowl", "duck", "sheep", "clock", "moth0", "moth1", "step:0", "step:1", "step:2", ...[0, 1, 2, 3, 4].flatMap((i) => ["dim:" + i, "rule:" + i])].forEach(pic); }, 600);
 
   /* For the tests and the captures; not part of the interface of the game. */
-  window.BECAINA = {
+  window.CATNAP = {
     get S() { return S; }, get hits() { return hits; }, get said() { return said; }, get px() { return px; }, get size() { return [W, H, scaleTo]; }, get focus() { return focus; },
     step, draw, go, open, close, search, chooseRule, shine, buy, use, fetchFile, openFile, deliver, restart, callHelper, setSound, lookFor, current, THEMES,
     ready: () => window.PICTURES.waiting() === 0, hold: (on) => { held = on; },

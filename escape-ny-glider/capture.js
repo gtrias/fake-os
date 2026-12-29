@@ -11,12 +11,12 @@ const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const AT = "const at = (roof, view, where) => { ESTEL.open('flight'); ESTEL.begin(roof); ESTEL.flight.phase = 'flying'; ESTEL.setView(view); ESTEL.place(where); };";
+const AT = "const at = (roof, view, where) => { KITE.open('flight'); KITE.begin(roof); KITE.flight.phase = 'flying'; KITE.setView(view); KITE.place(where); };";
 const STREET = "{ x: -322, y: 160, z: 2915, pitch: -4, speed: 28.3 }";
 /* name: [box to capture, width of the box, page script] */
 const STATES = {
-  island: ["mapScreen", 1568, "ESTEL.open('map');"],
-  nose: ["stage", 1200, "ESTEL.open('flight'); ESTEL.begin(0);"],
+  island: ["mapScreen", 1568, "KITE.open('map');"],
+  nose: ["stage", 1200, "KITE.open('flight'); KITE.begin(0);"],
   street_nose: ["stage", 1200, `at(1, 'nose', ${STREET});`],
   street_tail: ["stage", 1200, `at(1, 'tail', ${STREET});`],
   street_port: ["stage", 1200, `at(1, 'port', ${STREET});`],
@@ -25,11 +25,11 @@ const STATES = {
   impact: ["stage", 1200, "at(0, 'nose', { x: -185, y: 158, z: 1405, pitch: -2, speed: 33 });"],
   touch: ["stage", 1200, "at(0, 'nose', { x: -204, y: 178, z: 1428, yaw: 0, pitch: -6, speed: 29 });"],
   down: ["stage", 1200, "at(0, 'down', { x: -186, y: 200, z: 1533, speed: 29 });"],
-  landed: ["stage", 1200, "ESTEL.open('flight'); ESTEL.begin(0); document.getElementById('auto').click(); ESTEL.step(60); document.getElementById('auto').click();"],
-  lost: ["stage", 1200, "ESTEL.open('flight'); ESTEL.begin(0); dispatchEvent(new KeyboardEvent('keydown', { key: 's' })); ESTEL.step(60);"],
-  neon: ["neonScreen", 1568, "ESTEL.open('map'); ESTEL.begin(0); ESTEL.open('room'); ESTEL.step(24);"],
-  lamps: ["lamps", 1400, "ESTEL.open('map'); ESTEL.begin(0); ESTEL.open('room'); ESTEL.step(24);"],
-  radars: ["radars", 1200, "ESTEL.open('map'); ESTEL.begin(0); ESTEL.open('room'); ESTEL.step(24);"],
+  landed: ["stage", 1200, "KITE.open('flight'); KITE.begin(0); document.getElementById('auto').click(); KITE.step(60); document.getElementById('auto').click();"],
+  lost: ["stage", 1200, "KITE.open('flight'); KITE.begin(0); dispatchEvent(new KeyboardEvent('keydown', { key: 's' })); KITE.step(60);"],
+  neon: ["neonScreen", 1568, "KITE.open('map'); KITE.begin(0); KITE.open('room'); KITE.step(24);"],
+  lamps: ["lamps", 1400, "KITE.open('map'); KITE.begin(0); KITE.open('room'); KITE.step(24);"],
+  radars: ["radars", 1200, "KITE.open('map'); KITE.begin(0); KITE.open('room'); KITE.step(24);"],
 };
 
 const args = process.argv.slice(2);
@@ -41,7 +41,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars",
-  "--no-first-run", "--user-data-dir=/tmp/capture-estel-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-kite-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -85,13 +85,13 @@ async function main() {
     : { width: 1700, height: 1500, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: origin + "escape-ny-glider/" });
   await sleep(1500);
-  if (!await run("ESTEL.picture()")) throw new Error("no WebGL 2 in this Chrome");
-  await run("ESTEL.freeze()");
+  if (!await run("KITE.picture()")) throw new Error("no WebGL 2 in this Chrome");
+  await run("KITE.freeze()");
 
   if (!probe) fs.mkdirSync(outDir, { recursive: true });
   for (const [name, [box, width, code]] of Object.entries(STATES)) {
     if (!probe) await run(`(() => { const n = document.getElementById('${box}'); n.style.cssText = 'flex:none;min-width:0;width:${width}px'; })()`);
-    await run(`(() => { ${AT} ${code} ESTEL.paint(); })()`);
+    await run(`(() => { ${AT} ${code} KITE.paint(); })()`);
     await sleep(250);
     let clip = null;
     if (probe) {

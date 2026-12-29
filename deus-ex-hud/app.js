@@ -1,5 +1,5 @@
 "use strict";
-/* The display, the menus and the terminals of NERVI, over the rules (rules.js) and the place (world.js).
+/* The display, the menus and the terminals of SINEW, over the rules (rules.js) and the place (world.js).
    Places are pixels of the 640 x 480 frames; at(x, y, w, h) writes them. */
 (() => {
   const { WORLD: W, RULES: R, TEXTS: X, ART: A } = window, { KINDS, IMPLANTS, PARTS, colour, T } = R;
@@ -146,7 +146,7 @@
   const SCREENS = {
     login() {
       const s = `<p class="state at" ${at(5, 95, 331, 28)} role="alert">${G.term.status}</p>`;
-      if (G.term.id === "cash") return terminal("Salobre Fare Bank", 172, 139, 304, 232, "M6 6H42V2M6 6V60H272V6H42M272 60H6V100H272V60M6 100H90L95 96H280V166M6 166V160M40 166V160H6", `<form data-form="login"><p class="big-note at" ${at(8, 18, 262, 40)}>Every token here was somebody's ride</p><p class="big-note at" ${at(8, 72, 262, 16)}>Your account and pin, please</p><label class="h at" ${at(9, 111, 100, 14)}>Account:</label>${field("user", at(130, 107, 144, 20), "text", "Account")}<label class="h at" ${at(9, 141, 100, 14)}>Pin:</label>${field("pass", at(130, 137, 144, 20), "text", "Pin")}<p class="state at" ${at(5, 170, 291, 29)} role="alert">${G.term.status}</p>${path(at(5, 203, 291, 17))}<button class="gray at" ${at(136, 233, 82, 18)}><span>Log in</span></button>${gray("Cancel", "c", "leave", at(221, 233, 82, 18))}</form>`, 220, "cash");
+      if (G.term.id === "cash") return terminal("Brine Fare Bank", 172, 139, 304, 232, "M6 6H42V2M6 6V60H272V6H42M272 60H6V100H272V60M6 100H90L95 96H280V166M6 166V160M40 166V160H6", `<form data-form="login"><p class="big-note at" ${at(8, 18, 262, 40)}>Every token here was somebody's ride</p><p class="big-note at" ${at(8, 72, 262, 16)}>Your account and pin, please</p><label class="h at" ${at(9, 111, 100, 14)}>Account:</label>${field("user", at(130, 107, 144, 20), "text", "Account")}<label class="h at" ${at(9, 141, 100, 14)}>Pin:</label>${field("pass", at(130, 137, 144, 20), "text", "Pin")}<p class="state at" ${at(5, 170, 291, 29)} role="alert">${G.term.status}</p>${path(at(5, 203, 291, 17))}<button class="gray at" ${at(136, 233, 82, 18)}><span>Log in</span></button>${gray("Cancel", "c", "leave", at(221, 233, 82, 18))}</form>`, 220, "cash");
       return terminal(`Welcome to ${X.owner[G.term.id]}`, 153, 165, 343, 151, "M0 8H72V0M78 0V11H98V85M78 11H57L52 16H4V73H36L38 76H84V85M99 0V15H343M200 0V8H343M0 85H294L307 72H340V56H343M119 85V95M121 85V95M0 120H4M0 134H4M53 146V151M160 146V151M162 150H320", `<form data-form="login"><label class="h at" ${at(9, 23, 80, 14)}>User Name</label>${field("user", at(105, 19, 144, 20), "text", "User name")}<label class="h at" ${at(9, 56, 80, 14)}>Password</label>${field("pass", at(105, 53, 144, 20), "text", "Password")}<span class="crest at" ${at(275, 4, 63, 63)}>${A.crest}</span>${s}${path(at(5, 129, 331, 17))}<button class="gray at" ${at(177, 152, 80, 19)}><span>Log in</span></button>${gray("Cancel", "c", "leave", at(262, 152, 80, 19))}</form>`, G.term.id === "desk" ? 224 : 200);
     },
     desk() {
@@ -165,7 +165,7 @@
         + names.map((n, i) => `<section class="cam at" ${at(15 + i * 207, 197, 202, 215)}><button type="button" data-do="cams:${i}" aria-pressed="${sel === i}" aria-label="Camera ${i + 1}, ${n}"><h3>Camera <u>${i + 1}</u> : ${n}</h3><canvas width="202" height="152"></canvas><p>Camera: ${i || c.on ? "On" : "Asleep"}</p><p>${i ? "" : `Arc: ${c.arc ? "Strangers" : "Nobody"}`}</p></button></section>`).join("")
         + `<div class="foot at" ${at(19, 420, 610, 28)}><p>Choose a camera by its picture, then change what it does.</p></div>${gray("Log out", "l", "leave", at(553, 459, 82, 19))}`;
     },
-    cash: () => terminal("Salobre Fare Bank", 123, 150, 402, 211, "M6 6H44V2M6 6V62H382V6H44M6 62V84H90L95 80H382V146M382 112H402M6 146H40V142H6", `<form data-form="cash"><p class="big-note at" ${at(8, 12, 374, 44)}>Petty cash of Marrow Lane.<br>How many tokens?</p><span class="h at" ${at(20, 91, 170, 14)}>In the account:</span><output class="field at" ${at(231, 87, 144, 20)}>${G.bank}</output><label class="h at" ${at(20, 122, 170, 14)} for="much">To take out:</label><input id="much" class="field at" ${at(231, 118, 144, 20)} name="much" inputmode="numeric" autocomplete="off" maxlength="6"><p class="state at" ${at(5, 151, 391, 28)} role="alert">${G.term.status}</p>${path(at(5, 185, 391, 17))}${gray("Close", "c", "leave", at(236, 212, 82, 19))}<button class="gray at" ${at(321, 212, 82, 19)}><span>Take out</span></button></form>`, 230, "cash"),
+    cash: () => terminal("Brine Fare Bank", 123, 150, 402, 211, "M6 6H44V2M6 6V62H382V6H44M6 62V84H90L95 80H382V146M382 112H402M6 146H40V142H6", `<form data-form="cash"><p class="big-note at" ${at(8, 12, 374, 44)}>Petty cash of Marrow Lane.<br>How many tokens?</p><span class="h at" ${at(20, 91, 170, 14)}>In the account:</span><output class="field at" ${at(231, 87, 144, 20)}>${G.bank}</output><label class="h at" ${at(20, 122, 170, 14)} for="much">To take out:</label><input id="much" class="field at" ${at(231, 118, 144, 20)} name="much" inputmode="numeric" autocomplete="off" maxlength="6"><p class="state at" ${at(5, 151, 391, 28)} role="alert">${G.term.status}</p>${path(at(5, 185, 391, 17))}${gray("Close", "c", "leave", at(236, 212, 82, 19))}<button class="gray at" ${at(321, 212, 82, 19)}><span>Take out</span></button></form>`, 230, "cash"),
   };
 
   function show() {                  /* writes the open window, keeping the place of the keyboard */
@@ -201,7 +201,7 @@
   const small = { img: null, frame: null };
   function cameras() {
     if (!cams.length) return; if (!small.img) { small.img = new ImageData(202, 152); small.frame = W.target(202, 152, new Uint32Array(small.img.data.buffer)); }
-    cams.forEach((c, i) => { const e = EYES[i], g = c.getContext("2d"); if (!i && !G.camera.on) { g.fillStyle = "#0c0c0c"; g.fillRect(0, 0, 202, 152); const n = g.getImageData(0, 0, 202, 152); for (let k = 0; k < n.data.length; k += 4) n.data[k] = n.data[k + 1] = n.data[k + 2] = (k * 7919 % 251) * .35; g.putImageData(n, 0, 0); g.fillStyle = "#e8e8e8"; g.font = "10px 'Nervi Head'"; g.textAlign = "center"; g.fillText("ASLEEP", 101, 80); return; } W.draw(small.frame, { ...e, yaw: e.yaw + (i ? 0 : G.camera.yaw - Math.PI) }, model, { ...state(), camera: G.camera.yaw - Math.PI, lamp: false, zoom: e.zoom * .8 }); g.putImageData(small.img, 0, 0); });
+    cams.forEach((c, i) => { const e = EYES[i], g = c.getContext("2d"); if (!i && !G.camera.on) { g.fillStyle = "#0c0c0c"; g.fillRect(0, 0, 202, 152); const n = g.getImageData(0, 0, 202, 152); for (let k = 0; k < n.data.length; k += 4) n.data[k] = n.data[k + 1] = n.data[k + 2] = (k * 7919 % 251) * .35; g.putImageData(n, 0, 0); g.fillStyle = "#e8e8e8"; g.font = "10px 'Sinew Head'"; g.textAlign = "center"; g.fillText("ASLEEP", 101, 80); return; } W.draw(small.frame, { ...e, yaw: e.yaw + (i ? 0 : G.camera.yaw - Math.PI) }, model, { ...state(), camera: G.camera.yaw - Math.PI, lamp: false, zoom: e.zoom * .8 }); g.putImageData(small.img, 0, 0); });
   }
 
   /* ---- the picture ---- */
@@ -359,5 +359,5 @@
   }
   start({}); requestAnimationFrame((t) => { then = t; loop(t); });
   /* for tests and captures, not game interface */
-  window.NERVI = { get G() { return G; }, run, step, paint, start, show, freeze: (v = true) => { frozen = v; }, calls: (v) => { call = v; }, ring, set: (o) => { if ("menu" in o) menu = o.menu; if ("chosen" in o) chosen = o.chosen; if ("sel" in o) sel = o.sel; if ("slot" in o) slot = o.slot; }, get target() { return target; }, get goTo() { return goTo; }, get frame() { return frame; }, get quality() { return quality; } };
+  window.SINEW = { get G() { return G; }, run, step, paint, start, show, freeze: (v = true) => { frozen = v; }, calls: (v) => { call = v; }, ring, set: (o) => { if ("menu" in o) menu = o.menu; if ("chosen" in o) chosen = o.chosen; if ("sel" in o) sel = o.sel; if ("slot" in o) slot = o.slot; }, get target() { return target; }, get goTo() { return goTo; }, get frame() { return frame; }, get quality() { return quality; } };
 })();

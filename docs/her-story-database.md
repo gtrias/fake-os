@@ -1,4 +1,4 @@
-# ESCOLTA — homage to the interview database of Her Story (2015)
+# LISTEN — homage to the interview database of Her Story (2015)
 
 ## Intent
 
@@ -8,7 +8,7 @@ entered by searching for words. Reference dossier:
 `memory/research/her-story-database.md`. Frames: `refs/her-story-database/`.
 
 The dossier says that names, emblem, pictures, transcripts, notes and set phrases
-of the game are protected. This one is called **ESCOLTA** (*listen*, in Catalan).
+of the game are protected. This one is called **LISTEN**.
 It belongs to the Harbour Lights Inquiry Office, and its tapes are about the fog
 bell of Sandrake, an island that does not exist. Layout, proportions, colours and
 the rules of the search follow the game.
@@ -96,15 +96,15 @@ a few numbers for each clip, at most twelve times a second.
 **The story is checked by the test.** Starting from `BELL`, and using only single
 words heard in clips already found, every clip has to be reachable.
 
-**The visit** is kept in the browser's own storage, under the key `escolta`. Log
+**The visit** is kept in the browser's own storage, under the key `listen`. Log
 off clears it.
 
 **Tests and captures:**
 
 ```bash
 node her-story-database/test.js
-node her-story-database/capture.js /tmp/escolta          # all states
-node her-story-database/capture.js --play /tmp/escolta   # the whole way, with real keys, mouse and touch
+node her-story-database/capture.js /tmp/listen          # all states
+node her-story-database/capture.js --play /tmp/listen   # the whole way, with real keys, mouse and touch
 ```
 
 ## Motion and sound
