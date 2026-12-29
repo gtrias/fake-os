@@ -450,6 +450,10 @@ Each system has a documentation post with the following structure:
 
 - [LATENT](fatal-frame-camera-obscura.md): Homage to the viewfinder of the old camera of the games, with its own name, ornament, signs, house, people and texts: a ring that fills while the light stays in it, eight photographs for somebody who has forgotten them, and a second camera in the window seat.
 
+### The Journeyman Project (1993; remake 1997)
+
+- [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
+
 ## Methodology
 
 All tributes follow the same methodology:
