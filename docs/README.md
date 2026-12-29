@@ -267,6 +267,10 @@ Each system has a documentation post with the following structure:
 
 - [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
 
+### Titanfall 2 (2016)
+
+- [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
+
 ## Methodology
 
 All tributes follow the same methodology:
