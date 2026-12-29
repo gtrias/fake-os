@@ -64,8 +64,8 @@ FILAT.screens.lab = (() => {
   }
   function helix(c) {   // balls on four strands, near ones over far ones
     const balls = [], turn = FILAT.calm ? .6 : S.t * .35, r = FACES.dice(31 + S.at);
-    for (const [phase, set] of [[0, ["#3a50d8", "#5a3fc0", "#3a50d8"]], [2.1, ["#b56a3a", "#a83a34", "#b56a3a"]], [4.2, null]]) for (let i = 0; i < 74; i++) for (let k = 0; k < (set ? 3 : 1); k++) {
-      const x = 506 + i * 5.45 + (r() - .5) * 5, a = i * .165 + phase + turn + (k - 1) * .3, wide = 58 + (r() - .5) * 9; balls.push([Math.sin(a), x, 76 + Math.cos(a) * wide, set ? 6 + 2.4 * r() : 10, set?.[k]]);
+    for (const [phase, set] of [[0, ["#3a50d8", "#5a3fc0", "#3a50d8", "#7a46c0", "#3a50d8"]], [2.1, ["#b56a3a", "#a83a34", "#b56a3a", "#8c2f38", "#b56a3a"]], [4.2, null]]) for (let i = 0; i < 74; i++) for (let k = 0; k < (set ? 5 : 1); k++) {
+      const x = 506 + i * 5.45 + (r() - .5) * 5, a = i * .165 + phase + turn + (set ? k - 2 : 0) * .33, wide = 58 + (r() - .5) * 9; balls.push([Math.sin(a), x, 76 + Math.cos(a) * wide, set ? 6 + 2.4 * r() : 10, set?.[k]]);
     }
     c.save(); c.beginPath(); c.rect(496, 0, 420, 170); c.clip();
     for (const [z, x, y, w, f] of balls.sort((p, q) => p[0] - q[0])) { const k = .55 + .45 * (z + 1) / 2; c.globalAlpha = k; c.beginPath(); c.arc(x, y, w, 0, 7); c.fillStyle = f ?? "#06291f"; c.fill(); c.strokeStyle = f ? "#d3dcf4" : "#4fe0bc"; c.lineWidth = f ? 1 : 1.6; c.stroke(); if (f) { c.beginPath(); c.arc(x + 1, y + 1, w * .45, 0, 7); c.strokeStyle = "rgba(20,10,40,.65)"; c.stroke(); } }
@@ -116,5 +116,5 @@ FILAT.screens.lab = (() => {
     sheet = FILAT.sheet("lab", W, H);
     $("lab").addEventListener("click", (e) => { const r = $("lab").getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; if (y < 400) return; if (x < 290 && S.state === "start") begin(); else if (x > 660 && S.state === "done") next(); });
   }
-  return { S, init, enter: ask, step, draw, key, begin, name, next, reset, CASES };
+  return { S, init, enter: ask, step, draw, key, first: () => S.state === "draw" && !S.wrong.length ? $("stage") : null, begin, name, next, reset, CASES };
 })();

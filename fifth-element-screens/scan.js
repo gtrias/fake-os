@@ -158,7 +158,7 @@ FILAT.screens.scan = (() => {
     if (S.state === "given") deck("Given back", S.said, [["next", S.door + 1 < doors.length ? "Go to the next door" : "End the shift", () => next(), "Enter"]]);
     if (S.state === "end") deck("The shift is over", `${S.back} things are home again. You compared ${S.tries} ${S.tries === 1 ? "face" : "faces"} and offered ${S.wrong === 0 ? "nothing to the wrong person" : `something to the wrong person ${S.wrong} ${S.wrong === 1 ? "time" : "times"}`}.`, [["taxi", "Take the taxi home", () => FILAT.open("taxi")], ["new", "Another shift", () => { begin(); }]]);
   }
-  function go(state) { S.state = state; if (state === "camera") { S.note = null; S.view = "face"; S.found = null; } ask(); wake(); }
+  function go(state) { S.state = state; if (state === "camera") { S.note = null; S.view = "face"; S.found = null; } column(); ask(); wake(); }   // the column first: a hidden button takes no focus
   function turn(d) { if (S.state !== "camera") return; S.at = Math.max(0, Math.min(2, S.at + d)); if (FILAT.calm) S.pan = S.at; beep(320, .04); $("camera").setAttribute("aria-label", `Camera: person ${S.at + 1} of 3 at ${door().place}`); wake(); }
   function shoot() { S.flash = FILAT.calm ? 0 : .35; S.pan = S.at; S.shown = 0; S.note = null; S.view = "face"; S.said = null; beep(1200, .05); beep(240, .16, "sawtooth", .03, 90); go("pick"); }
   function look(what) {

@@ -14,8 +14,9 @@ const FILAT = (() => {
     const keep = at?.dataset?.key;
     $("task").textContent = task;
     if ($("text").textContent !== text) $("text").textContent = text;
-    $("keys").replaceChildren(...buttons.map(([key, label, act, hint]) => {
+    $("keys").replaceChildren(...buttons.map(([key, label, act, hint], i) => {
       const b = document.createElement("button"); b.type = "button"; b.dataset.key = key; b.append(label);
+      if (i === 0 && !/^[0-9↑]$/.test(hint ?? "")) b.className = "main";   // the usual next step; a real choice has none
       if (hint) { const k = document.createElement("kbd"); k.textContent = hint; b.append(k); }
       b.addEventListener("click", act); return b;
     }));
@@ -67,7 +68,7 @@ const FILAT = (() => {
     if (f >= 0) { e.preventDefault(); open(order[f]); return; }
     const at = document.activeElement, stage = $("stage");
     if (at && at !== document.body && !stage.contains(at)) return;                      // the bar keeps its keys
-    if ((e.key === "Enter" || e.key === " ") && at?.tagName !== "BUTTON") { const b = $("keys").children[0]; if (b) { e.preventDefault(); b.click(); } return; }
+    if ((e.key === "Enter" || e.key === " ") && at?.tagName !== "BUTTON") { const b = $("keys").children[0]; if (b?.className === "main") { e.preventDefault(); b.click(); } return; }
     if (screens[now].key?.(e.key, e)) { e.preventDefault(); wake(); }
   }
 
@@ -78,7 +79,7 @@ const FILAT = (() => {
     window.addEventListener("resize", () => { screens[now].draw(); });
     for (const n of order) screens[n].init?.();
     open("scan"); fresh = false;
-    if (document.fonts?.ready) document.fonts.ready.then(() => screens[now].draw());
+    if (document.fonts) Promise.all(["Filat Mono", "Filat Wide"].map((f) => document.fonts.load(`20px '${f}'`))).then(() => screens[now].draw());   // a still canvas does not see a font arrive
   }
 
   return {

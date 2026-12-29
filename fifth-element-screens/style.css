@@ -52,7 +52,7 @@ canvas { display: block; }
 .deck p { margin: 0 0 12px; max-width: 78ch; min-height: 2.9em; }
 .keys { display: flex; flex-wrap: wrap; gap: 8px; }
 .keys button { min-height: 42px; padding: 8px 14px; background: #161c19; color: var(--deck); border: 1px solid var(--edge); border-radius: 4px; font: inherit; font-size: 15px; cursor: pointer; touch-action: manipulation; }
-.keys button:first-child { background: var(--bar); border-color: var(--bar); color: #06180a; font-weight: 700; }
+.keys button.main { background: var(--bar); border-color: var(--bar); color: #06180a; font-weight: 700; }
 .keys button:hover { border-color: var(--deck); }
 .keys button:focus-visible { outline: 2px solid #f4f7f0; outline-offset: 2px; }
 .keys kbd { margin-left: 8px; font: 12px var(--mono); opacity: .72; }

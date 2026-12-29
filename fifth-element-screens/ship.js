@@ -8,16 +8,17 @@ FILAT.screens.ship = (() => {
   const { $, deck, wake, beep } = FILAT, A = [82, 338, 26, 150], B = [882, 371, 21, 112], NEED = 9;
   /* The points of sfi_ship_036: one in front, then pairs, the last row of four. */
   const FORM = [[0, 0], [-1, -1], [-1, 1], [-2, -2], [-2, 2], [-3, -3], [-3, 3], [-3, -1], [-3, 1]];
-  const S = { state: "choose", n: 0, x: 0, y: 0, v: 0, left: [], lit: 0, sent: 0, lost: 0, t: 0, wind: 1, push: 0 };
+  const S = { state: "choose", n: 0, x: 0, y: 0, v: 0, left: [], lit: 0, sent: 0, lost: 0, t: 0, wind: 1, side: 1 };
   let sheet, noise = [];
   const mix = (t) => A.map((a, i) => a + (B[i] - a) * t);
   const D = 19;   // between points, in pixels of the corrected frame
-  const gust = (t) => Math.sin(t * 1.1 + S.wind) * .62 + Math.sin(t * 2.3 + S.wind * 2.1) * .38;
+  /* Gusts over a steady drift: lamps left alone always meet the wall. */
+  const gust = (t) => Math.sin(t * 1.1 + S.wind) * .62 + Math.sin(t * 2.3 + S.wind * 2.1) * .38 + S.side * .163;
   const spot = ([a, b]) => { const t = S.x + a * D / 800, [cx, cy] = mix(Math.max(0, t)); return [cx + (t < 0 ? t * 800 : 0), cy + S.y + b * D, t]; };
 
   function ball(c) {
     const X = 1042, Y = 380, r = 192, turn = FILAT.calm ? 0 : S.t * .12, k = S.lit / NEED;
-    c.lineWidth = 2; c.strokeStyle = k >= 1 ? "#e8c860" : "#b04656"; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI + turn % (Math.PI / 12), w = Math.cos(a) * r; if (w > 0 ? X - w > 1010 : true) { /* right side is out of the glass */ } c.beginPath(); c.ellipse(X, Y, Math.abs(w), r, 0, Math.PI / 2, Math.PI * 1.5, w < 0); c.stroke(); }
+    c.lineWidth = 2; c.strokeStyle = k >= 1 ? "#e8c860" : "#b04656"; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI + turn % (Math.PI / 12), w = Math.cos(a) * r; c.beginPath(); c.ellipse(X, Y, Math.abs(w), r, 0, Math.PI / 2, Math.PI * 1.5, w < 0); c.stroke(); }
     c.fillStyle = "#ffe07a"; const q = FACES.dice(8); for (let i = 0; i < NEED; i++) { const y = Y - 120 + 240 * q(), w = Math.sqrt(r * r - (y - Y) ** 2), x = X - w * (.42 + .5 * q()); if (i < S.lit) { c.shadowColor = "#ffd860"; c.shadowBlur = 16; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); c.shadowBlur = 0; } }
   }
   function draw() {
@@ -37,7 +38,7 @@ FILAT.screens.ship = (() => {
     }
     text(String(S.state === "fly" ? S.left.length : S.n).padStart(2, "0"), 40, 92, 82, "#e2f0f6", "2px"); c.strokeStyle = "#e2f0f6"; c.lineWidth = 4; if (String(S.state === "fly" ? S.left.length : S.n).length < 2) { c.beginPath(); c.moveTo(52, 78); c.lineTo(74, 46); c.stroke(); }
     text("LAMPS", 512, 67, 19, "#dfe9ee", "6px"); const k = Math.floor(S.t * 7); for (let j = 0; j < 23; j++) for (let i = 0; i < 9; i++) { const q = noise[(j * 9 + i + k * 9) % noise.length]; c.fillStyle = ["#8fa6b4", "#5d7a6a", "#b0a070", "#28323a"][q]; c.fillRect(630 + i * 7, j * 7, 6, 5); }
-    ["", "Moon: Muda. No light,", "no sound, nobody home.", "Tube open. Wind moves", "the lamps: hold them", "near the white line.", `Sent ${S.sent}, lost ${S.lost},`, `alight ${S.lit} of ${NEED}.`].forEach((t, i) => text(t, 722, 62 + i * 17, 11.5, "#c8d6da"));
+    ["", "Moon: Muda. No light,", "no sound, nobody home.", "Tube open. Wind moves", "the lamps: hold them", "near the white line.", `Sent ${S.sent}, lost ${S.lost},`, `alight ${S.lit} of ${NEED}.`].forEach((t, i) => text(t, 720, 62 + i * 17, 10.6, "#c8d6da"));
     c.fillStyle = "#e6eef2"; c.fillRect(22, 573, 125, 15); text(S.state === "fly" ? "FLYING" : "WAITING", 22, 624, 29, "#dfe9ee");
     text(`${String(Math.round(S.x * 561)).padStart(4, "0")}:561`, 336, 638, 44, "#a8434e", "6px"); text("MU", 738, 655, 49, "#a8434e"); text(String(6600 + S.lit * 6), 806, 655, 49, "#e6f2f6");
   }
@@ -48,7 +49,7 @@ FILAT.screens.ship = (() => {
     if (S.state === "end") deck("The moon is alight", `${S.sent} lamps sent, ${S.lost} lost in the tube. Somebody up there switches one on and off: thank you.`, [["patrol", "Back to the patrol", () => FILAT.open("scan")], ["again", "Again", begin]]);
   }
   function begin() { Object.assign(S, { state: "choose", n: 0, x: 0, y: 0, v: 0, left: [], lit: 0, sent: 0, lost: 0 }); ask(); wake(); }
-  function launch(n) { if (S.state !== "choose") return; Object.assign(S, { state: "fly", n, x: 0, y: 0, v: 0, push: 0, sent: S.sent + n, left: FORM.map((_, i) => i).slice(0, n), wind: S.sent * .7 + 1 }); beep(120, .6, "sawtooth", .07, 500); ask(); wake(); }
+  function launch(n) { if (S.state !== "choose") return; Object.assign(S, { state: "fly", n, x: 0, y: 0, v: 0, side: -S.side, sent: S.sent + n, left: FORM.map((_, i) => i).slice(0, n), wind: S.sent * .7 + 1 }); beep(120, .6, "sawtooth", .07, 500); ask(); wake(); }
   function push(d) { if (S.state !== "fly") return; if (FILAT.calm) { S.y += d * 26; for (let i = 0; i < 12; i++) fly(1 / 15, d === 0 ? .4 : 1); draw(); wake(); return; } S.v += d * 46; beep(d < 0 ? 520 : 390, .03, "triangle", .05); wake(); }
   function fly(dt, k = 1) {
     S.t += FILAT.calm ? dt : 0; S.v += gust(S.t) * 92 * k * dt; S.v *= Math.pow(.42, dt); S.y += S.v * dt; S.x += dt / 11;
