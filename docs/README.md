@@ -315,6 +315,10 @@ Each system has a documentation post with the following structure:
 
 - [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
 
+### Dune (2021)
+
+- [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
+
 ## Methodology
 
 All tributes follow the same methodology:
