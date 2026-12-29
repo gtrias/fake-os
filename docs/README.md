@@ -251,6 +251,10 @@ Each system has a documentation post with the following structure:
 
 - [CALIU](westworld-gunslinger-pov.md): Homage to the block vision of the robot, with its own name, park, people, machines, animals, and texts, two kinds of sight, and five lost visitors to find before the gate closes.
 
+### Black Panther (2018)
+
+- [BALMA](black-panther-wakanda.md): Homage to the healing wall and the sand table, with its own name, valley, people, signs, and texts, a broken bone to close with sound, and eleven people to find in the sand.
+
 ## Methodology
 
 All tributes follow the same methodology:

@@ -1,0 +1,56 @@
+/* BALMA. The guide is cut like the tiles of the wall. Colours from the frames of the bay and of the bed (A-). */
+:root { --night: #0b1820; --panel: #17303d; --glass: #2c4657; --line: #8bc2cb; --pale: #b7e3eb; --white: #eaf8fa; --clay: #f0a878; --red: #ef6570; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--night); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--night); color: var(--white); font: 400 18px/1.45 "Balma", "Trebuchet MS", sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+main { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 560px; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+#view { display: block; width: 100%; height: 100%; touch-action: none; outline: none; cursor: default; }
+#view[data-hand="grab"] { cursor: grab; } #view[data-hand="grabbing"] { cursor: grabbing; } #view[data-hand="touch"] { cursor: pointer; } #view[data-hand="sweep"] { cursor: crosshair; }
+.stage:has(#view:focus-visible)::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--line); pointer-events: none; }
+.fail { position: absolute; inset: 25% 10% auto; margin: 0; font-size: 20px; }
+
+/* names of the three places, over the sand */
+.spots b { position: absolute; transform: translate(-50%, -100%); padding: 2px 10px 3px; font-weight: 600; font-size: 16px; white-space: nowrap; color: var(--night); background: var(--clay); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%); pointer-events: none; }
+.spots b.done { background: var(--line); }
+.spots i { position: absolute; width: 54px; height: 54px; margin: -27px; border: 2px solid var(--pale); border-radius: 50%; pointer-events: none; opacity: .75; }
+.spots i.down { border-color: var(--clay); background: rgb(240 168 120 / .14); }
+
+.spots u { position: absolute; width: 44px; height: 44px; margin: -22px; pointer-events: none; } .spots u::before { content: ""; position: absolute; inset: 0; background: var(--clay); clip-path: polygon(50% 8%, 96% 54%, 82% 68%, 50% 36%, 18% 68%, 4% 54%); animation: beckon 1.6s ease-in-out infinite; }
+.spots u.left { rotate: -90deg; } .spots u.right { rotate: 90deg; }
+@keyframes beckon { 50% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .spots u::before { animation: none; } }
+
+.guide { --cut: 22px; position: relative; margin: 0 auto 22px; width: min(1120px, calc(100% - 44px)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 36px; align-items: center; padding: 18px 40px 20px; background: linear-gradient(var(--panel), #102530); clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%); }
+.words { min-height: 104px; max-width: 62ch; align-self: start; }
+h2 { margin: 0 0 4px; font-size: 27px; line-height: 1.18; font-weight: 600; text-wrap: balance; }
+#text { margin: 0; color: var(--pale); text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; grid-column: 2; grid-row: 1 / span 2; max-width: 470px; }
+.guide button { font: 600 17px/1.2 "Balma", "Trebuchet MS", sans-serif; min-height: 46px; padding: 8px 24px; border: 0; cursor: pointer; touch-action: manipulation; color: var(--white); background: #35596c; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+.guide button:hover:not(:disabled) { background: #46738a; }
+.guide button.first { background: var(--clay); color: #1d120b; } .guide button.first:hover { background: #ffc49a; }
+.guide button[aria-pressed="true"] { background: var(--pale); color: var(--night); }
+.guide button:disabled { opacity: .45; cursor: default; }
+.guide button:focus-visible { background: var(--white); color: var(--night); box-shadow: inset 0 0 0 3px var(--night); }
+.guide kbd { font: inherit; font-weight: 400; margin-left: 9px; opacity: .75; }
+.tune { display: grid; gap: 6px; grid-column: 2; } .acts:empty { display: none; } .guide:has(.name:not([hidden])) .acts { grid-column: 1; grid-row: 2; justify-content: flex-start; } .guide:has(.people:not([hidden])) .words { min-height: 84px; }
+.tune label { display: grid; grid-template-columns: 74px 220px; align-items: center; gap: 12px; color: var(--pale); }
+.closed { display: grid; grid-template-columns: 74px 220px; align-items: center; gap: 12px; margin: 0; color: var(--pale); } .closed i { height: 12px; background: var(--night); clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%); } .closed b { display: block; height: 100%; width: 0; background: var(--clay); }
+.tune input { width: 100%; height: 36px; margin: 0; accent-color: var(--clay); cursor: pointer; } .tune input:focus-visible, .name input:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.name { grid-column: 2; display: grid; gap: 4px; margin: 0; } .name label { color: var(--pale); } .name input { font: 600 20px/1.2 "Balma", sans-serif; width: 260px; min-height: 46px; padding: 6px 12px; color: var(--white); background: var(--night); border: 1px solid var(--line); border-radius: 0; }
+.people { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font-size: 16px; color: var(--pale); }
+.people li::before { content: ""; display: inline-block; width: 11px; height: 12px; margin-right: 7px; background: #35596c; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.people li.on { color: var(--white); } .people li.on::before { background: #fed178; }
+
+@media (max-width: 860px) {
+  main { min-height: 0; justify-content: flex-start; }
+  .stage { position: relative; inset: auto; flex: 1 0 auto; height: max(300px, 47vh); }
+  .guide { --cut: 0px; clip-path: none; margin: 0; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 16px 22px; border-top: 3px solid var(--line); }
+  .words { min-height: 132px; } h2 { font-size: 23px; } #text { font-size: 17px; }
+  .acts, .tune, .name, .people { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; } .acts button { flex: 1 1 auto; } .guide kbd { display: none; }
+  .guide:has(.name:not([hidden])) .acts { grid-row: auto; }
+  .tune label, .closed { grid-template-columns: 74px minmax(0, 1fr); } .tune input { height: 42px; } .name input { width: 100%; }
+  .spots b { font-size: 14px; }
+}
