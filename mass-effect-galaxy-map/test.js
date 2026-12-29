@@ -16,7 +16,7 @@ const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const HTML = read("index.html"), CODE = ["trip.js", "texts.js", "sky.js", "art.js", "app.js"];
 
 function open({ reduced = false, stored = null, width = 1280, height = 720 } = {}) {
-  const ids = new Map(), listeners = {}, store = new Map(stored ? [["singladura", stored]] : []);
+  const ids = new Map(), listeners = {}, store = new Map(stored ? [["daysail", stored]] : []);
   let now = 0, frames = [], audio = 0, pad = null;
   const pen = { measureText: (t) => ({ width: t.length * 9 }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) };
   for (const k of "save restore translate rotate scale setTransform clearRect fillRect fillText beginPath closePath moveTo lineTo arc ellipse rect quadraticCurveTo bezierCurveTo fill stroke clip drawImage".split(" ")) pen[k] = () => {};
@@ -59,7 +59,7 @@ function open({ reduced = false, stored = null, width = 1280, height = 720 } = {
   };
   const context = vm.createContext({ window, document, console, Math, Promise });
   for (const f of CODE) vm.runInContext(read(f), context, { filename: f });
-  const $ = document.getElementById, G = window.SINGLADURA;
+  const $ = document.getElementById, G = window.DAYSAIL;
   const p = {
     $, G, S: G.S, T: window.TRIP, X: window.TEXTS, store, audio: () => audio, document,
     pass(ms) { for (const end = now + ms; now < end;) { now = Math.min(end, now + 32); const due = frames; frames = []; for (const f of due) f(now); const a = document.activeElement; if (a.disabled || a.closest("[hidden]")) a.blur(); /* as a browser does */ } },
@@ -164,7 +164,7 @@ for (const [seat, end, words] of [["ArrowUp", "stay", /Nobody switches it off/],
   p.travel("salt", "latch"); p.survey("hinge"); assert.ok(S.trip.found); p.pass(3600); assert.strictEqual(S.talk.node, "found"); p.key("b"); assert.ok(S.talk, "this one has to be answered");
   if (seat) p.key(seat); p.key("Enter", 1700); assert.strictEqual(p.at(), "end"); assert.strictEqual(S.trip.end, end); assert.match($("closing").textContent, words); assert.match($("closing").textContent, /13 cells used, 4 jumps, 4 worlds surveyed, 4 of 4 notes/);
   /* kept, and then a new trip */
-  const q = open({ stored: p.store.get("singladura") }); assert.strictEqual(q.S.trip.end, end); assert.ok(!q.S.talk); $("again").click(); assert.strictEqual(S.trip.fuel, p.T.START); assert.strictEqual(S.talk.node, "hello"); assert.strictEqual(S.trip.end, null);
+  const q = open({ stored: p.store.get("daysail") }); assert.strictEqual(q.S.trip.end, end); assert.ok(!q.S.talk); $("again").click(); assert.strictEqual(S.trip.fuel, p.T.START); assert.strictEqual(S.talk.node, "hello"); assert.strictEqual(S.trip.end, null);
 }
 
 /* ---- out of fuel ---- */

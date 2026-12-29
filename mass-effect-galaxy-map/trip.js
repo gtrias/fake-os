@@ -46,7 +46,7 @@
         text: "It used to be a cold giant in a quiet orbit. Then its sun ran out of hydrogen in the middle and swelled to a hundred times its size. Now the clouds of Tuppence are boiling off and trail behind it." },
       { id: "farthing", name: "Farthing", type: "ocean", mass: .11, radius: .55, orbit: 34, albedo: .3, warm: 36, day: "19 h", seed: 16, buoy: 2,
         text: "The outermost world. For six billion years it was a ball of ice. The swollen sun is thawing it for the first time, and the sea is younger than the harbour at Vesper. It will freeze again when the giant fades.",
-        find: "A buoy of the Oreneta, floating. It had been set down on solid ice." },
+        find: "A buoy of the Swallow, floating. It had been set down on solid ice." },
     ] },
     { id: "patina", cluster: "verdigris", name: "Patina", at: [.4, -.22], star: { kind: "red", mass: .18, light: .0042 }, second: { kind: "white", at: 30, light: .02 }, worlds: [
       { id: "verdet", name: "Verdet", type: "green", mass: .3, radius: .77, orbit: .0543, albedo: .28, warm: 14, locked: true, seed: 21,
@@ -61,7 +61,7 @@
         text: "Blue because its high air is clean, and clean air scatters blue. A sun this heavy lives fast: about a billion and a half years, and a third of them are gone." },
       { id: "windfall", name: "Windfall", type: "ice", mass: .08, radius: .5, orbit: 14.5, albedo: .55, day: "40 h", seed: 29, buoy: 1,
         text: "The outermost world, small and white. From here the sun is a point you cannot look at. Half a billion years is not long: the craters still have sharp edges.",
-        find: "A buoy of the Oreneta, half under frost, its lamp still turning." },
+        find: "A buoy of the Swallow, half under frost, its lamp still turning." },
     ] },
     { id: "quince", cluster: "orchard", name: "Quince", at: [-.3, .72], star: { kind: "red", mass: .15, light: .003 }, second: { kind: "red", at: 6, light: .004 }, worlds: [
       { id: "pip", name: "Pip", type: "rust", mass: 1.3, radius: 1.09, orbit: .034, albedo: .2, warm: 4, locked: true, seed: 33,
@@ -87,7 +87,7 @@
         find: "Iron, and nothing under it but more iron. The ground hums with the pulse." },
       { id: "tock", name: "Tock", type: "ash", mass: .02, radius: .29, orbit: 2.8, albedo: .2, day: "not known", seed: 49, buoy: 3,
         text: "The outermost world, and hardly one: a heap of cinders in the dark. The light of the dead sun is mostly not light but wind, a thin hard rain of particles. The plates of the ship tick with it.",
-        find: "A buoy of the Oreneta, in a crater, counting pulses out of habit." },
+        find: "A buoy of the Swallow, in a crater, counting pulses out of habit." },
     ] },
     { id: "landing", cluster: "ladder", name: "Landing", at: [.36, -.26], star: { kind: "orange", mass: .68, light: .16 }, worlds: [
       { id: "banister", name: "Banister", type: "lava", mass: 5.2, radius: 1.6, orbit: .017, albedo: .1, locked: true, seed: 52,
