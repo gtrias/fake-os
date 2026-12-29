@@ -395,6 +395,10 @@ Each system has a documentation post with the following structure:
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
 
+### Outlast (2013)
+
+- [HUSHWING](outlast-camcorder.md): Homage to the viewfinder of the camcorder, with its own name, words and place: a water meadow at night, three batteries, five animals to film, and the answer to a knock that nobody could explain for eleven years.
+
 ## Methodology
 
 All tributes follow the same methodology:
