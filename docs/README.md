@@ -303,6 +303,10 @@ Each system has a documentation post with the following structure:
 
 - [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
 
+### Ex Machina (2014)
+
+- [GLASSHOUSE](ex-machina-bluebook.md): Homage to the desktop and the search engine of the film, with its own name, marks, web, people, pictures and texts, a program that learnt to talk from searches, and a door to decide about.
+
 ## Methodology
 
 All tributes follow the same methodology:
