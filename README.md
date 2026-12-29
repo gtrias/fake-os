@@ -28,6 +28,7 @@ static HTML/CSS/JS, served as-is.
 | GREGAL | Tribute to Iron Man (2008), the helmet HUD and the workshop | `iron-man-jarvis/` — available |
 | BRASSARD | Tribute to the Pip-Boy, *Fallout 3* (2008) and *Fallout 4* (2015) | `pip-boy/` — available |
 | TORNADA | Tribute to the time circuits, *Back to the Future* (1985) | `bttf-time-circuits/` — available |
+| GUAITA | Tribute to the computer screens of *Ghost in the Shell* (1995) | `ghost-in-the-shell-1995/` — available |
 
 ## Archive / encyclopedia
 

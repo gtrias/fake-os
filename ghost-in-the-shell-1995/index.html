@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUAITA — tribute to the computer screens of Ghost in the Shell (1995) · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="views" aria-label="Collection and screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">GUAITA</span>
+    <span class="tabs">
+      <button type="button" data-tab="console" aria-pressed="true">Console <kbd>F1</kbd></button>
+      <button type="button" data-tab="map" aria-pressed="false">Map <kbd>F2</kbd></button>
+      <button type="button" data-tab="scan" aria-pressed="false">Scan <kbd>F3</kbd></button>
+      <button type="button" data-tab="keys" aria-pressed="false">Keyboard <kbd>F4</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound off</button>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">GUAITA, screens of a night watch</h1>
+
+    <!-- One picture tube for the console, the map and the scan. -->
+    <div class="tube" id="tube"><canvas id="screen" role="img" tabindex="0"></canvas></div>
+
+    <!-- The keyboard screen: code in the air and the board under the hands. -->
+    <div class="desk" id="desk" hidden>
+      <canvas id="code" role="img" aria-label="Lines of green code in the air"></canvas>
+      <div class="board"><canvas id="board" role="img" tabindex="0" aria-label="Flat keyboard with 98 keys, seen from the typist’s side"></canvas></div>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT film UI. app.js fills the buttons. -->
+    <section class="deck" aria-label="Controls">
+      <label class="pass" id="passRow" hidden>Password <input id="pass" type="password" autocomplete="off" maxlength="12" placeholder="any letters"></label>
+      <div class="keys" id="buttons"></div>
+      <label class="record" id="recordRow" hidden>Record <input id="record" type="range" min="0" max="1000" value="0"></label>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
