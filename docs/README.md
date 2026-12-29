@@ -111,6 +111,10 @@ Each system has a documentation post with the following structure:
 
 - [VETLLA](lost-swan.md): Tribute to the green terminal of the hatch with its own name, station, sequence, and times.
 
+### Ghost in the Shell (1995)
+
+- [GUAITA](ghost-in-the-shell-1995.md): Tribute to the security console, the tracking map, the brain scan, and the keyboard, with its own name, texts, and people.
+
 ## Methodology
 
 All tributes follow the same methodology:

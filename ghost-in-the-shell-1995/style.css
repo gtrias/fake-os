@@ -1,0 +1,60 @@
+/* GUAITA — tribute to the computer screens of Ghost in the Shell (1995).
+   The screens are drawn by app.js; this file holds the chrome around them.
+   Fonts: subsets of EB Garamond, Tinos and Arimo (SIL Open Font License 1.1). */
+
+@font-face { font-family: "Guaita Italic"; src: url("garamond-italic.woff2") format("woff2"); }
+@font-face { font-family: "Guaita Menu"; src: url("garamond.woff2") format("woff2"); }
+@font-face { font-family: "Guaita Map"; src: url("serif.woff2") format("woff2"); }
+@font-face { font-family: "Guaita Sans"; src: url("sans.woff2") format("woff2"); }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #050805; color: #c6d3c6; font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+button, input { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+  padding: .4rem .9rem; background: #0c120c; border-bottom: 1px solid #223022; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .5rem 0; }
+.views .sys { color: #93a393; letter-spacing: .12em; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+#sound { margin-left: auto; }
+
+button {
+  min-height: 36px; padding: .25rem .7rem; color: #c6d3c6; background: #121a12; border: 1px solid #304030;
+  border-radius: 3px; cursor: pointer; touch-action: manipulation;
+}
+button:hover { background: #1b271b; }
+button[aria-pressed="true"] { border-color: #46b02c; color: #dcf5d4; }
+kbd { font: .75rem ui-monospace, monospace; color: #8a9c8a; }
+:is(button, a, canvas, input):focus-visible { outline: 2px solid #9fe7ff; outline-offset: 2px; }
+
+main { width: min(100%, 1240px, calc((100dvh - 190px) * 1.85)); min-width: min(100%, 560px); margin: 0 auto; padding: 12px; }
+canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.tube { aspect-ratio: 592 / 320; background: #000; overflow: hidden; }
+.tube.drag canvas { touch-action: pan-y; }
+
+.desk { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
+#code { aspect-ratio: 330 / 418; background: #0b0a1c; }
+.board { aspect-ratio: 1200 / 760; overflow: hidden; background: #23204a; container-type: size; }
+.board.film { aspect-ratio: 592 / 320; background: linear-gradient(#2a2650, #575b90 18%, #575b90 80%, #2a2650); }
+.board.film canvas { width: 1200px; height: 760px; transform-origin: 0 0; }
+
+.deck { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.pass input { width: 9em; min-height: 36px; padding: 0 .5rem; color: #dcf5d4; background: #0a100a; border: 1px solid #304030; border-radius: 3px; }
+.record { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; max-width: 420px; }
+.record input { flex: 1; min-width: 0; min-height: 36px; accent-color: #46b02c; }
+.status { flex-basis: 100%; margin: 0; min-height: 2.9em; color: #a9bba9; }
+
+@media (max-width: 760px) {
+  main { width: 100%; min-width: 0; padding: 8px; }
+  .views kbd, .deck kbd { display: none; }
+  button, .pass input, .record input { min-height: 44px; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  #code { aspect-ratio: 330 / 150; }
+  #sound { margin-left: 0; }
+  .pass input { font-size: 16px; }      /* no zoom on focus on phones */
+}

@@ -33,6 +33,7 @@ static HTML/CSS/JS, served as-is.
 | LLUERNA | Tribute to the end credits of *Portal* (2007) | `aperture-still-alive/` — available |
 | BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
 | VETLLA | Tribute to the terminal of the Swan station, *Lost* (2004–2010) | `lost-swan/` — available |
+| GUAITA | Tribute to the computer screens of *Ghost in the Shell* (1995) | `ghost-in-the-shell-1995/` — available |
 
 ## Archive / encyclopedia
 
