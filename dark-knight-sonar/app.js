@@ -19,7 +19,7 @@
     if (ui.zoom < .5) { slots.fill(-1); return; }
     /* the 16 panes in front of the eye get a sharper picture */
     const want = []; for (let r = 0; r < ROWS; r++) for (let c = Math.floor(ui.col) - 5; c <= ui.col + 5; c++) if (c >= 0 && c < COLS) want.push([Math.hypot((r - ui.row) * 1.3, c - ui.col), at(r, c)]); want.sort((a, b) => a[0] - b[0]); const best = want.slice(0, slots.length).map((w) => w[1]);
-    for (let k = 0; k < slots.length; k++) if (!best.includes(slots[k])) slots[k] = -1; let budget = 2;
+    for (let k = 0; k < slots.length; k++) if (!best.includes(slots[k])) slots[k] = -1; let budget = window.SOTAVEU_PX ? 1 : 2;
     for (const s of best) if (!slots.includes(s)) { const k = slots.indexOf(-1); if (k < 0) break; if (budget-- <= 0) break; slots[k] = s; still(s, room.close(k)); }
     for (; budget > 0; budget--) { const k = ui.next = ((ui.next || 0) + 1) % slots.length; if (slots[k] >= 0) still(slots[k], room.close(k)); }
   }
@@ -58,7 +58,8 @@
     const e = ear(), own = t - ui.ownAt < 2.4 ? [ui.own.x, ui.own.y, ui.own.z, .4 + (t - ui.ownAt) * 13, 1.1 * Math.min(1, 2.4 - (t - ui.ownAt))] : null, scene = e.scene || SCENE.around(e.cam, t, game, { wide: e.wide, s: S.sel, own, most: S.phase === "inside" ? 3 : 4 }), fast = S.phase === "inside" && (ui.hold.up || ui.press) ? .25 : 0, slide = ui.slide < 1 ? .6 : 0;
     ui.eye = e.cam; ui.cam = pics.draw(e.cam, scene, { mid: [.5, .52], streak: .13 + (calm ? 0 : fast + slide), gain: S.phase === "inside" ? 2.7 : 2, mist: .05, shake: calm ? 0 : .8, fringe: 1.2, grain: .13, seed: calm ? 3 : Math.floor(t * 12) % 997 }, { name: "big", w, h, pic: [Math.round(w * ui.fine), Math.round(h * ui.fine)] });
   }
-  function resize() { const b = stage.getBoundingClientRect(), k = ui.coarse ? .75 : Math.min(devicePixelRatio || 1, 1.5), w = Math.max(2, Math.round(b.width * k)), h = Math.max(2, Math.round(b.height * k)); if (view.width !== w || view.height !== h) { view.width = w; view.height = h; } ui.tall = b.width / b.height < 1.25; }
+  /* SOTAVEU_PX: pixels of the canvas per CSS pixel, for the test on a machine without a graphics card; the stills are then small too, one is drawn per picture, the room has little furniture and the bodies are coarse. */
+  function resize() { const b = stage.getBoundingClientRect(), k = window.SOTAVEU_PX || (ui.coarse ? .75 : Math.min(devicePixelRatio || 1, 1.5)), w = Math.max(2, Math.round(b.width * k)), h = Math.max(2, Math.round(b.height * k)); if (view.width !== w || view.height !== h) { view.width = w; view.height = h; } ui.tall = b.width / b.height < 1.25; }
 
   /* ---- marks over the canvas ---- */
   function marks() {
@@ -170,7 +171,7 @@
     if (S.phase === "inside") { const held = (d) => d in ui.hold && t - ui.hold[d] > .22, v = 5.2 * dt, a = 1.25 * dt; let ahead = 0, turn = 0; if (!calm) { if (held("up")) ahead += v; if (held("down")) ahead -= v; if (held("left")) turn -= a; if (held("right")) turn += a; if (ui.press && t - ui.press.at > .15) { ahead += v; turn += ui.press.x * a * 1.2; } } else if (ui.press && t - ui.press.at > .5) { ui.press.at = t; calmMove(Math.abs(ui.press.x) < .35 ? "up" : ui.press.x < 0 ? "left" : "right"); } if (ahead || turn) game.move(ahead, turn); if (t - ui.ownAt > 3 && S.phase === "inside") { ui.ownAt = t; ui.own = { ...ear().cam }; note("step"); } }
     ui.flash = fire(dt);
   }
-  function show() { resize(); if (S.phase !== "kept" && inRoom()) refresh(drawn.includes(0) ? ui.slow > .035 ? 4 : 10 : calm || ui.slow > .025 ? 1 : 3); render(); marks(); guide(); }
+  function show() { resize(); if (S.phase !== "kept" && inRoom()) refresh(frozen || window.SOTAVEU_PX ? 1 : drawn.includes(0) ? ui.slow > .035 ? 4 : 10 : calm || ui.slow > .025 ? 1 : 3); render(); marks(); guide(); }
   function loop(now) { requestAnimationFrame(loop); const real = (now - last) / 1000 || 0, dt = Math.min(.1, real); last = now; if (document.hidden || lost || !gl) return; if (!ready() && queue.length > 14) return; if (frozen) return; tick(dt); show();
     /* a slow machine gets a coarser picture, a quick one a finer one */
     { ui.slow += (Math.min(.5, real) - ui.slow) * .06; if (ui.slow > .06) ui.coarse = true; if (ui.slow > .024) ui.fine = Math.max(.28, ui.fine * .985); else if (ui.slow < .0185) ui.fine = Math.min(.8, ui.fine * 1.004); } }
