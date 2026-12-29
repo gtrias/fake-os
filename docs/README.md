@@ -127,6 +127,10 @@ Each system has a documentation post with the following structure:
 
 - [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
 
+### Halo: Combat Evolved (2001)
+
+- [REBROT](halo-mjolnir-hud.md): Homage to the combat display and its calibration, with its own name, suit, place, tools, and icons.
+
 ## Methodology
 
 All tributes follow the same methodology:
