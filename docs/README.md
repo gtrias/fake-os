@@ -207,6 +207,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
 
+### Observation (2019)
+
+- [MASOVER](observation-sam.md): Homage to the station cameras, the clamp panel, the probe, the outside view, the foreign signal, and the tape, with its own name, station, planet, person, probe, words, and lettering.
+
 ### Space: 1999 (1975–77)
 
 - [OBAGA](space-1999-moonbase-alpha.md): Homage to the big green screen, the keys without labels, the paper slips, the hand communicator, the monitors, and the punched cards, with its own name, world, people, story, texts, face, and lettering.
