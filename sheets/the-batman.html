@@ -1,0 +1,97 @@
+<h1>PRECINCT OS — tribute to the police laptop in The Batman</h1>
+<p class="subtitle">A locked stick on the night desk, and a grey-green desktop that opens it in parts</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>The Batman</td></tr>
+      <tr><th>Year</th><td>2022</td></tr>
+      <tr><th>Directed by</th><td>Matt Reeves</td></tr>
+      <tr><th>Screens by</th><td>Territory Studio (B)</td></tr>
+      <tr><th>System</th><td>The desktop of a police laptop: archives, a notice that a device is encrypted, its decryption, pictures and mail (B). And a page of videos with a locked one, seen on another monitor (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, colours and times of the desktop are measured on the studio’s design, not on the film; the story, all names and all texts are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#e1e1e1" title="menu bar, title of the notice (B)"></span><span class="swatch" style="background:#77c8a1" title="green tab (B)"></span><span class="swatch" style="background:#adc2b2" title="background, brightest part (B)"></span><span class="swatch" style="background:#55615a" title="notice (B)"></span><span class="swatch" style="background:#dda344" title="folders (B)"></span><span class="swatch" style="background:#28a8e0" title="picture files (B)"></span><span class="swatch" style="background:#27524b" title="background as filmed, made lighter (A-)"></span></span>
+        #e1e1e1, #77c8a1, #adc2b2, #55615a, #dda344, #28a8e0 from the design (B); #27524b from the filmed laptop, made 1.5 times lighter (A-).</td></tr>
+      <tr><th>Typography</th><td>Squared round letters, not identified. The tribute uses Bai Jamjuree for the desktop and the mail, and Noto Sans Mono for the page of clips: similar open faces (I).</td></tr>
+      <tr><th>Behavior</th><td>A stick asks five riddles. Each answer is somewhere on the desktop, and each part that opens helps with the next. Windows move, overlap and keep the focus; files open; the search and the mail work. By keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>the-batman/</code> · <a href="../the-batman/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In The Batman, a police lieutenant puts a storage device into his laptop. A small window opens, a notice says that the device is encrypted, a bar fills, and pictures cover the screen. Then the mail program sends them out by itself. The studio writes that the mail looks plain and standard on purpose, because the police have little money.</p>
+  <p>The tribute keeps the desktop and changes the night. A clerk finds a stick on the counter, “for whoever is awake”. Somebody lonely has filled it with riddles: he kept the public clocks of the city, still wakes at ten to three, and takes pictures of lit windows. The visitor opens the stick part by part, learns who he is and where, and decides who else should know before the first ferry leaves.</p>
+  <h3>How the interactive version works</h3>
+  <p>The notice has eleven blocks, as in the design. Each part puts letters on them, and the eleven letters are the key of the last lock. A wrong word gets an answer, there are three hints for each riddle, and nothing can be lost. The clock at the top moves with the story, not with the visitor’s time. The hooks <code>window.PRECINCT.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Moving pictures and stills published by the studio, <a href="https://territorystudio.com/project/the-batman/">Territory Studio, The Batman</a>. The time in the film is not known.</p>
+  <ul class="frames">
+    <li>Design: the empty desktop. The green window opens, the notice comes up and starts to decrypt (375 px wide, 73 frames).</li>
+    <li>Design: the bar fills, a white window with 48 picture files opens, and pictures cover the screen (96 frames).</li>
+    <li>Design: the mail window appears over the pictures and its list changes (73 frames).</li>
+    <li>Design: notices of sent mail pile up at the right (57 frames).</li>
+    <li>Film: the laptop at an angle, dark green, with the notice in the middle.</li>
+    <li>Film: the laptop covered with windows of pictures.</li>
+    <li>Design: the mail window from the front, 1920 px wide.</li>
+    <li>Film: a page of video uploads on a large monitor, with one locked video.</li>
+    <li>Film: the same page with the player and the dialog that asks for a password.</li>
+    <li>Film: the password is written and the video starts (89 frames).</li>
+    <li>Film: the same page in dark colours, with comments beside the video (one still, one of 89 frames).</li>
+    <li>Film: the same desktop on a rugged tablet, and a close view of its letters (two stills).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without film time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Desktop: menu bar, file directory at the left, two columns of files at the right, white line and task bar</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>places and colours measured on the design, 375 × 211 px</td></tr>
+<tr><td>Small window with a green tab, opening down and then to the right in 0.64 s</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>counted on the frames of the design</td></tr>
+<tr><td>Notice with an octagon, coming from below in 0.64 s; it gets longer in 0.24 s, writes a line in 0.28 s, fills eleven blocks in 0.6 s</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>place and width follow the frames one by one</td></tr>
+<tr><td>White window with 48 picture files in ten columns</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the tribute adds one letter</td></tr>
+<tr><td>Pictures opening one after the other in about two seconds, from small to full size</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>twelve here; places close to the design</td></tr>
+<tr><td>Mail window: folders, dark folders, archive folders, tabs, cards</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>measured on the still; the window is larger here, to be read</td></tr>
+<tr><td>Notices of sent mail from the right, one every 0.56 s</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>own addresses</td></tr>
+<tr><td>Page of uploads, player and dialog with one field</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places measured after correcting the angle; own page, own clip</td></tr>
+<tr><td>Night colours</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>sampled on the filmed laptop and made 1.5 times lighter; day colours are the design’s</td></tr>
+<tr><td>The page of uploads as a window of this desktop</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>in the film it is on another monitor</td></tr>
+<tr><td>What a click on a file, a folder or a menu does; the search; moving windows</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame shows it</td></tr>
+<tr><td>City, people, riddles, letters, reports, mail, pictures, clips; names PRECINCT OS, Copperline Mail and Vidbin</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the film</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the film’s are not known</td></tr>
+<tr><td>Screens of the other computer, the terminal with green text, the dark version of the page of uploads</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>All times: they are counted on the studio’s moving pictures of the design. The film may cut or stretch them; no clip of the film was opened.</li>
+<li>Small texts of the directory and the files: the design is 375 px wide, so they cannot be read. The tribute writes its own.</li>
+<li>Colours: the design is grey-green and light, the filmed laptop dark green. The tribute starts with the design and offers the film’s as night colours.</li>
+<li>Letters: the typefaces are not known; similar open ones are used.</li>
+<li>The scene in the film is told from general memory of the plot in the dossier, not checked on a clip.</li>
+<li>Sizes: the mail window, the letters of the notice and some lists are larger than in the design, so that they can be read and pressed.</li>
+<li>Not built: the screens of the other computer. The only frame at hand is a tilted layout sheet, not enough to measure.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/the-batman.md</code></li>
+<li>Frames and credits: Territory Studio, <a href="https://territorystudio.com/project/the-batman/">The Batman</a></li>
+<li>Open faces: <a href="https://github.com/google/fonts/tree/main/ofl/baijamjuree">Bai Jamjuree</a> and <a href="https://github.com/google/fonts/tree/main/ofl/notosansmono">Noto Sans Mono</a>, SIL Open Font License 1.1</li>
+<li>Documentation post: <a href="the-batman.md">the-batman.md</a></li>
+  </ul>
+</section>

@@ -207,6 +207,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
 
+### Observation (2019)
+
+- [MASOVER](observation-sam.md): Homage to the station cameras, the clamp panel, the probe, the outside view, the foreign signal, and the tape, with its own name, station, planet, person, probe, words, and lettering.
+
 ### Space: 1999 (1975–77)
 
 - [OBAGA](space-1999-moonbase-alpha.md): Homage to the big green screen, the keys without labels, the paper slips, the hand communicator, the monitors, and the punched cards, with its own name, world, people, story, texts, face, and lettering.
@@ -291,9 +295,49 @@ Each system has a documentation post with the following structure:
 
 - [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
 
+### Uplink (2001)
+
+- [DETOUR](uplink-os.md): Homage to the gateway of a hacker for hire, its map with a route of stops, its code lock and its trace, with its own name, agency, errands, machines and texts.
+
 ### Black Mirror: Nosedive (2016)
 
 - [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
+
+### Animal Crossing: New Horizons (2020)
+
+- [SKERRY](nookphone.md): Homage to the island phone of the game, with its own name, island, people, icons, fifty small animals and texts, and a first day that ends with the phone in the pocket.
+
+### The Net (1995)
+
+- [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
+
+### Five Nights at Freddy's (2014)
+
+- [MAINSPRING](fnaf-security-office.md): Homage to the camera monitor and the office of the game, with its own name, museum of clocks, rooms, pictures, lettering, and texts, and somebody in a hood to find out about.
+
+### The Batman (2022)
+
+- [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
+
+### Tacoma (2017)
+
+- [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
+
+### Ex Machina (2014)
+
+- [GLASSHOUSE](ex-machina-bluebook.md): Homage to the desktop and the search engine of the film, with its own name, marks, web, people, pictures and texts, a program that learnt to talk from searches, and a door to decide about.
+
+### The Avengers (2012)
+
+- [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
+
+### Dune (2021)
+
+- [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
+
+### Ready Player One (2018)
+
+- [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
 
 ## Methodology
 
