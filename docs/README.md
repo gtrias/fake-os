@@ -203,6 +203,10 @@ Each system has a documentation post with the following structure:
 
 - [LLINDAR](avatar-ops-holotable.md): Homage to the link room and the operations table, with its own name, sleeper, head, isle, texts, and errand.
 
+### NieR:Automata (2017)
+
+- [SARGIT](yorha-system-menu.md): Homage to the system menu, its chips and its hacking game, with its own name, machine, orchard, archive, shapes, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
