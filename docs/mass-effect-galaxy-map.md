@@ -1,4 +1,4 @@
-# SINGLADURA — documentation
+# DAYSAIL — documentation
 
 ## Intent
 
@@ -7,7 +7,7 @@ A homage to the galaxy map of Mass Effect (BioWare, 2007), from Researcher's dos
 its flags, its panel, the wheel of answers and the codex follow the frames. Names, places,
 ship, people, texts, letters and pictures are our own.
 
-*Singladura* is Catalan for the distance a ship covers in a day.
+A *daysail* is a short trip by boat that starts and ends on the same day.
 
 ## Goals
 
@@ -100,12 +100,12 @@ black, and the map works.
 
 ```bash
 node mass-effect-galaxy-map/test.js
-node mass-effect-galaxy-map/capture.js /tmp/singladura          # all states
+node mass-effect-galaxy-map/capture.js /tmp/daysail          # all states
 node mass-effect-galaxy-map/capture.js --compare                # compare/
-node mass-effect-galaxy-map/capture.js --play /tmp/singladura   # the whole trip, with real keys, mouse and touch
+node mass-effect-galaxy-map/capture.js --play /tmp/daysail   # the whole trip, with real keys, mouse and touch
 ```
 
-The visit is kept in the browser's own storage, under the key `singladura`.
+The visit is kept in the browser's own storage, under the key `daysail`.
 
 ## Motion and sound
 

@@ -1,10 +1,10 @@
-# CAPARRUT — tribute to the ship computer of Red Dwarf (1988)
+# MULE — tribute to the ship computer of Red Dwarf (1988)
 
 ## Intent
 
 Bring to the browser a ship computer that is only a face on black, and let the visitor have an argument with it. The reference dossier is `memory/research/red-dwarf-holly.md`. The reference frames are in `refs/red-dwarf-holly/`.
 
-The dossier asks for a homage with its own name, face, logo and texts. The layout, proportions and colours are measured on the frames. The face, the ship, the people, the crisis, the box and every line are the tribute's. *Caparrut* is Catalan for stubborn, from *cap*, head.
+The dossier asks for a homage with its own name, face, logo and texts. The layout, proportions and colours are measured on the frames. The face, the ship, the people, the crisis, the box and every line are the tribute's. It is called *Mule* because it is as stubborn as one.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -12,7 +12,7 @@ The dossier asks for a homage with its own name, face, logo and texts. The layou
 - Build S1, the face in the monitor, first and best: a head that speaks, blinks, looks away and loses its patience.
 - Give the pictures of the different periods: flat tones, plain, grey edge, blue field, blue ring.
 - A small crisis with an end, solved by talking and by a box with two buttons, in a first visit and without a way to lose.
-- Be different from ARNA (`kaizen-terminal/`): there a kind machine hides a fear behind a door; here a proud one is wrong, and the joke is in its face and its pauses.
+- Be different from MOTH (`kaizen-terminal/`): there a kind machine hides a fear behind a door; here a proud one is wrong, and the joke is in its face and its pauses.
 
 **Non-goals:**
 - The cockpit of the smaller ship and the status screens: nothing can be read in the only still.

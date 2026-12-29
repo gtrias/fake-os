@@ -1,11 +1,11 @@
 "use strict";
-/* CORDILL — homage to the messenger of Emily Is Away (2015). The page has five windows
+/* TWINE — homage to the messenger of Emily Is Away (2015). The page has five windows
    and one conversation. Times marked T1 were measured on the trailer of the Steam page;
-   the rest is ours. window.CORDILL is for the tests and the captures. */
+   the rest is ours. window.TWINE is for the tests and the captures. */
 (() => {
   const { evenings, ends, end, others, nick: HER, nicks, names, friend } = window.STORY;
   const $ = (id) => document.getElementById(id);
-  const stage = $("stage"), KEY = "cordill";
+  const stage = $("stage"), KEY = "twine";
   const PAUSE = 1000;                                                            // T1: from sending to the sign
   const writing = (text) => Math.min(2000, 1000 + Math.max(0, text.length - 20) * 20); // T1: 1.0 s short, 1.6–2.0 s long
   const NOTE = 3000;                                                             // T1
@@ -324,6 +324,6 @@
   };
   start();
 
-  window.CORDILL = { get S() { return S; }, get phase() { return phase; }, get front() { return front; }, evening, line, chat, choose, write, send, hang, card, pictures, palette, finish, put, choices, show, close, others, everybody, hint,
+  window.TWINE = { get S() { return S; }, get phase() { return phase; }, get front() { return front; }, evening, line, chat, choose, write, send, hang, card, pictures, palette, finish, put, choices, show, close, others, everybody, hint,
     set scale(v) { scale = v; }, halt };
 })();

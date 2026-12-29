@@ -69,7 +69,7 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
     /* The page before is still there for a moment, and complete: it is marked, and the new one has no mark. A question between the two may get no answer, so it is asked again. */
     const open = async (path) => {
       await run("window.before = true"); await send("Page.navigate", { url: origin + path }); let seen; const end = Date.now() + WAIT * 1000;
-      while (Date.now() < end) { seen = await Promise.race([chrome.run("window.before ? 'the page before' : window.ESTIMA ? document.readyState : 'no ESTIMA'"), sleep(1000).then(() => "no answer")]).catch((e) => e.message.split("\n")[0]); if (seen === "complete") return; await sleep(20); }
+      while (Date.now() < end) { seen = await Promise.race([chrome.run("window.before ? 'the page before' : window.RECKONING ? document.readyState : 'no RECKONING'"), sleep(1000).then(() => "no answer")]).catch((e) => e.message.split("\n")[0]); if (seen === "complete") return; await sleep(20); }
       throw new Error(`${path} did not load in ${WAIT} s, last seen: ${seen}`);
     };
     const VK = { Enter: 13, Tab: 9, Escape: 27, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, F1: 112, F2: 113, F3: 114, F4: 115, F5: 116, F6: 117, " ": 32 };
@@ -81,12 +81,12 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
       await send("Emulation.setFocusEmulationEnabled", { enabled: true });
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : 900, deviceScaleFactor: 1, mobile: width < 640 }); await send("Emulation.setTouchEmulationEnabled", { enabled: width < 640 });
-      await send("Storage.clearDataForOrigin", { origin, storageTypes: "local_storage" }); await open("/starship-troopers-nav/"); await run("ESTIMA.hold()");
+      await send("Storage.clearDataForOrigin", { origin, storageTypes: "local_storage" }); await open("/starship-troopers-nav/"); await run("RECKONING.hold()");
     };
     const on = () => run("document.activeElement.id"), inside = () => run("document.getElementById('stage').contains(document.activeElement) && !document.activeElement.closest('.site-bar')");
-    const go = (s, dt = .1) => run(`ESTIMA.advance(${s}, ${dt})`), phase = (s) => run(`ESTIMA.S.${s}.phase`), S = (x) => run(`ESTIMA.S.${x}`);
+    const go = (s, dt = .1) => run(`RECKONING.advance(${s}, ${dt})`), phase = (s) => run(`RECKONING.S.${s}.phase`), S = (x) => run(`RECKONING.S.${x}`);
     /* the level cell nearest to the mark, in keys */
-    const wayDown = () => run(`(() => { const l = ESTIMA.S.land; let best = null; for (let j = 0; j < 8; j++) for (let i = 0; i < 12; i++) if (l.ground.flat(i, j) >= 80) { const d = Math.abs(i - l.i) + Math.abs(j - l.j); if (!best || d < best.d) best = { d, x: i - l.i, y: j - l.j }; } return best; })()`);
+    const wayDown = () => run(`(() => { const l = RECKONING.S.land; let best = null; for (let j = 0; j < 8; j++) for (let i = 0; i < 12; i++) if (l.ground.flat(i, j) >= 80) { const d = Math.abs(i - l.i) + Math.abs(j - l.j); if (!best || d < best.d) best = { d, x: i - l.i, y: j - l.j }; } return best; })()`);
 
     await test("a fresh visit, keys only: the first Enter and the first Tab act inside the tribute (document.activeElement)", async () => {
       await fresh(1280);
@@ -95,11 +95,11 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
       await fresh(1280); await key("Tab");
       assert.ok(await inside(), "the first Tab stays inside"); assert.equal(await run("document.activeElement.dataset.do"), "sweep");
       await key("Enter"); assert.equal(await phase("plot"), "sweep"); assert.ok(await inside());
-      await run("ESTIMA.go('plot')"); assert.equal(await on(), "k-plot"); await key("Tab", 8); assert.ok(await run("document.activeElement.matches('.tab')"), "Shift+Tab goes to the tabs of the boat, and from there to the bar");
+      await run("RECKONING.go('plot')"); assert.equal(await on(), "k-plot"); await key("Tab", 8); assert.ok(await run("document.activeElement.matches('.tab')"), "Shift+Tab goes to the tabs of the boat, and from there to the bar");
     });
 
     await test("the clock of the page runs by itself, frame after frame", async () => {
-      assert.ok(await run("(() => { ESTIMA.hold(false); const t = ESTIMA.S.t; for (const ms of [0, 40, 80]) { const f = nextFrame; nextFrame = null; f(ms); } return ESTIMA.S.t > t && !!nextFrame; })()"));
+      assert.ok(await run("(() => { RECKONING.hold(false); const t = RECKONING.S.t; for (const ms of [0, 40, 80]) { const f = nextFrame; nextFrame = null; f(ms); } return RECKONING.S.t > t && !!nextFrame; })()"));
     });
 
     await test("a whole voyage by keyboard, from the choice of a planet to the news", async () => {
@@ -110,11 +110,11 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
       assert.equal(await phase("plot"), "done"); assert.equal(await run("document.getElementById('plot-sign').hidden"), false); assert.equal(await run("document.querySelectorAll('#plot-facts li').length"), 10);
       await key("Enter"); assert.equal(await S("screen"), "weigh"); assert.equal(await phase("weigh"), "find"); await go(3.8);
       assert.equal(await phase("weigh"), "scales"); assert.equal(await on(), "k-close"); await key("Enter"); assert.equal(await on(), "k-take");
-      for (let i = 0; i < 3 && !await run("ESTIMA.S.pick === ESTIMA.S.ask.course"); i++) await key("ArrowRight");
+      for (let i = 0; i < 3 && !await run("RECKONING.S.pick === RECKONING.S.ask.course"); i++) await key("ArrowRight");
       assert.match(await run("document.getElementById('say').textContent"), /gives the port what it asks/);
       await key("Enter"); assert.equal(await phase("weigh"), "wind"); assert.equal(await on(), "k-go"); await key("Enter"); await go(3.8);
       assert.equal(await S("screen"), "rock"); assert.equal(await on(), "k-burn");
-      const off = await run("ESTIMA.S.rock.rock.off"); await key("c"); const left = await S("rock.left"); await go(2); assert.equal(await S("rock.left"), left, "the clock can stop");
+      const off = await run("RECKONING.S.rock.rock.off"); await key("c"); const left = await S("rock.left"); await go(2); assert.equal(await S("rock.left"), left, "the clock can stop");
       for (let i = 0; i < 20; i++) await key(off > 0 ? "ArrowLeft" : "ArrowRight");
       await key("Enter"); assert.equal(await S("voyage.burn.kind"), "clean"); await go(3.6); assert.equal(await on(), "k-on"); await key("Enter");
       assert.equal(await S("screen"), "land"); assert.equal(await on(), "k-land"); const way = await wayDown();
@@ -131,8 +131,8 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
     });
 
     await test("the drive never flashes more than three times a second", async () => {
-      await run("ESTIMA.go('weigh'); ESTIMA.act('skip'); ESTIMA.act('close'); ESTIMA.act('take'); ESTIMA.act('go');");
-      const light = await run(`(() => { const c = document.getElementById("well"), out = []; for (let i = 0; i < 105; i++) { ESTIMA.advance(1 / 30, 1 / 30); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let p = 0; p < d.length; p += 4004) { const [r, g, b] = [d[p], d[p + 1], d[p + 2]].map((v) => (v / 255) ** 2.2); s += .2126 * r + .7152 * g + .0722 * b; n++; } out.push(s / n); } return out; })()`);
+      await run("RECKONING.go('weigh'); RECKONING.act('skip'); RECKONING.act('close'); RECKONING.act('take'); RECKONING.act('go');");
+      const light = await run(`(() => { const c = document.getElementById("well"), out = []; for (let i = 0; i < 105; i++) { RECKONING.advance(1 / 30, 1 / 30); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let p = 0; p < d.length; p += 4004) { const [r, g, b] = [d[p], d[p + 1], d[p + 2]].map((v) => (v / 255) ** 2.2); s += .2126 * r + .7152 * g + .0722 * b; n++; } out.push(s / n); } return out; })()`);
       let turns = [], dir = 0, ref = light[0]; light.forEach((v, i) => { if (Math.abs(v - ref) >= .1) { const d = Math.sign(v - ref); if (d !== dir) { turns.push(i); dir = d; } ref = v; } else if (dir > 0 ? v > ref : v < ref) ref = v; });
       for (const t of turns) assert.ok(turns.filter((u) => u >= t && u < t + 30).length <= 6, "two changes make a flash");
     });
@@ -140,17 +140,17 @@ const test = async (name, f) => { try { await f(); } catch (e) { console.log("FA
     await test("calm motion: no sweep, no blinking, no flashes, and the voyage still goes on", async () => {
       await fresh(1280, true); assert.equal(await phase("plot"), "hold"); await key("Enter"); await go(.1); assert.equal(await phase("plot"), "done");
       await key("Enter"); assert.equal(await phase("weigh"), "scales"); await key("Enter"); await key("Enter"); await key("Enter"); assert.equal(await S("screen"), "rock");
-      const seen = await run("(() => { const a = new Set(); for (let i = 0; i < 40; i++) { ESTIMA.advance(.05, .05); a.add(document.getElementById('alarm').className); } return a.size; })()"); assert.equal(seen, 1);
+      const seen = await run("(() => { const a = new Set(); for (let i = 0; i < 40; i++) { RECKONING.advance(.05, .05); a.add(document.getElementById('alarm').className); } return a.size; })()"); assert.equal(seen, 1);
     });
 
     await test("by touch at 360 px: a planet, a course, a turn on the scope and the ground, with nothing out of the window", async () => {
       await fresh(360); await go(3.3); await tap('[data-do="next"]'); assert.equal(await S("id"), "saturn"); await tap("#k-plot"); await go(3.4); await tap("#k-plot"); await tap("#k-skip"); await tap("#k-close");
       await tap('[data-pick="B"]'); assert.equal(await S("pick.key"), "B"); await tap("#k-take"); await tap("#k-go"); await go(3.8); assert.equal(await S("screen"), "rock");
       await tap('[data-do="left1"]'); assert.equal(await S("rock.turn"), -1); await tap("#k-burn"); await go(3.6); await tap("#k-on");
-      const before = await run("ESTIMA.S.land.i + ',' + ESTIMA.S.land.j"); const [x, y] = await run("(() => { const e = document.getElementById('relief'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width * .2, r.y + r.height * .8]; })()");
-      await touch(x, y); assert.notEqual(await run("ESTIMA.S.land.i + ',' + ESTIMA.S.land.j"), before);
+      const before = await run("RECKONING.S.land.i + ',' + RECKONING.S.land.j"); const [x, y] = await run("(() => { const e = document.getElementById('relief'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width * .2, r.y + r.height * .8]; })()");
+      await touch(x, y); assert.notEqual(await run("RECKONING.S.land.i + ',' + RECKONING.S.land.j"), before);
       await tap("#k-land"); await go(6.5); await tap("#k-news"); assert.equal(await S("screen"), "news");
-      for (const s of ["plot", "weigh", "rock", "land", "news", "school"]) { await run(`ESTIMA.go('${s}')`); assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), `${s}: sideways scroll`); const small = await run("[...document.querySelectorAll('.scr:not([hidden]) button')].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 40).map((b) => b.textContent)"); assert.deepEqual(small, [], `${s}: keys big enough for a finger`); }
+      for (const s of ["plot", "weigh", "rock", "land", "news", "school"]) { await run(`RECKONING.go('${s}')`); assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), `${s}: sideways scroll`); const small = await run("[...document.querySelectorAll('.scr:not([hidden]) button')].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 40).map((b) => b.textContent)"); assert.deepEqual(small, [], `${s}: keys big enough for a finger`); }
     });
     assert.deepEqual(problems, [], "the console and the network are quiet");
   });

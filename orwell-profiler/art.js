@@ -1,5 +1,5 @@
 "use strict";
-/* MIRALL — drawings. Everything here is our own: the desk of triangles, the portraits, the pictures and the icons.
+/* MIRROR — drawings. Everything here is our own: the desk of triangles, the portraits, the pictures and the icons.
    A drawing is painted with a few soft shapes on a small canvas; points are thrown on it, more of them on its edges;
    the triangles between the points take the colour below them. Outlines give points too, so that they stay straight. Sharp details (eyes, glasses) go on top.
    Only the way of drawing follows the frames; no picture of the game is traced. */

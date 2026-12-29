@@ -1,5 +1,5 @@
 "use strict";
-/* FURGA: the rules, played from the first machine to the last one, and what must
+/* BURROW: the rules, played from the first machine to the last one, and what must
    not be in the files. The page itself is used, by keyboard and by pointer, in
    capture.js (runs), which needs Chrome.
    Run: node hacknet-os/test.js */

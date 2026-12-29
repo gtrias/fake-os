@@ -1,6 +1,6 @@
 "use strict";
-/* ESCOLTA. The search, the windows, the player, the checker, the report and the
-   game in the bin. window.ESCOLTA is for tests and captures, not game interface. */
+/* LISTEN. The search, the windows, the player, the checker, the report and the
+   game in the bin. window.LISTEN is for tests and captures, not game interface. */
 (() => {
   const { WHO, CLIPS, REPORT, TEXTS, ENDINGS } = window.TAPES, { draw, wall, dial, THINGS } = window.SCENES;
   const $ = (id) => document.getElementById(id);
@@ -8,7 +8,7 @@
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(max-width: 720px), (max-height: 520px)");
   const fresh = () => ({ seen: [], last: -1, tags: {}, session: [], past: [], answers: {}, ending: "", subs: true, glare: true, query: "BELL" });
-  const KEY = "escolta";
+  const KEY = "listen";
   let S = fresh(), result = null, clip = null, play = null, querying = 0, sound = false, audio = null;
 
   /* The visit is kept on this computer. A browser that forbids it only forgets. */
@@ -96,7 +96,7 @@
 
   /* ---- a clip ---- */
   function openClip(n) {
-    clip = CLIPS[n]; $("t-clip").textContent = `Escolta - [${clip.name}]`; $("t-clip").insertBefore(icon("i-reel"), $("t-clip").firstChild); draw($("still-pic"), clip);
+    clip = CLIPS[n]; $("t-clip").textContent = `Listen - [${clip.name}]`; $("t-clip").insertBefore(icon("i-reel"), $("t-clip").firstChild); draw($("still-pic"), clip);
     $("long").textContent = `0 min ${String(clip.seconds).padStart(2, "0")} sec`; $("tags").value = S.tags[n] || ""; keepLabel(); open("clip");
   }
   const keepLabel = () => { $("keep").textContent = S.session.includes(clip.n) ? "Take it out" : "Add to Session"; };
@@ -240,5 +240,5 @@
 
   load(); wall($("wall")); apply();
   if (!S.seen.length) note("first");
-  window.ESCOLTA = { get S() { return S; }, get play() { return play; }, get result() { return result; }, get game() { return G; }, CLIPS, BLOCKS, THINGS, LIMIT, search, ask, open, close, note, openClip, start, step, seek, stop, judge, again, flips, moves, put, newGame, blockColour, glare, strips, checker };
+  window.LISTEN = { get S() { return S; }, get play() { return play; }, get result() { return result; }, get game() { return G; }, CLIPS, BLOCKS, THINGS, LIMIT, search, ask, open, close, note, openClip, start, step, seek, stop, judge, again, flips, moves, put, newGame, blockColour, glare, strips, checker };
 })();

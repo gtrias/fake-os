@@ -4,7 +4,7 @@
 (function (root) {
   const L = root.GLASS, { clamp, noise } = root.GROUND;
   const PARTS = { cam: [40, 20, 590, 764], column: [652, 26, 256, 754], right: [940, 26, 596, 754] };
-  const T = (c, s, x, y, size, fill = "#dff", o = {}) => { c.font = `${o.w || 700} ${size}px ${o.mono ? "ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" : "Llindar, 'Arial Narrow', sans-serif"}`; c.textAlign = o.align || "left"; c.fillStyle = fill; c.fillText(s, x, y); };
+  const T = (c, s, x, y, size, fill = "#dff", o = {}) => { c.font = `${o.w || 700} ${size}px ${o.mono ? "ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" : "Threshold, 'Arial Narrow', sans-serif"}`; c.textAlign = o.align || "left"; c.fillStyle = fill; c.fillText(s, x, y); };
   const box = (c, x, y, w, h, stroke, fill, lw = 2) => { if (fill) { c.fillStyle = fill; c.fillRect(x, y, w, h); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.strokeRect(x, y, w, h); } };
   const poly = (c, p, stroke, fill, lw = 2) => { c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } };
   const pill = (c, x, y, w, h, fill) => { c.fillStyle = fill; c.beginPath(); c.roundRect(x, y, w, h, h * .35); c.fill(); };

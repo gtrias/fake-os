@@ -1,4 +1,4 @@
-/* CARLINGA. The screen itself is drawn by art.js and app.js, with its colours there.
+/* KEELSON. The screen itself is drawn by art.js and app.js, with its colours there.
    This file places the picture, the buttons over it and our own chrome. */
 :root { --ink: #a9a9c9; --dim: #7f7fa3; --lit: #e3df00; --metal: #23233f; --edge: #535377; --ground: #0b0b13; }
 

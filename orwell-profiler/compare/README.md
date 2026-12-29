@@ -1,4 +1,4 @@
-# MIRALL — comparisons against the reference frames
+# MIRROR — comparisons against the reference frames
 
 References in `../../refs/orwell-profiler/`: six stills of the Steam page
 (`steam-`), four of the site of the studio (`web-`) and frames of the trailer of

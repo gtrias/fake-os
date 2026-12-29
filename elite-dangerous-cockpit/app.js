@@ -1,7 +1,7 @@
 "use strict";
 /* The pilot's hands: keys, mouse and touch, the two side panels, the chart, the menu of the
    berth, sound and the loop. The rules are in flight.js and the drawing in view.js.
-   window.TIMONERA is for tests and captures. */
+   window.WHEELHOUSE is for tests and captures. */
 (function () {
   const F = window.FLIGHT, W = window.VIEW, V = W.V, $ = (id) => document.getElementById(id), { clamp, title } = F;
   const stage = $("stage"), calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; V.calm = calm;
@@ -106,7 +106,7 @@
       return h("div", { class: "home" }, h("div", { class: "pilot" }, h("div", { class: "who" }, face(), h("div", {}, h("small", { text: "PILOT" }), h("span", { text: "AINA ROS" }))),
         g("crate", "CRATES", () => S.whole === o.crates ? "ALL WHOLE" : `${o.crates - S.whole} CRACKED`, () => 100 * S.whole / o.crates, "#f0a008"), g("skin", "SKIN", () => S.skin > 95 ? "WHOLE" : S.skin > 1 ? "MENDING" : "GONE", () => S.skin, "#f0dcff"), g("tank", "TANK", () => S.fuel > .9 ? "FULL" : S.fuel > .4 ? "PLENTY" : "ENOUGH", () => S.fuel * 100, "#50a8f8"), g("hull", "HULL", () => S.hull > 99 ? "SOUND" : "DENTED", () => S.hull, "#f01818"),
         h("div", { class: "facts" }, h("p", {}, h("span", { text: "ORDERS DELIVERED" }), h("span", { live: () => `${S.done.length} OF ${F.ORDERS.length}` })), h("p", {}, h("span", { text: "BUMPS" }), h("span", { live: () => String(S.bumps) })), h("p", {}, h("span", { text: "OUT SINCE" }), h("span", { live: () => F.minutes(S.t) })))),
-      h("div", { class: "craft" }, h("div", { class: "who" }, (() => { const s = icon("crest"); return s; })(), h("div", {}, h("small", { text: "TWO-ENGINE FREIGHTER" }), h("span", { text: "PUPUT" }), h("small", { text: "HOME PORT: TRES PINS" }))),
+      h("div", { class: "craft" }, h("div", { class: "who" }, (() => { const s = icon("crest"); return s; })(), h("div", {}, h("small", { text: "TWO-ENGINE FREIGHTER" }), h("span", { text: "HOOPOE" }), h("small", { text: "HOME PORT: THREE PINES" }))),
         h("div", { class: "grid" }, b("legs", "LEGS", () => act("legs")), b("chart", "CHART", () => chart(true)), b("berth", "ASK FOR A BERTH", () => act("ask")), b("turn", "TURN TO TARGET", () => act("align")), b("next", "NEXT TARGET", () => act("next")), b("sound", "SOUND", () => act("sound")), b("again", "START AGAIN", again)),
         h("div", { class: "play" }, h("button", { type: "button", "aria-label": "Stop", click: () => act("stop") }, icon("back")), h("button", { type: "button", "aria-label": "Next step", click: go }, icon("play"), " ", h("span", { live: () => step().button.toUpperCase() })), h("button", { type: "button", "aria-label": "Full ahead", click: () => act("full") }, icon("ahead")))));
     },
@@ -138,7 +138,7 @@
   }
 
   /* ---------- S7: the chart ---------- */
-  const map = { yaw: .5, tilt: .5, zoom: 1, pick: "salobre", mid: [0, 0, 0], tab: "data", marks: new Set(), w: 0, h: 0, spots: [], drag: null };
+  const map = { yaw: .5, tilt: .5, zoom: 1, pick: "saltern", mid: [0, 0, 0], tab: "data", marks: new Set(), w: 0, h: 0, spots: [], drag: null };
   function chart(open, quick) {
     if (open === ui.chart) return; if (open && S.mode === "jump") return tell("Eyes ahead during a jump."); if (open && ui.side) side(which(), true);
     ui.chart = open; $("chart").hidden = !open; press(); if (!open) refresh();
@@ -174,7 +174,7 @@
     for (const { s, p } of all.sort((a, b) => b.p[2] - a.p[2])) {
       if (p[2] < 2) continue; const r2 = clamp(.17 * p[3], 4, 15), color = { yellow: "#f0f020", orange: "#f09030", blue: "#58a8f8", red: "#f02828", white: "#e0e8f8" }[s.sun], far = F.lightYears(S.system, s.id) > F.JUMP.reach; map.spots.push([s.id, p[0], p[1], r2]);
       if (s.id === map.pick) { g.strokeStyle = "#18e0e0"; g.lineWidth = 2.6; g.beginPath(); g.ellipse(p[0], p[1], 34, 19, 0, 0, 7); g.stroke(); g.fillStyle = "#f89018"; g.beginPath(); for (const [x, y] of [[0, -20], [-13, -46], [0, -54], [13, -46]]) g.lineTo(p[0] + x, p[1] + y); g.fill(); }
-      g.globalAlpha = far ? .55 : 1; g.fillStyle = color; g.beginPath(); g.arc(p[0], p[1], r2, 0, 7); g.fill(); if (map.marks.has(s.id)) { g.strokeStyle = "#f8f8f8"; g.lineWidth = 1.5; g.strokeRect(p[0] - r2 - 5, p[1] - r2 - 5, r2 * 2 + 10, r2 * 2 + 10); } g.font = `${size}px "Timonera", sans-serif`; g.fillStyle = s.id === S.system || s.id === S.course ? "#f89018" : "#b8b8b8"; g.fillText(s.id === S.system ? s.name + " - YOU" : s.name, p[0] + r2 + 9, p[1] + size * .4); g.globalAlpha = 1;
+      g.globalAlpha = far ? .55 : 1; g.fillStyle = color; g.beginPath(); g.arc(p[0], p[1], r2, 0, 7); g.fill(); if (map.marks.has(s.id)) { g.strokeStyle = "#f8f8f8"; g.lineWidth = 1.5; g.strokeRect(p[0] - r2 - 5, p[1] - r2 - 5, r2 * 2 + 10, r2 * 2 + 10); } g.font = `${size}px "Wheelhouse", sans-serif`; g.fillStyle = s.id === S.system || s.id === S.course ? "#f89018" : "#b8b8b8"; g.fillText(s.id === S.system ? s.name + " - YOU" : s.name, p[0] + r2 + 9, p[1] + size * .4); g.globalAlpha = 1;
     }
     const p = onMap(F.system(map.pick).at), cw = Math.max(V.narrow ? 200 : 230, map.w * .244), right = p[0] + 58 + cw < map.w; $("card").style.setProperty("--cx", clamp(right ? p[0] + 58 : p[0] - 58 - cw, 4, Math.max(4, map.w - cw - 4)) + "px"); $("card").style.setProperty("--cy", clamp(p[1] - map.h * .3, map.h * .1, Math.max(map.h * .1, map.h - (V.narrow ? 236 : 320))) + "px");
   }
@@ -268,11 +268,11 @@
     if (now - beat > 100 || now < beat) { beat = now; refresh(); } sound.follow(); if (!ui.chart) W.draw(S, ui);
   }
   W.start({ world: $("world"), hud: $("hud") }); wire(); resize(); refresh();
-  if (document.fonts) Promise.all(["Timonera", "Timonera Figures"].map((f) => document.fonts.load(`20px "${f}"`))).catch(() => {});
+  if (document.fonts) Promise.all(["Wheelhouse", "Wheelhouse Figures"].map((f) => document.fonts.load(`20px "${f}"`))).catch(() => {});
   const loop = (t) => { window.requestAnimationFrame(loop); step(t); }; window.requestAnimationFrame(loop);
   stage.focus({ preventScroll: true }); /* the keys work from the first moment, without a click */
 
-  window.TIMONERA = {
+  window.WHEELHOUSE = {
     get S() { return S; }, F, W, ui, map, act, go, side, chart, choose, openAt, step, hold, refresh, drawMap, build, hand: () => { ui.still = true; V.turn = ui.side; lay(); tiles(ui.t - OPEN.head * .85); W.draw(S, ui); },
     /* For captures: time stops, and the state is what the script says. */
     freeze(on = true) { frozen = on; if (on) { quality = 1; V.shine = true; resize(); } }, set(change) { Object.assign(S, change); W.draw(S, ui); refresh(); }, later(s, h2) { for (let t = 0; t < s; t += 1 / 60) F.step(S, 1 / 60, h2); },

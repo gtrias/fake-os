@@ -3,7 +3,7 @@
    WebSocket). Repo pattern (her/capture.js): viewport 1280x960,
    deviceScaleFactor 1.25 → PNG 1600x1200, prefers-reduced-motion to
    freeze the provisional drift; the states are skipped with the hooks
-   window.VIDRE.* (fake-os chrome, not system UI).
+   window.PANE.* (fake-os chrome, not system UI).
    Usage: node capture.js <out.png> <state> [port]
    states: v1, v2, v2-drag, v3, collection */
 
@@ -22,7 +22,7 @@ const chrome = spawn("google-chrome-stable", [
   "--hide-scrollbars",
   "--disable-gpu",
   "--no-first-run",
-  "--user-data-dir=/tmp/capture-vidre-" + PORT,
+  "--user-data-dir=/tmp/capture-pane-" + PORT,
   "about:blank",
 ], { stdio: "ignore" });
 
@@ -71,12 +71,12 @@ async function main() {
   };
 
   if (state === "v2" || state === "v2-drag" || state === "v3") {
-    await evalJs(`window.VIDRE.setView('${state === "v3" ? "v3" : "v2"}'); window.VIDRE.halt();`);
+    await evalJs(`window.PANE.setView('${state === "v3" ? "v3" : "v2"}'); window.PANE.halt();`);
     if (state === "v2-drag") {
       /* gestures simulated with the hooks: grab, move, turn and zoom (I) */
-      await evalJs(`window.VIDRE.gest.down(0.30, 0.38); window.VIDRE.gest.move(0.42, 0.46); window.VIDRE.gest.move(0.50, 0.50); window.VIDRE.gest.up(0.50, 0.50);`);
-      await evalJs(`window.VIDRE.gest.wheel(0.50, 0.50, -240);`);
-      await evalJs("window.VIDRE.step(0);");
+      await evalJs(`window.PANE.gest.down(0.30, 0.38); window.PANE.gest.move(0.42, 0.46); window.PANE.gest.move(0.50, 0.50); window.PANE.gest.up(0.50, 0.50);`);
+      await evalJs(`window.PANE.gest.wheel(0.50, 0.50, -240);`);
+      await evalJs("window.PANE.step(0);");
     }
     await sleep(250);
   }

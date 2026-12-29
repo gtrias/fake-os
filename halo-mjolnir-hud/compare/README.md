@@ -1,4 +1,4 @@
-# REBROT — comparisons against the reference frames
+# SPROUT — comparisons against the reference frames
 
 References: frames in `../../refs/halo-mjolnir-hud/`. Nothing comes from YouTube.
 Sources and rules in [docs/halo-mjolnir-hud.md](../../docs/halo-mjolnir-hud.md).

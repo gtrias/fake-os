@@ -1,7 +1,7 @@
 "use strict";
-/* PENYAL — the page: puts the drawings of art.js on the stage, shows the state of the
+/* CRAG — the page: puts the drawings of art.js on the stage, shows the state of the
    machine (talk.js) on them, and listens to the visitor.
-   window.PENYAL is for tests and captures, not part of the interface. */
+   window.CRAG is for tests and captures, not part of the interface. */
 
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["room", "station", "map", "eye", "voice", "lamps"];
@@ -15,7 +15,7 @@ const seen = new Set();
 
 /* ---------- pictures ---------- */
 $("view-room").innerHTML = drawRoom();
-$("view-station").innerHTML = drawStation("sta", "PENYAL") + drawStation("stb", "ESCULL");
+$("view-station").innerHTML = drawStation("sta", "CRAG") + drawStation("stb", "SHOAL");
 $("view-map").innerHTML = drawMap();
 $("view-eye").innerHTML = drawEye();
 $("view-voice").innerHTML = drawVoice();
@@ -108,7 +108,7 @@ function paintStations() {
 }
 
 /* ---------- map ---------- */
-const CLOCKS = [["RIF", -9], ["COL", -6], ["ILL", -3], ["UTC", 0], ["MAR", 3], ["PAS", 6], ["ESC", 9]];
+const CLOCKS = [["BAY", -9], ["GAP", -6], ["ISL", -3], ["UTC", 0], ["SEA", 3], ["STR", 6], ["SHL", 9]];
 let lit = "";
 function paintMap() {
   const S = mind.S, now = S.tubes.join();
@@ -219,7 +219,7 @@ function paintDock() {
   if (turn !== S.turn) { /* a new message: sign, dock, sound */
     turn = S.turn;
     const text = S.sign.join(" ").trim();
-    put("who", S.log.length ? (S.log.findLast(([w]) => w !== "YOU")?.[0] ?? "PENYAL") : "PENYAL");
+    put("who", S.log.length ? (S.log.findLast(([w]) => w !== "YOU")?.[0] ?? "CRAG") : "CRAG");
     put("said", text);
     shift = calm.matches || frozen ? 0 : COLS * 6;
     if (view === "voice") {
@@ -320,7 +320,7 @@ function loop(now) {
 frame(); paintClocks(); paintEye(); paint(); ready();
 setInterval(() => loop(performance.now()), 40);
 
-window.PENYAL = {
+window.CRAG = {
   get mind() { return mind; }, open, look, flip, aim, restart, paint, eye,
   /* Stops the clock and shows one state. */
   hold(name, change = () => {}) { frozen = true; change(mind.S, mind); phase = mind.S.phase; mind.S.turn++; shift = 0; open(name); paint(); paintSign(); paintEye(); },

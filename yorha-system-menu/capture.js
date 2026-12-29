@@ -33,7 +33,7 @@ const STATES = {   /* script, width, reduced motion */
     };
     for (const name of wanted[0] === "play" ? [] : wanted.length ? wanted : Object.keys(STATES)) {
       const [script, width = 1280, calm = false, wait = 60] = STATES[name], phone = width < 640; await fresh(width, calm);
-      await page(`{ const X = SARGIT, S = X.S; X.hold(true); ${script} }`); await sleep(wait);
+      await page(`{ const X = TWILL, S = X.S; X.hold(true); ${script} }`); await sleep(wait);
       const over = await page("document.documentElement.scrollWidth - innerWidth"); if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
       const whole = await page(phone && /field|items|chips|archive|tools|system|duties/.test(name) ? "document.documentElement.scrollHeight" : "innerHeight");
       if (phone && whole > 740) { await send("Emulation.setDeviceMetricsOverride", { width, height: whole, deviceScaleFactor: 2, mobile: true }); await sleep(150); }
@@ -52,34 +52,34 @@ const STATES = {   /* script, width, reduced motion */
       /* the first keys of a fresh visit stay inside the tribute */
       const inside = () => page(`document.getElementById("stage").contains(document.activeElement) && !document.activeElement.closest(".site-bar")`);
       want(await inside(), "focus starts inside"); if (!phone) { await key("Tab"); want(await inside() && await page("document.activeElement.id") === "skip", "the first Tab goes to Skip"); await key("Enter"); } else await tap("#skip");
-      await is("SARGIT.mode === 'menu'", "the menu opens"); await sleep(phone ? 100 : 1500); want(await page("document.activeElement.id") === "tab-field", "focus on the first tab");
-      const act = async (sel, k) => { if (phone) await tap(sel); else { for (let i = 0; i < 20 && await page("SARGIT.at.level") === "rows"; i++) await key("ArrowUp"); for (let i = 0; i < 40 && !await page(`document.activeElement.matches(${JSON.stringify(sel)})`); i++) await key(k || "ArrowDown"); want(await page(`document.activeElement.matches(${JSON.stringify(sel)})`), `keys reach ${sel}`); await key("Enter"); } };
-      const next = async () => { if (phone) { await tap("#tab-field"); await tap('[data-row="next"]'); } else { if (await page("SARGIT.at.level") === "rows") await key("Escape"); while (await page("SARGIT.at.tab") !== "field") await key("ArrowLeft"); await key("ArrowDown"); await key("Enter"); } await sleep(150); };
-      await next(); want(await page("SARGIT.at.tab") === "archive", "the errand leads to the archive"); if (phone) await tap('[data-row="last"]'); else await key("Enter"); want(await page("SARGIT.S.read.includes('last')"), "the page is read");
+      await is("TWILL.mode === 'menu'", "the menu opens"); await sleep(phone ? 100 : 1500); want(await page("document.activeElement.id") === "tab-field", "focus on the first tab");
+      const act = async (sel, k) => { if (phone) await tap(sel); else { for (let i = 0; i < 20 && await page("TWILL.at.level") === "rows"; i++) await key("ArrowUp"); for (let i = 0; i < 40 && !await page(`document.activeElement.matches(${JSON.stringify(sel)})`); i++) await key(k || "ArrowDown"); want(await page(`document.activeElement.matches(${JSON.stringify(sel)})`), `keys reach ${sel}`); await key("Enter"); } };
+      const next = async () => { if (phone) { await tap("#tab-field"); await tap('[data-row="next"]'); } else { if (await page("TWILL.at.level") === "rows") await key("Escape"); while (await page("TWILL.at.tab") !== "field") await key("ArrowLeft"); await key("ArrowDown"); await key("Enter"); } await sleep(150); };
+      await next(); want(await page("TWILL.at.tab") === "archive", "the errand leads to the archive"); if (phone) await tap('[data-row="last"]'); else await key("Enter"); want(await page("TWILL.S.read.includes('last')"), "the page is read");
       /* the pilot of the knots: looks a little ahead, and moves with real keys or a real finger */
-      const plan = `(() => { const G = SARGIT.knot; if (!G || G.phase === "won" || G.phase === "lost") return null; const d = G.phase === "dark" && G.nodes.find((n) => !n.lit); if (d) return [d.x - G.ship.x, d.z - G.ship.z].map((v) => Math.abs(v) > .3 ? Math.sign(v) : 0);
+      const plan = `(() => { const G = TWILL.knot; if (!G || G.phase === "won" || G.phase === "lost") return null; const d = G.phase === "dark" && G.nodes.find((n) => !n.lit); if (d) return [d.x - G.ship.x, d.z - G.ship.z].map((v) => Math.abs(v) > .3 ? Math.sign(v) : 0);
         let best = [0, 0], top = -1e9; for (const x of [-1, 0, 1]) for (const z of [-1, 0, 1]) { const n = Math.hypot(x, z) || 1; let s = 0; for (let t = .1; t < .9; t += .1) { const px = Math.max(-7.7, Math.min(7.7, G.ship.x + x / n * 6.6 * t)), pz = Math.max(.3, Math.min(12, G.ship.z + z / n * 6.6 * t)); for (const b of G.dots) { const q = Math.hypot(b.x + b.vx * t - px, b.z + b.vz * t - pz); if (q < .65) s -= 30 / t; else if (q < 1.1) s -= 3; } for (const b of G.beams) { const a = px - G.core.x, c = pz - G.core.z; if (a * Math.cos(b.a) + c * Math.sin(b.a) > 0 && Math.abs(c * Math.cos(b.a) - a * Math.sin(b.a)) < .6) s -= 25; } const c = Math.hypot(px - G.core.x, pz - G.core.z); s -= Math.abs(c - 5) * .3 + (c < 2 ? 40 : 0); } if (s > top) { top = s; best = [x, z]; } } return best; })()`;
       for (const [i, part] of ["sight", "voice", "memory"].entries()) {
         await next(); await is("!document.getElementById('dialog').hidden", `the window of knot ${i + 1}`);
         if (phone) await tap("#answers button:nth-child(2)"); else { if (await page("document.activeElement.textContent") !== "Begin") await key("ArrowLeft"); await key("Enter"); }
-        await is("SARGIT.mode === 'knot'", `knot ${i + 1} opens`); const down = new Set(); let finger = null;
+        await is("TWILL.mode === 'knot'", `knot ${i + 1} opens`); const down = new Set(); let finger = null;
         if (phone) { const r = await page(`(() => { const r = document.getElementById("view").getBoundingClientRect(); return [r.x + r.width / 2, Math.min(innerHeight - 60, r.y + r.height * .7)]; })()`); finger = r; await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: r[0], y: r[1] }] }); } else await send1("keyDown", " ");
         for (let n = 0; n < 1500; n++) { const p = await page(plan); if (!p) break;
           if (phone) { finger = [Math.max(4, Math.min(356, finger[0] + p[0] * 9)), Math.max(60, Math.min(735, finger[1] - p[1] * 9))]; await send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: finger[0], y: finger[1] }] }); if (finger[0] < 12 || finger[0] > 348 || finger[1] < 75 || finger[1] > 725) { await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); finger = [180, 400]; await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 180, y: 400 }] }); } }
           else for (const [k, on] of [["ArrowRight", p[0] > 0], ["ArrowLeft", p[0] < 0], ["ArrowUp", p[1] > 0], ["ArrowDown", p[1] < 0]]) if (on !== down.has(k)) { await send1(on ? "keyDown" : "keyUp", k); if (on) down.add(k); else down.delete(k); }
           await sleep(45); }
         for (const k of down) await send1("keyUp", k); if (phone) await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); else await send1("keyUp", " ");
-        const result = await page("SARGIT.knot && SARGIT.knot.phase + ', hold ' + SARGIT.knot.hold + ', ' + SARGIT.knot.t.toFixed(1) + ' s'"); console.log(`${tag}knot ${i + 1}: ${result}`);
-        await is("SARGIT.mode === 'menu'", "back in the menu"); await sleep(phone ? 200 : 1300); if (!await page(`SARGIT.S.undone.includes("${part}")`)) { want(false, `knot ${i + 1} was lost`); return; }
+        const result = await page("TWILL.knot && TWILL.knot.phase + ', hold ' + TWILL.knot.hold + ', ' + TWILL.knot.t.toFixed(1) + ' s'"); console.log(`${tag}knot ${i + 1}: ${result}`);
+        await is("TWILL.mode === 'menu'", "back in the menu"); await sleep(phone ? 200 : 1300); if (!await page(`TWILL.S.undone.includes("${part}")`)) { want(false, `knot ${i + 1} was lost`); return; }
         /* make room, then plug the part in */
-        if (part === "voice") { if (phone) { await tap("#tab-stores"); await tap('[data-row="reel"]'); await tap("#popup button"); await tap("#tab-chips"); } else { await key("Escape"); while (await page("SARGIT.at.tab") !== "stores") await key("ArrowLeft"); await act('[data-row="reel"]'); await key("Enter"); await key("Escape"); while (await page("SARGIT.at.tab") !== "chips") await key("ArrowRight"); } want(await page("SARGIT.S.shelf") === 64, "the reel opens places"); }
+        if (part === "voice") { if (phone) { await tap("#tab-stores"); await tap('[data-row="reel"]'); await tap("#popup button"); await tap("#tab-chips"); } else { await key("Escape"); while (await page("TWILL.at.tab") !== "stores") await key("ArrowLeft"); await act('[data-row="reel"]'); await key("Enter"); await key("Escape"); while (await page("TWILL.at.tab") !== "chips") await key("ArrowRight"); } want(await page("TWILL.S.shelf") === 64, "the reel opens places"); }
         const drop = { sight: ["calm"], voice: [], memory: ["wick", "rest", "unpick"] }[part]; for (const id of drop) await act(`[data-row="${id}"]`);
-        await act(`[data-row="${part}"]`); want(await page(`SARGIT.G.has("${part}")`), `${part} is plugged in`);
+        await act(`[data-row="${part}"]`); want(await page(`TWILL.G.has("${part}")`), `${part} is plugged in`);
       }
-      await next(); await is("SARGIT.mode === 'out'", "outside"); await sleep(200);
+      await next(); await is("TWILL.mode === 'out'", "outside"); await sleep(200);
       if (phone) await tap('[data-letter="N"]'); else await key("n"); await is("!document.getElementById('speech').hidden", "Tack speaks"); for (let i = 0; i < 4 && await page("document.getElementById('holes').hidden"); i++) if (phone) await tap("#speech"); else await key("Enter");
-      for (let i = 1; i <= 5; i++) { await is(`!document.getElementById("holes").hidden && !!document.querySelector('[data-hole="${i - 1}"]')`, `hole ${i} is offered`); if (phone) await tap(`[data-hole="${i - 1}"]`); else await key(String(i)); await is(`SARGIT.S.gaps.length === ${i}`, `hole ${i} is closed`); }
-      want(await page("SARGIT.S.done"), "the net is closed"); await is("!document.getElementById('speech').hidden", "Tack says so"); want(await page("document.documentElement.scrollWidth <= innerWidth"), "sideways scroll"); console.log(tag + "the whole visit done");
+      for (let i = 1; i <= 5; i++) { await is(`!document.getElementById("holes").hidden && !!document.querySelector('[data-hole="${i - 1}"]')`, `hole ${i} is offered`); if (phone) await tap(`[data-hole="${i - 1}"]`); else await key(String(i)); await is(`TWILL.S.gaps.length === ${i}`, `hole ${i} is closed`); }
+      want(await page("TWILL.S.done"), "the net is closed"); await is("!document.getElementById('speech').hidden", "Tack says so"); want(await page("document.documentElement.scrollWidth <= innerWidth"), "sideways scroll"); console.log(tag + "the whole visit done");
     }
     console.log(problems.length ? "PROBLEMS\n" + problems.join("\n") : "console: no errors, no outside requests"); process.exitCode = problems.length ? 1 : 0;
   });

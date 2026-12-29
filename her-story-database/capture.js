@@ -10,7 +10,7 @@ import { sleep, withChrome } from "../tools/chrome.mjs";
 const play = process.argv[2] === "--play";
 const [out, ...wanted] = process.argv.slice(play ? 3 : 2);
 if (!out) { console.error("usage: capture.js <out-dir> [state …]"); process.exit(2); }
-const B = "const B = ESCOLTA, S = B.S, $ = (id) => document.getElementById(id), find = async (q) => { B.ask(q); await new Promise((r) => setTimeout(r, 950)); }, move = (n, x, y) => { $('w-' + n).style.left = x + 'rem'; $('w-' + n).style.top = y + 'rem'; }; B.close('text');";
+const B = "const B = LISTEN, S = B.S, $ = (id) => document.getElementById(id), find = async (q) => { B.ask(q); await new Promise((r) => setTimeout(r, 950)); }, move = (n, x, y) => { $('w-' + n).style.left = x + 'rem'; $('w-' + n).style.top = y + 'rem'; }; B.close('text');";
 // name: [script, width of the window]
 const STATES = {
   "s1-flat": ["B.glare(false); await find('raft'); B.open('set');"],
@@ -41,7 +41,7 @@ async function journey({ send, run, open, problems }) {
   const key = async (name, text) => { const code = { Enter: 13, Tab: 9, Escape: 27, " ": 32, ArrowRight: 39, ArrowDown: 40 }[name] ?? 0; await send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", key: name, windowsVirtualKeyCode: code, ...(text ? { text } : {}) }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: name, windowsVirtualKeyCode: code }); await sleep(40); };
   const focus = () => run("document.activeElement.id || document.activeElement.getAttribute('aria-label') || document.activeElement.textContent.trim()");
   const tabTo = async (label) => { for (let i = 0; i < 60; i++) { if ((await focus()).startsWith(label)) return; await key("Tab"); } throw new Error(`Tab never reaches "${label}"; focus is on ${await focus()}`); };
-  const idle = () => until("document.getElementById('wait').hidden && ESCOLTA.result !== null", "the search");
+  const idle = () => until("document.getElementById('wait').hidden && LISTEN.result !== null", "the search");
   const shot = async (name) => writeFileSync(join(out, name + ".png"), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   const fresh = async () => { await open("/her-story-database/"); await run("localStorage.clear()"); await open("/her-story-database/"); await sleep(200); };
 
@@ -52,8 +52,8 @@ async function journey({ send, run, open, problems }) {
   await key("Enter", "\r"); want(await run("!document.getElementById('wait').hidden"), "Enter searches"); await idle();
   want(await run("document.getElementById('count').textContent") === "8 entries found. SHOWING THE OLDEST 5. 3 STAY HIDDEN.", "BELL: five of eight");
   await tabTo("Maud Tressick"); await key("Enter", "\r"); want(await focus() === "play", "a clip opens"); await key("Enter", "\r"); await sleep(700);
-  want(await run("ESCOLTA.play && ESCOLTA.play.t > .3 && document.getElementById('sub').textContent.length > 5"), "it plays, with subtitles");
-  await key(" ", " "); const at = await run("ESCOLTA.play.t"); await sleep(300); want(await run("ESCOLTA.play.t") === at, "Space stops it"); await key("ArrowRight"); want(await run("ESCOLTA.play.t") > at + 2, "the arrow moves it"); await key("Escape"); want(await run("!ESCOLTA.play"), "Esc goes back");
+  want(await run("LISTEN.play && LISTEN.play.t > .3 && document.getElementById('sub').textContent.length > 5"), "it plays, with subtitles");
+  await key(" ", " "); const at = await run("LISTEN.play.t"); await sleep(300); want(await run("LISTEN.play.t") === at, "Space stops it"); await key("ArrowRight"); want(await run("LISTEN.play.t") > at + 2, "the arrow moves it"); await key("Escape"); want(await run("!LISTEN.play"), "Esc goes back");
   await key("Escape"); want(await run("document.getElementById('w-clip').hidden"), "Esc closes the clip");
 
   for (const touch of [false, true]) {
@@ -69,9 +69,9 @@ async function journey({ send, run, open, problems }) {
     const look = async (words) => { await press("#query"); await run("document.getElementById('query').select()"); await send("Input.insertText", { text: words }); await press("#search [type=submit]"); await idle(); };
     await press("#w-text .x");
     for (const [words, n] of [["raft", 29], ["wind", 25], ["dead polishing", 34], ["red", 30], ["padlock", 32]]) {
-      await look(words); await press(`#found [data-clip="${n}"]`); await press("#play"); await until("ESCOLTA.play && ESCOLTA.play.t > .2", "the clip plays"); await press("#pause"); await press("#eject"); await press("#w-clip .x");
+      await look(words); await press(`#found [data-clip="${n}"]`); await press("#play"); await until("LISTEN.play && LISTEN.play.t > .2", "the clip plays"); await press("#pause"); await press("#eject"); await press("#w-clip .x");
     }
-    want(await run("ESCOLTA.S.seen.length") === 5, "five searches, five clips that prove it");
+    want(await run("LISTEN.S.seen.length") === 5, "five searches, five clips that prove it");
     await press('[data-open="check"]'); await shot(touch ? "play-check-360" : "play-check"); await press("#w-check .x");
     await press('[data-open="report"]'); for (const [id, v] of [["where", 1], ["why", 3], ["light", 2], ["now", 0]]) await run(`(() => { const s = document.getElementById("ask-${id}"); s.value = "${v}"; s.dispatchEvent(new Event("change")); })()`);
     await press("#report [type=submit]"); want((await run("document.getElementById('verdict').textContent")).startsWith("4 of 5"), "four right answers: not yet");
@@ -82,9 +82,9 @@ async function journey({ send, run, open, problems }) {
       await send("Input.dispatchMouseEvent", { type: "mousePressed", button: "left", clickCount: 1, x: t[0], y: t[1] }); await send("Input.dispatchMouseEvent", { type: "mouseMoved", button: "left", buttons: 1, x: t[0] + 90, y: t[1] + 20 }); await send("Input.dispatchMouseEvent", { type: "mouseReleased", button: "left", x: t[0] + 90, y: t[1] + 20 });
       want(Math.abs(await run("document.getElementById('w-main').getBoundingClientRect().x") - before - 90) < 2, "the window follows its title");
     }
-    await press('[data-open="bin"]'); await press('[data-open="game"]'); await press("#board .can"); await until("ESCOLTA.game.who === 1 && ESCOLTA.game.cells.filter(Boolean).length === 6", "its turn"); want(true, "Turncoats answers"); await press("#w-game .x");
-    await run("1"); await open("/her-story-database/"); await sleep(200); want(await run("ESCOLTA.S.seen.length") === 5 && await run("document.getElementById('w-text').hidden"), "the visit is kept after a reload");
-    await press('[data-open="off"]'); await press("#again"); want(await run("ESCOLTA.S.seen.length") === 0, "start again clears it");
+    await press('[data-open="bin"]'); await press('[data-open="game"]'); await press("#board .can"); await until("LISTEN.game.who === 1 && LISTEN.game.cells.filter(Boolean).length === 6", "its turn"); want(true, "Turncoats answers"); await press("#w-game .x");
+    await run("1"); await open("/her-story-database/"); await sleep(200); want(await run("LISTEN.S.seen.length") === 5 && await run("document.getElementById('w-text').hidden"), "the visit is kept after a reload");
+    await press('[data-open="off"]'); await press("#again"); want(await run("LISTEN.S.seen.length") === 0, "start again clears it");
     want(await run("document.documentElement.scrollWidth <= innerWidth"), "no sideways scroll");
   }
 }

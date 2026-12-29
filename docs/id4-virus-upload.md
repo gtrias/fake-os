@@ -1,4 +1,4 @@
-# MINVA — homage to the laptop countdown of Independence Day (1996)
+# WANE — homage to the laptop countdown of Independence Day (1996)
 
 ## Intent
 
@@ -8,7 +8,7 @@ company where he works. Reference dossier: `memory/research/id4-virus-upload.md`
 Stills: `refs/id4-virus-upload/`.
 
 The names, the maker of the laptop and its system are protected. This one is
-called **MINVA** (waning, in Catalan) and has its own signal, words, icons and
+called **WANE** (to grow smaller, as the moon does) and has its own signal, words, icons and
 window frames. Arrangement, proportions and colours follow the stills.
 
 ## Goals / Non-goals / Anti-goals
@@ -72,7 +72,7 @@ it. Nothing runs once it is at zero.
 
 ```bash
 node id4-virus-upload/test.js
-node id4-virus-upload/capture.js /tmp/minva
+node id4-virus-upload/capture.js /tmp/wane
 ```
 
 ## Motion and sound
@@ -96,7 +96,7 @@ from the film, and off by default.
 | Stacking the signal in rows of one length; stripes that stand up when the length is right | I | the film does not show how it is measured |
 | Lengths 96, 84 and 72, fifteen seconds a pass, and the minute and a half that follows | I | own numbers |
 | What each tool does; the mark that can be opened; the dots that are levelled | I | no still or source explains them |
-| Name MINVA, words, icons, signal, window frames, ticks | — | the tribute’s own; not in the film |
+| Name WANE, words, icons, signal, window frames, ticks | — | the tribute’s own; not in the film |
 | Virus upload, its bar and the skull | — | not built: no permitted still shows them |
 
 ## Provisional

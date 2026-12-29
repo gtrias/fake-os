@@ -1,5 +1,5 @@
 "use strict";
-/* VIDRE — a Minority Report (2002) tribute for fake-os.
+/* PANE — a Minority Report (2002) tribute for fake-os.
    Researcher dossier: minority-report-2002.md (tags A/A-/B/C/I,
    revision 2027-01-26). Tribute with own name, data and texts: no
    film dialogue or on-screen text is transcribed.
@@ -12,32 +12,32 @@
    Provisional (I): the palette and the condensed mono are working values of
    the dossier samples; the drift rhythm, the layouts and the
    gesture thresholds are not documented.
-   Fake-os chrome hooks (not system UI): window.VIDRE.* */
+   Fake-os chrome hooks (not system UI): window.PANE.* */
 
 const $ = (id) => document.getElementById(id);
 
 /* ---- state ---- */
-const VIDRE = { state: { view: "v1", paused: false, t: 0 } };
+const PANE = { state: { view: "v1", paused: false, t: 0 } };
 
 /* ---- tribute data (invention; not copied from the film) ---- */
 const FILES = [
-  { name: "M. ALSINA I COMAS", rows: ["DISTRICT 7 · LLOMBA ST 14", "STATUS: INTERVIEW PENDING", "VISION 12-B · FRAG. 04"] },
-  { name: "J. BERGUÉ I PRATS", rows: ["MARFÀ WALK 3 · 18:47", "STATUS: DETENTION VISA", "VISION 12-B · FRAG. 06"] },
-  { name: "L. CASTELLS I RIU", rows: ["FARC RD 22", "STATUS: FILE OPEN", "VISION 11-A · FRAG. 02"] },
-  { name: "R. FERRÀN I VIDAL", rows: ["MIRADOR AVE 108", "STATUS: PROVISIONAL DETENTION", "VISION 12-B · FRAG. 07"] },
+  { name: "M. ALSINA I COMAS", rows: ["DISTRICT 7 · HOLLOW ST 14", "STATUS: INTERVIEW PENDING", "VISION 12-B · FRAG. 04"] },
+  { name: "J. BERGUÉ I PRATS", rows: ["MARSH WALK 3 · 18:47", "STATUS: DETENTION VISA", "VISION 12-B · FRAG. 06"] },
+  { name: "L. CASTELLS I RIU", rows: ["FERN RD 22", "STATUS: FILE OPEN", "VISION 11-A · FRAG. 02"] },
+  { name: "R. FERRÀN I VIDAL", rows: ["LOOKOUT AVE 108", "STATUS: PROVISIONAL DETENTION", "VISION 12-B · FRAG. 07"] },
 ];
 const SEARCH = {
   header: "SEARCH BY AREA — DISTRICT 7",
   rows: [
-    "0447 · 18:47 · LLOMBA ST 14",
-    "0448 · 18:52 · MARFÀ WALK 3",
-    "0451 · 19:03 · FARC RD 22",
-    "0452 · 19:05 · MIRADOR AVE 108",
-    "0455 · 19:11 · OGASSA ST 7",
-    "0459 · 19:18 · FONT SQ 1",
-    "0463 · 19:26 · NOV RD 44",
-    "0466 · 19:31 · MARFÀ WALK 18",
-    "0470 · 19:40 · LLOMBA ST 29",
+    "0447 · 18:47 · HOLLOW ST 14",
+    "0448 · 18:52 · MARSH WALK 3",
+    "0451 · 19:03 · FERN RD 22",
+    "0452 · 19:05 · LOOKOUT AVE 108",
+    "0455 · 19:11 · OAKLEAF ST 7",
+    "0459 · 19:18 · SPRING SQ 1",
+    "0463 · 19:26 · NEW RD 44",
+    "0466 · 19:31 · MARSH WALK 18",
+    "0470 · 19:40 · HOLLOW ST 29",
     "0474 · 19:47 · PARALLEL AVE 77",
   ],
 };
@@ -85,13 +85,13 @@ function buildStrip(v) {
   STRIP.forEach((tok) => strip.appendChild(el("span", "tok", tok)));
   clockEls[v] = el("span", "clk tok", "");
   strip.appendChild(clockEls[v]);
-  statusEls[v] = el("span", "st", VIDRE.state.paused ? "PAUSED" : "RUNNING");
+  statusEls[v] = el("span", "st", PANE.state.paused ? "PAUSED" : "RUNNING");
   strip.appendChild(statusEls[v]);
   tickClock();
 }
 
 function tickClock() {
-  const s = CLOCK_BASE + Math.floor(VIDRE.state.t / 1000);
+  const s = CLOCK_BASE + Math.floor(PANE.state.t / 1000);
   const hh = String(Math.floor(s / 3600) % 24).padStart(2, "0");
   const mm = String(Math.floor(s / 60) % 60).padStart(2, "0");
   const ss = String(s % 60).padStart(2, "0");
@@ -149,7 +149,7 @@ function render(view) {
   for (const f of fragsByView[view]) {
     const wob = f.state === "held" || f.state === "flung"
       ? 0
-      : Math.sin((VIDRE.state.t + f.def.phase * 900) / 1300) * 0.004;
+      : Math.sin((PANE.state.t + f.def.phase * 900) / 1300) * 0.004;
     const px = (f.x + wob) * W;
     const py = (f.y + wob * 0.6) * H;
     f.el.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) +
@@ -161,7 +161,7 @@ function render(view) {
 
 /* ---- drift and throw ---- */
 function step(dt) {
-  VIDRE.state.t += dt;
+  PANE.state.t += dt;
   for (const view of ["v1", "v2"]) {
     if (!built[view]) continue;
     for (const f of fragsByView[view]) {
@@ -172,7 +172,7 @@ function step(dt) {
         continue;
       }
       if (f.state === "held") continue;
-      if (!VIDRE.state.paused) {
+      if (!PANE.state.paused) {
         const sp = (0.6 + f.def.z * 0.45) * dt / 1000; /* parallax by depth (I) */
         f.x += f.def.vx * sp;
         f.y += f.def.vy * sp;
@@ -299,8 +299,8 @@ function onWheel(e) {
 }
 
 function togglePaused() {
-  VIDRE.state.paused = !VIDRE.state.paused;
-  const label = VIDRE.state.paused ? "PAUSED" : "RUNNING";
+  PANE.state.paused = !PANE.state.paused;
+  const label = PANE.state.paused ? "PAUSED" : "RUNNING";
   for (const v of ["v1", "v2", "v3"]) {
     if (statusEls[v]) statusEls[v].textContent = label;
   }
@@ -320,8 +320,8 @@ function buildPanel() {
   const colList2 = el("div", "pcol");
   colList2.appendChild(el("div", "p-head", "VISION 12-B — FRAGMENTS"));
   const body2 = el("div", "p-body");
-  ["FRAG 04 · LLOMBA ST 14", "FRAG 05 · INTERSECTION", "FRAG 06 · MARFÀ WALK 3",
-   "FRAG 07 · MIRADOR AVE 108", "FRAG 08 · INNER COURT", "FRAG 09 · STAIRWELL",
+  ["FRAG 04 · HOLLOW ST 14", "FRAG 05 · INTERSECTION", "FRAG 06 · MARSH WALK 3",
+   "FRAG 07 · LOOKOUT AVE 108", "FRAG 08 · INNER COURT", "FRAG 09 · STAIRWELL",
   ].forEach((r) => body2.appendChild(el("div", "l-row", r)));
   colList2.appendChild(body2);
   panel.appendChild(colList);
@@ -344,7 +344,7 @@ function buildPanel() {
   panel.appendChild(colFiles);
 
   const colPlans = el("div", "pcol");
-  colPlans.appendChild(el("div", "p-head", "PLANS — LLOMBA ST 14"));
+  colPlans.appendChild(el("div", "p-head", "PLANS — HOLLOW ST 14"));
   const street = el("div", "plan-street");
   street.appendChild(el("div", "plot"));
   street.appendChild(el("div", "plot-label", "PARCEL 14"));
@@ -367,7 +367,7 @@ function buildPanel() {
 const VIEWS = ["v1", "v2", "v3"];
 
 function setView(v) {
-  VIDRE.state.view = v;
+  PANE.state.view = v;
   document.body.className = "view-" + v;
   for (const x of VIEWS) $("view-" + x).hidden = x !== v;
   for (const x of VIEWS) {
@@ -418,30 +418,30 @@ function boot() {
   }
   const reduced = typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setView(VIDRE.state.view);
+  setView(PANE.state.view);
   if (!reduced) startLoop();
 }
 
 /* fake-os chrome hooks for tests and captures */
-VIDRE.setView = setView;
-VIDRE.step = step;
-VIDRE.halt = halt;
-VIDRE.tap = togglePaused;
-VIDRE.frags = (v) => fragsByView[v]
+PANE.setView = setView;
+PANE.step = step;
+PANE.halt = halt;
+PANE.tap = togglePaused;
+PANE.frags = (v) => fragsByView[v]
   .filter((f) => !f.dead)
   .map((f) => ({ id: f.def.id, kind: f.def.kind, z: f.def.z, w: f.def.w, h: f.def.h, x: f.x, y: f.y, rot: f.rot, scale: f.scale, state: f.state }));
-VIDRE.frag = (v, id) => {
+PANE.frag = (v, id) => {
   const f = fragsByView[v].find((x) => x.def.id === id && !x.dead);
   return f ? { x: f.x, y: f.y, rot: f.rot, scale: f.scale, state: f.state, w: f.def.w, h: f.def.h } : null;
 };
-VIDRE.strip = (v) => $("strip-" + v).textContent;
-VIDRE.panel = () => ({
+PANE.strip = (v) => $("strip-" + v).textContent;
+PANE.panel = () => ({
   rows: $("panel-list") ? $("panel-list").childCount : 0,
   cards: $("panel-files") ? $("panel-files").childCount : 0,
   ticks: $("panel-ruler") ? $("panel-ruler").childCount : 0,
   rooms: $("panel-house") ? $("panel-house").childCount : 0,
 });
-VIDRE.gest = {
+PANE.gest = {
   down: (fx, fy, id = 1) => {
     const r = $("glass-v2").getBoundingClientRect();
     onDown({ pointerId: id, clientX: r.left + fx * r.width, clientY: r.top + fy * r.height });
@@ -459,6 +459,6 @@ VIDRE.gest = {
     onWheel({ clientX: r.left + fx * r.width, clientY: r.top + fy * r.height, deltaY: dy, preventDefault() {} });
   },
 };
-window.VIDRE = VIDRE;
+window.PANE = PANE;
 
 if (typeof document !== "undefined" && document.getElementById) boot();

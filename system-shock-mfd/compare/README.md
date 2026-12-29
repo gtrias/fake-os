@@ -1,8 +1,8 @@
-# CARLINGA — comparisons against the reference frames
+# KEELSON — comparisons against the reference frames
 
 References: frames in `../../refs/system-shock-mfd/`. Nothing comes from YouTube. Sources in [docs/system-shock-mfd.md](../../docs/system-shock-mfd.md).
 
-Captures made with `node system-shock-mfd/capture.js <out-dir>`: headless Chrome, the screen at 1280 x 960, states set with the `window.CARLINGA` hooks. The frame is on the left and the tribute on the right, always the same part of the screen. The frames of the Enhanced Edition are 16:9; here they are brought back to 4:3.
+Captures made with `node system-shock-mfd/capture.js <out-dir>`: headless Chrome, the screen at 1280 x 960, states set with the `window.KEELSON` hooks. The frame is on the left and the tribute on the right, always the same part of the screen. The frames of the Enhanced Edition are 16:9; here they are brought back to 4:3.
 
 | Picture | Frame |
 |---|---|

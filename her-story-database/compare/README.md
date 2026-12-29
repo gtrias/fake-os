@@ -1,4 +1,4 @@
-# ESCOLTA — comparisons against the reference frames
+# LISTEN — comparisons against the reference frames
 
 References in `../../refs/her-story-database/`: four stills (`steam-`) and five
 frames of the trailer (`tr-`) of the Steam page, and ten frames of a complete play

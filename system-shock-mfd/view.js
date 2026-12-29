@@ -1,5 +1,5 @@
 "use strict";
-/* CARLINGA: the window. A small ray caster in pixels of 320 x 200, the wire net, the plan of the station.
+/* KEELSON: the window. A small ray caster in pixels of 320 x 200, the wire net, the plan of the station.
    The pixels are not square: 320 x 200 fills a 4:3 screen, so each is 1.2 times taller than wide. No DOM. */
 (() => {
   const node = typeof module !== "undefined", A = node ? require("./art.js") : window.ART, R = node ? require("./world.js") : window.WORLD;

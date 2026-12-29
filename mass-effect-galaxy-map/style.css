@@ -1,7 +1,7 @@
-/* SINGLADURA. Lengths are those of a frame of 1280 × 720: --u is the size of one of its
+/* DAYSAIL. Lengths are those of a frame of 1280 × 720: --u is the size of one of its
    pixels, set by app.js. Colours were sampled on the frames (docs/mass-effect-galaxy-map.md). */
-@font-face { font-family: "Singladura Text"; src: url(singladura-text.woff) format("woff"); font-display: block; }
-@font-face { font-family: "Singladura Title"; src: url(singladura-title.woff) format("woff"); font-display: block; }
+@font-face { font-family: "Daysail Text"; src: url(daysail-text.woff) format("woff"); font-display: block; }
+@font-face { font-family: "Daysail Title"; src: url(daysail-title.woff) format("woff"); font-display: block; }
 
 :root {
   --title: #e3eceb; --text: #a9b2c6; --bright: #dfeaf2; --pale: #c9f4f4;
@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; display: flex; flex-direction: column; min-height: 100%; background: #000; color: var(--text); font: 22px/1.2 "Singladura Text", "Eurostile", "Segoe UI", sans-serif; }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100%; background: #000; color: var(--text); font: 22px/1.2 "Daysail Text", "Eurostile", "Segoe UI", sans-serif; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; }
 h2, p { margin: 0; font-weight: 400; }
 [hidden] { display: none !important; }
@@ -27,7 +27,7 @@ h2, p { margin: 0; font-weight: 400; }
 
 /* Title, fuel, one line about what the cross points at. */
 #head { position: absolute; z-index: 2; left: calc(var(--u) * 81); top: calc(var(--u) * 61); pointer-events: none; }
-#title { font: calc(var(--u) * 36)/1 "Singladura Title", "Eurostile Extended", "Arial Black", sans-serif; color: var(--title); text-shadow: 0 0 calc(var(--u) * 3) #000, 0 calc(var(--u) * 1) calc(var(--u) * 2) #000; white-space: nowrap; }
+#title { font: calc(var(--u) * 36)/1 "Daysail Title", "Eurostile Extended", "Arial Black", sans-serif; color: var(--title); text-shadow: 0 0 calc(var(--u) * 3) #000, 0 calc(var(--u) * 1) calc(var(--u) * 2) #000; white-space: nowrap; }
 #fuel { display: flex; align-items: center; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 11); font-size: max(13px, calc(var(--u) * 17)); color: var(--pale); text-shadow: 0 0 4px #000, 0 1px 2px #000; }
 #fuel b { font-weight: 400; }
 #cells { display: flex; gap: calc(var(--u) * 3); }

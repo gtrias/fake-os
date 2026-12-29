@@ -62,12 +62,12 @@
 
   /* ---- start: times of the trailer ---- */
   const LAST = 2985984; // threads: twelve to the sixth
-  $("mark").innerHTML = (() => { const w = LETTERS.woven("TELER"); return `<svg viewBox="0 0 ${w.width} ${w.height}" role="img" aria-label="TELER"><path d="${w.d}"/></svg>`; })();
-  $("mark").append(make("p", "", "LOOM WORKS OF VILAFOSCA"));
+  $("mark").innerHTML = (() => { const w = LETTERS.woven("LOOM"); return `<svg viewBox="0 0 ${w.width} ${w.height}" role="img" aria-label="LOOM"><path d="${w.d}"/></svg>`; })();
+  $("mark").append(make("p", "", "LOOM WORKS OF DUSKFORD"));
   function drawStart() {
     const t = calm.matches ? 9 : clock, head = t >= 1;
     $("mark").style.visibility = head ? "" : "hidden";
-    const lines = !head ? [] : ["TELER NIGHT PROGRAM 3.1", "LOOM WORKS OF VILAFOSCA, 1968", "", t >= 2 ? "WARP BEAM: TIGHT" : ""];
+    const lines = !head ? [] : ["LOOM NIGHT PROGRAM 3.1", "LOOM WORKS OF DUSKFORD, 1968", "", t >= 2 ? "WARP BEAM: TIGHT" : ""];
     if (t >= 3) lines.push(`COUNTING THREADS: ${String(Math.min(LAST, Math.round((t - 3) / 2 * LAST))).padStart(7)} WHOLE`);
     if (t >= 7) lines.push("", "BROKEN THREADS FOUND. PUTTING A CARD ON THE BENCH...");
     setText($("start-lines"), lines.join("\n"));
@@ -447,8 +447,8 @@
   addEventListener("resize", size);
   narrow.addEventListener("change", () => { shut(); book(); size(); });
 
-  window.TELER = { bench, show, step, draw, openCard, openWindow, red, freeze: () => { frozen = true; }, get view() { return view; }, get opened() { return opened; }, get active() { return active; }, focus: goTo, set clock(t) { clock = t; }, noise, CARDS };
-  const face = new FontFace("Teler", LETTERS.font("Teler").buffer);
+  window.LOOM = { bench, show, step, draw, openCard, openWindow, red, freeze: () => { frozen = true; }, get view() { return view; }, get opened() { return opened; }, get active() { return active; }, focus: goTo, set clock(t) { clock = t; }, noise, CARDS };
+  const face = new FontFace("Loom", LETTERS.font("Loom").buffer);
   document.fonts.add(face);
   book(); size(); show("start", false);
   face.load().then(again);

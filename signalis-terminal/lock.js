@@ -24,7 +24,7 @@ const LOCK = (() => {
     poly(b, [[118, 100], [200, 88], [168, 98], [134, 108], [120, 113], [100, 118], [40, 118], [26, 112], [0, 112], [0, 94]], 0x030303);
     round(36, 50, 0, 100, 24, 0x0b0c09); for (const [x0, x1, bend, c] of [[-14, -9, 34, 0xb8bca4], [6, 13, 23, 0x5e2404], [49, 51, 28, 0x8e9080]]) round(x0, x1, -8, 104, bend, (x, y) => times(c, Math.max(.12, 1 - Math.pow((y - 38) / 72, 2)))); round(104, 105, 4, 104, 33, 0x2e3026);
     /* What the maker wrote on it */
-    const cream = 0xb0b094, rust = 0x6e2c06; line(b, 78, 26, 124, 32, rust, 2); text(b, "MUSSOL", 82, 32, cream, { font: KIT.dots, tall: 9, step: 6.8 }); text(b, "MUSSOL", 83, 32, cream, { font: KIT.dots, tall: 9, step: 6.8 }); text(b, "LISTENS", 94, 44, 0x8e907a, { step: 4.6 }); text(b, "THROUGH", 94, 51, 0x8e907a, { step: 4.6 }); text(b, "STEEL", 98, 58, 0x8e907a, { step: 4.6 });
+    const cream = 0xb0b094, rust = 0x6e2c06; line(b, 78, 26, 124, 32, rust, 2); text(b, "OWLET", 85, 32, cream, { font: KIT.dots, tall: 9, step: 6.8 }); text(b, "OWLET", 86, 32, cream, { font: KIT.dots, tall: 9, step: 6.8 }); text(b, "LISTENS", 94, 44, 0x8e907a, { step: 4.6 }); text(b, "THROUGH", 94, 51, 0x8e907a, { step: 4.6 }); text(b, "STEEL", 98, 58, 0x8e907a, { step: 4.6 });
     for (const o of [0, 1]) text(b, "3 MHz", 92 + o, 66, cream, { font: KIT.dots, tall: 10, step: 6.6 }); line(b, 85, 79, 131, 81, 0x4a1c04, 2); for (const o of [0, 1]) { text(b, "EAR", 152 + o, 50, cream, { font: KIT.dots, tall: 8 }); text(b, "ON", 154 + o, 60, cream, { font: KIT.dots, tall: 8 }); }
     for (let y = 24; y < 43; y++) for (let x = 131; x < 161; x++) { const u = (x - 145.5) / 14.5, v = (y - 33 - u * 4) / 8, r = Math.hypot(u, v); if (r < 1 && r > .86) px(b, x, y, 0x080a07); } for (const [x, y] of [[143, 28], [152, 34], [146, 36]]) rect(b, x, y, 3, 2, 0x0a0c09);
     path(b, [[157, 27], [162, 28], [166, 28], [170, 33]], 0x7a3408); poly(b, [[165, 34], [173, 35], [177, 43], [170, 43]], 0xb8b8a4); path(b, [[171, 46], [172, 56], [173, 74], [189, 74]], 0x9c9c84); line(b, 171, 46, 176, 46, 0x9c9c84); poly(b, [[170, 88], [185, 88], [187, 84], [190, 89], [183, 94], [184, 92], [170, 92]], 0x5a6660);
@@ -64,7 +64,7 @@ const LOCK = (() => {
     for (const o of [0, 1]) text(b, "LISTEN", 505 + o, 181, 0x9c9e80, { font: KIT.dots, tall: 11, step: 8.6 }); line(b, 496, 192, 588, 202, 0x2a2c20); poly(b, [[492, 254], [586, 266], [582, 312], [526, 346], [488, 350]], skin(0x0a0c09, .2)); for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) rect(b, 492 + i * 10 - j, 265 + j * 9 + i * 2, 5, 2, 0x030303);
     /* Frame of the glass */
     poly(b, [[322, 181], [466, 194], [455, 208], [333, 195]], skin(0x10171a)); poly(b, [[322, 181], [333, 195], [302, 314], [284, 318]], skin(0x1a2019)); poly(b, [[466, 194], [476, 190], [440, 360], [434, 356], [427, 346], [455, 208]], skin(0x1a1f18)); poly(b, [[284, 318], [302, 313], [427, 346], [436, 358], [400, 356]], skin(0x30342a));
-    for (const o of [0, 1]) for (const [i, ch] of [..."TASTAPANY 4"].entries()) text(b, ch, 279 + o + Math.round(i * 5.6), 325 + Math.round(i * 1.5), 0x74765e, { font: KIT.dots, tall: 9 }); for (let i = 0; i < 12; i++) line(b, 276 + i * 5, 341 + i, 272 + i * 5, 360, 0x060605, 2);
+    for (const o of [0, 1]) for (const [i, ch] of [..."PINFINDER 4"].entries()) text(b, ch, 279 + o + Math.round(i * 5.6), 325 + Math.round(i * 1.5), 0x74765e, { font: KIT.dots, tall: 9 }); for (let i = 0; i < 12; i++) line(b, 276 + i * 5, 341 + i, 272 + i * 5, 360, 0x060605, 2);
     return b;
   }
 

@@ -1,4 +1,4 @@
-# ARGILA — tribute to the behaviour tablet and the control room of Westworld, season 1 (2016)
+# CLAY — tribute to the behaviour tablet and the control room of Westworld, season 1 (2016)
 
 ## Intent
 
@@ -8,9 +8,8 @@ tablet used in the field, and the control room. The screen graphics are by
 Chris Kieffer, who explains them in an interview of 2017 (B). Reference
 dossier: `memory/research/westworld-delos.md`. Frames: `refs/westworld-delos/`.
 
-The dossier asks for a homage. This one is called **ARGILA** (clay, in
-Catalan). It has its own land (Terrabruna), five people, 120 traits, emblem,
-pictograms and texts. Composition, proportions and colours follow the series.
+The dossier asks for a homage. This one is called **CLAY**. It has its own land (Umberfield), five people, 120 traits,
+emblem, pictograms and texts. Composition, proportions and colours follow the series.
 
 ## Goals / Non-goals / Anti-goals
 

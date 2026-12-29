@@ -1,4 +1,4 @@
-# ARGILA — comparisons against the reference frames
+# CLAY — comparisons against the reference frames
 
 References: published stills in `../../refs/westworld-delos/`. Nothing comes
 from YouTube. Sources and rules in

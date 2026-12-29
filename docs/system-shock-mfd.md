@@ -1,10 +1,10 @@
-# CARLINGA — homage to the cockpit display of System Shock (1994)
+# KEELSON — homage to the cockpit display of System Shock (1994)
 
 ## Intent
 
 Rebuild the display of System Shock as it looks in play, in the proportions of the 1994 version, and give the visitor a small task that uses its three displays. The dossier is `memory/research/system-shock-mfd.md`; the frames are in `refs/system-shock-mfd/`.
 
-The dossier asks for a homage. Places, proportions and colours are measured. The name, the station, its people, the intelligence and her face, the tools, the icons, the letters, the metal, the rooms, the panels and every text are the tribute's. *Carlinga* is Catalan and Spanish for cockpit.
+The dossier asks for a homage. Places, proportions and colours are measured. The name, the station, its people, the intelligence and her face, the tools, the icons, the letters, the metal, the rooms, the panels and every text are the tribute's. A keelson is a beam laid over the keel of a ship to hold it fast.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -24,14 +24,14 @@ The dossier asks for a homage. Places, proportions and colours are measured. The
 
 ## The visit
 
-Linden Glass is an orbital garden. OMBRA, which looks after its shade, has closed the blinds, and the garden is dying.
+Linden Glass is an orbital garden. GLOAM, which looks after its shade, has closed the blinds, and the garden is dying.
 
-1. A message from Iria waits. OMBRA answers it.
+1. A message from Iria waits. GLOAM answers it.
 2. The lamp is in the locker of the berth. The workshop is dark without it.
 3. The current bus, in the workshop, opens on the left display. Turn the tiles until the current gets across.
-4. OMBRA locks the net booth. The hatch in the store goes into it, crouching.
+4. GLOAM locks the net booth. The hatch in the store goes into it, crouching.
 5. In the net, cut three latches before the clock runs down.
-6. At the console of the garden, raise three blinds. OMBRA pulls down the ones that are not all the way up.
+6. At the console of the garden, raise three blinds. GLOAM pulls down the ones that are not all the way up.
 
 The line above the screen always says what comes next.
 
@@ -72,7 +72,7 @@ system-shock-mfd/
 - **Tracing.** The Wikipedia picture is 365 x 273. Finding its repeated rows and columns gives back the 320 x 200 original, and the steps of the window, the boxes, the icons and the tabs are read from it to the pixel. They agree with the coordinates of the source code.
 - **Buttons.** Every control on the picture is a real button over it, with a name for screen readers.
 - **Narrow windows.** The same picture is cut in pieces, and each piece is shown larger: the window, the ten icons in a row, the middle display, the two side ones.
-- **Portraits.** Two heads made of ellipsoids, lit by code like scanned photographs. They are nobody. OMBRA is a mask that appears in closed blinds.
+- **Portraits.** Two heads made of ellipsoids, lit by code like scanned photographs. They are nobody. GLOAM is a mask that appears in closed blinds.
 - **The net.** The sight points at the place of the latch where a cut lands. The visitor moves inside a bent tunnel; the speed forward is fixed.
 - **`prefers-reduced-motion`:** a key is one step or one turn, the picture changes five times a second at most, the net does not roll, the latches stay still, and the static is a single pattern.
 - **Focus.** A fresh page has the focus on the window of the tribute. The first `Tab` and `Enter` act there. `test.js` and `capture.js` check it with `document.activeElement`.

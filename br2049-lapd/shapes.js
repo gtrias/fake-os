@@ -1,5 +1,5 @@
 "use strict";
-/* BESSONA: own lettering, and the strands and records of the archive.
+/* TWIN: own lettering, and the strands and records of the archive.
    The fonts of the film are not identified. This lettering is drawn in
    strokes on a 4 x 6 grid; its proportions follow the frames. */
 

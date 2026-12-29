@@ -1,4 +1,4 @@
-/* FURGA. Places are px of the 1920-line stills (x 3-1917, y 0-1078); colours were
+/* BURROW. Places are px of the 1920-line stills (x 3-1917, y 0-1078); colours were
    sampled on the same stills, one still for each theme (docs/hacknet-os.md).
    --t is one px of the still, never below 1 px, times the text zoom. */
 :root {

@@ -1,10 +1,10 @@
-# TORNADA — tribute to the time circuits of Back to the Future (1985)
+# HOMECOMING — tribute to the time circuits of Back to the Future (1985)
 
 ## Intent
 
 Reproduce the date panel of the car in Back to the Future (1985): three rows of lit figures for the destination, the present and the last departure, and the separate box that counts up to 88. The reference dossier is `memory/research/bttf-time-circuits.md`. The reference frames are in `refs/bttf-time-circuits/`.
 
-The dossier asks for a homage with its own name, labels and dates. The layout, proportions, colours, figures and rhythm are measured on the frames. The name (TORNADA), the row names, the dates, the lettering and the view through the glass are the tribute's. *Tornada* is Catalan for "return". It is also the name of the closing lines of a troubadour poem.
+The dossier asks for a homage with its own name, labels and dates. The layout, proportions, colours, figures and rhythm are measured on the frames. The name (HOMECOMING), the row names, the dates, the lettering and the view through the glass are the tribute's. A *homecoming* is a return to the place or the time one comes from.
 
 ## Goals / Non-goals / Anti-goals
 

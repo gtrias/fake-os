@@ -7,7 +7,7 @@
   const CODEX = [
     { name: "The trip", entries: [
       { id: "orders", name: "Orders", picture: "probe", text: [
-        "Sixty-one years ago Port Vesper sent out a probe, the Oreneta, to look for a place to live. She landed somewhere, wrote home once, and fell silent.",
+        "Sixty-one years ago Port Vesper sent out a probe, the Swallow, to look for a place to live. She landed somewhere, wrote home once, and fell silent.",
         "Find the world where she came down. You have one ship, one pilot and seven cells of fuel.",
         "She left a buoy on the outermost world of three suns: the blue one, the swollen one, and the dead one that ticks. Each buoy kept one more note from her. Every note rules out some worlds. When only one is left, go there and survey it.",
       ] },
@@ -47,8 +47,8 @@
       ] },
     ] },
     { name: "The ship", entries: [
-      { id: "merla", name: "The Merla", picture: "ship", text: [
-        "A survey ship: a drum to live in, a drive, and two broad black radiators that gave her the name. Merla is Catalan for blackbird. Oreneta, the probe, is a swallow.",
+      { id: "blackbird", name: "The Blackbird", picture: "ship", text: [
+        "A survey ship: a drum to live in, a drive, and two broad black radiators, like folded wings, that gave her the name. The probe, the Swallow, is named for a small bird that flies home.",
         "How she jumps between stars faster than light is not something the chart, or anybody, can explain. All the rest of it obeys the rules.",
       ] },
       { id: "cells", name: "Fuel", picture: "scoop", text: [
@@ -56,7 +56,7 @@
         "Gas giants are mostly hydrogen. Skimming one gives three cells back, once for each giant. If the tank runs dry, a tug takes you home; you keep what you learned.",
       ] },
       { id: "bruna", name: "Bruna Sallent, pilot", picture: "pilot", text: [
-        "Forty-four, born on the rim of Port Vesper, happiest away from it. She has flown the Merla for sixteen years and still says good night to it.",
+        "Forty-four, born on the rim of Port Vesper, happiest away from it. She has flown the Blackbird for sixteen years and still says good night to it.",
         "Call her at any time. She will not tell you the answer, but she will tell you what she would look at.",
       ] },
     ] },
@@ -83,7 +83,7 @@
     kind: { say: () => "Sixteen years with this ship and you are the first to ask. Well, thank you. The coffee is bad and the view isn’t.", r: [null, ["Carry on.", "bye"], null], l: [null, ["Investigate", "ask"], null] },
     blunt: { say: () => "There is no road, captain. That is what I like about it.", r: [null, ["Carry on.", "bye"], null], l: [null, null, null] },
     hint: { say: hint, r: [null, ["Thank you.", "bye"], null], l: [null, ["Investigate", "ask"], null] },
-    ask: { say: () => "Ask away.", r: [null, ["That’s all.", "back"], null], l: [["Who is the Oreneta?", "bird"], ["Where are her buoys?", "buoys"], ["How does the fuel work?", "fuel"]] },
+    ask: { say: () => "Ask away.", r: [null, ["That’s all.", "back"], null], l: [["Who is the Swallow?", "bird"], ["Where are her buoys?", "buoys"], ["How does the fuel work?", "fuel"]] },
     bird: { say: () => "A probe. Long wings, small voice. My grandmother packed the parachute. Her first note said the sun was small and red, and that it never moved.", r: [null, ["Go on.", "ask"], null], l: [null, null, null] },
     buoys: { say: () => "On the outermost world of three suns: the blue one, the swollen one, and the dead one that ticks. You can read the suns from the map, for free.", r: [null, ["Go on.", "ask"], null], l: [null, null, null] },
     fuel: { say: () => "Far jumps cost more. A survey costs one. Gas giants give three back, so be polite to gas giants.", r: [null, ["Go on.", "ask"], null], l: [null, null, null] },

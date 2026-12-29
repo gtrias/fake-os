@@ -1,4 +1,4 @@
-# GRANA — comparisons against the reference frames
+# GARNET — comparisons against the reference frames
 
 References: published stills of seasons 3 and 4, in `../../refs/kitt-dash/`.
 They were fetched with an agent name that says what it is, after reading the
@@ -22,7 +22,7 @@ YouTube asked for a bot check, so the clips of the dossier were not opened.
 
 Captures made with `node kitt-dash/capture.js <out-dir>`: headless Chrome, the
 page's own panels at 1500 px wide and two device pixels each, states set with
-the `window.GRANA.*` hooks (not film UI).
+the `window.GARNET.*` hooks (not film UI).
 
 Each `compare_*.jpg`: frame on the left, with its perspective corrected, build
 on the right, same scale and same crop. Black areas on the left are outside the

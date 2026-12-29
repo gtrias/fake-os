@@ -40,7 +40,7 @@ function load({ reduced = false } = {}) {
   vm.compileFunction(app, Object.keys(page), { filename: "app.js" })(...Object.values(page));   /* in a vm context every use of Math is far slower */
   const SHAPE = { abcdef: 0, bc: 1, abdeg: 2, abcdg: 3, bcfg: 4, acdfg: 5, acdefg: 6, abc: 7, abcdefg: 8, abcdfg: 9, g: "-" };
   return {
-    ids, heard, S: window.MINVA.S, M: window.MINVA, drawn: () => drawn, pending: () => frames.size,
+    ids, heard, S: window.WANE.S, M: window.WANE, drawn: () => drawn, pending: () => frames.size,
     text: (id) => ids.get(id).textContent, attr: (id, k) => ids.get(id).attrs[k],
     key(k, times = 1, target = null, more = {}) { let stopped = false; for (let i = 0; i < times; i++) window.on.keydown({ key: k, target, preventDefault() { stopped = true; }, ...more }); return stopped; },
     click(name) { document.on.click({ target: { closest: () => ({ dataset: { do: name } }) } }); },

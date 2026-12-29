@@ -1,10 +1,10 @@
-# SOTAVEU — comparisons against the reference frames
+# UNDERTONE — comparisons against the reference frames
 
 References in `../../refs/dark-knight-sonar/`. Addresses and rules in
 [docs/dark-knight-sonar.md](../../docs/dark-knight-sonar.md).
 
 Captures made with `node dark-knight-sonar/capture.js <out-dir>`: headless Chrome, the clock
-stopped through `window.SOTAVEU`, the guide hidden. Top: the reference. Bottom: the tribute.
+stopped through `window.UNDERTONE`, the guide hidden. Top: the reference. Bottom: the tribute.
 
 | Montage | Reference | Notes |
 |---|---|---|

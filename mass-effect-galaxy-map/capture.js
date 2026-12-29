@@ -44,9 +44,9 @@ mkdirSync(out, { recursive: true });
 async function visit({ run, open }, clear = true, tries = 3) {
   for (const last of clear ? [false, true] : [true]) {
     await run("window.old = true"); await open("/mass-effect-galaxy-map/");
-    for (let i = 0; i < 600 && !await run("!window.old && Boolean(window.SINGLADURA)").catch(() => false); i++) await sleep(50);
+    for (let i = 0; i < 600 && !await run("!window.old && Boolean(window.DAYSAIL)").catch(() => false); i++) await sleep(50);
     await run("Promise.allSettled([...document.fonts].map((f) => f.load())).then(() => 1)"); /* a font cut off by the next visit would count as missing */
-    if (!last) await run("localStorage.clear(); window.SINGLADURA.S.trip = TRIP.fresh();");
+    if (!last) await run("localStorage.clear(); window.DAYSAIL.S.trip = TRIP.fresh();");
   }
   if (await run("[...document.fonts].every((f) => f.status === 'loaded')")) return;
   if (!tries) throw new Error("a typeface did not load");
@@ -57,7 +57,7 @@ async function still({ send, run, open }, name) {
   const [script, width = 1280] = STATES[name], height = width === 360 ? 740 : 765;
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: width === 360 ? 2 : 1, mobile: width === 360 });
   await visit({ run, open });
-  await run(`(async () => { const G = SINGLADURA; ${script} })()`); await run("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 400))))");
+  await run(`(async () => { const G = DAYSAIL; ${script} })()`); await run("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 400))))");
   const top = width === 360 ? 0 : await run("Math.round(document.getElementById('stage').getBoundingClientRect().top)");
   return Buffer.from((await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: top, width, height: height - top, scale: 1 } })).data, "base64");
 }
@@ -66,7 +66,7 @@ async function still({ send, run, open }, name) {
 async function journey({ send, run, open, problems }) {
   const want = (pass, what) => { console.log((pass ? "  ok " : "  FAIL ") + what); if (!pass) problems.push(what); };
   const until = async (expression, what) => { for (let i = 0; i < 1200; i++) { if (await run(expression)) return; await sleep(50); } throw new Error("never happened: " + what); };
-  const idle = () => until("!SINGLADURA.busy()", "the map is ready");
+  const idle = () => until("!DAYSAIL.busy()", "the map is ready");
   const shot = async (name) => writeFileSync(join(out, name + ".png"), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
   const codes = { Enter: 13, Tab: 9, Escape: 27, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39 };
   const down = (name) => send("Input.dispatchKeyEvent", { type: name === "Enter" || name.length === 1 ? "keyDown" : "rawKeyDown", key: name, code: name, windowsVirtualKeyCode: codes[name] ?? name.toUpperCase().charCodeAt(0), ...(name === "Enter" ? { text: "\r" } : name.length === 1 ? { text: name } : {}) });
@@ -76,7 +76,7 @@ async function journey({ send, run, open, problems }) {
   /* where the keys go: "stage", a place, an id, or the words of the element */
   const focus = () => run("(() => { const e = document.activeElement; return e.dataset.place ? 'place ' + [...e.parentNode.children].indexOf(e) : e.closest('#wheel') ? 'answer' : e.closest('#entries') ? 'entry' : e.id || (e === document.body ? 'body' : e.textContent); })()");
   const at = async (where, what) => { const f = await focus(); want(f === where, `focus: ${what}${f === where ? "" : ", not " + f}`); };
-  const page = () => run("SINGLADURA.S.page + ' ' + ({ cluster: SINGLADURA.S.cluster, system: SINGLADURA.S.system, planet: SINGLADURA.S.world }[SINGLADURA.S.page] || '')");
+  const page = () => run("DAYSAIL.S.page + ' ' + ({ cluster: DAYSAIL.S.cluster, system: DAYSAIL.S.system, planet: DAYSAIL.S.world }[DAYSAIL.S.page] || '')");
   const fresh = async (width, height, touch) => { await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: touch }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); await visit({ run, open }); await sleep(400); };
 
   if (!only) {
@@ -89,13 +89,13 @@ async function journey({ send, run, open, problems }) {
   await key("x"); await idle(); await key("Tab"); await shiftTab(); await at("sound", "Shift+Tab goes back to the bar"); let steps = 0, seen = ""; while (seen !== "← collection" && steps++ < 14) { await key("Tab"); seen = await focus(); } want(seen === "← collection", `Tab gets out of the map, to the bar, after ${steps} steps`);
   await fresh(1280, 765, false); await key("Tab"); await at("answer", "the first Tab with the pilot"); await key("F3"); await at("stage", "in the codex"); await key("Tab"); await at("entry", "the first Tab in the codex"); await fresh(1280, 765, false);
   want(await run("document.getElementById('subs').textContent.startsWith('Bruna: Morning')"), "the pilot speaks first");
-  await key("ArrowUp"); want(await run("SINGLADURA.S.talk.pick") === "r0", "the arrows turn the wheel"); await key("ArrowDown");
-  const t0 = Date.now(); await key("Enter"); want(await run("SINGLADURA.busy()"), "the camera goes to the hologram"); await idle(); want(await page() === "planet vesper", `the map opens where the ship is, after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  await key("ArrowUp"); want(await run("DAYSAIL.S.talk.pick") === "r0", "the arrows turn the wheel"); await key("ArrowDown");
+  const t0 = Date.now(); await key("Enter"); want(await run("DAYSAIL.busy()"), "the camera goes to the hologram"); await idle(); want(await page() === "planet vesper", `the map opens where the ship is, after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   await key("x"); await idle(); await key("x"); await idle(); await key("x"); await idle(); want(await page() === "galaxy ", "X three times: the galaxy");
   const tabTo = async (name) => { for (let i = 0; i < 40; i++) { if (await run("document.activeElement.textContent") === name) return; await key("Tab"); } throw new Error("Tab never reaches " + name); };
   await tabTo("Verdigris"); await key("Enter"); await idle(); want(await page() === "cluster verdigris", "Tab and Enter: a cluster");
-  await down("ArrowLeft"); await until("SINGLADURA.S.hot === 'penny'", "the cross reaches Old Penny with the arrow keys"); await up("ArrowLeft"); want(true, "held arrows move the cross onto a place");
-  await key("Enter"); await sleep(300); want(await run("SINGLADURA.S.trip.fuel") === 4, "the jump costs three cells"); await key("Enter"); await idle(); want(await page() === "system penny", "a key skips the jump");
+  await down("ArrowLeft"); await until("DAYSAIL.S.hot === 'penny'", "the cross reaches Old Penny with the arrow keys"); await up("ArrowLeft"); want(true, "held arrows move the cross onto a place");
+  await key("Enter"); await sleep(300); want(await run("DAYSAIL.S.trip.fuel") === 4, "the jump costs three cells"); await key("Enter"); await idle(); want(await page() === "system penny", "a key skips the jump");
   await key("Escape"); await idle(); await key("Escape"); await idle(); await key("Escape"); await idle(); want(await page() === "bridge ", "Esc goes out, up to the bridge");
   await key("c"); want(await page() === "codex ", "C opens the codex"); await key("ArrowDown"); want(await run("document.activeElement.textContent.startsWith('Her notes')"), "the arrows move in it"); await key("Escape");
 
@@ -107,30 +107,30 @@ async function journey({ send, run, open, problems }) {
     const point = async (x, y) => { if (touch) { await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); } else { await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }); await sleep(120); for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, button: "left", clickCount: 1, x, y }); } await sleep(160); };
     const press = async (selector) => { const p = await run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = document.elementFromPoint(x, y); return { x, y, ok: e.contains(hit) && !e.disabled, hit: hit && (hit.id || hit.className) }; })()`); if (!p || !p.ok) throw new Error(`${selector} cannot be pressed: ${p && p.hit}`); await point(p.x, p.y); };
     /* a place on the map: the mouse follows it while the camera turns, as a hand does */
-    const where = (id) => run(`(() => { const G = SINGLADURA, p = G.places().find((q) => q.id === ${JSON.stringify(id)}), s = G.project(p.x, p.y), r = document.getElementById('stage').getBoundingClientRect(); return { x: s.x + r.x, y: s.y + r.y }; })()`);
+    const where = (id) => run(`(() => { const G = DAYSAIL, p = G.places().find((q) => q.id === ${JSON.stringify(id)}), s = G.project(p.x, p.y), r = document.getElementById('stage').getBoundingClientRect(); return { x: s.x + r.x, y: s.y + r.y }; })()`);
     const go = async (id) => {
       if (touch) { /* drag the map until the place is on the screen, then tap it */
         for (let i = 0; i < 12; i++) { const p = await where(id), dx = Math.max(-130, Math.min(130, 180 - p.x)), dy = Math.max(-110, Math.min(110, 370 - p.y)); if (p.x > 40 && p.x < 320 && p.y > 200 && p.y < 610) break; await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 180, y: 370 }] }); for (let k = 1; k <= 5; k++) { await send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 180 + dx * k / 5, y: 370 + dy * k / 5 }] }); await sleep(30); } await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await sleep(120); }
-        const p = await where(id); await point(p.x, p.y); want(await run("SINGLADURA.S.hot") === id, "a tap points at " + id); await press("#b-a"); return; }
-      for (let i = 0; i < 60; i++) { const p = await where(id); await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: p.x, y: p.y }); await sleep(70); const q = await where(id); if (Math.hypot(p.x - q.x, p.y - q.y) < 1.5 && await run("SINGLADURA.S.hot") === id) break; } const p = await where(id); await point(p.x, p.y);
+        const p = await where(id); await point(p.x, p.y); want(await run("DAYSAIL.S.hot") === id, "a tap points at " + id); await press("#b-a"); return; }
+      for (let i = 0; i < 60; i++) { const p = await where(id); await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: p.x, y: p.y }); await sleep(70); const q = await where(id); if (Math.hypot(p.x - q.x, p.y - q.y) < 1.5 && await run("DAYSAIL.S.hot") === id) break; } const p = await where(id); await point(p.x, p.y);
     };
     const survey = async (id) => {
-      await press("#b-a"); want(await run("SINGLADURA.S.survey !== null"), "the survey of " + id + " begins");
-      const p = await run("(() => { const G = SINGLADURA, r = document.getElementById('stage').getBoundingClientRect(), v = G.S.survey; return [r.x + v.spot[0] * r.width, r.y + v.spot[1] * r.height]; })()");
+      await press("#b-a"); want(await run("DAYSAIL.S.survey !== null"), "the survey of " + id + " begins");
+      const p = await run("(() => { const G = DAYSAIL, r = document.getElementById('stage').getBoundingClientRect(), v = G.S.survey; return [r.x + v.spot[0] * r.width, r.y + v.spot[1] * r.height]; })()");
       if (id === "hinge") await shot(touch ? "play-survey-360" : "play-survey");
       if (touch) { await point(p[0], p[1] + 34); await press("#b-a"); } else await point(p[0], p[1]);
-      want(await run(`SINGLADURA.S.trip.surveyed.includes(${JSON.stringify(id)})`), id + " is surveyed");
+      want(await run(`DAYSAIL.S.trip.surveyed.includes(${JSON.stringify(id)})`), id + " is surveyed");
     };
     await press("#wheel [data-seat=r1]"); await idle();
     for (const [cluster, system, stops] of [["verdigris", "penny", ["tuppence", "farthing"]], ["orchard", "medlar", ["windfall", "perry"]], ["ladder", "metronome", ["tock"]], ["salt", "latch", ["hinge"]]]) {
       while (!(await page()).startsWith("galaxy")) await press("#b-x");
       await go(cluster); await go(system); want(await page() === "system " + system, "arrived at " + system);
-      for (const w of stops) { await go(w); if (await run(`TRIP.world(${JSON.stringify(w)}).type`) === "gas") { const before = await run("SINGLADURA.S.trip.fuel"); await press("#b-a"); want(await run("SINGLADURA.S.trip.fuel") > before, w + " fills the tank"); } else await survey(w); if (w !== "hinge") await press("#b-x"); }
+      for (const w of stops) { await go(w); if (await run(`TRIP.world(${JSON.stringify(w)}).type`) === "gas") { const before = await run("DAYSAIL.S.trip.fuel"); await press("#b-a"); want(await run("DAYSAIL.S.trip.fuel") > before, w + " fills the tank"); } else await survey(w); if (w !== "hinge") await press("#b-x"); }
     }
-    await until("SINGLADURA.S.talk && SINGLADURA.S.talk.node === 'found'", "the pilot asks what to do"); await shot(touch ? "play-found-360" : "play-found");
+    await until("DAYSAIL.S.talk && DAYSAIL.S.talk.node === 'found'", "the pilot asks what to do"); await shot(touch ? "play-found-360" : "play-found");
     await press("#wheel [data-seat=r0]"); want((await run("document.getElementById('closing').textContent")).includes("4 of 4 notes"), "the trip ends with the four notes"); await shot(touch ? "play-end-360" : "play-end");
     want(await run("document.documentElement.scrollWidth <= innerWidth"), "no sideways scroll");
-    await visit({ run, open }, false); want(await run("SINGLADURA.S.trip.end") === "stay", "the visit is kept after a reload");
+    await visit({ run, open }, false); want(await run("DAYSAIL.S.trip.end") === "stay", "the visit is kept after a reload");
   }
 }
 

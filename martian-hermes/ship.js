@@ -53,7 +53,7 @@
   /* ---- camera overlay ---- */
   const camText = (S, x, y, k, z, big) => {   /* offsets from the middle of the picture, in px of the small camera */
     const G = S.game, on = G.phase !== "spell", f = (v) => (v <= -.05 ? "- " : "") + Math.abs(v).toFixed(1), t = (dx, dy, s, o = "") => T(x + dx * k[0], y + dy * k[1], s, z, "#fff", o + ' letter-spacing=".04em"');
-    const left = ["POD - ROVELL", "M_FA_1", "A_1_1", on ? "SU READYAUTO" : "SU STANDBY", "DS"];
+    const left = ["POD - YOLK", "M_FA_1", "A_1_1", on ? "SU READYAUTO" : "SU STANDBY", "DS"];
     return left.map((s, i) => t(-144, -92.5 + i * 12.5, s)).join("") + ["APPROACH", ...(big ? [] : ["PCE DUPL", G.phase === "home" ? "LOCKED" : "ACTIVE 2"])].map((s, i) => t(-17, -92.5 + i * 12.5, s)).join("")
       + t(143, -92.5, S.game.fired.some((v) => v > 0) ? "THRUST ON" : "THRUST", E) + t(143, -80, "GSO", E) + t(143, -42.5, "GZ", E) + t(143, -30, "KRO", E)
       + [G.x * 3.1, G.y * 3.1, -.5].map((v, i) => t(-144, 20 + i * 12.5, "»") + t(-99, 20 + i * 12.5, f(v), E)).join("") + t(-93, 70, G.range.toFixed(1), E) + t(-93, 82.5, "- 0.14", E)
@@ -85,7 +85,7 @@
     + ["A-Q1", "V.092.239.390", "A-Q3", "V.053.020.448"].map((s, i) => T([537, 609, 683.5, 756.5][i] + dx, 237.5, s, 6.8, GREY)).join("");
   const clampsLive = (S, dx) => {
     const G = S.game, now = [];
-    now.push(["[ring] F-15 ROVELL..", "#fff"], ["/ - CLAMP CONTROL -        R4 0F 23 UI 90", GREY]);
+    now.push(["[ring] F-15 YOLK..", "#fff"], ["/ - CLAMP CONTROL -        R4 0F 23 UI 90", GREY]);
     if (G.phase === "spell") now.push(["POD ON THE GROUND", "#fff"], ["WAITING FOR THE WORD", GREY]);
     else if (G.phase === "climb") now.push(["POD LIFTS OFF", "#fff"], ["OPEN CLAMP L AND CLAMP R", GREY]);
     else if (G.phase === "steer") now.push([G.clamps.L && G.clamps.R ? "CLAMPS OPEN" : "CLAMPS SHUT: OPEN L AND R", "#fff"], [Math.hypot(G.toX, G.toY) < .12 ? "1   [ON THE CROSS]" : "0   [STEER TO THE CROSS]", GREY], [G.range > 40 ? `RANGE ${Math.round(G.range)} M` : G.range > 0 && !(G.clamps.L && G.clamps.R && Math.abs(G.toX) < .09 && Math.abs(G.toY) < .09) ? "RANGE 40 M, HOLDING" : `RANGE ${G.range.toFixed(1)} M`, CY]);
@@ -121,7 +121,7 @@
   const scheme = {
     size: [1200, 675],
     draw() {
-      let s = DEFS + F(0, 0, 1200, 675, "#000") + apps() + thrusters() + clampsPanel(0, "CLAMPS CONTROL") + head(849, 72.5, "BRIDGE CAMERA") + head(204, 294, "ROVELL MAIN SCHEME") + table() + bottom();
+      let s = DEFS + F(0, 0, 1200, 675, "#000") + apps() + thrusters() + clampsPanel(0, "CLAMPS CONTROL") + head(849, 72.5, "BRIDGE CAMERA") + head(204, 294, "YOLK MAIN SCHEME") + table() + bottom();
       let marks = ""; for (const [x, k] of [[208.5, 1], [822.5, -1]]) { marks += `M${x + 6 * k} 316H${x}V514H${x + 6 * k}`; for (let y = 324; y < 512; y += 7.9) marks += `M${x} ${y}h${5 * k}`; }
       s += L(marks, "#7a7a7a", 1);
       for (let i = 0; i <= 8; i++) { const x = 246 + i * 67.6; s += T(x, 320, pad(i * 10), 7.6, "#1f6f66", M) + T(x, 514, pad(i * 10), 7.6, "#1f6f66", M) + L(`M${x} 325V502`, i % 2 ? "#262626" : "#123c39", 1); }
@@ -145,7 +145,7 @@
   /* ---- screen 2: the approach, one large camera ---- */
   const approach = {
     size: [1200, 675],
-    draw: () => DEFS + F(0, 0, 1200, 675, "#000") + apps() + clampsPanel(321, "CLAMPS PANEL") + head(204, 72.5, "ROVELL EXTERIOR CAM") + head(848, 293.5, "DOCKING SENSORS") + table() + bottom(),
+    draw: () => DEFS + F(0, 0, 1200, 675, "#000") + apps() + clampsPanel(321, "CLAMPS PANEL") + head(204, 72.5, "YOLK EXTERIOR CAM") + head(848, 293.5, "DOCKING SENSORS") + table() + bottom(),
     live: (S) => F(204, 90, 622, 428, "#060606") + podAt(S, 515, 304, 190, 190, "clip-big") + L(ruler(519, 307, 308, 210, 14.5), "#aaa", 1.2, ' opacity=".75"') + L("M204 312.5H826M525 90V518", "#fff", 1.4, ' stroke-dasharray="5 3.5"') + camText(S, 510, 315, [1.94, 1.95], 15, true)
       + grid(true) + appsLive(S) + clampsLive(S, 321) + bottomLive(S),
     hits: [[204, 90, 622, 90, "burn:up", "Steer up"], [204, 428, 622, 90, "burn:down", "Steer down"], [204, 180, 300, 248, "burn:left", "Steer left"], [526, 180, 300, 248, "burn:right", "Steer right"], ...clampHits(321), ...bottomHits, ...appsHits],
@@ -170,10 +170,10 @@
       /* bands */
       s += band(8, 19, 388, 35, "TARGET ORBITS") + band(8, 299, 388, 35, "L - PANEL") + F(8, 249, 388, 50, LOW) + F(8, 572, 388, 24, LOW) + band(407, 19, 389, 35, "FLIGHT PANEL") + band(407, 423, 389, 35, "FUEL TANKS") + F(407, 632, 389, 25, LOW) + band(804, 19, 388, 34, "ENGINE CHECKS") + band(804, 281, 388, 36, "PRESSURE PANEL") + band(804, 473, 388, 36, "WARNINGS") + F(804, 632, 388, 25, LOW);
       /* orbits */
-      s += T(18, 72, "ORBIT", 8, GREEN) + T(50, 72, "ROVELL", 8) + T(113, 72, "FRM", 8, TEAL) + T(133, 72, "ECL", 8) + T(162, 72, "PRJ", 8, TEAL) + T(181, 72, "ECL", 8);
+      s += T(18, 72, "ORBIT", 8, GREEN) + T(50, 72, "YOLK", 8) + T(113, 72, "FRM", 8, TEAL) + T(133, 72, "ECL", 8) + T(162, 72, "PRJ", 8, TEAL) + T(181, 72, "ECL", 8);
       ["-- OCL . EL . --", "SMA", "SMI", "PEA", "APA", "ALT", "ESC", "T", "PET", "APT", "VEL", "INC", "LAN", "LPE", "AGP", "TRA"].forEach((t, i) => { s += T(21, 87.5 + i * 10.1, t, 7.4, "#7a7a7a"); if (i) s += T(79, 87.5 + i * 10.1, ["1.766M", "1.674M", "200.3K", "201.4K", "0.0003", "8.124K", "7665K", "3.536K", "0.05°", "6.94°", "70.87°", "3.93°", "25.54°", "50.00K", "K"][i - 1], 7.4, "#5a5a5a", E); });
       s += C(115, 163, 73.5, "#fff", 1.4) + C(115, 163, 64, "#555", 1) + L("M115 161L91 93", "#aaa", 1) + L("M44 182L184 139", "#bbb", 1, ' stroke-dasharray="6 4"');
-      s += T(214, 72, "PLANET", 8) + T(214, 81.5, "TO PLANET", 8) + T(385, 72, "TGT HOME", 8, GREEN, E) + T(385, 81.5, "SRC ROVELL", 8, GREEN, E) + T(215, 113, "TARGET INTERCEPT", 7.4, "#6a6a6a");
+      s += T(214, 72, "PLANET", 8) + T(214, 81.5, "TO PLANET", 8) + T(385, 72, "TGT HOME", 8, GREEN, E) + T(385, 81.5, "SRC YOLK", 8, GREEN, E) + T(215, 113, "TARGET INTERCEPT", 7.4, "#6a6a6a");
       [["TEJ", "0.000", 133], ["MHD", "53.533", 143], ["EJA", "2.42°", 163.5], ["KNA", "0.44°", 174], ["RIN", "0.28°", 184], ["PEA", "594.90M", 194]].forEach(([a, v, y]) => { s += T(215, y, a, 7.4, "#7a7a7a") + T(243, y, v, 7.4, "#5a5a5a"); });
       s += C(305.5, 163, 73.5, "#fff", 1.4) + C(305.5, 163, 29, "#777", 1) + C(305.5, 163, 4, "#ddd", 1) + D(305.5, 163, 1.4, "#fff") + `<ellipse cx="316" cy="175" rx="56" ry="38" transform="rotate(48 316 175)" fill="none" stroke="#999" stroke-width="1" stroke-dasharray="4 3"/>` + L("M308 166L355 217", "#bbb", 1.2) + L("M303 166L280 193", "#ddd", 1, ' stroke-dasharray="3 3"') + `<circle cx="365" cy="120.5" r="5" fill="#000" stroke="#fff" stroke-width="1.3"/>` + D(242.5, 200.5, 2.6, "#fff") + `<path d="M364 197.500l9.5 9.500l-9.5 9.500l-9.5 -9.500z" fill="#000" stroke="#fff" stroke-width="1.3"/>`;
       s += T(188, 266, "NEUTRAL", 7.4, GREEN, E) + T(188, 290, "NEUTRAL", 7.4, GREEN, E) + T(214, 266.5, "G   L1   20.000", 9.6) + T(214, 290, "G   L2   ---", 9.6) + T(188, 587, "RELATIVE", 7.4, GREEN, E) + T(22, 587.5, "+ 00:01:41", 9.4);

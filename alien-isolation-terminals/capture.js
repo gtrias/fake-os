@@ -1,7 +1,7 @@
 "use strict";
 /* Captures of every screen and one whole visit by keyboard and by touch, in headless Chrome.
    node alien-isolation-terminals/capture.js <out-dir> [state ... | flat | phone | page | visits [touch]]     none: everything
-   States are set through window.FRESSA, which is not game interface. */
+   States are set through window.RUSTLE, which is not game interface. */
 const fs = require("node:fs"), path = require("node:path");
 const [, , out, ...wanted] = process.argv;
 if (!out) { console.error("usage: capture.js <out-dir> [state ...]"); process.exit(2); }
@@ -24,10 +24,10 @@ const failures = [], want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ")
   await withChrome(async ({ send, run, open, problems }) => {
     const load = async (width, height, reduce, touch = false, scale = width < 640 ? 2 : 1) => {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch });
-      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: width < 640 }); await run("window.before=1"); await open("/alien-isolation-terminals/"); for (let i = 0; i < 100 && await run("!!window.before || !window.FRESSA").catch(() => true); i++) await sleep(50); /* not the page of the last visit */ await run("document.fonts.ready.then(()=>1)"); await sleep(250);
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: width < 640 }); await run("window.before=1"); await open("/alien-isolation-terminals/"); for (let i = 0; i < 100 && await run("!!window.before || !window.RUSTLE").catch(() => true); i++) await sleep(50); /* not the page of the last visit */ await run("document.fonts.ready.then(()=>1)"); await sleep(250);
     };
     const shot = async (name) => { const s = await send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(path.join(out, `cap_${name}.png`), Buffer.from(s.data, "base64")); console.log(name); };
-    const pose = (code) => run(`(()=>{const F=FRESSA;F.s.frozen=true;${code}})()`);
+    const pose = (code) => run(`(()=>{const F=RUSTLE;F.s.frozen=true;${code}})()`);
     /* The tracker of the comparisons: from the front, without its tilt. */
     const flat = "Object.assign(document.getElementById('tracker').style,{transform:'none',left:0,top:0,bottom:'auto',height:'1033px'});document.getElementById('goal').textContent='';document.getElementById('use').hidden=true;const c=document.getElementById('deck');c.style.visibility='hidden';";
     for (const n of ["tracker", "tracker_back", "tracker_idle", "tracker_dark"]) if (!wanted.length || wanted.includes("flat")) { await load(1560, 1221, true); await pose(STATES[n] + ";" + flat); await sleep(120); await shot(`flat_${n}`); }
@@ -48,8 +48,8 @@ const failures = [], want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ")
       /* walks as a visitor would: where the pale bar points */
       const walk = async (target) => {
         for (let i = 0; i < 900; i++) {
-          const [rel, at, dark, me] = await run("(()=>{const F=FRESSA,w=F.s.world;return [F.W.bearing(w),F.W.reach(w),F.s.dark,[w.me.x,w.me.y]]})()");
-          if (at === target) { await hold(null); await sleep(120); if (await run("FRESSA.W.reach(FRESSA.s.world)") === target) return true; continue; } /* still there after stopping */ if (dark) { await hold(null); await sleep(200); continue; }
+          const [rel, at, dark, me] = await run("(()=>{const F=RUSTLE,w=F.s.world;return [F.W.bearing(w),F.W.reach(w),F.s.dark,[w.me.x,w.me.y]]})()");
+          if (at === target) { await hold(null); await sleep(120); if (await run("RUSTLE.W.reach(RUSTLE.s.world)") === target) return true; continue; } /* still there after stopping */ if (dark) { await hold(null); await sleep(200); continue; }
           await hold(null);
           if (Math.abs(rel) > .2) { const x = rel > 0 ? 330 : 30, by = Math.max(-250, Math.min(250, -rel / .0065)); if (phone) { await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: 160 }] }); await send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + by, y: 160 }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await sleep(60); } else { await hold(rel > 0 ? "turn:1" : "turn:-1"); await sleep(Math.abs(rel) / 1.9 * 900); await hold(null); } }
           else { await hold("go:1"); await sleep(220); }
@@ -59,9 +59,9 @@ const failures = [], want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ")
       const label = (box, text) => `([...document.querySelectorAll('#${box} button')].find((b)=>b.textContent.startsWith(${JSON.stringify(text)})))`;
       const start = Date.now();
       /* one press, and then only waiting: a loaded machine is slow to answer */
-      const sit = async () => { if (phone) await tap("#touch"); else await press("e"); for (let i = 0; i < 40 && !await run("FRESSA.s.world.seated"); i++) await sleep(100); await sleep(100); };
+      const sit = async () => { if (phone) await tap("#touch"); else await press("e"); for (let i = 0; i < 40 && !await run("RUSTLE.s.world.seated"); i++) await sleep(100); await sleep(100); };
       if (phone) await tap("#begin"); else await press("Enter");
-      want(await run("FRESSA.s.view") === "deck", `${way}: in`);
+      want(await run("RUSTLE.s.view") === "deck", `${way}: in`);
       want(await walk("1"), `${way}: at the first desk`); await sit();
       want(/Mine is \d\d/.test(await run("document.getElementById('text').textContent")), `${way}: first locker read`); const a = (await run("document.getElementById('text').textContent")).match(/Mine is (\d\d)/)[1];
       if (phone) { await tap('[data-do="back"]'); await tap('[data-do="back"]'); } else { await press("Escape"); await press("Escape"); }
@@ -70,19 +70,19 @@ const failures = [], want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ")
       if (phone) await tap(label("rows", "NOTE")); else await press("Enter");
       const b = (await run("document.getElementById('text').textContent")).match(/\. (\d\d)\. Say/)[1];
       if (phone) { await tap(label("tabs", "STORES")); for (const d of a + b) await tap(`[data-key="${d}"]`); await tap(label("rows", "SWITCH")); } else { await press("ArrowLeft"); await press("ArrowUp"); await press("ArrowUp"); for (const d of a + b) await press(d); await press("Enter"); }
-      want(await run("FRESSA.s.world.switchDoor"), `${way}: ${a}${b} opens the box, and the door is released`);
+      want(await run("RUSTLE.s.world.switchDoor"), `${way}: ${a}${b} opens the box, and the door is released`);
       if (phone) { await tap('[data-do="back"]'); await tap('[data-do="back"]'); } else { await press("Escape"); await press("Escape"); }
       want(await walk("R"), `${way}: at the board`); await sit();
       if (phone) { await tap(label("systems", "HEATERS")); await tap(label("systems", "SIREN")); await tap(label("places", "LIFT")); await tap(label("systems", "LIFT")); await tap(label("systems", "LOBBY DOOR")); await tap('[data-do="back"]:not(#desk *)'); } else { await press("Enter"); await press("ArrowRight"); await press("Enter"); await press("q"); await press("Enter"); await press("ArrowDown"); await press("Enter"); await press("Escape"); }
-      want(await run("FRESSA.s.world.power.lift && FRESSA.s.world.power.door"), `${way}: power to the lift and the door`);
+      want(await run("RUSTLE.s.world.power.lift && RUSTLE.s.world.power.door"), `${way}: power to the lift and the door`);
       want(await walk("L"), `${way}: at the lift`); if (phone) await tap("#touch"); else await press("e");
       if (phone) await tap("#raise"); else await press(" ");
-      want(!await run("FRESSA.s.world.tracker"), `${way}: tracker down`);
-      for (let i = 0; i < 400 && await run("FRESSA.s.world.lift > 0"); i++) await sleep(100);
-      if (!await run("FRESSA.W.reach(FRESSA.s.world)==='L'")) await walk("L");
+      want(!await run("RUSTLE.s.world.tracker"), `${way}: tracker down`);
+      for (let i = 0; i < 400 && await run("RUSTLE.s.world.lift > 0"); i++) await sleep(100);
+      if (!await run("RUSTLE.W.reach(RUSTLE.s.world)==='L'")) await walk("L");
       if (phone) await tap("#touch"); else await press("e");
-      for (let i = 0; i < 40 && !await run("FRESSA.s.ended"); i++) await sleep(100);
-      want(await run("FRESSA.s.ended") === true, `${way}: up. ${(await run("document.getElementById('card-text').textContent")).split("\n").pop()} (${Math.round((Date.now() - start) / 1000)} s)`); await shot(`visit_${way}`);
+      for (let i = 0; i < 40 && !await run("RUSTLE.s.ended"); i++) await sleep(100);
+      want(await run("RUSTLE.s.ended") === true, `${way}: up. ${(await run("document.getElementById('card-text').textContent")).split("\n").pop()} (${Math.round((Date.now() - start) / 1000)} s)`); await shot(`visit_${way}`);
     }
     want(!problems.length, "console without errors" + problems.join(" | "));
   });

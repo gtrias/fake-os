@@ -1,8 +1,8 @@
 "use strict";
-/* OBAGA: a homage to the main computer of a far base of 1975. State, controls, keys, pointer and sound.
-   The names and the text are the tribute's own. OBAGA.* are hooks for the tests and the captures. */
+/* NORTHSLOPE: a homage to the main computer of a far base of 1975. State, controls, keys, pointer and sound.
+   The names and the text are the tribute's own. NORTHSLOPE.* are hooks for the tests and the captures. */
 (() => {
-  const { story, scenes } = OBAGA, $ = (id) => document.getElementById(id);
+  const { story, scenes } = NORTHSLOPE, $ = (id) => document.getElementById(id);
   const calmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TABS = ["wall", "panels", "hand", "monitors", "cards"];
   const TITLES = { wall: "The big screen of the base", panels: "A panel with 81 keys without labels, and a printer of paper slips", far: "The whole wall of panels, eight banks", hand: "The hand set, with a small screen", monitors: "Four monitors under the big screen", cards: "The desk of punched cards" };
@@ -10,7 +10,7 @@
   /* Times in seconds. No permitted source shows them moving, so all of them are provisional. */
   const LETTERS = 20, STAY = 1.5, PER_LETTER = .075, FEED = 1.5, CARD = 1.1, BEAT = .42, SILENCE = 2, AGAIN = 17;
 
-  const INTRO = "Obaga is a water station on the night side of a far world. Something knocks under the ice, and the drill has stopped. Does it go on?";
+  const INTRO = "Northslope is a water station on the night side of a far world. Something knocks under the ice, and the drill has stopped. Does it go on?";
   const size = (page) => page.reduce((n, row) => n + row.length, 0); // letters of a page
   const fresh = () => ({
     scene: "wall", part: "", stage: "open", end: null, kept: false, clock: 0, beat: 0, frame: 0, blink: true, calm: calmQuery.matches,
@@ -23,7 +23,7 @@
     monitors: { at: { left: 0, right: 0, upper: 0, lower: 0 }, off: {}, hold: null, down: null },
     cards: { down: null, fed: 0, out: null, held: false, lamps: false, kind: null }, pumps: [],
   });
-  const G = OBAGA.G = fresh();
+  const G = NORTHSLOPE.G = fresh();
   let dirty = true, held = false, filmed = 0;
   const SEED = 1999, seed = { n: SEED }, dice = () => (seed.n = (seed.n * 48271) % 2147483647) / 2147483647;
 
@@ -294,7 +294,7 @@
   }
   let noise = null;
   function grain(g) { // the grain of the film, on what stands still
-    if (!noise) { noise = document.createElement("canvas"); noise.width = noise.height = 160; const n = noise.getContext("2d"), d = OBAGA.ink.dice(7); for (let i = 0; i < 9000; i++) { const v = d(); n.fillStyle = v < .5 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.045)"; n.fillRect(Math.floor(d() * 160), Math.floor(d() * 160), 1 + (v > .9 || v < .1), 1); } }
+    if (!noise) { noise = document.createElement("canvas"); noise.width = noise.height = 160; const n = noise.getContext("2d"), d = NORTHSLOPE.ink.dice(7); for (let i = 0; i < 9000; i++) { const v = d(); n.fillStyle = v < .5 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.045)"; n.fillRect(Math.floor(d() * 160), Math.floor(d() * 160), 1 + (v > .9 || v < .1), 1); } }
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(noise, "repeat"); g.fillRect(0, 0, back.width, back.height);
   }
   function paint() {
@@ -366,6 +366,6 @@
 
   let last = 0;
   function loop(now) { if (!held) step(Math.min(.1, (now - last) / 1000 || 0)); last = now; window.requestAnimationFrame(loop); }
-  Object.assign(OBAGA, { go, ask, use, answer, choose, nextPage, restart, paint, place, refresh, hold: () => { held = true; }, run: (s) => { for (let t = 0; t < s; t += .05) step(.05); paint(); }, view: () => V });
+  Object.assign(NORTHSLOPE, { go, ask, use, answer, choose, nextPage, restart, paint, place, refresh, hold: () => { held = true; }, run: (s) => { for (let t = 0; t < s; t += .05) step(.05); paint(); }, view: () => V });
   place(); refresh(); focusMain(); window.requestAnimationFrame(loop);
 })();

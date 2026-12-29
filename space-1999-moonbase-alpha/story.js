@@ -1,7 +1,7 @@
 "use strict";
-/* OBAGA: what the base knows. Pages of the wall, the 81 slips behind the keypad, the ways to answer and
+/* NORTHSLOPE: what the base knows. Pages of the wall, the 81 slips behind the keypad, the ways to answer and
    what follows, and the code of the punched cards. No page and no drawing here. */
-OBAGA.story = (() => {
+NORTHSLOPE.story = (() => {
   /* The keypad has no labels, as in the series. In this tribute a column is a subject and a row is a shift. */
   const COLUMNS = [
     { name: "the drill", code: "DR", tone: "red", say: "First red column" },
@@ -57,7 +57,7 @@ OBAGA.story = (() => {
   }
 
   /* Pages of the wall: every page is a list of short lines. */
-  const OPENING = [["OBAGA", "WATER STATION", "SHIFT 9"], ["SOMETHING", "KNOCKS", "UNDER THE ICE"], ["DO WE DRILL ON?"]];
+  const OPENING = [["NORTHSLOPE", "WATER STATION", "SHIFT 9"], ["SOMETHING", "KNOCKS", "UNDER THE ICE"], ["DO WE DRILL ON?"]];
   const ASK = ["ASK ME"];
   const QUESTIONS = {
     count: { label: "What can you count?", pages: [["COUNTED", "1 WATER: 11 SHIFTS", "2 ICE LEFT: 2 M", "3 KNOCKS: 8 SHIFTS"], ["THAT IS ALL", "I CAN COUNT"]] },

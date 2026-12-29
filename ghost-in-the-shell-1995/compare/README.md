@@ -1,11 +1,11 @@
-# GUAITA — comparisons against the reference frames
+# LOOKOUT — comparisons against the reference frames
 
 Frame on the left, build on the right, same scale. The frames are in
 `../../refs/ghost-in-the-shell-1995/`; the source URLs are in
 [docs/ghost-in-the-shell-1995.md](../../docs/ghost-in-the-shell-1995.md).
 
 Captures made with `node ghost-in-the-shell-1995/capture.js <out-dir>`:
-headless Chrome, 1240x860, states set with the `window.GUAITA` hooks (not film
+headless Chrome, 1240x860, states set with the `window.LOOKOUT` hooks (not film
 UI). The figures of the bays and of the status board are set close to those of
 the frame.
 

@@ -1,4 +1,4 @@
-/* ARGILA: page and layout. The colours of the drawings are in app.js, next to
+/* CLAY: page and layout. The colours of the drawings are in app.js, next to
    the shapes, sampled on the frames. Typefaces: Montserrat and Barlow, both SIL
    Open Font License (round-OFL.txt, sign-OFL.txt); the series' are not known. */
 @font-face { font-family: "Clay Round"; font-weight: 300 800; src: url("round.woff2") format("woff2"); }

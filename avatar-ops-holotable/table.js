@@ -3,7 +3,7 @@
 (function (root) {
   const G = root.GROUND, L = root.GLASS, { clamp } = G, TAU = Math.PI * 2, W = 1280, H = 716;
   const CYAN = "#3fe0cc", YELLOW = "#c9c22a", ORANGE = "#f39a22";
-  const font = (c, n, w = 700) => { c.font = `${w} ${n}px Llindar, 'Arial Narrow', sans-serif`; };
+  const font = (c, n, w = 700) => { c.font = `${w} ${n}px Threshold, 'Arial Narrow', sans-serif`; };
   function room() {
     const cv = L.make(W, H), c = cv.getContext("2d"); let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1a2226"); g.addColorStop(.32, "#10181c"); g.addColorStop(1, "#070c10"); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.filter = "blur(2px)"; c.fillStyle = "#222c30"; c.fillRect(0, 96, W, 6); c.fillRect(0, 142, W, 40); c.fillStyle = "#0b1114"; c.fillRect(0, 182, W, 10); c.fillStyle = "#1c2529"; c.fillRect(0, 222, W, 58); c.fillStyle = "#2a3539"; c.fillRect(0, 278, W, 4);

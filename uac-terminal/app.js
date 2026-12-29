@@ -293,5 +293,5 @@
   let last = null; const loop = (ms) => { if (!frozen && last !== null) step(Math.min(.1, (ms - last) / 1000)); last = ms; requestAnimationFrame(loop); };
   begin(); requestAnimationFrame(loop);
   /* For tests and captures; not part of the station. */
-  globalThis.RESCLOSA = { begin, show, step, freeze(on = true) { frozen = on; }, get base() { return base; }, get ui() { return ui; }, actions: ACTIONS };
+  globalThis.WEIR = { begin, show, step, freeze(on = true) { frozen = on; }, get base() { return base; }, get ui() { return ui; }, actions: ACTIONS };
 })();

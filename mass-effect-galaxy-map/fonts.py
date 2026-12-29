@@ -1,4 +1,4 @@
-"""Draws the two typefaces of SINGLADURA and writes them as .woff files.
+"""Draws the two typefaces of DAYSAIL and writes them as .woff files.
 They are the tribute's own: one skeleton of lines, drawn wide for the titles and
 narrow for the texts. Needs fonttools; run it only to change a letter:
     python3 mass-effect-galaxy-map/fonts.py
@@ -118,5 +118,5 @@ def build(name, cap, x, d, s, wide, gap, space, radius, narrow=1):
 
 
 if __name__ == "__main__":
-    build("Singladura Text", 700, 525, -170, 112, 322, 96, 235, 105, .92)
-    build("Singladura Title", 700, 530, -175, 145, 550, 100, 420, 150, 1)
+    build("Daysail Text", 700, 525, -170, 112, 322, 96, 235, 105, .92)
+    build("Daysail Title", 700, 530, -175, 145, 550, 100, 420, 150, 1)

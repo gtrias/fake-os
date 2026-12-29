@@ -1,4 +1,4 @@
-/* ESTOA. The picture is a canvas that fills the stage; under it, the controls as plain page elements. */
+/* EBBTIDE. The picture is a canvas that fills the stage; under it, the controls as plain page elements. */
 :root { --night: #0b0608; --panel: #171013; --line: #4b3a3c; --text: #efe6d2; --soft: #b9aa9c; --yellow: #f6efa0; --call: #f0e860; --ink: #2a1814; --mono: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
 * { box-sizing: border-box; }
 html { background: var(--night); color-scheme: dark; }

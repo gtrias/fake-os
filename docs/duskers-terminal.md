@@ -1,4 +1,4 @@
-# GARFI — homage to the drone terminal of Duskers (2016)
+# GRAPNEL — homage to the drone terminal of Duskers (2016)
 
 ## Intent
 
@@ -9,7 +9,7 @@ ships. Reference dossier: `memory/research/duskers-terminal.md`. Frames:
 
 The dossier says that the name, the logo, the names of ships, systems and drones,
 the texts, the signs, the typefaces and the sounds are protected. This one is
-called **GARFI** (a grappling hook, in Catalan). Its wrecks, drones, plans, signs,
+called **GRAPNEL** (a small anchor with hooks, thrown to catch and tow a wreck). Its wrecks, drones, plans, signs,
 words, letters and beeps are our own. Composition, proportions, colours and the
 syntax of the orders follow the game.
 
@@ -99,8 +99,8 @@ a card that lights and fades in 1.10, 0.77 and 0.60 s.
 
 ```bash
 node duskers-terminal/test.js
-node duskers-terminal/capture.js /tmp/garfi          # all states
-node duskers-terminal/capture.js --play /tmp/garfi   # the whole way, with real keys and touches
+node duskers-terminal/capture.js /tmp/grapnel          # all states
+node duskers-terminal/capture.js --play /tmp/grapnel   # the whole way, with real keys and touches
 ```
 
 ## Motion and sound
