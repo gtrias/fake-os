@@ -42,7 +42,7 @@ const TANDEM = (() => {
   /* ---- words ---- */
   const say = (text, time) => { if ($("news").textContent !== text) $("news").textContent = text; newsUntil = clock + time; };
   const words = () => {
-    const go = moving(); $("goal").textContent = STORY.goal[S.step]; $("note").textContent = S.step === "done" ? STORY.ending(S) : S.two && STORY.two[S.step] || STORY.note[S.step];
+    const go = moving(); $("goal").textContent = STORY.title(S); $("note").textContent = STORY.text(S);
     for (const [id, off] of [["go", go], ["pair", go], ["right-pad", !go], ["pause", !go], ["left-pad", !go || !S.two]]) $(id).hidden = off; for (const id of ["left-pad", "right-pad"]) $(id).classList.toggle("two", S.two); $("right-pad").firstElementChild.textContent = S.two ? "Right half" : "Right half: you";
     $("go").textContent = S.step === "done" ? "Again, with Ines" : "Step in as the right half"; $("pair").textContent = S.step === "done" ? "Again, two people" : "Two people at this keyboard"; stage.classList.toggle("moving", go); stage.style.touchAction = go ? "none" : "auto"; reading();
   };

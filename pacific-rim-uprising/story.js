@@ -20,7 +20,16 @@ const STORY = (() => {
     turn: "Stay with her, and the machine turns by itself.",
     gate: "Each of you has one leaf of the gate.",
   };
-  const two = { dark: "TIDEBREAKER is seventy metres tall and slow. The storm took the lighthouse of Averil Sound and left the harbour gate open. High water comes this evening. The left half is the person beside you.", sync: "Left half: W A S D, red. Right half: arrow keys, orange. On a touch screen, each one drags a side of the visor." };
+  /* Two people: no Ines, and "you" is both of them. Only what differs. */
+  const two = {
+    goal: { sync: "Bring your two rings together.", gate: "Push the gate shut. The current pulls at the right half." },
+    note: {
+      sync: "Left half: W A S D, red. Right half: arrow keys, orange. On a touch screen, each one drags a side of the visor.",
+      raise: "The nearer you are to each other, the faster it rises. Too far apart, and the tower slips back.",
+      turn: "Stay together, and the machine turns by itself.",
+    },
+  };
+  const title = (S) => S.two && two.goal[S.step] || goal[S.step], text = (S) => S.step === "done" ? ending(S) : S.two && two.note[S.step] || note[S.step];
   const by = (S) => S.two ? "" : "Ines: ";
   const says = {
     sync: (S) => S.two ? "Meet in the middle, and stay there." : "Ines: Evening. Come to me, and hold still when we touch.",
@@ -33,9 +42,9 @@ const STORY = (() => {
     found: (S) => by(S) + "There you are. Go on.",
     slip: () => "It slips. Come closer, then lift.",
     grip: (S) => by(S) + "There she lies. Hands down, slowly.",
-    raise: (S) => by(S) + "I have my side. Have you got yours? Up.",
+    raise: (S) => S.two ? "One side each. Up." : "Ines: I have my side. Have you got yours? Up.",
     turn: (S) => by(S) + "She stands. Look at that. Now the gate.",
-    gate: (S) => by(S) + "You take the right leaf. I take the left.",
+    gate: (S) => S.two ? "One leaf each. Push." : "Ines: You take the right leaf. I take the left.",
     late: (S) => by(S) + "The water is in Fish Street. Nobody is there. We shut it all the same.",
     done: () => "",
   };
@@ -53,6 +62,6 @@ const STORY = (() => {
     const tide = S.late ? "The water came first: Fish Street is wet up to the second step." : `The tide stands at ${number(S.tide / 100, 2)} m, outside. Fish Street is dry.`;
     return `${tide} You moved as one for ${share} % of ${time} minutes; the widest gap was ${number(S.widest * 4)} m. ${share > 90 ? (S.two ? "One would think it was one person." : "Ines: Same time tomorrow?") : (S.two ? "Change sides, and try again." : "Ines: Not bad, for two people.")}`;
   };
-  return { goal, note, two, says, hint, reading, ending };
+  return { title, text, says, hint, reading, ending };
 })();
 if (typeof module !== "undefined") module.exports = STORY;
