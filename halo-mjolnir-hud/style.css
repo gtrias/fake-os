@@ -51,6 +51,8 @@ svg { display: block; overflow: visible; }
 #gun { right: 0; bottom: 0; width: calc(880 * var(--g)); transition: translate .35s, rotate .35s; transform-origin: 100% 100%; }
 #gun.away { translate: 4% 42%; rotate: 9deg; }
 #gun.kick .body { transform: translate(5px, 3px); }
+/* Our own help in Waking, in the colour of the lamp and not of the display. */
+#way { width: calc(52 * var(--u)); translate: -50% -50%; fill: #ffd98a; stroke: #1a1410; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
 #notes { left: calc(52 * var(--u)); top: calc(143 * var(--u)); font: 600 calc(21 * var(--u)) / calc(28 * var(--u)) "Trebuchet MS", "DejaVu Sans Condensed", "Liberation Sans", sans-serif; letter-spacing: .02em; color: var(--note); text-shadow: 0 0 calc(3 * var(--u)) #000c, 0 0 calc(9 * var(--u)) #0009; }
 #notes p { margin: 0; transition: opacity 1s; }
 #notes p.old { opacity: .45; }

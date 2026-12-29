@@ -27,8 +27,8 @@ const STATES = {   /* script, [width of the window, whole page] */
   "none": suit("jars: 0") + "S.suit.tools[0].spare = 0;",
   "wake1": wake("health", .5), "wake2": wake("health", 1.8), "wake4": wake("health", 2.6), "wake6": wake("health", 3.7), "wake8": wake("health", 5),
   "wakeShield": wake("shield", 1, "shield: .22, warn: true"), "wakeEmpty": wake("spark", 3, "shield: 0, warn: true, struck: true"), "wakeFull": wake("ready", 1, "shield: 1"),
-  "wakeLook": wake("look", 1),
-  "page": ["", 1440, true], "phone": ["", 360, true], "phoneWake": [wake("look", 1), 360, true],
+  "wakeLook": wake("look", 1), "wakeAway": wake("look", 1, "look: 1") + "S.me.pitch = .6;",
+  "page": ["", 1440, true], "phone": ["", 360, true], "phoneWake": [wake("look", 1), 360, true], "phoneAway": [wake("look", 1, "look: 1") + "S.me.pitch = .6;", 360, true],
 };
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

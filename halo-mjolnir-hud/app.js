@@ -88,7 +88,7 @@
   const S = {
     view: "field", suit: U.create(), wake: U.createWake(), me: { x: 0, z: 0, yaw: 0, pitch: 0 }, world: null,
     has: { tool: true, tracker: true, shield: true }, blips: [], notes: [], prompt: "", ping: 0, clock: 0, sound: false,
-    invert: false, idle: 99, moving: false, down: 0, turnTo: null, burst: 0, picked: 0, dry: false, flashed: -1, frozen: false,
+    invert: false, idle: 99, moving: false, down: 0, turnTo: null, burst: 0, picked: 0, dry: false, flashed: -1, frozen: false, task: "", away: "",
   };
   const held = new Set();
 
@@ -154,6 +154,11 @@
       $("bloom").setAttribute("fill", { red: "#f05a58", yellow: "#f0a04a", blue: "var(--lamp)" }[tone]);
     });
     once("empty", waking && w.stage === "health", () => { $("empty").style.display = waking && w.stage === "health" ? "none" : ""; });
+    const away = lampAway();
+    once("way", away ? [away.x, away.y, away.turn].join() : "", () => {
+      $("way").style.display = away ? "" : "none";
+      if (away) Object.assign($("way").style, { left: away.x + "%", top: away.y + "%", rotate: away.turn + "deg" });
+    });
     const prompt = waking || !tool ? "" : s.refill > 0 ? "" : !t.mag && !t.spare ? "Nothing left. Change tool: Q" : U.isLow(s) && t.spare ? "Refill: R" : "";
     once("prompt", prompt, () => { $("prompt").textContent = prompt; });
   }
@@ -340,6 +345,22 @@
     ready: ["Shield full. Press Enter", "Press Enter or Continue for the spark test."],
     done: ["Suit awake. Press Enter", "Shield and health are ready. Press Enter to go outside; the tool and the tracker come there."],
   };
+  /* How far to turn, right and up, to face the lit lamp. */
+  function toLamp() {
+    const [x, y, z] = V.LAMPS[U.LOOKS[S.wake.look]], p = U.relative(S.me, x, z);
+    return { right: Math.atan2(p.x, p.z), up: Math.atan2(y - V.EYE, Math.hypot(p.x, p.z)) - S.me.pitch };
+  }
+  /* Our own help, not in the game: where the lit lamp is when it is out of the
+     picture. Place of the arrow in % of the stage, its turn, and the words. */
+  function lampAway() {
+    if (S.view !== "wake" || S.wake.stage !== "look") return null;
+    const { width: w, height: h } = $("scene");
+    if (V.inPicture(S.me, w, h, V.LAMPS[U.LOOKS[S.wake.look]])) return null;
+    const { right, up } = toLamp();
+    const k = Math.min(.44 * w / Math.abs(right), (up > 0 ? .34 : .42) * h / Math.abs(up));      /* below the health lamps */
+    const words = [Math.abs(up) > .08 && (up > 0 ? "up" : "down"), Math.abs(right) > .09 && (right > 0 ? "to the right" : "to the left")].filter(Boolean).join(" and ");
+    return { x: n1(50 + right * k / w * 100), y: n1(50 - up * k / h * 100), turn: Math.round(Math.atan2(-up, right) * 360 / TAU), words };
+  }
   function wake(dt) {
     const me = S.me, w = S.wake, on = (k) => held.has(k);
     if (w.stage !== "dark" && w.stage !== "health") {
@@ -350,16 +371,19 @@
     me.x = Math.max(-2.6, Math.min(2.6, me.x + Math.sin(me.yaw) * go * dt * 2)); me.z = Math.max(-1.5, Math.min(V.MARK + .3, me.z + Math.cos(me.yaw) * go * dt * 2));
     let seen = false;
     if (w.stage === "look") {
-      const [x, y, z] = V.LAMPS[U.LOOKS[w.look]], p = U.relative(me, x, z);
-      seen = Math.abs(Math.atan2(p.x, p.z)) < .09 && Math.abs(Math.atan2(y - V.EYE, Math.hypot(p.x, p.z)) - me.pitch) < .08;
+      const { right, up } = toLamp();
+      seen = Math.abs(right) < .09 && Math.abs(up) < .08;
     }
     for (const e of U.stepWake(w, dt, { seen, there: Math.hypot(me.x, me.z - V.MARK) < .8 })) {
       if (WORDS[e]) { note(WORDS[e][0]); say(WORDS[e][1]); }
       if (e === "lamp" || e === "seen") noise.lamp();
-      if (e === "seen" && w.stage === "look") say(`Good. Now the lamp ${{ right: "at the right", up: "above", down: "below" }[U.LOOKS[w.look]]}.`);
+      if (e === "look") { S.task = WORDS.look[1]; S.away = ""; }
+      if (e === "seen" && w.stage === "look") { S.task = `Good. Now the lamp ${{ right: "at the right", up: "above", down: "below" }[U.LOOKS[w.look]]}.`; S.away = ""; say(S.task); }
       if (e === "shield" || e === "charging") noise.charging();
       if (e === "struck") { flash("test"); noise.empty(); note("Spark test"); say("One spark takes the whole shield. It grows back by itself."); }
     }
+    const away = lampAway()?.words || "";
+    if (w.stage === "look" && away !== S.away) { S.away = away; say(away ? `${S.task} The lit lamp is out of the picture: ${away}.` : S.task); }
     once("next", ["ready", "done"].includes(w.stage), () => $("next").setAttribute("aria-disabled", String(!["ready", "done"].includes(w.stage))));
   }
 

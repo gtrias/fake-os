@@ -49,3 +49,24 @@ export function load() {
 }
 
 export const loadVerified = () => (existsSync(VERIFIED) ? JSON.parse(readFileSync(VERIFIED, "utf8")) : {});
+
+const cmpText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The published references: valid, verified and unique, in a stable order. Throws on an invalid entry. */
+export function references() {
+  const verified = loadVerified();
+  const seen = new Set();
+  const entries = [];
+  const invalid = [];
+  for (const { at, e, problem } of load()) {
+    if (problem) invalid.push(`${at} invalid: ${problem}`);
+    else if (!seen.has(key(e)) && verified[hash(e)]) {
+      seen.add(key(e));
+      entries.push(e);
+    }
+  }
+  if (invalid.length) throw new Error(invalid.join("\n"));
+  return entries.sort((a, b) =>
+    a.year - b.year || cmpText(a.name, b.name) || cmpText(a.work, b.work) ||
+    cmpText(a.franchise, b.franchise) || cmpText(a.source, b.source));
+}

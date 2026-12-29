@@ -24,6 +24,13 @@
     const flat = ([x, y, z]) => [w / 2 + f * x / z, h / 2 - f * y / z];
     return { f, view, flat, w, h };
   }
+  /* Is this point inside a picture of w x h? */
+  function inPicture(me, w, h, point) {
+    const cam = camera(me, w, h), v = cam.view(...point);
+    if (v[2] <= NEAR) return false;
+    const [x, y] = cam.flat(v);
+    return x >= 0 && x <= w && y >= 0 && y <= h;
+  }
   function polygon(g, cam, points, fill) {
     const v = points.map((p) => cam.view(...p)), out = [];
     v.forEach((a, i) => {
@@ -191,5 +198,5 @@
     }
   }
 
-  root.SCENE = { works, room, wrap, HEAPS, EDGE, LAMPS, EYE, MARK };
+  root.SCENE = { works, room, inPicture, wrap, HEAPS, EDGE, LAMPS, EYE, MARK };
 })(window);

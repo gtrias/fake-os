@@ -1,0 +1,98 @@
+<h1>GALENA — tribute to the Codec</h1>
+<p class="subtitle">Two green faces, a dial between them, and the talk in grey on black</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Metal Gear Solid, video game for PlayStation</td></tr>
+      <tr><th>Year</th><td>1998</td></tr>
+      <tr><th>Direction</th><td>Hideo Kojima. Art direction and characters: Yoji Shinkawa (C). No source credits the design of the radio screen.</td></tr>
+      <tr><th>System</th><td>The Codec, the radio of the main character. Name, characters and portraits belong to Konami.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout and rhythm are measured on frames (A-), the palette comes from the dossier (A-) and the controls from the manual (B); name, people, frequencies, talks and ring are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#a8f0e0" title="lit figures (A-)"></span><span class="swatch" style="background:#c8f4f4" title="lit bars (A-)"></span><span class="swatch" style="background:#284038" title="unlit parts (A-)"></span><span class="swatch" style="background:#081814" title="dial and labels (A-)"></span><span class="swatch" style="background:#d0d0d0" title="text (A-)"></span><span class="swatch" style="background:#f82020" title="call plate (A-, dossier)"></span></span>
+        #a8f0e0, #c8f4f4, #284038, #081814, #d0d0d0, #f82020, on black.</td></tr>
+      <tr><th>Typography</th><td>Unknown in the game: seven-segment figures, wide bitmap capitals, and a proportional sans serif for the talk. The tribute draws its own figures and capitals, and sets the talk in the visitor’s sans serif on the grid of the game.</td></tr>
+      <tr><th>Behavior</th><td>The visitor answers a call, moves the text on, tunes 0.01 at a time, transmits, and picks a contact from the memory. One station has to be found outside the radio. Works by keyboard, mouse and touch.</td></tr>
+      <tr><th>Folder</th><td><code>mgs-codec/</code> · <a href="../mgs-codec/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Metal Gear Solid the player works alone, and the rest of the cast speaks by radio. A red plate blinks over the game when somebody calls. The screen goes black, the frequency lights up, then the dial, the signal bars and two portraits. The text appears below in whole blocks, without a frame and without the name of the speaker. After a received call the radio goes out and the game comes back.</p>
+  <h3>How the interactive version works</h3>
+  <p>The visitor keeps watch on a snowed-in dam and hears about it from seven stations. The picture is painted on the 320 x 224 grid of the game. The eight portraits are drawn in code, as shapes reduced to 52 x 89 pixels. The hooks <code>window.GALENA.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <ul class="frames">
+    <li>S1: received call, two lines of text. Clip SD, part 2, 2:25.5.</li>
+    <li>S1: call made by tuning, PTT lit. Clip SD, part 3, 2:45.0.</li>
+    <li>S1: call from the memory, four lines and the marker. Clip SD, part 13, 4:05.2.</li>
+    <li>S2: the call plate over the game. Clip SD, part 7, 5:53.9.</li>
+    <li>S2: the call plate. Spanish PlayStation manual, page 21.</li>
+    <li>S3: the idle dial. Clip SD, part 13, 3:55.6.</li>
+    <li>S3: tuning, left arrow held. Clip SD, part 3, 2:09.0.</li>
+    <li>S4: the memory. Clip SD, part 13, 4:02.2.</li>
+    <li>The portraits open from a strip. Clip SD, part 2, 2:25.3.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame, with the second of the clip in its name · <span class="lbl lb">B</span> official or production material · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Two portraits, dial in the middle, text on black without a box</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, parts 2, 3 and 13; placed to about one pixel</td></tr>
+<tr><td>Nine signal bars with a curved edge</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD; they rest at eight. That they move with the voice comes from the dossier</td></tr>
+<tr><td>Large figures over dark eights, the first two smaller</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD</td></tr>
+<tr><td>PTT lit when the call is tuned, MEMORY lit when it comes from the memory</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, 2:45.0 and 4:05.2; both dark on a received call</td></tr>
+<tr><td>Grey ▼ when the text can move on</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD; it appears with the text</td></tr>
+<tr><td>Red CALL plate with PUSH SELECT, at a fixed place, blinking in pairs</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, parts 1 and 7; also printed in the manual (B)</td></tr>
+<tr><td>Idle dial with PRESS SELECT TO EXIT blinking, arrow lit while tuning</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, parts 3 and 13</td></tr>
+<tr><td>Held arrow: a step, 0.37 s, then 30 steps a second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, part 3, 2:07–2:09</td></tr>
+<tr><td>Memory in two columns, chosen name bright and bold, rows that slide out</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, part 13; six contacts there, eight cells in the dossier</td></tr>
+<tr><td>Opening and closing in layers, portraits from a thin strip</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, part 2, 2:23–2:28</td></tr>
+<tr><td>Received call closes the radio, tuned call goes back to the dial</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip SD, parts 2 and 3</td></tr>
+<tr><td>Palette</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier; clip SD is too dark for colours</td></tr>
+<tr><td>Thin frame, boxes behind labels, arrows and frequencies, lines under the names</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>only in the dossier; not visible in the frames used here</td></tr>
+<tr><td>Pad: left and right tune, up transmits, down opens the memory, Select answers and leaves</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual</td></tr>
+<tr><td>NO RESPONSE on an empty frequency</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual; its place and time on screen are an inference (I)</td></tr>
+<tr><td>Colours of lit edges, rails, exit line, unchosen names and ▼</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>only their relative brightness was seen</td></tr>
+<tr><td>Name GALENA, portraits, contacts, frequencies, talks, letters, place of S2</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Ring</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the ring of the game is not copied</td></tr>
+<tr><td>Saving screen, radar, sounds of the game</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Colours of the lit edges, the rails, the exit line, the unchosen names and the ▼: the dossier did not measure them and the clip is too dark. Only their relative brightness was seen.</li>
+<li>The thin frame and the boxes behind labels and arrows: described in the dossier, not visible in the frames used here.</li>
+<li>Frame, boxes and lines of the memory window: described in the dossier on the PC version, not visible here.</li>
+<li>Levels of the bars while someone speaks and length of each turn: the player of the clip skips the talks.</li>
+<li>Range of the dial and its wrap at the ends.</li>
+<li>Place and time on screen of NO RESPONSE: the manual gives the words, no frame shows them.</li>
+<li>Not built: the saving screen, which is another screen of the game, and the boxed text, which belongs to later games.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/metal-gear-solid-codec.md</code></li>
+<li>Clip SD: <a href="https://archive.org/details/MetalGearSolid_Extreme_15402">Metal Gear Solid (PS), Extreme mode, 1:54:02, by Matt Powell</a>, Speed Demos Archive, archive.org</li>
+<li>Printed manual: <a href="https://archive.org/details/SLES01734_Manual_JPG">Spanish PlayStation edition, SLES-01734, archive.org</a></li>
+<li>Digital manual: <a href="https://secure.cdn.us.playstation.com/manuals/classic/games/metal-gear-solid-manual-en.pdf">PlayStation, 2018, in English</a></li>
+<li>Dates and credits: <a href="https://en.wikipedia.org/wiki/Metal_Gear_Solid_(1998_video_game)">Wikipedia, Metal Gear Solid (1998)</a>, as cited by the dossier</li>
+<li>Documentation post: <a href="mgs-codec.md">mgs-codec.md</a></li>
+  </ul>
+</section>

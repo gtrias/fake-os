@@ -139,6 +139,13 @@ strays still walk, because the tracker is about movement.
 Sound is synthesised here, not taken from the game, and off by default. The
 dossier has no data on the original sounds.
 
+## Help added by us
+
+In Waking, when the lit lamp is out of the picture, an arrow at the edge points to
+it and the status line says the direction, for example “down and to the right”.
+The game has no such arrow in the frames used here; it is the tribute's own, in the colour of
+the lamp and not of the display.
+
 ## Provisional
 
 - How often the tracker refreshes, and the speed of its ring. Two still images are all there is.

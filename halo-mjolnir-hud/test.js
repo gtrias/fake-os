@@ -152,6 +152,21 @@ test("waking: look, walk, shield, wait, spark, and the shield back; then tool an
   p.tap("Enter"); assert.equal(p.S.view, "field"); assert.equal(p.$("ammo").style.display, "none"); p.tap("g"); assert.equal(p.S.suit.jars, 4, "no jar without the tool");
   p.down("w"); p.run(1.2); p.up("w"); assert.equal(p.$("ammo").style.display, ""); assert.equal(p.$("tracker").style.display, "none"); p.run(3.2); assert.equal(p.$("tracker").style.display, ""); assert.deepEqual(p.bad, []);
 });
+test("waking: an arrow and the status line say where the lit lamp is when it is out of the picture", () => {
+  for (const width of [1200, 360]) {
+    const p = boot({ width }); p.tap("F2"); p.run(9.1); const way = p.$("way").style, status = () => p.$("status").textContent;
+    assert.equal(p.S.wake.stage, "look"); assert.equal(way.display, "none", "the first lamp is in the picture"); assert.doesNotMatch(status(), /out of the picture/);
+    p.S.wake.look = 1; Object.assign(p.S.me, { yaw: 0, pitch: .6 }); p.run(.02);      /* the ceiling */
+    assert.equal(way.display, ""); assert.match(status(), /out of the picture: down and to the right\.$/);
+    assert.ok(parseFloat(way.left) > 55 && parseFloat(way.top) > 85, "lower edge, right half"); const turn = parseFloat(way.rotate); assert.ok(turn > 0 && turn < 90, "points down and right");
+    p.down("ArrowRight"); p.run(.42); p.up("ArrowRight"); assert.equal(p.S.wake.look, 1, "right alone does not reach it"); assert.match(status(), /: down\.$/); near(parseFloat(way.rotate), 90, 8, "now straight down");
+    p.down("ArrowDown"); p.run(.4); assert.equal(way.display, "none", "in the picture again"); assert.doesNotMatch(status(), /out of the picture/); p.run(.3); p.up("ArrowDown"); assert.equal(p.S.wake.look, 2, "and found");
+    for (const [look, yaw, pitch, words, x, y] of [[0, 2, 0, "to the left", 6, 50], [1, -2, 0, "to the right", 94, 50], [2, .37, -.6, "up and to the left", null, 16], [3, .37, .6, "down and to the left", null, 92], [0, -.37 + Math.PI - .01, -.6, "up and to the left", 6, null]]) {
+      p.S.wake.look = look; Object.assign(p.S.me, { yaw, pitch }); p.run(.02); assert.ok(status().endsWith(`: ${words}.`), status()); if (x) near(parseFloat(way.left), x, .1, words); if (y) near(parseFloat(way.top), y, .5, words);
+    }
+    p.tap("F1"); p.run(.02); assert.equal(way.display, "none", "never outside");
+  }
+});
 test("Enter does nothing before its time; F1 and X start over with the whole display", () => {
   const p = boot(); p.tap("F2"); p.run(1); p.tap("Enter"); assert.equal(p.S.wake.stage, "dark"); p.tap("x"); assert.equal(p.S.wake.t, 0); p.tap("F1"); assert.equal(p.$("ammo").style.display, ""); assert.equal(p.$("tracker").style.display, ""); assert.equal(p.$("deck-wake").hidden, true);
 });
