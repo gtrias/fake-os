@@ -391,6 +391,10 @@ Each system has a documentation post with the following structure:
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
 
+### Ghostbusters: Frozen Empire (2024)
+
+- [COAX](ghostbusters-frozen-empire.md): Homage to the monitor of the extraction machine, with its own name, shop, people, guests, and texts: somebody small lives in a toaster, a coffee pot, and a clock, and comes out only when the machine is gentle.
+
 ## Methodology
 
 All tributes follow the same methodology:
