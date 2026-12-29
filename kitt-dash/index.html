@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRANA — a dashboard that talks back · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="views" aria-label="Collection">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">GRANA · a dashboard that talks back</span>
+  </nav>
+
+  <!-- Each picture is drawn by shapes.js in pixels of the corrected frames. The
+       buttons on top use the same pixels: --x --y --w --h. -->
+  <main class="dash">
+    <h1 class="sr-only">GRANA, a talking dashboard</h1>
+
+    <section class="pic voice" aria-label="Voice module">
+      <svg id="voice" viewBox="0 0 1452 1080" aria-hidden="true"></svg>
+      <button type="button" class="hit" data-do="alt" aria-label="Alternator" style="--x:414;--y:220;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="oilpress" aria-label="Oil pressure" style="--x:414;--y:373;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="oiltemp" aria-label="Oil temperature" style="--x:414;--y:526;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="egt" aria-label="Exhaust gas temperature" style="--x:414;--y:679;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="fuel" aria-label="Fuel" style="--x:414;--y:832;--w:132;--h:150"></button>
+      <button type="button" class="hit" id="tap0" data-do="normal" aria-pressed="false" aria-label="Normal mode" style="--x:600;--y:686;--w:278;--h:90"></button>
+      <button type="button" class="hit" id="tap1" data-do="cruise" aria-pressed="false" aria-label="Auto cruise mode" style="--x:600;--y:777;--w:278;--h:90"></button>
+      <button type="button" class="hit" id="tap2" data-do="pursuit" aria-pressed="false" aria-label="Pursuit mode" style="--x:600;--y:868;--w:278;--h:90"></button>
+      <button type="button" class="hit" data-do="aux" aria-label="Auxiliary panel" style="--x:928;--y:220;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="satlink" aria-label="Satellite link" style="--x:928;--y:373;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="acc" aria-label="Accessories, show the car" style="--x:928;--y:526;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="radar" aria-label="Radar, scan ahead" style="--x:928;--y:679;--w:132;--h:150"></button>
+      <button type="button" class="hit" data-do="map" aria-label="Map" style="--x:928;--y:832;--w:132;--h:150"></button>
+    </section>
+
+    <!-- Controls: fake-os chrome, NOT film UI. -->
+    <section class="deck" aria-label="Talk and controls">
+      <form id="talk" autocomplete="off">
+        <label for="say">Talk to the car</label>
+        <div class="line"><input id="say" name="say" type="text" maxlength="120" placeholder="How are you?" enterkeyhint="send"><button type="submit">Say it</button></div>
+      </form>
+      <div class="log">
+        <p class="you"><span class="sr-only">You: </span><span id="you"></span></p>
+        <p class="reply" id="reply" role="status"></p>
+      </div>
+      <div class="keys" role="group" aria-label="Things to say">
+        <button type="button" data-say="How are you?">How are you?</button>
+        <button type="button" data-say="Scan ahead">Scan ahead</button>
+        <button type="button" data-say="Where are we?">Where are we?</button>
+        <button type="button" data-say="Show me the car">Show me the car</button>
+        <button type="button" data-say="Test a fault">Test a fault</button>
+        <button type="button" data-say="Repair">Repair</button>
+      </div>
+      <div class="keys modes" role="group" aria-label="Modes">
+        <button type="button" id="normal" data-do="normal" aria-pressed="false">Normal <kbd>N</kbd></button>
+        <button type="button" id="cruise" data-do="cruise" aria-pressed="false">Auto cruise <kbd>A</kbd></button>
+        <button type="button" id="pursuit" data-do="pursuit" aria-pressed="false">Pursuit <kbd>P</kbd></button>
+        <button type="button" id="high" data-do="high" aria-pressed="false">High speed <kbd>H</kbd></button>
+        <button type="button" data-do="brake">Brake <kbd>B</kbd></button>
+      </div>
+      <div class="keys" role="group" aria-label="Dashboard">
+        <button type="button" id="power" data-do="power" aria-pressed="true">Power</button>
+        <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound</button>
+        <p class="status" id="status"></p>
+      </div>
+    </section>
+
+    <section class="pic monitor" aria-label="Monitor">
+      <svg id="monitor" viewBox="0 0 1452 1080" aria-hidden="true"></svg>
+    </section>
+
+    <section class="pic left" aria-label="Speed, radio and compass">
+      <svg id="left" viewBox="-700 -60 2150 1200" aria-hidden="true"></svg>
+      <button type="button" class="hit way" id="tapgoN" data-do="goN" aria-pressed="false" aria-label="Turn north" style="--x:-462;--y:510;--w:156;--h:104"></button>
+      <button type="button" class="hit way" id="tapgoW" data-do="goW" aria-pressed="false" aria-label="Turn west" style="--x:-600;--y:640;--w:104;--h:156"></button>
+      <button type="button" class="hit way" id="tapgoE" data-do="goE" aria-pressed="false" aria-label="Turn east" style="--x:-278;--y:640;--w:104;--h:156"></button>
+      <button type="button" class="hit way" id="tapgoS" data-do="goS" aria-pressed="false" aria-label="Turn south" style="--x:-462;--y:824;--w:156;--h:104"></button>
+    </section>
+
+    <section class="pic aux" aria-label="Auxiliary panel">
+      <svg id="aux" viewBox="0 0 1452 1080" aria-hidden="true"></svg>
+      <button type="button" class="hit" id="tapHigh" data-do="high" aria-pressed="false" aria-label="High speed mode" style="--x:449;--y:388;--w:246;--h:404"></button>
+      <button type="button" class="hit" data-do="brake" aria-label="Rapid braking system" style="--x:775;--y:388;--w:246;--h:404"></button>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

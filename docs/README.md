@@ -91,6 +91,10 @@ Each system has a documentation post with the following structure:
 
 - [TORNADA](bttf-time-circuits.md): Tribute to the time circuits with its own name, labels, dates, and lettering.
 
+### Knight Rider (1984–86)
+
+- [GRANA](kitt-dash.md): Tribute to the dashboard and voice module of seasons 3–4 with its own name, labels, and replies.
+
 ## Methodology
 
 All tributes follow the same methodology:
