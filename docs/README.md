@@ -127,6 +127,10 @@ Each system has a documentation post with the following structure:
 
 - [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
 
+### Halo: Combat Evolved (2001)
+
+- [REBROT](halo-mjolnir-hud.md): Homage to the combat display and its calibration, with its own name, suit, place, tools, and icons.
+
 ### Oblivion (2013)
 
 - [TALAIA](oblivion-tower-desk.md): Tribute to the light table of the tower, the ship's display and the drone's view, with its own name, map, pictograms, and text.
@@ -134,6 +138,14 @@ Each system has a documentation post with the following structure:
 ### GoldenEye (1995)
 
 - [TORB](goldeneye-severnaya.md): Homage to the programmer's terminal, the control room, and the visor, with its own name, office, harbours, and emblem.
+
+### Battlestar Galactica, the miniseries (2003)
+
+- [RONDA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
+
+### Westworld, season 1 (2016)
+
+- [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
 
 ### Hypnospace Outlaw (2019)
 

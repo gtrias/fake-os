@@ -1,0 +1,163 @@
+/* RONDA — homage to the command-centre screens of Battlestar Galactica, the
+   miniseries (2003). Colours sampled from refs/bsg-dradis/ unless marked (I). */
+
+:root {
+  --chrome: 15.5rem;      /* height left for the bar and the console */
+  --cyan: #78a8d8;        /* arcs, dradis_image091 */
+  --cyan-lit: #a8d8f8;
+  --ours: #58d878;        /* green seen in the frame, too small to sample (I) */
+  --foe: #ff5a5a;         /* (I) */
+  --red: #a83c50;         /* orbits, ftl_image071 */
+  --red-lit: #c4485c;
+  --ochre: #b89880;       /* rules, ftl_image051 */
+  --blue: #70a8d0;        /* dashes, ftl_image051 */
+  --pale: #9cd0ec;        /* small text, ftl_image051 */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #07090c; color: #d5dbe0; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; }
+[hidden] { display: none !important; }
+
+/* ---- fake-os chrome: navigation and console ---- */
+.views { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .5rem .9rem; background: #10141a; border-bottom: 1px solid #2a323c; }
+.back { color: #8cc4ec; text-decoration: none; }
+.sys { color: #a3adb8; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-left: auto; }
+.tabs b { font-weight: 600; color: #ffb0a0; }
+button { font: inherit; color: #d5dbe0; background: #161c24; border: 1px solid #3a4654; border-radius: 4px; padding: .35rem .65rem; min-height: 2.1rem; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #8cc4ec; }
+button:disabled { opacity: .45; cursor: default; }
+button[aria-selected="true"], button[aria-pressed="true"] { color: #1c1408; background: #d0b080; border-color: #d0b080; }
+button[aria-selected="true"] b { color: #7c1420; }
+:focus-visible { outline: 3px solid #ffd76a; outline-offset: 2px; }
+main { padding: .9rem; }
+.view { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+.console { max-width: 66rem; margin: .8rem auto 0; }
+.readout { margin: 0 0 .35rem; min-height: 2.8em; font-size: 1rem; color: #eef2f5; }
+.card { margin: 0 0 .55rem; min-height: 1.4em; color: #a3adb8; }
+.keys { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
+svg { display: block; width: 100%; height: 100%; }
+.press { cursor: pointer; }
+
+/* ---- monitor: black plastic with cut corners ---- */
+.monitor {
+  --cut: 1.6rem;
+  flex: 0 1 auto;
+  width: min(100%, calc((100vh - var(--chrome)) * var(--w) / var(--h)));
+  min-width: min(100%, 20rem);
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #4a3c2c, #15181b 9%, #111417 88%, #2c3a48);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
+.glass, .post, .board, .plate { aspect-ratio: var(--w) / var(--h); }
+.glass { overflow: hidden; background: #04060c; box-shadow: 0 0 0 .35rem #050608; }
+
+/* ---- lettering and shared strokes ---- */
+.t { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
+.none { fill: none; }
+
+/* ---- S1: the frame says the state of the ship ---- */
+.scope { --frame: #b89868; --dark: #886848; --lit: #d2b080; --brown: #5e3830; --gap: #101f3e; --pick: #f0dca0; --on: #2a1a10; }
+.scope.alert { --frame: #783858; --dark: #482838; --lit: #b86878; --brown: #301424; --gap: #140e1e; --pick: #d8b8a0; --on: #2a0c1a; }
+.scope .frame { fill: var(--frame); }
+.scope .dark { fill: var(--dark); }
+.scope .lit { fill: var(--lit); }
+.scope .brown { fill: var(--brown); }
+.scope .gap { fill: var(--gap); }
+.scope .ladder { stroke: var(--dark); }
+.scope .rule { fill: none; stroke: var(--frame); }
+.scope .on { color: var(--on); }
+.scope .off { color: var(--lit); }
+.scope .white { color: #e4eefc; }
+.scope .pill { fill: var(--lit); }
+.scope .press:hover .pill, .scope .picked .pill { fill: var(--pick); }
+.scope .tab { fill: var(--dark); }
+.scope.alert .tab { fill: #2a1424; }
+.scope .frame, .scope .dark, .scope .lit, .scope .brown, .scope .gap, .scope .pill, .scope .tab { transition: fill .5s; }
+.arc { fill: none; stroke: var(--cyan-lit); stroke-width: 7; }
+.arc-halo { fill: none; stroke: #3a78c8; stroke-width: 15; opacity: .3; }
+.blip .label { color: #eaf4ff; }
+.blip .mark { fill: none; stroke: #eaf4ff; stroke-width: 3.5; stroke-linejoin: round; }
+.blip.ours .mark { stroke: var(--ours); }
+.blip.foe .mark { stroke: var(--foe); fill: #7a1424; }
+.blip .pick { fill: none; stroke: #ffe89a; stroke-width: 3; opacity: 0; }
+.blip.picked .pick { opacity: 1; }
+.blip.picked .label { color: #ffe89a; }
+.blip .hit-area { fill: transparent; }
+.blip .shade { fill: #081828; opacity: .5; }
+.scope .dome-line { fill: none; stroke: #c4f0ff; }
+.scope .stem { stroke: #eaf4ff; stroke-width: 2; stroke-dasharray: 3 5; opacity: .7; }
+
+/* ---- S2: clock, key post, position check ---- */
+.cap { fill: #d8344c; }
+.side { fill: #a83460; }
+.dead { fill: #1c1030; }
+.clock-glow { fill: #782858; opacity: .22; }
+.clock-rule { fill: none; stroke: #a02c58; stroke-width: 3; }
+.post { flex: 0 1 auto; width: min(34%, calc((100vh - var(--chrome)) * .56)); }
+.key-body { transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.plot .r { fill: none; stroke: var(--red); }
+.plot .o { fill: none; stroke: var(--ochre); }
+.plot .b { fill: none; stroke: var(--blue); }
+.plot .red { color: var(--red-lit); }
+.plot .ochre { color: var(--ochre); }
+.plot .pale { color: var(--pale); }
+.plot .near, .plot .far { transition: opacity .8s, transform 1.4s ease-in; }
+.plot .far { transform-origin: 1016px 374px; }
+.plot .near { transform-origin: 1216px 421px; }
+.plot.zoomed .far { opacity: 0; transform: scale(2.6); }
+.plot:not(.zoomed) .near { opacity: 0; transform: scale(.4); }
+
+/* ---- S3: damage board and venting plate ---- */
+.board { flex: 0 1 auto; width: min(68%, calc((100vh - var(--chrome)) * 1.62)); background: #070803; border: .5rem solid #17150f; }
+.plate { flex: 0 1 26rem; width: 30%; }
+.wire { fill: none; stroke: #6a5a34; stroke-width: 2.5; }
+.wire.faint { stroke: #46391f; stroke-width: 2; }
+.bay { fill: #5a4e38; opacity: .5; }
+.zone .lamp { fill: #cce078; }
+.zone .glow { fill: #5c9c24; opacity: .3; }
+.zone.fire .lamp { fill: #d8402c; }
+.zone.fire .glow { fill: #c02818; opacity: .38; }
+.zone.open .lamp { fill: #1c1e10; }
+.zone.open .glow { opacity: 0; }
+.zone .edge { fill: transparent; stroke: none; cursor: pointer; }
+.zone.picked .edge { fill: #ffe89a; fill-opacity: .07; stroke: #e8cc7c; stroke-width: 3; }
+
+/* ---- S4, provisional: colours from the thumbnail ---- */
+.wire-net { fill: none; stroke: #46788a; stroke-width: 2; }
+.head { color: #b8d8d8; }
+.way { fill: none; stroke: #2c8c50; stroke-width: 24; }
+.way-tab { fill: #2c8c50; }
+.cell { fill: #071828; stroke: #6c98a8; stroke-width: 2.5; }
+.down .way { stroke: #4c1024; }
+.down .way-tab, .down .cell { fill: #781028; stroke: #a84050; }
+.next .way, .next .way-tab { animation: blink .9s linear infinite; }
+.sign { fill: #0a0718; stroke: #a8a8b8; stroke-width: 4; }
+.sign-rule { fill: none; stroke: #982040; stroke-width: 3; }
+.alarm .sign { stroke: #e0c8d0; fill: #1c0616; }
+.red-ink { color: #d03850; }
+.white-ink { color: #eceef4; }
+
+@keyframes blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+.blink, .zone.fire .lights { animation: blink 1.1s linear infinite; }
+@keyframes arrive { from { r: 60px; opacity: 1; } to { r: 20px; opacity: 0; } }
+.arrive { fill: none; stroke: #ffffff; stroke-width: 3; animation: arrive .9s ease-out both; }
+@keyframes jumped { 0% { opacity: 0; } 25% { opacity: .85; } 100% { opacity: 0; } }
+.leap::after { content: ""; position: fixed; inset: 0; background: #a8d0f0; pointer-events: none; animation: jumped 1.1s ease-in-out both; }
+
+@media (max-width: 46rem) {
+  main { padding: .5rem; }
+  .tabs { margin-left: 0; }
+  .sys { flex-basis: 100%; order: -1; }
+  .view { flex-direction: column; gap: .6rem; }
+  .monitor { --cut: .7rem; width: 100%; padding: .55rem; }
+  .post { width: min(70%, 15rem); }
+  .board, .plate { width: 100%; flex: none; }
+  .blip:not(.picked) .label, .blip:not(.picked) .shade { display: none; }
+  .blip .label, .blip .shade { transform: scale(2) translateY(-10px); }
+  button { min-height: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .arrive { display: none; }
+}
