@@ -254,6 +254,7 @@ python3 -m http.server 8000
 # http://localhost:8000/walle-axiom/  BALANDRA interface
 # http://localhost:8000/id4-virus-upload/  MINVA interface
 # http://localhost:8000/br2049-lapd/  BESSONA interface
+# http://localhost:8000/oblivion-tower-desk/  TALAIA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
