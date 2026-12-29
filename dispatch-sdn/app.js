@@ -58,7 +58,7 @@
     lay($("log"), 1798, 325, 60, 94); lay($("fast"), 1798, 424, 60, 94);
     for (const [i, e] of [...$("foot").children].entries()) lay(e, ...[[186, 1029, 160, 26], [360, 1028, 1200, 26], [1574, 1029, 174, 26]][i]);
   }
-  const sheetPlace = () => (U.sheet === "start" ? lay($("sheet"), 676, 150, 572, 540) : lay($("sheet"), 480, 100, 960, 655));
+  const sheetPlace = () => (U.sheet === "start" ? lay($("sheet"), 676, 135, 572, 575) : lay($("sheet"), 480, 100, 960, 655));
 
   /* ------------------------------------------------------------------ the town */
   const LOOK = { rings: "call", walk: "call", work: "call", report: "call" };
@@ -170,7 +170,7 @@
     $("earlier").onclick = () => turn(-1); $("later").onclick = () => turn(1); $("numbers").onclick = numbers; $("close").onclick = closeCall;
     c.read.forEach((_, k) => { $("read-" + k).onclick = () => read(k); }); if (!told) { $("clear").onclick = clear; $("go").onclick = send; }
     for (const p of ["tape", "needs", "call"]) $(p).hidden = false; dusk(.66, true); screen.classList.add("dim");
-    paintCard(); paintCrew(); paintPins(); if (told) fall(); else murmur(); (told ? $("close") : $("later")).focus({ preventScroll: true });
+    cover(); paintCard(); paintCrew(); paintPins(); if (told) fall(); else murmur(); (told ? $("close") : $("later")).focus({ preventScroll: true });
     if (!U.wide) (told ? $("call") : $("tape")).scrollIntoView({ block: told ? "end" : "start" });
   }
   function paintCard() {
@@ -283,7 +283,12 @@
     const e = $("foot").children[1], m = U.info && mate(U.info), free = U.E.crew.filter((p) => p.state === "free").length, t = m ? `<span><b>${m.name}</b>, ${m.job}. ${m.talent}.</span>` : `<span>${free} of 8 at the desk</span><i>|</i><span>line: clear</span><i>|</i><span>kettle: ${U.E.crew.some((p) => p.state === "rest") ? "on" : "warm"}</span><i>|</i><span>biscuits: ${Math.max(3, 40 - U.E.crew.reduce((n, p) => n + p.trips * 2, 0))}</span>`;
     e.classList.toggle("on", Boolean(m)); if (e.now !== t) { e.now = t; e.innerHTML = t; }
   }
-  function paint() { paintTop(); paintPins(); paintWalkers(); paintCrew(); paintLights(); paintFoot(); moveClouds(); $("fast").setAttribute("aria-pressed", U.fast); }
+  /* Behind a card nothing can be reached. The crew stays in reach where it answers: at the start, and while a call can still take somebody. */
+  function cover() {
+    const over = Boolean(U.sheet || U.open || U.line); $("side").inert = over; $("pins").inert = over;
+    $("crew").inert = Boolean(U.line) || (over && U.sheet !== "start" && !(U.open && U.E.call(U.open).state === "rings")); return over;
+  }
+  function paint() { cover(); paintTop(); paintPins(); paintWalkers(); paintCrew(); paintLights(); paintFoot(); moveClouds(); $("fast").setAttribute("aria-pressed", U.fast); }
   /* Where the hand goes next: a call that waits, else the clock. */
   function next() { const w = U.E.waiting()[0], e = U.sheet ? $("ok") : w ? pins.get(w.id) : $("fast"); e?.focus({ preventScroll: true }); }
 
@@ -321,10 +326,12 @@
   addEventListener("keydown", (v) => {
     if (v.ctrlKey || v.metaKey || v.altKey) return; const k = v.key.length === 1 ? v.key.toLowerCase() : v.key, here = document.activeElement, inBar = here?.closest(".site-bar"), done = () => v.preventDefault();
     if (k === "Escape") { if (!$("keys").hidden) help(false); else if (U.sending) return; else if (U.line) leaveFault(); else if (U.open) closeCall(); else if (U.sheet === "log") closeSheet(); else return; return done(); }
+    /* Tab goes round inside the open card. Shift+Tab from its first control still leads to the bar. */
+    if (k === "Tab" && !v.shiftKey && !inBar && cover()) { const l = [...desk.querySelectorAll("button, [tabindex]")].filter((e) => e.tabIndex >= 0 && !e.disabled && !e.closest("[inert]") && e.checkVisibility({ visibilityProperty: true })); if (here === l.at(-1) || !desk.contains(here)) { l[0].focus({ preventScroll: U.wide }); done(); } return; }
     if (k === "h") return help(); if (k === "m") return sound(); if (inBar || U.sending) return;
     if (U.line) { if (/^Arrow/.test(k)) { pull(k); done(); } return; }
     const c = U.open && U.E.call(U.open), crew = [...$("crew").children], marks = [...pins.values()];
-    if (/^[1-8]$/.test(k)) { choose(PEOPLE[k - 1].id); return done(); }
+    if (/^[1-8]$/.test(k)) { if (!$("crew").inert) choose(PEOPLE[k - 1].id); return done(); }
     if (k === "n") return numbers();
     if (c) {
       if (k === "s" && $("go")) return send(); if (k === "x") return $("clear") && !$("clear").disabled ? clear() : undefined;

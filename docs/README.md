@@ -383,6 +383,10 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### Furious 7 (2015)
+
+- [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
+
 ## Methodology
 
 All tributes follow the same methodology:

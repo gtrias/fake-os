@@ -20,6 +20,7 @@ The stills are laid side by side as they are, at 1920 by 1080, without moving or
 - The buildings of the game are finer: more kinds of house, painted light on every edge, cars, palm trees. Ours are plain solids from one seed, and the streets are a regular grid.
 - The portraits of the game are painted, with texture and light. Ours are flat shapes.
 - We added the names of the five signs, words over the pins, a line of news and the chance before sending.
+- The two side keys are dim while a card or a call is open, because they wait. In the still they stay bright.
 - The title of a call is a little smaller, because our titles are longer.
 - The red screen of the game shows the net closer and moves with the player. Ours shows the whole net, with arrow buttons in the box.
 - Our glass has no reflections, and only the frame of the map has the coloured edges that the game puts on everything near the rim.

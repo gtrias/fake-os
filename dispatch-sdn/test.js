@@ -77,7 +77,18 @@ async function visit() {
     const load = async (w, h, { touch = false, reduce = false } = {}) => { await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: touch }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] }); await open("/dispatch-sdn/"); await run("CALLBOARD.hold(), 1"); };
 
     await load(1000, 640);
-    await step("fresh visit, no click: the first Tab and the first Enter stay inside the tribute", async () => { await is("ok"); await key("Tab"); await is("log"); await load(1000, 640); await key("Enter"); assert.equal(await run("CALLBOARD.U.phase"), "run"); await is("pin-cat"); });
+    await step("fresh visit, no click: the first Tab and the first Enter stay inside the tribute", async () => { await is("ok"); await key("Tab"); await is("mate-hester"); await load(1000, 640); await key("Enter"); assert.equal(await run("CALLBOARD.U.phase"), "run"); await is("pin-cat"); });
+    /* Every stop of Tab from here until it is back at the first one. */
+    const round = async () => { const first = await focus(), seen = [first]; for (let i = 0; i < 30; i++) { await key("Tab"); const f = await focus(); if (f === first) return seen; assert.match(f, /,true,false$/, "Tab left the card: " + f); seen.push(f); } assert.fail("Tab does not come round: " + seen); };
+    const behind = (l) => l.filter((f) => /^(log|fast|pin-)/.test(f)), text = (id) => run(`document.getElementById("${id}").textContent`);
+    await step("behind an open card nothing takes the focus, and what does take it answers", async () => {
+      await load(1000, 640); const start = await round(); assert.equal(start.length, 9); assert.deepEqual(behind(start), []); await is("ok");
+      for (const p of PEOPLE) { await key("Tab"); await is("mate-" + p.id); assert.ok((await text("foot")).includes(p.talent), "Tab shows who it is"); const before = await text("said"); await key("Enter"); const now = await text("said"); assert.notEqual(now, before); assert.ok(now.includes(p.talent), "Enter says it"); assert.ok(await run("document.querySelector('#said').checkVisibility({ visibilityProperty: true })")); }
+      await key("Tab"); await is("ok"); await key("Enter"); await is("pin-cat"); await key("Enter"); await is("later"); const call = await round(); assert.deepEqual(behind(call), []); assert.ok(call.some((f) => f.startsWith("mate-dot"))); assert.ok(call.some((f) => f.startsWith("go")));
+      await key("Escape"); await is("pin-cat"); await key("l"); await is("ok"); assert.deepEqual(behind(await round()), []); assert.ok(!(await round()).some((f) => f.startsWith("mate"))); await key("Escape"); await is("pin-cat");
+      await run("document.querySelector('#log').focus()"); await key("Enter"); assert.match(await text("sheet"), /Nothing yet/, "in the open, the night log opens"); await is("ok"); await key("Escape");
+      await run("CALLBOARD.openFault()"); assert.deepEqual(behind(await round()), []); await load(1000, 640); await key("Enter");
+    });
     await step("the first call by keyboard: listen, decide, choose, send, and the report", async () => {
       await key("Enter"); await is("later"); assert.equal(await run("document.querySelector('.dots').textContent"), "1/3"); await key("s"); assert.equal(await run("CALLBOARD.E.call('cat').state"), "rings", "nobody goes before a choice");
       await key("Enter"); await key("ArrowRight"); assert.match(await run("document.querySelector('#line').textContent"), /very quiet/); await key("ArrowDown"); await is("read-0"); await key("ArrowDown"); await is("read-1"); assert.equal(await run("document.querySelector('#read-1').getAttribute('aria-checked')"), "true");

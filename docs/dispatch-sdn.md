@@ -75,6 +75,7 @@ dispatch-sdn/
 - **Time.** One second is one minute, three when nobody waits, six with `F`. Nothing is drawn while a card is open and nothing moves.
 - **Under a card** the map is a small dark copy drawn large. A blur filter took almost a second without a graphics card.
 - **Focus.** It starts on the first action. When a control goes away, the focus goes to the next one: a waiting pin, or the clock.
+- **Under a card** nothing can be reached: pins and side keys are `inert`, and so is the crew when it has nothing to do. `Tab` goes round inside the card, `Shift+Tab` from its first control leads to the bar.
 - **`prefers-reduced-motion`:** still clouds, people move from stage to stage, the marker is at its place at once.
 
 ```bash

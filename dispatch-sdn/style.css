@@ -182,6 +182,7 @@ kbd { font: 700 17px/1 Board, sans-serif; }
 /* ------------------------------------------------------------------ side keys */
 #side { left: 0; top: 0; }
 #desk #side button { position: absolute; transform-origin: 0 0; display: block; width: 60px; height: 94px; text-align: center; }
+#side[inert] { opacity: .4; }
 #side svg { display: block; width: 60px; height: 62px; padding: 10px; fill: #f0e0d0; background: #16484a; border: 3px solid #b8a088; }
 #side kbd { display: inline-block; margin-top: 4px; min-width: 38px; padding: 4px 6px 3px; color: #fff4dc; background: var(--cap); border: 2px solid #f0d4a4; border-radius: 4px; }
 #side span { position: absolute; right: 68px; top: 14px; padding: 0 12px; font: 600 23px/34px Board, sans-serif; color: #f0e6cc; background: rgba(4, 36, 38, .92); white-space: nowrap; opacity: 0; pointer-events: none; }
