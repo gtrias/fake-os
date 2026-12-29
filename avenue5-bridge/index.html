@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUSTRE DECK — a bridge for show and a bridge that works</title>
+<meta name="description" content="The two bridges of the cruise ship Opaline: a splendid golden one for the guests, and a small damp one that steers.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body data-deck="show">
+<nav class="site-bar" aria-label="LUSTRE DECK">
+  <a href="../">← collection</a>
+  <strong>LUSTRE DECK</strong>
+  <a href="../docs/avenue5-bridge.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="glass" aria-pressed="false">Glass table</button>
+    <button type="button" id="hold" aria-pressed="false">Pause</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <div id="stage"><canvas id="screen" role="img" aria-label="Screen of the bridge"></canvas></div>
+  <section id="desk" aria-label="Controls of the bridge">
+    <div id="work">
+      <div id="words"><p id="say" aria-live="polite"></p><p id="next"></p></div>
+      <div id="acts" role="group" aria-label="Actions"></div>
+      <div id="screens" role="group" aria-label="Screens of this deck"></div>
+    </div>
+    <div id="side">
+      <dl id="facts">
+        <div><dt>Guests</dt><dd><meter id="calm" min="0" max="100" low="25" high="55" optimum="100" value="64" aria-label="How happy the guests are"></meter><span id="calm-n"></span></dd></div>
+        <div><dt>Course</dt><dd id="course"></dd></div>
+        <div><dt>Time left</dt><dd id="left"></dd></div>
+        <div><dt>Bulletin</dt><dd id="cover"></dd></div>
+      </dl>
+      <div id="decks" role="group" aria-label="Deck">
+        <button type="button" id="deck-show" aria-pressed="true">Show deck</button>
+        <button type="button" id="deck-real" aria-pressed="false">Real deck</button>
+      </div>
+      <p id="keys"><kbd>D</kbd> other deck · <kbd>1</kbd>–<kbd>9</kbd> actions</p>
+    </div>
+  </section>
+</main>
+<noscript>The two decks need JavaScript.</noscript>
+<script src="lettering.js"></script>
+<script src="pen.js"></script>
+<script src="rules.js"></script>
+<script src="show.js"></script>
+<script src="real.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
