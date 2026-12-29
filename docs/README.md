@@ -243,6 +243,10 @@ Each system has a documentation post with the following structure:
 
 - [CORRIOL](cuff-links.md): Homage to the wrist map of the game, with its own name, computed relief, houses, people, things, signs, lettering, and texts, and three errands to walk.
 
+### The Dark Knight (2008)
+
+- [SOTAVEU](dark-knight-sonar.md): Homage to the wall of sonar screens, with its own name, town, people, voices, errand, and choice at the end.
+
 ## Methodology
 
 All tributes follow the same methodology:
