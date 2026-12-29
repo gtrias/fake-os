@@ -1,5 +1,5 @@
 "use strict";
-/* GARFI, the screens. Rules: ship.js. Points and pictograms: view.js.
+/* GRAPNEL, the screens. Rules: ship.js. Points and pictograms: view.js.
 
    text   S5  start-up, docking and report, in a curved monitor
    wreck  S1  plan, four cards and console; S2, what the active drone sees
@@ -10,7 +10,7 @@
    line, a door, a room or an upgrade acts at once; with words on the line, its
    name is added to them.
 
-   window.GARFI is for tests and captures, not game interface. */
+   window.GRAPNEL is for tests and captures, not game interface. */
 const $ = (id) => document.getElementById(id);
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
 const NARROW = window.matchMedia("(max-width: 1100px), (max-aspect-ratio: 5/4)");
@@ -101,7 +101,7 @@ function nextLine() {
 function hurry() { const p = G.page; while (p && p === G.page && p.at <= p.lines.length) nextLine(); }
 function startup() {
   page([
-    { t: "GARFI  salvage tender, crew of one" }, { t: "" },
+    { t: "GRAPNEL  salvage tender, crew of one" }, { t: "" },
     { t: "Hull and air .........", r: "PASS" }, { t: "Four drones ..........", r: "PASS" }, { t: "Tow line .............", r: "PASS" }, { t: "Tank .................", r: "FAIL" },
     { t: "   One thing needs you", c: "warn" }, { t: "   > fuel for one short hop, and the yard is far", c: "bad" }, { t: "" },
     { t: "A lighter lies alongside: the Tansy May. No lights, no answer.", c: "cold" },
@@ -125,7 +125,7 @@ function finish() {
   for (const d of spare) d.hp = Math.min(40, d.max);
   const row = (t, n, r) => ({ t: `${t} `.padEnd(22, ".") + ` ${n}`, r });
   const lines = [
-    { t: `Back aboard GARFI, after ${WRECK.clock(o.time)} on the ${M.ship.name}` }, { t: "" },
+    { t: `Back aboard GRAPNEL, after ${WRECK.clock(o.time)} on the ${M.ship.name}` }, { t: "" },
     row("Fuel", `${o.fuel} of ${M.ship.need}`, o.enough ? "PASS" : "FAIL"), row("Scrap", o.scrap), ...(o.cell ? [row("Cells", o.cell)] : []),
     ...G.crew.map((d) => row(d.name, o.lost.includes(d.n) ? "stayed there" : `${d.hp} of ${d.max}`, o.lost.includes(d.n) ? "FAIL" : "PASS")), { t: "" },
     ...(spare.length ? [{ t: `   A spare body for ${spare.map((d) => d.name).join(" and ")}, with 40 points.`, c: "warn" }] : []),
@@ -298,7 +298,7 @@ function paintMeter() {
   $("meter").replaceChildren(row("Fuel, with the drones:", `${c.fuel} of ${M.ship.need}`, c.fuel >= M.ship.need), row("Scrap, cells:", `${c.scrap}, ${c.cell}`), row("On this wreck:", WRECK.clock(M.t)));
   G.sec = Math.floor(M.t);
   const cell = (t) => h("span", { text: t });
-  $("hold").replaceChildren(h("h2", { text: "Aboard Garfi" }), h("div", {}, cell("1."), cell(`fuel ${G.fuel}`), cell("2."), cell(`scrap ${G.scrap}`)));
+  $("hold").replaceChildren(h("h2", { text: "Aboard Grapnel" }), h("div", {}, cell("1."), cell(`fuel ${G.fuel}`), cell("2."), cell(`scrap ${G.scrap}`)));
 }
 /* what moves all the time */
 let lastEye = 0;
@@ -395,7 +395,7 @@ function drawStars() {
     ...["Universe", "Galaxy", "System"].map((n, i) => at(160 + 196 * i, 37, 191, 30, keyB(`[${i + 1}] ${n}`, () => { G.tab = i + 1; drawStars(); }, { class: `key-b${tab === i + 1 ? " on" : ""}`, "aria-pressed": String(tab === i + 1) }))),
     at(793, 21, 241, 41, keyB("[D]rones", () => show("crew"))), at(1037, 21, 240, 41, keyB(`[L]og (${G.log.length})`, openLog)), at(1282, 21, 300, 41, keyB("[B]ack to the wreck", () => show("wreck"), { disabled: !busy })),
     at(8, 86, 1316, 809, h("div", { class: "pane map" }, canvas, chart)),
-    at(1330, 86, 263, 211, h("div", { class: "pane deco" })), at(1343, 96, 240, 40, h("div", { class: "deco" }, h("div", { class: "dim", text: "Our ship:" }), h("div", { text: "Garfi", style: "font-size:calc(15*var(--u))" }))),
+    at(1330, 86, 263, 211, h("div", { class: "pane deco" })), at(1343, 96, 240, 40, h("div", { class: "deco" }, h("div", { class: "dim", text: "Our ship:" }), h("div", { text: "Grapnel", style: "font-size:calc(15*var(--u))" }))),
     at(1370, 146, 80, 60, s("svg", { viewBox: "0 0 80 60", class: "deco", "aria-hidden": "true" }, s("path", { d: "M6 8L66 30L6 52L18 30Z", fill: "#30b0d8", stroke: "#a0e8ff" }))),
     ...G.crew.map((d, i) => { const m = mini(d.n, d.hp <= 0); m.classList.add("deco"); return at(1352 + 56 * i, 230, 48, 30, m); }),
     at(1330, 302, 263, 466, h("div", { class: "pane info" }, h("div", { class: "title", text: tab === 3 ? w.name : tab === 2 ? star.name : "The Long Field", style: "margin:calc(88*var(--u)) 0 calc(16*var(--u))" }), h("dl", { style: "padding:0 calc(10*var(--u))" }, ...info.flatMap(([a, b]) => [h("dt", { text: a }), h("dd", { text: String(b) })])))),
@@ -426,7 +426,7 @@ function jump() {
   if (star.i === YARD) { page([{ t: "The yard. Lights, voices, somebody waving a lamp." }, { t: "" }, { t: `Wrecks emptied: ${G.log.length}` }, { t: `Scrap to sell: ${G.scrap}` }, { t: "" }, { t: "You are home. Petrel, Heron, Dunlin and Knot are switched off, one by one.", c: "cold" }], [["[Enter] Go out again", newGame]]); return; }
   G.sky = makeSky(star.i); G.at = 0; G.sel = 0; G.tab = 3; drawStars();
 }
-function openLog() { page([{ t: "What GARFI remembers" }, { t: "" }, ...(G.log.length ? G.log.map((t) => ({ t: `   ${t}` })) : [{ t: "   No wreck yet.", c: "off" }]), { t: "" }, { t: "The yard is four cells away. Every wreck has one, somewhere deep.", c: "cold" }], [["[Enter] Close", () => show("stars")]]); hurry(); }
+function openLog() { page([{ t: "What GRAPNEL remembers" }, { t: "" }, ...(G.log.length ? G.log.map((t) => ({ t: `   ${t}` })) : [{ t: "   No wreck yet.", c: "off" }]), { t: "" }, { t: "The yard is four cells away. Every wreck has one, somewhere deep.", c: "cold" }], [["[Enter] Close", () => show("stars")]]); hurry(); }
 
 /* ---------- S4: the drones ---------- */
 const locked = () => !!M && M.drones.some((d) => d.room !== "r1");
@@ -555,8 +555,8 @@ window.addEventListener("keydown", onKey);
 window.addEventListener("keyup", (e) => G.held.delete({ ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r" }[e.key]));
 window.addEventListener("blur", () => G.held.clear());
 window.addEventListener("resize", () => { if (G.screen === "wreck" && plan) fit(); thumbs(); });
-for (const f of ["Mono", "Wide", "Block"]) document.fonts?.load(`20px "Garfi ${f}"`);      // the drone's view is a canvas: it does not wait for them
+for (const f of ["Mono", "Wide", "Block"]) document.fonts?.load(`20px "Grapnel ${f}"`);      // the drone's view is a canvas: it does not wait for them
 hands(); buildKeys(); cardsOnce(); newGame();
 window.requestAnimationFrame(frame);
 
-window.GARFI = { G, get M() { return M; }, step, show, submit, press, select, paint, hurry, dock, boardNow, toggleEye, toggleMax, fit, cam, place, drawStars, drawCrew, makeSky, setLine, page, draw: () => { paint(); lastEye = 0; motion(1e9); }, hold: (v) => { hold = v; }, load: (sky, at_) => { G.sky = sky; G.at = at_; }, wreck: () => { G.dock = 0; boardNow(); } };
+window.GRAPNEL = { G, get M() { return M; }, step, show, submit, press, select, paint, hurry, dock, boardNow, toggleEye, toggleMax, fit, cam, place, drawStars, drawCrew, makeSky, setLine, page, draw: () => { paint(); lastEye = 0; motion(1e9); }, hold: (v) => { hold = v; }, load: (sky, at_) => { G.sky = sky; G.at = at_; }, wreck: () => { G.dock = 0; boardNow(); } };

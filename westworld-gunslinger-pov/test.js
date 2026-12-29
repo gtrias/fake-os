@@ -22,7 +22,7 @@ function boot({ reduced = false } = {}) {
   const window = { devicePixelRatio: 1, matchMedia: () => ({ matches: reduced }), addEventListener() {}, requestAnimationFrame: (f) => { frame = f; } }, box = vm.createContext({ window, document, console });
   for (const f of FILES) vm.runInContext(read(f), box, { filename: f });
   const shown = (e) => { for (let p = e; p; p = p.parent) if (p.hidden) return false; return true; };
-  const p = { C: window.CALIU, ids, document, tree, bar: tree().find((e) => e.attrs.class === "site-bar"), text: () => ids.say.textContent,
+  const p = { C: window.EMBER, ids, document, tree, bar: tree().find((e) => e.attrs.class === "site-bar"), text: () => ids.say.textContent,
     run(s, until = () => false) { for (let t = 0; t < s && !until(); t += 1 / 24) { now += 1000 / 24 + .01; frame(now); } },
     key(key, type = "keydown") { let stop = false; for (const f of on[type]) f({ key, target: document.activeElement, preventDefault() { stop = true; } }); if (!stop && type === "keydown" && key === "Enter" && ["button"].includes(document.activeElement.tag)) document.activeElement.fire("click", { detail: 0 }); },
     tab() { const l = tree().filter((e) => ["a", "button"].includes(e.tag) && shown(e)); l[l.indexOf(document.activeElement) + 1].focus(); return document.activeElement; },

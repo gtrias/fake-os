@@ -1,5 +1,5 @@
 "use strict";
-/* MADEIXA without a page: the city and its transport lines, the forms of the net, the pairs with the hidden
+/* SKEIN without a page: the city and its transport lines, the forms of the net, the pairs with the hidden
    word, and the order of the story. Lengths are units of the wall, 1900 x 1000; the city has its origin in its centre. */
 (function (root) {
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };

@@ -3,9 +3,9 @@
    Lens, arc and pitch of the wall come from a fit on BUF 005: 48 columns on an arc of 131.6 degrees, 8 rows.
    Everything else is placed with px(x, y, depth): a point of that frame (1000 x 426) at a depth that its foot on the floor gives. */
 (function () {
-  const CORE = typeof module !== "undefined" ? require("./core.js") : window.SOTAVEU_CORE, { ROWS, COLS, N, hash, rc } = CORE;
+  const CORE = typeof module !== "undefined" ? require("./core.js") : window.UNDERTONE_CORE, { ROWS, COLS, N, hash, rc } = CORE;
   const LENS = 1117, EYE = 1.42, MID = 214, R = 7.52, CX = -1.09, CZ = -13.17, FROM = -1.0006, STEP = 1 / 20.898, TOP = 2.66, PITCH = .206, W = .288, H = .136, THICK = .034;
-  const SMALL = typeof window !== "undefined" && window.SOTAVEU_PX, TILE = SMALL ? [40, 20] : [160, 80], GRID = [16, 24], CLOSE = SMALL ? [96, 48] : [384, 192], SLOTS = 16;   // SMALL: see resize in app.js
+  const SMALL = typeof window !== "undefined" && window.UNDERTONE_PX, TILE = SMALL ? [40, 20] : [160, 80], GRID = [16, 24], CLOSE = SMALL ? [96, 48] : [384, 192], SLOTS = 16;   // SMALL: see resize in app.js
   const FOV = 2 * Math.atan(500 / LENS) * 180 / Math.PI, angle = (c) => FROM + (c + .5) * STEP, height = (r) => TOP - (r + .5) * PITCH;
   const arc = (a, rad, y = 0) => [CX + rad * Math.sin(a), y, CZ - rad * Math.cos(a)], spot = (r, c) => arc(angle(c), R, height(r));
   const px = (x, y, d) => [(x - 500) / LENS * d, EYE + (MID - y) / LENS * d, -d];
@@ -141,5 +141,5 @@ in float vA; out vec4 o; void main(){ o = vec4(vec3(.96, .98, .95) * vA, 1); }`;
     const a = angle(col), p = spot(row, col), k = zoom * zoom * (3 - 2 * zoom), d = 1.66, q = [p[0] - Math.sin(a) * d, p[1], p[2] + Math.cos(a) * d], pos = [0, EYE, 8.1 * back].map((v, i) => v + (q[i] - v) * k), look = [p[0] - pos[0], p[1] - pos[1], p[2] - pos[2]], aim = Math.atan2(look[0], -look[2]), pull = Math.min(1, zoom * 3), flatten = Math.atan2(look[1], Math.hypot(look[0], look[2]));
     return { x: pos[0] - .05 * back * (1 - k), y: pos[1], z: pos[2], yaw: aim * pull, pitch: flatten * pull - .056 * back * (1 - pull), roll: 0, fov: FOV };
   }
-  const API = { create, eye, spot, furnish, FOV, W, H, R, TOP, PITCH, STEP, FROM, angle, height }; if (typeof module !== "undefined") module.exports = API; else window.SOTAVEU_ROOM = API;
+  const API = { create, eye, spot, furnish, FOV, W, H, R, TOP, PITCH, STEP, FROM, angle, height }; if (typeof module !== "undefined") module.exports = API; else window.UNDERTONE_ROOM = API;
 })();

@@ -1,4 +1,4 @@
-# GARFI — comparisons against the reference frames
+# GRAPNEL — comparisons against the reference frames
 
 References in `../../refs/duskers-terminal/`: pictures of the site of the game
 (`web-`), stills of the Steam page (`steam-`) and frames of its four trailers
@@ -6,7 +6,7 @@ References in `../../refs/duskers-terminal/`: pictures of the site of the game
 Addresses and rules in [docs/duskers-terminal.md](../../docs/duskers-terminal.md).
 
 Captures made with `node duskers-terminal/capture.js <out-dir>`: headless Chrome,
-1600 × 900 below the bar, the clock stopped through `window.GARFI`, and
+1600 × 900 below the bar, the clock stopped through `window.GRAPNEL`, and
 `prefers-reduced-motion: reduce` except in 14, 15 and 16. Left: the game. Right:
 the tribute. No frame is filmed at an angle, so none needed its perspective
 corrected.

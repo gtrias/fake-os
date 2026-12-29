@@ -1,6 +1,6 @@
 "use strict";
 /* The motion tracker, on a canvas. Every number is a place in the corrected frame, 1380 x 1110 (compare/README.md). */
-const FressaTracker = (() => {
+const RustleTracker = (() => {
   const VIEW = { x: 20, y: -120, w: 1370, h: 1230 };
   const APEX = [688, 757], ARC = 655, SPOKE = 680, RING = [690, 684], GLASS = { x: 228, y: 75, w: 940, h: 833, r: 52 };
   const C = { line: "#c0f8c0", text: "#6df874", label: "#46cf49", led: "#f2653c" };
@@ -25,11 +25,11 @@ const FressaTracker = (() => {
     const body = g.createLinearGradient(0, -70, 0, 1090); body.addColorStop(0, "#1b1d20"); body.addColorStop(.06, "#0d0e10"); body.addColorStop(.9, "#08090a"); body.addColorStop(1, "#050506");
     g.fillStyle = body; g.beginPath(); g.roundRect(66, -70, 1264, 1165, 30); g.fill(); g.strokeStyle = "#26292c"; g.lineWidth = 3; g.stroke();
     g.strokeStyle = "#1a1c1e"; g.lineWidth = 4; g.strokeRect(118, -8, 1150, 1000); /* the frame in front */
-    g.fillStyle = "#1c1e20"; g.font = "34px FressaBold"; g.fillText("FRESSA", 1075, 45); g.fillText("MADE FOR THE NIGHT ROUND", 180, 1058);
+    g.fillStyle = "#1c1e20"; g.font = "34px RustleBold"; g.fillText("RUSTLE", 1075, 45); g.fillText("MADE FOR THE NIGHT ROUND", 180, 1058);
     /* lights */
     g.shadowColor = "#ff3a12"; g.shadowBlur = 16; g.fillStyle = C.led;
     for (let i = 0; i < 8; i++) for (const x of [162, 1178]) g.fillRect(x, 155 + i * 95.2, 37, 20);
-    g.save(); g.font = "52px FressaBold"; g.textBaseline = "alphabetic"; g.fillText("-MD", 326, 66); g.fillText("3-419", 410, 962); g.fillText("80-FRS", 802, 962); g.restore();
+    g.save(); g.font = "52px RustleBold"; g.textBaseline = "alphabetic"; g.fillText("-MD", 326, 66); g.fillText("3-419", 410, 962); g.fillText("80-FRS", 802, 962); g.restore();
     g.fillStyle = "#ff5a42"; g.fillRect(1292, 285, 22, 40); g.shadowColor = "#fff"; g.fillStyle = "#f4f7ff"; g.fillRect(1292, 520, 22, 48);
     g.shadowBlur = 0; rounded(g, GLASS); g.fillStyle = "#1a1c1a"; g.fill();
   }
@@ -74,12 +74,12 @@ const FressaTracker = (() => {
       if (side) g.fillRect(dx < 0 ? GLASS.x : GLASS.x + GLASS.w - 38, py - 93, 38, 186); else g.fillRect(px - 93, dy < 0 ? GLASS.y : GLASS.y + GLASS.h - 38, 186, 38);
       if (!lit) { g.restore(); return; }
       g.shadowBlur = 8; g.textBaseline = "alphabetic";
-      if (r.near === null) { g.fillStyle = "#a9f6a4"; g.font = "50px Fressa"; g.fillText(r.togo.toFixed(5), 252, 864); }
+      if (r.near === null) { g.fillStyle = "#a9f6a4"; g.font = "50px Rustle"; g.fillText(r.togo.toFixed(5), 252, 864); }
       else {
         g.fillStyle = C.text; g.fillRect(247, 655, 121, 63); g.fillRect(252, 743, 80, 60); g.shadowBlur = 0;
-        g.fillStyle = "#1d5b22"; g.font = "54px Fressa"; g.fillText("1", 332, 706); g.fillText("2", 292, 792);
-        g.shadowBlur = 8; g.fillStyle = "#a9f6a4"; g.font = "56px FressaBold"; g.fillText(r.near.toFixed(2), 264, 865);
-        const on = r.dot ? 0 : r.side === "back" ? 2 : 1; g.font = "56px FressaBold";
+        g.fillStyle = "#1d5b22"; g.font = "54px Rustle"; g.fillText("1", 332, 706); g.fillText("2", 292, 792);
+        g.shadowBlur = 8; g.fillStyle = "#a9f6a4"; g.font = "56px RustleBold"; g.fillText(r.near.toFixed(2), 264, 865);
+        const on = r.dot ? 0 : r.side === "back" ? 2 : 1; g.font = "56px RustleBold";
         ["FWD", "SID", "AFT"].forEach((t, i) => { g.fillStyle = i === on ? C.text : C.label; g.fillText(t, 1006, [718, 788, 857][i]); });
       }
       g.restore();
@@ -87,4 +87,4 @@ const FressaTracker = (() => {
   }
   return { make, VIEW };
 })();
-if (typeof module !== "undefined") module.exports = FressaTracker;
+if (typeof module !== "undefined") module.exports = RustleTracker;

@@ -1,4 +1,4 @@
-# CALIU beside the stills
+# EMBER beside the stills
 
 Upper picture: the still. Lower picture: the tribute, in headless Chrome at 1920 px. Made by `node westworld-gunslinger-pov/capture.js <out-dir> --compare`.
 The stills come from the [gallery of film-grab.com](https://film-grab.com/2024/09/03/westworld/), downloaded on 2026-12-29.

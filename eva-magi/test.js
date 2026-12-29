@@ -73,7 +73,7 @@ function open({ reduced = false } = {}) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, file), "utf8"), context, { filename: file });
   }
   return {
-    app: window.TRIA, $: byId,
+    app: window.TRIAD, $: byId,
     press(key, target) { window.listeners.keydown.forEach((fn) => fn({ key, target, preventDefault() {} })); },
     /* runs the clock for `ms` */
     pass(ms) {

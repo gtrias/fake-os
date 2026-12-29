@@ -1,4 +1,4 @@
-# FRESSA: comparisons against the reference frames
+# RUSTLE: comparisons against the reference frames
 
 References: frames in `../../refs/alien-isolation-terminals/`. Nothing comes from YouTube. Sources in [docs/alien-isolation-terminals.md](../../docs/alien-isolation-terminals.md). The frames from archive.org had the camera of the player in a corner; it is blacked out.
 

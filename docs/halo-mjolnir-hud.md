@@ -1,4 +1,4 @@
-# REBROT — homage to the combat display of Halo: Combat Evolved (2001)
+# SPROUT — homage to the combat display of Halo: Combat Evolved (2001)
 
 ## Intent
 
@@ -10,7 +10,7 @@ colours and times are measured on frames. The reference dossier is
 
 It is a homage, not a copy. The name, the suit, its wardens, the salt works, the
 tools, every icon, the outline of the bar and all texts are the tribute's own.
-*Rebrot* is Catalan for the new shoot of a plant that was cut.
+A sprout is the new shoot of a plant that was cut; the shield grows back in the same way.
 
 ## Goals / Non-goals / Anti-goals
 

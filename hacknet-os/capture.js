@@ -1,6 +1,6 @@
 "use strict";
 /* Captures in headless Chrome, and whole jobs done by keyboard and by pointer.
-   States are set through window.FURGA, which is not part of the desktop.
+   States are set through window.BURROW, which is not part of the desktop.
    Usage: node hacknet-os/capture.js <out-dir> [state ... | runs | keyboard | pointer] */
 const fs = require("node:fs"), path = require("node:path");
 const [, , outDir, ...wanted] = process.argv;
@@ -50,13 +50,13 @@ async function main() {
     const picked = wanted.filter((w) => STATES[w]), runs = wanted.filter((w) => !STATES[w]);
     for (const name of picked.length || runs.length ? picked : Object.keys(STATES)) {
       await page(1920, 1125, name !== "boot");
-      await run(`{ const F = FURGA; F.freeze(); ${STATES[name]} }`);
-      await sleep(120); await run("FURGA.S.dirty.add('net').add('ram'); FURGA.frame(0)");
+      await run(`{ const F = BURROW; F.freeze(); ${STATES[name]} }`);
+      await sleep(120); await run("BURROW.S.dirty.add('net').add('ram'); BURROW.frame(0)");
       await shot(name, { x: 0, y: 45, width: 1920, height: 1080 });
     }
     const all = !wanted.length || runs.includes("runs");
     const ok = (v, what) => { console.log(`${v ? "ok  " : "FAIL"} ${what}`); if (!v) process.exitCode = 1; };
-    const until = async (cond, ms = 40000) => { for (let t = 0; t < ms; t += 50) { if (await run(`(() => { const S = FURGA.S, N = S.nodes; return !!(${cond}); })()`)) return true; await sleep(50); } return false; };
+    const until = async (cond, ms = 40000) => { for (let t = 0; t < ms; t += 50) { if (await run(`(() => { const S = BURROW.S, N = S.nodes; return !!(${cond}); })()`)) return true; await sleep(50); } return false; };
     const key = async (k, code = k, text) => { const c = { Enter: 13, Escape: 27, Tab: 9, ArrowUp: 38 }[k]; await send("Input.dispatchKeyEvent", { type: "keyDown", key: k, code, windowsVirtualKeyCode: c, ...(k === "Enter" ? { text: "\r" } : text ? { text } : {}) }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: k, code, windowsVirtualKeyCode: c }); };
     const type = async (line) => { await send("Input.insertText", { text: line }); await key("Enter"); };
     const press = async (selector) => { // a real press at the middle of the thing, only if nothing covers it
@@ -74,12 +74,12 @@ async function main() {
       ok(await run("!document.getElementById('dark').hidden"), "keyboard: it starts with its own lines"); await key("a", "KeyA");
       ok(await run("document.activeElement.id === 'line'"), "keyboard: any key passes, and the terminal has the focus");
       await type("connect 192.0.2.7"); await until("S.conn"); await type("probe"); ok(await until(`${B}.probed`), "keyboard: probe");
-      const t0 = Date.now(); await type("latchkey 22"); ok(await run("FURGA.os.memory() === 742"), "keyboard: guide and latchkey take 742 MB"); ok(await until(`${B}.ports[22]`), "keyboard: port 22 opens"); const s = (Date.now() - t0) / 1000; ok(s > 7.5 && s < 9.5, `keyboard: in ${s.toFixed(1)} s`);
+      const t0 = Date.now(); await type("latchkey 22"); ok(await run("BURROW.os.memory() === 742"), "keyboard: guide and latchkey take 742 MB"); ok(await until(`${B}.ports[22]`), "keyboard: port 22 opens"); const s = (Date.now() - t0) / 1000; ok(s > 7.5 && s < 9.5, `keyboard: in ${s.toFixed(1)} s`);
       await until("S.procs.length === 1"); await type("skeleton"); ok(await until(`${B}.admin`), "keyboard: inside");
       for (const l of ["cd bin", "scp turnstile.exe", "cd ../home", "cat welcome.txt", "rm old-list.txt", "cd /log", "rm *", "dc"]) await type(l);
-      ok(await run("FURGA.S.story === 1 && FURGA.S.step === 8"), "keyboard: file deleted, log wiped, out: first job done"); await type("ps"); await type("kill 133"); ok(await until("S.procs.length === 0"), "keyboard: the guide closes");
+      ok(await run("BURROW.S.story === 1 && BURROW.S.step === 8"), "keyboard: file deleted, log wiped, out: first job done"); await type("ps"); await type("kill 133"); ok(await until("S.procs.length === 0"), "keyboard: the guide closes");
       await send("Input.insertText", { text: "conn" }); await key("Tab"); ok(await run("document.getElementById('line').value === 'connect '"), "keyboard: Tab completes"); await run("document.getElementById('line').value = ''"); await key("ArrowUp"); ok(await run("document.getElementById('line').value === 'kill 133'"), "keyboard: the arrow brings back the last line"); await shot("run_1366");
-      await run("document.getElementById('line').value = ''"); await type("save"); await open("/hacknet-os/"); await key("a", "KeyA"); ok(await run("FURGA.S.story === 1 && !!FURGA.S.nodes['198.51.100.12'].fs.bin['turnstile.exe']"), "keyboard: save keeps the session after a reload");
+      await run("document.getElementById('line').value = ''"); await type("save"); await open("/hacknet-os/"); await key("a", "KeyA"); ok(await run("BURROW.S.story === 1 && !!BURROW.S.nodes['198.51.100.12'].fs.bin['turnstile.exe']"), "keyboard: save keeps the session after a reload");
     }
     for (const [w, h] of all || runs.includes("pointer") ? [[360, 740], [1280, 768]] : []) {
       const tag = `pointer ${w}: `; await page(w, h);
@@ -88,19 +88,19 @@ async function main() {
       const wipe = async () => { await go("cd /log"); await until("S.path[0] === 'log'"); await press(await run(`!!document.querySelector('.view [data-run="rm *"]')`) ? '.view [data-run="rm *"]' : '.view [data-run^="rm "]'); await until("!Object.keys(S.nodes[S.conn].fs.log).length"); await press(".view [data-show]"); await go("dc"); await until("!S.conn"); };
       const file = async (dir, name, verb = "cat") => { await go(`cd /${dir}`); await go(`${verb} ${name}`); if (verb === "cat") { await until("S.view.name === 'file'"); await go("ls"); } };
       await enter("192.0.2.7", [["latchkey 22"]]); await until("S.view.name === 'node'"); await go("ls"); await file("bin", "turnstile.exe", "scp"); await file("home", "welcome.txt"); await file("home", "old-list.txt", "rm");
-      if (w === 360) await shot("phone_files"); await press(".view [data-show]"); await wipe(); ok(await run("FURGA.S.story === 1"), tag + "first job done"); await press('.guide [data-run="kill 133"]'); await until("!S.procs.length");
+      if (w === 360) await shot("phone_files"); await press(".view [data-show]"); await wipe(); ok(await run("BURROW.S.story === 1"), tag + "first job done"); await press('.guide [data-run="kill 133"]'); await until("!S.procs.length");
       await press("#post"); await go("mail 2"); await go("connect 203.0.113.40"); await until("S.conn"); await go("dc"); await until("!S.conn");
-      await enter("203.0.113.40", [["turnstile 21", "latchkey 22"]]); await until("S.view.name === 'node'"); await go("ls"); await file("bin", "ripple.exe", "scp"); await file("bin", "pigeonhole.exe", "scp"); await file("home", "delivery.txt"); await press(".view [data-show]"); await go("shell"); await wipe(); ok(await until("S.story === 2 && FURGA.os.memory() === 40", 6000), tag + "second job done, one shell left behind");
+      await enter("203.0.113.40", [["turnstile 21", "latchkey 22"]]); await until("S.view.name === 'node'"); await go("ls"); await file("bin", "ripple.exe", "scp"); await file("bin", "pigeonhole.exe", "scp"); await file("home", "delivery.txt"); await press(".view [data-show]"); await go("shell"); await wipe(); ok(await until("S.story === 2 && BURROW.os.memory() === 40", 6000), tag + "second job done, one shell left behind");
       await enter("203.0.113.96", [["pigeonhole 25", "ripple 80"], ["latchkey 22"]], async () => {
-        for (let i = 1; i < 4; i++) { await go("analyze"); await until(`${L}.firewall.pass === ${i}`); } const grid = await run("FURGA.S.grid"); if (w === 360) await shot("phone_firewall");
+        for (let i = 1; i < 4; i++) { await go("analyze"); await until(`${L}.firewall.pass === ${i}`); } const grid = await run("BURROW.S.grid"); if (w === 360) await shot("phone_firewall");
         for (const [r, row] of grid.entries()) await press(`[data-pick="${r},${[...row].findIndex((c) => c >= "A" && c <= "Z")}"]`); await press("[data-answer]"); ok(await until(`${L}.firewall.solved`), tag + "the capitals answer the firewall");
       });
-      ok(await run("FURGA.S.trace.left < 118 && FURGA.S.trace.left > 40"), tag + "the trace runs"); if (w === 360) await shot("phone_trace");
-      await until("S.view.name === 'node'"); await go("ls"); await file("bin", "cellar.exe", "scp"); await file("bin", "sandglass.exe", "scp"); await file("home", "waybill-311.txt"); await press(".view [data-show]"); await go("shell"); await wipe(); ok(await run("FURGA.S.story === 3 && !FURGA.S.trace"), tag + "third job done, the trace stops");
+      ok(await run("BURROW.S.trace.left < 118 && BURROW.S.trace.left > 40"), tag + "the trace runs"); if (w === 360) await shot("phone_trace");
+      await until("S.view.name === 'node'"); await go("ls"); await file("bin", "cellar.exe", "scp"); await file("bin", "sandglass.exe", "scp"); await file("home", "waybill-311.txt"); await press(".view [data-show]"); await go("shell"); await wipe(); ok(await run("BURROW.S.story === 3 && !BURROW.S.trace"), tag + "third job done, the trace stops");
       await press('#map [data-run="connect 192.0.2.180"]'); await until("S.conn"); await go("login"); await press("#login button"); ok(await until("N['192.0.2.180'].admin"), tag + "login with the clerk's name"); await go("shell"); await go("dc"); await until("!S.conn");
       await enter("192.0.2.201", [["latchkey 22", "ripple 80"], ["sandglass 104"], ["cellar 1433"]], async () => { await go("overload"); ok(await until(`${V}.proxy.down`, 30000), tag + "three shells flood the proxy"); for (let n = 3; n--;) { await press('.block:not(.closing) .ctl [data-run^="kill"]'); await until(`S.procs.filter((p) => p.state === 'run').length === ${n}`); } await until("!S.procs.length"); });
-      await until("S.view.name === 'node'"); await go("ls"); await file("home", "remei.txt", "scp"); await go("rm remei.txt"); await press(".view [data-show]"); await wipe(); ok(await run("FURGA.S.story === 4 && FURGA.S.mail.length === 5"), tag + "the notebook is home");
-      await press("#sound"); ok(await run("FURGA.S.sound"), tag + "sound turns on"); await press("#next-theme"); ok(await run("FURGA.S.theme === 'plum'"), tag + "the gear changes the theme");
+      await until("S.view.name === 'node'"); await go("ls"); await file("home", "remei.txt", "scp"); await go("rm remei.txt"); await press(".view [data-show]"); await wipe(); ok(await run("BURROW.S.story === 4 && BURROW.S.mail.length === 5"), tag + "the notebook is home");
+      await press("#sound"); ok(await run("BURROW.S.sound"), tag + "sound turns on"); await press("#next-theme"); ok(await run("BURROW.S.theme === 'plum'"), tag + "the gear changes the theme");
       if (w === 360) { await run("scrollTo(0, 0)"); const box = await run("({ x: 0, y: 0, width: 360, height: document.documentElement.scrollHeight })"); await shot("phone_page", box); }
     }
     console.log(problems.length ? "PROBLEMS:\n" + problems.join("\n") : "console: no errors, no outside requests"); if (problems.length) process.exitCode = 1;

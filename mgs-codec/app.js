@@ -90,7 +90,7 @@ const CONTACTS = {
       ["<", "It is painted on the door\nof the valve house.\nUse your eyes, not your radio."]],
     [["<", "Did you look at the door?"], [">", "Which door?"], ["<", "Forty years I kept that dam.\nThere is only one door."]],
   ] },
-  garsa: { name: "GARSA", role: "station in gallery nine", freq: 14493, hidden: true, calls: [
+  magpie: { name: "MAGPIE", role: "station in gallery nine", freq: 14493, hidden: true, calls: [
     [["<", "At last. Nobody reads doors\nany more."], [">", "Are you in gallery nine?"], ["<", "Best echo in the valley.\nThe pump keeps my records dry."],
       [">", "Your pump is filling my lake."], ["<", "Four centimetres? That is one side\nof a long-playing record."], [">", "Turn it off, please."], ["<", "After this song."]],
     [["<", "This one is for the keeper\nup on the crest. It is a waltz."], [">", "The pump is keeping time."], ["<", "I know. I taught it."]],

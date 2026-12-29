@@ -1,4 +1,4 @@
-/* CORRIOL — places, people, errands and things. Everything here is the tribute's own. */
+/* FOOTPATH — places, people, errands and things. Everything here is the tribute's own. */
 "use strict";
 
 const TEXTS = (() => {
@@ -71,6 +71,6 @@ const TEXTS = (() => {
   const seals = [[88, "Feather"], [70, "Steady"], [45, "Whole"], [0, "Here"]];
   const ranks = [[24, "Old legs"], [16, "Knows the wind"], [8, "Reads the ground"], [1, "First steps"], [0, "New here"]];
 
-  return { places, cairns, people, things, tools, errands, slots, events, answers, seals, ranks, region: "Hollow Reach", link: "corriol 0.9  wrist link steady" };
+  return { places, cairns, people, things, tools, errands, slots, events, answers, seals, ranks, region: "Hollow Reach", link: "footpath 0.9  wrist link steady" };
 })();
 if (typeof module !== "undefined") module.exports = TEXTS;

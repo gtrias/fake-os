@@ -1,5 +1,5 @@
 "use strict";
-/* ARGILA: measured and traced data. Everything here is in the flat coordinates
+/* CLAY: measured and traced data. Everything here is in the flat coordinates
    of the corrected frames: 1365 x 1100 for the tablet (one cell of the layer
    sheet, times eight), 440 x 1055 for the handset, 1024 x 576 for the room.
    Names, gestures and people are the tribute's. */

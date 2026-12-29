@@ -48,7 +48,7 @@ function open({ calm = false, width = 1200, height = 560 } = {}) {
   class Path2D { moveTo() {} lineTo() {} arcTo(...a) { assert.ok(a.every(Number.isFinite)); } closePath() {} }
   const context = vm.createContext({ window, document, console, Path2D, Math, Map, Set });
   for (const f of SCRIPTS) vm.runInContext(read(f), context, { filename: f });
-  const O = vm.runInContext("OBAGA", context), $ = document.getElementById;
+  const O = vm.runInContext("NORTHSLOPE", context), $ = document.getElementById;
   const page = {
     O, G: O.G, $, document, body, main: mainEl,
     pass(s) { for (let t = 0; t < s; t += .05) { now += 50; const run = waiting; waiting = []; run.forEach((fn) => fn(now)); } },
@@ -76,7 +76,7 @@ test("a fresh visit, no click: the first Tab and Enter act inside the tribute, n
     p.press("Enter"); p.press("Enter"); assert.ok(p.G.wall.at >= 1, "Enter turns the page");
     p = open({ calm }); p.press("Tab"); assert.equal(p.document.activeElement.id, "act-skip"); assert.ok(p.main.contains(p.document.activeElement));
     p.press("Enter"); assert.equal(p.G.stage, "ask"); assert.ok(p.main.contains(p.document.activeElement), "and the focus stays in the tribute");
-    p = open({ calm }); p.document.activeElement = p.body; p.press("Enter"); assert.ok(p.G.wall.shown === 25 || p.G.wall.at === 1, "also with the focus nowhere");
+    p = open({ calm }); p.document.activeElement = p.body; p.press("Enter"); assert.ok(p.G.wall.shown === 30 || p.G.wall.at === 1, "also with the focus nowhere");
   }
 });
 
@@ -139,8 +139,8 @@ test("monitors: every key does what it says, and holding a trace lets you count"
 });
 
 test("time alone turns the pages; with reduced motion nothing moves by itself", () => {
-  const p = open(); p.pass(1); assert.ok(p.G.wall.shown > 15 && p.G.wall.shown < 25, "20 letters a second"); p.pass(25); assert.equal(p.G.stage, "ask"); const before = JSON.stringify([...p.G.squares]); p.pass(20); assert.notEqual(JSON.stringify([...p.G.squares]), before); assert.ok(p.G.squares.size < 16);
-  const q = open({ calm: true }); assert.equal(q.G.wall.shown, 25); const squares = JSON.stringify([...q.G.squares]); q.pass(30); assert.equal(q.G.wall.at, 0); q.press("Enter"); q.press("Enter"); assert.match(q.G.wall.page.join(" "), /DO WE DRILL ON/); assert.equal(q.G.stage, "open", "the last page can be read"); q.press("Enter"); assert.equal(q.G.stage, "ask"); assert.equal(JSON.stringify([...q.G.squares]), squares); assert.equal(q.G.blink, true);
+  const p = open(); p.pass(1); assert.ok(p.G.wall.shown > 15 && p.G.wall.shown < 30, "20 letters a second"); p.pass(25); assert.equal(p.G.stage, "ask"); const before = JSON.stringify([...p.G.squares]); p.pass(20); assert.notEqual(JSON.stringify([...p.G.squares]), before); assert.ok(p.G.squares.size < 16);
+  const q = open({ calm: true }); assert.equal(q.G.wall.shown, 30); const squares = JSON.stringify([...q.G.squares]); q.pass(30); assert.equal(q.G.wall.at, 0); q.press("Enter"); q.press("Enter"); assert.match(q.G.wall.page.join(" "), /DO WE DRILL ON/); assert.equal(q.G.stage, "open", "the last page can be read"); q.press("Enter"); assert.equal(q.G.stage, "ask"); assert.equal(JSON.stringify([...q.G.squares]), squares); assert.equal(q.G.blink, true);
 });
 
 /* Every thing that moves, as a way to start it. The visit is at its end, so that "Begin again" is there. */

@@ -1,11 +1,11 @@
 "use strict";
-/* OBAGA: the wide heavy capitals of the wall, drawn for this tribute.
+/* NORTHSLOPE: the wide heavy capitals of the wall, drawn for this tribute.
    Weights and widths are measured on the corrected frame, in cap heights: a stem is .34, a bar .28,
    H and O are 1.34 wide, the space between two letters is .2.
    A letter is a list of closed outlines (poly) or of centre lines (line) that a wide pen follows. */
-const OBAGA = globalThis.OBAGA = {};
+const NORTHSLOPE = globalThis.NORTHSLOPE = {};
 
-OBAGA.letters = (() => {
+NORTHSLOPE.letters = (() => {
   const STEM = .34, BAR = .28, GAP = .2, SPACE = .62;
   const t = BAR / 2, m = .5, b = 1 - BAR / 2; // the heights of the three bars
   const line = (w, ...lines) => ({ w, lines }), poly = (w, ...polys) => ({ w, polys });

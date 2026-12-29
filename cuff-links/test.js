@@ -39,7 +39,7 @@ function boot({ reduced = false, wide = true } = {}) {
   vm.createContext(box); for (const f of FILES) { vm.runInContext(read(f), box, { filename: f }); if (f === "relief.js") Object.assign(vm.runInContext("RELIEF", box), survey); } // the picture is checked in capture.js
   const first = document.activeElement;
   while (timers.length) timers.shift()();
-  const C = box.window.CORRIOL, by = (k) => stage.querySelector(`[data-key="${k}"]`);
+  const C = box.window.FOOTPATH, by = (k) => stage.querySelector(`[data-key="${k}"]`);
   const page = {
     C, S: C.S, by, ids, stage, first, document, get focus() { return document.activeElement.getAttribute("data-key"); },
     text: () => ids.said.textContent, words: () => [...stage.all().flatMap((e) => [e.kids.filter((k) => typeof k === "string").join(" "), e.attrs["aria-label"], e.attrs.title])].filter(Boolean).join("\n"),
@@ -49,7 +49,7 @@ function boot({ reduced = false, wide = true } = {}) {
     run(s, until = () => false) { for (let t = 0; t < s && !until(); t += .05) C.step(.05); },
   };
   const hiddenIn = (e) => { for (let p = e; p; p = p.parent) if ("hidden" in p.attrs) return true; return false; };
-  return Object.assign(page, box.window.CORRIOL && { box, R: vm.runInContext("RELIEF", box), P: vm.runInContext("TRIP", box), T: vm.runInContext("TEXTS", box) });
+  return Object.assign(page, box.window.FOOTPATH && { box, R: vm.runInContext("RELIEF", box), P: vm.runInContext("TRIP", box), T: vm.runInContext("TEXTS", box) });
 }
 const tests = []; const test = (name, fn) => tests.push([name, fn]);
 

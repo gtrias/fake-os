@@ -1,4 +1,4 @@
-# VIDRE — comparisons against the reference frames
+# PANE — comparisons against the reference frames
 
 References: frames extracted with ffmpeg from the dossier clips
 (`minority-report-2002.md`, «Clips viewed» table), downloaded with
@@ -10,7 +10,7 @@ visual references.
 Captures made with `capture.js` (headless Chrome via CDP, viewport
 1280x960, `deviceScaleFactor` 1.25 → PNG 1600x1200) with
 `prefers-reduced-motion: reduce` to freeze the provisional
-drift; the states are skipped with the `window.VIDRE.*` hooks
+drift; the states are skipped with the `window.PANE.*` hooks
 (fake-os chrome, not the system's).
 
 `compare_*.png` montages: reference on the left, build on the right.

@@ -1,5 +1,5 @@
 "use strict";
-/* CARLINGA: the orbital garden Linden Glass, its rules, the dive into the net. No DOM, no drawing.
+/* KEELSON: the orbital garden Linden Glass, its rules, the dive into the net. No DOM, no drawing.
    One unit is one cell. x to the east, y to the south, a = 0 looks east, a = -PI/2 looks north.
    Times marked B are in the game's published source, M measured on its trailer; the others are ours. */
 (() => {
@@ -144,7 +144,7 @@
       const to = (id, text, x, y) => ({ id, text, x, y });
       if (G.done) return to("done", "The garden has light. Walk in it as long as you like.", 15.5, 5.5);
       if (!G.read.has("iria1")) return to("mail", "A message is waiting. Read it.", null, null);
-      if (G.mail.some((m) => /^(ombra2|iria2|iria3)$/.test(m) && !G.read.has(m))) return to("mail", "A new message is waiting. Read it.", null, null);
+      if (G.mail.some((m) => /^(gloam2|iria2|iria3)$/.test(m) && !G.read.has(m))) return to("mail", "A new message is waiting. Read it.", null, null);
       if (!G.power) return G.gear.lamp ? to("bus", "Go to the workshop, light the lamp and set the current bus.", 12.5, 11.4) : to("lamp", "Take the lamp from the locker, here in the berth.", 4, 12.4);
       if (!G.released) return to("net", "Go through the hatch in the store, crouching, and plug in at the net socket.", ...(G.room() === "booth" ? [2.4, 4.5] : [3.5, 7.4]));
       return to("blinds", "Raise the three blinds at the console, on the east wall of the garden.", 21.4, 5.5);
@@ -153,7 +153,7 @@
     /* ---- messages ---- */
     G.receive = (id) => { if (!G.mail.includes(id)) G.mail.push(id); emit("mail"); say("A message has come in."); };
     G.openMail = (id) => { G.reading = id; G.read.add(id); emit("open-mail"); };
-    G.closeMail = (then) => { const id = G.reading; G.reading = null; if (then && id) { if (!G.mail.includes(then)) G.mail.push(then); if (!G.read.has(then)) G.openMail(then); } if (id === "ombra3" || (id === "iria4" && !then)) emit("end"); };
+    G.closeMail = (then) => { const id = G.reading; G.reading = null; if (then && id) { if (!G.mail.includes(then)) G.mail.push(then); if (!G.read.has(then)) G.openMail(then); } if (id === "gloam3" || (id === "iria4" && !then)) emit("end"); };
     G.unread = () => G.mail.filter((m) => !G.read.has(m));
 
     /* ---- hands ---- */
@@ -170,17 +170,17 @@
       if (kind === "item") { G.items = G.items.filter((i) => i !== target.it); take(id, target.it.n); }
       else if (kind === "tender") G.strike();
       else if (kind === "door") {
-        const d = G.doors[id], why = id === "garden" && !G.power ? "No current. The bus is in the workshop." : id === "booth" && !G.power ? "No current. The bus is in the workshop." : id === "booth" && !G.released ? "OMBRA has locked it. There is a hatch in the store." : null;
+        const d = G.doors[id], why = id === "garden" && !G.power ? "No current. The bus is in the workshop." : id === "booth" && !G.power ? "No current. The bus is in the workshop." : id === "booth" && !G.released ? "GLOAM has locked it. There is a hatch in the store." : null;
         if (why) { say(why); emit("no"); } else if (!d.moving) { d.moving = true; emit("door"); say(`${target.label} opens.`); }
       } else if (kind === "hatch") say(G.me.pose === "stand" ? "Too low. Crouch, then go through." : "Low enough. Go through.");
       else if (id === "locker") { if (G.lockerOpen) say("The locker is empty."); else { G.lockerOpen = true; take("lamp"); } }
       else if (id === "charge") { G.energy = 100; say("Energy full."); emit("charge"); }
       else if (id === "bus") { if (G.power) say("The current is across."); else { G.panel = "bus"; say("Turn the tiles until the current gets across."); emit("panel"); } }
       else if (id === "jack") { if (G.released) say("The latches are cut. Nothing more to do in there."); else if (!G.power) { say("No current in the socket."); emit("no"); } else G.dive(); }
-      else if (id === "console") { if (G.done) say("All three blinds are up."); else if (!G.released) { say(G.power ? "OMBRA holds the blinds. Cut the latches in the net." : "The console is dark."); emit("no"); } else { G.panel = "blinds"; say("Raise the three blinds. She pulls them down."); emit("panel"); } }
+      else if (id === "console") { if (G.done) say("All three blinds are up."); else if (!G.released) { say(G.power ? "GLOAM holds the blinds. Cut the latches in the net." : "The console is dark."); emit("no"); } else { G.panel = "blinds"; say("Raise the three blinds. She pulls them down."); emit("panel"); } }
       return target;
     };
-    G.turnTile = (i) => { if (G.panel !== "bus" || G.power) return; G.bus[i] = turnBits(G.bus[i]); emit("tile"); if (busLit(G.bus).done) { G.power = true; G.panel = null; emit("power"); say("The current is across. The doors wake."); G.reply = { t: 1.6, id: "ombra2" }; } };
+    G.turnTile = (i) => { if (G.panel !== "bus" || G.power) return; G.bus[i] = turnBits(G.bus[i]); emit("tile"); if (busLit(G.bus).done) { G.power = true; G.panel = null; emit("power"); say("The current is across. The doors wake."); G.reply = { t: 1.6, id: "gloam2" }; } };
     G.raise = (i) => {
       if (G.panel !== "blinds" || G.blinds[i] >= 4) return; G.blinds[i]++; emit("blind");
       if (G.blinds[i] === 4) say(`Blind ${i + 1} is up, and stays up.`);
@@ -189,7 +189,7 @@
     G.dive = () => { G.dives++; const limit = TIME.netLimits[Math.min(G.dives - 1, 2)]; G.net = netNew(limit, rnd); G.panel = null; G.face = null; emit("dive"); say("In the net. Cut three latches."); };
     G.surface = (how) => {
       G.net = null; emit("surface");
-      if (how === "won") { G.released = true; say("The latches are off."); G.reply = { t: 1.4, id: "iria3" }; } else { say({ late: "Out of time. OMBRA put you out. Try again.", torn: "The line broke. Try again.", left: "Back in the booth." }[how]); if (how === "left") G.dives--; else hurt(8); }
+      if (how === "won") { G.released = true; say("The latches are off."); G.reply = { t: 1.4, id: "iria3" }; } else { say({ late: "Out of time. GLOAM put you out. Try again.", torn: "The line broke. Try again.", left: "Back in the booth." }[how]); if (how === "left") G.dives--; else hurt(8); }
     };
     G.strike = () => {
       if (G.swing > 0 || G.faint) return false;
@@ -242,7 +242,7 @@
       if (G.done) G.light = Math.min(1, G.light + dt * .4);
       if (G.net) { netStep(G.net, dt, emit); if (G.net.over) { G.net.end = (G.net.end ?? 0) + dt; if (G.net.end > 1.4) G.surface(G.net.over); } return; }
       if (G.faint) { G.faint += dt; if (G.faint > 2.3) { G.faint = 0; G.falls++; G.health = 60; G.staticT = 0; Object.assign(G.me, { x: 3.4, y: 14.6, a: -.6, pose: "stand" }); G.tenders.forEach((t) => { t.down = 0; }); say("You wake in your berth. The garden is still dark."); emit("wake"); } return; }
-      if (G.reply && !G.reading && (G.reply.t -= dt) <= 0) { const { id } = G.reply; G.reply = null; G.receive(id); if (id === "iria4" || id === "ombra2") G.openMail(id); }
+      if (G.reply && !G.reading && (G.reply.t -= dt) <= 0) { const { id } = G.reply; G.reply = null; G.receive(id); if (id === "iria4" || id === "gloam2") G.openMail(id); }
       if (G.paused || G.reading) return;
       G.clock += G.done ? 0 : dt; G.move(dt); G.brisk = Math.max(0, (G.brisk ?? 0) - dt);
       const drain = (G.gear.lamp === "on" ? .5 : 0) + (G.gear.shield === "on" ? 1.1 : 0); G.energy = Math.max(0, G.energy - drain * dt);
@@ -250,9 +250,9 @@
       const c = cellAt(G.me.x, G.me.y), thing = { bus: [12.5, 11.2], blinds: [21.8, 5.5] }[G.panel]; if (thing && Math.hypot(thing[0] - G.me.x, thing[1] - G.me.y) > 2.4) { G.panel = null; emit("panel"); }
       if (G.flare && (G.flare.t -= dt) <= 0) G.flare = null;
       const inside = c?.room === "garden"; if (inside) { G.tenders.forEach((t) => tend(t, dt)); }
-      /* OMBRA: her face takes a display, and at the console she pulls the blinds down. */
+      /* GLOAM: her face takes a display, and at the console she pulls the blinds down. */
       if (G.face && (G.face.t -= dt) <= 0) { G.face = null; emit("face-off"); }
-      if (!G.done && G.power && (inside || c?.room === "workshop")) { G.faceIn -= dt; if (G.faceIn <= 0) { G.faceIn = 17; G.face = { side: "right", t: 5 }; emit("face"); say(["OMBRA: Leave it dark.", "OMBRA: You are tired.", "OMBRA: I can feel you walking."][Math.floor(rnd() * 3)]); } }
+      if (!G.done && G.power && (inside || c?.room === "workshop")) { G.faceIn -= dt; if (G.faceIn <= 0) { G.faceIn = 17; G.face = { side: "right", t: 5 }; emit("face"); say(["GLOAM: Leave it dark.", "GLOAM: You are tired.", "GLOAM: I can feel you walking."][Math.floor(rnd() * 3)]); } }
       if (G.panel === "blinds") { G.pull += dt; if (G.pull > 2.4) { G.pull = 0; const down = G.blinds.map((b, i) => [b, i]).filter(([b]) => b > 0 && b < 4); if (down.length) { G.blinds[down[Math.floor(rnd() * down.length)][1]]--; emit("pull"); } } }
     };
     function tend(t, dt) {

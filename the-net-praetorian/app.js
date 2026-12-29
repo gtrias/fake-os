@@ -1,5 +1,5 @@
 "use strict";
-/* PETJADA: windows, keys, time and drawing. The story and its rules are in story.js, the spots in spots.js. */
+/* FOOTPRINT: windows, keys, time and drawing. The story and its rules are in story.js, the spots in spots.js. */
 (() => {
   const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)], esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const S = STORY, YOU = "B409", IDS = [...Object.keys(S.desks), YOU];
@@ -314,5 +314,5 @@
   $("hex").textContent = (() => { const hx = (s) => [...s].map((c) => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, "0")).join("").replace(/(.{4})(?=.)/g, "$1 "), at = (i) => Array.from({ length: 8 }, (_, j) => S.hex[(i + j) % S.hex.length]).join(""); return Array.from({ length: 44 }, (_, i) => `${hx(at(i * 8 + 176))}  ${(0xfa0 + i * 8).toString(16).toUpperCase().padStart(6, "0")}  ${hx(at(i * 8))}  ${at(i * 8)}   ${hx(at(i * 8 + 88))}   ${(0x2c00 + i * 8).toString(16).toUpperCase().padStart(6, "0")}  ${hx(at(i * 8 + 264))}`).join("\n"); })();
   fit(); drawPlan(); restart();
   /* For tests and captures; not part of the screen. */
-  window.PETJADA = { get G() { return G; }, T, S, go, search, command, later, after, SPOTS, show, freeze(on = true) { count(); T.frozen = on; clearTimeout(T.timer); if (!on) wait(); } };
+  window.FOOTPRINT = { get G() { return G; }, T, S, go, search, command, later, after, SPOTS, show, freeze(on = true) { count(); T.frozen = on; clearTimeout(T.timer); if (!on) wait(); } };
 })();

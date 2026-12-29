@@ -1,5 +1,5 @@
 "use strict";
-/* BECAINA: own pictures. Nothing here is traced or copied from the game. Small
+/* CATNAP: own pictures. Nothing here is traced or copied from the game. Small
    scenes are computed when they are first shown, and reduced to the 216
    colours that browsers of the time could count on, with error diffusion.
    A picture is { w, h, p }: one 32-bit pixel per dot, 0 is transparent.

@@ -1,4 +1,4 @@
-# VETLLA — comparisons against the reference frame
+# VIGIL — comparisons against the reference frame
 
 References in `../../refs/lost-swan/`, 400 px wide, not retouched. Source: Starring
 the Computer, [“Apple II in Lost - Season 2 (2005)”](https://www.starringthecomputer.com/appearance.html?f=127&c=37).
@@ -9,7 +9,7 @@ The site has no robots.txt: that address returns its home page (2026-12-29).
 - `stc_apple_ii_3.jpg` — the repair. It helps to read the plate and the keys.
 
 Captures made with `node lost-swan/capture.js <out-dir>`: headless Chrome, states
-set with the `window.VETLLA.*` hooks (not terminal UI).
+set with the `window.VIGIL.*` hooks (not terminal UI).
 
 The frame is corrected with two homographies, one for each plane. Pixels of the
 frame → units of the drawing:

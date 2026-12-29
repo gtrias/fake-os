@@ -43,7 +43,7 @@ function load({ reduced = false } = {}) {
     ResizeObserver: class { observe() {} },
     Date: class { constructor() { return new RealDate(2031, 11, 31, 23, 58, 20); } },
   }, { filename: "app.js" });
-  const C = window.TORNADA;
+  const C = window.HOMECOMING;
   const wait = (ms) => {
     const until = now + ms;
     for (;;) {

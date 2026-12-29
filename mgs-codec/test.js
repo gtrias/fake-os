@@ -165,7 +165,7 @@ const has = ({ rects }, ...r) => rects.some((q) => r.every((v, i) => q[i] === v)
   const low = () => Math.max(...p.paint().rects.filter((r) => r[4] === "#101818").map((r) => r[1]));
   const folded = low(); p.wait(150); assert.ok(folded < 140 && low() === 194, "the rows slide out");
   assert.ok(p.paint().text.startsWith("ODILEIMMABRUNOTEOSAREPAU"), "six names, by rows");
-  assert.ok(!S.memory.includes("garsa"), "the hidden station is not listed");
+  assert.ok(!S.memory.includes("magpie"), "the hidden station is not listed");
   p.key("ArrowLeft"); p.key("ArrowUp"); assert.strictEqual(S.sel, 0, "stays inside the grid");
   p.key("ArrowRight"); p.key("ArrowDown"); p.key("ArrowDown"); assert.strictEqual(S.sel, 5);
   p.key("ArrowDown"); p.key("ArrowRight"); assert.strictEqual(S.sel, 5, "empty cells cannot be chosen");
@@ -180,10 +180,10 @@ const has = ({ rects }, ...r) => rects.some((q) => r.every((v, i) => q[i] === v)
 
   while (S.freq !== 14493) p.key("ArrowRight");
   p.key("ArrowUp"); p.wait(3200);
-  assert.strictEqual(S.contact, "garsa"); p.finish();
-  assert.strictEqual(S.memory.indexOf("garsa"), 6, "a new contact joins the memory");
+  assert.strictEqual(S.contact, "magpie"); p.finish();
+  assert.strictEqual(S.memory.indexOf("magpie"), 6, "a new contact joins the memory");
   p.key("ArrowUp"); p.wait(3200);
-  assert.strictEqual(S.script, G.CONTACTS.garsa.calls[1], "the second call is another talk"); p.finish();
+  assert.strictEqual(S.script, G.CONTACTS.magpie.calls[1], "the second call is another talk"); p.finish();
   assert.strictEqual(S.memory.length, 7, "and is not listed twice");
   p.key("ArrowDown"); for (let i = 0; i < 4; i++) p.key("ArrowDown");
   assert.strictEqual(S.sel, 6); p.key("ArrowRight"); assert.strictEqual(S.sel, 6);

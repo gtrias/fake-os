@@ -1,6 +1,6 @@
 "use strict";
 /* Captures in headless Chrome, one browser for all: the screen alone, 1000 px wide (two for each unit), or the whole page.
-   States are set through window.ESTIMA with its clock held. Usage: node starship-troopers-nav/capture.js <out-dir> [state ...] */
+   States are set through window.RECKONING with its clock held. Usage: node starship-troopers-nav/capture.js <out-dir> [state ...] */
 const fs = require("node:fs"), path = require("node:path");
 const [, , out, ...wanted] = process.argv;
 if (!out) { console.error("usage: capture.js <out-dir> [state ...]"); process.exit(2); }
@@ -33,7 +33,7 @@ const STATES = {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: phone ? 740 : 900, deviceScaleFactor: phone ? 1.5 : 1, mobile: phone });
       await open("/starship-troopers-nav/");
-      await run(`document.fonts.ready.then(() => { const X = ESTIMA, S = X.S; X.hold(); ${script} })`);
+      await run(`document.fonts.ready.then(() => { const X = RECKONING, S = X.S; X.hold(); ${script} })`);
       if (!whole) await run("document.activeElement.blur()");
       await sleep(200);
       const wide = await run("document.documentElement.scrollWidth - innerWidth");

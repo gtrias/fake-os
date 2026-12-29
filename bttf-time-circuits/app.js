@@ -1,5 +1,5 @@
 "use strict";
-/* TORNADA — tribute to the time circuits of Back to the Future (1985).
+/* HOMECOMING — tribute to the time circuits of Back to the Future (1985).
    Labels as in the dossier: A- = measured on a frame, I = inference,
    own = invented for the tribute. Rows are drawn in units of the corrected
    frame (1662 x 363 for each box); the speed box in pixels of its frame. */
@@ -425,7 +425,7 @@
   startClock(60000 - today.getSeconds() * 1000);
 
   /* Hooks for tests and captures, not film UI. */
-  window.TORNADA = {
+  window.HOMECOMING = {
     S, ROWS, LETTERS, MONTHS, strokes: Object.keys(SEG), read, minuteLater, climb, fall, FRAME, JUMP, level,
     show(state) {                                           /* a still picture */
       Object.keys(timers).forEach(stop);

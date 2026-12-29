@@ -1,10 +1,10 @@
-# ESTEL — tribute to the glider screen of Escape from New York (1981)
+# KITE — tribute to the glider screen of Escape from New York (1981)
 
 ## Intent
 
 Reproduce the navigation screen of the glider in Escape from New York, and let the visitor fly with it. The control room that follows the glider and the map of the prologue are the other two screens. The reference dossier is `memory/research/escape-ny-glider.md`. The reference frames are in `refs/escape-ny-glider/`.
 
-The dossier asks for a homage with its own name, logo, texts and figures. The camera, the number and size of the blocks, the lines, the cross, the colours and the place of the labels are measured on the frames. The name (ESTEL), the island of Noctera, its plan, its roofs, all the words and the lettering are the tribute's. *Estel* is the Catalan word for a star, and also for a kite.
+The dossier asks for a homage with its own name, logo, texts and figures. The camera, the number and size of the blocks, the lines, the cross, the colours and the place of the labels are measured on the frames. The name (KITE), the island of Noctera, its plan, its roofs, all the words and the lettering are the tribute's. A kite is a light frame that flies on the wind, and also a bird of prey.
 
 ## Goals / Non-goals / Anti-goals
 

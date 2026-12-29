@@ -6,7 +6,7 @@ const Hud = (() => {
   let g, hw, hh, narrow; // half of the picture, in units
 
   const P = (x, y) => { const u = (x - 960) / 960, v = (y - 540) / 438; return [(x - 960) / (1 - .018 * v * v), (y - 540) / (1 - .0225 * u * u)]; };
-  const say = (t, x, y, px, { c = CREAM, w = 700, gap = 0, align = "left" } = {}) => { g.font = `${w} ${px}px Masover`; g.letterSpacing = `${gap}px`; g.textAlign = align; g.fillStyle = c; g.fillText(t, x, y); };
+  const say = (t, x, y, px, { c = CREAM, w = 700, gap = 0, align = "left" } = {}) => { g.font = `${w} ${px}px Caretaker`; g.letterSpacing = `${gap}px`; g.textAlign = align; g.fillStyle = c; g.fillText(t, x, y); };
   const line = (pts, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); };
   const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
   const plus = (x, y, r, w, c) => { box(x - r, y - w / 2, r * 2, w, c); box(x - w / 2, y - r, w, r * 2, c); };
@@ -90,8 +90,8 @@ const Hud = (() => {
       if (o > .5) { g.lineWidth = 2; g.strokeStyle = "#6a6a6a"; g.beginPath(); g.arc(x * R, y * R, 18, 0, 7); g.stroke(); }
     }
     g.restore(); const time = h.left.toFixed(2).padStart(5, "0"), note = h.note || "Open each hook when its mark lights";
-    if (!narrow) { say("Release in T -", P(126, 858)[0], P(126, 858)[1], 37, { w: 400, gap: 3.4 }); say(time, P(533, 863)[0], P(533, 863)[1], 55, { c: RED, gap: 3 }); say(note, P(406, 911)[0], P(406, 911)[1], 25, { w: 400, gap: 1.4, align: "center" }); say(`CREW REQUEST LOCATION: ${G.her.place === "ferry" ? "GAVINA" : "MOL 9"}`, ...P(786, 451), 24, { gap: .4 }); say("RELEASE CLAMP", ...P(787, 895), 24, { gap: .4 }); }
-    else { const y = hh * .4 - 24; say("T -", -hw + 60, y, 44, { w: 400, gap: 3 }); say(time, hw - 60, y, 76, { c: RED, gap: 3, align: "right" }); say("CREW: MOL 9", -hw + 20, hh - 22, 27); say("CLAMP", 22, hh - 22, 27); }
+    if (!narrow) { say("Release in T -", P(126, 858)[0], P(126, 858)[1], 37, { w: 400, gap: 3.4 }); say(time, P(533, 863)[0], P(533, 863)[1], 55, { c: RED, gap: 3 }); say(note, P(406, 911)[0], P(406, 911)[1], 25, { w: 400, gap: 1.4, align: "center" }); say(`CREW REQUEST LOCATION: ${G.her.place === "ferry" ? "GULL" : "DCK 9"}`, ...P(786, 451), 24, { gap: .4 }); say("RELEASE CLAMP", ...P(787, 895), 24, { gap: .4 }); }
+    else { const y = hh * .4 - 24; say("T -", -hw + 60, y, 44, { w: 400, gap: 3 }); say(time, hw - 60, y, 76, { c: RED, gap: 3, align: "right" }); say("CREW: DCK 9", -hw + 20, hh - 22, 27); say("CLAMP", 22, hh - 22, 27); }
   }
 
   /* own dot letters, 13 × 20, with stems of three dots */

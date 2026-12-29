@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The three alphabets of GARFI, drawn as strokes and compiled to WOFF.
+"""The three alphabets of GRAPNEL, drawn as strokes and compiled to WOFF.
 
 Our own drawing: only sizes come from the frames (advance, height of capitals and
 of small letters, weight). Run only to change a letter: python3 duskers-terminal/letters.py
@@ -119,13 +119,13 @@ def build(name, file, glyphs, space):
     print(file, (HERE / file).stat().st_size)
 
 
-build("Garfi Mono", "mono.woff", {c: (598, lambda pen, t=t: strokes(pen, t, 99, 100, 106, 88)) for c, t in MONO.items()}, 598)
+build("Grapnel Mono", "mono.woff", {c: (598, lambda pen, t=t: strokes(pen, t, 99, 100, 106, 88)) for c, t in MONO.items()}, 598)
 
 wide = {}
 for c, t in WIDE.items():
     for char, k in [(c, 1)] + ([(c.lower(), .82)] if c.isalpha() else []):
         wide[char] = (reach(t) * 108 * k + 205, lambda pen, t=t, k=k: strokes(pen, t, 100, 108 * k, 104 * k, 118))
-build("Garfi Wide", "wide.woff", wide, 520)
+build("Grapnel Wide", "wide.woff", wide, 520)
 
 
 def block(pen, bars):
@@ -137,4 +137,4 @@ def block(pen, bars):
         box(pen, [(x1 + 40, y1), (x2 + 40, y1), (x2 + 40, y2), (x1 + 40, y2)])
 
 
-build("Garfi Block", "block.woff", {c: (390 if b == "|" else 900, lambda pen, b=b: block(pen, b)) for c, b in BLOCK.items()}, 400)
+build("Grapnel Block", "block.woff", {c: (390 if b == "|" else 900, lambda pen, b=b: block(pen, b)) for c, b in BLOCK.items()}, 400)

@@ -1,4 +1,4 @@
-/* CORRIOL — the rules: what is carried and where, how it swings, the route, the walk with its decisions, and the
+/* FOOTPATH — the rules: what is carried and where, how it swings, the route, the walk with its decisions, and the
    report. No DOM here, and nothing left to chance: the same route with the same load gives the same walk. */
 "use strict";
 

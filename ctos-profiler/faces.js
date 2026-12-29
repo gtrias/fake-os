@@ -1,4 +1,4 @@
-/* FANALER — portraits. Every face is drawn here from the same few lines of data as the walker; nobody is real. */
+/* LAMPLIGHTER — portraits. Every face is drawn here from the same few lines of data as the walker; nobody is real. */
 "use strict";
 const FACES = (() => {
   const SKIN = ["#e6b796", "#cc9068", "#a86c44", "#7c4c30", "#573524"];

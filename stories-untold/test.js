@@ -1,5 +1,5 @@
 "use strict";
-/* ESTOA: the parser, the story from end to end, the bench, the radio, the page on a stand-in for the browser,
+/* EBBTIDE: the parser, the story from end to end, the bench, the radio, the page on a stand-in for the browser,
    and what must not be in the files. The page is used in Chrome, by keyboard and by finger, in capture.js.
    Run: node stories-untold/test.js */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
@@ -75,8 +75,8 @@ function page({ calm = false, store = new Map() } = {}) {
   }
   for (const id of ids) els[id] = new El("div", id); const document = { body: new El("body"), getElementById: (id) => { assert.ok(els[id], `no element ${id} in the page`); return els[id]; }, querySelector: () => new El(), querySelectorAll: () => [], createElement: (t) => { const e = new El(t); if (t === "canvas") { const c = ctx(); e.getContext = () => c; } return e; } }; document.activeElement = document.body;
   const w = { document, console, Math, Date, JSON, Path2D: class {}, addEventListener: (t, f) => { heard[t] = f; }, matchMedia: () => ({ matches: calm, addEventListener() {} }), devicePixelRatio: 1, requestAnimationFrame() {}, scrollTo() {}, ResizeObserver: class { observe() {} }, localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } }; w.window = w; vm.createContext(w);
-  vm.runInContext([...html.matchAll(/<script src="([^"]+)"/g)].map((m) => read(m[1])).join("\n"), w, { filename: "estoa.js" });
-  const E = w.ESTOA, key = (k, more = {}) => { let stopped = false; const e = { key: k, preventDefault() { stopped = true; }, ...more }; for (const f of document.activeElement.on.keydown ?? []) f(e); heard.keydown(e); return stopped; };
+  vm.runInContext([...html.matchAll(/<script src="([^"]+)"/g)].map((m) => read(m[1])).join("\n"), w, { filename: "ebbtide.js" });
+  const E = w.EBBTIDE, key = (k, more = {}) => { let stopped = false; const e = { key: k, preventDefault() { stopped = true; }, ...more }; for (const f of document.activeElement.on.keydown ?? []) f(e); heard.keydown(e); return stopped; };
   return { E, G: E.G, document, els, key, store, type: (text) => { els.line.value = text; els.ask.fire("submit"); } };
 }
 {

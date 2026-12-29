@@ -1,5 +1,5 @@
 "use strict";
-/* CALAIX: three pictures made of characters, and the two giant words. Each picture gives 20 rows of
+/* DRAWER: three pictures made of characters, and the two giant words. Each picture gives 20 rows of
    60 signs for a moment t, in seconds, and an angle that the arrows turn. */
 const PICTURES = (() => {
   const W = 60, H = 20, sheet = () => Array.from({ length: H }, () => Array(W).fill(" "));
@@ -18,7 +18,7 @@ const PICTURES = (() => {
     "··················|",
     "··_______________|||______________",
     "··\\                              /",
-    "···\\        G A R S A           /",
+    "···\\        M A G P I E         /",
     "····\\__________________________/"];
   function boat(t, turn) {
     const s = sheet(), lean = Math.round(Math.sin(t * 1.2)), x = 13 + Math.max(-9, Math.min(9, turn * 2));

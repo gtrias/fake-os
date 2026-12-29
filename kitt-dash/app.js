@@ -1,5 +1,5 @@
 "use strict";
-/* GRANA — tribute to the dashboard of Knight Rider, seasons 3-4.
+/* GARNET — tribute to the dashboard of Knight Rider, seasons 3-4.
    Labels as in the dossier: A- = measured on a frame, I = inference.
 
    - talk(): what the visitor says -> an own reply and what the panel does;
@@ -7,7 +7,7 @@
    - step(): one film frame (30 a second) of voice, speed and radio;
    - paint(): state -> lamps, bars and figures. shapes.js has the drawings.
 
-   Inspection hooks for tests and captures (not film UI): window.GRANA.* */
+   Inspection hooks for tests and captures (not film UI): window.GARNET.* */
 (() => {
   const $ = (id) => document.getElementById(id);
   const FPS = 30;
@@ -177,7 +177,7 @@
     [/\b(show (me )?(the car|yourself)|the car|wire|picture of you)\b/, () => ACT.wire()],
     [/\b(status|condition|how are you|how do you feel|damage|gauges|report)\b/, () => ACT.status()],
     [/\b(help|commands|what can you do)\b/, () => "Try status, scan ahead, map, show the car, pursuit, high speed, brake, or turn west."],
-    [/\b(who are you|your name|what are you)\b/, () => "I am Grana, a dashboard with opinions. The car around me is only for transport."],
+    [/\b(who are you|your name|what are you)\b/, () => "I am Garnet, a dashboard with opinions. The car around me is only for transport."],
     [/\b(kitt|k\.i\.t\.t|knight|michael)\b/, () => "You mistake me for another car. We only share a taste for red lights."],
     [/\b(thanks|thank you|well done|good (job|car))\b/, () => pick(["You are welcome. I will add it to my log.", "Any time. I have nowhere else to park."])],
     [/\b(joke|funny|laugh)\b/, () => pick(["A bicycle fell asleep on the way home. It was two tired.", "I know a good one about a roundabout, but it goes on a bit."])],
@@ -343,10 +343,10 @@
   });
 
   function hold() { cancelAnimationFrame(timer); timer = 0; }
-  window.GRANA = { S, speech, talk, press, step, paint, hold, strip, show, YAW,
+  window.GARNET = { S, speech, talk, press, step, paint, hold, strip, show, YAW,
     /* freezes the voice at given heights, for captures */
     freeze(l, c, r) { hold(); S.track = [[l, c, r, ""]]; S.at = 0; paint(); } };
 
   paint();
-  say("Good evening. I am Grana. Talk to me.");
+  say("Good evening. I am Garnet. Talk to me.");
 })();

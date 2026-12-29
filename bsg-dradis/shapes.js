@@ -1,5 +1,5 @@
 "use strict";
-/* RONDA: own lettering, own monitor frame and own ship.
+/* PATROL: own lettering, own monitor frame and own ship.
    The lettering of the film cannot be read or identified. This one is drawn in
    strokes on a 4 x 6 grid, square like the letters of refs ftl_image051. */
 
@@ -77,7 +77,7 @@ const FRAME = [
 ];
 const BROWN = ["M84 528H176L312 664V748H350L404 802H84Z", "M996 548H1108V700L1040 828H716Z"];
 
-/* ---- own ship, GAVINA (a gull): ten sections from stern to bow ---- */
+/* ---- own ship, FULMAR (a seabird): ten sections from stern to bow ---- */
 const SECTIONS = ["STERN DOORS", "DRIVE ROOM", "FUEL", "WORKSHOP", "HANGAR", "BRIDGE", "CREW DECK", "GALLEY", "STORES", "FORE GUNS"];
 const HULL = {
   side: { x: 40, w: 69, top: [214, 160, 172, 158, 124, 118, 136, 166, 190, 222, 256], low: [292, 336, 346, 350, 352, 350, 344, 334, 318, 298, 272] },

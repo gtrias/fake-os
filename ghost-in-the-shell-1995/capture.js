@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, then real use by keyboard and pointer.
-   Still states come from window.GUAITA (not film UI).
+   Still states come from window.LOOKOUT (not film UI).
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
 const { spawn } = require("node:child_process");
@@ -53,7 +53,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
-  const profile = fs.mkdtempSync("/tmp/capture-guaita-");
+  const profile = fs.mkdtempSync("/tmp/capture-lookout-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -94,7 +94,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const phone = name.startsWith("phone"), [script, sel] = STATES[name], w = phone ? 360 : 1240, h = phone ? 740 : 860;
       await open(w, h, false);
-      await run(`{ const G = window.GUAITA; G.still = true; ${script}; G.refresh(); G.draw(); }`);
+      await run(`{ const G = window.LOOKOUT; G.still = true; ${script}; G.refresh(); G.draw(); }`);
       await sleep(150);
       const clip = sel ? await run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })()`) : { x: 0, y: 0, width: w, height: h };
       const shot = await send("Page.captureScreenshot", { format: "png", clip: { ...clip, scale: 1 } });
@@ -127,7 +127,7 @@ async function use({ send, run, open, problems }) {
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, button: "left", clickCount: 1, ...at });
   };
   const button = (label) => click(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith('${label}'))`);
-  const until = async (what, test) => { const ok = await run(`new Promise((r) => { const end = performance.now() + 15000, w = () => { const G = GUAITA; if (${test}) r(true); else if (performance.now() > end) r(false); else setTimeout(w, 30); }; w(); })`); console.log(`  ${ok ? "ok" : "NO"}  ${what}`); if (!ok) problems.push(what); };
+  const until = async (what, test) => { const ok = await run(`new Promise((r) => { const end = performance.now() + 15000, w = () => { const G = LOOKOUT; if (${test}) r(true); else if (performance.now() > end) r(false); else setTimeout(w, 30); }; w(); })`); console.log(`  ${ok ? "ok" : "NO"}  ${what}`); if (!ok) problems.push(what); };
   const S = "document.querySelector('#screen')";
   for (const [name, width, reduce] of [["keyboard", 1240, false], ["pointer", 1240, false], ["360 px, reduced motion", 360, true]]) {
     await open(width, 800, reduce); console.log(name);
@@ -141,7 +141,7 @@ async function use({ send, run, open, problems }) {
     if (hand) { await key("ArrowLeft"); await until("one second back", "G.con.at === 89"); } else { await click(S, .5, .5); await until("searched by pointer", "G.con.at === 45"); }
     await (hand ? key("F2") : button("Map"));
     await until("route drawn", "G.tab === 'map' && G.map.drawn === 1");
-    const before = await run("GUAITA.map.target.join()");
+    const before = await run("LOOKOUT.map.target.join()");
     await (hand ? key("ArrowRight") : click(S, .7, .7));
     await until("target moved, new route", `G.map.target.join() !== '${before}' && G.map.drawn === 1`);
     await (hand ? key("Enter") : button("Send"));

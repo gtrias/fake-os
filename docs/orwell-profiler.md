@@ -1,4 +1,4 @@
-# MIRALL — homage to the profiler of Orwell (2016)
+# MIRROR — homage to the profiler of Orwell (2016)
 
 ## Intent
 
@@ -9,8 +9,8 @@ Reference dossier: `memory/research/orwell-profiler.md`. Frames:
 `refs/orwell-profiler/`.
 
 The dossier says that the names, the logos, the characters, the phrases, the
-pictures and the sounds are protected. This one is called **MIRALL** (a mirror, in
-Catalan). Its country, people, pages, portraits, pictures, icons, texts and tones
+pictures and the sounds are protected. This one is called **MIRROR** (the glass where
+you see yourself, and the logo is two triangles that face each other). Its country, people, pages, portraits, pictures, icons, texts and tones
 are our own. Composition, proportions, colours and the gesture follow the game.
 
 ## Goals / Non-goals / Anti-goals
@@ -102,7 +102,7 @@ around it.
 **The letters.** The widths of seventeen texts in the stills, from the big name to the
 small tabs, agree with Ubuntu at 53.8, 29.6, 20, 17.6 and 13.4 pixels. The three
 files hold basic Latin and a few signs, without hints, and are called “Ubuntu
-derivative MIRALL”, as the licence asks.
+derivative MIRROR”, as the licence asks.
 
 **The drawings.** A portrait is painted with a few soft shapes on 100 × 100
 points. Points are laid along their outlines and, more loosely, over the rest, and
@@ -118,8 +118,8 @@ conclusions by pressing only what is on the page.
 
 ```bash
 node orwell-profiler/test.js
-node orwell-profiler/capture.js /tmp/mirall          # all states
-node orwell-profiler/capture.js --play /tmp/mirall   # three visits, with real mouse, keys and touch
+node orwell-profiler/capture.js /tmp/mirror          # all states
+node orwell-profiler/capture.js --play /tmp/mirror   # three visits, with real mouse, keys and touch
 ```
 
 ## Motion and sound
@@ -127,7 +127,7 @@ node orwell-profiler/capture.js --play /tmp/mirall   # three visits, with real m
 With `prefers-reduced-motion` the dark screen appears at once, the ring of the
 upload does not turn and the live chat shows all its messages together. The states
 of a sending keep their time, because they say what is happening. The only things
-kept in the browser are the conclusions already seen, under the key `mirall`.
+kept in the browser are the conclusions already seen, under the key `mirror`.
 Sound is synthesised and off by default.
 
 ## Provisional

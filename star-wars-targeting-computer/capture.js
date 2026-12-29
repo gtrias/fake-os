@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, one browser for all states, plus one
-   real run by keyboard and one by pointer. States come from window.GUALDA.*
+   real run by keyboard and one by pointer. States come from window.SAFFRON.*
    (not film UI). The picture is exactly 1920 x 808, like the frames.
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
-  const profile = fs.mkdtempSync("/tmp/capture-gualda-");
+  const profile = fs.mkdtempSync("/tmp/capture-saffron-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -84,7 +84,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const phone = name.startsWith("phone");
       await open(phone, false);
-      await run(`{ const C = window.GUALDA; ${STATES[name]}; }`);
+      await run(`{ const C = window.SAFFRON; ${STATES[name]}; }`);
       await sleep(150);
       const box = await run("(() => { const r = document.querySelector('.shot').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, over: document.documentElement.scrollWidth - innerWidth }; })()");
       if (box.over > 0) problems.push(`${name}: ${box.over} px of sideways scroll`);
@@ -101,8 +101,8 @@ async function main() {
       await send("Input.dispatchKeyEvent", { type: "keyDown", ...p });
       await send("Input.dispatchKeyEvent", { type: "keyUp", ...p });
     };
-    const zero = "new Promise((r) => { const w = () => GUALDA.G.phase === 'lock' ? r(1) : requestAnimationFrame(w); w(); })";
-    const end = "new Promise((r) => { const w = () => GUALDA.G.phase === 'over' ? r(GUALDA.G.result + ' | ' + document.getElementById('status').textContent) : requestAnimationFrame(w); w(); })";
+    const zero = "new Promise((r) => { const w = () => SAFFRON.G.phase === 'lock' ? r(1) : requestAnimationFrame(w); w(); })";
+    const end = "new Promise((r) => { const w = () => SAFFRON.G.phase === 'over' ? r(SAFFRON.G.result + ' | ' + document.getElementById('status').textContent) : requestAnimationFrame(w); w(); })";
     for (const [name, phone, reduce] of [["keyboard", false, false], ["pointer", false, false], ["touch size, reduced motion", true, true]]) {
       await open(phone, reduce);
       const at = await run("(() => { const r = document.getElementById('glass').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()");

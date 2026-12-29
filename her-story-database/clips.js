@@ -83,7 +83,7 @@ When you know what they did, open
 Report on the desk and say so.
 
 -- O.` },
-    manual: { title: "Readme.txt", text: `ESCOLTA TAPE INDEX, GUEST COPY
+    manual: { title: "Readme.txt", text: `LISTEN TAPE INDEX, GUEST COPY
 
 What is here. 37 clips from seven
 reels, cut at each answer. The voice

@@ -1,4 +1,4 @@
-# CLOSCA — homage to the suit display of Half-Life (1998)
+# CARAPACE — homage to the suit display of Half-Life (1998)
 
 ## Intent
 
@@ -8,8 +8,8 @@ change and go dim again. Reference dossier: `memory/research/half-life-hev.md`.
 Frames: `refs/half-life-hev/`.
 
 The dossier says that the name, the logo, the people, the places, the phrases, the
-pictures and the sounds are protected. This one is called **CLOSCA** (the shell of
-an egg or a snail, in Catalan). Its suit, works, crew, tools, signs, figures, words
+pictures and the sounds are protected. This one is called **CARAPACE**, the shell
+of an egg or a snail. Its suit, works, crew, tools, signs, figures, words
 and sounds are our own. Composition, colours, thresholds and times follow the frames
 and the client code that Valve publishes.
 
@@ -115,8 +115,8 @@ seconds between sentences, and a time without repeating each one.
 
 ```bash
 node half-life-hev/test.js
-node half-life-hev/capture.js /tmp/closca          # all states
-node half-life-hev/capture.js --play /tmp/closca   # real keys, mouse and touch, 1440 and 360 px
+node half-life-hev/capture.js /tmp/carapace          # all states
+node half-life-hev/capture.js --play /tmp/carapace   # real keys, mouse and touch, 1440 and 360 px
 ```
 
 On a machine without a graphics

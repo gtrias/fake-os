@@ -1,5 +1,5 @@
 "use strict";
-/* TELER: the language, the machine, every card from the first to the last, and what
+/* LOOM: the language, the machine, every card from the first to the last, and what
    must not be in the files. The page itself is used, by keyboard and by pointer, in
    capture.js (runs), which needs Chrome.
    Run: node tis-100/test.js */
@@ -128,7 +128,7 @@ assert.strictEqual(CORE.size(twelve(SOLVED["one-thread"])).lines - CORE.size(twe
   assert.strictEqual(b.mended, CARDS.length - 1);
   const again = new Bench(CARDS, { store }); assert.strictEqual(again.mended, b.mended); assert.strictEqual(again.card.id, b.card.id); assert.strictEqual(again.codes[1], b.codes[1], "all is there the next day");
   assert.ok(again.open(0, 1)); assert.strictEqual(again.codes[1], CARDS[0].pre[1]); again.write(5, " WAIT"); again.open(0, 0); assert.notStrictEqual(again.codes[5], " WAIT", "each program is its own");
-  kept.set("teler", "{broken"); assert.strictEqual(new Bench(CARDS, { store }).mended, 0);
+  kept.set("loom", "{broken"); assert.strictEqual(new Bench(CARDS, { store }).mended, 0);
   new Bench(CARDS, { store: { getItem() { throw new Error("closed"); }, setItem() { throw new Error("closed"); } } }).open(0);
 }
 { // A program that only knows the first list by heart.
@@ -158,7 +158,7 @@ assert.strictEqual(CORE.size(twelve(SOLVED["one-thread"])).lines - CORE.size(twe
 {
   for (const [ch, d] of Object.entries(LETTERS.DRAWN)) { const rows = LETTERS.rows(ch); assert.ok(!d || (rows.length >= 9 && rows.length <= 11 && rows.every((r) => r.length === 7)), ch); assert.strictEqual(LETTERS.blocks(ch).reduce((n, [, , w, h]) => n + w * h, 0), [...d].filter((c) => c === "#").length, `${ch} loses no dot`); }
   const drawn = Object.entries(LETTERS.DRAWN).filter(([, d]) => d).map(([, d]) => d); assert.strictEqual(new Set(drawn).size, drawn.length, "no two letters are the same");
-  const font = LETTERS.font("Teler"), view = new DataView(font.buffer); let sum = 0; for (let i = 0; i < font.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0; assert.strictEqual(sum, 0xb1b0afba, "the font file adds up");
+  const font = LETTERS.font("Loom"), view = new DataView(font.buffer); let sum = 0; for (let i = 0; i < font.length; i += 4) sum = (sum + view.getUint32(i)) >>> 0; assert.strictEqual(sum, 0xb1b0afba, "the font file adds up");
   const said = [...CARDS.flatMap((c) => [...c.name, ...c.goal, ...(c.tip ?? []), ...(c.note ?? [])]), ...LAST_NOTE, ...Object.values(SOLVED).flatMap((s) => Object.values(s))].join("").replace(/\n/g, "");
   for (const ch of said) assert.ok(ch in LETTERS.DRAWN, `no drawing for ${ch}`);
 }

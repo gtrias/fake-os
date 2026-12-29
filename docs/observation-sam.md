@@ -1,4 +1,4 @@
-# MASOVER — homage to the station cameras of Observation (2019)
+# CARETAKER — homage to the station cameras of Observation (2019)
 
 ## Intent
 
@@ -7,8 +7,8 @@ and sees it through its cameras. Places, bend, colours and the times of one sign
 The reference dossier is `memory/research/observation-sam.md`. The frames are in `refs/observation-sam/`.
 
 It is a homage, not a copy. The name, the station, its planet, its rooms, the person, the probe, the words,
-the marks and the lettering are the tribute's own. A *masover* is, in Catalan, the person who lives in a
-country house and keeps it while the owners are away.
+the marks and the lettering are the tribute's own. A *caretaker* is the person who looks after a
+house while the owners are away.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -44,18 +44,18 @@ camera. The first `Tab` goes to the main button, never to the bar.
 
 ## The story
 
-The station Pedralta goes round Venus. Its system wakes up, and Nerea Pons, the only person on board, does not answer.
+The station Highstone goes round Venus. Its system wakes up, and Nerea Pons, the only person on board, does not answer.
 
 | Step | Screen |
 |---|---|
 | Connect to HATCH 1. A signal arrives for a second: STILL HERE | cameras (S1), signal (S5) |
 | Her laptop in the workshop has a recording: she went to the dock | tape (S6) |
-| The dock has no cameras. BALDUFA, a probe like a spinning top, flies there | probe (S3) |
+| The dock has no cameras. PEGTOP, a probe like a spinning top, flies there | probe (S3) |
 | She is at her desk, well. Her headset has lost its link, and it was her suit that kept calling | probe |
 | Connect to the camera line on her desk | cameras |
 | Find the clamp at the far end of the station | outside (S4) |
 | Open eight hooks, each when its mark lights, before the time runs out | clamp (S2) |
-| The ferry GAVINA leaves | outside |
+| The ferry GULL leaves | outside |
 
 `Enter` alone goes through all of it but the hooks. It never undoes the visitor's hand: what is put in the
 middle frame is what gets connected. If the time of the clamp ends, the hooks close and it can be tried again.

@@ -1,4 +1,4 @@
-# ONA — Her (2013)
+# WAVE — Her (2013)
 
 ## Intent
 
@@ -19,7 +19,7 @@ Reproduce the OS1 interface from Her (2013) as a tribute with its own name, logo
 **Anti-goals:**
 - Don't invent texts or shapes that don't follow the dossier's principles.
 - Don't copy movie texts without verified sources.
-- Don't use the name «OS1» (the tribute is called ONA).
+- Don't use the name «OS1» (the tribute is called WAVE).
 
 ## How it's built
 

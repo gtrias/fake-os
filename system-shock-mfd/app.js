@@ -1,7 +1,7 @@
 "use strict";
-/* CARLINGA: the display, the buttons over it, keys, pointer and sound.
+/* KEELSON: the display, the buttons over it, keys, pointer and sound.
    Everything is drawn into one picture of 640 x 400 (320 x 200 twice as fine, for the letters).
-   window.CARLINGA is for tests and captures; it is not game interface. */
+   window.KEELSON is for tests and captures; it is not game interface. */
 (() => {
   const A = window.ART, W = window.WORLD, V = window.VIEW, X = window.TEXTS, { C, AT, Pic, hex, width, wrap } = A;
   const $ = (id) => document.getElementById(id), query = window.matchMedia("(prefers-reduced-motion: reduce)"), narrow = window.matchMedia("(max-width: 700px)");
@@ -119,12 +119,12 @@
   function shown(s, full) {
     const x = AT[s].x, hx = x * 2, name = (t, c = C.red) => pic.text(t, hx + 3, 284, c), line = (t, y, c = C.green) => pic.text(t, hx + 4, y, c);
     if (G.reading) {
-      const m = X.MAIL[G.reading], mask = m.face === "ombra";
-      if (s === "left") { if (mask) pic.blitLo(A.ombra(), x, 139); else pic.blit(A.portrait(m.face), hx + 18, 280); wrap("Sender: " + m.from, 142).forEach((l, i) => pic.text(l, hx + 2, 292 + i * 11, C.green)); pic.text(m.title, hx + 2, 281, C.green); pic.text("Subject:", hx + 2, 372, C.green); pic.text(m.subject, hx + 2, 383, C.green); }
+      const m = X.MAIL[G.reading], mask = m.face === "gloam";
+      if (s === "left") { if (mask) pic.blitLo(A.gloam(), x, 139); else pic.blit(A.portrait(m.face), hx + 18, 280); wrap("Sender: " + m.from, 142).forEach((l, i) => pic.text(l, hx + 2, 292 + i * 11, C.green)); pic.text(m.title, hx + 2, 281, C.green); pic.text("Subject:", hx + 2, 372, C.green); pic.text(m.subject, hx + 2, 383, C.green); }
       else { pic.blitLo(place(m.cam), x, 139); pic.rect(hx, 278, width(m.place) + 8, 14, C.black); pic.text(m.place, hx + 4, 282, C.white); }
       return;
     }
-    if (G.face?.side === s) { pic.blitLo(A.ombra(), x, 139); pic.text("OMBRA", hx + 2, 281, C.green); pic.text("Subject:", hx + 2, 372, C.green); pic.text("shade", hx + 2, 383, C.green); hit(s, "shoo-" + s, "OMBRA's face. Put it away", x, 139, 74, 58, () => { G.face = null; }); return; }
+    if (G.face?.side === s) { pic.blitLo(A.gloam(), x, 139); pic.text("GLOAM", hx + 2, 281, C.green); pic.text("Subject:", hx + 2, 372, C.green); pic.text("shade", hx + 2, 383, C.green); hit(s, "shoo-" + s, "GLOAM's face. Put it away", x, 139, 74, 58, () => { G.face = null; }); return; }
     const f = showing(s);
     if (f === "tool") { const t = G.tool; name(X.THINGS[t].name); A.thing(pic, t, hx + 12, t === "hook" ? 304 : 300); if (t === "arc") { line("ENERGY", 354); pic.text(String(Math.round(G.energy)), hx + 142, 354, C.yellow, { right: true }); pic.rect(hx + 4, 368, 140, 2, C.green); pic.rect(hx + 4 + Math.round(G.energy * 1.36), 364, 4, 10, C.red); } line(t === "arc" ? "LONG REACH" : "SHORT REACH", 380, C.yellow); if (G.bag.arc) hit(s, "swap-" + s, "Take the other tool", x, 139, 74, 58, () => pick(G.tool === "arc" ? "hook" : "arc")); }
     else if (f === "item") {
@@ -159,7 +159,7 @@
 
   function drawNet() {
     const n = G.net; V.wires(lo, n, { still: still() }); if (n.flash > .4) V.noise(lo, whole, n.flash * .6, still() ? 3 : Math.floor(n.t * 18));
-    if (n.over && n.over !== "won") { const m = A.ombra(); for (let y = 0; y < 116; y++) for (let x = 0; x < 148; x++) if ((x + y) % 2 === 0) { const c = m.d[(y >> 1) * 74 + (x >> 1)]; if (c !== C.black) lo[(y + 36) * 320 + 86 + x] = c; } }
+    if (n.over && n.over !== "won") { const m = A.gloam(); for (let y = 0; y < 116; y++) for (let x = 0; x < 148; x++) if ((x + y) % 2 === 0) { const c = m.d[(y >> 1) * 74 + (x >> 1)]; if (c !== C.black) lo[(y + 36) * 320 + 86 + x] = c; } }
     put(whole, 0, 200); $("stage").classList.remove("busy");
     A.chevrons(pic, 188, 2, n.hull); pic.lo(308, 2, 6, 6, C.box); pic.text("N", 617, 5, C.leaf);
     pic.text(`T - ${clock(Math.ceil(n.left))}`, 20, 160, n.left < 20 ? C.red : C.green);
@@ -306,14 +306,14 @@
   function sound() { on = !on; $("sound").setAttribute("aria-pressed", String(on)); if (on) { audio = audio ?? new window.AudioContext(); audio.resume?.(); tone("take"); } else hum(); }
   const NOTES = { beat: [["sine", 70, 50, .07, .05]], tap: [["square", 900, 700, .03, .03]], tile: [["square", 300, 420, .05, .04]], no: [["square", 150, 120, .16, .04]], take: [["triangle", 520, 1040, .12, .06]], door: [["sawtooth", 90, 160, .5, .05]], mail: [["triangle", 880, 880, .09, .06], ["triangle", 1175, 1175, .16, .06, .12]], hook: [["triangle", 260, 110, .12, .06]], arc: [["sawtooth", 1500, 200, .16, .05]], hit: [["square", 210, 60, .2, .06]], hurt: [["sawtooth", 120, 44, .35, .09]], cut: [["triangle", 1400, 700, .12, .06]], open: [["triangle", 440, 1320, .35, .07]], miss: [["square", 240, 200, .05, .03]], power: [["sawtooth", 50, 200, 1.1, .06]], blind: [["sawtooth", 130, 190, .16, .05]], pull: [["sawtooth", 190, 90, .25, .05]], face: [["sawtooth", 60, 48, .7, .06]], alert: [["square", 700, 1000, .1, .04], ["square", 700, 1000, .1, .04, .16]], light: [["sine", 262, 262, 2.4, .05], ["sine", 330, 330, 2.2, .05, .3], ["sine", 392, 392, 2, .05, .6], ["sine", 523, 523, 1.8, .05, .9]], faint: [["sine", 440, 440, 1.8, .05]], charge: [["triangle", 200, 900, .5, .06]], dive: [["sine", 900, 90, .8, .07]], surface: [["sine", 90, 600, .5, .06]], use: [["triangle", 660, 880, .12, .05]] };
   function tone(id) { if (!on || !audio || !NOTES[id]) return; for (const [type, a, b, len, gain, wait = 0] of NOTES[id]) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + wait; o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + len); g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + len + .02); } }
-  /* A low hum while OMBRA's face is on a display (B: it sounds in a loop until the display changes), and a thinner one in the net. */
+  /* A low hum while GLOAM's face is on a display (B: it sounds in a loop until the display changes), and a thinner one in the net. */
   function hum() {
-    const want = !on ? null : G.face || (G.reading && X.MAIL[G.reading].face === "ombra") ? "ombra" : G.net ? "net" : null; if (want === (drone?.id ?? null)) return;
+    const want = !on ? null : G.face || (G.reading && X.MAIL[G.reading].face === "gloam") ? "gloam" : G.net ? "net" : null; if (want === (drone?.id ?? null)) return;
     if (drone) { for (const o of drone.list) o.stop(); drone = null; } if (!want || !audio) return;
-    const g = audio.createGain(); g.gain.value = .022; g.connect(audio.destination); drone = { id: want, list: (want === "ombra" ? [["sawtooth", 55], ["sawtooth", 58.3], ["sine", 220]] : [["sine", 110], ["triangle", 164.8]]).map(([type, f]) => { const o = audio.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(); return o; }) };
+    const g = audio.createGain(); g.gain.value = .022; g.connect(audio.destination); drone = { id: want, list: (want === "gloam" ? [["sawtooth", 55], ["sawtooth", 58.3], ["sine", 220]] : [["sine", 110], ["triangle", 164.8]]).map(([type, f]) => { const o = audio.createOscillator(); o.type = type; o.frequency.value = f; o.connect(g); o.start(); return o; }) };
   }
 
   begin(); paint(); view.focus({ preventScroll: true }); window.requestAnimationFrame((t) => { last = t; tick(t); });
   if (window.setTimeout) { window.setTimeout(() => { A.portrait("iria"); }, 300); }
-  window.CARLINGA = { get G() { return G; }, get ui() { return ui; }, get hits() { return hits; }, get trace() { return trace; }, get painted() { return painted; }, begin, step, paint, pic, pages, freeze: (v = true) => { frozen = v; }, keydown };
+  window.KEELSON = { get G() { return G; }, get ui() { return ui; }, get hits() { return hits; }, get trace() { return trace; }, get painted() { return painted; }, begin, step, paint, pic, pages, freeze: (v = true) => { frozen = v; }, keydown };
 })();

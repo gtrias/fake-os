@@ -1,5 +1,5 @@
 "use strict";
-/* The story of CORDILL: two friends, a kite and five evenings on the line.
+/* The story of TWINE: two friends, a kite and five evenings on the line.
    Nothing here comes from the game. An answer is
      [label, message that is written, what Berta says next, { near, set, note }]
    and any text may be a function of the state: me, near, f (what was chosen before). */
@@ -128,7 +128,7 @@ window.STORY = (() => {
       date: "Thursday, 29 December 2005", clock: 23 * 60 + 18, sky: "night", picture: "p-tins",
       profile: [["c", "on the line until saturday"], ["p", "then on paper, or in person"], ["", ""], ["y", "thank you for the string"]],
       beats: [
-        { says: ["did you see the notice? they close cordill on saturday. the list, the cards, everything"], ask: [
+        { says: ["did you see the notice? they close twine on saturday. the list, the cards, everything"], ask: [
           ["i saw it", "i saw it. i came to see who was still here. its only you", "its only you here too", { near: 1 }],
           ["good riddance", "good riddance. it ate five years of my phone bill", "ha. mine too. best money i ever spent"],
           ["then where do i find you?", "then where do i find you, after saturday?", "thats what i came to talk about", { near: 1 }]] },

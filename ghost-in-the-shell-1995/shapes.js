@@ -1,8 +1,8 @@
 "use strict";
-/* Measured and traced shapes of GUAITA. Units are pixels of the reference
+/* Measured and traced shapes of LOOKOUT. Units are pixels of the reference
    stills (592 x 320) unless a comment says otherwise. Generated once from the
    frames in refs/ghost-in-the-shell-1995; see docs/ghost-in-the-shell-1995.md. */
-window.GUAITA_SHAPES = {
+window.LOOKOUT_SHAPES = {
   /* City (014). Each quarter runs between two measured curves; "across" and
      "along" are the places where the streets were found on the frame. */
   city: {

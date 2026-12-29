@@ -1,10 +1,10 @@
-# BASTAIX — tribute to the cockpit of Titanfall 2 (2016)
+# PORTER — tribute to the cockpit of Titanfall 2 (2016)
 
 ## Intent
 
 Rebuild the cockpit of the machine in Titanfall 2 as its pilot sees it: a hatch that closes and turns into a screen, the link that starts it, the round answer prompts, the breakdown and the way out. The reference dossier is `memory/research/titanfall2-bt-cockpit.md`. The reference frames are in `refs/titanfall2-bt-cockpit/`.
 
-It is a homage. Layout, proportions, colours and steps are measured on the frames. The name, the people, the place, the rules of the machine and all texts are the tribute's. *Bastaix* is an old Catalan word for a porter.
+It is a homage. Layout, proportions, colours and steps are measured on the frames. The name, the people, the place, the rules of the machine and all texts are the tribute's. A *porter* is somebody who carries things for others.
 
 ## Goals / Non-goals / Anti-goals
 

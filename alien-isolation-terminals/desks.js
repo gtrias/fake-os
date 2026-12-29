@@ -1,6 +1,6 @@
 "use strict";
 /* The two green desks: what is written in them, and how one moves through it. No DOM here. */
-const FressaDesks = (() => {
+const RustleDesks = (() => {
   const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const spoken = (n) => String(n).split("").map((d) => WORDS[d]).join(", ");
 
@@ -63,4 +63,4 @@ const FressaDesks = (() => {
   function back(s) { if (s.level === "tab") return true; Object.assign(s, { level: "tab", playing: null, typed: "", wrong: false }); return false; }
   return { content, open, pick, openRow, select, digit, move, back, here, list };
 })();
-if (typeof module !== "undefined") module.exports = FressaDesks;
+if (typeof module !== "undefined") module.exports = RustleDesks;

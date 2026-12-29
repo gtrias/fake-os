@@ -58,7 +58,7 @@ function load({ reduced = false } = {}) {
     ResizeObserver: class { constructor(fn) { this.fn = fn; } observe() { this.fn(); } },
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "app.js"), "utf8"), box, { filename: "app.js" });
-  const C = window.GUALDA;
+  const C = window.SAFFRON;
   return {
     C, ids, document, drawn, lamps,
     status: () => ids.get("status").textContent,

@@ -1,11 +1,11 @@
-/* GUAITA — tribute to the computer screens of Ghost in the Shell (1995).
+/* LOOKOUT — tribute to the computer screens of Ghost in the Shell (1995).
    The screens are drawn by app.js; this file holds the chrome around them.
    Fonts: subsets of EB Garamond, Tinos and Arimo (SIL Open Font License 1.1). */
 
-@font-face { font-family: "Guaita Italic"; src: url("garamond-italic.woff2") format("woff2"); }
-@font-face { font-family: "Guaita Menu"; src: url("garamond.woff2") format("woff2"); }
-@font-face { font-family: "Guaita Map"; src: url("serif.woff2") format("woff2"); }
-@font-face { font-family: "Guaita Sans"; src: url("sans.woff2") format("woff2"); }
+@font-face { font-family: "Lookout Italic"; src: url("garamond-italic.woff2") format("woff2"); }
+@font-face { font-family: "Lookout Menu"; src: url("garamond.woff2") format("woff2"); }
+@font-face { font-family: "Lookout Map"; src: url("serif.woff2") format("woff2"); }
+@font-face { font-family: "Lookout Sans"; src: url("sans.woff2") format("woff2"); }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

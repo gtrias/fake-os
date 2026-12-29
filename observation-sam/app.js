@@ -1,5 +1,5 @@
 "use strict";
-/* The page: the picture and its time, the keys, the pointer and the buttons. window.MASOVER is for tests and captures. */
+/* The page: the picture and its time, the keys, the pointer and the buttons. window.CARETAKER is for tests and captures. */
 (() => {
   const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)], screen = $("screen"), still = matchMedia("(prefers-reduced-motion: reduce)"), FLAT = { well: 70, ill: 160, from: 2, least: 1 };
   let G = Core.create({ calm: still.matches }), glass = $("glass"), engine = null, kit = null, ready = false, wanted = false, held = false, last = 0;
@@ -127,7 +127,7 @@
     const made = new Promise((ok) => { // in a worker; if that does not start, here
       const here = () => { Object.assign(solids, Body.solids()); ok(); }; try { const w = new Worker("body.js"); w.onerror = (e) => { e.preventDefault(); w.terminate(); here(); }; w.onmessage = ({ data }) => { if (data.done) { w.terminate(); ok(); } else solids[data.name] = data.m; }; } catch { here(); }
     });
-    await Promise.allSettled([document.fonts.load("700 20px Masover"), document.fonts.load("20px Masover")]); // without them there is another font
+    await Promise.allSettled([document.fonts.load("700 20px Caretaker"), document.fonts.load("20px Caretaker")]); // without them there is another font
     const paints = await Pictures.paint(S, async (n) => { part(10 + n * 7); await breathe(); }); await made; part(90); await breathe(); kit = { solids, paints, S };
     try { while (card && !card.compiled()) await breathe(20); } catch (e) { console.warn(e); card = null; } await breathe();
     if (card) useCard(card); else useFlat(); ready = true; born = last = performance.now(); desk(); if (wanted) go();
@@ -138,5 +138,5 @@
   }
   desk(); screen.focus({ preventScroll: true }); requestAnimationFrame(frame);
   const started = begin(); started.catch((e) => { $("boot").querySelector("span").textContent = "The cameras do not start in this browser."; console.error(e); });
-  window.MASOVER = { get G() { return G; }, started, step, paint() { renew(); paint(); return new Promise((r) => { if (engine.flat) engine.after(r); else r(); }).then(lay); }, hold(yes = true) { held = yes; if (yes) $("boot").hidden = true; }, full, size, get engine() { return engine; }, get pace() { return pace; }, get ready() { return ready; }, get marks() { return shown; } };
+  window.CARETAKER = { get G() { return G; }, started, step, paint() { renew(); paint(); return new Promise((r) => { if (engine.flat) engine.after(r); else r(); }).then(lay); }, hold(yes = true) { held = yes; if (yes) $("boot").hidden = true; }, full, size, get engine() { return engine; }, get pace() { return pace; }, get ready() { return ready; }, get marks() { return shown; } };
 })();

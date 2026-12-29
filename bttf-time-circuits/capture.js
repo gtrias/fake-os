@@ -1,7 +1,7 @@
 "use strict";
 /* Captures with headless Chrome via CDP, one browser for all states, plus one
    whole trip by keyboard and one by pointer. Still states come from
-   window.TORNADA.show (not film UI).
+   window.HOMECOMING.show (not film UI).
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
 const { spawn } = require("node:child_process");
@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
-  const profile = fs.mkdtempSync("/tmp/capture-tornada-");
+  const profile = fs.mkdtempSync("/tmp/capture-homecoming-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -88,7 +88,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const phone = name === "phone", [script, sel] = STATES[name];
       await open(phone ? 360 : 1500, phone ? 1150 : 860, false);
-      await run(`{ const C = window.TORNADA;
+      await run(`{ const C = window.HOMECOMING;
         const COLON = (on) => document.querySelectorAll('.colon').forEach((e) => { e.style.animation = 'none'; e.style.opacity = on; });
         const LEVEL = (d, m) => ['next', 'now', 'left'].forEach((k) => C.level(k, d, m));
         ${script}; }`);
@@ -121,7 +121,7 @@ async function main() {
       await sleep(600);
       const set = await run(rows);
       await (name === "keyboard" ? key("ArrowUp") : press("#go"));
-      await run("new Promise((r) => { const w = () => TORNADA.S.era === 1 && TORNADA.S.drive === 'still' ? r(1) : setTimeout(w, 50); w(); })");
+      await run("new Promise((r) => { const w = () => HOMECOMING.S.era === 1 && HOMECOMING.S.drive === 'still' ? r(1) : setTimeout(w, 50); w(); })");
       const end = await run(rows);
       console.log(`${name}:\n  before ${before}\n  set    ${set}\n  after  ${end}`);
       const [n, now, left] = end.split(" | ");

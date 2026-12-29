@@ -1,10 +1,10 @@
-# PENYAL — tribute to the control room of Colossus: The Forbin Project (1970)
+# CRAG — tribute to the control room of Colossus: The Forbin Project (1970)
 
 ## Intent
 
 Reproduce the control room of the computer of *Colossus: The Forbin Project*: a sign of amber lamps hung in the middle of a round room, output stations with a round tube and a printer, a polar map where a blue route looks for its way, the picture of the machine's cameras, a loudspeaker and a lamp panel. The reference dossier is `memory/research/colossus.md`. The reference frames are in `refs/colossus/`.
 
-The dossier asks for a homage with its own name, logo and texts. Layout, proportions and colours are measured on the frames. The name (PENYAL, *crag* in Catalan), the other machine (ESCULL, *reef*), the people, the texts and the language are the tribute's.
+The dossier asks for a homage with its own name, logo and texts. Layout, proportions and colours are measured on the frames. The name (CRAG, a steep rough rock), the other machine (SHOAL, a bank of sand under shallow water), the people, the texts and the language are the tribute's.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -66,7 +66,7 @@ colossus/
 node colossus/test.js
 ```
 
-`window.PENYAL` is for tests and captures.
+`window.CRAG` is for tests and captures.
 
 ## Visual references
 

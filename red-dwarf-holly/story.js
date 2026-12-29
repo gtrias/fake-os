@@ -1,5 +1,5 @@
 "use strict";
-/* The mind of CAPARRUT: a parser, a memory, a temper and one large mistake. No network, no language model.
+/* The mind of MULE: a parser, a memory, a temper and one large mistake. No network, no language model.
    Every name, place and sentence is the tribute's own; none comes from the series.
 
    The mistake: its lamp lights its own face in the front window, and it takes the face for a moon.
@@ -76,7 +76,7 @@
     ["brake", /\b(stop|brakes?|slow|halt|slower|cut the engines?)\b/], ["fast", /\b(faster|accelerate|speed|full power|hurry)\b/],
     ["crew.wake", /\bwake\b|\b(alarm|evacuate|abandon|lifeboat|wake up)\b/], ["salt.out", /\b(throw|dump|drop|eject|jettison|lose|get rid)\b/], ["fire", /\b(shoot|fire|weapons?|laser|missiles?|attack|blow)\b/],
     /* home, after the moon */
-    ["home", /\b(home|look like|looks like|port|morralla|suns?|world|planet|ring|where should)\b/],
+    ["home", /\b(home|look like|looks like|port|smallfry|suns?|world|planet|ring|where should)\b/],
     ["where", /\bwhere (are|am) (we|i)\b|\b(lost|position|location)\b/],
     ["log.truth", /\b(truth|true|honest|what happened|everything)\b/], ["log.moon", /\b(there was a|a|the|large|big) moon\b.*\b(write|log)?|\bmoon\b/], ["log.none", /\b(nothing|quiet|leave it|blank|do not write)\b/],
     /* talk */
@@ -84,7 +84,7 @@
     ["what", /^(what|why|how|huh|pardon|sorry what|what now|and)$|\b(what|which|a) moon\b|\bmoon$|\bwhat (is (it|this|that|wrong|the matter|going on|happening)|happened|do you mean)\b|\bwhat should i\b|\bhelp\b|\bwhat (can|do) i do\b|\bhint\b/],
     ["name.give", /\b(my name is|call me|i am called)\b/], ["name.mine", /\b(what is my name|who am i)\b/], ["name", /\b(your name|who are you|what are you|who is (this|that|there))\b/],
     ["hello", /^(hello|hi|hey|good (evening|morning|night|afternoon)|evening|morning|greetings)\b/], ["how", /\bhow (are|do) you\b|\bare you (ok|okay|all right|alright|well)\b/],
-    ["crew", /\b(crew|captain|anyone|anybody|everyone|everybody|pons|remei|blai|others|asleep|people)\b/], ["salt", /\b(salt|cargo|freight|carrying|sugar)\b/], ["ship", /\b(ship|perdiu|where do you live)\b/],
+    ["crew", /\b(crew|captain|anyone|anybody|everyone|everybody|pons|remei|blai|others|asleep|people)\b/], ["salt", /\b(salt|cargo|freight|carrying|sugar)\b/], ["ship", /\b(ship|partridge|where do you live)\b/],
     ["clever", /\b(clever|smart|intelligent|brain|genius|think)\b/], ["old", /\b(old|age|born|built)\b/], ["joke", /\b(joke|funny|make me laugh)\b/], ["sing", /\b(sing|song|music)\b/], ["food", /\b(coffee|tea|hungry|food|eat|dinner|breakfast|biscuits?)\b/],
     ["weather", /\bweather\b/], ["love", /\b(love|like) you\b|\b(nice|kind|lovely|good|great|well done|brilliant)\b/], ["thanks", /\b(thanks?|thank you|cheers)\b/], ["bye", /\b(bye|goodbye|good night|see you|quit|exit)\b/], ["yes", /^(yes|yeah|yep|ok|okay|sure|fine|right|go on|all right|alright)$/], ["no", /^(no|nope|never)$/],
   ];
@@ -111,8 +111,8 @@
   const TALK = {
     hello: ["Good evening. {wait .5} It is always evening. I chose it.", "Hello again. {wait .5} Nothing has changed since the last hello."],
     how: ["I am very well. {wait .6} We are about to hit a moon, but in myself I am very well."],
-    name: ["Caparrut. I run the ship. {wait .6} It runs whether I do or not, but I like to be there."],
-    ship: ["This is the Perdiu. She carries salt. {wait .6} She was built to carry pianos, so the doors are very good."],
+    name: ["Mule. I run the ship. {wait .6} It runs whether I do or not, but I like to be there."],
+    ship: ["This is the Partridge. She carries salt. {wait .6} She was built to carry pianos, so the doors are very good."],
     crew: ["Four of them, asleep. Captain Pons, Remei, Blai, and one I have never liked to ask. {wait .5} You are the night watch. The last one knitted."],
     salt: ["Forty thousand tonnes of salt. {wait .7} They asked for sugar. {wait .7} That is next week."],
     clever: ["I can do nine million sums a second. {wait .8} It is mostly the same sum."],
@@ -163,7 +163,7 @@
     }
     function homeLine() {
       const again = S.asked; S.asked = true;
-      return `${again ? "Again: " : "Port Morralla. "}${told("suns", claim.suns).replace(/^./, (c) => c.toUpperCase())}. {wait .4} ${told("world", claim.world).replace(/^./, (c) => c.toUpperCase())}. {wait .4} ${told("ring", claim.ring).replace(/^./, (c) => c.toUpperCase())}. {wait .6} ${again ? "I have not changed my mind. {wait .4} I have only the one." : "I am as sure of that as I was of the moon. {wait 1.1}{look 1 0} You could ask the console. {wait .5} It only knows things that are true. It is very limiting."}`;
+      return `${again ? "Again: " : "Port Smallfry. "}${told("suns", claim.suns).replace(/^./, (c) => c.toUpperCase())}. {wait .4} ${told("world", claim.world).replace(/^./, (c) => c.toUpperCase())}. {wait .4} ${told("ring", claim.ring).replace(/^./, (c) => c.toUpperCase())}. {wait .6} ${again ? "I have not changed my mind. {wait .4} I have only the one." : "I am as sure of that as I was of the moon. {wait 1.1}{look 1 0} You could ask the console. {wait .5} It only knows things that are true. It is very limiting."}`;
     }
     /** The console: a key for each question. Returns { lit: "yes" | "no" | null, line }. */
     function ask(key) {
@@ -189,7 +189,7 @@
       if (!S.running) return S.act === "lost" ? "We are stopped. {wait .5} START is the one with ideas." : null;
       S.at = passing(); S.running = false; S.landed++;
       if (S.act === "moon") return `${WRONG[S.at]} {wait .8} ${clue("jump")}`;
-      if (S.at === home) { S.act = "log"; return `{wait .9}{mood proud} Port Morralla. {wait .7} ${describe(PLACES[home]).replace(/^./, (c) => c.toUpperCase())}. {wait .7} Exactly as I said. {wait 1.3}{mood shy}{look 1 0} More or less. {wait 1}{view monitor}{look 0 0} One last thing. I have to put something in the log. {wait .5} What do I write?`; }
+      if (S.at === home) { S.act = "log"; return `{wait .9}{mood proud} Port Smallfry. {wait .7} ${describe(PLACES[home]).replace(/^./, (c) => c.toUpperCase())}. {wait .7} Exactly as I said. {wait 1.3}{mood shy}{look 1 0} More or less. {wait 1}{view monitor}{look 0 0} One last thing. I have to put something in the log. {wait .5} What do I write?`; }
       return `${WRONG[S.at]} {wait .8} ${turn("missed", ["Not home. {wait .4} Press START when you are ready.", `Not home. {wait .4} ${S.checked.length < 3 ? "The console might help. I say that through my teeth." : "Look for the one the console agrees with."}`])}`;
     }
     function write(kind) {
@@ -222,7 +222,7 @@
         case "sure": if (S.act !== "moon") return turn("sure2", ["I am always sure. {wait .7} You have seen how that goes. {wait .5} Ask the console.", "As sure as I was of the moon."]); { const n = Math.min(S.heard.sure ?? 0, 3); const line = turn("sure", SURE); if (n === 3) S.heard.sure = 0; return line; }
         case "what": return { moon: turn("what", ["There is a moon in front of us. {wait .5} I have told it to move. {wait .7} Look out of the window, if you like. Or give me an order. I am good at orders.", "The moon. {wait .4} Make the ship do something, or make me do something, and see what it does."]), lost: S.asked ? "Ask the console which of my three facts it agrees with. {wait .5} Then the box. START, and STOP at home." : "Ask me what home looks like. {wait .4} Go on. I know this one.", log: "The log. The truth, a moon, or nothing at all. {wait .5} You choose. I only have the handwriting.", end: "Nothing. {wait .8} Is it not lovely?" }[S.act];
         case "when": return turn("when", ["We hit it in nine minutes.", "Nine minutes.", "Nine minutes. {wait .7} It is a very slow nine."]);
-        case "where": return S.act === "moon" ? "In space. {wait .7} A little to the left of where I said." : S.act === "lost" ? "I know precisely where we are. {wait .8} I do not know where that is." : "Port Morralla. {wait .5} Home.";
+        case "where": return S.act === "moon" ? "In space. {wait .7} A little to the left of where I said." : S.act === "lost" ? "I know precisely where we are. {wait .8} I do not know where that is." : "Port Smallfry. {wait .5} Home.";
         case "home": return homeLine();
         case "see.window": return S.act === "moon" ? turn("window", ["{view window}There. {wait .6} The blue thing with the hair.", "{view window}Still there. {wait .5} It is watching us. {wait .5} It has never blinked before I did."]) : "{view window}Only stars. {wait .7} And my forehead.";
         case "see.console": return "{view console}The console. {wait .5} You press a question, and it goes red or green. {wait .5} I find that rude.";

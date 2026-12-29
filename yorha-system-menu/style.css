@@ -1,8 +1,8 @@
-/* SARGIT. Places and colours were measured on frames of 1920 x 1080; --u is one of those pixels. */
+/* TWILL. Places and colours were measured on frames of 1920 x 1080; --u is one of those pixels. */
 :root { --back: #f2edc8; --panel: #fefad0; --ink: #565038; --head: #524e43; --lit: #f2eed2; --tab: #d1c9a6; --side: #a8a088; --big: #444034; --echo: #aea98c; --red: #c86048; --blue: #6f8fa3; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { display: flex; flex-direction: column; background: #23211a; color: var(--ink); font: 400 16px/1.3 "Sargit", "Zen Kaku Gothic New", "Questrial", sans-serif; -webkit-text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; background: #23211a; color: var(--ink); font: 400 16px/1.3 "Twill", "Zen Kaku Gothic New", "Questrial", sans-serif; -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .defs { position: absolute; }
@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .help { position: absolute; left: calc(87 * var(--u)); top: calc(912 * var(--u)); width: calc(1770 * var(--u)); height: calc(78 * var(--u)); padding: 0 calc(38 * var(--u)) 0 calc(33 * var(--u)); display: flex; align-items: center; justify-content: space-between; background: var(--panel); box-shadow: calc(2 * var(--u)) calc(3 * var(--u)) 0 #77715a, calc(-25 * var(--u)) calc(3 * var(--u)) 0 #77715a; }
 .help::before { content: ""; position: absolute; left: calc(-25 * var(--u)); top: 0; bottom: 0; width: calc(25 * var(--u)); background: linear-gradient(90deg, var(--ink) 0 56%, var(--back) 0 84%, var(--ink) 0); } .help::after { content: ""; position: absolute; right: calc(13 * var(--u)); bottom: calc(8 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); background: var(--ink); }
 .help p { margin: 0; font-size: calc(28 * var(--u)); letter-spacing: .08em; line-height: 1.2; } .keys { display: flex; gap: calc(18 * var(--u)); white-space: nowrap; } .keys > * { display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: calc(50 * var(--u)); letter-spacing: .08em; } .keys button:hover { text-decoration: underline; text-underline-offset: .25em; }
-kbd { display: inline-grid; place-items: center; min-width: calc(27 * var(--u)); height: calc(27 * var(--u)); padding: 0 calc(7 * var(--u)); background: var(--ink); color: var(--panel); font: 500 calc(17 * var(--u)) / 1 "Sargit", sans-serif; letter-spacing: 0; }
+kbd { display: inline-grid; place-items: center; min-width: calc(27 * var(--u)); height: calc(27 * var(--u)); padding: 0 calc(7 * var(--u)); background: var(--ink); color: var(--panel); font: 500 calc(17 * var(--u)) / 1 "Twill", sans-serif; letter-spacing: 0; }
 .popup { position: absolute; z-index: 5; width: calc(286 * var(--u)); padding: calc(6 * var(--u)) 0; background: var(--panel); border-top: calc(4 * var(--u)) solid var(--ink); box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) 0 #77715a, 0 0 0 200vmax rgba(110, 106, 82, .28); } .popup button { display: block; width: 100%; padding: calc(9 * var(--u)) 0; text-align: center; } .popup button:is(:hover, :focus) { background: var(--head); color: var(--lit); }
 
 /* opening: bare ground, bands from the sides, tabs from the left, panels (clip, 1.52 to 2.10 s) */

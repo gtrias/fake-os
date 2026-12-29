@@ -11,7 +11,7 @@ import { sleep, withChrome } from "../tools/chrome.mjs";
 const play = process.argv[2] === "--play";
 const [out, ...wanted] = process.argv.slice(play ? 3 : 2);
 if (!out) { console.error("usage: capture.js <out-dir> [state …]"); process.exit(2); }
-const B = "const B = BECAINA, S = B.S; S.toast = null;";
+const B = "const B = CATNAP, S = B.S; S.toast = null;";
 const READ = "S.mail[0].isNew = false;";
 // name: [script, width of the window]
 const STATES = {
@@ -42,14 +42,14 @@ mkdirSync(out, { recursive: true });
 
 // The whole way: letter, links, word, lamp, pay, shop, installer. Only what a visitor can do.
 async function journey({ send, run, open, problems }) {
-  const S = (expression) => run(`BECAINA.S.${expression}`);
+  const S = (expression) => run(`CATNAP.S.${expression}`);
   const until = async (expression, what) => { for (let i = 0; i < 300; i++) { if (await run(expression)) return; await sleep(100); } throw new Error("never happened: " + what); };
   const want = (pass, what) => { if (pass) console.log("  ok " + what); else problems.push(what); };
   const key = async (name, text) => { const code = { Enter: 13, Tab: 9, Escape: 27 }[name] ?? 0; await send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", key: name, windowsVirtualKeyCode: code, ...(text ? { text } : {}) }); await send("Input.dispatchKeyEvent", { type: "keyUp", key: name, windowsVirtualKeyCode: code }); await sleep(40); };
   // Tab until the wanted button has the focus, as a visitor would, then Enter.
   const tabTo = async (label) => { for (let i = 0; i < 90; i++) { if (await run(`document.activeElement.textContent.startsWith(${JSON.stringify(label)})`)) { await key("Enter", "\r"); await sleep(120); return; } await key("Tab"); } throw new Error(`Tab never reaches "${label}"; focus is on ${await run("document.activeElement.textContent")}`); };
   // Press where the button is drawn; scroll by the wheel or by a drag until it is there.
-  const at = (id) => run(`(() => { BECAINA.draw(); const [,, k] = BECAINA.size, r = document.getElementById("stage").getBoundingClientRect(), h = BECAINA.hits.find((q) => q.id === ${JSON.stringify(id)}); if (!h) return null; const y = h.y + Math.min(h.h / 2, 8); return { x: r.x + (h.x + h.w / 2) * k, y: r.y + y * k, off: y < h.clip[1] + 2 ? -1 : y > h.clip[3] - 26 && h.page !== undefined ? 1 : 0 }; })()`);
+  const at = (id) => run(`(() => { CATNAP.draw(); const [,, k] = CATNAP.size, r = document.getElementById("stage").getBoundingClientRect(), h = CATNAP.hits.find((q) => q.id === ${JSON.stringify(id)}); if (!h) return null; const y = h.y + Math.min(h.h / 2, 8); return { x: r.x + (h.x + h.w / 2) * k, y: r.y + y * k, off: y < h.clip[1] + 2 ? -1 : y > h.clip[3] - 26 && h.page !== undefined ? 1 : 0 }; })()`);
   const point = (touch) => async (id) => {
     for (let i = 0; i < 40; i++) {
       const p = await at(id); if (!p) throw new Error("not on the screen: " + id);
@@ -62,8 +62,8 @@ async function journey({ send, run, open, problems }) {
     }
     throw new Error("cannot scroll to " + id);
   };
-  const link = (to) => run(`"b" + BECAINA.current().items.find((i) => i.b.to === ${JSON.stringify(to)} && i.b.k === "link").n`);
-  const bad = (id) => run(`"b" + BECAINA.current().items.find((i) => i.b.bad && i.b.bad[1] === ${JSON.stringify(id)}).n`);
+  const link = (to) => run(`"b" + CATNAP.current().items.find((i) => i.b.to === ${JSON.stringify(to)} && i.b.k === "link").n`);
+  const bad = (id) => run(`"b" + CATNAP.current().items.find((i) => i.b.bad && i.b.bad[1] === ${JSON.stringify(id)}).n`);
   const shot = async (name) => writeFileSync(join(out, name + ".png"), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
 
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 768, deviceScaleFactor: 1, mobile: false }); await open("/hypnospace-hypnos/");
@@ -71,16 +71,16 @@ async function journey({ send, run, open, problems }) {
   await tabTo("A letter from"); want(await S("letter") === "copy" && await S("stack.at(-1)") === "board", "the letter opens");
   await tabTo("Go to Lantern Square"); await tabTo("The Allotment"); await tabTo("Wilf's Whoppers"); want(await S("page") === "wilf", "links lead to Wilf");
   await key("/", "/"); await send("Input.insertText", { text: "whopper" }); await key("Enter", "\r"); await tabTo("GRAND MARROW 1999"); await key("l", "l"); await key("1", "1");
-  await tabTo("Shine the lamp on: A striped marrow"); await until("BECAINA.S.result", "the answer"); await shot("play-found"); await tabTo("TAKE 40 WINKS"); await until("BECAINA.S.money === 40", "the pay"); want(true, "marked, checked and paid");
-  await tabTo("Home"); await tabTo("The Night Shop"); await tabTo("MARMALADE: BUY"); await tabTo("marmalade.skin"); await until("BECAINA.S.install?.done", "the installer"); await tabTo("Installed!"); want(await S("theme") === "marmalade" && await S("money") === 10, "bought, installed, put on"); await shot("play-marmalade");
+  await tabTo("Shine the lamp on: A striped marrow"); await until("CATNAP.S.result", "the answer"); await shot("play-found"); await tabTo("TAKE 40 WINKS"); await until("CATNAP.S.money === 40", "the pay"); want(true, "marked, checked and paid");
+  await tabTo("Home"); await tabTo("The Night Shop"); await tabTo("MARMALADE: BUY"); await tabTo("marmalade.skin"); await until("CATNAP.S.install?.done", "the installer"); await tabTo("Installed!"); want(await S("theme") === "marmalade" && await S("money") === 10, "bought, installed, put on"); await shot("play-marmalade");
 
   for (const touch of [false, true]) {
     console.log(touch ? "touch, 360 px" : "mouse, 1280 px"); const press = point(touch);
     await send("Emulation.setDeviceMetricsOverride", touch ? { width: 360, height: 740, deviceScaleFactor: 2, mobile: true } : { width: 1280, height: 768, deviceScaleFactor: 1, mobile: false }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); await open("/hypnospace-hypnos/");
     await press("toast"); await press("letter-go"); await press(await link("allotment")); await press(await link("wilf")); await press("search"); await send("Input.insertText", { text: "whopper" }); await key("Enter", "\r"); await press(await link("desmond"));
-    await press("lamp"); await press("rule0"); await press(await bad("copy")); await until("BECAINA.S.result", "the answer"); await press("pay"); await until("BECAINA.S.money === 40", "the pay"); want(true, "marked, checked and paid");
-    await press("home"); await press(await link("lost")); await press(await link("sheep")); await press(await bad("flock")); await press("file0"); await until("BECAINA.S.sheep.length", "the flock"); await sleep(1500); await shot(touch ? "play-flock-360" : "play-flock");
-    for (let i = 0; i < 10; i++) await press(await run(`(BECAINA.draw(), BECAINA.hits.filter((h) => h.id && h.id.startsWith("sheep") && h.x + h.w / 2 > 4 && h.x + h.w / 2 < BECAINA.size[0] - 4).pop().id)`)); want(await S("sheep.length") === 0, "the flock came, was counted and left");
+    await press("lamp"); await press("rule0"); await press(await bad("copy")); await until("CATNAP.S.result", "the answer"); await press("pay"); await until("CATNAP.S.money === 40", "the pay"); want(true, "marked, checked and paid");
+    await press("home"); await press(await link("lost")); await press(await link("sheep")); await press(await bad("flock")); await press("file0"); await until("CATNAP.S.sheep.length", "the flock"); await sleep(1500); await shot(touch ? "play-flock-360" : "play-flock");
+    for (let i = 0; i < 10; i++) await press(await run(`(CATNAP.draw(), CATNAP.hits.filter((h) => h.id && h.id.startsWith("sheep") && h.x + h.w / 2 > 4 && h.x + h.w / 2 < CATNAP.size[0] - 4).pop().id)`)); want(await S("sheep.length") === 0, "the flock came, was counted and left");
   }
 }
 await withChrome(async ({ send, run, open, problems }) => {
@@ -92,8 +92,8 @@ await withChrome(async ({ send, run, open, problems }) => {
     if (width !== size) await send("Emulation.setDeviceMetricsOverride", width === 1920 ? { width, height: 1160, deviceScaleFactor: 1, mobile: false } : { width, height: HEIGHT[width], deviceScaleFactor: 2, mobile: true });
     if (width !== size) await open("/hypnospace-hypnos/");   // one page per size: the pictures are computed once
     size = width;
-    await run(`(() => { BECAINA.hold(true); BECAINA.restart(); ${B} ${name.startsWith("s3-letters") || name.includes("desk") ? "" : READ} ${script} BECAINA.draw(); })()`);
-    for (let i = 0; i < 600; i++) { await sleep(100); if (await run("BECAINA.draw(), BECAINA.ready()")) break; }
+    await run(`(() => { CATNAP.hold(true); CATNAP.restart(); ${B} ${name.startsWith("s3-letters") || name.includes("desk") ? "" : READ} ${script} CATNAP.draw(); })()`);
+    for (let i = 0; i < 600; i++) { await sleep(100); if (await run("CATNAP.draw(), CATNAP.ready()")) break; }
     await sleep(120);
     const clip = await run("(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })()");
     const over = await run("document.documentElement.scrollWidth - innerWidth"); if (over > 0) problems.push(`${name}: ${over} px too wide`);

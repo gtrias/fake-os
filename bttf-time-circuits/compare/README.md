@@ -1,11 +1,11 @@
-# TORNADA — comparisons against the reference frames
+# HOMECOMING — comparisons against the reference frames
 
 Frame on the left, build on the right, same scale. The frames are in
 `../../refs/bttf-time-circuits/`; see the list and the source URLs in
 [docs/bttf-time-circuits.md](../../docs/bttf-time-circuits.md).
 
 Captures made with `node bttf-time-circuits/capture.js <out-dir>`: headless
-Chrome, 1500x860, states set with the `window.TORNADA.*` hooks (not film UI).
+Chrome, 1500x860, states set with the `window.HOMECOMING.*` hooks (not film UI).
 The dates of the build are its own. For the comparisons they have figures
 close to those of the frame.
 
