@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLVELLE</title>
+<meta name="description" content="A machine that goes to places and hours. Its language is a drawing: turn, join and nest circles, and it takes you there.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="VOLVELLE screens">
+  <a href="../">← collection</a>
+  <strong>VOLVELLE</strong>
+  <a href="../docs/doctor-who-tardis.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-drawing" role="tab" aria-controls="drawing" aria-selected="true">Drawing <kbd>F1</kbd></button>
+      <button type="button" id="tab-window" role="tab" aria-controls="window" aria-selected="false">Window <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+
+<main>
+  <div id="stage">
+    <!-- S1: the drawing. Units of the screen: 1000 x 800. -->
+    <section class="monitor" id="drawing" role="tabpanel" aria-labelledby="tab-drawing">
+      <canvas class="metal" aria-hidden="true"></canvas>
+      <div class="glass">
+        <canvas aria-hidden="true"></canvas>
+        <button type="button" class="part" id="place" data-key="4"></button>
+        <button type="button" class="part" id="hour" data-key="5"></button>
+        <button type="button" class="part" id="rings" data-key="6"></button>
+        <button type="button" class="part" id="first" data-key="1"></button>
+        <button type="button" class="part" id="second" data-key="2"></button>
+        <button type="button" class="part" id="knot" data-key="3"></button>
+        <button type="button" class="part" id="go" aria-label="The flower: go"></button>
+      </div>
+    </section>
+    <!-- S2: what is outside. Units of the screen: 1280 x 720. -->
+    <section class="monitor" id="window" role="tabpanel" aria-labelledby="tab-window" hidden>
+      <canvas class="metal" aria-hidden="true"></canvas>
+      <div class="glass"><canvas role="img" aria-label=""></canvas></div>
+    </section>
+  </div>
+
+  <section id="desk" aria-label="What happens">
+    <h1 id="goal"></h1>
+    <p id="say" aria-live="polite"></p>
+    <figure id="slate" hidden><canvas width="600" height="460" role="img"></canvas><figcaption>The slate</figcaption></figure>
+    <div id="pick" role="group" aria-label="Your answer" hidden></div>
+    <div id="acts">
+      <button type="button" id="act">Go</button>
+      <button type="button" id="hint">Hint <kbd>H</kbd></button>
+    </div>
+    <p id="read" aria-live="polite"></p>
+    <ul id="known" aria-label="Signs you can read"></ul>
+    <p id="keys"><kbd>1</kbd> <kbd>2</kbd> the two signs · <kbd>3</kbd> joined or inside · <kbd>4</kbd> which one inside · <kbd>5</kbd> bead · <kbd>6</kbd> rings · <kbd>G</kbd> go. <kbd>Shift</kbd> turns back.</p>
+  </section>
+</main>
+
+<noscript><p>This machine needs JavaScript.</p></noscript>
+<script src="words.js"></script>
+<script src="signs.js"></script>
+<script src="places.js"></script>
+<script src="window.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
