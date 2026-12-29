@@ -150,9 +150,11 @@
   function then1(goal) { const mine = serial; later(25000, () => { if (mine === serial && C.goal === goal && !S.tip) { S.slow = true; draw(); } }, "nudge"); }
   function ringing(mine) { if (mine === serial && S.ring) { SOUND.ring(); later(2200, () => ringing(mine), "ring"); } }
   function show(who) { S.view = who; S.talk = true; S.wins.forEach(place); }
-  function pickUp() { S.met.add(S.ring); S.held = null; S.ring = null; drop("ring"); draw(); next(); }
+  /* Before a button of the call goes away: the focus is in the messages, never on BODY, until the next action comes. */
+  const toLog = () => { if ($("talk").contains(document.activeElement)) log.focus({ preventScroll: true }); };
+  function pickUp() { toLog(); S.met.add(S.ring); S.held = null; S.ring = null; drop("ring"); draw(); next(); }
   function hold() { S.held = S.ring; drop("ring"); if (S.held === "t") S.view = "f"; else S.talk = small() ? false : S.talk; draw(); }
-  function choose(i) { const s = S.choice; if (!s) return; S.choice = null; say(S.on, s.me[i][0], "me"); SOUND.me(); C.choose(s, i); draw(); next(); }
+  function choose(i) { const s = S.choice; if (!s) return; toLog(); S.choice = null; say(S.on, s.me[i][0], "me"); SOUND.me(); C.choose(s, i); draw(); next(); }
   /* A second press while somebody writes brings the message at once. */
   function hurry() { const j = T.jobs.find((x) => x.kind === "talk"); if (j) { j.at = time(); T.held ? due(T.now) : arm(); } }
 
@@ -343,6 +345,8 @@
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return; const at = document.activeElement, loose = at === document.body || at === desk;
     if (loose && e.key === "Tab" && !e.shiftKey) { const g = S.in ? guide().el : gate.querySelector("button"); if (!g) login(); (g || gate.querySelector("button")).focus(); e.preventDefault(); return; }
+    /* The messages are the last stop of the desk: from there Tab would leave it. It goes to the next action, or waits for it. */
+    if (at === log && e.key === "Tab" && !e.shiftKey) { e.preventDefault(); const g = guide(); if (!g.idle) g.el.focus(); return; }
     if (e.key === "Enter" && (loose || at === log)) { e.preventDefault(); if (!S.in) return gate.querySelector("button") ? enter() : login(); if (T.jobs.some((j) => j.kind === "talk")) return hurry(); const g = guide(); if (g.idle) return; g.el.focus(); if (at === desk || at === document.body) g.el.matches("button") && g.el.click(); return; }
     if (e.key === "Escape") { if (S.link && !S.link.busy) endLink(); else if (!$("menu").hidden) { menu(false); $("programs").focus(); } else if (S.tip && !$("tip").hidden) { S.tip = false; draw(); } return; }
     if (S.link && !S.link.busy) { const f = at.closest?.(".fact"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return join(f); } const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (step) { e.preventDefault(); const all = facts(), i = all.indexOf(f); all[(i + step + all.length) % all.length]?.focus({ preventScroll: true }); } return; }

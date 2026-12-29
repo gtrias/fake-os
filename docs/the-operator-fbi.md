@@ -42,7 +42,7 @@ the-operator-fbi/
 ├── plumb-*.woff    # Plumb Mono (own drawing) and Plumb Sans (Source Sans 3, cut down; OFL.txt)
 ├── test.js         # The case without a page, then the page in one headless Chrome
 ├── capture.js      # Captures in the states of the frames, and a whole visit by keyboard
-└── compare/        # Frame and build side by side
+└── compare/        # Frame and build side by side: compare_<screen>.jpg
 ```
 
 - **Layout:** one unit is one pixel of the frames. The stills are flat and seen from the front, so there is no perspective to correct.
@@ -94,7 +94,7 @@ node the-operator-fbi/capture.js <out-dir> --play [360]
 
 - **Live view:** [fiction-os.genar.me/the-operator-fbi](https://fiction-os.genar.me/the-operator-fbi/)
 - **Reference frames:** `refs/the-operator-fbi/`
-- **Comparisons:** `the-operator-fbi/compare/`
+- **Comparisons:** `the-operator-fbi/compare/compare_*.jpg`
 
 ## Sources
 

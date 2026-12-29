@@ -45,6 +45,14 @@ test("the sheet links its sources and shows no frame", () => { const t = fs.read
     await enter(1280, 800); assert.deepEqual(await on(), { text: "desk", inside: true, body: false }); await key("Tab"); assert.deepEqual(await on(), { text: "Sign in", inside: true, body: false }, "the first Tab goes to the button of the desk");
     await enter(1280, 800); await step(3000); assert.equal(await js("document.getElementById('pass').textContent"), "*********"); await js("document.activeElement.blur(), 1"); await key("Enter"); assert.equal(await js("PLUMBLINE.S.in"), true, "the first Enter signs in, with no focus at all"); ok("a fresh visit: the first Tab and the first Enter act inside the tribute");
 
+    /* the focus right after a button of the call goes away, before the reply; Tab waits there; then the next action has it */
+    for (const [w, h, last] of [[1280, 800, "Landing"], [360, 740, "To the desk"]]) {
+      await enter(w, h); await step(3000); await key("Enter"); await step(800); assert.equal((await on()).text, "Pick up"); await key("Enter"); assert.deepEqual(await on(), { text: "log", inside: true, body: false }, "after picking up"); await key("Tab"); assert.equal((await on()).text, "log", "Tab does not leave the desk while the officer writes");
+      await step(6000); assert.equal((await on()).text, "Is anybody hurt?"); await key("Enter"); assert.equal(await js("PLUMBLINE.S.typing + ' ' + PLUMBLINE.S.said.f.at(-1).text"), "f Is anybody hurt?", "the reply is not here yet"); assert.deepEqual(await on(), { text: "log", inside: true, body: false }, "right after a choice"); await key("Tab"); assert.equal((await on()).text, "log"); await step(12000); assert.equal((await on()).text, last, "the next action has the focus when it comes");
+    }
+    ok("pick up and choose: the focus is in the messages at once, stays there with Tab, and then goes to the next action");
+    await enter(1280, 800); await step(3000); await key("Enter");
+
     /* the case, only with keys: Enter where the focus is, Tab when it is not on the next step. The focus never falls on BODY. */
     const texts = new Set(); let tabs = 0, wrong = false;
     const look = () => js("(() => { const g = PLUMBLINE.guide(), e = document.activeElement, r = e.getBoundingClientRect(); return { text: g.text, idle: !!g.idle || !PLUMBLINE.idle(), there: g.el === e, input: g.el.tagName === 'INPUT', body: e === document.body, inside: !!e.closest('#desk'), name: e.dataset.fact || e.id, link: !!PLUMBLINE.S.link, goal: PLUMBLINE.case.goal, done: PLUMBLINE.S.done }; })()");
