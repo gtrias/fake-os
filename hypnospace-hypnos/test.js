@@ -98,6 +98,28 @@ function open({ width = 1920, height = 1140, reduced = false } = {}) {
   p.enter(/^SHRIMP: BUY/); assert.strictEqual(S.money, 10); assert.ok(p.shows("SHRIMP costs 30 winks."), "too few winks: refused, nothing taken");
 }
 
+/* ---- the line under the screen: the next useful step for where the visitor is ---- */
+for (const size of [{}, { width: 360, height: 740 }]) {
+  const p = open({ reduced: true, ...size }), { S, B } = p, asleep = /You are asleep/, follow = /Follow a link, or press the magnifying glass/, lamp = /Something on this page breaks a rule. Press the lamp/;
+  assert.match(p.look(), asleep); B.go("allotment"); assert.match(p.look(), asleep, "the letter is still closed"); B.go("square");
+  p.enter("A letter from the LAMP OFFICE"); assert.match(p.look(), /press Go to Lantern Square/); assert.ok(p.button("Go to Lantern Square"));
+  p.enter("Go to Lantern Square"); assert.match(p.look(), follow);
+  for (const id of Object.keys(p.window.WEB.PAGES)) {
+    B.go(id); assert.doesNotMatch(p.look(), asleep, id);
+    assert.match(p.look(), ["desmond", "cocoa", "gloves", "sheep"].includes(id) ? lamp : id === "shop" ? /Buy something/ : follow, id);
+  }
+  B.lookFor("whopper"); assert.match(p.look(), /Open one of the pages found/); B.lookFor("zebra"); assert.match(p.look(), /No page has that word/);
+  B.go("wilf"); p.enter("Your rounds"); assert.match(p.look(), /Round 1 is open/); p.enter("Show the desk"); assert.match(p.look(), /This is your desk/); p.enter("Browser: Becaina Roamer"); assert.match(p.look(), follow);
+  B.go("desmond"); p.key("l"); assert.match(p.look(), /Choose the rule/); p.key("1"); assert.match(p.look(), /Lamp lit for COPYING/); p.key("Escape"); assert.match(p.look(), lamp, "the lamp is out again");
+  B.chooseRule(0); p.enter(/A striped marrow/); p.pass(3500); p.enter("TAKE 40 WINKS"); assert.match(p.look(), /40 winks/); p.pass(2700); assert.match(p.look(), /A letter from the LAMP OFFICE/);
+  B.go("wilf"); assert.match(p.look(), /A new letter is waiting/); p.enter("A letter from the LAMP OFFICE"); assert.match(p.look(), /press Go to Lantern Square/); B.go("wilf"); assert.match(p.look(), follow);
+  assert.strictEqual(S.round, "bell");
+  /* the board opened from the desk shows the letter too */
+  const q = open(size); q.enter("Show the desk"); q.enter(/^Lamplighter board/); assert.match(q.look(), /press Go to Lantern Square/); q.B.go("square"); assert.match(q.look(), follow);
+  /* messages of the shop and the installer are not lost */
+  q.S.money = 30; q.B.buy("marmalade"); assert.match(q.look(), /marmalade.skin is in FILES/); q.B.openFile(0); q.pass(2700); assert.match(q.look(), /MARMALADE has been installed/); q.B.use("marmalade"); assert.match(q.look(), /Theme: MARMALADE/);
+}
+
 /* ---- the second and third rounds, by pointer; nothing gets lost under other windows ---- */
 {
   const p = open(), { S, B } = p;

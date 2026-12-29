@@ -228,22 +228,47 @@
     word.value = ""; S.looked = "";
     go("?" + q);
   }
-  function openSearch() { S.panel = S.panel === "search" ? null : "search"; S.aim = null; redraw(); if (S.panel) { draw(); word.focus({ preventScroll: true }); } }
+  function openSearch() { S.panel = S.panel === "search" ? null : "search"; S.aim = null; redraw(); tell(); if (S.panel) { draw(); word.focus({ preventScroll: true }); } }
   const roundOf = (id) => ROUNDS.find((r) => r.id === id);
   const nowRound = () => ROUNDS.find((r) => S.mail.some((m) => m.id === r.id) && !S.found[r.id]);
   function readLetter(id) { S.letter = id; S.letterScroll = 0; const m = S.mail.find((l) => l.id === id); m.isNew = false; redraw(); tell(); }
+  /* The line under the screen: the next useful step for where the visitor is. */
+  const ASLEEP = "You are asleep. A letter from the Lamp Office is waiting: press it, or walk around first.";
+  const lampLine = () => `Lamp lit for ${RULES[S.aim].name}. Now shine it on the exact thing: click it, or Tab to it and press Enter. Esc puts it out.`;
+  function nextStep() {
+    const w = topmost(), letters = w === "board" && S.tab === "letters";
+    if (S.sheep.length) return "Sheep on the desk. Count them: click ten and the rest go home.";
+    if (w === "files") return "Press a file to install it, or to use it once it is installed.";
+    if (w === "settings") return "Choose how your desk looks and sounds, then press Keep.";
+    if (w === "photo") return "Have a good look at the picture, then close it and go on with the round.";
+    if (w && w !== "web" && w !== "board") return null;
+    if (letters) S.mail.find((m) => m.id === S.letter).seen = true;
+    const unread = S.mail.find((m) => !m.seen && m.isNew), r = nowRound();
+    if (letters && r && S.letter === r.id) return "Read the letter, then press Go to Lantern Square under it to start looking.";
+    if (unread) return unread.id === "copy" ? ASLEEP : "A new letter is waiting: open the Lamplighter board to read it.";
+    if (w === "board") return r ? `Round ${ROUNDS.indexOf(r) + 1} is open. Go back to the browser and look for the page that breaks the rule.` : "No round is open. Go back to the browser and walk around, or spend your winks at the Night Shop.";
+    if (!w) return "This is your desk. Open Becaina Roamer to walk through the pages, or the Lamplighter board to read your letters.";
+    if (S.aim !== null) return lampLine();
+    if (S.panel === "rules") return "Choose the rule that is broken.";
+    const { page, items } = current();
+    if (items.some((i) => i.b.bad && !S.found[i.b.bad[1]])) return "Something on this page breaks a rule. Press the lamp in the bar above, choose the rule, and shine it on the exact thing.";
+    if (S.page.startsWith("?")) return items.some((i) => i.b.to) ? "Open one of the pages found, or search for another word." : "No page has that word. Search for one you have read on a page or in a letter.";
+    if (page === PAGES.shop) return "Buy something with your winks, or press the house in the bar above to go back to the square.";
+    return r ? "Follow a link, or press the magnifying glass and search for a word you have read." : "No round is open. Follow a link, search for a word, or spend your winks at the Night Shop.";
+  }
   function tell() {                         /* the same for those who listen */
     const w = topmost(), at = w === "web" ? current().page : null, l = LETTERS.find((x) => x.id === S.letter);
     $("reader").textContent = at ? `${at.title}, by ${at.by || "the search"}\n${pageText(at)}` : w === "board" && S.tab === "letters" ? `${l.subject}\nFrom ${l.from}\n${l.s}` : w === "board" ? ROUNDS.filter((r) => S.mail.some((m) => m.id === r.id)).map((r) => `${r.name}: ${r.s} ${S.found[r.id] ? "Closed." : "Open."}`).join("\n") : "";
+    const step = nextStep(); if (step) say(step);
   }
 
   /* ---- shining the lamp ---- */
   function chooseRule(n) {
     S.aim = n; if (narrow) S.panel = null;
-    say(`Lamp lit for ${RULES[n].name}. Now shine it on the exact thing: click it, or Tab to it and press Enter. Esc puts it out.`);
+    say(lampLine());
     redraw();
   }
-  const lampOut = () => { S.aim = null; S.panel = null; redraw(); };
+  const lampOut = () => { S.aim = null; S.panel = null; redraw(); tell(); };
   function shine(it) {
     if (S.check) return;
     const [rule, id] = it.b.bad || [];
@@ -291,7 +316,7 @@
   function fetchFile(id) {
     if (!S.files.some((f) => f.id === id)) S.files.unshift({ id, at: S.minute, installed: false });
     S.file = 0;
-    say(`${GOODS[id].file} is in FILES. Open it there to install it.`); open("files");
+    open("files"); say(`${GOODS[id].file} is in FILES. Open it there to install it.`);
   }
   function openFile(i) {
     const f = S.files[i]; S.file = i;
@@ -302,18 +327,18 @@
   function installed() {
     const { id } = S.install; S.install.done = true; S.files.find((f) => f.id === id).installed = true;
     if (!owns(id)) S.owned.push(id);
-    say(id === "free_sheep" ? "One sheep has been installed. And one more." : `${GOODS[id].name} has been installed.`); blip(880);
     if (id === "mothilda") { S.helper = { say: "Hello! I am Mothilda and that bar is full now. Shall I shine a little on your round?", ask: "hint", n: 0 }; close("install"); open("install"); }
     if (id === "free_sheep") release();
+    say(id === "free_sheep" ? "One sheep has been installed. And one more." : `${GOODS[id].name} has been installed.`); blip(880);
     redraw();
   }
   function use(id) {
+    if (isOpen("install") && id !== "roller") close("install");
     if (THEMES[id]) { S.theme = id; say(`Theme: ${GOODS[id].name}.`); }
     else if (id === "bath") { S.wall = "bath"; S.stack = S.stack.filter((w) => w !== "web" && w !== "board"); say("Wallpaper: DEEP BATH."); }
     else if (id === "mothilda") callHelper();
-    else if (id === "radio") { close("install"); open("radio"); return; }
+    else if (id === "radio") { open("radio"); return; }
     else if (id === "roller") { roll(); return; }
-    if (isOpen("install")) close("install");
     redraw();
   }
 
@@ -447,7 +472,7 @@
       hit(id, label, x, y + 22, 13, 10, act, { off: !live });
     };
     tool("back", "Back", UI.back, 6, goBack, false, S.back.length > 0); tool("ahead", "Forward", UI.on, 24, goOn, false, S.ahead.length > 0);
-    tool("pins", "Pages you keep", UI.pin, 42, () => { S.panel = S.panel === "pins" ? null : "pins"; S.aim = null; redraw(); }, S.panel === "pins");
+    tool("pins", "Pages you keep", UI.pin, 42, () => { S.panel = S.panel === "pins" ? null : "pins"; S.aim = null; redraw(); tell(); }, S.panel === "pins");
     tool("lamp", "The lamp: report something on this page", UI.lamp, 60, () => { if (S.aim !== null || S.panel === "rules") lampOut(); else { S.panel = "rules"; say("Choose the rule that is broken."); redraw(); } }, S.panel === "rules" || S.aim !== null);
     tool("search", "Search for a word", UI.lens, W - 46, openSearch, S.panel === "search"); tool("who", "Who made this page", UI.who, W - 28, () => { if (PEOPLE[p.by]) open("who"); }, false, !!PEOPLE[p.by]);
     if (S.panel === "search") {
@@ -856,7 +881,7 @@
     press = { ...p, h, from: h, last: p, far: false, touch: e.pointerType !== "mouse", drag: hits.filter((q) => q.drag && has(q, p.x, p.y)).pop() }; if (press.drag && h !== press.drag) press.drag = null;
     if (press.drag) press.origin = press.drag.at; stage.setPointerCapture?.(e.pointerId);
     if (e.target !== word) { e.preventDefault(); stage.focus({ preventScroll: true }); }
-    const front = hits.slice(0, hits.indexOf(h) + 1).reverse().find((q) => q.front); if (front && front.front !== topmost() && isOpen(front.front)) pile([...S.stack.filter((w) => w !== front.front), front.front]);
+    const front = hits.slice(0, hits.indexOf(h) + 1).reverse().find((q) => q.front); if (front && front.front !== topmost() && isOpen(front.front)) { pile([...S.stack.filter((w) => w !== front.front), front.front]); tell(); }
     redraw();
   });
   stage.addEventListener("pointermove", (e) => {
@@ -900,7 +925,7 @@
   }
   window.addEventListener("resize", fit);
 
-  function restart() { S = fresh(); laid = null; art.clear(); trail = []; mixer(); say("You are asleep. A letter from the Lamp Office is waiting: press it, or walk around first."); bubbleFirst(); redraw(); tell(); }
+  function restart() { S = fresh(); laid = null; art.clear(); trail = []; mixer(); bubbleFirst(); redraw(); tell(); }
   const bubbleFirst = () => { S.toast = { s: "A letter from the LAMP OFFICE", act: () => { S.tab = "letters"; readLetter("copy"); open("board"); } }; };
   $("sound").addEventListener("click", () => setSound(!sound)); $("again").addEventListener("click", restart);
   window.PICTURES.onArrival((name) => { if (name.startsWith("tile") || name.startsWith("wall") || name.startsWith("square")) shape = ""; redraw(); });
