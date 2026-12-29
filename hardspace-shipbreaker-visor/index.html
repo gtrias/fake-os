@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLACKWATER — a visor for taking old ships apart</title>
+<meta name="description" content="Look through an old beacon tender with the sounder, empty her lines in the right order, cut her cold, and bring back what somebody left behind.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="SLACKWATER screens">
+  <a href="../">← collection</a>
+  <strong>SLACKWATER</strong>
+  <a href="../docs/hardspace-shipbreaker-visor.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-visor" role="tab" aria-controls="stage" aria-selected="true">Visor <kbd>F1</kbd></button>
+      <button type="button" id="tab-sounder" role="tab" aria-controls="stage" aria-selected="false">Sounder <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="View through the visor">
+    <div id="picture">
+      <canvas id="yard" aria-hidden="true"></canvas>
+      <canvas id="glass" role="img" aria-label="View through a work visor: an old ship in a dock above a planet."></canvas>
+      <div id="tabs" role="tablist" aria-label="What the sounder shows" hidden>
+        <button type="button" id="see-frame" role="tab" aria-selected="false" aria-label="Frame: ribs, joints and plates"></button>
+        <button type="button" id="see-lines" role="tab" aria-selected="true" aria-label="Lines: power, fuel, cooling, air and core"></button>
+        <button type="button" id="see-loose" role="tab" aria-selected="false" aria-label="Loose: what the crew left"></button>
+      </div>
+      <p id="plain" hidden>This browser cannot draw the ship (no WebGL). The words and the buttons below still work.</p>
+    </div>
+    <article id="find" aria-labelledby="find-title" hidden>
+      <canvas id="board" width="480" height="480" role="img"></canvas>
+      <div>
+        <h2 id="find-title" tabindex="-1"></h2>
+        <p id="find-text"></p>
+        <p id="find-lid"></p>
+        <div id="who" role="group" aria-label="Watch bill of the Wendletrap: whose board is it?"></div>
+        <p id="find-say" role="status"></p>
+        <button type="button" id="find-close"></button>
+        <button type="button" id="find-again" hidden>Take her apart again</button>
+      </div>
+    </article>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="keys">
+      <button type="button" id="do"></button>
+      <button type="button" id="prev" aria-label="Previous part"><span aria-hidden="true">←</span></button>
+      <button type="button" id="next" aria-label="Next part"><span aria-hidden="true">→</span></button>
+      <button type="button" id="sounder" aria-pressed="false">Sounder <kbd>X</kbd></button>
+      <button type="button" id="hint">What now? <kbd>H</kbd></button>
+      <button type="button" id="back">Stand back <kbd>B</kbd></button>
+      <button type="button" id="lamp" aria-pressed="true">Lamp <kbd>L</kbd></button>
+      <button type="button" id="flame" aria-pressed="false">Wide flame <kbd>C</kbd></button>
+    </div>
+    <div id="words"><h1 id="goal"></h1><p id="note" role="status"></p></div>
+  </section>
+</main>
+<noscript><p>SLACKWATER needs JavaScript: the ship and the visor are drawn by a script.</p></noscript>
+<script src="lettering.js"></script>
+<script src="ship.js"></script>
+<script src="yard.js"></script>
+<script src="view.js"></script>
+<script src="visor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

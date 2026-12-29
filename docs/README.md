@@ -362,6 +362,10 @@ Each system has a documentation post with the following structure:
 
 - [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
 
+### Hardspace: Shipbreaker (2022)
+
+- [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
 ## Methodology
 
 All tributes follow the same methodology:
