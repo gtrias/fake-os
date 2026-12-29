@@ -406,9 +406,21 @@ Each system has a documentation post with the following structure:
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
 
+### Ghostbusters: Frozen Empire (2024)
+
+- [COAX](ghostbusters-frozen-empire.md): Homage to the monitor of the extraction machine, with its own name, shop, people, guests, and texts: somebody small lives in a toaster, a coffee pot, and a clock, and comes out only when the machine is gentle.
+
 ### Hardspace: Shipbreaker (2022)
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
+### Spy (2015)
+
+- [HEARSAY](spy-cia-basement.md): Homage to the guidance map of the film, with its own name, town, streets, people, errands, and texts: a red way, a green way, and a man with a tuba who hears about half of what he is told.
+
+### Outlast (2013)
+
+- [HUSHWING](outlast-camcorder.md): Homage to the viewfinder of the camcorder, with its own name, words and place: a water meadow at night, three batteries, five animals to film, and the answer to a knock that nobody could explain for eleven years.
 
 ### HighFleet (2021)
 
@@ -417,6 +429,10 @@ Each system has a documentation post with the following structure:
 ### Electric Dreams: Impossible Planet (2017)
 
 - [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
+
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
 
 ### Night Trap (1992)
 
