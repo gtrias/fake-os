@@ -263,6 +263,10 @@ Each system has a documentation post with the following structure:
 
 - [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
 
+### Elite Dangerous (2014)
+
+- [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
+
 ## Methodology
 
 All tributes follow the same methodology:
