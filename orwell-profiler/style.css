@@ -1,8 +1,8 @@
-/* MIRALL. Every length is a length of the frames, which are 1920 × 1080: 1rem is ten of their pixels.
+/* MIRROR. Every length is a length of the frames, which are 1920 × 1080: 1rem is ten of their pixels.
    Letters: subset of Ubuntu (Dalton Maag for Canonical), under the Ubuntu Font Licence 1.0, UFL.txt. */
-@font-face { font-family: "Ubuntu derivative MIRALL"; font-weight: 300; src: url("light.woff") format("woff"); font-display: block; }
-@font-face { font-family: "Ubuntu derivative MIRALL"; font-weight: 400; src: url("regular.woff") format("woff"); font-display: block; }
-@font-face { font-family: "Ubuntu derivative MIRALL"; font-weight: 700; src: url("bold.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Ubuntu derivative MIRROR"; font-weight: 300; src: url("light.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Ubuntu derivative MIRROR"; font-weight: 400; src: url("regular.woff") format("woff"); font-display: block; }
+@font-face { font-family: "Ubuntu derivative MIRROR"; font-weight: 700; src: url("bold.woff") format("woff"); font-display: block; }
 
 :root {
   /* measured on the frames (A-) */
@@ -14,7 +14,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #749eb7; color: var(--ink); font: 400 2rem/1.2 "Ubuntu derivative MIRALL", Ubuntu, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #749eb7; color: var(--ink); font: 400 2rem/1.2 "Ubuntu derivative MIRROR", Ubuntu, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; padding: 0; cursor: pointer; text-align: left; touch-action: manipulation; }
 h2, h3, p, ul, dl, dd, dt, figure { margin: 0; padding: 0; font: inherit; } ul { list-style: none; }
 .i { width: 2.4rem; height: 2.4rem; flex: none; display: block; }
@@ -89,7 +89,7 @@ main :focus-visible { outline: .3rem solid #c2410c; outline-offset: .2rem; }
 .frag.sent { background: none !important; color: inherit !important; cursor: default; box-shadow: inset 0 -.2rem var(--mark); } .frag.off { background: none !important; color: inherit !important; cursor: default; text-decoration: line-through; opacity: .55; box-shadow: none; }
 
 /* the paper */
-.slate { background: #fdfdfb; color: #3c4146; padding: 0 0 5rem; font: 400 2.050rem/1.500 Georgia, "Liberation Serif", "Times New Roman", serif; } .slate .mast { margin-top: 0; display: flex; align-items: baseline; justify-content: space-between; padding: 1.8rem 6rem 1.4rem; background: #2d3338; color: #f3efe4; font-size: 4.200rem; line-height: 1; } .slate .mast small { font: 400 1.500rem/1 "Ubuntu derivative MIRALL", sans-serif; color: #c9c4b4; } .slate > :not(.mast) { margin-left: 13rem; margin-right: 13rem; }
+.slate { background: #fdfdfb; color: #3c4146; padding: 0 0 5rem; font: 400 2.050rem/1.500 Georgia, "Liberation Serif", "Times New Roman", serif; } .slate .mast { margin-top: 0; display: flex; align-items: baseline; justify-content: space-between; padding: 1.8rem 6rem 1.4rem; background: #2d3338; color: #f3efe4; font-size: 4.200rem; line-height: 1; } .slate .mast small { font: 400 1.500rem/1 "Ubuntu derivative MIRROR", sans-serif; color: #c9c4b4; } .slate > :not(.mast) { margin-left: 13rem; margin-right: 13rem; }
 .slate h2 { padding-top: 3.200rem; color: #1b1f22; font-size: 4.200rem; line-height: 1.120; } .slate .by { margin-top: 1rem; font-size: 1.600rem; color: #7b7568; border-bottom: .1rem solid #cfc9b9; padding-bottom: 1rem; } .slate p { margin-top: 1.600rem; } .slate figure { margin-top: 1.800rem; } .slate figure img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; } .slate figcaption { padding: .8rem 0; font-size: 1.600rem; font-style: italic; color: #6b675c; } .slate ul { border-left: .5rem solid #b8492f; padding: .4rem 0 .4rem 2rem; margin-top: 1.600rem; font-style: italic; } .slate li { padding: .4rem 0; }
 /* her page */
 .wall { background: #233a42; color: #eef2ee; font-size: 2.200rem; line-height: 1.450; padding-bottom: 5rem; } .wall .status { height: 11rem; background: #8b9a8f; color: #14262c; text-align: center; padding-top: 2rem; font-size: 2.500rem; } .wall .sign { position: absolute; left: 50%; top: 7.400rem; margin-left: -12.500rem; z-index: 1; width: 25rem; background: #233a42; border: .3rem solid #eef2ee; font-weight: 700; font-size: 3.600rem; line-height: 7.500rem; text-align: center; }

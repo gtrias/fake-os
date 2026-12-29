@@ -1,4 +1,4 @@
-# TORB — comparisons against the reference frames
+# SNOWDRIFT — comparisons against the reference frames
 
 References: five stills from film-grab.com in `../../refs/goldeneye-severnaya/`.
 Nothing comes from YouTube. Sources and rules in
@@ -6,7 +6,7 @@ Nothing comes from YouTube. Sources and rules in
 
 Captures made with `node goldeneye-severnaya/capture.js <out-dir>`: headless
 Chrome, `prefers-reduced-motion: reduce`. The room and the visor are stopped at
-a moment through `window.TORB`.
+a moment through `window.SNOWDRIFT`.
 
 In each montage the film comes first, on the left or on top.
 

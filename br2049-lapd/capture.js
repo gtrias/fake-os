@@ -43,7 +43,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-bessona-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-twin-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -97,7 +97,7 @@ async function main() {
   };
   const shots = [];
   for (const [name, [view, code]] of Object.entries(STATES)) {
-    await run(`BESSONA.open('${view}'); (() => { ${K} ${code} })()`);
+    await run(`TWIN.open('${view}'); (() => { ${K} ${code} })()`);
     if (!probe) await run(`(() => { const n = document.getElementById('${view}Screen'); n.style.cssText += ';width:1500px;min-width:1500px;max-width:none'; })()`);
     await sleep(200);
     if (probe) {

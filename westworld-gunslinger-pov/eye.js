@@ -1,4 +1,4 @@
-/* CALIU: the eye. Three passes on the graphics card:
+/* EMBER: the eye. Three passes on the graphics card:
    1. the park, drawn small: colour in red, green and blue, heat in alpha;
    2. one texel for each block, its colour the mean of its part of the picture. As in the still, the red picture lies a
       third of a block to the right of the green one, so an edge gets a lilac side and a green one;

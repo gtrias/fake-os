@@ -1,4 +1,4 @@
-"""Draws the three bitmap typefaces of NERVI and writes them as .woff files.
+"""Draws the three bitmap typefaces of SINEW and writes them as .woff files.
 They are the tribute's own, drawn on a grid of pixels. Needs fonttools; run it only to change a letter:
     python3 deus-ex-hud/fonts.py
 Rows go from the top of the capitals (0) to the baseline (6), then two rows of tails. '#' is a pixel."""
@@ -99,7 +99,7 @@ def build(name, glyphs, space, top, fixed=0):
     fb.font.flavor = "woff"; out = os.path.join(os.path.dirname(os.path.abspath(__file__)), name.lower().replace(" ", "-") + ".woff"); fb.save(out); print(out, os.path.getsize(out))
 
 
-build("Nervi Text", TEXT, 4, 7)
-build("Nervi Head", HEAD, 5, 7)
-build("Nervi Even", {c: widen(g) for c, g in TEXT.items()}, 7, 7, fixed=7)
-build("Nervi Belt", BELT, 3, 5)
+build("Sinew Text", TEXT, 4, 7)
+build("Sinew Head", HEAD, 5, 7)
+build("Sinew Even", {c: widen(g) for c, g in TEXT.items()}, 7, 7, fixed=7)
+build("Sinew Belt", BELT, 3, 5)

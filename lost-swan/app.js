@@ -1,5 +1,5 @@
 "use strict";
-/* VETLLA — tribute to the green terminal of the Swan station (Lost, season 2),
+/* VIGIL — tribute to the green terminal of the Swan station (Lost, season 2),
    per the Researcher dossier (lost-swan.md, tags A-/C/I) and the frames in
    refs/lost-swan/. A homage: name, station, sequence, interval and texts are
    the tribute's own.
@@ -16,7 +16,7 @@
    What happened is told in the page controls, never on the screen, because the
    frame shows nothing there but the prompt.
 
-   Inspection hooks (NOT terminal UI): window.VETLLA.* */
+   Inspection hooks (NOT terminal UI): window.VIGIL.* */
 
 const $ = (id) => document.getElementById(id);
 
@@ -245,4 +245,4 @@ S.say = SAY.start;
 draw();
 setInterval(() => { alarm(sync()); draw(); }, 100);
 
-window.VETLLA = { S, SAY, SEQUENCE, ROUND, WINDOW, QUICK, FIRST, MAX, KEYS, GLYPHS, press, advance, skip, draw, shown, isOpen, clock };
+window.VIGIL = { S, SAY, SEQUENCE, ROUND, WINDOW, QUICK, FIRST, MAX, KEYS, GLYPHS, press, advance, skip, draw, shown, isOpen, clock };

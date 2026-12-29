@@ -1,5 +1,5 @@
 "use strict";
-/* GREGAL — tribute to the flight visor and the workshop of Iron Man (2008).
+/* GALE — tribute to the flight visor and the workshop of Iron Man (2008).
    Everything is drawn in one SVG of 1920 x 800, the size of the frames without
    their black bars. Coordinates are measured on the frames in
    refs/iron-man-jarvis/; the names, texts and objects are the tribute's. */
@@ -319,12 +319,12 @@ function horizon() {
 const RIDGE = [[0, 316], [73, 297], [130, 300], [190, 322], [214, 306], [266, 269], [312, 260], [340, 272], [384, 276], [420, 285], [453, 222], [474, 240], [517, 241], [535, 268], [565, 286], [620, 292], [700, 300], [790, 308], [845, 303], [905, 310], [960, 306], [1014, 293], [1080, 300], [1130, 306], [1170, 299], [1245, 305], [1290, 300], [1365, 310], [1408, 301], [1470, 312], [1520, 306], [1607, 310], [1700, 330], [1795, 338], [1860, 320], [1920, 311]];
 const SHORE = [[527, 798], [588, 734], [655, 675], [649, 645], [656, 628], [701, 611], [688, 603], [649, 599], [618, 584], [640, 570], [692, 532], [712, 522], [732, 516], [745, 497], [756, 486], [753, 467], [774, 452], [784, 447], [830, 436], [980, 416], [1206, 410], [1210, 398], [1500, 376], [1700, 369], [1810, 365], [1870, 367], [1920, 366]];
 const FLIGHTS = [
-  { id: "GR 212", x: 453, y: 132, s: 1.05, flip: false, note: ["Two propellers, 19 seats", "Height: 1460 m", "Speed: 380 km/h", "From: Port Vell", "Gate: north field"] },
-  { id: "MIS 40", x: 898, y: 121, s: 1.05, flip: true, note: ["Mail, night service", "Height: 2210 m", "Speed: 415 km/h", "From: Cap Roig", "Gate: post shed"] },
-  { id: "LLV 7", x: 1446, y: 152, s: 1, flip: true, note: ["Fire patrol, one tank", "Height: 640 m", "Speed: 260 km/h", "From: the lake", "Gate: none, stays up"] },
-  { id: "XAL 93", x: 1642, y: 130, s: 1, flip: false, note: ["Four engines, freight", "Height: 3050 m", "Speed: 610 km/h", "From: the south", "Gate: east apron"] },
+  { id: "GL 212", x: 453, y: 132, s: 1.05, flip: false, note: ["Two propellers, 19 seats", "Height: 1460 m", "Speed: 380 km/h", "From: Old Dock", "Gate: north field"] },
+  { id: "MAL 40", x: 898, y: 121, s: 1.05, flip: true, note: ["Mail, night service", "Height: 2210 m", "Speed: 415 km/h", "From: Red Head", "Gate: post shed"] },
+  { id: "FIR 7", x: 1446, y: 152, s: 1, flip: true, note: ["Fire patrol, one tank", "Height: 640 m", "Speed: 260 km/h", "From: the lake", "Gate: none, stays up"] },
+  { id: "FRT 93", x: 1642, y: 130, s: 1, flip: false, note: ["Four engines, freight", "Height: 3050 m", "Speed: 610 km/h", "From: the south", "Gate: east apron"] },
 ];
-const TOWER = [["TRM", "North tower: 212, the field is yours after the mail."], ["", "212: thank you, going round once."], ["", "40: mail on final, lights in sight."], ["TRM", "North tower: 40, clear to land."], ["", "7: patrol stays over the ridge until dawn."], ["TRM", "North tower: all traffic, a visor is flying"], [null, "low over the harbour. No flight plan."]];
+const TOWER = [["TWR", "North tower: 212, the field is yours after the mail."], ["", "212: thank you, going round once."], ["", "40: mail on final, lights in sight."], ["TWR", "North tower: 40, clear to land."], ["", "7: patrol stays over the ridge until dawn."], ["TWR", "North tower: all traffic, a visor is flying"], [null, "low over the harbour. No flight plan."]];
 const LAMPS = [[582, 423], [677, 435], [771, 447], [863, 457], [955, 469], [1041, 483], [1127, 500], [1209, 519], [1281, 539], [1349, 563], [1406, 588]];
 
 function along(pts, u) {
@@ -360,12 +360,12 @@ SHOTS.map = {
       LAMPS.map(([x, y]) => N("circle", { cx: x, cy: y, r: 5, fill: "#ffe8d0" })), N("rect", { width: 470, height: 800, fill: "url(#shade)" }),
       area(poly([...RIDGE, ...SHORE.slice().reverse(), [0, 800]], true), { fill: "#22335c", opacity: .2 }), G({ color: "#4fb4d8", class: "glow" }, line(mesh(), 1.3, { opacity: .85 }), line(poly(SHORE), 2.2), line([4, 6, 8, 11, 13, 14, 15].map((i) => `M${120 + i * 12} ${SHORE[i > 8 ? i : i - 3][1]}H${SHORE[i > 8 ? i : i - 3][0]}`).join("") + "M365 734L655 602M290 798L700 500M527 798L700 640M365 734L240 640L90 560M365 734H588", 1.3, { opacity: .6 })),
       G({ color: "#8fe6ff" }, [[1060, 382, 110], [1420, 340, 90]].map(([x, y, w]) => line(Array.from({ length: 130 }, () => { const a = sparks() + sparks() - 1; return `M${f1(x + a * w)} ${f1(y + (sparks() + sparks() - 1) * 22)}h${f1(3 + sparks() * 6)}`; }).join(""), 3, { opacity: .75 }))),
-      G({ class: "glow", color: "#9fdcec" }, T(840, 274, "North Mole", 11, { bold: 0 }), area("M835 277H932L920 284H848Z"), line("M932 278L985 330", 2), T(1202, 262, "TRM", 21, { bold: 0, w: 52 }), area("M1196 267H1262L1250 274H1206Z"), line("M1262 267L1345 314", 2)),
+      G({ class: "glow", color: "#9fdcec" }, T(840, 274, "North Mole", 11, { bold: 0 }), area("M835 277H932L920 284H848Z"), line("M932 278L985 330", 2), T(1202, 262, "TWR", 21, { bold: 0, w: 52 }), area("M1196 267H1262L1250 274H1206Z"), line("M1262 267L1345 314", 2)),
       compass([[399, 14], [1580, 14]], 51.2, 10, C.cyan, -231, (v) => (v < 0 ? "-" : "") + Math.abs(v)),
       columns({ dash: "M30 -7h24", gx: 73, gp: 78.3, zero: 451, mid: 430, lean: -.012, tx: 176, rx: 245, level: 435, tp: 51, bx: 274, by: 434 }),
       /* tower log */
       G({ color: "#2fbf7f", class: "glow", style: "--halo:#1c8a58" }, area("M1318 101L1330 89L1505 82L1514 90H1526L1536 78L1790 66L1804 80V95L1557 105L1554 98L1333 103L1332 115L1321 118Z", { opacity: .8 }), line("M1799 94L1792 315", 7, { opacity: .7 }),
-        T(1566, 90, "TRAMUNTANA APPROACH", 11, { style: "color:#0a3a26", w: 215 }),
+        T(1566, 90, "NORTH APPROACH", 11, { style: "color:#0a3a26", w: 160 }),
         R.log = TOWER.map(([who, s], i) => { const y = [152, 177, 202, 228, 252, 279, 292][i]; return G({ opacity: .55 }, who === null ? null : who ? T(1375, y, who, 9) : area(planeShape, { transform: `translate(1388 ${y - 5}) scale(.6) rotate(-14)` }), T(1425, y, s, 7.5, { bold: .02 })); })),
       G({ color: "#59d0f4", class: "glow" }, plane(205, 57, .45, false), plane(410, 220, .55, false), plane(1160, 148, .5, true), plane(1036, 191, .45, false), plane(1309, 279, .5, false),
         R.planes = FLIGHTS.map((f, i) => press(G({}, N("circle", { cx: f.x, cy: f.y, r: 40, class: "focus" }), plane(f.x, f.y, f.s, f.flip, f.id)), `Flight ${f.id}`, () => follow(i))),
@@ -911,7 +911,7 @@ SHOTS.keys = {
       line("M310 130Q420 104 700 96L1562 64", 5, { color: "#3f9cd0", class: "glow" }), line("M262 346l22 14", 8, { color: "#58d8f8", class: "glow" }), line("M1766 100Q1822 250 1830 408L1826 510", 5, { color: "#48b8d0", "stroke-dasharray": "16 9 5 7", class: "glow" }),
       R.field = G({ class: "glow", style: "--halo:#1c6aa8" }, G({ "clip-path": "url(#glass)" }, G({ color: "var(--key)" }, line(tape, 2.2)), fan), line("M244 499L270 345", 3, { color: "#2f7ca0" }), rows),
       N("clipPath", { id: "glass" }, N("path", { d: "M313 122Q420 104 560 104L1000 108V499H244L270 345Z" })),
-      T(806, 511, "GREGAL", 8, { style: "color:#2f7ca0" }),
+      T(806, 511, "GALE", 8, { style: "color:#2f7ca0" }),
     ];
   },
   start() { S.keysAwake = calm || S.keysAwake || false; at(R.field, { class: S.keysAwake ? "glow" : "glow keys-dark" }); S.hands = S.hands || 0; },
@@ -956,7 +956,7 @@ SHOTS.pod = {
       /* list, lower left */
       G({ color: "#7a909a", opacity: .8 }, line("M126 480H318V800M126 480V800", 1.5), Array.from({ length: 33 }, (_, i) => { const w = 20 + d() * 40; return line(`M148 ${488 + i * 9.5}h8M170 ${488 + i * 9.5}h${f1(w)}M246 ${488 + i * 9.5}h20M276 ${488 + i * 9.5}h14M298 ${488 + i * 9.5}h12`, 3, { "stroke-dasharray": "5 1.5", opacity: .55 }); })),
       line([360, 385, 470, 510, 552, 590, 680, 712].map((y) => `M375 ${y}H${510 + y % 40}`).join(""), 1.2, { color: "#24404c" }), T(480, 595, "3/24", 9, { style: "color:#4a6470" }), T(480, 712, "4/21", 9, { style: "color:#4a6470" }),
-      T(150, 22, "GREGAL", 9, { style: "color:#9ab0b8", bold: .02 }), N("rect", { x: 322, y: 48, width: 38, height: 70, fill: "#3a464c" }), N("rect", { x: 328, y: 54, width: 14, height: 26, fill: "#dfe6e8" }), line("M330 122v20M338 122v20M346 122v20", 4, { color: "#dfe6e8" }),
+      T(150, 22, "GALE", 9, { style: "color:#9ab0b8", bold: .02 }), N("rect", { x: 322, y: 48, width: 38, height: 70, fill: "#3a464c" }), N("rect", { x: 328, y: 54, width: 14, height: 26, fill: "#dfe6e8" }), line("M330 122v20M338 122v20M346 122v20", 4, { color: "#dfe6e8" }),
       /* slider */
       G({ color: "#3a90b4" }, N("rect", { x: 234, y: 2, width: 270, height: 26, fill: "#0c2230", stroke: "currentColor" }), line("M240 13H498", 9, { opacity: .5 }), R.knob = G({ color: "#e4f4f8" }, circle(0, 13, 6, 3))),
       R.slide = N("rect", { x: 230, y: 0, width: 280, height: 40, fill: "transparent", style: "cursor:ew-resize;touch-action:none" }),
@@ -1116,5 +1116,5 @@ step(0);
 requestAnimationFrame(frame);
 
 /* for the test and the captures, not film interface */
-window.GREGAL = { S, go, key, step, spot, OBJECTS, FLIGHTS, TOWER, BOARDS, FINDS, PARTS, NODES, onTable, placeOf, get R() { return R; } };
+window.GALE = { S, go, key, step, spot, OBJECTS, FLIGHTS, TOWER, BOARDS, FINDS, PARTS, NODES, onTable, placeOf, get R() { return R; } };
 })();

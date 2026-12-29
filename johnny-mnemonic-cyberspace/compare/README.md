@@ -1,11 +1,11 @@
-# TERANYINA — comparisons against the reference frames
+# COBWEB — comparisons against the reference frames
 
 References in `../../refs/johnny-mnemonic-cyberspace/`: stills and single pictures of the
 sequences that Hugh Fisher published. Addresses and rules in
 [docs/johnny-mnemonic-cyberspace.md](../../docs/johnny-mnemonic-cyberspace.md).
 
 Captures made with `node johnny-mnemonic-cyberspace/capture.js <out-dir>`: headless Chrome,
-the clock stopped through `window.TERANYINA`, a picture of 996 × 550, the size of the
+the clock stopped through `window.COBWEB`, a picture of 996 × 550, the size of the
 frames. Left: the film. Right: the tribute. All the frames are seen from the front, so none
 needed its perspective corrected.
 

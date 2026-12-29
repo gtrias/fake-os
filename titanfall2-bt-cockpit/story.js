@@ -8,7 +8,7 @@ const STORY = (() => {
   /* The link, second by second. Measured: black 0.75, lamps 2.25, rain 3.25 to 5.75, flash 2, image 2.5. The pauses for talk are shorter here. */
   const LINK = { line1: .75, lamps: 2.25, rain: 3.25, flash: 5.75, dark: 7.75, again: 8.75, line2: 12.5, longer: 16, line3: 20, end: 22.5 };
   const LINK_TALK = [
-    [LINK.line1, "Habit one. Ask the driver first."], [LINK.rain, "Now I look for your feet. Do not move them."], [LINK.again, "Found them. Good morning, driver. I am Bastaix. I carry things."],
+    [LINK.line1, "Habit one. Ask the driver first."], [LINK.rain, "Now I look for your feet. Do not move them."], [LINK.again, "Found them. Good morning, driver. I am Porter. I carry things."],
     [LINK.line2, "Habit two. Bring everybody home."], [LINK.longer, "Today everybody is one person: Elna Roure, who minds the weir."], [LINK.line3, "Habit three is empty. We have to learn that one on the way."]
   ];
 
@@ -30,7 +30,7 @@ const STORY = (() => {
   const ending = (S) => {
     const a = S.answers, out = ["Elna Roure is dry and has soup in front of her."];
     out.push(a.last === "step" ? "The last step took you to the stones, so nobody had to swim." : "You went back at noon with a winch and eleven neighbours.");
-    out.push(S.hull === 5 && !S.falls ? "Bastaix stood up without a scratch above the knee." : S.hull >= 4 ? "Bastaix stood up with a few new scratches." : `Bastaix stood up. ${["", "Four", "Three", "Two", "One"][S.hull]} of its five plates ${S.hull === 4 ? "is" : "are"} at the smith.`);
+    out.push(S.hull === 5 && !S.falls ? "Porter stood up without a scratch above the knee." : S.hull >= 4 ? "Porter stood up with a few new scratches." : `Porter stood up. ${["", "Four", "Three", "Two", "One"][S.hull]} of its five plates ${S.hull === 4 ? "is" : "are"} at the smith.`);
     return out.join(" ");
   };
 

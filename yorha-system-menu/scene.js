@@ -1,5 +1,5 @@
 "use strict";
-/* Drawings of SARGIT: the orchard outside, the map, the pictures of the archive, the icons. All of them are the tribute's own.
+/* Drawings of TWILL: the orchard outside, the map, the pictures of the archive, the icons. All of them are the tribute's own.
    The outside is drawn on 1920 x 1080 units, like the frames that were measured. */
 (function (root) {
   const TAU = Math.PI * 2;

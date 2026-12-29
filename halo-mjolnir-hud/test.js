@@ -33,7 +33,7 @@ function boot({ calm = false, width = 1200, scene = false } = {}) {
   const window = { devicePixelRatio: 1, AudioContext: Audio, matchMedia: () => ({ matches: calm }), addEventListener: (t, f) => (onWindow[t] ||= []).push(f), requestAnimationFrame: () => 1 };
   const sandbox = vm.createContext({ window, document, console, setTimeout: (f) => timers.push(f) });
   for (const f of ["suit.js", "scene.js", "app.js"]) vm.runInContext(read(f), sandbox, { filename: f });
-  const R = window.REBROT;
+  const R = window.SPROUT;
   if (!scene) window.SCENE.works = window.SCENE.room = () => {};
   const p = {
     $, R, S: R.S, U: window.SUIT, V: window.SCENE, bad, said, heard, timers,

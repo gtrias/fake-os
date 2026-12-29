@@ -5,7 +5,7 @@ const fs = require("node:fs"), path = require("node:path");
 const [, , outDir, ...wanted] = process.argv; if (!outDir) { console.error("usage: capture.js <out-dir> [state ...]"); process.exit(2); }
 /* The frames are 1000 x 426, so the canvas alone is taken at that size. Page states keep the guide. */
 const bare = "document.head.append(Object.assign(document.createElement('style'), { textContent: '.site-bar, .guide, #mark, #tags { display: none !important }' }));";
-const at = (r, c) => r * 48 + c, find = "G.start(7); G = window.SOTAVEU; S = G.S;", eye = (r, c, z) => `Object.assign(G.ui, { row: ${r}, col: ${c}, rowTo: ${r}, colTo: ${c}, zoom: ${z}, zoomTo: ${z} });`;
+const at = (r, c) => r * 48 + c, find = "G.start(7); G = window.UNDERTONE; S = G.S;", eye = (r, c, z) => `Object.assign(G.ui, { row: ${r}, col: ${c}, rowTo: ${r}, colTo: ${c}, zoom: ${z}, zoomTo: ${z} });`;
 const STATES = {   /* [width, height, script, whole page, reduced motion] */
   "wall": [1000, 426, bare], "close": [1000, 426, bare + eye(2.1, 20, 1)], "desk": [1000, 426, bare + "G.ui.at = { x: -5.3, y: 1.8, z: -15.6, yaw: .42, pitch: -.13, roll: 0, fov: 48.2 };"], "back": [1000, 426, bare + "S.phase = 'burn'; S.burn = .11; S.t = 1; G.ui.back = 1;"], "sparks": [1000, 426, bare + "S.phase = 'burn'; S.burn = .17; G.ui.back = 1; G.draw(); G.advance(.9);"],
   "look": [1000, 426, bare + "S.phase = 'look'; S.sel = G.game.cell();"], "through": [1000, 426, bare + "G.game.enter(); G.game.move(8, 0); G.S.far.a = 1.32 * Math.sign(G.S.far.a);"],
@@ -16,12 +16,12 @@ const STATES = {   /* [width, height, script, whole page, reduced motion] */
 (async () => {
   const { withChrome, sleep } = await import("../tools/chrome.mjs"); fs.mkdirSync(outDir, { recursive: true });
   await withChrome(async ({ send, run, open, problems }) => {
-    await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.SOTAVEU_HOLD = true;" });   // no loop: only the pictures that are asked for
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.UNDERTONE_HOLD = true;" });   // no loop: only the pictures that are asked for
     const list = wanted.length ? wanted : Object.keys(STATES);
     for (const name of [list[0], ...list]) {   // the first picture of a new browser can be black, so it is taken twice
       const [width, height, script, page] = STATES[name], phone = width < 640; await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: +(process.env.DPR || 1), mobile: phone }); await open("/dark-knight-sonar/"); await sleep(300);
       if (!page) await run("document.querySelector('main').style.minHeight = '426px'");
-      const ms = await run(`(() => { const q = performance.now(); let G = window.SOTAVEU, S; ${find} G.freeze(); G.clock(31.4); ${script} G.draw(${/look|inside|kept|through|found|follow/.test(name) ? 1 : true}); document.getElementById('view').getContext('webgl2').finish(); return Math.round(performance.now() - q); })()`); await sleep(700);
+      const ms = await run(`(() => { const q = performance.now(); let G = window.UNDERTONE, S; ${find} G.freeze(); G.clock(31.4); ${script} G.draw(${/look|inside|kept|through|found|follow/.test(name) ? 1 : true}); document.getElementById('view').getContext('webgl2').finish(); return Math.round(performance.now() - q); })()`); await sleep(700);
       const tall = page ? await run("document.documentElement.scrollHeight") : height, over = await run("document.documentElement.scrollWidth - innerWidth"); if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.max(height, tall), scale: 1 } }); fs.writeFileSync(path.join(outDir, `cap_${name}.png`), Buffer.from(shot.data, "base64")); console.log(name, ms, "ms");
     }

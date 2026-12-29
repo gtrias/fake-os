@@ -1,10 +1,10 @@
 "use strict";
-/* ARNA: the page. Talk (S1), whole terminal (S2), switch-on (S3), lock (S4), letters (S5) and broken pictures (S6).
+/* MOTH: the page. Talk (S1), whole terminal (S2), switch-on (S3), lock (S4), letters (S5) and broken pictures (S6).
    Times measured on the store's trailers and clips: about 20 letters a second, 0.08 s before the first,
    cursor on 0.54 s and off 0.50 s, switch-on line 0.13 s, empty glass 0.10 s. Rules are in talk.js and works.js. */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const { createMind, first, wrongCode, leftLock, stuck, lostGrid, leftGrid, opened, woke, practised } = ARNA_TALK, { createLock, createGrid, LIMIT } = ARNA_WORKS;
+  const { createMind, first, wrongCode, leftLock, stuck, lostGrid, leftGrid, opened, woke, practised } = MOTH_TALK, { createLock, createGrid, LIMIT } = MOTH_WORKS;
   const CPS = 20, BEFORE = .08, BETWEEN = .1, LINE = .13, EMPTY = .10;
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), finger = matchMedia("(pointer: coarse)");
   const stage = $("stage"), screen = $("screen"), log = $("log"), input = $("line"), figure = (n) => String(n).padStart(2, "0");
@@ -113,7 +113,7 @@
   function leaveLock() { if (lock.state === "right") return; const tried = lock.tries; show("talk"); say(tried ? wrongCode : leftLock); }
 
   /* ---- S6, then S5 ---- */
-  function broken(step) { show("broken"); $("art").hidden = step > 3; $("torn").hidden = step < 4; if (step < 3) ARNA_BROKEN.draw($("art"), step); else if (step === 3) ARNA_BROKEN.bars($("art")); }
+  function broken(step) { show("broken"); $("art").hidden = step > 3; $("torn").hidden = step < 4; if (step < 3) MOTH_BROKEN.draw($("art"), step); else if (step === 3) MOTH_BROKEN.bars($("art")); }
   function breakUp() {
     broken(0); sounds.wrong();
     if (calm.matches) { later(1.6, openGrid); return; }
@@ -153,12 +153,12 @@
     const box = $("chips"), s = mind.s; box.textContent = "";
     let goal;
     if (power === "off" && !asleep) { goal = "A dark ship, 23 days adrift. The terminal in the corridor still has a blue light."; box.append(chip("Switch the terminal on", press, true)); }
-    else if (asleep) { goal = "The lamp is lit, and ARNA went dark to feed it. You promised to press the blue button."; box.append(chip("Press the blue button", press, true)); }
+    else if (asleep) { goal = "The lamp is lit, and MOTH went dark to feed it. You promised to press the blue button."; box.append(chip("Press the blue button", press, true)); }
     else if (view === "lock") goal = "Lock of the lamp room: four figures. Wrong figures do no harm.";
-    else if (view === "grid") { goal = "Five of ARNA’s words are stuck between the letters. Type them, or pick them, before the reading gets there."; box.append(chip(grid?.slow ? "Read at full speed" : "Read more slowly", () => { grid.slow = !grid.slow; help(); }), chip("Back to talking", leaveGrid)); }
+    else if (view === "grid") { goal = "Five of MOTH’s words are stuck between the letters. Type them, or pick them, before the reading gets there."; box.append(chip(grid?.slow ? "Read at full speed" : "Read more slowly", () => { grid.slow = !grid.slow; help(); }), chip("Back to talking", leaveGrid)); }
     else if (view === "broken" || view === "console") goal = "Something is wrong with the bolt.";
     else {
-      goal = s.after ? "The tug Agulla has seen your lamp, and you kept your promise. Stay and talk as long as you like." : s.stage === "open" ? "The lamp room is open. Light the lamp when you are both ready." : s.stage === "stuck" ? "The code was right, but the bolt is jammed. Ask for the door again." : "Goal: the signal lamp is behind the lamp room door, and only ARNA can open it. Talk to her.";
+      goal = s.after ? "The tug Needle has seen your lamp, and you kept your promise. Stay and talk as long as you like." : s.stage === "open" ? "The lamp room is open. Light the lamp when you are both ready." : s.stage === "stuck" ? "The code was right, but the bolt is jammed. Ask for the door again." : "Goal: the signal lamp is behind the lamp room door, and only MOTH can open it. Talk to her.";
       mind.suggest().forEach((t) => box.append(chip(t, () => { send(t); })));
       if (s.after) box.append(chip("Start over", () => start()));
     }
@@ -192,7 +192,7 @@
   function step(dt) { runPlan(dt); if (power !== "on") return; if (view === "talk") typing(dt); else if (view === "lock" && lock.state === "wrong") { lock.step(dt); drawLock(); if (lock.state === "ready") help(); } else if (view === "grid" && grid.state === "reading") gridStep(dt); }
   let last = 0; const loop = (t) => { const dt = Math.min(.25, (t - last) / 1000); last = t; if (!frozen) step(dt); requestAnimationFrame(loop); };
 
-  $("case").innerHTML = ARNA_CASE.draw(); $("figure").innerHTML = ARNA_CASE.moth; $("torn").textContent = ARNA_BROKEN.torn; $("torn").dataset.text = ARNA_BROKEN.torn;
+  $("case").innerHTML = MOTH_CASE.draw(); $("figure").innerHTML = MOTH_CASE.moth; $("torn").textContent = MOTH_BROKEN.torn; $("torn").dataset.text = MOTH_BROKEN.torn;
   for (const k of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0", "x"]) { const b = el("button", "", k === "back" ? "←" : k === "x" ? "X" : k); b.type = "button"; b.setAttribute("aria-label", k === "back" ? "Delete the last figure" : k === "x" ? "Back to talking" : k); b.addEventListener("click", () => digit(k)); $("keypad").append(b); }
   $("box").addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
   for (const type of ["input", "keyup", "click", "focus", "select", "scroll"]) input.addEventListener(type, () => caret());
@@ -217,7 +217,7 @@
   new ResizeObserver(() => { layout(); down(); }).observe(stage);
 
   /* For tests and captures; not game interface. */
-  window.ARNA = { step, start, send, press, digit, camera, show, broken, openLock, openGrid, startGrid, finish, help, drawGrid, drawLock,
+  window.MOTH = { step, start, send, press, digit, camera, show, broken, openLock, openGrid, startGrid, finish, help, drawGrid, drawLock,
     freeze: (on = true) => { frozen = on; }, get s() { return { power, view, cam, asleep, lock, grid, mind, busy: !!(now || queue.length || after || plan.length) }; },
     talk: (list) => { queue = []; now = after = null; plan = []; turns = []; log.textContent = ""; setPower("on"); show("talk"); for (const [kind, text] of list) { if (kind === "turn") newTurn(); else turn.append(el("p", kind, text)); } down(); } };
   start(); requestAnimationFrame((t) => { last = t; stage.classList.add("ready"); loop(t); });

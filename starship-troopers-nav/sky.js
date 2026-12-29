@@ -1,5 +1,5 @@
 "use strict";
-/* The sky of ESTIMA, without a page: where the planets are, and the courses between them.
+/* The sky of RECKONING, without a page: where the planets are, and the courses between them.
    Positions: Keplerian elements and rates of E. M. Standish, JPL Solar System Dynamics,
    https://ssd.jpl.nasa.gov/planets/approx_pos.html, valid for 1800-2050. Courses are real conic arcs
    (Lambert's problem) on the plane of the ecliptic, around the Sun alone. Units: AU, days, km/s. */

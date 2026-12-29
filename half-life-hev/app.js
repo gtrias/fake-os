@@ -1,5 +1,5 @@
 "use strict";
-/* CLOSCA — the page: keys, pointer, sound, and the loop that joins the rules, the scene and the display. */
+/* CARAPACE — the page: keys, pointer, sound, and the loop that joins the rules, the scene and the display. */
 (() => {
   const R = window.RULES, S = window.SCENE, H = window.HUD, $ = (id) => document.getElementById(id);
   const stage = $("stage"), glass = $("hud"), ctx = glass.getContext("2d"), motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -129,5 +129,5 @@
   size(); words(); window.setTimeout(start, 30);                              /* let the first words be painted before the light is worked out */
 
   /* For the tests and the captures; not part of the display. */
-  window.CLOSCA = { get G() { return G; }, R, tick, words, show, size, press, held, freeze: (v = true) => { frozen = v; }, calm: (v) => { calm = v; }, get ready() { return ready; }, get u() { return u; }, get box() { return box; } };
+  window.CARAPACE = { get G() { return G; }, R, tick, words, show, size, press, held, freeze: (v = true) => { frozen = v; }, calm: (v) => { calm = v; }, get ready() { return ready; }, get u() { return u; }, get box() { return box; } };
 })();

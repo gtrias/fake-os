@@ -1,5 +1,5 @@
 "use strict";
-/* TELER: the language, the machine and the bench. No page here: test.js plays the
+/* LOOM: the language, the machine and the bench. No page here: test.js plays the
    whole thing without a browser, and app.js only draws what this file says.
    The language, its words and its rules are the tribute's own. */
 const CORE = (() => {
@@ -234,10 +234,10 @@ const CORE = (() => {
     constructor(cards, { store = null, tell = () => {} } = {}) {
       this.cards = cards; this.store = store; this.tell = tell;
       this.saved = { seen: false, card: 0, slot: 0, cards: {}, read: [] };
-      try { const s = JSON.parse(store?.getItem("teler") ?? "null"); if (s?.cards) Object.assign(this.saved, s); } catch { /* nothing kept, or not ours */ }
+      try { const s = JSON.parse(store?.getItem("loom") ?? "null"); if (s?.cards) Object.assign(this.saved, s); } catch { /* nothing kept, or not ours */ }
       this.open(cards[this.saved.card] && this.waits(this.saved.card) === 0 ? this.saved.card : 0, this.saved.slot);
     }
-    save() { try { this.store?.setItem("teler", JSON.stringify(this.saved)); } catch { /* a full or closed store is no reason to stop */ } }
+    save() { try { this.store?.setItem("loom", JSON.stringify(this.saved)); } catch { /* a full or closed store is no reason to stop */ } }
     of(i) { return this.saved.cards[this.cards[i].id] ??= { slots: [], runs: [], mended: false }; }
     get mended() { return this.cards.filter((c) => this.saved.cards[c.id]?.mended).length; }
     /** How many cards are left to mend before this one opens. */

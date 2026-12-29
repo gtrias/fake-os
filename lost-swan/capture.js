@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, plus three real visits: by
-   keyboard, by pointer on the deck, and by pointer at 360 px. States are set with window.VETLLA.* (not terminal UI).
+   keyboard, by pointer on the deck, and by pointer at 360 px. States are set with window.VIGIL.* (not terminal UI).
    Usage: node capture.js <out-dir> */
 
 const { spawn } = require("node:child_process");
@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const profile = fs.mkdtempSync("/tmp/capture-vetlla-");
+  const profile = fs.mkdtempSync("/tmp/capture-vigil-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -78,7 +78,7 @@ async function main() {
     for (const [name, state] of Object.entries(STATES)) {
       const phone = name.startsWith("phone"), whole = phone || name.startsWith("page");
       if (phone) await open(360, 740, 3, true); else await open(1280, whole ? 900 : 1400, whole ? 1 : 1125 / 1000 * 2, true);
-      await run(`{ const V = window.VETLLA; V.S.held = true; ${state}; if (V.S.line) V.S.say = V.SAY.open; else if (!V.S.out) V.S.say = V.SAY.taken; V.draw(); }`);
+      await run(`{ const V = window.VIGIL; V.S.held = true; ${state}; if (V.S.line) V.S.say = V.SAY.open; else if (!V.S.out) V.S.say = V.SAY.taken; V.draw(); }`);
       await sleep(150);
       const over = await run("document.documentElement.scrollWidth - innerWidth");
       if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
@@ -108,7 +108,7 @@ async function main() {
       for (const t of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type: t, button: "left", clickCount: 1, x: p.x, y: p.y });
       return p;
     };
-    const expect = async (label, test) => { await sleep(160); if (!await run(test)) problems.push(`${label}: did not happen (${await run("JSON.stringify(VETLLA.S)")})`); };
+    const expect = async (label, test) => { await sleep(160); if (!await run(test)) problems.push(`${label}: did not happen (${await run("JSON.stringify(VIGIL.S)")})`); };
     for (const [name, width, height, deck] of [["keyboard", 1280, 900], ["pointer on the deck", 1280, 900, "#keys"], ["pointer, 360 px", 360, 740, "#pad"]]) {
       await open(width, height, 1, false);
       let small = 99;
@@ -119,18 +119,18 @@ async function main() {
         small = Math.min(small, p.w, p.h);
       };
       const typeIn = async (text) => { for (const c of text) await hit(c); };
-      await hit("7"); await expect(name + ": early key ignored", "VETLLA.S.line === '' && VETLLA.S.say === VETLLA.SAY.early");
+      await hit("7"); await expect(name + ": early key ignored", "VIGIL.S.line === '' && VIGIL.S.say === VIGIL.SAY.early");
       if (deck) await click("document.getElementById('skip')");
       else { await run("document.getElementById('skip').focus()"); await key("Enter"); }
-      await expect(name + ": window open", "VETLLA.isOpen()");
+      await expect(name + ": window open", "VIGIL.isOpen()");
       await typeIn("7 12 18"); await hit("Backspace"); await hit("9");
-      await expect(name + ": typing and back", "VETLLA.S.line === '7 12 19'");
-      await hit("Enter"); await expect(name + ": wrong sequence", "VETLLA.S.line === '' && VETLLA.S.say === VETLLA.SAY.wrong && VETLLA.isOpen()");
-      await typeIn(await run("VETLLA.SEQUENCE")); await hit("Enter");
-      await expect(name + ": taken", "VETLLA.S.say === VETLLA.SAY.taken && !VETLLA.isOpen()");
-      await run("VETLLA.S.left = 200"); await sleep(250); await expect(name + ": dark at zero", "VETLLA.S.out");
-      await click("document.getElementById('skip')"); await expect(name + ": lit again", "!VETLLA.S.out && VETLLA.S.left > VETLLA.WINDOW - 1000");
-      await click("document.getElementById('sound')"); await expect(name + ": sound on", "VETLLA.S.sound");
+      await expect(name + ": typing and back", "VIGIL.S.line === '7 12 19'");
+      await hit("Enter"); await expect(name + ": wrong sequence", "VIGIL.S.line === '' && VIGIL.S.say === VIGIL.SAY.wrong && VIGIL.isOpen()");
+      await typeIn(await run("VIGIL.SEQUENCE")); await hit("Enter");
+      await expect(name + ": taken", "VIGIL.S.say === VIGIL.SAY.taken && !VIGIL.isOpen()");
+      await run("VIGIL.S.left = 200"); await sleep(250); await expect(name + ": dark at zero", "VIGIL.S.out");
+      await click("document.getElementById('skip')"); await expect(name + ": lit again", "!VIGIL.S.out && VIGIL.S.left > VIGIL.WINDOW - 1000");
+      await click("document.getElementById('sound')"); await expect(name + ": sound on", "VIGIL.S.sound");
       console.log(`${name}: visit done${deck ? `, smallest key ${Math.round(small)} px` : ""}`);
     }
     ws.close();

@@ -1,4 +1,4 @@
-# ESTEL — comparisons against the reference frames
+# KITE — comparisons against the reference frames
 
 References: frames in `../../refs/escape-ny-glider/`, from beforesandafters.com,
 wearethemutants.com, film-grab.com and thumbnails of i.ytimg.com. No video was
@@ -6,7 +6,7 @@ opened. Sources and rules in [docs/escape-ny-glider.md](../../docs/escape-ny-gli
 
 Captures made with `node escape-ny-glider/capture.js <out-dir>`: headless Chrome,
 `prefers-reduced-motion: reduce`, a stopped clock. The first screen is the one a
-visitor finds; the others are placed with the `window.ESTEL.*` hooks.
+visitor finds; the others are placed with the `window.KITE.*` hooks.
 
 In each `compare_*.jpg` the frame comes first, on the left or on top.
 

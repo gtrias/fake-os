@@ -10,29 +10,29 @@ const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 
-const ON = "TALAIA.power(true); TALAIA.step(16);";
+const ON = "WATCHTOWER.power(true); WATCHTOWER.step(16);";
 const STATES = {
-  table: ["table", ON + "TALAIA.S.linkTime = 75000; TALAIA.step(16)", "table"],
-  table_fallen: ["table", ON + "TALAIA.fall(238); TALAIA.S.cursor = [3, 2]; TALAIA.drawCursor()", "table"],
-  table_ring: ["table", ON + "TALAIA.fall(238); TALAIA.pick(TALAIA.S.drones[0]); TALAIA.carry(17, 17)", "table"],
-  table_offline: ["table", ON + "TALAIA.run('link'); TALAIA.run('shore')", "table"],
-  table_ship_cam: ["table", ON + "TALAIA.feed('ship')", "table"],
-  table_sky_cam: ["table", ON + "TALAIA.feed('sky')", "table"],
+  table: ["table", ON + "WATCHTOWER.S.linkTime = 75000; WATCHTOWER.step(16)", "table"],
+  table_fallen: ["table", ON + "WATCHTOWER.fall(238); WATCHTOWER.S.cursor = [3, 2]; WATCHTOWER.drawCursor()", "table"],
+  table_ring: ["table", ON + "WATCHTOWER.fall(238); WATCHTOWER.pick(WATCHTOWER.S.drones[0]); WATCHTOWER.carry(17, 17)", "table"],
+  table_offline: ["table", ON + "WATCHTOWER.run('link'); WATCHTOWER.run('shore')", "table"],
+  table_ship_cam: ["table", ON + "WATCHTOWER.feed('ship')", "table"],
+  table_sky_cam: ["table", ON + "WATCHTOWER.feed('sky')", "table"],
   table_dark: ["table", "", "table"],
   ship_level: ["ship", "", "shipSvg"],
-  ship_mark_white: ["ship", "TALAIA.receive(311); Object.assign(TALAIA.S.ship, { c: 31.36, r: 12.85, since: 400, hdg: 70, alt: 33649 }); TALAIA.S.ship.spd = 330", "shipSvg"],
-  ship_mark: ["ship", "TALAIA.receive(311); Object.assign(TALAIA.S.ship, { c: 31.36, r: 12.85, since: 5000, hdg: 70, alt: 33649 })", "shipSvg"],
-  ship_turn: ["ship", "TALAIA.receive(311); Object.assign(TALAIA.S.ship, { since: 5000, hdg: 40 })", "shipSvg"],
-  ship_storm: ["ship", "Object.assign(TALAIA.S.ship, { c: 7, r: 12, hdg: 70, spd: 400, alt: 34000, auto: '' })", "shipSvg"],
-  ship_home: ["ship", "Object.assign(TALAIA.S.ship, { c: 26.76, r: 24.65, auto: 'home', hdg: 70, alt: 33649 })", "shipSvg"],
-  drone_scan: ["drone", "TALAIA.look(420, 300)", "droneSvg"],
-  drone_analyzing: ["drone", "TALAIA.look(620, 200); TALAIA.run('analyze'); TALAIA.S.eye.t = 900", "droneSvg"],
-  drone_clear: ["drone", "TALAIA.look(580, 224); TALAIA.run('analyze'); TALAIA.verdict()", "droneSvg"],
-  drone_refused: ["drone", "TALAIA.look(868, 340); TALAIA.run('analyze'); TALAIA.verdict()", "droneSvg"],
+  ship_mark_white: ["ship", "WATCHTOWER.receive(311); Object.assign(WATCHTOWER.S.ship, { c: 31.36, r: 12.85, since: 400, hdg: 70, alt: 33649 }); WATCHTOWER.S.ship.spd = 330", "shipSvg"],
+  ship_mark: ["ship", "WATCHTOWER.receive(311); Object.assign(WATCHTOWER.S.ship, { c: 31.36, r: 12.85, since: 5000, hdg: 70, alt: 33649 })", "shipSvg"],
+  ship_turn: ["ship", "WATCHTOWER.receive(311); Object.assign(WATCHTOWER.S.ship, { since: 5000, hdg: 40 })", "shipSvg"],
+  ship_storm: ["ship", "Object.assign(WATCHTOWER.S.ship, { c: 7, r: 12, hdg: 70, spd: 400, alt: 34000, auto: '' })", "shipSvg"],
+  ship_home: ["ship", "Object.assign(WATCHTOWER.S.ship, { c: 26.76, r: 24.65, auto: 'home', hdg: 70, alt: 33649 })", "shipSvg"],
+  drone_scan: ["drone", "WATCHTOWER.look(420, 300)", "droneSvg"],
+  drone_analyzing: ["drone", "WATCHTOWER.look(620, 200); WATCHTOWER.run('analyze'); WATCHTOWER.S.eye.t = 900", "droneSvg"],
+  drone_clear: ["drone", "WATCHTOWER.look(580, 224); WATCHTOWER.run('analyze'); WATCHTOWER.verdict()", "droneSvg"],
+  drone_refused: ["drone", "WATCHTOWER.look(868, 340); WATCHTOWER.run('analyze'); WATCHTOWER.verdict()", "droneSvg"],
 };
 
 const args = process.argv.slice(2), running = args[0] === "--run";
-const out = path.resolve(running ? args[1] || fs.mkdtempSync(path.join(os.tmpdir(), "talaia-")) : args[0] || "");
+const out = path.resolve(running ? args[1] || fs.mkdtempSync(path.join(os.tmpdir(), "watchtower-")) : args[0] || "");
 if (!args.length) { console.error("usage: capture.js <out-dir> [state ...] | --run [out-dir]"); process.exit(2); }
 const wanted = running ? [] : args.slice(1).length ? args.slice(1) : Object.keys(STATES);
 const root = path.join(__dirname, "..");
@@ -48,7 +48,7 @@ async function main() {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}/`;
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "talaia-chrome-"));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "watchtower-chrome-"));
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const problems = [];
   try {
@@ -88,7 +88,7 @@ async function main() {
     for (const name of wanted) {
       const [view, code, what] = STATES[name];
       await open(1400, 1500, true);
-      await run(`TALAIA.go('${view}'); ${code}; (() => { const n = document.getElementById('${what}'); (n.closest('.screen') || n).style.cssText = 'width:1280px;max-width:none'; })()`);
+      await run(`WATCHTOWER.go('${view}'); ${code}; (() => { const n = document.getElementById('${what}'); (n.closest('.screen') || n).style.cssText = 'width:1280px;max-width:none'; })()`);
       await sleep(620);
       await shoot(name, await run(`(() => { const r = document.getElementById('${what}').getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; })()`));
     }
@@ -106,15 +106,15 @@ async function main() {
       const mouse = (type, p, buttons = 1) => send("Input.dispatchMouseEvent", { type, button: type === "mouseMoved" && !buttons ? "none" : "left", buttons, clickCount: 1, ...p });
       const finger = (type, p) => send("Input.dispatchTouchEvent", { type, touchPoints: p ? [p] : [] });
       const click = async (sel) => { const p = await centre(sel); await mouse("mousePressed", p); await mouse("mouseReleased", p, 0); await sleep(120); };
-      const now = () => run("({ view: TALAIA.S.view, power: TALAIA.S.power, ring: !!TALAIA.S.ring, drone: TALAIA.S.drones[0].state, said: TALAIA.said()[0], site: TALAIA.S.ship.site, phase: TALAIA.S.eye.phase, cursor: TALAIA.S.cursor.join() })");
+      const now = () => run("({ view: WATCHTOWER.S.view, power: WATCHTOWER.S.power, ring: !!WATCHTOWER.S.ring, drone: WATCHTOWER.S.drones[0].state, said: WATCHTOWER.said()[0], site: WATCHTOWER.S.ship.site, phase: WATCHTOWER.S.eye.phase, cursor: WATCHTOWER.S.cursor.join() })");
 
       /* mouse, full motion */
       await open(1440, 900, false);
       await shoot("page_dark");
       await click("#glass");
       want((await now()).power === 1, "1440 mouse: a click on the glass switches the table on");
-      await run("TALAIA.fall(238)");
-      const spot = await run("TALAIA.S.drones[0]"), ship = await run("TALAIA.S.ship");
+      await run("WATCHTOWER.fall(238)");
+      const spot = await run("WATCHTOWER.S.drones[0]"), ship = await run("WATCHTOWER.S.ship");
       let p = await at(spot.c, spot.r);
       await mouse("mouseMoved", p, 0);
       await mouse("mousePressed", p);
@@ -152,9 +152,9 @@ async function main() {
       await sleep(900);
       want((await now()).view === "ship", "Enter sends it");
       want(await run("getComputedStyle(document.querySelector('.map')).animationName") === "none", "reduced motion: no animation");
-      const before = await run("TALAIA.S.ship.hdg");
+      const before = await run("WATCHTOWER.S.ship.hdg");
       await key("ArrowLeft", 400);
-      want(await run("TALAIA.S.ship.hdg") < before - 5, "arrows steer the ship");
+      want(await run("WATCHTOWER.S.ship.hdg") < before - 5, "arrows steer the ship");
 
       /* a finger at 360 px */
       await open(360, 740, true, true);
@@ -162,7 +162,7 @@ async function main() {
       p = await centre("#glass");
       await finger("touchStart", p); await finger("touchEnd"); await sleep(300);
       want((await now()).power === 1, "360 touch: the glass switches on");
-      await run("TALAIA.fall(238); TALAIA.run('attend')");
+      await run("WATCHTOWER.fall(238); WATCHTOWER.run('attend')");
       await run("document.getElementById('mapSvg').scrollIntoView({ block: 'center' })");
       p = await at(spot.c, spot.r);
       want(p.x > 0 && p.x < 360, "the fallen drone is inside the window of the map");
@@ -178,7 +178,7 @@ async function main() {
       want((await now()).drone === "known", "dragging a finger to the ship sends the coordinates");
       await sleep(900);
       for (const v of ["table", "ship", "drone"]) {
-        await run(`TALAIA.go('${v}')`);
+        await run(`WATCHTOWER.go('${v}')`);
         await sleep(150);
         want(await run("document.documentElement.scrollWidth <= innerWidth"), `360 px: ${v} does not overflow`);
         await run("scrollTo(0, 0)");

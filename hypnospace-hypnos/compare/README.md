@@ -1,4 +1,4 @@
-# BECAINA — comparisons against the reference frames
+# CATNAP — comparisons against the reference frames
 
 References in `../../refs/hypnospace-hypnos/`: the five pictures of the press kit
 (`kit-`), the seventeen stills of the Steam page (`steam-`) and thirteen frames of
@@ -7,7 +7,7 @@ Addresses and rules in [docs/hypnospace-hypnos.md](../../docs/hypnospace-hypnos.
 
 Captures made with `node hypnospace-hypnos/capture.js <out-dir>`: headless
 Chrome at 1920 px, four pixels for each dot, `prefers-reduced-motion: reduce`,
-the clock stopped through `window.BECAINA`. Left: the game. Right: the tribute.
+the clock stopped through `window.CATNAP`. Left: the game. Right: the tribute.
 
 | Montage | Frame | Note |
 |---|---|---|

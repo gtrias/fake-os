@@ -1,4 +1,4 @@
-/* BECAINA: the page around the screen. The colours and measures of the screen
+/* CATNAP: the page around the screen. The colours and measures of the screen
    itself are in app.js, on its own grid of 480 × 270 dots. */
 
 * { box-sizing: border-box; }

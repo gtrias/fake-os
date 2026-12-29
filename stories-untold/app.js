@@ -1,12 +1,12 @@
 "use strict";
-/* ESTOA: joins the story, the bench and the radio to their rooms, the keyboard, the pointer and the sound.
-   Time moves only through step(), so that tests and captures can hold it. window.ESTOA is for them. */
+/* EBBTIDE: joins the story, the bench and the radio to their rooms, the keyboard, the pointer and the sound.
+   Time moves only through step(), so that tests and captures can hold it. window.EBBTIDE is for them. */
 (() => {
 const { Game, wrap } = SLACK, { Bench, Radio, manual, MODES, CALL } = LAB, { HITS, WARP } = BENCHES, { W, H } = VIEW;
 const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const media = matchMedia("(prefers-reduced-motion: reduce)"); let calm = media.matches; media.addEventListener("change", () => { calm = media.matches; dirty = true; });
 /* Letters a second: replies and the visitor's own hand are measured on the trailer (12.2 to 18.5 s); the place is ours. */
-const PACE = { reply: 20, place: 70, hand: 6, page: 150 }, SEAL = 4, TAPE = 7.4, KEY = "estoa";
+const PACE = { reply: 20, place: 70, hand: 6, page: 150 }, SEAL = 4, TAPE = 7.4, KEY = "ebbtide";
 
 const canvas = $("glass"), stage = $("stage"), line = $("line"), word = $("word");
 let view, dirty = true, held = false, saved = {};
@@ -291,5 +291,5 @@ G.clock = G.game.room.clock; G.mix = G.game.room.dark ? 0 : 1; if (story().box =
 go("tv"); benchDeck(); radioDeck(); size(); new ResizeObserver(size).observe(stage); boot();
 requestAnimationFrame(tick);
 
-globalThis.ESTOA = { G, go, step, paint, enter, submit, open, use, tuneTo, begin, boot, settle, aim, ready, tape, send, EVENTS, point: (x, y) => { const r = canvas.getBoundingClientRect(), c = G.cam; return [r.left + (x - c[0]) / c[2] * r.width, r.top + (y - c[1]) / c[3] * r.height]; }, get plans() { return plans.length; }, hold() { held = true; fine = 1; size(); }, run(s) { for (let i = 0; i < s * 20; i++) step(.05); paint(); }, rush(n) { rate = n; }, calm(on) { calm = on; sigs = {}; } };
+globalThis.EBBTIDE = { G, go, step, paint, enter, submit, open, use, tuneTo, begin, boot, settle, aim, ready, tape, send, EVENTS, point: (x, y) => { const r = canvas.getBoundingClientRect(), c = G.cam; return [r.left + (x - c[0]) / c[2] * r.width, r.top + (y - c[1]) / c[3] * r.height]; }, get plans() { return plans.length; }, hold() { held = true; fine = 1; size(); }, run(s) { for (let i = 0; i < s * 20; i++) step(.05); paint(); }, rush(n) { rate = n; }, calm(on) { calm = on; sigs = {}; } };
 })();

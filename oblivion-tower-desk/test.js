@@ -45,7 +45,7 @@ function open({ reduced = false, narrow = false } = {}) {
   page.getElementById = $;
   const context = vm.createContext({ window, document: page, console });
   for (const file of ["shapes.js", "app.js"]) vm.runInContext(read(file), context, { filename: file });
-  const app = window.TALAIA;
+  const app = window.WATCHTOWER;
   const p = {
     app, S: app.S, $, ids,
     say: () => $("say").textContent,

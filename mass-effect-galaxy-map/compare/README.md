@@ -1,4 +1,4 @@
-# SINGLADURA — comparisons against the reference frames
+# DAYSAIL — comparisons against the reference frames
 
 References in `../../refs/mass-effect-galaxy-map/`: frames of two players' recordings on
 archive.org (`ns`, Xbox 360; `le`, Legendary Edition on PS4) and one still of the Steam

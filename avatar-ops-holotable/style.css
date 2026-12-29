@@ -1,9 +1,9 @@
-/* LLINDAR. Colours measured on the frames; see docs/avatar-ops-holotable.md. */
+/* THRESHOLD. Colours measured on the frames; see docs/avatar-ops-holotable.md. */
 :root {
   --ink: #04090e; --line: #3b9fcb; --text: #d8f6fa; --dim: #8fc3d2;
   --tab-map: #60c0e0; --tab-violet: #4c5a94; --tab-steel: #3f78a0; --tab-green: #78f880; --tab-blue: #1840b0;
   --log: #55fada; --log-off: #327a6f; --log-orange: #e05808; --log-text: #70e0d0;
-  --font: Llindar, "Arial Narrow", sans-serif;
+  --font: Threshold, "Arial Narrow", sans-serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

@@ -1,4 +1,4 @@
-# PENYAL — comparisons against the reference frames
+# CRAG — comparisons against the reference frames
 
 Made with `node colossus/capture.mjs`. In each picture the frame is on top (or at
 the left) and the tribute under it, at the same size. The words differ on purpose:

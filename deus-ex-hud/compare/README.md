@@ -1,4 +1,4 @@
-# NERVI — comparisons against the reference frames
+# SINEW — comparisons against the reference frames
 
 References: frames in `../../refs/deus-ex-hud/`. Nothing comes from YouTube. Sources and rules in [docs/deus-ex-hud.md](../../docs/deus-ex-hud.md).
 

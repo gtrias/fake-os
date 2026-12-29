@@ -1,4 +1,4 @@
-/* CALIU: the round. Who is in the park, how each one moves, the walk of the robot, the names it gives. No DOM, no WebGL. */
+/* EMBER: the round. Who is in the park, how each one moves, the walk of the robot, the names it gives. No DOM, no WebGL. */
 "use strict";
 const ROUND = ((PARK, TEXTS) => {
   const { sin, cos, PI, hypot, atan2, min, max, abs, floor, round } = Math, { clamp, mix, smooth, hash, stray, height, REST, WARM, COLD, HOUSE, FIRE, STOVE, STAGE, POND } = PARK;

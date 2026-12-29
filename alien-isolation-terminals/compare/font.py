@@ -53,5 +53,5 @@ def build(name, grow, path):
     fb.font.flavor = "woff"; fb.save(path)
 
 here = pathlib.Path(__file__).resolve().parent.parent
-build("Fressa Pixel", 4, here / "pixel.woff"); build("Fressa Pixel Bold", 22, here / "pixel-bold.woff")
+build("Rustle Pixel", 4, here / "pixel.woff"); build("Rustle Pixel Bold", 22, here / "pixel-bold.woff")
 print(len(G), "characters")

@@ -1,9 +1,9 @@
 "use strict";
-/* OBAGA: the hand set, the monitors, and the desk of cards with its lamps. Places in px of the corrected frames. */
+/* NORTHSLOPE: the hand set, the monitors, and the desk of cards with its lamps. Places in px of the corrected frames. */
 
 /* ---------- The hand set (spb0648, spmolad1454) ---------- */
-OBAGA.scenes.hand = (() => {
-  const { box, edge, disc, fade, glow, round, dice } = OBAGA.ink;
+NORTHSLOPE.scenes.hand = (() => {
+  const { box, edge, disc, fade, glow, round, dice } = NORTHSLOPE.ink;
   const GLASS = { x: 412, y: 352, w: 556, h: 441, r: 44 };
 
   /* Remei Soler, who drills. Nobody's portrait: soft masses of light first, then the lines, drawn small so that the tube blurs it. */
@@ -78,7 +78,7 @@ OBAGA.scenes.hand = (() => {
     g.restore();
     if (G.hand.call) disc(g, 958, 157, 13, G.blink ? "#ff6a54" : "#7c2a22"); // it calls
     if (G.scene === "hand" && G.knock.at.length) { // your knocks, one mark for each
-      let n = 0; OBAGA.story.groups(G.knock.at).forEach((k, i) => { for (let j = 0; j < k; j++) { disc(g, 470 + (n++) * 30 + i * 34, 748, 11, "#082a86"); disc(g, 470 + (n - 1) * 30 + i * 34, 748, 8, "#e8ffff"); } });
+      let n = 0; NORTHSLOPE.story.groups(G.knock.at).forEach((k, i) => { for (let j = 0; j < k; j++) { disc(g, 470 + (n++) * 30 + i * 34, 748, 11, "#082a86"); disc(g, 470 + (n - 1) * 30 + i * 34, 748, 8, "#e8ffff"); } });
     }
   }
   return {
@@ -88,8 +88,8 @@ OBAGA.scenes.hand = (() => {
 })();
 
 /* ---------- The monitors under the big screen (spmolad0309, spvr1741, spmolad0156, spbtb2290) ---------- */
-OBAGA.scenes.monitors = (() => {
-  const { box, edge, disc, fade, glow, round, dice, text } = OBAGA.ink, { letters } = OBAGA;
+NORTHSLOPE.scenes.monitors = (() => {
+  const { box, edge, disc, fade, glow, round, dice, text } = NORTHSLOPE.ink, { letters } = NORTHSLOPE;
   const BIG = { w: 556, h: 428 }, SMALL = { w: 296, h: 229 };
   const TUBES = { left: { cx: -215, cy: 513, big: true }, right: { cx: 885, cy: 513, big: true }, upper: { cx: 342, cy: 386 }, lower: { cx: 335, cy: 822 } };
   const BRIGHT = "#5cf3ff", LINE = "#a39a97";
@@ -122,7 +122,7 @@ OBAGA.scenes.monitors = (() => {
     for (const [x, w] of [[-2320, 860], [-1450, 862], [-578, 1826], [1258, 862], [2130, 860]]) dark(g, x, 150, w, 896); // panels, with pale bars between them
     for (const s of [-1, 1]) { // side panels: a name, a bar, and the coloured blocks
       const x = s < 0 ? -1450 : 1258;
-      box(g, x, 606, 862, 18, "#a89e9b"); box(g, x + (s < 0 ? 640 : 98), 516, 190, 40, "#5b5452"); box(g, x + (s < 0 ? 644 : 102), 520, 182, 32, "#8c8481"); letters.centre(g, "OBAGA", x + (s < 0 ? 735 : 193), 527, 18, "#2a2423");
+      box(g, x, 606, 862, 18, "#a89e9b"); box(g, x + (s < 0 ? 640 : 98), 516, 190, 40, "#5b5452"); box(g, x + (s < 0 ? 644 : 102), 520, 182, 32, "#8c8481"); letters.centre(g, "NORTHSLOPE", x + (s < 0 ? 735 : 193), 530, 12, "#2a2423");
       edge(g, x + 88, 668, 690, 216, LINE, 3, 14); edge(g, x + 88, 928, 690, 104, LINE, 3, 14);
       for (let i = 0; i < 4; i++) box(g, x + 100 + i * 64, 716, 3, 152, "#7a7270"); box(g, x + 100, 764, 256, 3, "#7a7270");
       box(g, x + 356, 714, 156, 156, "#cfc083"); box(g, x + 512, 714, 84, 156, "#c22a20"); box(g, x + 598, 714, 86, 156, "#cfc083"); box(g, x + 686, 714, 88, 156, "#c22a20"); box(g, x + 356, 764, 418, 4, "#3a2a24");
@@ -139,7 +139,7 @@ OBAGA.scenes.monitors = (() => {
 
   const wave = (x, seed) => Math.sin(x * 37 + seed * 5) * .3 + Math.sin(x * 91 + seed * 3) * .24 + Math.sin(x * 213 + seed * 11) * .2;
   // Three groups of knocks in six seconds.
-  const BEATS = (() => { const out = []; let at = .16; for (const n of OBAGA.story.TONIGHT) { for (let i = 0; i < n; i++) out.push(at + i * .055); at += n * .055 + .11; } return out; })();
+  const BEATS = (() => { const out = []; let at = .16; for (const n of NORTHSLOPE.story.TONIGHT) { for (let i = 0; i < n; i++) out.push(at + i * .055); at += n * .055 + .11; } return out; })();
   function picture(g, name, kind, t, G) {
     const { w, h } = size(t), x = t.cx - w / 2 - 8, y = t.cy - h / 2 - 12, W = w + 16, H = h + 24;
     if (kind === "sign") {
@@ -159,7 +159,7 @@ OBAGA.scenes.monitors = (() => {
       g.shadowColor = "rgba(40,150,255,.9)"; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
       const put = (s, tx, ty, px, max, color = "#7df6ff") => { g.font = `900 ${px}px "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif`; const squeeze = Math.min(1, max / g.measureText(s).width); g.save(); g.shadowColor = "rgba(40,150,255,.9)"; g.shadowBlur = 14; text(g, s, tx, ty, px, color, { align: "center", weight: 900, squeeze }); g.shadowBlur = 0; g.translate(tx, ty); g.scale(squeeze, 1); g.textAlign = "center"; g.lineWidth = px * .045; g.strokeStyle = color; g.strokeText(s, 0, 0); g.restore(); };
       put(title, 890, 415, 54, 400); put(left, 764, 512, 52, 178); put(right, 985, 512, 52, 200); put(d1, 762, 660, 122, 165, "#8ff9ff"); put(d2, 985, 660, 122, 165, "#8ff9ff");
-    } else if (kind === "yard") OBAGA.scenes.wall.yard(g, x, y, W, H, { cold: true, lamp: G.blink, lights: G.end === "knock" ? 3 : 0, east: G.end === "move" });
+    } else if (kind === "yard") NORTHSLOPE.scenes.wall.yard(g, x, y, W, H, { cold: true, lamp: G.blink, lights: G.end === "knock" ? 3 : 0, east: G.end === "move" });
     else if (kind === "snow") {
       box(g, x, y, W, H, "#0c2a66"); const d = dice(991 + (G.calm ? 0 : G.frame % 97) * 31), n = t.big ? 2600 : 900;
       for (let i = 0; i < n; i++) { const v = d(); g.fillStyle = v < .4 ? "#04122e" : v < .75 ? "#3f9cf0" : "#7fe6ff"; g.fillRect(x + d() * W, y + d() * H, 4 + d() * 12, 2.6); }
@@ -209,8 +209,8 @@ OBAGA.scenes.monitors = (() => {
 })();
 
 /* ---------- The desk of cards (spjtw1692), and the black panels with lamps behind them (spjtw0216) ---------- */
-OBAGA.scenes.cards = (() => {
-  const { box, edge, disc, fade, glow, text } = OBAGA.ink, { letters } = OBAGA;
+NORTHSLOPE.scenes.cards = (() => {
+  const { box, edge, disc, fade, glow, text } = NORTHSLOPE.ink, { letters } = NORTHSLOPE;
   const RED = "#a3222b", YELLOW = "#a9a94b", DARK = "#1b1110";
   const KEYS = [{ id: "slips", x: 556, label: "S", name: "Card of the slips you read" }, { id: "water", x: 645, label: "W", name: "Card of the water" }, { id: "answer", x: 733, label: "", name: "Red key: card of your answer" }];
   const FROM = [["From the wall", 340], ["From the slips", 456], ["By ear", 576], ["By hand", 688]];
@@ -300,7 +300,7 @@ OBAGA.scenes.cards = (() => {
     for (let k = 2; k < 12; k++) for (let i = 0; i < 80; i++) { g.fillStyle = "rgba(150,70,60,.42)"; g.textAlign = "center"; g.fillText(String(k - 2), X(i) + c / 2, Y(k) + r * .72); }
     const s = card.text.slice(0, upTo);
     [...s].forEach((ch, i) => text(g, ch, X(i) + c / 2, y + r * .98, c * 1.55, "#2a2024", { align: "center", face: "mono", weight: 600 }));
-    card.punch.slice(0, upTo).forEach((rows, i) => rows.forEach((n) => box(g, X(i) + c * .16, Y(OBAGA.story.ROWS.indexOf(n)) + r * .06, c * .68, r * .84, "#120d0c")));
+    card.punch.slice(0, upTo).forEach((rows, i) => rows.forEach((n) => box(g, X(i) + c * .16, Y(NORTHSLOPE.story.ROWS.indexOf(n)) + r * .06, c * .68, r * .84, "#120d0c")));
     return h;
   }
   return {

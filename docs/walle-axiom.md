@@ -1,4 +1,4 @@
-# BALANDRA — tribute to the ship computer of WALL·E (2008)
+# SLOOP — tribute to the ship computer of WALL·E (2008)
 
 ## Intent
 
@@ -8,7 +8,7 @@ what the robots see. Reference dossier: `memory/research/walle-axiom.md`.
 Stills: `refs/walle-axiom/`.
 
 The dossier says that names, logo, characters, phrases and sound are
-protected. This one is called **BALANDRA** (a sloop, in Catalan), and has its
+protected. This one is called **SLOOP** (a small sailing boat with one mast), and has its
 own emblem, probes (HERON), faces, notices, plant, scenes and lettering.
 Composition, proportions, colours and rhythm follow the film.
 
@@ -98,7 +98,7 @@ continents are a threshold of the still, simplified.
 ```bash
 node walle-axiom/test.js
 python3 -m http.server 8741 &
-node walle-axiom/capture.js /tmp/balandra            # all states
+node walle-axiom/capture.js /tmp/sloop            # all states
 node walle-axiom/capture.js --probe 360 /tmp/m.png   # 360 px wide
 ```
 

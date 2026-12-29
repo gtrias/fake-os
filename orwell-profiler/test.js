@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8"), HTML = rea
 
 /* ---- the page on a stub, with a clock that the test moves ---- */
 function visit({ reduced = false, stored = null } = {}) {
-  let now = 0, id = 0; const timers = new Map(), heard = {}, made = new Map(), store = new Map(stored ? [["mirall", stored]] : []), oscillators = [];
+  let now = 0, id = 0; const timers = new Map(), heard = {}, made = new Map(), store = new Map(stored ? [["mirror", stored]] : []), oscillators = [];
   const element = (name = "") => {
     const e = { id: name, innerHTML: "", textContent: "", className: "", hidden: false, dataset: {}, attrs: {}, on: {}, scrollTop: 0, scrollHeight: 100, clientHeight: 100, offsetTop: 0, offsetHeight: 0, offsetWidth: 0, box: { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }, style: { setProperty() {} },
       classList: { set: new Set(), add(c) { this.set.add(c); }, remove(c) { this.set.delete(c); }, toggle(c, on) { if (on) this.set.add(c); else this.set.delete(c); } },
@@ -24,7 +24,7 @@ function visit({ reduced = false, stored = null } = {}) {
   vm.runInContext(CODE[1], context); vm.runInContext(CODE[2], context);
   const target = (find) => ({ dataset: find, closest: (q) => (q === "[data-do]" ? (find.do ? { dataset: find } : null) : q.startsWith(".frag") && find.do === "pick" ? { dataset: find } : null), matches: (q) => q.startsWith(".frag") && find.do === "pick" });
   const fire = (type, e) => heard[type].forEach((f) => f({ preventDefault() {}, button: 0, pointerType: "mouse", type, ...e }));
-  const p = { M: w.MIRALL, C: w.CASE, $: doc.getElementById, store, oscillators, doc,
+  const p = { M: w.MIRROR, C: w.CASE, $: doc.getElementById, store, oscillators, doc,
     /* A press has to be on something that is really on the page. */
     click(act, arg) { const all = ["date", "line", "tools", "who", "card", "lower", "head", "view", "renn", "drop"].map((n) => p.$(n).innerHTML).join("") + HTML + (made.get("two")?.innerHTML || ""); assert.ok(all.includes(`data-do="${act}"${arg === undefined ? "" : ` data-arg="${arg}"`}`), `nothing to press: ${act} ${arg ?? ""}`); fire("click", { target: target({ do: act, arg }) }); },
     key: (key, find = {}) => fire("keydown", { key, target: target(find) }), fire, target,
@@ -81,7 +81,7 @@ const { C } = visit(), IDS = Object.keys(C.FRAGMENTS);
 }
 { /* all five endings by pressing only what is on the page */
   const ways = { danger: ["alone", "pull", "herself"], cleared: ["eleven", "ninety", "live"], friend: ["job", "dark", "ladder"], shrug: ["job", "hum", "eleven"], observer: ["job"] };
-  for (const [end, way] of Object.entries(ways)) { const p = visit(); for (const f of way) p.send(f); p.click("close"); assert.match(p.$("renn").innerHTML, /Close the file/); p.click("finish"); assert.strictEqual(p.M.S.end.end, end); assert.ok(p.view().includes(C.ENDINGS[end].title)); assert.match(p.view(), /Conclusions seen: 1 of 5/); assert.strictEqual(p.store.get("mirall"), JSON.stringify([end])); p.click("who", "observer"); assert.match(p.$("who").innerHTML, /Observer 7/); assert.match(p.$("lower").innerHTML, /read the paper/); p.click("again"); assert.strictEqual(p.M.S.sent.length, 0); assert.strictEqual(p.M.S.end, null); }
+  for (const [end, way] of Object.entries(ways)) { const p = visit(); for (const f of way) p.send(f); p.click("close"); assert.match(p.$("renn").innerHTML, /Close the file/); p.click("finish"); assert.strictEqual(p.M.S.end.end, end); assert.ok(p.view().includes(C.ENDINGS[end].title)); assert.match(p.view(), /Conclusions seen: 1 of 5/); assert.strictEqual(p.store.get("mirror"), JSON.stringify([end])); p.click("who", "observer"); assert.match(p.$("who").innerHTML, /Observer 7/); assert.match(p.$("lower").innerHTML, /read the paper/); p.click("again"); assert.strictEqual(p.M.S.sent.length, 0); assert.strictEqual(p.M.S.end, null); }
   const p = visit({ stored: "not json" }); p.click("close"); p.click("finish"); assert.match(p.view(), /Conclusions seen: 1 of 5/); p.click("tool", "reader"); assert.match(p.view(), /Eleven dark/, "the sources can be read afterwards"); p.M.hold("alone"); assert.strictEqual(p.M.S.phase, "", "but nothing is sent");
 }
 { /* seven, no more; the paper quotes; she writes while you look */

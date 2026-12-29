@@ -1,4 +1,4 @@
-# LLUERNA — homage to the end credits of Portal (2007)
+# GLOWWORM — homage to the end credits of Portal (2007)
 
 ## Intent
 
@@ -8,7 +8,7 @@ characters that changes with the words. Reference dossier:
 `memory/research/aperture-still-alive.md`. Frames: `refs/aperture-still-alive/`.
 
 The dossier asks for a homage, so everything on the screen belongs to the
-tribute. LLUERNA (Catalan for skylight, and for glow-worm) is the machine of a
+tribute. GLOWWORM (a small beetle that glows at night, like a tiny lamp) is the machine of a
 lighthouse, station of the invented Ostrel Lamp & Signal. It writes a last
 letter to the keeper who has just left. Its letter, names, boats and nine
 drawings were made for this page. The song of the game, its words and its
@@ -83,7 +83,7 @@ screenshot. The dossier proposes `#c8a03c`, sampled from video: video and small
 JPEG files grey thin coloured strokes. Our capture, saved with the same
 colour reduction, gives `#cda240`; the game at that size gives `#d4a22a`.
 
-**Type.** Lluerna Mono, a renamed subset of TeX Gyre Cursor Bold. Its letters
+**Type.** Glowworm Mono, a renamed subset of TeX Gyre Cursor Bold. Its letters
 match the 1600 × 1200 screenshot closely.
 
 **Drawings.** Own vector shapes, averaged over a grid of 40 × 20 cells and
@@ -92,7 +92,7 @@ turned into characters from light to dense.
 ```bash
 node aperture-still-alive/test.js
 python3 -m http.server 8741 &
-node aperture-still-alive/capture.js /tmp/lluerna               # all states
+node aperture-still-alive/capture.js /tmp/glowworm               # all states
 node aperture-still-alive/capture.js --probe 360 /tmp/m.png     # 360 px wide
 ```
 

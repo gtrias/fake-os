@@ -1,5 +1,5 @@
 "use strict";
-/* BALANDRA — tribute to the screens aboard the ship of WALL·E (2008).
+/* SLOOP — tribute to the screens aboard the ship of WALL·E (2008).
    Eight screens drawn in SVG. Every viewBox uses the pixels of its reference
    frame, or of that frame once its perspective is corrected, so that the
    numbers below can be checked against refs/walle-axiom/.
@@ -1446,7 +1446,7 @@ wire("gaugeDrain", drainGauge);
 show("bridge");
 
 /* Hooks for test.js and capture.js, not part of any screen. */
-window.BALANDRA = {
+window.SLOOP = {
   show, bridge, helm, boat, chair, jump, visor, scan, gauge, sound,
   get view() { return active; },
   setProbeTime(t) { scan.t = t; paintProbe(); },

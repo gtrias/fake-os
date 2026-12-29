@@ -1,5 +1,5 @@
 "use strict";
-/* GARFI, what a drone sees: the world as bright points, from above, and how the
+/* GRAPNEL, what a drone sees: the world as bright points, from above, and how the
    picture breaks. Also the pictograms and the furniture that the plan shares.
 
    From the frames: points only (no video), one bar of floor per half door, about
@@ -99,7 +99,7 @@ const SIGHT = (() => {
     x.fillStyle = "#1c3230"; x.fillRect(0, 0, 320, 320); x.lineWidth = 2.2; x.lineCap = "round";
     for (let i = 0; i < 2600; i++) { const px = roll() * 320, py = roll() * 320, v = roll(); x.strokeStyle = v < .4 ? "#101c1e" : v < .75 ? "#4c5c5c" : "#879090"; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + 3, py + 4 - roll() * 8, px + 5 + roll() * 6, py + (roll() - .5) * 7); x.stroke(); }
   }
-  const FONT = { mono: '"Garfi Mono", monospace', wide: '"Garfi Wide", sans-serif', block: '"Garfi Block", monospace' };
+  const FONT = { mono: '"Grapnel Mono", monospace', wide: '"Grapnel Wide", sans-serif', block: '"Grapnel Block", monospace' };
   const paths = new Map(), path = (d) => { let p = paths.get(d); if (!p) paths.set(d, p = new Path2D(d)); return p; };
 
   const RGB = new Map(), rgb = (hex) => { let v = RGB.get(hex); if (!v) RGB.set(hex, v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))); return v; };

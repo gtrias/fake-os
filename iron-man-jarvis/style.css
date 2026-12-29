@@ -1,4 +1,4 @@
-/* GREGAL — tribute to the flight visor and the workshop of Iron Man (2008).
+/* GALE — tribute to the flight visor and the workshop of Iron Man (2008).
    Labels as in the dossier: A- = measured on a frame, I = inference.
    Lengths inside the picture are pixels of the 1920 x 800 frame and live in
    app.js; this file holds the palette, the lettering and the page around it. */
@@ -6,7 +6,7 @@
 /* Michroma (SIL Open Font License, see wide-OFL.txt), cut to ASCII and narrowed
    to 77 % to match the width of the film's lettering. The film's typeface is
    not identified (I). */
-@font-face { font-family: "Gregal Wide"; src: url("wide.woff2") format("woff2"); }
+@font-face { font-family: "Gale Wide"; src: url("wide.woff2") format("woff2"); }
 
 :root {
   --cyan: #6fd0e8;    /* lines and rings (A-, one step more saturated, I) */
@@ -42,7 +42,7 @@ button { font: inherit; }
 
 /* ---- the picture ---- */
 .pov { width: min(100vw, calc((100dvh - 170px) * 2.4)); min-width: min(100vw, 60rem); margin: 0 auto; background: #000; overflow: hidden; outline: none; }
-#stage { display: block; width: 100%; aspect-ratio: 1920 / 800; user-select: none; -webkit-user-select: none; font-family: "Gregal Wide", "Eurostile", "Arial", sans-serif; }
+#stage { display: block; width: 100%; aspect-ratio: 1920 / 800; user-select: none; -webkit-user-select: none; font-family: "Gale Wide", "Eurostile", "Arial", sans-serif; }
 #stage text { white-space: pre; letter-spacing: .02em; }
 #stage [tabindex] { cursor: pointer; outline: none; }
 #stage [tabindex]:focus-visible .focus { stroke: #ffd27a; stroke-width: 3; }

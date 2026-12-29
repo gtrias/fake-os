@@ -1,4 +1,4 @@
-# TRIA — comparisons against the reference frames
+# TRIAD — comparisons against the reference frames
 
 Reference frame on the left, final version on the right. The frames come
 from the dossier clips (URLs in `docs/eva-magi.md`); the captures from

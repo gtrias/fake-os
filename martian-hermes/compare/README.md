@@ -1,11 +1,11 @@
-# ROVELL — comparisons against the reference frames
+# YOLK — comparisons against the reference frames
 
 References in `../../refs/martian-hermes/`. Addresses and rules in
 [docs/martian-hermes.md](../../docs/martian-hermes.md). Only `fg_` files are stills of
 the film; `ts_` and `pp_` are design files of the studio.
 
 Captures made with `node martian-hermes/capture.js <out-dir>`: headless Chrome, each
-screen at the size of its frame, the clock stopped through `window.ROVELL`. Left or
+screen at the size of its frame, the clock stopped through `window.YOLK`. Left or
 top: the reference. Right or bottom: the tribute.
 
 | Montage | Reference | Kind |

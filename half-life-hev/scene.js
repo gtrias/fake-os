@@ -1,5 +1,5 @@
 "use strict";
-/* CLOSCA — the picture of the works in WebGL 1. Surfaces come from the carved cells of map.js,
+/* CARAPACE — the picture of the works in WebGL 1. Surfaces come from the carved cells of map.js,
    light is worked out once at the start and kept in three light maps (always on, mains, flicker). */
 (() => {
   const W = window.WORKS, R = window.RULES, TAU = Math.PI * 2;

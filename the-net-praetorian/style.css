@@ -1,4 +1,4 @@
-/* PETJADA. The desk is 640 x 480 px, as the screens of the film, and is scaled as a whole (--k, set by app.js).
+/* FOOTPRINT. The desk is 640 x 480 px, as the screens of the film, and is scaled as a whole (--k, set by app.js).
    Places and sizes were read from the frames after correcting their perspective; see docs/the-net-praetorian.md.
    Colours: measured on the frames (A-) unless marked (I). */
 :root {

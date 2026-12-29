@@ -1,7 +1,7 @@
 "use strict";
 /* What an ear hears at a moment: which places are drawn, who is there, which waves are on their way, and how the picture breaks. */
 (function () {
-  const node = typeof module !== "undefined", CORE = node ? require("./core.js") : window.SOTAVEU_CORE, TOWN = node ? require("./town.js") : window.SOTAVEU_TOWN, { STEPS } = node ? require("./bodies.js") : window.SOTAVEU_BODIES;
+  const node = typeof module !== "undefined", CORE = node ? require("./core.js") : window.UNDERTONE_CORE, TOWN = node ? require("./town.js") : window.UNDERTONE_TOWN, { STEPS } = node ? require("./bodies.js") : window.UNDERTONE_BODIES;
   const { ROWS, COLS, N, PLACE: { L, D, RISE }, hash, at, rc, ground, clamp } = CORE;
   const mix = (a, b, k) => a + (b - a) * k, frame = (q) => ((Math.floor(q * STEPS) % STEPS) + STEPS) % STEPS;
   /* Her way through one place: in at the side she comes from, out at the side she takes, and at the end through a door. */
@@ -34,5 +34,5 @@
   const still = (s, t, game) => { const plain = game.path.includes(s) && ["search", "look", "follow"].includes(game.S.phase), cam = TOWN.ear(s, plain); return { cam, scene: around(cam, t, game, { s, wide: Math.abs(cam.yaw) > .9 ? 3 : 1 }) }; };
   /* The new screen of the end where the machine stays on: the room itself, and somebody at the desk. */
   const seen = (room, t) => ({ cam: { x: room.x + 1.5 + Math.sin(t * .13) * .15, y: room.y + 2.25, z: room.z + .9, yaw: -.2, pitch: -.14, roll: .03, fov: 78 }, scene: { rows: [[N, N]], bodies: [{ x: room.x + .2, y: room.y, z: room.z - 4.2, yaw: 0, mesh: "sit", size: 1, glow: 1.5 }], waves: [waveOf(room.x + .2, room.y + 1.2, room.z - 4.2, t, 77, 1.1), waveOf(room.x, room.y + 1.8, room.z - 7.3, t, 78, .5)], sea: -999, time: t, base: .14 } });
-  const API = { around, look, still, seen, girl, mix }; if (node) module.exports = API; else window.SOTAVEU_SCENE = API;
+  const API = { around, look, still, seen, girl, mix }; if (node) module.exports = API; else window.UNDERTONE_SCENE = API;
 })();

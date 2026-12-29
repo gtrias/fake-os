@@ -54,7 +54,7 @@ function load({ calm = false } = {}) {
   /* scenes.js sets window.SCENES; in a browser that is also a global name */
   vm.runInContext(sources[0], context); context.SCENES = win.SCENES;
   vm.runInContext(sources[1], context);
-  const C = win.GREGAL;
+  const C = win.GALE;
   const press = (key, target) => { let stopped = false; win.listeners.keydown.forEach((fn) => fn({ key, target, preventDefault() { stopped = true; } })); return stopped; };
   const run = (s) => { for (let t = 0; t < s; t += .05) C.step(.05); };
   const named = (label) => walk(ids.stage).find((e) => e.attrs["aria-label"] === label && e !== ids.stage);
@@ -94,7 +94,7 @@ function load({ calm = false } = {}) {
   const { C, S, press, named, says } = load();
   press("2"); assert.strictEqual(S.shot, "map");
   press("ArrowLeft"); assert.strictEqual(S.plane, C.FLIGHTS.length - 1, "round to the last flight");
-  named("Flight MIS 40").fire("click"); assert.strictEqual(S.plane, 1);
+  named("Flight MAL 40").fire("click"); assert.strictEqual(S.plane, 1);
   assert.match(C.R.sheet.textContent, /Mail, night service/); assert.match(says(), /2210 m/);
   const lit = C.R.log.filter((g) => g.attrs.opacity === "1").map((g) => g.textContent);
   same(lit.map((t) => /40/.test(t)), [true, true], "its two lines of the log light up");

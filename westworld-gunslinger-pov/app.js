@@ -1,4 +1,4 @@
-/* CALIU: the page. Time, picture, keys, pointer, the night desk, sound. window.CALIU is for tests and captures. */
+/* EMBER: the page. Time, picture, keys, pointer, the night desk, sound. window.EMBER is for tests and captures. */
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id), { sin, cos, atan2, atan, hypot, min, max, abs, PI } = Math, R = ROUND, FRAME = 1 / 24; // the film runs at 24 pictures a second
@@ -28,7 +28,7 @@
   const put = (e, text) => { if (e.textContent !== text) e.textContent = text; }, press = (e, on) => { const v = String(!!on); if (e.getAttribute("aria-pressed") !== v) e.setAttribute("aria-pressed", v); };
   function write() {
     if (news !== S.news) { news = S.news; put($("say"), S.says); }
-    const T = R.target(S), k = R.step(S), word = { eyes: k ? TEXTS.main[k] : S.phase === "wait" ? "Waiting for them" : "The lamps go out", desk: "Send Caliu there" };
+    const T = R.target(S), k = R.step(S), word = { eyes: k ? TEXTS.main[k] : S.phase === "wait" ? "Waiting for them" : "The lamps go out", desk: "Send Ember there" };
     put($("act"), word.eyes); $("act").setAttribute("aria-disabled", String(!k)); put($("clock"), R.hour(S.clock)); put($("count"), `${S.found.length} of 5 on the way home,`); dots.forEach((d, i) => { d.className = i < S.found.length ? "on" : ""; });
     put($("ahead"), view === "desk" ? `Near monitor: ${TEXTS.places[camera]}` : S.path ? "Walking" : T ? R.describe(S, T) : S.phase === "round" ? "Nothing in front" : "");
     for (const b of all("[data-sight]")) press(b, b.dataset.sight === S.sight);
@@ -122,6 +122,6 @@
   }
   /** One monitor of the desk now, for a capture. */
   const monitors = (i) => { tick = i; paint(); };
-  window.CALIU = { monitors, get S() { return S; }, get view() { return view; }, R, eye, still, live, paint, write, show, look, pick, tick: (s) => { for (let t = 0; t < s; t += FRAME) advance(FRAME); redraw(); write(); } };
+  window.EMBER = { monitors, get S() { return S; }, get view() { return view; }, R, eye, still, live, paint, write, show, look, pick, tick: (s) => { for (let t = 0; t < s; t += FRAME) advance(FRAME); redraw(); write(); } };
   $("act").focus({ preventScroll: true }); write(); window.requestAnimationFrame(frame);
 })();

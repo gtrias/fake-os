@@ -1,4 +1,4 @@
-/* CALAIX. The screen itself is drawn in screen.js; here is only its place on the page. */
+/* DRAWER. The screen itself is drawn in screen.js; here is only its place on the page. */
 :root { --black: #000; --text: #afc0c6; --bright: #fbffff; --halo: #4aa8bc; --red: #b0103a; --bar: 45px; color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--black); color: var(--text); }

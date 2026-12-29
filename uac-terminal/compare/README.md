@@ -1,8 +1,8 @@
-# RESCLOSA — comparisons against the reference frames
+# WEIR — comparisons against the reference frames
 
 References: frames in `../../refs/uac-terminal/`. Nothing comes from YouTube. Sources in [docs/uac-terminal.md](../../docs/uac-terminal.md).
 
-Captures made with `node uac-terminal/capture.js <out-dir>`: headless Chrome, the stage at 1600 x 900, states set with the `window.RESCLOSA` hooks. The frame is on the left and the tribute on the right. In the pictures of the glass, the frame is corrected to the 1200 x 620 that the tribute uses.
+Captures made with `node uac-terminal/capture.js <out-dir>`: headless Chrome, the stage at 1600 x 900, states set with the `window.WEIR` hooks. The frame is on the left and the tribute on the right. In the pictures of the glass, the frame is corrected to the 1200 x 620 that the tribute uses.
 
 | Picture | Frame |
 |---|---|
