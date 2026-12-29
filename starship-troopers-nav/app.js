@@ -282,7 +282,8 @@
 
   /* ---------- S5: the news ---------- */
   function drawNews() {
-    const n = S.news, id = n?.id ?? null, s = surface("chart"); if (s) PAINT.chart(s[0], s[1], s[2], { id });
+    const n = S.news, id = n?.id ?? null, sky = $("chart"), was = `${id} ${sky.clientWidth} ${sky.clientHeight} ${window.devicePixelRatio}`;
+    if (sky.dataset.is !== was) { const s = surface("chart"); if (s) { PAINT.chart(s[0], s[1], s[2], { id }); sky.dataset.is = was; } }   /* a still picture: drawn once */
     text("news-place", id ? `${name(id)}\nHAS POST` : "NO POST\nYET"); text("news-text", n ? n.text : "Nobody has sailed yet. Seven ports are waiting for a boat.");
     text("news-after", !n ? "" : n.down > 3 ? PORTS[id].after : "Some of it can be mended. The port has put the kettle on.");
     text("k-more", n ? "Another voyage" : "To the bridge");
