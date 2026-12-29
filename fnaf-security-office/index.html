@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAINSPRING — a night watch in the museum of clocks</title>
+<meta name="description" content="Eleven cameras, two doors, two lamps and one battery: a night watch in a museum of clocks where something goes from room to room.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="MAINSPRING">
+  <a href="../">← collection</a>
+  <strong>MAINSPRING</strong>
+  <a href="../docs/fnaf-security-office.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+
+<main>
+  <h1 class="away">MAINSPRING: night watch at Thornby House</h1>
+
+  <section id="stage" aria-label="Security office of Thornby House">
+    <!-- S2: the office. The picture is wider than the window; --pan is where one looks. -->
+    <div id="office">
+      <div id="pan">
+        <img id="desk" src="rooms/12-0.webp" alt="" width="1600" height="720">
+        <img id="sideL" class="side" alt="" hidden>
+        <img id="sideR" class="side" alt="" hidden>
+        <svg id="wall" viewBox="0 0 1600 720" aria-hidden="true"></svg>
+        <button type="button" class="plate" id="doorL" aria-pressed="false" aria-label="Left door"></button>
+        <button type="button" class="plate" id="lampL" aria-pressed="false" aria-label="Left lamp"></button>
+        <button type="button" class="plate" id="lampR" aria-pressed="false" aria-label="Right lamp"></button>
+        <button type="button" class="plate" id="doorR" aria-pressed="false" aria-label="Right door"></button>
+      </div>
+      <button type="button" class="look" id="lookL" aria-label="Look left"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M15 4 5 20l10 16"/></svg></button>
+      <button type="button" class="look" id="lookR" aria-label="Look right"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="m5 4 10 16L5 36"/></svg></button>
+    </div>
+
+    <!-- S1: the monitor. -->
+    <div id="monitor">
+      <div id="feed">
+        <img id="pic" src="rooms/1-0.webp" alt="" width="1280" height="720">
+        <svg id="clock" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+        <div id="noise" aria-hidden="true"><canvas width="1408" height="848"></canvas></div>
+        <div id="cut" aria-hidden="true"><i></i><i></i></div>
+        <div id="frame" aria-hidden="true"></div>
+        <div id="dot" aria-hidden="true"></div>
+      </div>
+      <p id="room" aria-live="polite">Front Door</p>
+      <div id="plan" role="group" aria-label="Cameras">
+        <svg viewBox="820 325 420 365" aria-hidden="true"><path id="walls"/></svg>
+      </div>
+    </div>
+
+    <div id="hud">
+      <p id="hour"><span id="h">12 AM</span><small id="night">On battery</small></p>
+      <p id="charge">Charge left: <b id="pct">100</b><i>%</i></p>
+      <p id="usage">In use: <span id="bars"></span></p>
+    </div>
+    <button type="button" id="bar" aria-label="Lower the monitor"><svg viewBox="0 0 594 44" preserveAspectRatio="none" aria-hidden="true"><path d="M240 11.500 297 22.500 354 11.500M240 24.500 297 35.500 354 24.500"/></svg></button>
+  </section>
+
+  <section id="book" aria-label="Night book">
+    <div id="page">
+      <h2 id="goal"></h2>
+      <p id="say" aria-live="polite"></p>
+      <div id="act">
+        <button type="button" id="begin">Begin the night</button>
+        <button type="button" id="write" hidden>Write down what you see <kbd>N</kbd></button>
+        <button type="button" id="flip" hidden><span>Lower the monitor</span> <kbd>Space</kbd></button>
+        <button type="button" id="hint">Hint <kbd>H</kbd></button>
+      </div>
+    </div>
+    <ol id="notes" aria-label="What you have written down"></ol>
+    <p id="keys"></p>
+  </section>
+</main>
+
+<noscript><p>This night watch needs JavaScript.</p></noscript>
+<script src="story.js"></script>
+<script src="rooms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
