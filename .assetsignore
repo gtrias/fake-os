@@ -7,3 +7,5 @@ catalog/*
 !catalog/data.json
 capture*.js
 test.js
+refs
+compare
