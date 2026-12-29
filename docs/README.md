@@ -119,6 +119,10 @@ Each system has a documentation post with the following structure:
 
 - [CALITJA](cyberpunk-braindance.md): Tribute to the recording editor and the code matrix with its own name, scene, story, and texts.
 
+### Independence Day (1996)
+
+- [MINVA](id4-virus-upload.md): Homage to the laptop countdown and two office monitors, with its own name, signal, icons, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:
