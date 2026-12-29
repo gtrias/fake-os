@@ -307,6 +307,10 @@ Each system has a documentation post with the following structure:
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
 
+### Five Nights at Freddy's (2014)
+
+- [MAINSPRING](fnaf-security-office.md): Homage to the camera monitor and the office of the game, with its own name, museum of clocks, rooms, pictures, lettering, and texts, and somebody in a hood to find out about.
+
 ### The Batman (2022)
 
 - [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
