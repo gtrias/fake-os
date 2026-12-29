@@ -271,6 +271,10 @@ Each system has a documentation post with the following structure:
 
 - [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
 
+### Tacoma (2017)
+
+- [PETJADA](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
+
 ## Methodology
 
 All tributes follow the same methodology:

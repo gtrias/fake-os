@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PETJADA — walk through a recorded evening · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT part of the game. -->
+  <nav class="site-bar" aria-label="PETJADA">
+    <a href="../">← collection</a>
+    <strong>PETJADA</strong>
+    <a href="../docs/tacoma-ar.html">sheet</a>
+    <div class="site-bar-tools"><button type="button" id="sound" aria-pressed="false">Sound</button></div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">PETJADA, a player of recordings: four people in a house with a lamp, two minutes of one evening</h1>
+    <!-- Places inside the stage are px of the 1920 x 1080 frames, times --u. -->
+    <div class="stage" id="stage" data-stage="sign">
+      <canvas id="world" tabindex="0" role="application" aria-label="The house. W A S D or the arrows walk and turn, 1 to 4 follow somebody, Space plays and holds, Q and E go back and on, Enter does the marked action."></canvas>
+      <p class="nogl" id="nogl" hidden>This browser shows no 3D picture (WebGL). The voices, the desktops and the report still work: follow somebody with the buttons below.</p>
+      <svg class="spot" id="spot" viewBox="-20 -20 40 40" aria-hidden="true" hidden><circle r="12"/></svg>
+      <svg class="arrows" id="arrows" viewBox="0 0 90 60" aria-hidden="true" hidden><path d="M40 4 6 30 40 56ZM84 4 50 30 84 56Z"/></svg>
+
+      <!-- S1: the label of the person in view -->
+      <div class="tag" id="tag" hidden><svg viewBox="785 15 376 88" aria-hidden="true"><path id="tag-edge" d="M820.6 21H1146L1156.3 33.4 1149.3 82 1135.4 96H827.6L815.6 83.6 809 34.8Z"/><circle cx="853" cy="57.4" r="28" fill="#dfe4ea"/><g id="tag-face" transform="translate(826 30.4) scale(.54)"></g></svg><p><b id="tag-name"></b><span id="tag-job"></span></p></div>
+
+      <div class="news" id="news" aria-hidden="true"></div>
+      <div class="found" id="found" aria-hidden="true"></div>
+      <button type="button" class="act" id="act" hidden><kbd>Enter</kbd> <span id="act-text"></span></button>
+
+      <!-- S1: what is said, and the bar -->
+      <div class="caption" id="caption" hidden><b id="caption-who"></b><p id="caption-text"></p></div>
+      <div class="player" id="player" role="group" aria-label="Recording" hidden>
+        <svg viewBox="650 945 645 125" aria-hidden="true">
+          <defs><filter id="lit" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="lit2" x="-20%" y="-90%" width="140%" height="280%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+          <path class="p-under" d="M660 1020H1262V1054H660Z"/>
+          <path class="p-arrow" id="p-back" d="M681 975 660 991.5 681 1008ZM701 975 680 991.5 701 1008Z"/><path class="p-arrow" id="p-fwd" d="M781 975V1008L800 991.5ZM801 975V1008L820.5 991.5Z"/>
+          <g id="p-pause"><path class="halo" d="M718 958H738L734 1025H713ZM749 958H769L766 1025H745Z"/><path class="p-main" d="M718 958H738L734 1025H713ZM749 958H769L766 1025H745Z"/></g>
+          <g id="p-play"><circle class="halo" cx="741" cy="991" r="33"/><circle class="p-main" cx="741" cy="991" r="32"/><path d="M731 975 757 991 731 1007Z" fill="#34506c"/></g>
+          <g id="p-again"><circle cx="741" cy="991" r="25" fill="none" stroke="#a2cef8" stroke-width="12" stroke-dasharray="126 31"/><path class="p-main" d="M744 950 768 966 744 984Z"/></g>
+          <text class="p-key" x="672" y="1036" text-anchor="middle">Q</text><text class="p-key" x="735" y="1055" text-anchor="middle" id="p-space">Space</text><text class="p-key" x="796" y="1036" text-anchor="middle">E</text>
+          <path d="M830 969 1280 969 1283 1016 829 1016Z" fill="#000" opacity=".45"/><path class="p-bar" d="M828.5 966.8H1277.4L1281 1013.4H827Z"/><path id="p-mark" fill="#101014" d="M0 966.8h5.5l1 46.600h-5.5Z"/>
+          <text class="p-mode" id="p-mode" x="1058" y="1004" text-anchor="middle">Running</text>
+          <text class="p-time" id="p-time" x="846" y="1047">00:00 / 02:00</text><text class="p-left halo2" x="1256" y="1045" text-anchor="end">Left 9 nights ago</text><text class="p-left" x="1256" y="1045" text-anchor="end">Left 9 nights ago</text>
+        </svg>
+        <button type="button" id="b-back" aria-label="Go back, hold (Q)"></button><button type="button" id="b-play" aria-label="Hold the recording"></button><button type="button" id="b-fwd" aria-label="Go on, hold (E)"></button>
+        <div id="slider" role="slider" tabindex="0" aria-label="Second of the recording" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"></div>
+      </div>
+
+      <!-- S5: the panel at the door -->
+      <form class="sign" id="sign" autocomplete="off">
+        <svg viewBox="0 0 960 860" preserveAspectRatio="none" aria-hidden="true"><path d="M52 6H908L952 48 926 806 880 852H80L34 806 8 48Z"/></svg>
+        <p class="band"><label for="name">Who is looking?</label></p>
+        <div class="field"><svg viewBox="0 0 480 300" preserveAspectRatio="none" aria-hidden="true"><path d="M52 6H428L472 48V252L428 294H52L8 252V48Z"/></svg><label for="name">YOUR NAME</label><input id="name" maxlength="24" placeholder="Visitor"></div>
+        <button type="submit" id="enter">Go</button>
+        <p class="band low">The great lamp went dark for eleven minutes. Find out who turned it off, and why.</p>
+      </form>
+
+      <!-- S2 and S3: desktops -->
+      <section class="desk" id="desk" aria-label="Desktop" hidden></section>
+    </div>
+
+    <div class="deck">
+      <div class="follow" id="follow" role="group" aria-label="Follow somebody"></div>
+      <p class="hint" id="hint" role="status"></p>
+      <button type="button" id="mine" disabled>Your desktop <kbd>C</kbd></button>
+    </div>
+    <details>
+      <summary>How it works</summary>
+      <p>The house has kept two minutes of one evening. Four people move through it at the same time, in different rooms, and you only hear the ones near you. Play it, follow somebody, go back, and follow somebody else. When a broken frame hangs in front of a person, open their desktop. When you know who turned the lamp off, and why, write the <b>report</b> on your desktop.</p>
+      <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> walk, <kbd>←</kbd> <kbd>→</kbd> turn, or drag to look and press the floor to walk. <kbd>1</kbd> to <kbd>4</kbd> follow a person, <kbd>Space</kbd> plays and holds, <kbd>Q</kbd> and <kbd>E</kbd> go back and on while they are held, <kbd>Enter</kbd> does the marked action, <kbd>C</kbd> opens your desktop, <kbd>Esc</kbd> closes.</p>
+    </details>
+  </main>
+  <script src="story.js"></script>
+  <script src="core.js"></script>
+  <script src="body.js"></script>
+  <script src="house.js"></script>
+  <script src="view.js"></script>
+  <script src="desk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
