@@ -1,0 +1,105 @@
+<h1>GARFI — tribute to the drone terminal</h1>
+<p class="subtitle">A console, a plan and four drones in a ship where nobody answers</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Duskers</td></tr>
+      <tr><th>Year</th><td>2016 (18 May, on Steam)</td></tr>
+      <tr><th>Created by</th><td>Misfits Attic, the studio of Tim Keenan</td></tr>
+      <tr><th>System</th><td>The terminal from which the player sends drones into abandoned ships, with written commands</td></tr>
+      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — layout, sizes and colours are measured on official stills (A-), and the syntax comes from the official manual (B). Speeds, sound, lettering and the meaning of some signs are ours.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#01ff31" title="commands, doors with power (A-)"></span><span class="swatch" style="background:#46cbfe" title="drones (A-)"></span><span class="swatch" style="background:#e8d800" title="airlocks, warnings (A-)"></span><span class="swatch" style="background:#e21414" title="errors, threats (A-, brighter than the frame)"></span><span class="swatch" style="background:#7874ec" title="information (A-)"></span><span class="swatch" style="background:#f89848" title="help (A-)"></span><span class="swatch" style="background:#2c5883" title="console frame (A-)"></span><span class="swatch" style="background:#0068d0" title="active tab of the star map (A-)"></span></span>
+        #01ff31, #46cbfe, #e8d800, #e21414, #7874ec, #f89848, #2c5883, #0068d0. Each colour has a job: this is not a green screen.</td></tr>
+      <tr><th>Typography</th><td>A thin monospace, wide capitals and block figures. The manual embeds four typefaces that belong to others. The tribute draws three alphabets of its own at the measured size.</td></tr>
+      <tr><th>Behavior</th><td>The visitor types orders, or presses doors, rooms and drones. The goal is to bring three fuel out of a wreck and keep something shut in. By keyboard, mouse and touch. Sound is synthesised and off by default.</td></tr>
+      <tr><th>Folder</th><td><code>duskers-terminal/</code> · <a href="../duskers-terminal/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Duskers, one person alone boards abandoned ships to look for fuel and scrap. Nobody goes in: four drones do, and they obey written commands. The player sees a plan with short codes for rooms, doors and airlocks, or what one drone sees, which is a cloud of bright points. Something is alive in most ships, and a closed door is the best defence. Tim Keenan has written that a publisher would have turned down the command line (B). The game has no music, on purpose (B).</p>
+  <p>GARFI is a grappling hook in Catalan, and here a salvage tender with a crew of one. The ships, drones, plans, signs, words and letters are our own.</p>
+  <h3>How the interactive version works</h3>
+  <p>Answer <code>Y</code> to dock. The orange box says what to do next in the first wreck. <code>a1</code> opens the airlock; <code>navigate 2 r2</code> sends drone 2 to a room; <code>generator</code> gives power to the doors; from then on, a door opens and closes when you type its name. Before opening one, let drone 3 listen with <code>motion</code>. What it hears next door is red. Give it an empty room, wait until it goes in, and shut the door. Then gather three fuel, bring everybody home, close <code>a1</code> and type <code>exit</code>.</p>
+  <p>Orders can be joined: <code>d3; navigate 1 r5; gather</code>. One word can stand for a whole line: <code>alias in=d3; navigate 1 r5</code>. The grey letters finish a word with <code>Tab</code>. <code>help</code> lists all the orders.</p>
+  <p>Everything works with the pointer too. Press a drone, then a room; press a door; press an upgrade on a card. The keys above the console begin an order, and then doors, rooms and drones add their names to it.</p>
+  <p><code>Space</code> changes to what the active drone sees; there, arrows drive it. A bite damages the picture and <code>degauss</code> cleans it. After the first wreck there is a star map, a table to change and mend the drones, and more wrecks made from a seed. Four cells take the tender home.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Official pictures only: the site of the game, and the stills and trailers of its Steam page. The trailers are edited, so the length of a state is only sure inside one shot.</p>
+  <ul class="frames">
+    <li>Site, still 2: the whole mission screen, without loss. Plan, console and four drone cards. Main reference.</li>
+    <li>Site, still 6, and Steam still 4: the console, enlarged, with a command and its answer.</li>
+    <li>Site, still 8: rooms with red and yellow stripes, an orange box above the console and mission data at the bottom left.</li>
+    <li>Site, still 1, and Steam stills 1, 5 and 9: what a drone sees, in white, green and yellow points.</li>
+    <li>Steam still 12: the same view with its colours split.</li>
+    <li>Site, still 4, and Steam still 11: the map of the galaxy and of one system.</li>
+    <li>Site, still 5, and Steam still 6: the drones before boarding.</li>
+    <li>Steam stills 8 and 10: the exchange between two drones, and the modifications.</li>
+    <li>Steam still 7: the first report of a ship, as text.</li>
+    <li>Launch trailer, 9 to 11 s: start-up text with its checks. At 21 s, a plan being drawn. At 37 and 41 s, a sensor, and lines that cross the rooms. At 48.6 s, grey snow over the picture.</li>
+    <li>Gameplay overview, 14 s, 31 s, 34 s, 36 s and 76 s: galaxy, a view in red, a sensor, a word being completed, and striped rooms.</li>
+    <li>Teaser 1, 22 s: curved monitor and a progress box. Teaser 2, 45 to 58 s: console with doubled text, coloured bands, and the card of the lost signal.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in an official still or trailer · <span class="lbl lb">B</span> official material or the developer · <span class="lbl lc">C</span> press or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Position of console, four cards and upper box; size of doors, rooms and codes</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on still 2 of the site, 1600 × 900</td></tr>
+<tr><td>Colour by function: green, cyan, yellow, red, violet, orange</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the same still, and Steam stills 1, 5 and 9</td></tr>
+<tr><td>Open door: grey passage with the two leaves moved aside; closed door: a box with a seam</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the drawing is measured; that it means open and closed is inferred (I)</td></tr>
+<tr><td>Verb, drones, targets; codes r, d and a; <code>;</code>; aliases; a door by its name alone</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual</td></tr>
+<tr><td>The rest of a word in grey while typing</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>gameplay overview, 36 s; the key that accepts it is not known</td></tr>
+<tr><td>Space changes between plan and drone; <code>degauss</code> cleans the picture</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual</td></tr>
+<tr><td>World of points seen from above, doors with a hexagon, one bar of floor per half door</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Steam stills 1, 5 and 9</td></tr>
+<tr><td>Coloured copies; snow for 0.23 s and black for 0.1 s; bands for 1.0 s; a card that lights and fades in 1.10, 0.77 and 0.60 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Steam still 12, launch trailer and teaser 2, at 30 frames per second</td></tr>
+<tr><td>Star map with three tabs, table of drones, curved monitor</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>layout from the stills; own names, own options</td></tr>
+<tr><td>Stripes for a room open to space</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the stripes are seen; their meaning is not certain</td></tr>
+<tr><td>Dashed edges for what no drone has seen</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dashes are seen; their meaning is not known</td></tr>
+<tr><td>Colour of the points: green with power, white without, red with company</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the colours are seen; the reason is not known</td></tr>
+<tr><td>Name, ship, drones, wrecks, stars, plans, signs, texts, letters and sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Orders with the pointer, orange box with the next step, layout for phones</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Modifications, exchange between two drones, radiation, traps, turrets, stealth, towing</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Speeds, bites, waits and the time that a door holds: no source gives them.</li>
+<li>When each fault of the picture appears: the trailers show the faults, not their cause. Here each bite makes it worse.</li>
+<li>The cursor does not blink. In the trailer it stays on for at least half a second; its rhythm is not known.</li>
+<li>How doors, console and maps move from one state to another: not seen.</li>
+<li>The curved monitor appears only in the trailers. Here it holds the start-up and the report.</li>
+<li>Only the galaxy and system tabs have a permitted frame. What the universe tab shows is ours.</li>
+<li>Sound: the game’s was not analysed. The beeps are our own synthesis.</li>
+<li>Typeface of the game: probably those of the manual, not confirmed.</li>
+<li>The table of drones also mends them. In the game that belongs to another screen, which is not built.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/duskers-terminal.md</code></li>
+<li>Site of the game: <a href="http://duskers.misfits-attic.com/">duskers.misfits-attic.com</a> and its <a href="http://duskers.misfits-attic.com/Media.html">media page</a></li>
+<li>Stills and trailers: <a href="https://store.steampowered.com/app/254320/">Steam, Duskers</a></li>
+<li>Commands and keys: <a href="http://duskers.misfits-attic.com/DuskersManual.pdf">official manual</a> (PDF), May 2016</li>
+<li>On the command line: Tim Keenan, <a href="http://misfitsattic.blogspot.com/2014/08/how-duskers-became-thing.html">“How Duskers became a thing”</a>, 2014</li>
+<li>On silence and influences: <a href="https://gamecenter.nyu.edu/2017-igf-interviews-duskers/">NYU Game Center, interview with Tim Keenan</a>, 2017</li>
+<li>Documentation post: <a href="duskers-terminal.md">duskers-terminal.md</a></li>
+  </ul>
+</section>

@@ -151,6 +151,10 @@ Each system has a documentation post with the following structure:
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
 
+### Duskers (2016)
+
+- [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
