@@ -211,6 +211,10 @@ Each system has a documentation post with the following structure:
 
 - [MASOVER](observation-sam.md): Homage to the station cameras, the clamp panel, the probe, the outside view, the foreign signal, and the tape, with its own name, station, planet, person, probe, words, and lettering.
 
+### Space: 1999 (1975–77)
+
+- [OBAGA](space-1999-moonbase-alpha.md): Homage to the big green screen, the keys without labels, the paper slips, the hand communicator, the monitors, and the punched cards, with its own name, world, people, story, texts, face, and lettering.
+
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
@@ -262,6 +266,18 @@ Each system has a documentation post with the following structure:
 ### Starship Troopers (1997)
 
 - [ESTIMA](starship-troopers-nav.md): Homage to the navigation screens of the bridge, with real positions of the planets, own boat, ports, lettering, and texts.
+
+### The Fifth Element (1997)
+
+- [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
+
+### Signalis (2022)
+
+- [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
+
+### Elite Dangerous (2014)
+
+- [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
 
 ## Methodology
 

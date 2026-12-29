@@ -6,7 +6,7 @@ const SKY = require("./sky.js"), VOYAGE = require("./voyage.js");
 const DAY = SKY.DAY, IDS = Object.keys(VOYAGE.PORTS), DATES = [Date.UTC(1969, 6, 20), Date.UTC(2003, 7, 27), Date.UTC(2026, 11, 29), Date.UTC(2044, 1, 29)];
 const at = (id, ms) => SKY.where(SKY.planet(id), ms);
 let count = 0;
-const test = async (name, f) => { await f(); count++; console.log("ok   " + name); };
+const test = async (name, f) => { try { await f(); } catch (e) { console.log("FAIL " + name); throw e; } count++; console.log("ok   " + name); };
 
 (async () => {
   await test("the planets are where they were: the meeting of Jupiter and Saturn in 2020, Mars at its nearest in 2003", () => {
@@ -52,19 +52,39 @@ const test = async (name, f) => { await f(); count++; console.log("ok   " + name
   });
 
   /* ---------- the page ---------- */
-  const { withChrome, sleep } = await import("../tools/chrome.mjs");
-  await withChrome(async ({ send, run, open, problems }) => {
+  const { withChrome, sleep } = await import("../tools/chrome.mjs"), WAIT = 15;
+  /* A call that Chrome does not answer ends the test, with the name of the call. */
+  const answered = async (what, call) => {
+    let timer; const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error(`Chrome gave no answer in ${WAIT} s to ${what}`)), WAIT * 1000); });
+    try { return await Promise.race([call(), late]); } finally { clearTimeout(timer); }
+  };
+  const start = setTimeout(() => { throw new Error("Chrome started, but gave no answer to its first calls (/json, WebSocket, Page.enable, Runtime.enable, Log.enable, Network.enable)"); }, 30000);
+  await withChrome(async (chrome) => {
+    clearTimeout(start); const { origin, problems } = chrome;
+    const send = (method, params) => answered(`${method} ${JSON.stringify(params)}`, () => chrome.send(method, params)), run = (code) => answered("Runtime.evaluate " + code.slice(0, 160), () => chrome.run(code));
+    /* The page waits for its next frame and does not get it: only go() moves the clock, and Chrome does not draw 60 pictures a second. And no check looks
+       at the page as a picture, so Chrome paints none: it skips a root that lets everything through. Keys, touches, focus, checkVisibility() and what is
+       in a canvas are the same. */
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: "requestAnimationFrame = (f) => { window.nextFrame = f; return 1; }; { const s = new CSSStyleSheet(); s.replaceSync(':root { opacity: 0; }'); document.adoptedStyleSheets = [s]; }" });
+    /* The page before is still there for a moment, and complete: it is marked, and the new one has no mark. A question between the two may get no answer, so it is asked again. */
+    const open = async (path) => {
+      await run("window.before = true"); await send("Page.navigate", { url: origin + path }); let seen; const end = Date.now() + WAIT * 1000;
+      while (Date.now() < end) { seen = await Promise.race([chrome.run("window.before ? 'the page before' : window.ESTIMA ? document.readyState : 'no ESTIMA'"), sleep(1000).then(() => "no answer")]).catch((e) => e.message.split("\n")[0]); if (seen === "complete") return; await sleep(20); }
+      throw new Error(`${path} did not load in ${WAIT} s, last seen: ${seen}`);
+    };
     const VK = { Enter: 13, Tab: 9, Escape: 27, ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39, F1: 112, F2: 113, F3: 114, F4: 115, F5: 116, F6: 117, " ": 32 };
-    const key = async (k, modifiers = 0) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: k, code: k === " " ? "Space" : k.length === 1 ? "Key" + k.toUpperCase() : k, modifiers, windowsVirtualKeyCode: VK[k] ?? k.toUpperCase().charCodeAt(0), text: type === "keyUp" ? undefined : k === "Enter" ? "\r" : k.length === 1 ? k : undefined }); await sleep(30); };
-    const tap = async (sel) => { const [x, y] = await run(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`); await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await sleep(80); };
+    const key = (k, modifiers = 0) => Promise.all(["keyDown", "keyUp"].map((type) => send("Input.dispatchKeyEvent", { type, key: k, code: k === " " ? "Space" : k.length === 1 ? "Key" + k.toUpperCase() : k, modifiers, windowsVirtualKeyCode: VK[k] ?? k.toUpperCase().charCodeAt(0), text: type === "keyUp" ? undefined : k === "Enter" ? "\r" : k.length === 1 ? k : undefined })));
+    const touch = async (x, y) => { await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); };
+    /* the click comes a little after the finger has left */
+    const tap = async (sel) => { const [x, y] = await run(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(); window.clicked = new Promise((yes) => addEventListener("click", () => yes(true), { once: true, capture: true })); return [r.x + r.width / 2, r.y + r.height / 2]; })()`); await touch(x, y); assert.ok(await run("Promise.race([clicked, new Promise((no) => setTimeout(no, 5000, false))])"), `the touch on ${sel} made no click`); };
     const fresh = async (width, calm = false) => {
       await send("Emulation.setFocusEmulationEnabled", { enabled: true });
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : 900, deviceScaleFactor: 1, mobile: width < 640 }); await send("Emulation.setTouchEmulationEnabled", { enabled: width < 640 });
-      await open("/starship-troopers-nav/"); await run("localStorage.clear()"); await open("/starship-troopers-nav/"); await run("ESTIMA.hold()");
+      await send("Storage.clearDataForOrigin", { origin, storageTypes: "local_storage" }); await open("/starship-troopers-nav/"); await run("ESTIMA.hold()");
     };
     const on = () => run("document.activeElement.id"), inside = () => run("document.getElementById('stage').contains(document.activeElement) && !document.activeElement.closest('.site-bar')");
-    const go = (s) => run(`ESTIMA.advance(${s}, 1 / 30)`), phase = (s) => run(`ESTIMA.S.${s}.phase`), S = (x) => run(`ESTIMA.S.${x}`);
+    const go = (s, dt = .1) => run(`ESTIMA.advance(${s}, ${dt})`), phase = (s) => run(`ESTIMA.S.${s}.phase`), S = (x) => run(`ESTIMA.S.${x}`);
     /* the level cell nearest to the mark, in keys */
     const wayDown = () => run(`(() => { const l = ESTIMA.S.land; let best = null; for (let j = 0; j < 8; j++) for (let i = 0; i < 12; i++) if (l.ground.flat(i, j) >= 80) { const d = Math.abs(i - l.i) + Math.abs(j - l.j); if (!best || d < best.d) best = { d, x: i - l.i, y: j - l.j }; } return best; })()`);
 
@@ -75,7 +95,11 @@ const test = async (name, f) => { await f(); count++; console.log("ok   " + name
       await fresh(1280); await key("Tab");
       assert.ok(await inside(), "the first Tab stays inside"); assert.equal(await run("document.activeElement.dataset.do"), "sweep");
       await key("Enter"); assert.equal(await phase("plot"), "sweep"); assert.ok(await inside());
-      await fresh(1280); await key("Tab", 8); assert.ok(await run("document.activeElement.matches('.tab')"), "Shift+Tab goes to the tabs of the boat, and from there to the bar");
+      await run("ESTIMA.go('plot')"); assert.equal(await on(), "k-plot"); await key("Tab", 8); assert.ok(await run("document.activeElement.matches('.tab')"), "Shift+Tab goes to the tabs of the boat, and from there to the bar");
+    });
+
+    await test("the clock of the page runs by itself, frame after frame", async () => {
+      assert.ok(await run("(() => { ESTIMA.hold(false); const t = ESTIMA.S.t; for (const ms of [0, 40, 80]) { const f = nextFrame; nextFrame = null; f(ms); } return ESTIMA.S.t > t && !!nextFrame; })()"));
     });
 
     await test("a whole voyage by keyboard, from the choice of a planet to the news", async () => {
@@ -103,11 +127,11 @@ const test = async (name, f) => { await f(); count++; console.log("ok   " + name
     await test("every screen opens out of turn, and focus lands on its main control", async () => {
       await fresh(1280);
       for (const [f, s, id] of [["F3", "rock", "k-burn"], ["F4", "land", "k-land"], ["F5", "news", "k-more"], ["F6", "school", "k-desk"], ["F2", "weigh", "k-skip"], ["F1", "plot", "k-plot"]]) { await key(f); assert.equal(await S("screen"), s); assert.equal(await on(), id); assert.equal(await run("document.querySelectorAll('.scr:not([hidden])').length"), 1); }
-      await key("F3"); await go(61); assert.equal(await S("voyage.burn.kind"), "late", "without a burn the boat jumps aside by itself");
+      await key("F3"); await go(61, .5); assert.equal(await S("voyage.burn.kind"), "late", "without a burn the boat jumps aside by itself");
     });
 
     await test("the drive never flashes more than three times a second", async () => {
-      await fresh(1280); await run("ESTIMA.go('weigh'); ESTIMA.act('skip'); ESTIMA.act('close'); ESTIMA.act('take'); ESTIMA.act('go');");
+      await run("ESTIMA.go('weigh'); ESTIMA.act('skip'); ESTIMA.act('close'); ESTIMA.act('take'); ESTIMA.act('go');");
       const light = await run(`(() => { const c = document.getElementById("well"), out = []; for (let i = 0; i < 105; i++) { ESTIMA.advance(1 / 30, 1 / 30); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let s = 0, n = 0; for (let p = 0; p < d.length; p += 4004) { const [r, g, b] = [d[p], d[p + 1], d[p + 2]].map((v) => (v / 255) ** 2.2); s += .2126 * r + .7152 * g + .0722 * b; n++; } out.push(s / n); } return out; })()`);
       let turns = [], dir = 0, ref = light[0]; light.forEach((v, i) => { if (Math.abs(v - ref) >= .1) { const d = Math.sign(v - ref); if (d !== dir) { turns.push(i); dir = d; } ref = v; } else if (dir > 0 ? v > ref : v < ref) ref = v; });
       for (const t of turns) assert.ok(turns.filter((u) => u >= t && u < t + 30).length <= 6, "two changes make a flash");
@@ -124,7 +148,7 @@ const test = async (name, f) => { await f(); count++; console.log("ok   " + name
       await tap('[data-pick="B"]'); assert.equal(await S("pick.key"), "B"); await tap("#k-take"); await tap("#k-go"); await go(3.8); assert.equal(await S("screen"), "rock");
       await tap('[data-do="left1"]'); assert.equal(await S("rock.turn"), -1); await tap("#k-burn"); await go(3.6); await tap("#k-on");
       const before = await run("ESTIMA.S.land.i + ',' + ESTIMA.S.land.j"); const [x, y] = await run("(() => { const e = document.getElementById('relief'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width * .2, r.y + r.height * .8]; })()");
-      await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); await sleep(60); assert.notEqual(await run("ESTIMA.S.land.i + ',' + ESTIMA.S.land.j"), before);
+      await touch(x, y); assert.notEqual(await run("ESTIMA.S.land.i + ',' + ESTIMA.S.land.j"), before);
       await tap("#k-land"); await go(6.5); await tap("#k-news"); assert.equal(await S("screen"), "news");
       for (const s of ["plot", "weigh", "rock", "land", "news", "school"]) { await run(`ESTIMA.go('${s}')`); assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), `${s}: sideways scroll`); const small = await run("[...document.querySelectorAll('.scr:not([hidden]) button')].filter((b) => b.checkVisibility() && b.getBoundingClientRect().height < 40).map((b) => b.textContent)"); assert.deepEqual(small, [], `${s}: keys big enough for a finger`); }
     });

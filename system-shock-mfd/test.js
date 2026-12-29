@@ -8,6 +8,8 @@ const near = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m}: ${a}, expect
 
 /* ---- a page made from index.html; what holds no state is loaded once ---- */
 let shared = null;
+/* A selector is taken apart once: the page looks for its elements in every picture. */
+const cuts = new Map(), cut = (s) => { if (!cuts.has(s)) { const m = /^([a-z]*)((?:[.#][\w-]+)*)((?:\[[^\]]+\])*)$/.exec(s); cuts.set(s, { tag: m[1], names: [...m[2].matchAll(/([.#])([\w-]+)/g)], attrs: [...m[3].matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)] }); } return cuts.get(s); };
 function load({ reduced = false } = {}) {
   let document; const heard = [];
   class El {
@@ -18,25 +20,27 @@ function load({ reduced = false } = {}) {
     setAttribute(k, v) { this.attrs[k] = v; } getAttribute(k) { return this.attrs[k] ?? null; } removeAttribute(k) { delete this.attrs[k]; }
     append(...e) { for (const k of e) { k.up = this; this.kids.push(k); } } remove() { this.up.kids = this.up.kids.filter((k) => k !== this); this.up = null; if (document.activeElement === this) document.activeElement = document.body; }
     addEventListener(t, f) { (this.on[t] ??= []).push(f); } fire(t, ev = {}) { for (const f of this.on[t] ?? []) f({ preventDefault() {}, detail: 1, ...ev }); } click() { this.fire("click"); }
-    focus() { document.activeElement = this; } blur() { document.activeElement = document.body; } get all() { return this.kids.flatMap((k) => [k, ...k.all]); }
-    is(s) { const m = /^([a-z]*)((?:[.#][\w-]+)*)((?:\[[^\]]+\])*)$/.exec(s); return (!m[1] || m[1] === this.tag) && [...m[2].matchAll(/([.#])([\w-]+)/g)].every(([, k, v]) => (k === "." ? this.set.has(v) : this.id === v)) && [...m[3].matchAll(/\[([\w-]+)(?:="([^"]*)")?\]/g)].every(([, k, v]) => { const own = k.startsWith("data-") ? this.dataset[k.slice(5)] : this.attrs[k]; return own !== undefined && (v === undefined || own === v); }); }
-    querySelectorAll(s) { return this.all.filter((e) => e.is(s)); } querySelector(s) { return this.querySelectorAll(s)[0] ?? null; } closest(s) { for (let e = this; e; e = e.up) if (e.is(s)) return e; return null; } contains(e) { for (; e; e = e.up) if (e === this) return true; return false; }
+    focus() { document.activeElement = this; } blur() { document.activeElement = document.body; } get all() { return this.list([]); } list(out) { for (const k of this.kids) { out.push(k); k.list(out); } return out; }
+    find(f) { for (const k of this.kids) { const e = f(k) ? k : k.find(f); if (e) return e; } return null; }
+    is(s) { const m = cut(s); return (!m.tag || m.tag === this.tag) && m.names.every(([, k, v]) => (k === "." ? this.set.has(v) : this.id === v)) && m.attrs.every(([, k, v]) => { const own = k.startsWith("data-") ? this.dataset[k.slice(5)] : this.attrs[k]; return own !== undefined && (v === undefined || own === v); }); }
+    querySelectorAll(s) { return this.all.filter((e) => e.is(s)); } querySelector(s) { return this.find((e) => e.is(s)); } closest(s) { for (let e = this; e; e = e.up) if (e.is(s)) return e; return null; } contains(e) { for (; e; e = e.up) if (e === this) return true; return false; }
     getBoundingClientRect() { return { left: 0, top: 0, width: 0, height: 0 }; } getContext() { return { putImageData() {}, drawImage() {} }; } setPointerCapture() {}
   }
   const root = new El("root"); let at = root;
   for (const [, close, tag, attrs] of html.replace(/<!--[\s\S]*?-->/g, "").matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|[^<]+/g)) { if (!tag) continue; if (close) { while (at.tag !== tag) at = at.up; at = at.up; continue; } const e = new El(tag); for (const [, k, v = ""] of attrs.matchAll(/([\w-]+)(?:="([^"]*)")?/g)) { if (k.startsWith("data-")) e.dataset[k.slice(5)] = v; else e.attrs[k] = v; if (k === "class") e.className = v; } at.append(e); if (!["meta", "link", "br"].includes(tag)) at = e; }
-  document = { body: root.querySelector("body"), on: {}, addEventListener(t, f) { this.on[t] = f; }, getElementById: (id) => root.all.find((e) => e.id === id) ?? null, querySelector: (s) => root.querySelector(s), querySelectorAll: (s) => root.querySelectorAll(s), createElement: (t) => new El(t) }; document.activeElement = document.body;
+  document = { body: root.querySelector("body"), on: {}, addEventListener(t, f) { this.on[t] = f; }, getElementById: (id) => root.find((e) => e.id === id), querySelector: (s) => root.querySelector(s), querySelectorAll: (s) => root.querySelectorAll(s), createElement: (t) => new El(t) }; document.activeElement = document.body;
   class AudioContext { constructor() { heard.push("context"); this.currentTime = 0; } node() { const p = { value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {} }; return { frequency: p, gain: p, connect() {}, start() { heard.push("start"); }, stop() { heard.push("stop"); } }; } createOscillator() { return this.node(); } createGain() { return this.node(); } resume() {} }
-  const window = { AudioContext, addEventListener() {}, requestAnimationFrame() {}, matchMedia: (q) => ({ matches: reduced && /reduced-motion/.test(q) }) }, box = vm.createContext({ window, document, console, ImageData: class {} });
-  Object.assign(window, shared); for (const f of shared ? FILES.slice(-1) : FILES) vm.runInContext(read(f), box, { filename: f }); shared ??= Object.fromEntries(["TEXTS", "ART", "WORLD", "VIEW"].map((k) => [k, window[k]]));
+  const window = { AudioContext, addEventListener() {}, requestAnimationFrame() {}, matchMedia: (q) => ({ matches: reduced && /reduced-motion/.test(q) }) }, names = { window, document, ImageData: class {} };
+  Object.assign(window, shared); for (const f of shared ? FILES.slice(-1) : FILES) vm.compileFunction(read(f), Object.keys(names), { filename: f })(...Object.values(names)); /* in a vm context every use of Math is far slower */ shared ??= Object.fromEntries(["TEXTS", "ART", "WORLD", "VIEW"].map((k) => [k, window[k]]));
   const Q = window.CARLINGA, P = { Q, W: window.WORLD, A: window.ART, X: window.TEXTS, V: window.VIEW, document, heard, get G() { return Q.G; }, get ui() { return Q.ui; } };
   P.run = (s) => { for (let t = 0; t < s - 1e-9; t += 1 / 60) Q.step(1 / 60); Q.paint(); };
   P.down = (key, more = {}) => { let stopped = false; document.on.keydown({ key, preventDefault() { stopped = true; }, ...more }); if (!stopped && (key === "Enter" || key === " ") && document.activeElement.tag === "button") document.activeElement.click(); return stopped; }; P.up = (key) => document.on.keyup({ key }); P.key = (k) => { P.down(k); P.up(k); P.run(1 / 60); };
   P.button = (part, key) => document.querySelector(`[data-part="${part}"]`).querySelector(`[data-key="${key}"]`);
   P.press = (part, key) => { const b = P.button(part, key); assert.ok(b, `button ${part}/${key}`); b.click(); return b; };
-  P.hold = (k, until, max = 20) => { P.down(k); for (let t = 0; t < max * 60 && !until(); t++) Q.step(1 / 60); P.up(k); Q.paint(); return until(); };
+  /* A walk is many short turns: it is drawn once, where it ends. A turn alone is always followed by a key, and that draws. */
+  P.hold = (k, until, max = 20) => { P.down(k); for (let t = 0; t < max * 60 && !until(); t++) Q.step(1 / 60); P.up(k); return until(); };
   const turn = (a) => Math.atan2(Math.sin(a - P.G.me.a), Math.cos(a - P.G.me.a)); P.face = (a) => { P.hold(turn(a) > 0 ? "ArrowRight" : "ArrowLeft", () => Math.abs(turn(a)) < .06); };
-  P.go = (x, y) => { const { me } = P.G, gone = () => Math.hypot(x - me.x, y - me.y) < .35; for (let i = 0; i < 30 && !gone(); i++) { const to = () => Math.atan2(y - me.y, x - me.x); P.face(to()); P.hold("ArrowUp", () => gone() || Math.abs(turn(to())) > .25, 6); } assert.ok(gone(), `could not walk to ${x}, ${y}; at ${me.x.toFixed(2)}, ${me.y.toFixed(2)}`); };
+  P.go = (x, y) => { const { me } = P.G, gone = () => Math.hypot(x - me.x, y - me.y) < .35; for (let i = 0; i < 30 && !gone(); i++) { const to = () => Math.atan2(y - me.y, x - me.x); P.face(to()); P.hold("ArrowUp", () => gone() || Math.abs(turn(to())) > .25, 6); } assert.ok(gone(), `could not walk to ${x}, ${y}; at ${me.x.toFixed(2)}, ${me.y.toFixed(2)}`); Q.paint(); };
   P.readAll = () => { for (let i = 0; i < 20 && P.G.reading; i++) P.key("Enter"); assert.equal(P.G.reading, null); };
   return P;
 }

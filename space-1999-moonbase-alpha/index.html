@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBAGA — a computer that asks for somebody with hands · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT part of the series. -->
+  <nav class="site-bar" aria-label="OBAGA screens">
+    <a href="../">← collection</a>
+    <strong>OBAGA</strong>
+    <a href="../docs/space-1999-moonbase-alpha.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-wall" role="tab" aria-selected="true">Wall <kbd>F1</kbd></button>
+        <button type="button" id="tab-panels" role="tab" aria-selected="false">Panels <kbd>F2</kbd></button>
+        <button type="button" id="tab-hand" role="tab" aria-selected="false">Hand set <kbd>F3</kbd></button>
+        <button type="button" id="tab-monitors" role="tab" aria-selected="false">Monitors <kbd>F4</kbd></button>
+        <button type="button" id="tab-cards" role="tab" aria-selected="false">Cards <kbd>F5</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <h1 class="sr-only">OBAGA, the computer of a far base: a wall screen, panels with keys, a hand set, monitors and punched cards</h1>
+    <div class="stage" id="stage">
+      <canvas id="glass" role="img" aria-label="The big screen of the base"></canvas>
+      <div id="spots"></div>
+    </div>
+    <section class="deck" aria-label="What you can do">
+      <p id="say" role="status"></p>
+      <div id="acts" role="group" aria-label="Actions"></div>
+      <p id="know"></p>
+    </section>
+    <details>
+      <summary>How it works</summary>
+      <p>Something knocks under the ice, and the drill has stopped. Does it go on? The computer counts everything and refuses to decide. <b>Ask</b> the wall, <b>read</b> the paper slips behind the keys without labels, and then <b>answer</b> with the hand set. There are three answers. What you learn opens them, and none is wrong.</p>
+      <p><kbd>Enter</kbd> does the marked action, <kbd>Tab</kbd> goes to the others, and the digits press them by their order. On the keys, the arrows move and <kbd>Enter</kbd> prints; <kbd>Esc</kbd> puts a slip or a card down. <kbd>F1</kbd> to <kbd>F5</kbd> go to each screen. Everything also works in the picture, with a mouse or a finger.</p>
+    </details>
+  </main>
+  <script src="letters.js"></script>
+  <script src="story.js"></script>
+  <script src="scenes.js"></script>
+  <script src="rooms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
