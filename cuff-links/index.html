@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORRIOL — a relief on the wrist · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and the list of keys are fiction-os chrome, not game interface. -->
+  <nav class="site-bar" aria-label="CORRIOL">
+    <a href="../">← collection</a>
+    <strong>CORRIOL</strong>
+    <a href="../docs/cuff-links.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="help" aria-pressed="false" aria-controls="keys">Keys <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>N</kbd></button>
+    </div>
+  </nav>
+
+  <main id="stage" data-screen="map">
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+    <!-- The map: the ground, the dots of the projection, the lines over it. -->
+    <div id="ground">
+      <canvas id="relief" aria-hidden="true"></canvas>
+      <div id="dots" aria-hidden="true"></div>
+      <canvas id="ink" role="img" aria-label="Relief map of Hollow Reach"></canvas>
+    </div>
+    <canvas id="glare" aria-hidden="true"></canvas>
+    <!-- Everything written lies on one plane, a little turned, as in the frames. app.js fills it. -->
+    <div id="plane"></div>
+
+    <section id="keys" aria-label="Keys" hidden>
+      <h2>Keys</h2>
+      <dl>
+        <dt><kbd>Tab</kbd> <kbd>Enter</kbd></dt><dd>next control, use it</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>move the map; in a list, choose</dd>
+        <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>closer, farther</dd>
+        <dt><kbd>Q</kbd> <kbd>E</kbd></dt><dd>turn the map; <kbd>T</kbd> tilts it, <kbd>C</kbd> comes back to you</dd>
+        <dt><kbd>Backspace</kbd></dt><dd>while drawing, take the last point back; <kbd>O</kbd> follows the old trail</dd>
+        <dt><kbd>F</kbd> <kbd>Space</kbd></dt><dd>while walking, faster, or stop</dd>
+        <dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>while packing, where the chosen thing goes; <kbd>A</kbd> arranges the load</dd>
+        <dt><kbd>M</kbd> <kbd>Esc</kbd></dt><dd>menu, back</dd>
+      </dl>
+      <p>Pointer: drag the map, turn the wheel or pinch to come closer, drag with the right button (or two fingers) to turn and tilt. While drawing, click the ground to set a point.</p>
+      <button type="button" id="close-keys">Close</button>
+    </section>
+  </main>
+  <p id="said" class="sr-only" role="status"></p>
+
+  <script src="texts.js"></script>
+  <script src="icons.js"></script>
+  <script src="relief.js"></script>
+  <script src="trip.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

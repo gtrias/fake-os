@@ -215,6 +215,10 @@ Each system has a documentation post with the following structure:
 
 - [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
 
+### Death Stranding (2019)
+
+- [CORRIOL](cuff-links.md): Homage to the wrist map of the game, with its own name, computed relief, houses, people, things, signs, lettering, and texts, and three errands to walk.
+
 ## Methodology
 
 All tributes follow the same methodology:
