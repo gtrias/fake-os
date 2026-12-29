@@ -383,9 +383,17 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### Invasion (2021 series)
+
+- [PLUMELINE](invasion-jasa.md): Homage to the launch wall of the series, with its own name, launch place, rocket, crew, and texts: five desks to mend, a count, two calls, two burns, and a dish that hears the first words from orbit.
+
 ### Furious 7 (2015)
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
+
+### Descent (1995)
+
+- [SHAFTLINE](descent-pyrogx.md): Homage to the ship cockpit of the game, with its own name, ship, mine, people, tools, machine, lettering, and texts, a mine to fly through in every direction, and five people to bring out of it.
 
 ### 2036 Origin Unknown (2018)
 
@@ -398,6 +406,10 @@ Each system has a documentation post with the following structure:
 ### Hardspace: Shipbreaker (2022)
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
 
 ### Starship Titanic (1998)
 
