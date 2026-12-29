@@ -46,10 +46,13 @@ export async function withChrome(work) {
   const profile = mkdtempSync(join(tmpdir(), PREFIX));
   // A new profile gets the default extensions of Chrome some seconds after the start, and their installation cancels every
   // request that is open at that moment (ERR_ABORTED): the page is then complete, but without its scripts, styles or pictures.
+  // Left to find out by itself what the graphics card can do, Chrome sometimes resets the graphics of the page once, soon after
+  // the start, and every WebGL context is lost. So it draws in software from the beginning, as it ends up doing here anyway.
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars",
-    "--no-first-run", "--disable-extensions", `--user-data-dir=${profile}`, "about:blank"], {
+    "--no-first-run", "--disable-extensions", "--disable-gpu", "--enable-unsafe-swiftshader", `--user-data-dir=${profile}`, "about:blank"], {
     // Chrome leaves temporary files behind, so they go into the profile too. Relative: a socket path has 108 bytes at most.
     cwd: profile, env: { ...process.env, TMPDIR: "." }, stdio: ["ignore", "ignore", "pipe"],
+    detached: true, // a process group of its own, see close()
   });
   const gone = new Promise((r) => { chrome.once("exit", r); chrome.once("error", r); });
   let closing;
@@ -58,6 +61,9 @@ export async function withChrome(work) {
     const force = setTimeout(() => chrome.kill("SIGKILL"), 5000);
     await gone;
     clearTimeout(force);
+    // Sometimes a helper of Chrome hangs and outlives it. It would keep the error output open, and this process would never end.
+    if (chrome.pid) try { process.kill(-chrome.pid, "SIGKILL"); } catch { /* the usual case: none is left */ }
+    chrome.stderr?.destroy();
     // Its child processes still write for a moment, and rmSync may then stop half way without an error.
     for (let i = 0; i < 100 && existsSync(profile); i++) {
       try { rmSync(profile, { recursive: true, force: true }); } catch { /* not empty yet */ }
@@ -131,6 +137,8 @@ export async function withChrome(work) {
       throw new Error(`${path} did not load`);
     };
     for (const domain of ["Inspector", "Page", "Runtime", "Log", "Network"]) await send(`${domain}.enable`);
+    // A window without a screen can lose the focus for a moment by itself, and a page then rightly lets go of the held keys.
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
     return await work({ send, run, open, problems, origin });
   } finally {
     await close();
