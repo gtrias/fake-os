@@ -299,6 +299,10 @@ Each system has a documentation post with the following structure:
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
 
+### Dune (2021)
+
+- [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
+
 ## Methodology
 
 All tributes follow the same methodology:
