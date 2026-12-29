@@ -25,6 +25,7 @@ static HTML/CSS/JS, served as-is.
 | TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
 | TIN STAR | Tribute to the machine vision of *RoboCop* (1987) | `robocop-hud/` — available |
 | GUALDA | Tribute to the targeting computer, *Star Wars* (1977) | `star-wars-targeting-computer/` — available |
+| GRANA | Tribute to the dashboard of *Knight Rider*, seasons 3–4 (1984–86) | `kitt-dash/` — available |
 
 ## Archive / encyclopedia
 

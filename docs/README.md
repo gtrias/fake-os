@@ -79,6 +79,10 @@ Each system has a documentation post with the following structure:
 
 - [GUALDA](star-wars-targeting-computer.md): Tribute to the targeting computer with its own name, figures, pictograms, and target.
 
+### Knight Rider (1984–86)
+
+- [GRANA](kitt-dash.md): Tribute to the dashboard and voice module of seasons 3–4 with its own name, labels, and replies.
+
 ## Methodology
 
 All tributes follow the same methodology:
