@@ -375,6 +375,10 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### Invasion (2021 series)
+
+- [PLUMELINE](invasion-jasa.md): Homage to the launch wall of the series, with its own name, launch place, rocket, crew, and texts: five desks to mend, a count, two calls, two burns, and a dish that hears the first words from orbit.
+
 ## Methodology
 
 All tributes follow the same methodology:
