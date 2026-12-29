@@ -175,6 +175,10 @@ Each system has a documentation post with the following structure:
 
 - [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
 
+### Orwell (2016)
+
+- [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
+
 ## Methodology
 
 All tributes follow the same methodology:
