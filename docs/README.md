@@ -163,6 +163,10 @@ Each system has a documentation post with the following structure:
 
 - [NERVI](deus-ex-hud.md): Homage to the display, the menus, and the terminals, with its own name, depot, people, implants, icons, typefaces, and texts.
 
+### Her Story (2015)
+
+- [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
+
 ## Methodology
 
 All tributes follow the same methodology:
