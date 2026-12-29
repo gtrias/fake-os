@@ -1,0 +1,97 @@
+<h1>SIXBAY — tribute to the case of Keep Talking and Nobody Explodes</h1>
+<p class="subtitle">Six bays, one red clock, and a binder that somebody has improved</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Keep Talking and Nobody Explodes</td></tr>
+      <tr><th>Year</th><td>2015 (on Steam since 8 October 2015)</td></tr>
+      <tr><th>Created by</th><td>Steel Crate Games. Allen Pestaluky, Ben Kane and Brian Fetter, art by Chris Taylor (C).</td></tr>
+      <tr><th>System</th><td>The modular device: a case with a clock and up to five modules on a face (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: only the shape of the object is a copy, measured on stills (A-). The five modules, their rules, signs, names and texts are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#fc0400" title="clock (A-)"></span><span class="swatch" style="background:#ecd000" title="frame of the bay in hand (A-)"></span><span class="swatch" style="background:#b4dcee" title="rim of the case (A-)"></span><span class="swatch" style="background:#a0b2c4" title="plate of a module (A-)"></span><span class="swatch" style="background:#d0b890" title="keys (A-)"></span><span class="swatch" style="background:#282e3a" title="between the modules (A-)"></span></span>
+        #fc0400, #ecd000, #b4dcee, #a0b2c4, #d0b890, #282e3a, sampled on the stills (A-).</td></tr>
+      <tr><th>Typography</th><td>Condensed round capitals, not identified. The tribute draws its own letters as strokes, and its own seven segments.</td></tr>
+      <tr><th>Behavior</th><td>The visitor turns the case, reads its sides, opens a bay, follows the page of the binder and presses the key of the bay. An error makes the clock run faster. At zero, or at the third error, the charge throws paper. By keyboard, mouse and touch, with a calm mode without a clock. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>ktane-bomb/</code> · <a href="../ktane-bomb/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Keep Talking and Nobody Explodes, one player holds a case and cannot see the manual; the others have the manual and cannot see the case. The case has two rows of three square bays. One holds a clock with red figures, the others hold modules, and each module has a lamp that turns green when it is done. The sides carry a serial plate, cells and small lamps that the rules ask for.</p>
+  <h3>How the interactive version works</h3>
+  <p>Here one visitor has both. It is a training charge, the last lesson of an evening school. The binder lies beside the case, with a page for each bay: a gauge with four taps, a ball run, a dial with three stops, four flags, and a punched tape. The sides of the case say which line of each table to follow.</p>
+  <p>One line of the binder is not as it was printed: a former pupil improved it. Every table has a way to notice, and to work out what stood there before. Marking that line is the real test. The report at the end says if it was found. Then the charge can be wound up again, with other bays, another binder and another mistake.</p>
+  <p>The case is made of triangles, drawn only when something moves. A second screen, the set-up case, changes the time and the number of bays. The hooks <code>window.SIXBAY.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Eight stills from the Steam page (<code>steam</code>, 1920 × 1080), seven pictures from the official site (<code>web</code>, 600 × 338 and 300 × 240) and five frames of the trailer on Steam (<code>trailer</code>).</p>
+  <ul class="frames">
+    <li><code>steam_bomb_0300</code>: the whole case, turned to one side, 03:00. The main source of the layout.</li>
+    <li><code>steam_bomb_red_light</code>: the case at 58.60 in a room with red light, two green lamps.</li>
+    <li><code>steam_bomb_vr_0431</code>, <code>steam_bomb_vr_words</code>: the case held with virtual reality controllers. They show the top with the serial plate, and the underside with a cell.</li>
+    <li><code>steam_module_maze</code>, <code>_lamp</code>, <code>_colours</code>: three modules from close by.</li>
+    <li><code>steam_menu_case</code>, <code>web_menu_case</code>: a grey case in two leaves that serves as a menu.</li>
+    <li><code>web_bomb_front</code>, <code>web_bomb_0457</code>, <code>web_bomb_red_error</code>: three more cases; the last one has one error lit.</li>
+    <li><code>web_module_maze</code>, <code>_colours</code>, <code>_keys</code>: modules from close by.</li>
+    <li><code>trailer_front_0433</code>: a case almost from the front, with a yellow frame round one module and a plain cover in one bay.</li>
+    <li><code>trailer_side_right</code>, <code>_three_quarter</code>, <code>_side_plate</code>: the case while it turns.</li>
+    <li><code>trailer_error_0448</code>: 04.4 on the clock, one error, red light.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a still or in the edited trailer · <span class="lbl lb">B</span> official material · <span class="lbl lc">C</span> press and third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Case of 1.49 to 1, half as deep as it is high, two rows of three bays, ribs between them</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>solved from the corners of four frames, within 3 px of 1920</td></tr>
+<tr><td>Clock with a box for two errors and a round speaker above the figures</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_bomb_0300; places read on the straightened frame</td></tr>
+<tr><td>Figures of seven segments, dark ones visible; minutes and seconds, then seconds and hundredths</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_bomb_0300, steam_bomb_red_light</td></tr>
+<tr><td>A lamp at the upper right of each module, green when it is safe</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_bomb_red_light</td></tr>
+<tr><td>Yellow frame round the module in hand</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer_front_0433; here it is the focus of the keyboard</td></tr>
+<tr><td>Red light in the room</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_bomb_red_light; that an error causes it is ours</td></tr>
+<tr><td>The clock runs faster after an error, about 1.2 to 1.25 times</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on the trailer, which is edited</td></tr>
+<tr><td>The third error, or zero, ends it</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official material, as read by the dossier. Here it ends in paper</td></tr>
+<tr><td>Serial plate on a side, cells on the case</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_bomb_vr_0431, trailer_side_plate, steam_bomb_vr_words; the places and the look are ours</td></tr>
+<tr><td>Set-up case in two leaves: steps for time and number, two switches, red button, black screen, gauge</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_menu_case; places read on the straightened frame, own words</td></tr>
+<tr><td>Two errors make the clock run 1.5 times faster</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>not measured</td></tr>
+<tr><td>How the case turns and comes closer</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the durations are not in the sources</td></tr>
+<tr><td>MANIFOLD, DROP, TUMBLER, FLAGS, TAPE: look, rules and signs</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own. The manual of the game was not opened for this work</td></tr>
+<tr><td>The binder, its margin figures, the changed line, the red pencil, the report</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; no frame shows the binder’s place beside the case</td></tr>
+<tr><td>Name SIXBAY, Halden Ordnance Works, the school, people, workshop, lettering</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Timings: only stills and an edited trailer were used. The speed after one error comes from the dossier’s measurements; everything else that moves has our own rhythm.</li>
+<li>Reason of the red light: the frames show it with and without errors. Here an error turns it on for some seconds.</li>
+<li>Second face: the game has modules on the back too. Here the back has the maker’s plate and the winding key.</li>
+<li>Sides: no still shows them from the front. The left side with four wells, the lamp on top and the stamp on the base are ours.</li>
+<li>Edges: the game paints a worn, warm light on every edge. Here the light is computed and plainer.</li>
+<li>Not built: modules that ask for attention from time to time, the room where one chooses a mission, and the hands of virtual reality.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/ktane-bomb.md</code></li>
+<li>Stills and trailer: <a href="https://store.steampowered.com/app/341800/">Steam, Keep Talking and Nobody Explodes</a></li>
+<li>Pictures <code>web</code>: <a href="https://keeptalkinggame.com/">official site of the game</a></li>
+<li>People, dates and engine: <a href="https://en.wikipedia.org/wiki/Keep_Talking_and_Nobody_Explodes">Wikipedia</a></li>
+<li>Documentation post: <a href="ktane-bomb.md">ktane-bomb.md</a></li>
+  </ul>
+</section>
