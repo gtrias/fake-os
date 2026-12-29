@@ -45,19 +45,41 @@ test("no name of the game in the station, and a name of its own", () => {
 });
 
 async function visits() {
-  const { withChrome, sleep } = await import("../tools/chrome.mjs");
-  await withChrome(async ({ send, run, open, problems }) => {
+  const { withChrome, sleep } = await import("../tools/chrome.mjs"), WAIT = 15;
+  /* A call that Chrome does not answer is a failed check with the name of the call, and every check after it fails at once. */
+  let dead = null;
+  const answered = async (what, call) => {
+    if (dead) throw dead; let timer; const late = new Promise((_, no) => { timer = setTimeout(() => no(dead = new Error(`Chrome gave no answer in ${WAIT} s to ${what}`)), WAIT * 1000); });
+    try { return await Promise.race([call(), late]); } finally { clearTimeout(timer); }
+  };
+  const start = setTimeout(() => { throw new Error("FAIL Chrome started, but gave no answer to its first calls (/json, WebSocket, Page.enable, Runtime.enable, Log.enable, Network.enable)"); }, 30000);
+  await withChrome(async (chrome) => {
+    clearTimeout(start); const { origin, problems } = chrome;
+    const send = (method, params) => answered(`${method} ${JSON.stringify(params)}`, () => chrome.send(method, params)), run = (code) => answered("Runtime.evaluate " + code.slice(0, 160), () => chrome.run(code));
+    /* The page waits for its next frame and does not get it: only pass() moves the clock. And no check looks at a picture, so Chrome paints none:
+       it skips a root that lets everything through. Clicks, touches, focus and checkVisibility() do not see that; the one check that asks for opacity calls paint(). */
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: "requestAnimationFrame = (f) => { window.nextFrame = f; return 1; }; { const s = new CSSStyleSheet(); s.replaceSync(':root { opacity: 0; }'); document.adoptedStyleSheets = [s]; window.paint = () => { document.adoptedStyleSheets = []; }; }" });
+    /* The page before is still there for a moment, and complete: it is marked, and the new one has no mark. A question between the two may get no answer, so it is asked again. */
+    const open = async (path) => {
+      await run("window.before = true"); await send("Page.navigate", { url: origin + path }); let seen; const end = Date.now() + WAIT * 1000;
+      while (Date.now() < end) { seen = await Promise.race([chrome.run("window.before ? 'the page before' : window.RESCLOSA ? document.readyState : 'no RESCLOSA'"), sleep(1000).then(() => "no answer")]).catch((e) => e.message.split("\n")[0]); if (seen === "complete") return; await sleep(20); }
+      throw new Error(`${path} did not load in ${WAIT} s, last seen: ${seen}`);
+    };
     const VK = { Enter: 13, Tab: 9, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
-    const key = async (k, modifiers = 0) => { const p = { key: k, windowsVirtualKeyCode: VK[k] ?? k.toUpperCase().charCodeAt(0), modifiers, text: k === "Enter" ? "\r" : k.length === 1 ? k : undefined }; await send("Input.dispatchKeyEvent", { type: "keyDown", ...p }); await send("Input.dispatchKeyEvent", { type: "keyUp", ...p, text: undefined }); };
-    const page = async (width, { reduce = false } = {}) => { const touch = width < 600; await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] }); await send("Emulation.setDeviceMetricsOverride", { width, height: touch ? 740 : 900, deviceScaleFactor: 1, mobile: touch }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); await open("/uac-terminal/"); await run("document.fonts.ready.then(() => 1)"); };
+    const key = async (k, modifiers = 0) => { const p = { key: k, windowsVirtualKeyCode: VK[k] ?? k.toUpperCase().charCodeAt(0), modifiers, text: k === "Enter" ? "\r" : k.length === 1 ? k : undefined }; await Promise.all([send("Input.dispatchKeyEvent", { type: "keyDown", ...p }), send("Input.dispatchKeyEvent", { type: "keyUp", ...p, text: undefined })]); };
+    /* load: false is the start of a visit in the page that is already there. begin() makes everything new, as "Start again" does; only what is said of a fresh page needs a load. */
+    const page = async (width, { reduce = false, load = true } = {}) => { const touch = width < 600; await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] }); await send("Emulation.setDeviceMetricsOverride", { width, height: touch ? 740 : 900, deviceScaleFactor: 1, mobile: touch }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); if (!load) return run("RESCLOSA.begin()"); await open("/uac-terminal/"); await run("document.fonts.ready.then(() => 1)"); };
     const active = () => run(`(() => { const e = document.activeElement; return { main: document.querySelector("main").contains(e), bar: !!e.closest(".site-bar"), what: e.dataset.do ?? e.id, text: e.textContent.trim() }; })()`);
     const pass = (s) => run(`for (let t = 0; t < ${s}; t += .05) RESCLOSA.step(.05)`), state = (x) => run(`(() => { const B = RESCLOSA.base, U = RESCLOSA.ui; return ${x}; })()`);
+    const lamp = (n, dt) => run(`Array.from({ length: ${n} }, () => { RESCLOSA.step(${dt}); return document.querySelector("#stage").classList.contains("lamp"); })`);   /* is the red lamp on, after each step */
     const check = async (name, work) => { try { await work(); report(name); } catch (e) { report(name, e); } };
     const press = (touch) => async (what) => {   /* a real click or touch, on something that is really there */
       const p = await run(`(() => { const all = [...document.querySelectorAll(${JSON.stringify(what.startsWith("#") ? what : `[data-do="${what}"]`)})].filter((e) => e.checkVisibility() && !e.disabled); const e = ${touch} ? all.at(-1) : all[0]; if (!e) return null; e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = document.elementFromPoint(x, y); return { x, y, w: r.width, h: r.height, hit: e === hit || e.contains(hit) }; })()`);
       assert.ok(p, `${what} is not there`); assert.ok(p.hit, `${what} is covered`); if (touch) assert.ok(p.h >= 40 && p.w >= 40, `${what} is ${p.w} x ${p.h}`);
-      if (touch) { await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: p.x, y: p.y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); } else for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, button: "left", clickCount: 1, x: p.x, y: p.y });
-      await sleep(60);
+      if (touch) {   /* the click comes a little after the finger has left */
+        await run("window.clicked = new Promise((yes) => addEventListener('click', () => yes(true), { once: true, capture: true })); 1");
+        await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: p.x, y: p.y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); assert.ok(await run(`Promise.race([clicked, new Promise((no) => setTimeout(no, 5000, false))])`), `the touch on ${what} made no click`);
+      } else for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, button: "left", clickCount: 1, x: p.x, y: p.y });
     };
     const visit = async (go, menus, leave) => {   /* the whole way, with one kind of hand */
       await go("report"); for (let i = 0; i < 20 && await state("U.scene") !== "room"; i++) await go("#skip"); assert.equal(await state("U.scene"), "room");
@@ -75,29 +97,31 @@ async function visits() {
 
     await page(1440);
     await check("a fresh page: the focus is on the main button, with no click before", async () => { const a = await active(); assert.equal(a.what, "report"); assert.ok(a.main && !a.bar); });
+    await check("the clock of the page runs by itself, frame after frame", async () => { assert.ok(await run("(() => { const t = RESCLOSA.ui.now; for (const ms of [0, 40, 80]) { const f = nextFrame; nextFrame = null; f(ms); } return RESCLOSA.ui.now > t && !!nextFrame; })()")); });
     await check("the first Tab goes to another control of the tribute, not to the bar", async () => { await key("Tab"); const a = await active(); assert.ok(a.main && !a.bar, JSON.stringify(a)); assert.equal(a.what, "earlier"); });
     await check("the first Enter starts the report", async () => { await page(1440); await key("Enter"); assert.ok(await state("U.t") !== null); assert.equal(await run("location.pathname"), "/uac-terminal/"); assert.equal((await active()).what, "skip"); });
-    await check("with the focus lost, Tab and Enter still act in the tribute", async () => { await page(1440); await run("document.activeElement.blur()"); await key("Tab"); assert.equal((await active()).what, "report"); await run("document.activeElement.blur()"); await key("Enter"); assert.ok(await state("U.t") !== null); });
-    await check("the bar can still be reached with Shift+Tab", async () => { await page(1440); await key("Tab", 8); assert.ok((await active()).bar); });
+    await check("with the focus lost, Tab and Enter still act in the tribute", async () => { await page(1440, { load: false }); await run("document.activeElement.blur()"); await key("Tab"); assert.equal((await active()).what, "report"); await run("document.activeElement.blur()"); await key("Enter"); assert.ok(await state("U.t") !== null); });
+    await check("the bar can still be reached with Shift+Tab", async () => { await page(1440, { load: false }); await key("Tab", 8); assert.ok((await active()).bar); });
     await check("the report runs by itself: survey, gaps, map, dead post, call, visor, corridor", async () => {
-      await page(1440); await run("RESCLOSA.freeze()"); await key("Enter"); const text = () => run(`[...document.querySelectorAll(".layer.on")].map((l) => l.innerText).join(" ")`), saw = [];
+      await page(1440, { load: false }); await run("RESCLOSA.freeze()"); await key("Enter"); const text = () => run(`[...document.querySelectorAll(".layer.on")].map((l) => l.innerText).join(" ")`), saw = [];
       for (const [t, want] of [[1.5, /STARTING SURVEY/], [2.5, /SURVEY HAS GAPS/], [7.9, /FIRST FAULT:\s+NO READING/], [9.5, /NORTH UPLINK FEED:\s+SILENT\s+NO CARRIER/], [16, /Post 3 - SILENT/], [19.6, /CLOSING IN\s+DEAD FEEDER LOCATED/], [28, /FEEDER\s+FAULT/], [32, /VOICE LINE OPEN[\s\S]+thirty-one/]]) { await pass(t - await state("U.t")); saw.push([want, await text()]); }
       for (const [want, got] of saw) assert.match(got, want); await pass(42 - await state("U.t")); assert.equal(await state("U.scene"), "calibrate"); await pass(7.2); assert.equal(await state("U.scene"), "room"); assert.equal((await active()).what, "go:terminal");
     });
     await check("a whole visit with keys only", async () => {
-      await page(1440); await run("RESCLOSA.freeze()");
+      await page(1440, { load: false }); await run("RESCLOSA.freeze()");
       const go = async (what) => { const is = async () => (await active()).what === what.replace("#", ""); for (let i = 0; i < 60 && !await is(); i++) await key(i < 30 ? "ArrowRight" : "Tab"); assert.ok(await is(), `cannot reach ${what} by keyboard`); await key("Enter"); };
       await visit(go, null, () => key("Escape"));
     });
-    await check("a whole visit with the mouse", async () => { await page(1440); await run("RESCLOSA.freeze()"); const go = press(false); await visit(go, null, () => go("#back")); });
+    await check("a whole visit with the mouse", async () => { await page(1440, { load: false }); const go = press(false); await visit(go, null, () => go("#back")); });
     await check("a whole visit by touch, 360 px wide", async () => { await page(360); await run("RESCLOSA.freeze()"); const go = press(true); await visit(go, null, () => go("#back")); });
     await check("360 px: no screen is wider than the window, and its texts are 11 px or more", async () => {
+      await run("paint()");
       for (const scene of ["relay", "end", "calibrate", "room", "terminal", "power", "feed", "drone", "menus:map", "menus:kit", "menus:cells", "menus:log"]) { const [s, tab] = scene.split(":"); await run(`RESCLOSA.begin(4); ${tab ? `RESCLOSA.ui.tab = "${tab}";` : ""} RESCLOSA.show("${s}")`);
         assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), scene + " is too wide"); const small = await run(`[...document.querySelectorAll("main *")].filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !e.closest(".sr-only, .view") && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 11 && !e.matches(".tiny")).map((e) => e.textContent)`); assert.deepEqual(small, [], scene); }
     });
-    await check("menus: M opens them, Esc goes back to the screen before, every tab works", async () => { await page(1440); await run(`RESCLOSA.freeze(); RESCLOSA.show("power")`); await key("m"); for (const t of ["map", "kit", "cells", "log"]) { await run(`{ const b = document.querySelector('[data-do="tab:${t}"]'); b.focus(); b.click(); }`); assert.equal(await run(`document.querySelector('[role=tab][aria-selected=true]').dataset.do`), "tab:" + t); assert.equal((await active()).what, "tab:" + t); } await key("Escape"); assert.equal(await state("U.scene"), "power"); });
-    await check("less motion: no transition, no red lamp, the sight jumps", async () => { await page(1440, { reduce: true }); await run("RESCLOSA.freeze()"); await key("Enter"); await pass(14.6); assert.equal(await run(`document.querySelector("[data-id=sx]").getAttribute("transform")`), "translate(180 0)"); assert.equal(await run(`getComputedStyle(document.querySelector(".layer")).transitionDuration`), "0s"); for (let i = 0; i < 20; i++) { await pass(.1); assert.equal(await run(`document.querySelector("#stage").classList.contains("lamp")`), false); } });
-    await check("the red lamp comes every two seconds, and can be put out", async () => { await page(1440); await run("RESCLOSA.freeze()"); let n = 0, was = false; for (let i = 0; i < 100; i++) { await pass(.05); const on = await run(`document.querySelector("#stage").classList.contains("lamp")`); if (on && !was) n++; was = on; } assert.ok(n === 2 || n === 3, String(n)); await run(`document.querySelector('[data-do=lamp]').click()`); assert.match(await run(`document.querySelector('[data-do=lamp]').innerText`), /LAMP ON/); for (let i = 0; i < 45; i++) { await pass(.05); assert.equal(await run(`document.querySelector("#stage").classList.contains("lamp")`), false); } });
+    await check("menus: M opens them, Esc goes back to the screen before, every tab works", async () => { await page(1440, { load: false }); await run(`RESCLOSA.freeze(); RESCLOSA.show("power")`); await key("m"); for (const t of ["map", "kit", "cells", "log"]) { await run(`{ const b = document.querySelector('[data-do="tab:${t}"]'); b.focus(); b.click(); }`); assert.equal(await run(`document.querySelector('[role=tab][aria-selected=true]').dataset.do`), "tab:" + t); assert.equal((await active()).what, "tab:" + t); } await key("Escape"); assert.equal(await state("U.scene"), "power"); });
+    await check("less motion: no transition, no red lamp, the sight jumps", async () => { await page(1440, { reduce: true }); await run("RESCLOSA.freeze()"); await key("Enter"); await pass(14.6); assert.equal(await run(`document.querySelector("[data-id=sx]").getAttribute("transform")`), "translate(180 0)"); assert.equal(await run(`getComputedStyle(document.querySelector(".layer")).transitionDuration`), "0s"); assert.ok(!(await lamp(20, .1)).includes(true)); });
+    await check("the red lamp comes every two seconds, and can be put out", async () => { await page(1440, { load: false }); await run("RESCLOSA.freeze()"); const n = (await lamp(100, .05)).filter((on, i, all) => on && !all[i - 1]).length; assert.ok(n === 2 || n === 3, String(n)); await run(`document.querySelector('[data-do=lamp]').click()`); assert.match(await run(`document.querySelector('[data-do=lamp]').innerText`), /LAMP ON/); assert.ok(!(await lamp(45, .05)).includes(true)); });
     await check("sound is off until it is asked for", async () => { assert.equal(await run(`document.querySelector("#sound").getAttribute("aria-pressed")`), "false"); await key("n"); assert.equal(await run(`document.querySelector("#sound").getAttribute("aria-pressed")`), "true"); });
     await check("no errors in the console, no request outside", async () => assert.deepEqual(problems, []));
   });

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIMONERA — fiction-os</title>
+<meta name="description" content="The orange instruments of a small freighter. Ask for a berth, steer by the scanner, and set twelve crates of lemons down on the mark.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="TIMONERA controls">
+  <a href="../">← collection</a>
+  <strong>TIMONERA</strong>
+  <a href="../docs/elite-dangerous-cockpit.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound off</button>
+  </div>
+</nav>
+<main id="stage" tabindex="0" aria-label="Cockpit of the freighter Puput. Enter does the next step; the arrows steer.">
+  <div id="view">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="hud" role="img" aria-label="Dashboard: a round scanner with ten rings, the target at the left, the ship and its energy at the right"></canvas>
+    <i id="stick" hidden></i>
+    <section id="menu" aria-label="Berth" hidden></section>
+    <section id="panel" aria-label="Side panel" hidden><canvas id="tiles" width="1080" height="600" aria-hidden="true"></canvas><div id="sheet"></div></section>
+    <section id="chart" aria-label="Chart of the nearby suns" hidden>
+      <div id="column"></div>
+      <div id="map"><canvas id="suns" role="img" aria-label="The nearby suns on their poles. The list of suns is in the column."></canvas><p id="region">NEAR SIDE OF THE REEDS</p><p id="mode">CHART<br><small>Within one jump</small></p><div id="card"></div></div>
+    </section>
+  </div>
+  <div id="strip">
+    <p id="say"></p>
+    <button type="button" id="go"></button>
+    <div id="keys">
+      <button type="button" data-hold="slow"><span>Slower</span> <kbd>S</kbd></button>
+      <button type="button" data-hold="fast"><span>Faster</span> <kbd>W</kbd></button>
+      <button type="button" data-act="align"><span>Turn to</span> <kbd>A</kbd></button>
+      <button type="button" data-act="next"><span>Target</span> <kbd>T</kbd></button>
+      <button type="button" data-act="legs" aria-pressed="false"><span>Legs</span> <kbd>G</kbd></button>
+      <button type="button" data-act="left" aria-expanded="false"><span>Places</span> <kbd>Q</kbd></button>
+      <button type="button" data-act="right" aria-expanded="false"><span>Ship</span> <kbd>E</kbd></button>
+      <button type="button" data-act="chart" aria-expanded="false"><span>Chart</span> <kbd>M</kbd></button>
+    </div>
+  </div>
+  <p id="live" aria-live="polite"></p>
+</main>
+<noscript><p>This tribute needs JavaScript: the cockpit is drawn by the browser.</p></noscript>
+<script src="flight.js"></script>
+<script src="shapes.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

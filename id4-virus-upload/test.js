@@ -35,8 +35,9 @@ function load({ reduced = false } = {}) {
   }
   const window = { AudioContext, on: {}, addEventListener(t, fn) { this.on[t] = fn; }, matchMedia: () => ({ matches: reduced }) };
   let now = 0, seq = 0, frames = new Map();
-  vm.runInNewContext(app, { window, document, console, performance: { now: () => now },
-    requestAnimationFrame: (fn) => { frames.set(++seq, fn); return seq; }, cancelAnimationFrame: (id) => { frames.delete(id); } });
+  const page = { window, document, performance: { now: () => now },
+    requestAnimationFrame: (fn) => { frames.set(++seq, fn); return seq; }, cancelAnimationFrame: (id) => { frames.delete(id); } };
+  vm.compileFunction(app, Object.keys(page), { filename: "app.js" })(...Object.values(page));   /* in a vm context every use of Math is far slower */
   const SHAPE = { abcdef: 0, bc: 1, abdeg: 2, abcdg: 3, bcfg: 4, acdfg: 5, acdefg: 6, abc: 7, abcdefg: 8, abcdfg: 9, g: "-" };
   return {
     ids, heard, S: window.MINVA.S, M: window.MINVA, drawn: () => drawn, pending: () => frames.size,

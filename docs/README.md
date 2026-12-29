@@ -207,6 +207,10 @@ Each system has a documentation post with the following structure:
 
 - [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
 
+### Space: 1999 (1975–77)
+
+- [OBAGA](space-1999-moonbase-alpha.md): Homage to the big green screen, the keys without labels, the paper slips, the hand communicator, the monitors, and the punched cards, with its own name, world, people, story, texts, face, and lettering.
+
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
@@ -266,6 +270,10 @@ Each system has a documentation post with the following structure:
 ### Signalis (2022)
 
 - [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
+
+### Elite Dangerous (2014)
+
+- [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
 
 ### Watch Dogs (2014)
 
