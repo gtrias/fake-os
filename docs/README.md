@@ -107,6 +107,10 @@ Each system has a documentation post with the following structure:
 
 - [BALANDRA](walle-axiom.md): Tribute to the screens aboard the ship, with its own name, emblem, lettering, and text.
 
+### Blade Runner 2049 (2017)
+
+- [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
+
 ## Methodology
 
 All tributes follow the same methodology:

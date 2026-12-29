@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BESSONA — tribute to the police screens of Blade Runner 2049 (2017) · fake-os</title>
+<!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not from the film. -->
+  <nav class="views" aria-label="BESSONA screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">BESSONA — tribute to Blade Runner 2049 (2017)</span>
+    <button type="button" id="sound" aria-pressed="false">Sound off</button>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" role="tab" id="tab-archive" aria-controls="view-archive">F1 Strand archive</button>
+      <button type="button" role="tab" id="tab-dash" aria-controls="view-dash">F2 Patrol craft</button>
+    </span>
+  </nav>
+
+  <main>
+    <section class="view" id="view-archive" role="tabpanel" aria-labelledby="tab-archive">
+      <div class="screen" id="archiveScreen"></div>
+      <div class="console">
+        <p class="readout" id="archiveSay" role="status" aria-live="polite"></p>
+        <p class="keys" id="keys-error">
+          <button type="button" id="read">Enter Read by eye</button>
+        </p>
+        <p class="keys" id="keys-strips">
+          <button type="button" id="stripLeft">← Strip</button>
+          <button type="button" id="stripRight">Strip →</button>
+          <button type="button" id="filmBack">[ Film</button>
+          <button type="button" id="filmNext">] Film</button>
+          <button type="button" id="windUp">↑ Wind</button>
+          <button type="button" id="windDown">↓ Wind</button>
+          <button type="button" id="run" aria-pressed="false">Space Run</button>
+          <button type="button" id="lens" aria-pressed="false">Z Lens</button>
+          <button type="button" id="putA">A To side A</button>
+          <button type="button" id="putB">B To side B</button>
+          <button type="button" id="open">Enter Compare</button>
+        </p>
+        <p class="keys" id="keys-cards">
+          <button type="button" id="tab0">1 Origin</button>
+          <button type="button" id="tab1">2 Read out</button>
+          <button type="button" id="tab2">3 Tally</button>
+          <button type="button" id="tab3">4 Record</button>
+          <button type="button" id="check">V Check the strands</button>
+          <button type="button" id="other">X Other side</button>
+          <button type="button" id="back">Esc Films</button>
+          <button type="button" id="again">R Start again</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
+      <div class="screen" id="dashScreen"></div>
+      <div class="console">
+        <p class="readout" id="dashSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="look0">0 Whole panel</button>
+          <button type="button" id="look1">1 Flight</button>
+          <button type="button" id="look2">2 Engines</button>
+          <button type="button" id="look3">3 File</button>
+          <button type="button" id="helm" aria-pressed="true">P Auto-helm</button>
+          <button type="button" id="steerLeft">← Steer</button>
+          <button type="button" id="steerRight">Steer →</button>
+          <button type="button" id="faster">↑ Faster</button>
+          <button type="button" id="slower">↓ Slower</button>
+          <button type="button" id="call">C Call</button>
+          <button type="button" id="maker" aria-pressed="false">M Maker page</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
