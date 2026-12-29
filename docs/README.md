@@ -367,6 +367,10 @@ Each system has a documentation post with the following structure:
 
 - [SIXBAY](ktane-bomb.md): Homage to the case with six bays of the game, with its own name, modules, rules, signs and texts: a training charge that throws paper, and a binder with one line that a former pupil changed.
 
+### Dispatch (2025)
+
+- [CALLBOARD](dispatch-sdn.md): Homage to the dispatch desk of the game, with its own name, town, people, calls and texts: an evening at the telephone of a harbour town, where the chance is true only for who has listened.
+
 ### Avenue 5 (2020)
 
 - [LUSTRE DECK](avenue5-bridge.md): Homage to the two bridges of the series, with its own name, ship, lettering and texts: seven golden screens that do nothing useful, and a small damp deck with the course, a red warning and a hull scan.
