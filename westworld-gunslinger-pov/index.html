@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALIU — the eyes of an old guide · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and everything under the picture are fiction-os controls. The film has no text and no signs in this picture. -->
+  <nav class="site-bar" aria-label="CALIU screens">
+    <a href="../">← collection</a>
+    <strong>CALIU</strong>
+    <a href="../docs/westworld-gunslinger-pov.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-eyes" role="tab" aria-controls="eyes" aria-selected="true">Eyes <kbd>F1</kbd></button>
+        <button type="button" id="tab-desk" role="tab" aria-controls="desk" aria-selected="false">Night desk <kbd>F2</kbd></button>
+      </span>
+      <button type="button" id="help" aria-pressed="false" aria-controls="keys">Keys <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+    </div>
+  </nav>
+
+  <main id="stage" data-view="eyes">
+    <section id="eyes" role="tabpanel" aria-labelledby="tab-eyes">
+      <canvas id="eye" role="img" aria-label="What Caliu sees: the park as a mosaic of coloured blocks. The text under it says what is in front."></canvas>
+      <p id="blind" hidden>This picture is made on the graphics card with WebGL 2, and this browser does not offer it. The round can still be done with the text and the keys below.</p>
+      <div id="rule" aria-hidden="true"><i id="mark"></i></div>
+    </section>
+
+    <section id="desk" role="tabpanel" aria-labelledby="tab-desk" hidden>
+      <div id="room"></div>
+    </section>
+
+    <section id="board" aria-label="Controls">
+      <div class="tell">
+        <p id="say" role="status"></p>
+        <p id="ahead"></p>
+        <p id="gate"><span id="lamps" aria-hidden="true"></span><span id="count"></span> <time id="clock"></time></p>
+      </div>
+      <div class="set" id="set-eyes">
+        <button type="button" id="act" class="big">Look for someone</button>
+        <div class="group" role="group" aria-labelledby="l-name"><span id="l-name">What is it?</span>
+          <button type="button" data-name="visitor"><kbd>1</kbd> Visitor</button><button type="button" data-name="machine"><kbd>2</kbd> Machine</button><button type="button" data-name="fire"><kbd>3</kbd> Fire</button><button type="button" data-name="animal"><kbd>4</kbd> Animal</button></div>
+        <div class="group two" role="group" aria-labelledby="l-sight"><span id="l-sight">Sight <kbd>V</kbd></span>
+          <button type="button" data-sight="colour" aria-pressed="true">Full colour</button><button type="button" data-sight="heat" aria-pressed="false">Infrared</button></div>
+        <div class="group walk" role="group" aria-labelledby="l-walk"><span id="l-walk">Walk <kbd>arrows</kbd></span>
+          <button type="button" data-walk="left" aria-label="Turn left">←</button><button type="button" data-walk="on" aria-label="Walk on">↑</button><button type="button" data-walk="back" aria-label="Walk back">↓</button><button type="button" data-walk="right" aria-label="Turn right">→</button></div>
+      </div>
+      <div class="set" id="set-desk" hidden>
+        <button type="button" id="send" class="big">Send Caliu there</button>
+        <div class="group six" id="cameras" role="group" aria-labelledby="l-cam"><span id="l-cam">Camera on the near monitor</span></div>
+        <div class="group two" role="group" aria-labelledby="l-near"><span id="l-near">Room</span>
+          <button type="button" id="near" aria-pressed="false">Stand closer</button><button type="button" id="leave">Back to the eyes</button></div>
+      </div>
+    </section>
+
+    <section id="keys" class="sheet" aria-labelledby="keys-title" hidden>
+      <h2 id="keys-title">Keys</h2>
+      <dl>
+        <dt><kbd>Enter</kbd></dt><dd>the big key: look for someone, go closer, look longer</dd>
+        <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></dt><dd>visitor, machine, fire, animal</dd>
+        <dt><kbd>V</kbd></dt><dd>the other sight: full colour or infrared</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>turn and walk by yourself</dd>
+        <dt><kbd>N</kbd> <kbd>L</kbd></dt><dd>next one, look longer</dd>
+        <dt><kbd>F1</kbd> <kbd>F2</kbd></dt><dd>eyes, night desk</dd>
+      </dl>
+      <p>Pointer: drag the picture to turn. Click a figure to look at it, or the ground to walk there.</p>
+      <button type="button" id="close-keys">Close</button>
+    </section>
+
+    <section id="book" class="sheet" aria-labelledby="book-title" hidden>
+      <h2 id="book-title">Round book</h2>
+      <p id="book-sum"></p>
+      <ol id="book-rows"></ol>
+      <button type="button" id="again">Another evening</button>
+    </section>
+  </main>
+
+  <script src="texts.js"></script>
+  <script src="world.js"></script>
+  <script src="round.js"></script>
+  <script src="eye.js"></script>
+  <script src="room.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

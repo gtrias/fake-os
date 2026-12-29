@@ -247,6 +247,10 @@ Each system has a documentation post with the following structure:
 
 - [SOTAVEU](dark-knight-sonar.md): Homage to the wall of sonar screens, with its own name, town, people, voices, errand, and choice at the end.
 
+### Westworld (1973)
+
+- [CALIU](westworld-gunslinger-pov.md): Homage to the block vision of the robot, with its own name, park, people, machines, animals, and texts, two kinds of sight, and five lost visitors to find before the gate closes.
+
 ## Methodology
 
 All tributes follow the same methodology:
