@@ -159,6 +159,10 @@ Each system has a documentation post with the following structure:
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
 
+### Deus Ex (2000)
+
+- [NERVI](deus-ex-hud.md): Homage to the display, the menus, and the terminals, with its own name, depot, people, implants, icons, typefaces, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:

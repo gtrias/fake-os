@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NERVI — a body in the corner of the eye · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="nervi-text.woff" as="font" crossorigin>
+<link rel="preload" href="nervi-head.woff" as="font" crossorigin>
+<link rel="preload" href="nervi-even.woff" as="font" crossorigin>
+<link rel="preload" href="nervi-belt.woff" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar, the buttons under the picture and the status line are fiction-os chrome, not game interface. -->
+  <nav class="site-bar" aria-label="NERVI screens">
+    <a href="../">← collection</a>
+    <strong>NERVI</strong>
+    <a href="../docs/deus-ex-hud.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="theme" data-do="theme">Colour: <span id="theme-name">grey</span> <kbd>C</kbd></button>
+      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound <kbd>N</kbd></button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">NERVI</h1>
+    <div class="stage" id="stage" data-theme="grey">
+      <canvas id="scene" tabindex="0" role="img" aria-label="The depot of Marrow Lane, seen through your own eyes"></canvas>
+      <div id="corners" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+      <div id="hud">
+        <div id="cross" aria-hidden="true"></div>
+        <div id="vital" class="plate"></div>
+        <div id="compass" class="plate" aria-hidden="true"></div>
+        <div id="column" class="plate" role="group" aria-label="Implants"></div>
+        <div id="notice" class="plate" hidden></div>
+        <div id="call" class="plate" hidden></div>
+        <div id="read" class="plate" role="region" aria-label="Text" hidden></div>
+        <div id="pad" class="plate" role="group" aria-label="Keypad" hidden></div>
+      </div>
+      <div id="win" hidden></div>
+      <div id="belt" class="plate" role="group" aria-label="Belt"></div>
+    </div>
+
+    <p class="status" id="status"></p>
+    <p class="sr-only" id="live" role="status"></p>
+
+    <div class="deck" role="group" aria-label="Controls">
+      <div class="pad">
+        <button type="button" data-hold="left" aria-label="Turn left">↶ <kbd>←</kbd></button>
+        <button type="button" data-hold="ahead" aria-label="Walk ahead">▲ <kbd>W</kbd></button>
+        <button type="button" data-hold="right" aria-label="Turn right">↷ <kbd>→</kbd></button>
+        <button type="button" data-hold="stepLeft" aria-label="Step left">◀ <kbd>A</kbd></button>
+        <button type="button" data-hold="back" aria-label="Walk back">▼ <kbd>S</kbd></button>
+        <button type="button" data-hold="stepRight" aria-label="Step right">▶ <kbd>D</kbd></button>
+      </div>
+      <div class="acts">
+        <button type="button" class="go" data-do="act">Use <kbd>E</kbd></button>
+        <button type="button" data-do="open:bag">Inventory <kbd>I</kbd></button>
+        <button type="button" data-do="open:health">Health <kbd>H</kbd></button>
+        <button type="button" data-do="open:implants">Implants <kbd>M</kbd></button>
+        <button type="button" data-do="open:goals">Goals <kbd>G</kbd></button>
+        <button type="button" data-do="again">Start over</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>Tram nine cannot leave without its route key, which is behind the door at the end of the passage. The door wants four figures. Somebody in the office wrote them down.</p>
+      <p>Drag across the picture to look around. Tap a thing to walk to it and use it, or walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, turn with the arrows and press <kbd>E</kbd> when white corners hold it. <kbd>PgUp</kbd> and <kbd>PgDn</kbd> look up and down. <kbd>Esc</kbd> closes whatever is open.</p>
+      <p>The figure at the upper left is you: a part that is hurt goes from green to yellow. The bar beside it is the charge of your implants. The numbers of the belt are the keys <kbd>1</kbd> to <kbd>0</kbd>, and the implants answer to the keys on their icons.</p>
+      <p>In the inventory, drag a thing to another cell or tap the cell. With the keyboard, <kbd>Shift</kbd> and the arrows move the chosen thing, and a number puts it on the belt.</p>
+      <p>A terminal opens with a name and a password, or with the thaw: ten seconds to get in, and fifteen more before the line is traced. The camera of the passage goes to sleep at the watch panel.</p>
+    </details>
+  </main>
+  <script src="world.js"></script>
+  <script src="rules.js"></script>
+  <script src="texts.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
