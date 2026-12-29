@@ -203,6 +203,10 @@ Each system has a documentation post with the following structure:
 
 - [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
 
+### Stories Untold (2017)
+
+- [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
+
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
