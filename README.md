@@ -237,24 +237,8 @@ catalog/       Reference catalog: entries (*.jsonl), verification
 
 ```sh
 python3 -m http.server 8000
-# http://localhost:8000/        collection
-# http://localhost:8000/s2/     SGI terminal
-# http://localhost:8000/s1/     NEDRYLAND interface
-# http://localhost:8000/wopr/   WOPR interface
-# http://localhost:8000/alien/  Mother interface
-# http://localhost:8000/tron/  ENCOM OS interface
-# http://localhost:8000/blade-runner/  Esper interface
-# http://localhost:8000/hackers/  Gibson interface
-# http://localhost:8000/matrix/  Matrix interface
-# http://localhost:8000/star-trek/  LYRA interface
-# http://localhost:8000/her/  ONA interface
-# http://localhost:8000/minority-report/  VIDRE interface
-# http://localhost:8000/severance-mdr/  GARBELL interface
-# http://localhost:8000/eva-magi/  TRIA interface
-# http://localhost:8000/walle-axiom/  BALANDRA interface
-# http://localhost:8000/id4-virus-upload/  MINVA interface
-# http://localhost:8000/br2049-lapd/  BESSONA interface
-# http://localhost:8000/oblivion-tower-desk/  TALAIA interface
+# http://localhost:8000/          the collection
+# http://localhost:8000/<slug>/   one tribute
 # http://localhost:8000/catalog/  reference catalog
 ```
 
@@ -529,14 +513,47 @@ publishes it automatically; no backend configuration.
 
 ## Adding a new system
 
-1. Create the tribute in its own folder: `<slug>/index.html`, `style.css`,
-   `app.js` and `test.js`. Do not share code between systems until it repeats.
-2. Write its sheet in `sheets/<sheet>.html`. Copy an existing one and keep
-   its parts: `h1`, `subtitle`, and the sections Sheet, What it is, Real vs
-   invented, What is provisional and why, and Sources. The script stops and
-   names the part if one is missing. Labels A, A- and B are shown as sourced,
-   I as inferred, C as provisional, and — as not graded.
-3. Add one line to `systems.jsonl`, anywhere in the file:
+A tribute adds these files and lines, and nothing else:
+
+| File | What you do |
+|---|---|
+| `<slug>/` | the tribute: `index.html`, `style.css`, `app.js`, `test.js` |
+| `sheets/<slug>.html` | write the data sheet |
+| `docs/<slug>.md` | write the documentation post |
+| `docs/README.md` | add its entry to the list of posts |
+| `systems.jsonl` | add one line |
+| `thumbs/<slug>.webp`, `thumbs/<slug>-full.webp` | made by `tools/thumbs.mjs` |
+| `index.html`, `docs/*.html`, `catalog/index.html`, `catalog/data.json` | made by `tools/build.mjs`; never edit them |
+
+Do not add a card to `index.html`, a page `docs/<slug>.html` or a row to this
+README. `tributes/manifest.jsonl` gets its line only after the review.
+
+Run every command from the root of the repo.
+
+1. Build the tribute in `<slug>/` (lower case, digits and hyphens). Its page
+   needs the link back, `<a href="../">`, in the bar at the top. Do not share
+   code between systems until it repeats.
+2. Write the sheet. Start from a copy:
+   `cp sheets/br2049-lapd.html sheets/<slug>.html`. The file has no `<html>`,
+   `<head>`, navigation or footer; the script adds them. Keep these parts:
+
+   - `<h1>NAME — tribute to …</h1>` and `<p class="subtitle">…</p>`;
+   - one `<section>` each, with these exact `<h2>` titles: `Sheet`,
+     `What it is and what it shows`, `Real vs invented`,
+     `What is provisional and why`, `Sources and references`. Others, such as
+     `What the reference frames show`, are optional.
+
+   The script stops and names the part if one is missing. In `Real vs
+   invented`, labels A, A- and B are shown as sourced, I as inferred, C as
+   provisional, and — as not graded. Leave out what you do not know. Link the
+   sources; never link or show a file from `refs/` or `compare/`. Paths are
+   relative to `docs/`: `../<slug>/`, `<slug>.md`.
+3. Add one line to `systems.jsonl`, anywhere in the file. In the file it is a
+   single line; this is an example to copy:
+
+   ```json
+   {"slug":"my-system","system":"Name in the work","homage":"NAME","work":"Title","year":1995,"years":"1995","creator":"Director or studio","medium":"Film","kind":"Interface","status":"provisional","sheet":"my-system","thumbnail":{"alt":"What the capture shows, in one sentence."},"description":"What the visitor sees and does."}
+   ```
 
    | Field | Value |
    |---|---|
@@ -551,16 +568,41 @@ publishes it automatically; no backend configuration.
    | `sheet` | name of the file in `sheets/`, without `.html` |
    | `description` | text of the preview |
    | `thumbnail` | `alt`, and if needed `run`, `wait` and `crop` (next step) |
-   | `catalog` | optional, `name\|work` of its catalog entry |
+   | `catalog` | optional, `name\|work` of its entry in `catalog/entries/` |
    | `keywords` | optional, more words for the search |
 
-4. Take its capture with `node tools/thumbs.mjs <slug>` and look at the two
-   files in `thumbs/`. If the tribute starts on an empty screen, set
-   `thumbnail.run` (page script that brings it to a good state),
-   `thumbnail.wait` (ms before the capture) or `thumbnail.crop`
-   (`[x, y, width]`, always 5:3). Chrome is needed for this step only.
-5. Run `node tools/build.mjs`, then `node tools/build.mjs --check` and
-   `node tools/pages.test.mjs`. Commit the sources and the generated pages.
+4. Take the capture with `node tools/thumbs.mjs <slug>` (needs Chrome) and
+   look at the two files in `thumbs/`. It must show the screen of the tribute,
+   not an empty start or our buttons. If it does not, add to `thumbnail` and
+   run the command again:
+
+   - `run`: page script that brings the tribute to a good state, for example
+     `"run":"TORB.open('room')"`;
+   - `wait`: ms between that script and the capture, 2500 if not given;
+   - `crop`: `[x, y, width]` in px of a page 1280 wide, measured below the
+     top bar. The height is always 3/5 of the width.
+
+   Then write `alt` from what the capture shows.
+5. Render and check. All must pass:
+
+   ```sh
+   node tools/build.mjs
+   node tools/build.mjs --check
+   node tools/pages.test.mjs
+   node <slug>/test.js
+   ```
+
+6. Commit the sources, the two captures and the generated pages together.
+
+If a merge conflicts in a generated page, resolve `systems.jsonl` first (keep
+the lines of both sides), take either side of the page, and run
+`node tools/build.mjs` again.
+
+A branch in the old format (a card in `index.html` and a full page in
+`docs/<slug>.html`): move the contents of `<main>` to `sheets/<slug>.html`
+without the navigation, the header links and the "Back to the archive" links,
+turn `<footer class="ref-foot">` into a `<section>`, discard its changes to
+`index.html` and to the tables of this README, and go on from step 3.
 
 ## Sources and provisional points
 
