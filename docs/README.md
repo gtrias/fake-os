@@ -251,6 +251,10 @@ Each system has a documentation post with the following structure:
 
 - [CALIU](westworld-gunslinger-pov.md): Homage to the block vision of the robot, with its own name, park, people, machines, animals, and texts, two kinds of sight, and five lost visitors to find before the gate closes.
 
+### Starship Troopers (1997)
+
+- [ESTIMA](starship-troopers-nav.md): Homage to the navigation screens of the bridge, with real positions of the planets, own boat, ports, lettering, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
