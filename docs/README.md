@@ -95,6 +95,10 @@ Each system has a documentation post with the following structure:
 
 - [GRANA](kitt-dash.md): Tribute to the dashboard and voice module of seasons 3–4 with its own name, labels, and replies.
 
+### Cyberpunk 2077 (2020)
+
+- [CALITJA](cyberpunk-braindance.md): Tribute to the recording editor and the code matrix with its own name, scene, story, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
