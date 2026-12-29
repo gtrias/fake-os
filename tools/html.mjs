@@ -34,7 +34,7 @@ export function page({ root, current, title, description, script, main }) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="head"><div class="wrap"><a class="word" href="${root || "./"}">fiction-os</a><nav aria-label="Site">${nav(root || "./", "Index")}${nav(`${root}catalog/`, "Catalog")}</nav><a class="by" href="https://genar.me/#projects"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false"><path d="${MONOGRAM}"/></svg><span>by Genar Trias /</span><u>genar.me</u></a></div></header>
+<header class="head"><div class="wrap"><a class="word" href="${root || "./"}">fiction-os</a><nav aria-label="Site">${nav(root || "./", "Index")}${nav(`${root}catalog/`, "Catalog")}</nav><a class="by" href="https://genar.me/#archive"><svg viewBox="0 0 128 128" aria-hidden="true" focusable="false"><path d="${MONOGRAM}"/></svg><span>by Genar Trias /</span><u>genar.me</u></a></div></header>
 
 ${main}
 
