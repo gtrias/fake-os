@@ -195,6 +195,10 @@ Each system has a documentation post with the following structure:
 
 - [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
 
+### Johnny Mnemonic (1995)
+
+- [TERANYINA](johnny-mnemonic-cyberspace.md): A dark city of data, crossed with two gloves to find a lost fax.
+
 ## Methodology
 
 All tributes follow the same methodology:
