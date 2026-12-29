@@ -1,0 +1,106 @@
+<h1>ARNA — tribute to the ship’s terminal of Event[0]</h1>
+<p class="subtitle">A round screen, two colours of type, and a ship that has to be talked into opening a door</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Event[0]</td></tr>
+      <tr><th>Year</th><td>2016</td></tr>
+      <tr><th>Studio</th><td>Ocelot Society</td></tr>
+      <tr><th>System</th><td>The terminals through which one talks to Kaizen-85, the AI of a passenger ship built in an alternative 1985 (B).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours and the pace of the text are measured on images and trailers (A-); the talk, the rules of the letters and what sets off the broken pictures are ours.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#070d10" title="glass (A-)"></span><span class="swatch" style="background:#18c4e4" title="the machine (A-)"></span><span class="swatch" style="background:#fcf5ea" title="the person (A-)"></span><span class="swatch" style="background:#fcc81c" title="actions (A-)"></span><span class="swatch" style="background:#d5e179" title="lock (A-)"></span><span class="swatch" style="background:#a93b48" title="wrong code (A-)"></span><span class="swatch" style="background:#836d56" title="plastic, in our light (I)"></span></span>
+        #070d10, #18c4e4, #fcf5ea, #fcc81c, #d5e179, #a93b48, sampled on the frames (A-); plastic #836d56 (I).</td></tr>
+      <tr><th>Typography</th><td>Ubuntu Mono Bold, and its regular weight for the figures of the lock. The game’s typeface is not named in any source; laid over the corrected frames, the letters and their spacing coincide (I). Files cut to Latin, Ubuntu Font Licence 1.0.</td></tr>
+      <tr><th>Behavior</th><td>The visitor types freely. ARNA answers at about 20 letters a second, remembers names and earlier lines, changes her answers with her mood, and says so when she does not understand. A lock and a grid of letters open on the same screen. Everything works by keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>kaizen-terminal/</code> · <a href="../kaizen-terminal/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Event[0] the player is alone on a drifting ship with its AI, and types to it on terminals all over the ship. There are no menus and no lines to choose from. The screen is a round tube in a plastic case with a wooden band: the person writes in warm white, the machine answers in cyan, a box waits at the bottom, and a small figure looks out of the corner. When a door has a code, a program with four lime boxes takes the place of the talk.</p>
+  <h3>How the interactive version works</h3>
+  <p>The mail ship Filomena has been dark for 23 days, and a tug cannot find it. A signal lamp behind one door would show the way, but ARNA, who runs the ship, keeps the door shut and has a reason. The visitor has to learn the reason, answer it, find the four figures of the lock from what she tells, and take five of her words out of the bolt motor. The end asks for something that was promised earlier. The buttons under the screen are lines one can send instead of typing, and they are enough to finish.</p>
+  <p>There is no network and no language model: a parser of our own looks for some fifty subjects in each line, mends small typing errors, and keeps a memory and a temper. Rudeness closes doors and an apology opens them. The mood changes what she says and never the colour of the screen, because no frame shows that. The hooks <code>window.ARNA.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Images of the <a href="https://store.steampowered.com/app/470260/">store page on Steam</a>, and single frames of the two trailers and one short clip that it serves (second in the file). Frames filmed at an angle were corrected to the outer edge of the screen’s bezel before measuring.</p>
+  <ul class="frames">
+    <li>Image 1beac9: the talk, nearly from the front. Four turns, a half written line in the box, the figure in the corner.</li>
+    <li>Image 2fc81e: four amber lines, starting with “&gt;”, between two answers.</li>
+    <li>Images 271fd0 and 86671a: older turns darker than the last two.</li>
+    <li>Image e7f3d5: the whole case from the front, with keyboard, tape unit and sliders.</li>
+    <li>Images c81868 and 21c99e: the terminal off, standing on its cabinet in a quilted room.</li>
+    <li>Image b6bfb7: the same case on a kitchen counter.</li>
+    <li>Launch trailer, 33.8 s: a question and an answer in two sentences.</li>
+    <li>Launch trailer, 40.9 to 42.75 s: a door is asked for; the lock opens; a wrong code blinks red twice.</li>
+    <li>Launch trailer, 61.6 s: a camera picture with broken colours under yellow lines.</li>
+    <li>Launch trailer, 64.4 to 65.9 s: console lines, then a grid of 12 × 12 letters that changes from orange to green to white, with whole words in red.</li>
+    <li>Launch trailer, 71.37 and 71.43 s: blocks of broken pictures on maroon.</li>
+    <li>Launch trailer, 95 s: a hostile answer. The room is red, and the screen keeps its two colours.</li>
+    <li>Announcement teaser, 20.77 to 22.6 s: a white line, an empty screen, the box and the figure, a greeting.</li>
+    <li>Announcement teaser, 57.5 and 57.83 s: yellow bars with holes, then doubled yellow text.</li>
+    <li>Short clip, 5 to 9.9 s: a line is sent and answered, without a cut.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A-</span> seen in a frame · <span class="lbl lb">B</span> the makers’ own words · <span class="lbl lc">C</span> press · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> the tribute’s own, or not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Outline of the glass, places of text, box and figure, 47 to 50 letters a line</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>images 1beac9 and e7f3d5, which agree once corrected</td></tr>
+<tr><td>Warm white for the person, cyan for the machine, amber for actions, no names</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>images 1beac9 and 2fc81e</td></tr>
+<tr><td>About 20 letters a second, 0.08 s before the first, cursor with a period of 1.04 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on the short clip</td></tr>
+<tr><td>Turns before the last two are darker</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>271fd0; in 1beac9 four turns are still bright, so the rule is an inference</td></tr>
+<tr><td>Case, column, keyboard, tape unit and cabinet</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>traced on e7f3d5, 1beac9 and c81868; brand and texts are ours</td></tr>
+<tr><td>Switch-on: line 0.13 s, empty 0.10 s, then the box and a greeting</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>teaser; it may belong to the editing</td></tr>
+<tr><td>Four lime boxes; red 0.10 s, lime 0.23 s, red 0.20 s, empty</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>launch trailer, 42.37 to 42.87 s</td></tr>
+<tr><td>Grid of 12 × 12, orange, green, white and red, alert out of 25</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>launch trailer, 64.9 to 65.9 s</td></tr>
+<tr><td>Places and sizes of the broken blocks, bars and doubled text</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>what the pictures show is ours</td></tr>
+<tr><td>The machine answers according to its mood and how one treats it</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>store page; press speaks of nine states, here there are five (C)</td></tr>
+<tr><td>Slant of the machine’s type</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dossier reads it as italic; on the corrected frames both voices stand upright, and the slant is the angle of the camera. Kept at 4° so that the voices do not depend on colour alone</td></tr>
+<tr><td>How the letters are played</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the frames only show it being solved</td></tr>
+<tr><td>ARNA, the Filomena, its people, story, texts, moth, brand, room, door and lamp</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Suggested lines, goal and notes under the screen, whole-terminal button, keypad</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>help added by us</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default</td></tr>
+<tr><td>Screen in red light, broken camera picture, piano, kitchen</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>What sets off the broken pictures: unknown. Here it is the jammed bolt, once. They change more slowly than in the trailer, to avoid fast flashes.</li>
+<li>What the lock does when the code is right: no frame shows it.</li>
+<li>Rules, words and time of the letters: ours. The reading takes a minute, and can be slowed down.</li>
+<li>Switching off, and the screen going dark at the end: the switch-on line, used in reverse.</li>
+<li>Curve of the glass: only its outline is drawn. In the frames the lines of text bend a little.</li>
+<li>Light: the case has the dim light of image 1beac9, a little brighter. Other images show it yellower or greener.</li>
+<li>Hint in the box and older lines: brighter than in the frames, so that they can be read.</li>
+<li>Whether one can type while the machine answers: unknown. Here one can.</li>
+<li>Sounds: the dossier has no data on them.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/kaizen-terminal.md</code></li>
+<li>Images, trailers and clip: <a href="https://store.steampowered.com/app/470260/">Steam, Event[0]</a>, the official store page</li>
+<li>On the design: <a href="https://killscreen.com/previously/articles/event0/">Kill Screen, with Sergey Mohov</a> (2016), and <a href="https://killscreen.com/previously/articles/event0-will-break-humanity/">its review</a></li>
+<li>On the chatbot: <a href="https://gdcvault.com/play/1025081/Chatbot-Game-Manifesto-Golden-Rules">GDC Vault, Chatbot Game Manifesto</a> by Emmanuel Corno (2018); only its page was read</li>
+<li>On the game: <a href="https://en.wikipedia.org/wiki/Event_0">Wikipedia, Event 0</a></li>
+<li>Typeface: <a href="https://github.com/google/fonts/tree/main/ufl/ubuntumono">Ubuntu Mono</a>, Ubuntu Font Licence 1.0</li>
+<li>Documentation post: <a href="kaizen-terminal.md">kaizen-terminal.md</a></li>
+  </ul>
+</section>

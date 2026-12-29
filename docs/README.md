@@ -163,6 +163,10 @@ Each system has a documentation post with the following structure:
 
 - [NERVI](deus-ex-hud.md): Homage to the display, the menus, and the terminals, with its own name, depot, people, implants, icons, typefaces, and texts.
 
+### Event[0] (2016)
+
+- [ARNA](kaizen-terminal.md): Homage to the ship's terminal, its lock and its broken pictures, with its own name, ship, people, talk, figure, brand, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
