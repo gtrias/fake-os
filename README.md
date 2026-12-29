@@ -32,6 +32,7 @@ static HTML/CSS/JS, served as-is.
 | GALENA | Tribute to the Codec, *Metal Gear Solid* (1998) | `mgs-codec/` — available |
 | LLUERNA | Tribute to the end credits of *Portal* (2007) | `aperture-still-alive/` — available |
 | BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
+| VETLLA | Tribute to the terminal of the Swan station, *Lost* (2004–2010) | `lost-swan/` — available |
 
 ## Archive / encyclopedia
 

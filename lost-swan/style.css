@@ -1,0 +1,112 @@
+/* VETLLA — tribute to the green terminal of a 2004-2010 island series.
+   The set is drawn in index.html, in units of the corrected frame; its colours
+   are samples of that frame (A-). This sheet places it, dresses its keys and the
+   fake-os controls. */
+
+:root {
+  --ink: #cfd8d2;
+  --quiet: #93a299;
+  --edge: #33443b;
+  --lit: #6af57e;        /* phosphor (A-) */
+  --cap: #17282a;        /* key, dark side (A-) */
+  --glare: #b9ccd0;      /* key, lamp on its top (A-) */
+}
+
+* { box-sizing: border-box; }
+html { background: #0b0908; color: var(--ink); font: 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body { margin: 0; min-height: 100dvh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- navigation chrome (not part of the terminal) ---- */
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .75rem;
+  padding: .35rem .9rem; background: #12100e; border-bottom: 1px solid #26231f; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
+.views .sys { color: var(--quiet); }
+
+main { display: flex; justify-content: center; align-items: center; gap: 1rem 2.2rem; padding: .7rem; }
+
+/* ---- the set: 1125 x 1430 units ---- */
+.set {
+  position: relative; flex: none; overflow: hidden; container-type: inline-size;
+  --room: calc(100vw - 420px);
+  width: max(580px, min(1000px, var(--room), calc((100dvh - 66px) * 1125 / 1430))); aspect-ratio: 1125 / 1430;
+}
+.set:focus { outline: none; }
+.set:focus-visible { outline: 1px solid var(--edge); outline-offset: 3px; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.print { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }
+#tube { transition: opacity .25s; }
+.out #tube { opacity: 0; }
+/* The cursor blinks only while the terminal takes input (provisional). */
+.open #cursor { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 60% { opacity: 0; } }
+
+.keys { --u: calc(100cqw / 1125); }
+.key {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+  display: flex; align-items: flex-end; justify-content: center; padding: 0 0 calc(3 * var(--u)); border: 0;
+  border-radius: calc(4 * var(--u)); cursor: pointer; touch-action: manipulation;
+  font: 700 calc(var(--f) * var(--u))/1 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #eef6f4; white-space: nowrap;
+  background: linear-gradient(#d3e3e5, var(--glare) 42%, #6f8386 44%, var(--cap) 50%, #0d1a18);
+  user-select: none; -webkit-user-select: none;
+}
+.key:hover { filter: brightness(1.18); }
+.key.down, .key:active { background: linear-gradient(#a5b9bb, #8fa5a8 36%, #55686a 38%, #233a3c 44%, #142422); transform: translateY(calc(3 * var(--u))); }
+.key:focus-visible { outline: 3px solid #0a7a2a; outline-offset: 1px; z-index: 1; }
+
+/* ---- controls (not part of the terminal) ---- */
+.desk { flex: 0 1 330px; }
+.desk p { margin: 0 0 .9rem; }
+.lead, .hint { color: var(--quiet); }
+.hint { font-size: .85rem; }
+.facts { margin: 0 0 .9rem; border-block: 1px solid var(--edge); }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .45rem 0; }
+.facts dt { color: var(--quiet); }
+.facts dd { margin: 0; font-size: 1.2rem; font-variant-numeric: tabular-nums; word-spacing: .2em; }
+.status { min-height: 4.4em; }
+.buttons, .pad { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+.desk button {
+  min-height: 44px; padding: .5rem .9rem; font: inherit; color: var(--ink); background: #1a1815;
+  border: 1px solid var(--edge); border-radius: 3px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.desk button:hover { border-color: #6f8f7c; }
+.desk button:active, .desk button.down { background: #2b3a31; }
+.desk .main { flex: 1 1 100%; }
+.desk button[aria-disabled="true"] { color: #7d8a82; border-color: #26231f; cursor: default; }
+.desk button[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+.views a:focus-visible, .desk button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+kbd { font: inherit; color: var(--ink); }
+.pad { display: none; }
+
+/* No room for both: the controls go under the set. */
+@media (max-width: 1010px) {
+  main { flex-direction: column; }
+  .set { --room: calc(100vw - 42px); }
+  .desk { flex: none; width: min(100%, 620px); }
+  .status { min-height: 2.9em; }
+}
+
+/* Narrow screens: only the tube, cut from the drawing, and large keys. */
+@media (max-width: 680px) {
+  main { padding: 0; gap: 0; }
+  .set { width: 100%; aspect-ratio: 806 / 670; }
+  .scene { inset: auto; width: calc(100% * 1125 / 806); height: auto; left: calc(100% * -14 / 806); top: calc(100% * -51 / 670); }
+  .keys, .lead, .hint { display: none; }
+  .desk { padding: .5rem .8rem 1rem; }
+  .facts, .desk p { margin-bottom: .5rem; }
+  .facts div { padding: .25rem 0; }
+  .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-bottom: .6rem; }
+  .pad button { min-height: 48px; padding: 0; font-size: 1.15rem; }
+  .pad .exe { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; color: #04120a; background: var(--lit); border-color: var(--lit); }
+  .pad .exe:active { background: #46c95a; }
+  .buttons button { flex: 1 1 40%; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tube { transition: none; }
+  .open #cursor { animation: none; }
+  .key.down, .key:active { transform: none; }
+}
