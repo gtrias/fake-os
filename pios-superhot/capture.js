@@ -1,10 +1,10 @@
 "use strict";
 /* Captures in headless Chrome, and the whole story by keyboard and by finger.
    States are set through window.CALAIX, which is not part of the machine.
-   Usage: node piOS-superhot/capture.js <out-dir> [state ... | story | phone | calm] */
+   Usage: node pios-superhot/capture.js <out-dir> [state ... | story | phone | calm] */
 const fs = require("node:fs"), path = require("node:path"), CORE = require("./core.js"), { solve } = require("./capture.solve.js");
 const [, , outDir, ...wanted] = process.argv;
-if (!outDir) { console.error("usage: node piOS-superhot/capture.js <out-dir> [state ... | story | phone | calm]"); process.exit(2); }
+if (!outDir) { console.error("usage: node pios-superhot/capture.js <out-dir> [state ... | story | phone | calm]"); process.exit(2); }
 const clockAt = (h, m) => `A.now = new Date(2016, 1, 25, ${h}, ${m});`;
 const STATES = {
   s1_new: `${clockAt(21, 34)} A.at(1); A.files("", "spider.exe");`,
@@ -39,7 +39,7 @@ async function main() {
     const page = async (w, h, { calm = false, clear = true } = {}) => {
       await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 }); await send("Emulation.setTouchEmulationEnabled", { enabled: w < 500 });
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: calm ? "reduce" : "no-preference" }] });
-      await open("/piOS-superhot/"); if (clear) { await run("localStorage.clear()"); await open("/piOS-superhot/"); } await sleep(250);
+      await open("/pios-superhot/"); if (clear) { await run("localStorage.clear()"); await open("/pios-superhot/"); } await sleep(250);
     };
     const shot = async (name, clip) => { const r = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 } } : {}) }); fs.writeFileSync(path.join(outDir, `cap_${name}.png`), Buffer.from(r.data, "base64")); console.log(`cap_${name}.png`); };
     const ok = (v, what) => { console.log(`${v ? "ok  " : "FAIL"} ${what}`); if (!v) process.exitCode = 1; };
@@ -60,7 +60,7 @@ async function main() {
     if (all || rest.includes("story")) { // the whole story with nothing but keys, from a fresh visit
       await page(1366, 768);
       ok(await run("document.activeElement.id === 'screen'"), "story: the keyboard is in the machine from the start");
-      await key("Tab"); ok(await run("!document.activeElement.closest('.site-bar') && !!document.activeElement.closest('main')"), "story: the first Tab stays inside the tribute"); await key("Enter"); ok(await run("location.pathname === '/piOS-superhot/' && document.querySelector('details').open"), "story: and Enter opens its help"); await key("Enter"); await key("Tab", 8); ok(await run("document.activeElement.id === 'screen'"), "story: Shift and Tab go back");
+      await key("Tab"); ok(await run("!document.activeElement.closest('.site-bar') && !!document.activeElement.closest('main')"), "story: the first Tab stays inside the tribute"); await key("Enter"); ok(await run("location.pathname === '/pios-superhot/' && document.querySelector('details').open"), "story: and Enter opens its help"); await key("Enter"); await key("Tab", 8); ok(await run("document.activeElement.id === 'screen'"), "story: Shift and Tab go back");
       await key("Enter"); await key("Enter"); ok(await until("V.name === 'files'"), "story: Enter goes to the drawers"); ok(await until("V.call"), "story: somebody calls"); await shot("story_call"); await key("Enter");
       const talk = async (name) => { ok(await until("V.name === 'line'"), `story: ${name}`); for (let i = 0; i < 1500; i++) { const now = await run("(() => { const v = CALAIX.view; if (v.name !== 'line') return 'gone'; const m = v.script[v.i]; return m?.[0] !== 'y' ? 'wait' : v.typed >= m[1].length ? 'send' : 'type'; })()"); if (now === "gone") break; if (now === "wait") await sleep(60); else await key(now === "send" ? "Enter" : "k"); } };
       const climb = async (n) => { ok(await until(`V.name === 'spider' && V.n === ${n}`), `story: wall ${n + 1}`); for (const d of solve(CORE.WALLS[n])) await key(ARROW[d]); ok(await until("V.name === 'words'"), `story: wall ${n + 1} is climbed`); };

@@ -201,7 +201,7 @@ Each system has a documentation post with the following structure:
 
 ### Superhot (2016)
 
-- [CALAIX](piOS-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
+- [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
 
 ## Methodology
 

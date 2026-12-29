@@ -1,7 +1,7 @@
 "use strict";
 /* CALAIX: the rules, the disk, the whole story by its keys, and what must not be in the files.
    The page itself is used in Chrome, by keyboard and by finger, in capture.js (story, phone, calm, flash).
-   Run: node piOS-superhot/test.js */
+   Run: node pios-superhot/test.js */
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm"), assert = require("node:assert");
 const CORE = require("./core.js"), FONT = require("./font.js"), { solve } = require("./capture.solve.js");
 const { STEP, WALLS, PAPERS, TALKS, PACE, Spider, Lamps } = CORE, read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
@@ -83,8 +83,8 @@ function page({ calm = false, store = new Map() } = {}) {
 
 /* ---- the page's own order for the keyboard, and what must not be there ---- */
 const html = read("index.html"), after = html.slice(html.indexOf('id="screen"')); assert.ok(html.indexOf('class="site-bar"') < html.indexOf('id="screen"')); assert.ok(!/<a /.test(after), "no link after the screen: Tab and Enter stay in the tribute");
-const own = (html.replace(/<a href="\.\.\/docs[^>]*>/, "") + ["style.css", "app.js", "core.js", "font.js", "pictures.js", "screen.js"].map(read).join("\n")).replace(/docs\/piOS-superhot\.md/g, "");
+const own = (html.replace(/<a href="\.\.\/docs[^>]*>/, "") + ["style.css", "app.js", "core.js", "font.js", "pictures.js", "screen.js"].map(read).join("\n")).replace(/docs\/pios-superhot\.md/g, "");
 for (const no of [/super\s*hot/i, /\bpi\s?os\b/i, /omni/i, /guru/i, /file commander/i, /hot\s?switch/i, /mind control/i, /tree dude/i, /readme/i, /replays/i, /\w\.art\b/, /the core\b/i, /TRANSFER.MESSAGE/i, /INCOMING/i, /CHAT ENDED/i, /UPLOADING/i, /UP-FOL/, />FOLDER</, /--FILE->/, /"SUPER"|"HOT"/]) assert.ok(!no.test(own), `not ours: ${no}`);
-assert.ok(!/https?:\/\//.test(own), "no requests outside"); assert.ok(!systems().some((s) => s.homage === "CALAIX" && s.slug !== "piOS-superhot"), "the name is new");
+assert.ok(!/https?:\/\//.test(own), "no requests outside"); assert.ok(!systems().some((s) => s.homage === "CALAIX" && s.slug !== "pios-superhot"), "the name is new");
 function systems() { return fs.readFileSync(path.join(__dirname, "../systems.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l)); }
-console.log("piOS-superhot: ok");
+console.log("pios-superhot: ok");

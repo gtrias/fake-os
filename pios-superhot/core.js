@@ -117,7 +117,7 @@ const CORE = (() => {
   /** Lines no wider than n. */
   const wrap = (text, n) => { const out = []; let line = ""; for (const w of text.split(" ")) { if (line && line.length + 1 + w.length > n) { out.push(line); line = w; } else line = line ? `${line} ${w}` : w; } out.push(line); return out; };
 
-  // Letters a second and the cursor, measured in the game; the rest of the times too (docs/piOS-superhot.md).
+  // Letters a second and the cursor, measured in the game; the rest of the times too (docs/pios-superhot.md).
   const PACE = { start: 40, friend: 32, keeper: 15, on: .22, off: .42, settle: .5, dissolve: .9, ring: 1, still: 5.2, words: [.9, .8, 1, 1, 1, 1, 1] };
   return { STEP, PAPERS, TALKS, WALLS, PACE, Spider, Lamps, list, note, due, says, wrap, random };
 })();

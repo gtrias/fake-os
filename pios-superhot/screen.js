@@ -1,6 +1,6 @@
 "use strict";
 /* CALAIX: the tube. A page of characters, each cell bent into its place on the glass, with
-   its halo. The bend and the light are measured on the stills (docs/piOS-superhot.md). */
+   its halo. The bend and the light are measured on the stills (docs/pios-superhot.md). */
 const WHITE = 1, GREY = 2, RED = 3, DARK = 4, ALARM = 5; // ALARM: red where no red light helps it
 class Tube {
   constructor(canvas) {

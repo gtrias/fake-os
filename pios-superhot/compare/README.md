@@ -1,11 +1,11 @@
 # CALAIX — comparisons against the reference frames
 
-References in `../../refs/piOS-superhot/`: twelve stills of Interface In Game (`iig_`), two
+References in `../../refs/pios-superhot/`: twelve stills of Interface In Game (`iig_`), two
 of Steam (`ss_`), six frames of two animations of the Steam page (`ex_`) and 26 frames of the
 World of Longplays recording at archive.org (`wl_`, with the second). Nothing comes from
-YouTube. Addresses and rules in [docs/piOS-superhot.md](../../docs/piOS-superhot.md).
+YouTube. Addresses and rules in [docs/pios-superhot.md](../../docs/pios-superhot.md).
 
-Captures made with `node piOS-superhot/capture.js <out-dir>`: headless Chrome, the glass at
+Captures made with `node pios-superhot/capture.js <out-dir>`: headless Chrome, the glass at
 1920 × 1080, the clock stopped through `window.CALAIX`. Left: the game. Right: the tribute.
 
 | Montage | Frame | Note |

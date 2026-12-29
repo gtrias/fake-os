@@ -5,7 +5,7 @@
 Rebuild how the text computer around Superhot looks and works: a file manager on a
 curved glass, a chat, a warning, and red messages whose light leaves the window.
 Places, bend, colours and times are measured on frames. The reference dossier is
-`memory/research/piOS-superhot.md`. The frames are in `refs/piOS-superhot/`.
+`memory/research/piOS-superhot.md`. The frames are in `refs/pios-superhot/`.
 
 It is a homage, not a copy. The name, the people, the story, the games, the pictures,
 the two giant words, the labels and the lettering are the tribute's own. *Calaix* is
@@ -64,7 +64,7 @@ repeats every 24 steps, so a program can look at every state: the shortest ways 
 ## How it's built
 
 ```
-piOS-superhot/
+pios-superhot/
 ├── index.html        the screen, the row of keys for phones, the bar of the site
 ├── style.css         the place of the screen on the page
 ├── font.js           the alphabet, dot by dot, and the blocks and lines of a box
@@ -81,8 +81,8 @@ piOS-superhot/
 Plain HTML, CSS and JS: no build step, dependencies or outside requests.
 
 ```bash
-node piOS-superhot/test.js
-node piOS-superhot/capture.js <out-dir> [state ... | story | phone | calm | flash]
+node pios-superhot/test.js
+node pios-superhot/capture.js <out-dir> [state ... | story | phone | calm | flash]
 ```
 
 ## The page and the glass
@@ -162,9 +162,9 @@ second from the blocks to the last word.
 
 ## Visual references
 
-- **Live view:** [fiction-os.genar.me/piOS-superhot](https://fiction-os.genar.me/piOS-superhot/)
-- **Reference frames:** `refs/piOS-superhot/`
-- **Comparisons:** `piOS-superhot/compare/`
+- **Live view:** [fiction-os.genar.me/pios-superhot](https://fiction-os.genar.me/pios-superhot/)
+- **Reference frames:** `refs/pios-superhot/`
+- **Comparisons:** `pios-superhot/compare/`
 
 ## Sources
 
