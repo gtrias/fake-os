@@ -275,6 +275,10 @@ Each system has a documentation post with the following structure:
 
 - [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
 
+### Watch Dogs (2014)
+
+- [FANALER](ctos-profiler.md): Homage to the profiler of the game, with its own name, square, thirty people, faces, facts, wires, and texts, and an evening on which two of them can be helped.
+
 ## Methodology
 
 All tributes follow the same methodology:
