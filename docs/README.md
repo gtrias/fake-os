@@ -383,6 +383,10 @@ Each system has a documentation post with the following structure:
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
 
+### 2036 Origin Unknown (2018)
+
+- [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
+
 ### HighFleet (2021)
 
 - [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
