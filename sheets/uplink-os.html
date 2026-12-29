@@ -1,0 +1,103 @@
+<h1>DETOUR — tribute to the hacker’s gateway of Uplink</h1>
+<p class="subtitle">A black desktop with a map of the world, a route that goes the long way round, and a trace that follows it</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Uplink (in North America, Uplink: Hacker Elite)</td></tr>
+      <tr><th>Year</th><td>2001; the action is in 2010</td></tr>
+      <tr><th>Created by</th><td>Introversion Software. Design and programming, Chris Delay (C)</td></tr>
+      <tr><th>System</th><td>The desktop of the “gateway”, the machine from which the player connects to all others (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, colours, the map and the times of the code lock are measured on frames (A-). The pace of the trace, its beeps and all texts are ours.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#000000" title="background (A-)"></span><span class="swatch" style="background:#0000a8" title="bars (A-)"></span><span class="swatch" style="background:#4466cc" title="icons (A-)"></span><span class="swatch" style="background:#5d9ceb" title="land of the map (A-)"></span><span class="swatch" style="background:#011a6a" title="sea of the map (A-)"></span><span class="swatch" style="background:#23b3d3" title="login box (A-)"></span><span class="swatch" style="background:#00f8f8" title="progress (A-)"></span><span class="swatch" style="background:#c83838" title="attacked node (A-)"></span></span>
+        #000000, #0000a8, #4466cc, #5d9ceb, #011a6a, #23b3d3, #00f8f8, #c83838, sampled on the captures (A-).</td></tr>
+      <tr><th>Typography</th><td>A wide, square sans serif with rounded corners, not identified. The tribute draws its own from strokes. The login box uses a plain bold sans serif, as in the captures.</td></tr>
+      <tr><th>Behavior</th><td>The visitor takes five errands, buys programs, plans a route on the map, opens doors, does the work, sweeps the log and leaves before the trace arrives. A line at the bottom says what comes next. Works by keyboard, mouse and touch, from 360 px wide. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>uplink-os/</code> · <a href="../uplink-os/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Uplink the player is a hacker for hire, and never sees anything but this desktop. It has no windows with frames and no wallpaper: blue bars and icons on pure black. At the top are the clock, the address you are connected to, the speed of time and the programs that run. At the right, a small map of the world shows your route in white dots, and a panel under it shows what stands between you and the other end. The other machine fills the rest: a login box, a menu, files, records, logs. You connect over many other machines, because each of them makes the trace slower.</p>
+  <h3>How the interactive version works</h3>
+  <p>DETOUR takes its name from the longer way round. You run five errands for the Errand House, from a score locked in a closed music shop to a list with your own name on it. Every stop of a route holds a trace for some seconds, and holds only half in the next errand. A program is taken from the menu at the lower left and dropped on its target. The code lock spins and fixes its letters one by one, at the measured pace. If the trace arrives, the line is cut and you pay a fine. If you leave a line in a log, somebody walks back along your route. After three marks the gateway is closed, and you can take the last errand again. <kbd>N</kbd> goes to the next step, <kbd>P</kbd> opens the programs, <kbd>M</kbd> the map, <kbd>D</kbd> disconnects. The hooks <code>window.DETOUR.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Captures from <a href="https://store.steampowered.com/app/1510/">Steam</a> and <a href="https://www.gog.com/en/game/uplink_hacker_elite">GOG</a>, one from <a href="https://en.wikipedia.org/wiki/Uplink_(video_game)">Wikipedia</a>, and a <a href="https://archive.org/details/Uplink_SS_2012">player’s own recording</a> of 2007 on archive.org. Seconds are those of that recording.</p>
+  <ul class="frames">
+    <li>Steam: the desktop during an attack, with a cypher of 30 by 14 figures, two programs that run, the analyser with a red dashed square round the proxy, and a trace box at 48 seconds.</li>
+    <li>Steam: a person’s record with photo, and a stock exchange with a graph. The stock exchange is not built.</li>
+    <li>Steam: the older map, light blue with soft clouds, and a route over six machines.</li>
+    <li>Steam: the first connection, two monitors and two diamonds on a line.</li>
+    <li>Wikipedia: the login box and the code lock with eight letters.</li>
+    <li>GOG: login, list of machines with the nine keys, a file server with a mission beside it, the secure chat, and the later map with bright outlines. The later map is not built.</li>
+    <li>Recording, 8 to 41 s: first connection, registration, loading, list of checks, desktop.</li>
+    <li>Recording, 47, 56 and 139 s: the nine keys and the lists of machines.</li>
+    <li>Recording, 129 s: copying a file, with the memory at the right.</li>
+    <li>Recording, 196 and 314 s: the chat, the shop and the account.</li>
+    <li>Recording, 379 to 397 s: the code lock from the first letter to the last.</li>
+    <li>Recording, 406, 456, 860 and 982 s: sending money, a log, the security page and the menu of programs.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame or measured on a recording · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Places of the clock, address, speeds, small map, panel, icons and trace box</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on captures of 640 × 480 and 1024 × 768; both have the same layout</td></tr>
+<tr><td>Older map: light land, dark sea, soft edges, white squares and dots</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the coastline is Natural Earth in a Robinson projection, fitted on the capture; the clouds are ours</td></tr>
+<tr><td>Code lock: eight letters, from the left, 17.5 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, read four times a second; the letters lock at 2.5, 4.75, 7, 9, 11, 13.25, 15.25 and 17.5 s</td></tr>
+<tr><td>First connection: line, nine keys, answer; texts written letter by letter</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, read eight times a second; about 35 letters a second</td></tr>
+<tr><td>Menu lines that slide in from the left, one after the other</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 139 s</td></tr>
+<tr><td>Programs that run: a name between two arrows, over a bar</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>captures</td></tr>
+<tr><td>The bar is the share of the processor</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>it stands under a ruler from 0 to 100, two programs have equal bars, and one alone fills it</td></tr>
+<tr><td>Proxies stop changes, monitors start traces</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>players’ guides</td></tr>
+<tr><td>More stops, more time; logs left behind lead to you</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>players’ guides; the seconds of each stop, and that a used stop holds half, are ours</td></tr>
+<tr><td>Trace box “48s (45)”</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the meaning of the second number is not known; here it is how much of the way the trace has gone, in per cent (I)</td></tr>
+<tr><td>Beeps that come faster</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>described by players; pace and tone are ours</td></tr>
+<tr><td>The program that shows the trace has to be bought</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>it is on the price list, and the player of the recording has no trace box</td></tr>
+<tr><td>Cypher: figures that turn into grey zeros</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>one still picture; the movement is ours</td></tr>
+<tr><td>Name DETOUR, errands, people, machines, programs, prices, texts, icon with the path and the flag, portrait</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Addresses</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the game uses impossible ones; here they are from the ranges reserved for documentation</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+<tr><td>Stock exchange, console, news, ranking, chat with other hackers, later map, choice of the gateway’s town</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Trace: no permitted recording shows it counting. Here it counts real seconds, and the beeps go from one every 1.5 s to one every 0.15 s.</li>
+<li>What happens when you are caught: no frame shows it. Here the line is cut, with a fine and a mark.</li>
+<li>Times of copying, deleting, sweeping and of the proxy: chosen so that an errand takes a minute or two.</li>
+<li>The analyser is there from the start. In the game it is bought.</li>
+<li>The clock starts in March 2001, the year of the game. In the captures it shows 2010.</li>
+<li>Lettering: not identified. Ours follows the width and the square shapes, letter by letter it is different.</li>
+<li>On a narrow screen the parts stand one under the other. The original has one size only.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/uplink-os.md</code></li>
+<li>Captures: <a href="https://store.steampowered.com/app/1510/">Uplink on Steam</a></li>
+<li>Captures: <a href="https://www.gog.com/en/game/uplink_hacker_elite">Uplink: Hacker Elite on GOG</a></li>
+<li>Code lock, and facts about the game: <a href="https://en.wikipedia.org/wiki/Uplink_(video_game)">Wikipedia, Uplink</a></li>
+<li>Recording: <a href="https://archive.org/details/Uplink_SS_2012">“Uplink SS”, by Ian Bennett for Speed Demos Archive</a>, archive.org, played in 2007</li>
+<li>Rules, as players tell them: <a href="https://guide.modlink.net/section1.php">Modlink guide</a>, <a href="https://gog.com/forum/uplink/faq_the_perfect_trace_and_log_faq">GOG forum</a>, <a href="https://steamcommunity.com/app/1510/discussions/0/540744936053983966">Steam forum</a></li>
+<li>On its making: <a href="https://www.pcgamer.com/au/the-making-of-uplink">PC Gamer, “The making of Uplink”</a></li>
+<li>Coastline: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain</li>
+<li>Documentation post: <a href="uplink-os.md">uplink-os.md</a></li>
+  </ul>
+</section>

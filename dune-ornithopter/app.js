@@ -4,7 +4,7 @@ const SIROCCO = (() => {
   const $ = (id) => document.getElementById(id), stage = $("stage"), plate = $("plate"), lit = $("lit"), out = $("out"), F = FLIGHT, R = F.RAD;
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), slim = matchMedia("(max-width: 760px)");
   let S = F.fresh(), view = "near", chosen = "auto", names = true, paused = false, clock = 0, quiet = 0, newsUntil = 0, hinted = 0, raf = 0, last = 0, frozen = false;
-  const eye = { x: 0, y: 0, vx: 0, vy: 0 }, lens = [0, 0], look = { colours: structuredClone(GLASS.LIGHTS.warm), eye: [0, 0], burn: .06 }; let wind = 0, clear = 0, wave = 0, still = 0, cageBy = null;
+  const eye = { x: 0, y: 0, vx: 0, vy: 0 }, lens = [0, 0], look = { colours: structuredClone(GLASS.LIGHTS.warm), eye: [0, 0], burn: .06 }; let wind = 0, clear = 0, wave = 0, cageBy = null;
 
   /* ---- hands ---- */
   const held = new Map(); /* who holds → which way */
@@ -66,7 +66,7 @@ const SIROCCO = (() => {
   let engine = null, plates = "", box = null, L = null; try { engine = GLASS.make(lit); } catch (e) { console.warn(e); } let canvas2 = null;
   const plain = () => { canvas2 ??= Object.assign(document.createElement("canvas"), { id: "plain" }); lit.after(canvas2); canvas2.hidden = false; lit.hidden = true; engine = FLAT.make(canvas2); };
   if (!engine) plain(); let lost = 0; lit.addEventListener("webglcontextlost", (e) => { e.preventDefault(); glass = engine; lost++; plain(); wake(); }); let glass = null;
-  lit.addEventListener("webglcontextrestored", () => { if (lost > 2 || !glass) return; glass.build(); engine = glass; lit.hidden = false; canvas2.hidden = true; size.k = .2; size.n = 0; wake(); });
+  lit.addEventListener("webglcontextrestored", () => { if (lost > 2 || !glass) return; glass.build(); engine = glass; lit.hidden = false; canvas2.hidden = true; size.k = .3; size.n = 0; wake(); });
   /* The lit canvas begins small, grows while its pictures are quick, and shrinks at once after one of more than 400 ms.
      Below .3 nobody can read a sign: a machine that is too slow even for that gets the dials with plain lines. */
   const size = { k: .3, top: 1.5, most: 1.5, good: 0, bad: 0, slow: 0, n: 0, fixed: false };
@@ -110,8 +110,8 @@ const SIROCCO = (() => {
     plate.style.filter = METAL[view][state()]; if (view !== "cabin") return; const I = PLATE.INKS[state()], el = $("sky"); el.style.background = `linear-gradient(${I[0]},${I[1]})`; const [a, b] = el.querySelectorAll("i"), t = S.t; a.style.transform = `translate(${(t * 160) % 1800}px,${(t * 13) % 700}px)`; b.style.transform = `translate(${(t * 390) % 1100}px,${420 - (t * 24) % 420}px)`; const dark = { warm: .30, cold: .05, red: .045, green: .10 }[state()]; a.style.opacity = dark * (1 - clear); b.style.opacity = dark * .6 * (1 - clear);
     out.style.opacity = clear; if (clear > 0 && Math.abs(drawnWave - wave) > .02) { drawnWave = wave; PLATE.outside(onto(out), wave); }
   };
-  const paint = () => {
-    backs(); sky(); const k = lit.hidden ? canvas2 : lit; const scale = lit.hidden ? dpr() : Math.min(size.k * dpr(), Math.sqrt(2.6e6 / (box.W * box.H))); fit(k, scale); const t = performance.now(); engine.paint(things(), look, box.W, box.H); if (!lit.hidden && (size.n++ < 60 || size.n % 10 === 0)) { engine.wait(); if (size.n > 1 || performance.now() - t > 400) judge(performance.now() - t); }
+  const paint = (fine = 0) => {
+    backs(); sky(); const k = lit.hidden ? canvas2 : lit; const scale = lit.hidden ? dpr() : Math.min((fine || size.k) * dpr(), Math.sqrt(2.6e6 / (box.W * box.H))); fit(k, scale); const t = performance.now(); engine.paint(things(), look, box.W, box.H); if (!lit.hidden && !fine && (size.n++ < 60 || size.n % 10 === 0)) { engine.wait(); if (size.n > 1 || performance.now() - t > 400) judge(performance.now() - t); }
     document.documentElement.style.setProperty("--state", `rgb(${look.colours.lit.map((v) => Math.round(v * 255)).join()})`);
   };
 
@@ -131,8 +131,10 @@ const SIROCCO = (() => {
   };
   const frame = (now) => { raf = 0; const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60; last = now; let moving = false; for (let left = dt; left > 1e-4; left -= .034) moving = tick(Math.min(left, .034)) || moving;
     /* after a slow picture there is a pause as long as it was, so that a key finds the page free; a key ends the pause */
-    const start = performance.now(), due = urgent || !moving || took < 60 || start - painted > took; if (due) { urgent = false; paint(); painted = performance.now(); took = painted - start; } const growing = !lit.hidden && size.k < size.top && size.n < 40 && size.bad === 0; if (moving && !(paused && !growing) || growing || held.size || !due) raf = requestAnimationFrame(frame); else last = 0; };
-  let urgent = false, took = 0, painted = 0; const wake = () => { urgent = true; if (!raf && !frozen) raf = requestAnimationFrame(frame); };
+    const start = performance.now(), due = urgent || !moving || took < 60 || start - painted > took; if (due) { urgent = false; paint(); painted = performance.now(); took = painted - start; } const growing = !lit.hidden && !engine.soft && size.k < size.top && size.n < 40 && size.bad === 0; if (moving && !(paused && !growing) || growing || held.size || !due) raf = requestAnimationFrame(frame); else { last = 0; clearTimeout(rest); rest = setTimeout(finer, 250); } };
+  /* When all is at rest: one last picture, as fine as a third of a second allows */
+  let rest = 0; const finer = () => { if (raf || frozen || lit.hidden) return; const k = Math.min(size.most > 1 ? 1.5 : 1, size.k * Math.sqrt(300 / Math.max(took, 12))); if (k > size.k * 1.1) paint(k); };
+  let urgent = false, took = 0, painted = 0; const wake = () => { urgent = true; clearTimeout(rest); if (!raf && !frozen) raf = requestAnimationFrame(frame); };
   new ResizeObserver(wake).observe(stage); slim.addEventListener("change", () => { plates = ""; light(chosen); });
 
   /* ---- sound: all of it made here, off until asked ---- */
@@ -148,5 +150,5 @@ const SIROCCO = (() => {
 
   light("auto"); look_("near"); words(); book(); $("go").focus({ preventScroll: true });
   /* For tests and captures, not part of the machine */
-  return { get S() { return S; }, size, judge, look, tick, paint, get view_() { return view; }, get moving() { return raf !== 0; }, light, view: (v) => { autoView = false; look_(v); }, go, stick, names: (on) => { names = on; labels(); }, freeze: () => { frozen = true; cancelAnimationFrame(raf); raf = 0; }, cage: (m) => { cageBy = m; }, auto: (o) => { auto = o; }, set: (o) => { Object.assign(S, o); }, lens, sharp: (k) => { size.k = size.top = k; size.fixed = true; }, still: (o) => { if (o.wind !== undefined) wind = o.wind; if (o.clear !== undefined) clear = o.clear; }, settle: () => { words(); book(); for (let i = 0; i < 60; i++) for (const k in look.colours) look.colours[k] = [...GLASS.LIGHTS[state()][k]]; } };
+  return { get S() { return S; }, size, judge, look, tick, paint, get view_() { return view; }, get moving() { return raf !== 0; }, light, view: (v) => { autoView = false; look_(v); }, go, stick, names: (on) => { names = on; labels(); }, freeze: () => { frozen = true; clearTimeout(rest); cancelAnimationFrame(raf); raf = 0; }, cage: (m) => { cageBy = m; }, auto: (o) => { auto = o; }, set: (o) => { Object.assign(S, o); }, lens, sharp: (k) => { size.k = size.top = k; size.fixed = true; }, still: (o) => { if (o.wind !== undefined) wind = o.wind; if (o.clear !== undefined) clear = o.clear; }, settle: () => { words(); book(); for (let i = 0; i < 60; i++) for (const k in look.colours) look.colours[k] = [...GLASS.LIGHTS[state()][k]]; } };
 })();

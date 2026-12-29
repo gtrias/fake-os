@@ -47,7 +47,7 @@ dune-ornithopter/
 - **Range finder:** the white band has the way left, the black one the twelfths of it, the upper one the way flown.
 - **Inertia:** machine, ring, ball, cage and bands are pulled by springs with a mass, so that they swing a little.
 - **Signs:** 0 to 11, four roots with none, one or two strokes. A sign is learnt after 0.7 s in the window of the compass, the height or the speed. The notebook stays for the next flight.
-- **Pace:** the lit canvas begins at .3 of its size, grows while its pictures take less than 18 ms, and shrinks at once after one of more than 400 ms. When even the small one is too slow, plain lines take over. After a slow picture the page rests as long as the picture took, and a key ends that rest. When nothing moves, nothing is drawn.
+- **Pace:** the lit canvas begins at .3 of its size, grows while its pictures take less than 18 ms, and shrinks at once after one of more than 400 ms. When even the small one is too slow, plain lines take over. After a slow picture the page rests as long as the picture took, and a key ends that rest. When all is at rest there is one last fine picture, and then nothing is drawn.
 - **`prefers-reduced-motion`:** no shaking, no fade of the light, no waving at the end. The instruments still move, because they are the flight.
 
 **Controls:**
