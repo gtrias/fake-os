@@ -199,6 +199,10 @@ Each system has a documentation post with the following structure:
 
 - [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
 
+### Superhot (2016)
+
+- [CALAIX](piOS-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
