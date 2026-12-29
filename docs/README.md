@@ -343,6 +343,10 @@ Each system has a documentation post with the following structure:
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
 
+### The Hunger Games: Mockingjay – Part 1 (2014)
+
+- [HOLDFAST](mockingjay-d13.md): Homage to the command screens of the film, with its own name, mountain, people, and texts, a round amber scope that hears footsteps, and a door that closes on whoever was counted wrong until it opens again.
+
 ## Methodology
 
 All tributes follow the same methodology:
