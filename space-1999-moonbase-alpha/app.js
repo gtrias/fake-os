@@ -13,27 +13,28 @@
   const INTRO = "Obaga is a water station on the night side of a far world. Something knocks under the ice, and the drill has stopped. Does it go on?";
   const size = (page) => page.reduce((n, row) => n + row.length, 0); // letters of a page
   const fresh = () => ({
-    scene: "wall", part: "", stage: "open", end: null, clock: 0, beat: 0, frame: 0, blink: true, calm: calmQuery.matches,
+    scene: "wall", part: "", stage: "open", end: null, kept: false, clock: 0, beat: 0, frame: 0, blink: true, calm: calmQuery.matches,
     say: INTRO,
-    wall: { pages: story.OPENING, at: 0, page: story.OPENING[0], shown: calmQuery.matches ? size(story.OPENING[0]) : 0, wait: 0, picture: false },
-    squares: new Map([[12, "two"], [21, "block"], [44, "four"], [58, "steps"], [61, "moon"]]), rhythm: { next: 9, taps: [] },
+    wall: { pages: story.OPENING, at: 0, page: story.OPENING[0], shown: calmQuery.matches ? size(story.OPENING[0]) : 0, wait: 0, picture: false, told: false },
+    squares: new Map([[12, "two"], [21, "block"], [44, "four"], [58, "steps"], [61, "moon"]]), rhythm: { next: 9, taps: [], done: 0 },
     seen: {}, facts: new Set(), slips: [], read: new Set(), hours: 4,
     panels: { down: -1, plate: -1, busy: false, slip: null, fed: 0, held: false, far: false, focus: [7, 6] },
     hand: { on: false, call: false, talk: 0 }, knock: { at: [] },
     monitors: { at: { left: 0, right: 0, upper: 0, lower: 0 }, off: {}, hold: null, down: null },
-    cards: { down: null, fed: 0, out: null, held: false, lamps: false }, pumps: [],
+    cards: { down: null, fed: 0, out: null, held: false, lamps: false, kind: null }, pumps: [],
   });
   const G = OBAGA.G = fresh();
   let dirty = true, held = false, filmed = 0;
-  const seed = { n: 1999 }, dice = () => (seed.n = (seed.n * 48271) % 2147483647) / 2147483647;
+  const SEED = 1999, seed = { n: SEED }, dice = () => (seed.n = (seed.n * 48271) % 2147483647) / 2147483647;
 
   /* ---------- Sound: made here, off until asked for ---------- */
-  let audio = null, loud = false;
+  let audio = null, loud = false; const sounding = new Set();
   const tone = (freq, time, { type = "square", level = .04, to = freq, late = 0 } = {}) => {
     if (!loud) return;
     const o = audio.createOscillator(), v = audio.createGain(), at = audio.currentTime + late;
     o.type = type; o.frequency.setValueAtTime(freq, at); o.frequency.exponentialRampToValueAtTime(to, at + time);
     v.gain.setValueAtTime(level, at); v.gain.exponentialRampToValueAtTime(.0001, at + time); o.connect(v).connect(audio.destination); o.start(at); o.stop(at + time + .02);
+    sounding.add(o); o.onended = () => sounding.delete(o);
   };
   const SOUND = {
     letter: () => tone(1180, .018, { level: .012 }), key: () => tone(210, .035, { level: .05, to: 120 }), knock: () => tone(92, .24, { type: "sine", level: .32, to: 46 }),
@@ -90,7 +91,7 @@
   function plate(i) {
     if (!G.slips[i]) return;
     const [col, row] = G.slips[i], slip = story.slip(col, row);
-    Object.assign(G.panels, { slip, held: true, plate: i }); SOUND.key(); G.say = `Slip about ${story.COLUMNS[col].name}, shift ${row + 1}: ${slip.plain}`; refresh();
+    halt(); Object.assign(G.panels, { slip, fed: 1, held: true, plate: i }); SOUND.key(); G.say = `Slip about ${story.COLUMNS[col].name}, shift ${row + 1}: ${slip.plain}`; refresh();
   }
 
   /* ---------- The hand set, and the answer ---------- */
@@ -172,7 +173,7 @@
       if (P.far) out.push(act("near", "Go near the keys", () => { P.far = false; go("panels"); }, { main: true }));
       else {
         if (P.held) out.push(act("down", "Put the slip down", putDown, { main: true }));
-        out.push(act("back", "Step back", () => { P.far = true; P.held = false; go("panels"); G.say = "Eight banks, 128 panels. The one with the keys is in the middle."; refresh(); }));
+        out.push(act("back", "Step back", () => { P.far = true; halt(); go("panels"); G.say = "Eight banks, 128 panels. The one with the keys is in the middle."; refresh(); }));
       }
       out.push(wallAct(!P.held && !P.far && G.facts.size >= 2));
       if (stage === "called" || stage === "choose") out.push(act("to-hand", "Take the hand set", () => go("hand"), { main: !P.held && !P.far && G.facts.size >= 2 }));
@@ -191,7 +192,7 @@
       const C = G.cards, dry = G.kept && !C.held && G.pumps.length < 3;
       if (C.held) out.push(act("down", "Put the card down", putDown, { main: true }));
       else if (!C.lamps) out.push(act("card", "Take the card of your answer", () => takeCard("answer"), { main: !G.kept }));
-      out.push(act("lamps", C.lamps ? "Back to the desk" : "Look at the lamps", () => { C.lamps = !C.lamps; C.held = false; go("cards"); G.say = C.lamps ? (G.end ? "The black panels. Press the pumps in their order: 1, 2, 3." : "The black panels. The red lamps are the tank and the drill.") : "The desk of cards."; refresh(); if (C.lamps) focusMain(); }, { main: dry && !C.lamps }));
+      out.push(act("lamps", C.lamps ? "Back to the desk" : "Look at the lamps", () => { C.lamps = !C.lamps; halt(); go("cards"); G.say = C.lamps ? (G.end ? "The black panels. Press the pumps in their order: 1, 2, 3." : "The black panels. The red lamps are the tank and the drill.") : "The desk of cards."; refresh(); if (C.lamps) focusMain(); }, { main: dry && !C.lamps }));
       if (G.kept) out.push(act("restart", "Begin again", restart, { main: !C.held && G.pumps.length === 3 })); else out.push(wallAct());
     }
     if (narrow() && !G.panels.far && !(scene === "cards")) {
@@ -200,8 +201,18 @@
     }
     return out;
   }
+  /* What moves belongs to the place where it began: the paper, the card, the knocks and the voice stop when it is left.
+     A slip or a card that was not finished is gone; a slip that hangs from the printer stays there. */
+  function halt() {
+    const P = G.panels; if (P.busy) { P.slip = null; P.fed = 0; }
+    Object.assign(P, { down: -1, plate: -1, busy: false, held: false });
+    Object.assign(G.cards, { down: null, fed: 0, out: null, held: false, kind: null });
+    G.knock.at = []; G.hand.talk = 0;
+    for (const o of sounding) o.stop(); sounding.clear();
+  }
   function putDown() { G.panels.held = false; G.panels.plate = -1; G.cards.held = false; if (G.scene === "cards") { G.cards.fed = 0; G.cards.out = null; } refresh(); }
-  function restart() { Object.assign(G, fresh()); place(); refresh(); focusMain(); }
+  // From here on it is a first visit again: nothing of the old one goes on, not even its dice.
+  function restart() { halt(); Object.assign(G, fresh()); seed.n = SEED; filmed = 0; place(); refresh(); focusMain(); }
 
   /* The actions are buttons that stay while they are possible, so the keyboard keeps its place. */
   const shown = new Map(); let list = [];
@@ -235,7 +246,7 @@
   function go(scene, { focus = true } = {}) {
     const moved = G.scene !== scene; G.scene = scene;
     if (moved) {
-      G.part = ""; G.panels.held = G.cards.held = false; G.cards.out = null; G.cards.fed = 0;
+      G.part = ""; halt();
       if (scene === "wall" && G.stage === "ending" && !G.wall.told) { G.wall.told = true; showPages(story.ANSWERS[G.end].wall); G.say = "The wall writes it down."; if (!pagesLeft()) pagesDone(); }
       else { if (scene === "wall" && G.stage === "ask") showPages([story.ASK]); G.say = {
         wall: { open: INTRO, ask: "Ask the wall. What you learn opens ways to answer.", called: "The hand set is calling.", done: "The wall has written it down." }[G.stage] ?? "The wall waits for somebody with hands.",

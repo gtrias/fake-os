@@ -8,6 +8,7 @@ const fs = require("node:fs"), path = require("node:path"), vm = require("node:v
 const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const HTML = read("index.html"), SCRIPTS = ["letters.js", "story.js", "scenes.js", "rooms.js", "app.js"];
 
+const tools = {}, FADE = { addColorStop: (at, c) => { if (!(at >= 0 && at <= 1 && c)) assert.fail(`colour ${c} at ${at}`); } };
 /* One page per call, with its own clock. The bar is there too, so that Tab can be seen to stay away from it. */
 function open({ calm = false, width = 1200, height = 560 } = {}) {
   const listeners = {}, byId = new Map(); let waiting = [], now = 0, audio = 0, picture = [];
@@ -25,7 +26,7 @@ function open({ calm = false, width = 1200, height = 560 } = {}) {
     getBoundingClientRect() { return { left: 0, top: 0, width, height }; }
     getContext() { // draws nothing, but notes the text and stops at a number that is not one
       const g = this.pen ??= new Proxy({ measureText: (s) => ({ width: s.length * 10 }), createPattern: () => ({}), fillText: (s) => picture.push(s) }, {
-        get: (t, k) => t[k] ?? (/^create.*Gradient$/.test(String(k)) ? (...a) => { assert.ok(a.every(Number.isFinite), `${String(k)} ${a}`); return { addColorStop: (at, c) => assert.ok(at >= 0 && at <= 1 && c) }; } : (...a) => { assert.ok(!a.some((v) => typeof v === "number" && !Number.isFinite(v)), `${String(k)}(${a})`); }),
+        get: (t, k) => t[k] ?? (tools[k] ??= /^create.*Gradient$/.test(String(k)) ? (...a) => { assert.ok(a.every(Number.isFinite), `${String(k)} ${a}`); return FADE; } : (...a) => { for (const v of a) if (typeof v === "number" && !Number.isFinite(v)) assert.fail(`${String(k)}(${a})`); }),
         set: (t, k, v) => { assert.ok(v !== undefined && !Number.isNaN(v), `${String(k)} = ${v}`); t[k] = v; return true; },
       });
       return g;
@@ -59,6 +60,7 @@ function open({ calm = false, width = 1200, height = 560 } = {}) {
       if ((key === "Enter" || key === " ") && at.tagName === "BUTTON") at.fire("click");
     },
     click(id) { $(id).fire("click"); }, do(id) { assert.ok(page.acts().includes(id), `${id} is not in ${page.acts()}`); page.click(`act-${id}`); },
+    go(scene) { O.go(scene); },
     resize(w, h) { width = w; height = h; listeners.resize.forEach((fn) => fn({})); },
     enter(stage) { for (let i = 0; i < 20 && page.G.stage !== stage; i++) page.press("Enter"); assert.equal(page.G.stage, stage); },
   };
@@ -139,6 +141,49 @@ test("monitors: every key does what it says, and holding a trace lets you count"
 test("time alone turns the pages; with reduced motion nothing moves by itself", () => {
   const p = open(); p.pass(1); assert.ok(p.G.wall.shown > 15 && p.G.wall.shown < 25, "20 letters a second"); p.pass(25); assert.equal(p.G.stage, "ask"); const before = JSON.stringify([...p.G.squares]); p.pass(20); assert.notEqual(JSON.stringify([...p.G.squares]), before); assert.ok(p.G.squares.size < 16);
   const q = open({ calm: true }); assert.equal(q.G.wall.shown, 25); const squares = JSON.stringify([...q.G.squares]); q.pass(30); assert.equal(q.G.wall.at, 0); q.press("Enter"); q.press("Enter"); assert.match(q.G.wall.page.join(" "), /DO WE DRILL ON/); assert.equal(q.G.stage, "open", "the last page can be read"); q.press("Enter"); assert.equal(q.G.stage, "ask"); assert.equal(JSON.stringify([...q.G.squares]), squares); assert.equal(q.G.blink, true);
+});
+
+/* Every thing that moves, as a way to start it. The visit is at its end, so that "Begin again" is there. */
+const over = (p, end = "knock") => { p.G.facts.add("tonight"); p.G.facts.add("other"); Object.assign(p.G, { stage: "done", end, kept: true }); p.go("wall"); };
+const MOVING = {
+  "a page of the opening": () => {},
+  "a page of an answer": (p) => { over(p); p.do("again"); },
+  "the pages that refuse": (p) => { p.do("skip"); p.do("ask-decide"); },
+  "the call of the hand set": (p) => { p.do("skip"); p.do("ask-decide"); p.enter("called"); },
+  "the yard": (p) => { over(p); p.do("outside"); },
+  "the knock on the wall": (p) => { p.do("skip"); p.pass(8.9); },
+  "the printer": (p) => { over(p); p.go("panels"); p.click("key-7-6"); },
+  "a slip in the hand": (p) => { over(p); p.go("panels"); p.click("key-3-3"); p.pass(1.6); },
+  "an old slip while another is printed": (p) => { over(p); p.go("panels"); p.click("key-3-3"); p.pass(1.6); p.click("key-7-6"); p.pass(.3); p.click("plate-0"); },
+  "the voice": (p) => { over(p); p.go("hand"); p.click("tube"); },
+  "half a knock": (p) => { over(p); p.G.stage = "choose"; p.go("hand"); p.do("do-knock"); p.do("tap"); p.pass(.2); p.do("tap"); },
+  "a right knock, not yet heard": (p) => { over(p); p.G.stage = "choose"; p.go("hand"); p.do("do-knock"); for (const n of [2, 3, 1]) { for (let i = 0; i < n; i++) { p.do("tap"); p.pass(.1); } p.pass(.5); } assert.equal(p.G.stage, "knock"); },
+  "the traces": (p) => { over(p); p.go("monitors"); p.do("hold"); p.do("hold"); },
+  "the card": (p) => { over(p); p.go("cards"); p.do("card"); },
+  "a second card after the first": (p) => { over(p); p.go("cards"); p.do("card"); p.pass(1.2); p.do("down"); p.click("card-water"); },
+  "a card in the hand": (p) => { over(p); p.go("cards"); p.do("card"); p.pass(1.2); },
+  "the pumps": (p) => { over(p); p.go("cards"); p.do("lamps"); p.click("pump-1"); },
+};
+const state = (p) => JSON.stringify([p.G, p.say(), p.$("know").textContent, p.acts(), p.here()], (k, v) => (Object.prototype.toString.call(v) === "[object Set]" || Object.prototype.toString.call(v) === "[object Map]" ? [...v] : v));
+
+test("Begin again in the middle of anything is a first visit, at that moment and after it", () => {
+  const LATER = [0, .5, 2, 9], first = open(), wanted = LATER.map((s) => { first.pass(s); return state(first); });
+  assert.ok(first.G.rhythm.taps.length, "the time is long enough for the knock of the wall");
+  for (const [name, start] of Object.entries(MOVING)) for (const into of [0, .4]) {
+    const p = open(); start(p); p.pass(into); const at = `${name}, ${into} s`;
+    if (p.acts().includes("restart")) p.do("restart"); else p.O.restart();
+    LATER.forEach((s, i) => { p.pass(s); assert.equal(state(p), wanted[i], `${at}, then ${s} s`); });
+  }
+});
+
+test("leaving a place stops what moves there, and nothing of it is told in the next one", () => {
+  for (const [name, start] of Object.entries(MOVING)) for (const to of ["wall", "panels", "hand", "monitors", "cards"]) {
+    const p = open(); start(p); p.pass(.4); if (p.G.scene === "wall" || p.G.scene === to) continue;
+    p.go(to); const said = p.say(), { stage, end, kept } = p.G; assert.ok(!p.G.panels.busy && !p.G.panels.held && !p.G.cards.down && !p.G.cards.out && !p.G.knock.at.length, `${name} to ${to}`);
+    p.pass(3); assert.equal(p.say(), said, `${name} to ${to}`); same([p.G.stage, p.G.end, p.G.kept], [stage, end, kept]);
+  }
+  const p = open(); over(p); p.go("cards"); p.do("card"); p.pass(.4); p.do("lamps"); p.pass(3); assert.ok(!p.G.cards.held, "no card over the lamps"); p.do("lamps"); p.do("card"); p.pass(1.2); assert.ok(p.G.cards.held, "and it can be asked for again");
+  const q = open(); over(q); q.go("panels"); q.click("key-7-6"); q.pass(.4); q.do("back"); q.pass(3); assert.ok(q.G.panels.far && !q.G.panels.held); assert.equal(q.G.read.size, 0);
 });
 
 test("pointer: the screen, a key, the wall from afar, the hand set", () => {
