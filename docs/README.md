@@ -343,6 +343,10 @@ Each system has a documentation post with the following structure:
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
 
+### Pacific Rim: Uprising (2018)
+
+- [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
+
 ## Methodology
 
 All tributes follow the same methodology:
