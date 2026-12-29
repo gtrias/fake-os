@@ -15,7 +15,7 @@ const STATES = {
   /* the same moments as the six frames */
   f_zoom: `T.ui.clock = 21.4; T.skip(.04);`, f_clean: `${washed} W.setLamp(2.4); T.ui.clock = 40; T.skip(.04);`, f_check: `${picked} T.ui.clock = 33.1; T.skip(.04);`, f_valves: `T.view("valves"); W.turnValve(0); W.turnValve(0); T.skip(2); [1, 1, 1].forEach((i) => W.turnValve(i)); T.skip(2); [2, 2, 2, 2].forEach((i) => W.turnValve(i)); T.skip(.5);`, f_thread: `${open(2)} T.view("thread"); G.gaps = ["ring", "fork", "link"]; T.skip(.1);`, f_tanks: `${open(1)} T.view("tanks"); T.skip(.1);`,
 };
-const SHOTS = [["s1c_zoom", "Bond-NTTD-03-2.jpg", "f_zoom"], ["s1a_cleaning", "Bond-NTTD-01-2.jpg", "f_clean"], ["s1b_check", "Bond-NTTD-04-2.jpg", "f_check"], ["s2_valves", "Bond-NTTD-02-2.jpg", "f_valves"], ["s3_thread", "Bond-NTTD-05-2.jpg", "f_thread"], ["s4_tanks", "Bond-NTTD-06-2.jpg", "f_tanks"]];
+const SHOTS = [["compare_s1c_zoom", "Bond-NTTD-03-2.jpg", "f_zoom"], ["compare_s1a_cleaning", "Bond-NTTD-01-2.jpg", "f_clean"], ["compare_s1b_check", "Bond-NTTD-04-2.jpg", "f_check"], ["compare_s2_valves", "Bond-NTTD-02-2.jpg", "f_valves"], ["compare_s3_thread", "Bond-NTTD-05-2.jpg", "f_thread"], ["compare_s4_tanks", "Bond-NTTD-06-2.jpg", "f_tanks"]];
 
 (async () => {
   const { withChrome, sleep } = await import("../tools/chrome.mjs"); fs.mkdirSync(out, { recursive: true });
