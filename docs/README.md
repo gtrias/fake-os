@@ -203,6 +203,10 @@ Each system has a documentation post with the following structure:
 
 - [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
 
+### Stories Untold (2017)
+
+- [ESTOA](stories-untold.md): Homage to the adventure on the television, its tape, the bench, and the radio, with its own name, story, parser, box, seal, pictures, and lettering.
+
 ### Superhot (2016)
 
 - [CALAIX](pios-superhot.md): Homage to the file manager, the chat, and the red messages of the game's own system, with its own name, people, story, games, pictures, words, and lettering.
@@ -254,6 +258,18 @@ Each system has a documentation post with the following structure:
 ### Black Panther (2018)
 
 - [BALMA](black-panther-wakanda.md): Homage to the healing wall and the sand table, with its own name, valley, people, signs, and texts, a broken bone to close with sound, and eleven people to find in the sand.
+
+### Starship Troopers (1997)
+
+- [ESTIMA](starship-troopers-nav.md): Homage to the navigation screens of the bridge, with real positions of the planets, own boat, ports, lettering, and texts.
+
+### The Fifth Element (1997)
+
+- [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
+
+### Signalis (2022)
+
+- [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
 
 ## Methodology
 
