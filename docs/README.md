@@ -143,6 +143,10 @@ Each system has a documentation post with the following structure:
 
 - [RONDA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
 
+### Westworld, season 1 (2016)
+
+- [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
+
 ## Methodology
 
 All tributes follow the same methodology:

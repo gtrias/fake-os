@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGILA — a workshop of artificial people · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- fake-os chrome: navigation, message lines and buttons under the screens are not film UI -->
+  <nav class="views" aria-label="ARGILA screens">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">ARGILA — a workshop of artificial people</span>
+    <span class="tabs" role="tablist" aria-label="Screens">
+      <button type="button" id="tab-profile" role="tab" aria-controls="view-profile" data-do="view:profile">F1 · Profile</button>
+      <button type="button" id="tab-field" role="tab" aria-controls="view-field" data-do="view:field">F2 · Handset</button>
+      <button type="button" id="tab-room" role="tab" aria-controls="view-room" data-do="view:room">F3 · Watch room</button>
+    </span>
+    <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+  </nav>
+
+  <main>
+    <section id="view-profile" role="tabpanel" aria-labelledby="tab-profile">
+      <div class="tablet" id="tablet">
+        <svg id="base" class="p-base" viewBox="0 0 1365 1100" aria-hidden="true"></svg>
+        <svg id="nodes" class="p-nodes" viewBox="470 285 720 805" aria-hidden="true"></svg>
+        <svg id="wheel" class="p-wheel" viewBox="0 62 966 966" role="img" aria-label="Wheel of 120 traits. Use the list and the slider under the tablet to change one."></svg>
+        <svg id="loupe" class="p-loupe" viewBox="333 70 300 300" aria-hidden="true"></svg>
+        <svg id="head" class="p-head" viewBox="775 40 590 215" role="img" aria-label="Portrait and vital signs"></svg>
+        <svg id="bars" class="p-bars" viewBox="1035 255 330 755" role="img" aria-label="Five main traits, from 1 to 20"></svg>
+        <div id="confirm" class="confirm" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText" hidden>
+          <p id="confirmTitle" class="t"></p>
+          <p id="confirmText"></p>
+          <p class="keys"><button type="button" id="confirmNo" data-do="cancelConfirm">Go back</button><button type="button" data-do="confirm">Confirm again</button></p>
+        </div>
+      </div>
+
+      <div class="dock">
+        <p class="answer" id="answer" role="status" aria-live="polite"></p>
+        <div class="knob" role="group" aria-label="Change one trait">
+          <label class="pick"><span class="vh">Trait</span><select id="trait"></select></label>
+          <button type="button" data-do="less" aria-label="Lower">−</button>
+          <input type="range" id="value" min="1" max="20" step="1" aria-label="Value, from 1 to 20">
+          <button type="button" data-do="more" aria-label="Raise">+</button>
+          <output id="reading" for="value"></output>
+          <button type="button" id="upload" class="go" data-do="upload">Upload</button>
+          <button type="button" id="cancel" data-do="cancel">Cancel</button>
+          <button type="button" id="undo" data-do="undo">Undo</button>
+        </div>
+      </div>
+
+      <div class="console">
+        <div class="keys" role="group" aria-label="Ask"><span class="lab">Ask</span><span id="questions" class="keys"></span></div>
+        <div class="keys" role="group" aria-label="Person"><span class="lab">Person</span><span id="people" class="keys"></span></div>
+        <div class="keys"><span class="lab">View</span>
+          <button type="button" id="radarBtn" data-do="radar" aria-pressed="false">Radar</button>
+          <button type="button" data-do="locate">Find on the handset</button></div>
+        <p class="hint">Press a name on the wheel, then drag outwards or inwards, or drag the five columns. By keyboard: <kbd>←</kbd> <kbd>→</kbd> trait, <kbd>↑</kbd> <kbd>↓</kbd> value, <kbd>O</kbd> other ring, <kbd>1</kbd>–<kbd>5</kbd> main traits, <kbd>Enter</kbd> upload, <kbd>Esc</kbd> cancel, <kbd>Z</kbd> undo, <kbd>R</kbd> radar, <kbd>Q</kbd> next question, <kbd>P</kbd> next person, <kbd>M</kbd> sound. A value over 16 asks for a second confirmation.</p>
+      </div>
+    </section>
+
+    <section id="view-field" role="tabpanel" aria-labelledby="tab-field" hidden>
+      <div class="pair">
+        <div class="handset" id="handset">
+          <canvas id="ground" aria-hidden="true"></canvas>
+          <svg id="hand" viewBox="0 0 440 1085" role="img" aria-label="Handset with a contour map"></svg>
+        </div>
+        <div class="console">
+          <p class="answer" id="handSay" role="status" aria-live="polite"></p>
+          <div class="keys" id="handKeys"></div>
+          <div class="keys" role="group" aria-label="Find a person"><span class="lab">Find</span><span id="findPeople" class="keys"></span></div>
+          <p class="hint">Touch the mark on the map to open its menu, then call. By keyboard: <kbd>Enter</kbd> menu, then call; <kbd>H</kbd> holds the line, <kbd>E</kbd> hangs up, <kbd>T</kbd> changes who answers, <kbd>G</kbd> shows the ground. On the ground: arrows move, <kbd>+</kbd> <kbd>−</kbd> zoom, <kbd>[</kbd> <kbd>]</kbd> turn, <kbd>I</kbd> <kbd>K</kbd> tilt, <kbd>S</kbd> next sector, <kbd>G</kbd> goes back.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+      <canvas id="room" class="room" role="img" aria-label="Dark round room with a red wall, a relief model and touch consoles"></canvas>
+      <canvas id="desk" class="desk" role="img" aria-label="Touch console: map, cameras, people, hour dial and lamps"></canvas>
+      <div class="console">
+        <p class="answer" id="roomSay" role="status" aria-live="polite"></p>
+        <div class="keys" role="group" aria-label="Follow a person"><span class="lab">Follow</span><span id="watch" class="keys"></span></div>
+        <div class="keys">
+          <label class="hour">Hour <input type="range" id="hour" min="0" max="23.5" step="0.5"><output id="hourOut" for="hour"></output></label>
+          <button type="button" data-do="turn:-1" aria-label="Turn the relief left">↺</button>
+          <button type="button" data-do="turn:1" aria-label="Turn the relief right">↻</button>
+          <button type="button" id="closer" data-do="close" aria-pressed="false">Closer to the relief</button>
+          <button type="button" data-do="openProfile">Open the profile</button>
+          <button type="button" data-do="locate">Find on the handset</button>
+        </div>
+        <p class="hint">Drag the relief to turn it. On the console: a portrait follows a person, a small square lights a part of the relief, the ring with dots sets the hour, a camera goes to the big window. By keyboard: <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> <kbd>↓</kbd> hour, <kbd>1</kbd>–<kbd>5</kbd> person, <kbd>C</kbd> closer, <kbd>Enter</kbd> profile.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="people.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
