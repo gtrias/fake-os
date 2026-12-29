@@ -199,6 +199,10 @@ Each system has a documentation post with the following structure:
 
 - [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
 
+### Avatar (2009)
+
+- [LLINDAR](avatar-ops-holotable.md): Homage to the link room and the operations table, with its own name, sleeper, head, isle, texts, and errand.
+
 ## Methodology
 
 All tributes follow the same methodology:
