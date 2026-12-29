@@ -62,6 +62,7 @@ h2 { margin: 12px 0 4px; font-weight: 600; font-size: 14px; color: var(--soft); 
 .site-bar + main :focus-visible { position: relative; z-index: 1; }
 #words .trips { margin: 0; }
 
+@media (min-width: 760px) and (max-width: 1420px) { #keys { font-size: 12px; } #keys kbd { font-size: 10px; padding: 2px 3px; } }
 @media (max-width: 1180px) { h1 { font-size: 19px; } body { font-size: 14px; } #words, #hands { padding: 10px 12px; } #words { left: 12px; bottom: 12px; } #hands { right: 12px; bottom: 12px; } #hands button { padding: 3px 5px; } #keys kbd { display: none; } }
 @media (max-height: 800px) and (min-width: 760px) { #note, #news { min-height: 4.3em; } #news { margin-top: 8px; padding-top: 6px; } }
 

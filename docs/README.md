@@ -275,6 +275,10 @@ Each system has a documentation post with the following structure:
 
 - [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
 
+### Heart of Darkness (1998)
+
+- [NEST](heart-of-darkness-os.md): Homage to the computer of the tree house, with its own name, boy, goat, ship, things, files, and texts, a prompt that can be taught new words, and a flight to finish.
+
 ### Signalis (2022)
 
 - [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
@@ -307,6 +311,10 @@ Each system has a documentation post with the following structure:
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
 
+### Five Nights at Freddy's (2014)
+
+- [MAINSPRING](fnaf-security-office.md): Homage to the camera monitor and the office of the game, with its own name, museum of clocks, rooms, pictures, lettering, and texts, and somebody in a hood to find out about.
+
 ### The Batman (2022)
 
 - [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
@@ -330,6 +338,22 @@ Each system has a documentation post with the following structure:
 ### Watchmen (2019)
 
 - [NIGHTJAR](watchmen-owlship.md): Homage to the flight screens of the airship, with its own name, codes, map, town, people and texts: a wheel with a screen in its middle, a window with one lamp, five more screens, and a night of flood with twelve people on the roofs.
+
+### Ready Player One (2018)
+
+- [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
+
+### Wing Commander (1990)
+
+- [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
+
+### Pacific Rim: Uprising (2018)
+
+- [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
+
+### Star Wars: X-Wing (1993)
+
+- [LONGSPUR](xwing-cockpit.md): Homage to the fighter cockpit of the game, with its own name, craft, painting, lettering, places, and texts, two radars that tell the truth, and a slow tug that must not be lost.
 
 ## Methodology
 

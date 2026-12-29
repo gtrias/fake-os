@@ -14,7 +14,7 @@ window.WHEEL = (() => {
   ];
   const hit = (x, y) => { const k = KEYS.find((q) => x > q.x - 8 && x < q.x + 96 && y > q.y - 6 && y < q.y + 42); return k ? k.id : x > 782 && x < 1102 && y > 562 && y < 612 ? "call" : null; };
   const key = (p, k, on, small) => { const solid = on ?? k.solid; if (solid) p.box(k.x + 1, k.y + 1, 87, 35, 0, "", "#a4a4a2"); else p.box(k.x, k.y, 88, 36, 2.6, p.GREY); p.text(k.text, k.x + 44, k.y + 18, small ? 18 : 15.5, { a: "c", c: solid ? p.INK : k.bright ? p.WHITE : p.GREY, gap: small ? 0 : .7 }); };
-  const bar = (p, x, y, w, h, one, dot, more, tx, fill, c = 16) => { p.box(x, y, w, h, 2.6, p.GREY, fill); p.text(one, x + (c < 16 ? 9 : 15), y + h / 2 + .5, c, { gap: .6 }); p.box(dot - 3, y + h / 2 - 3.5, 6, 6, 0, "", p.WHITE); const long = [...more].length * c * .92; p.text(more, Math.max(dot + 12, Math.min(tx, x + w - long - 12)), y + h / 2, c, { gap: .5 }); };
+  const bar = (p, x, y, w, h, one, dot, more, tx, fill, c = 16) => { p.box(x, y, w, h, 2.6, p.GREY, fill); p.text(one, x + (c < 16 ? 9 : 15), y + h / 2 + .5, c, { gap: .6 }); p.box(dot - 3, y + h / 2 - 3.5, 6, 6, 0, "", p.WHITE); const room = x + w - dot - 26, long = [...more].length * c * .98, k = Math.min(1, room / long); p.text(more, Math.max(dot + 13, Math.min(tx, x + w - long * k - 12)), y + h / 2, c * k, { gap: k * .7 }); };
 
   /* The horizon alone: here in the middle of the screen, and again, whole, in the middle of the dials. */
   const horizon = (p, v, { small = false, full = false } = {}) => {

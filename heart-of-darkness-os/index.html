@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEST — a machine built in a tree house · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT part of the machine. -->
+  <nav class="site-bar" aria-label="NEST screens">
+    <a href="../">← collection</a>
+    <strong>NEST</strong>
+    <a href="../docs/heart-of-darkness-os.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-computer" role="tab" aria-selected="true">Computer <kbd>F1</kbd></button>
+        <button type="button" id="tab-room" role="tab" aria-selected="false">Tree house <kbd>F2</kbd></button>
+        <button type="button" id="tab-cupboard" role="tab" aria-selected="false">Cupboard <kbd>F3</kbd></button>
+        <button type="button" id="tab-ship" role="tab" aria-selected="false">Ship <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">NEST, the computer that a boy built in his tree house</h1>
+    <div class="stage" id="stage"><canvas id="house" role="img" aria-label="A home-made computer in a tree house"></canvas><canvas id="over" aria-hidden="true"></canvas></div>
+
+    <div class="under">
+      <div class="decks">
+        <section class="deck" id="deck-console" aria-label="Computer">
+          <form id="ask" autocomplete="off">
+            <label for="line">Write to the machine</label>
+            <input id="line" name="line" type="text" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+            <button type="submit" id="go">Enter</button>
+          </form>
+          <div class="keys" role="group" aria-label="Useful words" id="words"></div>
+        </section>
+
+        <section class="deck" id="deck-things" aria-label="Things for the ship" hidden>
+          <div class="keys" role="group" aria-label="Chooser">
+            <button type="button" id="prev" aria-label="Previous thing">◀</button>
+            <button type="button" id="pick" class="main">Take it</button>
+            <button type="button" id="next" aria-label="Next thing">▶</button>
+            <button type="button" id="back">Put the last one back</button>
+            <button type="button" id="leave">Read the list again</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-settings" aria-label="Settings" hidden>
+          <div class="keys" role="group" aria-label="Settings">
+            <button type="button" data-set="control"></button>
+            <button type="button" data-set="wind"></button>
+            <button type="button" data-set="sound"></button>
+            <button type="button" id="set-ok" class="main">OK</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-room" aria-label="Tree house" hidden>
+          <div class="keys" role="group" aria-label="Walk">
+            <button type="button" id="left" aria-label="Turn left">◀</button>
+            <button type="button" id="open" class="main">Computer</button>
+            <button type="button" id="right" aria-label="Turn right">▶</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-cupboard" aria-label="Cupboard" hidden>
+          <div class="keys" role="group" aria-label="Cupboard">
+            <button type="button" id="hand" class="main">Hold your hand on the glove</button>
+            <button type="button" id="away">Step back</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-ship" aria-label="Ship" hidden>
+          <div class="keys" role="group" aria-label="Panel">
+            <button type="button" data-switch="0" aria-pressed="false">Fan <kbd>1</kbd></button>
+            <button type="button" data-switch="1" aria-pressed="false">Lantern <kbd>2</kbd></button>
+            <button type="button" data-switch="2" aria-pressed="false">Spark <kbd>3</kbd></button>
+            <button type="button" id="lever" class="main">Push the lever</button>
+            <button type="button" id="climb">Climb out</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-fly" aria-label="Flight" hidden>
+          <div class="keys" role="group" aria-label="Steer: hold a button">
+            <button type="button" data-steer="-1,0" aria-label="Left">◀</button>
+            <button type="button" data-steer="0,1" aria-label="Up">▲</button>
+            <button type="button" data-steer="0,-1" aria-label="Down">▼</button>
+            <button type="button" data-steer="1,0" aria-label="Right">▶</button>
+            <button type="button" id="home">Turn back</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-pictures" aria-label="Pictures" hidden>
+          <div class="keys" role="group" aria-label="Films">
+            <button type="button" id="film-prev" aria-label="Previous film">◀</button>
+            <button type="button" id="film-play" class="main">Play again</button>
+            <button type="button" id="film-next" aria-label="Next film">▶</button>
+            <button type="button" id="film-close">Close</button>
+          </div>
+        </section>
+
+        <section class="deck" id="deck-off" aria-label="Off" hidden>
+          <div class="keys"><button type="button" id="wake" class="main">Turn it on</button></div>
+        </section>
+        <p id="say" class="say" role="status"></p>
+      </div>
+      <ol class="list" id="list" aria-label="What Quim needs"></ol>
+    </div>
+    <div id="log" class="sr-only" role="log" aria-live="polite"></div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>Quim built this machine and went out to point a lamp at the sky. Fig, his goat, hangs from a kite over the quarry. You finish his ship and fetch her. The paper beside the picture says what is next, and <kbd>hint</kbd> says it too.</p>
+      <p>At the computer, write and press <kbd>Enter</kbd>. <kbd>help</kbd> lists what it knows; it also adds, keeps your files, and learns new words with <kbd>teach</kbd>. You can write while it writes: it keeps every line and answers them in order. In the tree house, the arrows walk and <kbd>Enter</kbd> opens. Everything works with keys, mouse or finger. <kbd>Esc</kbd> goes back and <kbd>F1</kbd> to <kbd>F4</kbd> jump.</p>
+      <p>The flight has no way to lose. If it is hard, choose the calm wind in <kbd>settings</kbd>. Your place is kept in this browser; <kbd>restart</kbd> forgets it.</p>
+    </details>
+  </main>
+  <script src="font.js"></script>
+  <script src="geo.js"></script>
+  <script src="things.js"></script>
+  <script src="core.js"></script>
+  <script src="screen.js"></script>
+  <script src="gl.js"></script>
+  <script src="room.js"></script>
+  <script src="pictures.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
