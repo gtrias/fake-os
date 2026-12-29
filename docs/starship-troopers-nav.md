@@ -79,5 +79,5 @@ node starship-troopers-nav/capture.js <out-dir> [state ...]
 - Frames `sfi_*`: [Sci-fi interfaces](https://scifiinterfaces.com/category/starship-troopers-1997/?order=asc)
 - Frames `fg_*`: [Film Grab](https://film-grab.com/2016/11/23/starship-troopers/)
 - Positions: [JPL Solar System Dynamics](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
-- The robots.txt of these sites was read on 2026-12-29 before any frame: vfxhq.com has none, and the other two allow these paths. Nothing was downloaded from YouTube.
+- The robots.txt of these sites was read on 2026-12-29 before any frame: vfxhq.com has none, and the other two allowed these paths. Later that day Film Grab showed a bot check, and one request to Sci-fi interfaces got no answer in 300 seconds, so nothing more was asked of either. Nothing was downloaded from YouTube.
 - Labels: A- = seen in a frame; B = material or words of the studio; C = third parties; I = inference
