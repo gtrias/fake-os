@@ -127,9 +127,15 @@ Each system has a documentation post with the following structure:
 
 - [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
 
+<<<<<<< HEAD
 ### Oblivion (2013)
 
 - [TALAIA](oblivion-tower-desk.md): Tribute to the light table of the tower, the ship's display and the drone's view, with its own name, map, pictograms, and text.
+=======
+### GoldenEye (1995)
+
+- [TORB](goldeneye-severnaya.md): Homage to the programmer's terminal, the control room, and the visor, with its own name, office, harbours, and emblem.
+>>>>>>> gtrias/tribute-goldeneye-severnaya
 
 ## Methodology
 
