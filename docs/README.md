@@ -310,6 +310,7 @@ Each system has a documentation post with the following structure:
 ### The Batman (2022)
 
 - [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
+
 ### Tacoma (2017)
 
 - [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
