@@ -1,0 +1,37 @@
+/* The page around the slate. The picture itself is drawn in pen.js, room.js and views.js. */
+* { box-sizing: border-box; }
+html { height: 100%; background: #15100d; color-scheme: dark; }
+body { min-height: 100%; margin: 0; display: flex; flex-direction: column; background: radial-gradient(120% 90% at 50% 20%, #33261c, #15100d 75%); color: #ecdcc0; font: 500 15px/1.4 "Slate Mono", monospace; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#desk { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px; position: relative; }
+
+/* A thick steel edge with cut corners, as the slate has in the hands. */
+#slate { flex: none; padding: 13px; line-height: 0; background: linear-gradient(160deg, #8b938a, #5c645a 18%, #485046 55%, #6b736a 88%, #3c433b); clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px); }
+#glass { display: block; background: #1c1512; border-radius: 3px; box-shadow: 0 0 0 3px #0e0c0a; touch-action: manipulation; outline: none; }
+#glass:focus-visible { box-shadow: 0 0 0 2px #0e0c0a, 0 0 0 5px #f2c21a; }
+#glass.can { cursor: pointer; }
+#glass.grab { cursor: grab; }
+
+#hand { flex: none; width: 100%; max-width: 1180px; min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; }
+#now { flex: 1 1 420px; margin: 0; text-wrap: pretty; }
+#keys { display: flex; flex-wrap: wrap; gap: 6px; }
+#keys button { min-height: 40px; padding: 6px 13px; border: 1px solid #7a5c3c; border-radius: 20px; background: #2a1f18; color: #f1dfc0; font: inherit; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+#keys button:hover { border-color: #e8aa00; }
+#keys button:first-child { border-color: transparent; background: linear-gradient(90deg, #f6ead2, #edcf90 45%, #dba24e); color: #3a2208; font-weight: 700; }
+#keys button[hidden] { display: none; }
+#keys kbd { margin-left: 5px; font: inherit; font-size: 12px; opacity: .72; }
+#hand :focus-visible { outline: 2px solid #f2c21a; outline-offset: 2px; }
+#leave { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+#leave[hidden] { display: none; }
+#leave input { flex: 1 1 240px; min-width: 0; min-height: 40px; padding: 6px 12px; border: 1px solid #7a5c3c; border-radius: 4px; background: #14100d; color: #f6ead2; font: inherit; font-size: 16px; text-transform: uppercase; }
+#leave output { flex: 1 1 100%; color: #e8b45a; font-size: 14px; user-select: all; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  body { min-height: 0; }
+  #desk { justify-content: flex-start; padding: 6px 4px 0; gap: 0; }
+  #slate { padding: 7px 5px; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px); }
+  #hand { order: -1; position: sticky; top: 0; z-index: 2; padding: 8px 6px 10px; background: #1d1511; font-size: 14px; }
+  #now { flex-basis: 100%; min-height: 4.2em; }
+  #keys kbd { display: none; }
+  #keys button { min-height: 44px; }
+}
