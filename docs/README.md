@@ -227,6 +227,10 @@ Each system has a documentation post with the following structure:
 
 - [MADEIXA](skyfall-q-hack.md): Homage to the code wall, with its own city, transport lines and words, three keys to find, and three more screens to follow the sender.
 
+### Red Dwarf (1988)
+
+- [CAPARRUT](red-dwarf-holly.md): Homage to the talking head of the ship computer, with its own face, ship, people, jokes and voice, a moon that is not there, and a box with two buttons to get home.
+
 ## Methodology
 
 All tributes follow the same methodology:

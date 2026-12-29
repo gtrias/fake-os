@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPARRUT — a ship's computer that is certain · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar, the captions, the notes and the buttons under the picture are fiction-os chrome: the series shows no text by the face. -->
+  <nav class="site-bar" aria-label="CAPARRUT screens">
+    <a href="../">← collection</a>
+    <strong>CAPARRUT</strong>
+    <a href="../docs/red-dwarf-holly.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-monitor" role="tab" aria-selected="true">Monitor <kbd>F1</kbd></button>
+        <button type="button" id="tab-window" role="tab" aria-selected="false">Window <kbd>F2</kbd></button>
+        <button type="button" id="tab-bridge" role="tab" aria-selected="false">Bridge <kbd>F3</kbd></button>
+        <button type="button" id="tab-console" role="tab" aria-selected="false">Console <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="picture">Picture: flat tones</button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">CAPARRUT: a talking face that sees a moon</h1>
+    <div id="stage">
+      <section class="view" id="monitor" aria-label="The monitor">
+        <div class="fit" id="set">
+          <div id="case" aria-hidden="true"></div>
+          <canvas id="glass" aria-hidden="true"></canvas>
+          <button type="button" id="poke" aria-label="The face on the monitor. Tap the glass."></button>
+        </div>
+      </section>
+      <section class="view" id="window" aria-label="The front window" hidden>
+        <div class="fit"><canvas id="sky" role="img" aria-label="Stars, and a round blue shape with dark curls that rises over the lower edge"></canvas></div>
+      </section>
+      <section class="view" id="bridge" aria-label="The bridge" hidden>
+        <div class="fit" id="deck">
+          <div id="room" aria-hidden="true"></div>
+          <canvas id="small" aria-hidden="true"></canvas>
+          <canvas id="place" role="img" aria-label="Screen of the far-away box"></canvas>
+          <button type="button" id="start"><span>START</span></button>
+          <button type="button" id="stop"><span>STOP</span></button>
+        </div>
+      </section>
+      <section class="view" id="console" aria-label="The console: press a question" hidden>
+        <div id="keys"></div>
+      </section>
+    </div>
+
+    <div id="talk">
+      <p id="you" aria-hidden="true"></p>
+      <p id="caption" aria-hidden="true"></p>
+      <form id="box" autocomplete="off">
+        <label class="sr-only" for="line">Say something to the computer</label>
+        <input id="line" type="text" maxlength="120" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" autofocus>
+        <button type="submit" id="send">Say it</button>
+      </form>
+      <div id="chips" role="group" aria-label="Things you could say"></div>
+      <div id="report" hidden><h2>Log of the Perdiu</h2><dl id="entries"></dl><button type="button" id="again">Another watch</button></div>
+      <div id="task"><p id="goal" role="status"></p><ul id="notes"></ul></div>
+    </div>
+    <p class="sr-only" id="live" role="status"></p>
+
+    <details>
+      <summary>How it works</summary>
+      <p>You are the night watch on the salt ship Perdiu. The computer is sure that there is a moon ahead. Type anything and press <kbd>Enter</kbd>: orders for the ship, orders for the face (wink, close your eyes, look left), questions, or small talk. On an empty line, <kbd>Enter</kbd> says the grey words, or shows the rest of an answer at once.</p>
+      <p>The buttons under the line are things you could say. <kbd>F1</kbd> to <kbd>F4</kbd> change the screen and <kbd>Esc</kbd> goes back to the monitor. You cannot lose, but the computer can lose its patience. An apology helps.</p>
+      <p>There is no server and no language model, only a list of subjects. Nothing you type leaves this page.</p>
+      <h2>What was said</h2>
+      <ol id="said"></ol>
+    </details>
+  </main>
+  <script src="face.js"></script>
+  <script src="voice.js"></script>
+  <script src="story.js"></script>
+  <script src="ship.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
