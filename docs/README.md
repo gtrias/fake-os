@@ -438,6 +438,10 @@ Each system has a documentation post with the following structure:
 
 - [LONGHAND](mi-rogue-nation-a400m.md): Homage to the aircraft tablet of the film, with its own name, aircraft, crew, cargo, rules and texts: a ramp stuck half open, a captain who has to say yes, and a ring that must stay cold.
 
+### Night Trap (1992)
+
+- [WALLFLOWER](night-trap-scat.md): Homage to the surveillance console, with its own name, house, guests, rules, and texts: a birthday party in eight rooms, always two moments at once, an album to fill, and a cake that keeps moving.
+
 ## Methodology
 
 All tributes follow the same methodology:
