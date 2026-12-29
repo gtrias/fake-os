@@ -1,0 +1,77 @@
+<h1>LYRA — LYRA</h1>
+<p class="subtitle">Tribute to LCARS with its own name, shapes, palette and texts</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>LYRA</td></tr>
+      <tr><th>Subtitle</th><td>Tribute to LCARS with its own name, shapes, palette and texts</td></tr>
+      <tr><th>Movie / series</th><td>Star Trek: The Next Generation (1987–94)</td></tr>
+      <tr><th>Year</th><td>1987–94</td></tr>
+      <tr><th>Director</th><td>Gene Roddenberry (creator)</td></tr>
+      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — conscious homage: the design of the series is protected by CBS, so the palette (5 own pastels), the frames and the ship are of the tribute (I); only the principles are reproduced (black background, flat blocks, narrow type, minimal animation).</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#f2efe6" title="beige — own pastel of the tribute (I)"></span><span class="swatch" style="background:#ef8f73" title="pale orange — own pastel (I)"></span><span class="swatch" style="background:#b18cd9" title="lavender blue — own pastel (I)"></span><span class="swatch" style="background:#9fd4e8" title="light blue of the schema — own (I)"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>Barlow Condensed — provisional substitute (I); the dossier has nothing about the name of the series&#x27; font.</td></tr>
+      <tr><th>Behavior</th><td>Deterministic construction of the panels (LCG), taps with short provisional beeps and state, tab navigation (F1-F4 and sound switch are chrome). Texts specific to the tribute; the navigation has no documented menu logic, only tabs. Little animation, as in the series.</td></tr>
+      <tr><th>Folder</th><td><code>star-trek/</code> · <a href="../star-trek/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>LCARS is the interface of Star Trek: The Next Generation (1987–94), a design actively protected by CBS. This tribute is a homage that takes the principles (black background, flat blocks, narrow type, minimal animation) but not the exact elbow silhouette nor the palette, and does not use the name «LCARS»: it is called LYRA. It reproduces four documented screen types: the flat touch console, the mural data panel, the ship schema and the situation table, with an own palette of 5 pastels (beige, pale orange, lavender blue, dark purple and green).</p>
+  <h3>How the interactive version works</h3>
+  <p>The touch console (V1) is generated with rectangular rounded buttons of the own palette. The mural panel (V2) has columns of rounded bars and redrawn curve frames. The ship schema (V3) is generated with light blue lines on black (own drawing, not the one from the series). The situation table (V4) has illuminated graphics and vertical terminal. The panels are built deterministically with an LCG generator.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>Clip DA 1:19 (A-): inclined console and mural panel.</li>
+    <li>Clip DA 1:58 (A-): situation table.</li>
+    <li>Clip DA 2:22 (A-): ship schema.</li>
+    <li>Clip DA 2:34 (A-): mural data panel.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Principles: black background, flat blocks, narrow type, minimal animation</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>DA frames; dossier description</td></tr>
+<tr><td>Four documented screen types</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>DA frames</td></tr>
+<tr><td>Shape of the elbows/frames</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the shape is described (A-) but is redrawn from scratch (I)</td></tr>
+<tr><td>Palette of the series</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not copied: design protected by CBS; the palette measured from the frames neither</td></tr>
+<tr><td>Palette of 5 pastels of the tribute</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>own working values</td></tr>
+<tr><td>Ship schema</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>ship of the tribute; the series shows its own (A-)</td></tr>
+<tr><td>Font</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>Barlow Condensed is a substitute; dossier empty</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Palette and typography: specific to the tribute (I); the palette measured from the frames and the type of the series are not copied (design protected by CBS; the dossier has nothing about the font name).</li>
+<li>Frames: curve arcs redrawn from scratch (I), not the elbow silhouette of the series.</li>
+<li>Ship schema: the drawing is a ship of the tribute itself (I); the series shows its ship (A-).</li>
+<li>Density and layouts: provisional (I); the reference is a 960×720 clip with video grain.</li>
+<li>Not built: the sound is not analyzed (I); the navigation has no documented menu logic (I) and here there are only chrome tabs.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/star-trek-tng-lcars.md</code></li>
+<li>Clips: DA <a href="https://www.youtube.com/watch?v=yYQstX10yv8">yYQstX10yv8</a> (293 s, 960×720; «Data Utilizes His Andriodic Abilities to Seize Control of the Enterprise»)</li>
+<li>Credits: Michael Okuda, scenic artist of TNG since 1987 (B)</li>
+<li>Documentation post (English): <a href="star-trek.md">star-trek.md</a></li>
+  </ul>
+</section>

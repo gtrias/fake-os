@@ -1,0 +1,5 @@
+/* The two values this site needs and genar-brand does not have yet. When tokens.css has them, remove this file. */
+:root {
+  --raise: oklch(19.5% .018 285); /* background on hover */
+  --rule: oklch(48% .03 285);     /* borders of controls, 3:1 on the page */
+}

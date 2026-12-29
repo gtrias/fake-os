@@ -1,0 +1,108 @@
+<h1>CALITJA — tribute to the recording editor and the code matrix</h1>
+<p class="subtitle">A memory you can walk through in three layers, and a lock made of codes</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Cyberpunk 2077</td></tr>
+      <tr><th>Year</th><td>2020; version 1.0 or its first patch, by the date of the recordings (I)</td></tr>
+      <tr><th>Studio</th><td>CD Projekt Red</td></tr>
+      <tr><th>System</th><td>The braindance editor and the Breach Protocol matrix (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, colours, rules and speeds are measured on frames (A-); scene, story, names and texts are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#f8505a" title="titles (A-)"></span><span class="swatch" style="background:#f8d04a" title="visual layer (A-)"></span><span class="swatch" style="background:#30f8f0" title="thermal layer (A-)"></span><span class="swatch" style="background:#38f89a" title="audio layer (A-)"></span><span class="swatch" style="background:#d4fa66" title="matrix (A-)"></span><span class="swatch" style="background:#18151e" title="matrix background (A-)"></span><span class="swatch" style="background:#32f281" title="sequence opened (A-)"></span></span>
+        #f8505a, #f8d04a, #30f8f0, #38f89a, #d4fa66, #18151e, #32f281, matched to the frames (A-).</td></tr>
+      <tr><th>Typography</th><td>Rajdhani, by Indian Type Foundry (C). Open licence, included in the folder.</td></tr>
+      <tr><th>Behavior</th><td>Play, hold to go forward or back, change layer, look around and hold to scan. In the matrix, pick codes from a row and a column in turn before the time runs out. Works by keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>cyberpunk-braindance/</code> · <a href="../cyberpunk-braindance/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Cyberpunk 2077, people record what they live, and others can live it again. The editor stops one of those recordings and lets you walk inside it. The scene becomes a cloud of dots. A timeline with three tracks says where there is something to find: in what was seen, what was warm, or what was heard.</p>
+  <p>The matrix is how the game opens a network. It shows a square of codes and a sequence to repeat. The first code comes from the top row, the next from its column, then from a row again. The clock starts with the first pick.</p>
+  <h3>How the interactive version works</h3>
+  <p>The memory is a bakery at four in the morning, and someone takes the jar of starter. Seven clues tell who and how. One of them is a locked message, and the matrix opens it. The room is made of about 55,000 points, each with one colour for each layer. The hooks <code>window.CALITJA.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Single frames of two PC recordings by Xusder at the Internet Archive, CC BY-SA 4.0: <a href="https://archive.org/details/2020-12-14-cyberpunk-2077-pc-time-to-braindance-part-4">Part 4</a> and <a href="https://archive.org/details/2020-12-12-cyberpunk-2077-pc-the-rescue-part-2">Part 2</a>. The times are those of each recording.</p>
+  <ul class="frames">
+    <li>Part 4, 28:26: the white screen on the way into the editor.</li>
+    <li>Part 4, 29:04: playing at 1x, two seconds before the next one; two arrows over the playhead.</li>
+    <li>Part 4, 29:06: visual layer, 00:07: two people as blocks of colour in front of a wall of vertical dots, with floating speech.</li>
+    <li>Part 4, 29:36: pause at 00:10: two bars over the playhead.</li>
+    <li>Part 4, 30:30: visual layer, 00:22, with the two panels of the tutorial and one hatched section.</li>
+    <li>Part 4, 33:40: a scanned screen: lilac outline, camera window loading at 63 %, panel with the result.</li>
+    <li>Part 4, 33:44: the same camera window, loaded.</li>
+    <li>Part 4, 37:40: audio layer, 00:58: grey and white scene, green around the sound, an optional goal in red.</li>
+    <li>Part 4, 39:05: playback in first person: real colours, with the timeline still there.</li>
+    <li>Part 4, 47:40: thermal layer, 00:27: blue room, yellow heat, all six keys.</li>
+    <li>Part 2, 8:53: the matrix arrives over a purple picture.</li>
+    <li>Part 2, 8:54: 5x5 matrix, 30.00, pointer on a code: its column is tinted and the buffer previews it.</li>
+    <li>Part 2, 8:55: pointer on the code the sequence asks for: it lights up there too.</li>
+    <li>Part 2, 8:57: first code taken: the band is now a column and the clock runs, 28.62.</li>
+    <li>Part 2, 8:58: 27.62, pointer on the second row of that column.</li>
+    <li>Part 2, 8:59: sequence complete: its row turns mint green and the matrix fades.</li>
+    <li>Part 2, 9:00: a green panel where the matrix was.</li>
+    <li>Part 2, 9:01: the log on the panel.</li>
+    <li>Part 2, 9:02: the final message and the button to leave.</li>
+    <li>Part 2, 9:03: everything fades to purple.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A-</span> seen in a frame of a recording of the game · <span class="lbl lb">B</span> production material · <span class="lbl lc">C</span> third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Three layers, each with its colour on the label, the track, the icon and the scene</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>visual, thermal and audio frames of Part 4</td></tr>
+<tr><td>Three curved tracks, hatched sections, solid where two cross, playhead with its time</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 4, 30:30 and 47:40</td></tr>
+<tr><td>Play at 1x, forward at about 2x, rewind that speeds up, restart in under a second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier at one frame a second</td></tr>
+<tr><td>Panel with the result of a scan, and red window with a camera</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 4, 33:40 and 33:44; own texts and drawing</td></tr>
+<tr><td>White screen on the way in</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 4, 28:26; shortened, and without the flicker</td></tr>
+<tr><td>5x5 codes, first pick from the top row, then column and row in turn</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 2, 8:54 to 8:58</td></tr>
+<tr><td>Buffer of four, 30.00 seconds, clock stopped until the first pick</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 2, 8:54 to 8:57</td></tr>
+<tr><td>Mint panel that fills from the bottom, log line by line, button to leave</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Part 2, 8:59 to 9:02; own texts</td></tr>
+<tr><td>Red panel of a lost matrix; three sequences and 31.50</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>seen by the dossier on a clip that was not opened here</td></tr>
+<tr><td>Codes before a sequence do not matter; sequences may share codes</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>an article on the rules</td></tr>
+<tr><td>Rajdhani font</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>modders, according to the dossier; the frames agree</td></tr>
+<tr><td>Loss by time or by lack of room, with the same red panel</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dossier saw only the loss by closing</td></tr>
+<tr><td>Length and aim of a scan; arrows while rewinding; buffer of six</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame shows them</td></tr>
+<tr><td>Name CALITJA, Orla Locks, the bakery, its people, clues, texts and emblems</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Tones</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+<tr><td>Optical scanner</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: outside this work</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Scan: no frame shows how long it takes or how it is aimed. Here it takes 1.5 seconds, and the key turns the view to the nearest clue.</li>
+<li>Lost matrix and lock with three sequences: they come from the dossier’s notes on YouTube clips, which were not opened again. The buffer of six is our choice.</li>
+<li>End of the recording: the sign follows a description in the dossier.</li>
+<li>Added by the tribute: help and scan in the list of keys, dragging the timeline, and the choice of lock. Playback uses V, because Tab must move the focus on a web page.</li>
+<li>Small print: it cannot be read in the frames, so here it is bars.</li>
+<li>Not built: the optical scanner, and the changes of version 2.0.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/cyberpunk-braindance.md</code></li>
+<li>Editor: Xusder, <a href="https://archive.org/details/2020-12-14-cyberpunk-2077-pc-time-to-braindance-part-4">“Time to Braindance - Part 4”</a>, Internet Archive, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li>Matrix: Xusder, <a href="https://archive.org/details/2020-12-12-cyberpunk-2077-pc-the-rescue-part-2">“The Rescue - Part 2”</a>, Internet Archive, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+<li>Clips seen only by the dossier: WreakingHavok, <a href="https://youtu.be/w6-jZLclPsQ?t=450">tutorial, 7:30</a> and <a href="https://youtu.be/w6-jZLclPsQ?t=700">end of the recording, 11:40</a>; TerryB2, <a href="https://youtu.be/ROr1BBqnGoo?t=1">a lost matrix, 0:01</a></li>
+<li>Rules of the matrix: <a href="https://timiskhakov.github.io/posts/breaching-breach-protocol">Timur Iskhakov</a>, <a href="https://www.gamepressure.com/cyberpunk-2077/hacking/z7c78e">Gamepressure</a></li>
+<li>Font: <a href="https://fonts.google.com/specimen/Rajdhani">Rajdhani</a>, Indian Type Foundry, <a href="../cyberpunk-braindance/OFL.txt">SIL Open Font License 1.1</a></li>
+<li>Documentation post: <a href="cyberpunk-braindance.md">cyberpunk-braindance.md</a></li>
+  </ul>
+</section>

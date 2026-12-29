@@ -1,0 +1,92 @@
+<h1>CARMINE — tribute to the T-800 vision</h1>
+<p class="subtitle">The red point of view of the machine: reply menu, code columns, aiming disc and reading</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>The Terminator</td></tr>
+      <tr><th>Year</th><td>1984</td></tr>
+      <tr><th>Direction</th><td>James Cameron</td></tr>
+      <tr><th>System</th><td>The vision of the T-800. In the 1984 film the screen shows no system name (A-). The designer of the HUD is unknown: gap in the dossier.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, palette and rhythm are measured on frames (A-); lettering, texts and backgrounds are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#b00000" title="red of the picture (A-)"></span><span class="swatch" style="background:#070407" title="black of the picture (A-)"></span><span class="swatch" style="background:#e0e0c8" title="big lettering (A-)"></span><span class="swatch" style="background:#f8e8e8" title="code lettering (A-)"></span><span class="swatch" style="background:#a0cab2" title="halo of the light bar (A-)"></span><span class="swatch" style="background:#142e32" title="aiming disc over black (A-)"></span><span class="swatch" style="background:#ffc293" title="range lines (A-)"></span></span>
+        #b00000, #070407, #e0e0c8, #f8e8e8, #a0cab2, #142e32, #ffc293, sampled from the frames (A-).</td></tr>
+      <tr><th>Typography</th><td>Unknown in the film. Four fonts drawn for the tribute: heavy square capitals, a lighter cut for the address book, a fixed-pitch code face with slashed zero, and handwriting. Only the proportions are measured.</td></tr>
+      <tr><th>Behavior</th><td>Four screens (<code>F1</code>–<code>F4</code>). The menu writes itself, the bar goes down and the machine picks the fifth reply, unless the visitor takes the bar. The code columns grow line by line. The disc follows a runner or the pointer. The address book is read entry by entry. Works by keyboard, mouse and touch.</td></tr>
+      <tr><th>Folder</th><td><code>terminator-t800-vision/</code> · <a href="../terminator-t800-vision/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In The Terminator the camera sometimes looks through the eyes of the machine. The picture turns red, with hard blacks, and white text and drawings lie over it. The best known shot is a menu: a header, six possible answers, and a bar of light that stops on one of them. Other shots carry columns of 6502 assembler, a round cyan sight that follows the target, a compass rose, a graph, and the lines of an address book copied in clean capitals.</p>
+  <h3>How the interactive version works</h3>
+  <p>All lengths are pixels of the 1920 x 1036 picture. The backgrounds are outlines traced over the frames, painted in the measured reds. The code is one 6502 routine written for the tribute, which finds the brightest column of a scan line and turns the head towards it. The page assembles it, so the hex dump is its real machine code. The hooks <code>window.CARMINE.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames of the clip <a href="https://www.youtube.com/watch?v=hMl3D_J9wOs"><code>hMl3D_J9wOs</code></a> (HE), cut with ffmpeg. Times are clip seconds, not film time.</p>
+  <ul class="frames">
+    <li>Clip HE 0:12.3: the six replies, the row dashes, the antenna diagram and the address table (F1).</li>
+    <li>Clip HE 0:12.6: the light bar on the third row (F1).</li>
+    <li>Clip HE 0:13.6: the chosen reply alone, over 79 % of the width (F1).</li>
+    <li>Clip HE 0:41.4: hex dump and sum table (F2).</li>
+    <li>Clip HE 0:26.2: routine and response graph (F2).</li>
+    <li>Clip HE 0:34.0: assembler listing (F2).</li>
+    <li>Clip HE 0:30.0: compass rose, sight with degrees and equates (F2 and F3).</li>
+    <li>Clip HE 0:01.3: aiming disc, with the sight half drawn (F3).</li>
+    <li>Clip HE 0:37.5: range lines (F3).</li>
+    <li>Clip HE 0:15.9: the address book and the lines read from it (F4).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without film time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Reply menu: header, six indented rows, row dashes, light bar, chosen reply alone in the middle</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>0:09.8–0:14.6; positions measured in pixels, rhythm at 30 fps</td></tr>
+<tr><td>Order of the six replies: a pair with a bar, a short question, two words, a long polite line, a two-part insult, the same insult cut short</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the structure is the film’s; the words are the tribute’s</td></tr>
+<tr><td>Reds, cream lettering, pinkish code, cyan bar halo, disc tint</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>medians of the frames 0:01.3, 0:12.6, 0:13.6 and 0:34.0</td></tr>
+<tr><td>Code columns: places, line and letter pitch, line-by-line growth</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>0:21.4, 0:26.2, 0:30.0, 0:34.0 and 0:41.4</td></tr>
+<tr><td>The hex dump is the machine code of the routine on screen</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dossier checked it for the film; the tribute keeps the property with its own routine</td></tr>
+<tr><td>Aiming disc, compass, sight, response graph with log grid</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>0:01.3, 0:03.0, 0:26.2 and 0:30.0</td></tr>
+<tr><td>Range: five lines that part in the middle, top one first</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>0:36.6–0:39; “range” is the tribute’s name for it (I)</td></tr>
+<tr><td>Handwriting read into big capitals, three lines uncovered at once</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>0:15.4–0:16</td></tr>
+<tr><td>Name CARMINE, replies, 6502 routine, labels, address book, runner</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the film</td></tr>
+<tr><td>Lettering</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>own drawings on measured proportions; the film’s typefaces are not identified</td></tr>
+<tr><td>Origin of the film’s code in Nibble magazine</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>pagetable.com and its comments; no production source</td></tr>
+<tr><td>Keys, pointer and buttons</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>in the film nobody operates the picture</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>gap in the dossier; not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Lettering: the film’s typefaces are not identified, so the four fonts are own drawings.</li>
+<li>Colours: sampled from a fan edit of a remastered copy. The red of the 1984 release may differ (I).</li>
+<li>Backgrounds: traced outlines with grain. Small lamps and fine texture are missing, and the people of the alley are replaced by an own drawing.</li>
+<li>Flicker: the film flashes the bar about 6 times a second and the chosen reply about 12 times. Here both stay under 3, for photosensitive viewers.</li>
+<li>The path of the runner, the step of the arrow keys and the order of the shots in F2 are the tribute’s (I).</li>
+<li>Not built: the vision of Terminator 2 (1991) and sound, which is a gap in the dossier.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/terminator-1984-hud.md</code></li>
+<li>Main clip: <a href="https://www.youtube.com/watch?v=hMl3D_J9wOs">Classic Terminator HUD Evolution (1984–2003)</a></li>
+<li>Second clips: <a href="https://www.youtube.com/watch?v=CZlEiD6Nmnc">The Terminator Termo-Vision Compilation</a>, <a href="https://www.youtube.com/watch?v=v0vbTHd04gE">Terminator Vision</a></li>
+<li>On the code: <a href="https://www.pagetable.com/?p=64">Michael Steil, The 6502 in “The Terminator”</a>; <a href="https://hackaday.com/2024/04/15/analyzing-the-code-from-the-terminators-hud/">Hackaday, 2024</a></li>
+<li>Documentation post: <a href="terminator-t800-vision.md">terminator-t800-vision.md</a></li>
+  </ul>
+</section>
