@@ -8,7 +8,7 @@ const STATES = {
   "s1-moon": at(4, 20, "M.G.battery = 96;"), "s1-passage": at(6, 72, "M.G.battery = 83;"), "s1-long": at(2, 45, "M.G.battery = 75;"), "s1-end": at(7, 60, "M.G.battery = 73;"), "s1-first": "", "s1-cut": at(4, 20, "M.camera(9); "),
   ...Object.fromEntries([...Array(11)].map((_, i) => [`with-${i + 1}`, at(i + 1, 5 + i * 18.5 + 6)])), ...Object.fromEntries([...Array(11)].map((_, i) => [`after-${i + 1}`, at(i + 1, 5 + i * 18.5 + 15)])), ...Object.fromEntries([...Array(11)].map((_, i) => [`before-${i + 1}`, at(i + 1, 1)])),
   "s2-left": office(125, -1, "M.G.lampL = true; M.G.battery = 35;"), "s2-right": office(20, 1, "M.G.lampR = true; M.G.battery = 87;"), "s2-middle": office(20, 0), "s2-shut-left": office(118, -1, "M.G.doorL = M.G.lampL = true;"), "s2-shut-right": office(212, 1, "M.G.doorR = M.G.lampR = true;"), "s2-wait": office(212, 1, "M.G.lampR = true;"), "s2-dark": office(100, 0, "M.G.battery = .01;"),
-  "end": office(212, 1, "M.G.lampR = true;") + "M.step(6);", "end-dark": office(150, 1, "M.G.battery = .01;") + "M.step(14);", "over": office(212, 1, "M.G.lampR = true;") + "M.step(6); document.querySelector('.ending').click();",
+  "end": office(212, 1, "M.G.lampR = true;") + "M.step(8);", "end-dark": office(150, 1, "M.G.battery = .01;") + "M.step(16);", "over": office(212, 1, "M.G.lampR = true;") + "M.step(8); document.querySelector('.ending').click();",
 };
 const WHOLE = { "page-start": "", "page-night": at(2, 28), "page-office": office(125, -1, "M.G.lampL = true;"), "page-end": STATES.end, "small-start": "", "small-monitor": at(2, 28), "small-office-left": office(125, -1, "M.G.lampL = true;"), "small-office-right": office(212, 1, "M.G.lampR = true;"), "small-office-middle": office(20, 0), "small-end": STATES.end };
 
