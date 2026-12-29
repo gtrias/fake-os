@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIROCCO — four glass spheres in a storm · fiction-os</title>
+<meta name="description" content="Fly a small machine with beating wings through a sandstorm by its glass instruments alone, learn their signs on the way, and land where somebody waits.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="SIROCCO screens">
+  <a href="../">← collection</a>
+  <strong>SIROCCO</strong>
+  <a href="../docs/dune-ornithopter.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Where you look">
+      <button type="button" id="tab-near" role="tab" aria-controls="stage" aria-selected="true">Panel <kbd>F1</kbd></button>
+      <button type="button" id="tab-cabin" role="tab" aria-controls="stage" aria-selected="false">Cabin <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="names" aria-pressed="true">Names</button>
+    <button type="button" id="light" aria-label="Light of the panel: by itself">Light: by itself</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="Instruments">
+    <div id="sky" aria-hidden="true"><canvas id="out"></canvas><i></i><i></i></div>
+    <canvas id="plate" aria-hidden="true"></canvas>
+    <canvas id="lit" role="img" aria-label="Four glass spheres lit from behind: compass, horizon, cage of rulers and range finder; and two tapes, height and speed. The button Read the dials says them in words."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="note"></p>
+      <p id="news" role="status"></p>
+    </div>
+    <div id="hands">
+      <button type="button" id="go">Start the wings</button>
+      <button type="button" id="tell">Show me the dials</button>
+      <div id="stick" role="group" aria-label="Stick">
+        <button type="button" id="up"><span aria-hidden="true">↑</span> Nose up</button>
+        <button type="button" id="left"><span aria-hidden="true">←</span> Left</button>
+        <button type="button" id="right">Right <span aria-hidden="true">→</span></button>
+        <button type="button" id="down"><span aria-hidden="true">↓</span> Nose down</button>
+      </div>
+      <div id="wings" role="group" aria-label="Wings">
+        <button type="button" id="faster">Wings faster <kbd>W</kbd></button>
+        <button type="button" id="slower">Wings slower <kbd>S</kbd></button>
+        <button type="button" id="read">Read the dials <kbd>R</kbd></button>
+        <button type="button" id="pause" aria-pressed="false">Pause <kbd>P</kbd></button>
+      </div>
+    </div>
+    <div id="notebook">
+      <h2>Your notebook</h2>
+      <ol id="book"></ol>
+    </div>
+  </section>
+</main>
+<noscript><p>SIROCCO needs JavaScript: the dials are drawn and moved by a script.</p></noscript>
+<script src="signs.js"></script>
+<script src="flight.js"></script>
+<script src="story.js"></script>
+<script src="glass.js"></script>
+<script src="plate.js"></script>
+<script src="flat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

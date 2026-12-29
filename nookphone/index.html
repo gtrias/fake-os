@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKERRY — the first quiet day on an island · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="rounded-medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="rounded-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the screens. -->
+  <nav class="site-bar" aria-label="SKERRY screens">
+    <a href="../">← collection</a>
+    <strong>SKERRY</strong>
+    <a href="../docs/nookphone.html">sheet</a>
+    <div class="site-bar-tools"><button type="button" id="sound" aria-pressed="false">Sound</button></div>
+  </nav>
+
+  <main id="stage" data-view="home">
+    <h1 class="sr-only">SKERRY: the first quiet day on an island</h1>
+
+    <!-- The island, always behind the phone. -->
+    <section id="world" aria-label="The island">
+      <div class="box" id="place">
+        <svg id="land" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+        <div id="things"></div>
+      </div>
+      <div id="shine" aria-hidden="true"></div>
+      <p id="note" role="status"></p>
+      <div id="say" hidden><b id="who"></b><p id="said" aria-live="polite"></p><div id="acts"></div></div>
+    </section>
+
+    <!-- S1: the phone. -->
+    <section id="home" aria-label="Phone">
+      <div id="phone">
+        <svg id="shell" viewBox="0 0 352 526" aria-hidden="true"></svg>
+        <p id="status"><svg id="sig" viewBox="0 0 54 22" aria-hidden="true"></svg><time id="clock"></time><svg id="gps" viewBox="0 0 24 24" aria-hidden="true"></svg></p>
+        <h2 id="title" aria-hidden="true"></h2>
+        <div id="grid"></div>
+        <p id="dots"></p>
+      </div>
+    </section>
+
+    <!-- S2 to S7: one application at a time, on the whole screen. -->
+    <section id="app" hidden></section>
+
+    <div id="pills"></div>
+    <svg id="hand" viewBox="0 0 84 92" aria-hidden="true"></svg>
+  </main>
+  <noscript><p>This page draws its island with JavaScript.</p></noscript>
+  <script src="island.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
