@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TERNLINE — a night patrol, and somebody to bring home · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the ship. -->
+  <nav class="site-bar" aria-label="TERNLINE screens">
+    <a href="../">← collection</a>
+    <strong>TERNLINE</strong>
+    <a href="../docs/wing-commander.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="pause" aria-pressed="false">Pause <kbd>P</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" data-phase="tube">
+    <h1 class="sr-only">TERNLINE: the cockpit of a TERN-4 on a night patrol</h1>
+    <!-- The whole cockpit, 320 x 200 points in 4:3. -->
+    <canvas id="view" width="320" height="200" tabindex="0" role="application" aria-label="Cockpit" aria-describedby="now"></canvas>
+    <!-- On a narrow window the two displays are shown again, larger. -->
+    <div id="pair" aria-hidden="true"><canvas id="left" width="77" height="68"></canvas><canvas id="right" width="77" height="68"></canvas></div>
+    <section id="desk" aria-label="Controls">
+      <div id="words"><p id="heard" aria-live="polite"></p><p id="now" role="status"></p></div>
+      <div id="keys" hidden>
+        <button type="button" data-do="flash">Flash<span> the lamp</span> <kbd>F</kbd></button>
+        <button type="button" data-do="slower">Slower <kbd>S</kbd></button>
+        <button type="button" data-do="faster">Faster <kbd>W</kbd></button>
+        <button type="button" data-do="helm" aria-pressed="false">Turn for me <kbd>A</kbd></button>
+        <button type="button" data-do="link">Radio <kbd>C</kbd></button>
+        <button type="button" data-do="chart">Chart <kbd>M</kbd></button>
+        <button type="button" data-do="scan">Scan <kbd>T</kbd></button>
+        <button type="button" data-do="mend">Mend<span> first</span> <kbd>D</kbd></button>
+        <button type="button" data-do="tug"><span>Call the</span> tug <kbd>X</kbd></button>
+      </div>
+      <div id="answers"></div>
+    </section>
+  </main>
+  <noscript><p>This page draws its cockpit with JavaScript.</p></noscript>
+  <script src="screen.js"></script>
+  <script src="cockpit.js"></script>
+  <script src="faces.js"></script>
+  <script src="patrol.js"></script>
+  <script src="outside.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

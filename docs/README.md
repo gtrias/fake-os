@@ -315,6 +315,10 @@ Each system has a documentation post with the following structure:
 
 - [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
 
+### Wing Commander (1990)
+
+- [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
+
 ## Methodology
 
 All tributes follow the same methodology:
