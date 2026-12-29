@@ -107,6 +107,10 @@ Each system has a documentation post with the following structure:
 
 - [BALANDRA](walle-axiom.md): Tribute to the screens aboard the ship, with its own name, emblem, lettering, and text.
 
+### Independence Day (1996)
+
+- [MINVA](id4-virus-upload.md): Homage to the laptop countdown and two office monitors, with its own name, signal, icons, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

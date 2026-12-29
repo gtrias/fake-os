@@ -32,6 +32,7 @@ static HTML/CSS/JS, served as-is.
 | GALENA | Tribute to the Codec, *Metal Gear Solid* (1998) | `mgs-codec/` — available |
 | LLUERNA | Tribute to the end credits of *Portal* (2007) | `aperture-still-alive/` — available |
 | BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
+| MINVA | Homage to the laptop countdown of *Independence Day* (1996) | `id4-virus-upload/` — available |
 
 ## Archive / encyclopedia
 
@@ -267,6 +268,7 @@ python3 -m http.server 8000
 # http://localhost:8000/severance-mdr/  GARBELL interface
 # http://localhost:8000/eva-magi/  TRIA interface
 # http://localhost:8000/walle-axiom/  BALANDRA interface
+# http://localhost:8000/id4-virus-upload/  MINVA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
