@@ -1,5 +1,5 @@
 "use strict";
-/* GRANA — tribute to the dashboard of Knight Rider, seasons 3-4.
+/* GARNET — tribute to the dashboard of Knight Rider, seasons 3-4.
    Everything drawn: lettering, panels and monitor pictures, as SVG text.
    Labels as in the dossier: A- = measured on a frame, I = inference.
 

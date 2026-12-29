@@ -1,10 +1,10 @@
-# GRANA — tribute to the dashboard of Knight Rider, seasons 3–4 (1984–86)
+# GARNET — tribute to the dashboard of Knight Rider, seasons 3–4 (1984–86)
 
 ## Intent
 
 Reproduce the dashboard of KITT, the talking car of Knight Rider, as it looks in seasons 3 and 4: a voice module of three red columns between two rows of keys, a speed and radio panel, an auxiliary panel and one monitor. The reference dossier is `memory/research/kitt-dash.md`. The reference frames are in `refs/kitt-dash/`.
 
-The dossier asks for a homage with its own name, labels and voice. The layout, proportions and colours are measured on the frames. The name (GRANA), the replies, the monitor texts and the lettering are the tribute's. *Grana* is the Catalan and Spanish name of the crimson dye made from cochineal.
+The dossier asks for a homage with its own name, labels and voice. The layout, proportions and colours are measured on the frames. The name (GARNET), the replies, the monitor texts and the lettering are the tribute's. *Garnet* is a dark red stone, and the deep red it gives its name to.
 
 ## Goals / Non-goals / Anti-goals
 

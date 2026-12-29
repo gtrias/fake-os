@@ -1,11 +1,11 @@
-# BALANDRA — comparisons against the reference frames
+# SLOOP — comparisons against the reference frames
 
 References: published stills in `../../refs/walle-axiom/`. The clips of the
 dossier were not used: YouTube answered with a bot check. Sources and rules in
 [docs/walle-axiom.md](../../docs/walle-axiom.md).
 
 Captures made with `node walle-axiom/capture.js <out-dir>`: headless Chrome,
-`prefers-reduced-motion: reduce`, states set with the `window.BALANDRA.*`
+`prefers-reduced-motion: reduce`, states set with the `window.SLOOP.*`
 hooks (not film UI).
 
 In each `compare_*.jpg` the frame comes first, on the left or on top.

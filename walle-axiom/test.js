@@ -63,7 +63,7 @@ function open({ reduced = false } = {}) {
   });
   for (const file of ["shapes.js", "app.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, file), "utf8"), context, { filename: file });
   return {
-    app: window.BALANDRA, $: byId, context,
+    app: window.SLOOP, $: byId, context,
     press(key, target = new El("body")) { window.listeners.keydown.forEach((fn) => fn({ key, target, preventDefault() {} })); },
     pass(ms) {
       for (const end = now + ms; now < end;) {

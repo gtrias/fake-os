@@ -1,5 +1,5 @@
 "use strict";
-/* LLUERNA: homage to the end credits of Portal (2007).
+/* GLOWWORM: homage to the end credits of Portal (2007).
    What the screen shows is a function of one number, the second of the
    sequence, so play, pause, restart and page jumps only move that number.
    The orders typed by the visitor are kept apart, as notes placed between
@@ -328,5 +328,5 @@
   start();
 
   /* fake-os inspection hooks, used by test.js and capture.js */
-  window.LLUERNA = { S, END, letterAt, creditsAt, cueAt, advance, seek, play, pause, goToPage, submit, render };
+  window.GLOWWORM = { S, END, letterAt, creditsAt, cueAt, advance, seek, play, pause, goToPage, submit, render };
 })();

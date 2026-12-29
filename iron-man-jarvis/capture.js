@@ -1,7 +1,7 @@
 "use strict";
 /* Captures with headless Chrome via CDP, one browser for all states.
    Repo pattern: prefers-reduced-motion freezes the animations and the states
-   come from the window.GREGAL.* hooks (not film UI). The window is sized so
+   come from the window.GALE.* hooks (not film UI). The window is sized so
    that the picture is exactly 1920 x 800, like the frames without black bars.
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
@@ -49,7 +49,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const port = server.address().port;
-  const profile = fs.mkdtempSync("/tmp/capture-gregal-");
+  const profile = fs.mkdtempSync("/tmp/capture-gale-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -86,7 +86,7 @@ async function main() {
       await send("Page.navigate", { url: `http://127.0.0.1:${port}/iron-man-jarvis/` });
       await sleep(500);
       await run("document.fonts.ready.then(() => 1)");
-      await run(`{ const C = window.GREGAL; ${STATES[name]}; }`);
+      await run(`{ const C = window.GALE; ${STATES[name]}; }`);
       await sleep(250);
       const box = await run("(() => { const r = document.getElementById('pov').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, over: document.documentElement.scrollWidth - innerWidth }; })()");
       if (box.over > 0) problems.push(`${name}: ${box.over} px of sideways scroll`);

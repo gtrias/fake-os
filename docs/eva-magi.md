@@ -1,4 +1,4 @@
-# TRIA — tribute to the MAGI of Neon Genesis Evangelion (1995)
+# TRIAD — tribute to the MAGI of Neon Genesis Evangelion (1995)
 
 ## Intent
 
@@ -8,7 +8,7 @@ intruder takes them one by one. Reference dossier:
 `memory/research/evangelion-nerv-magi.md`. Frames: `refs/eva-magi/`.
 
 The dossier recommends a homage with its own name, logo and texts, so this
-one is called **TRIA** and its three sages are ASTROLABE, MERIDIAN and
+one is called **TRIAD** and its three sages are ASTROLABE, MERIDIAN and
 VESPER, with its own kanji and codes. No name of the three computers and no
 logo of the series is used. Composition, proportions and colours follow the
 frames.
@@ -91,7 +91,7 @@ matrix (BT.709); they match the dossier's.
 ```bash
 node eva-magi/test.js
 python3 -m http.server 8741 &
-node eva-magi/capture.js /tmp/tria              # all states
+node eva-magi/capture.js /tmp/triad              # all states
 node eva-magi/capture.js --probe 360 /tmp/m.png # 360 px wide
 ```
 

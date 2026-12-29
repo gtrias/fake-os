@@ -1,10 +1,10 @@
-# GARBELL — Severance (2022–)
+# SIEVE — Severance (2022–)
 
 ## Intent
 
 Reproduce the terminal of the Macrodata Refinement (MDR) department in Severance: a sheet of numbers where some groups must be found and dropped into five boxes. The reference dossier is at `memory/research/severance-mdr.md`. Reference frames are at `refs/severance-mdr/`.
 
-**Important note:** this is a homage. The company name, its globe logo, its file names, its founder and its music are not used. The tribute is called GARBELL («sieve» in Catalan) and has its own mark, file names and reward animation.
+**Important note:** this is a homage. The company name, its globe logo, its file names, its founder and its music are not used. The tribute is called SIEVE and has its own mark, file names and reward animation.
 
 ## Goals / Non-goals / Anti-goals
 
@@ -63,7 +63,7 @@ severance-mdr/
 ```bash
 node severance-mdr/test.js
 python3 -m http.server 8731 &
-node severance-mdr/capture.js /tmp/garbell
+node severance-mdr/capture.js /tmp/sieve
 ```
 
 ## Visual references
