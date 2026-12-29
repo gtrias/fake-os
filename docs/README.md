@@ -71,6 +71,10 @@ Each system has a documentation post with the following structure:
 
 - [TRIA](eva-magi.md): Tribute to the MAGI voting system with its own names and text.
 
+### Tron (1982)
+
+- [CUSTOS](tron-mcp.md): Tribute to the master computer, its glass desk and its terminals, with its own names and text.
+
 ## Methodology
 
 All tributes follow the same methodology:

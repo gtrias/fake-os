@@ -23,6 +23,7 @@ static HTML/CSS/JS, served as-is.
 | GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
 | CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
 | TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
+| CUSTOS | Tribute to the master computer of *Tron* (1982) | `tron-mcp/` — available |
 
 ## Archive / encyclopedia
 
@@ -233,6 +234,19 @@ eva-magi/
   capture.js    Captures with headless Chrome via CDP; fails on console
                 errors and on requests to other origins
   compare/      Montages against the reference frames
+tron-mcp/
+  index.html    Three separable views (S1 glass desk, S2 company terminal,
+                S3 laser screen) and their consoles
+  style.css     Sampled colors in CSS variables (`:root`); 360 px layout;
+                no motion with prefers-reduced-motion
+  shapes.js     Measured data, each number with its frame: dot and segment
+                faces, cameras, keyboard, panels, flow chart
+  app.js        Glass keyboard, conversation, small panel, door, terminal
+                requests, laser
+  test.js       DOM stub test (node tron-mcp/test.js)
+  capture.js    Captures with headless Chrome via CDP; fails on console
+                errors and on requests to other origins
+  compare/      Montages against the reference frames
 catalog/       Reference catalog: entries (*.jsonl), verification
                 (verify.mjs, verified.json), page generator
                 (build.mjs → data.json) and the browsable page
@@ -257,6 +271,7 @@ python3 -m http.server 8000
 # http://localhost:8000/minority-report/  VIDRE interface
 # http://localhost:8000/severance-mdr/  GARBELL interface
 # http://localhost:8000/eva-magi/  TRIA interface
+# http://localhost:8000/tron-mcp/  CUSTOS interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
@@ -935,4 +950,20 @@ not built: [docs/eva-magi.md](docs/eva-magi.md).
 
 Test: `node eva-magi/test.js`.
 Captures: `node eva-magi/capture.js <out-dir>` (all states) or
+`--probe 360 <out.png>` (narrow screen), with the repo served on port 8741.
+
+## CUSTOS — Tribute to the master computer of Tron (1982)
+
+Base: Researcher's dossier `tron-1982.md` (labels A-/B/C/I). The dossier
+recommends a homage with **own name, logo and texts**: the program, the
+company, the people and the closing phrase are the tribute's. The desk and
+the laser are measured on published frames, which correct the dossier in two
+points: the desk has a keyboard, and the red squares are a picture, not keys.
+**The company terminal has no permitted frame yet**, so the tribute waits.
+Commands, measurements, what is provisional and what is not built:
+[docs/tron-mcp.md](docs/tron-mcp.md). It is not `tron/`, which is
+*Tron: Legacy*.
+
+Test: `node tron-mcp/test.js`.
+Captures: `node tron-mcp/capture.js <out-dir>` (all states) or
 `--probe 360 <out.png>` (narrow screen), with the repo served on port 8741.
