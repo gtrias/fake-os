@@ -1,0 +1,97 @@
+/* PENYAL. The colours of the pictures are in art.js, next to their shapes; here, the page around them. */
+@font-face { font-family: "Station"; src: url("type.woff") format("woff"); font-weight: 700; font-display: block; } /* Liberation Sans Bold, capitals only: type-OFL.txt */
+:root {
+  --glass: #ee9068;      /* text of the station (A-, s1_terminal_text) */
+  --lamp: #f28a35;       /* lamps of the sign: brighter than the far frame */
+  --neon: #488ec6;       /* tube of the map (A-, s2_map_route) */
+  --beige: #b09888;      /* desks (A-, s5_lamps) */
+  --night: #0b0908;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--night); color: #d9cdbf; font: 400 15px/1.45 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+
+#stage { container-type: size; flex: 1 1 0; min-height: 220px; position: relative; background: #060505; overflow: hidden; }
+.view { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
+.view > svg { display: block; flex: none; width: min(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); }
+#map-svg { --ratio: 1.7727; }
+#view-station { gap: 0; background: linear-gradient(#2a221e, #14100e); }
+#view-station.pair > svg { width: min(50cqw, 100cqh * var(--ratio)); }
+#view-room { background: #2b231c; }
+
+/* machine text */
+.glass-text text { font: 700 52px "Station", "Helvetica Neue", Arial, sans-serif; fill: var(--glass); stroke: #dc7350; stroke-width: .058em; paint-order: stroke; letter-spacing: -.022em; }
+.glass-text .small { letter-spacing: .02em; stroke-width: .03em; }
+.glass-text .sign { fill: #ffdcae; stroke: none; }
+.paper text { font: 700 15px "Station", Arial, sans-serif; fill: #34353a; letter-spacing: .06em; }
+.places text { font: 700 24px "Station", Arial, sans-serif; fill: #cfc9bf; letter-spacing: .04em; }
+
+/* things that can be pressed inside a picture */
+.hot, .relay, .spot, .switch, .key { cursor: pointer; outline: none; }
+.hot:focus-visible, .switch:focus-visible { outline: 2px solid #ffd9a0; outline-offset: 1px; }
+.hot:hover { filter: brightness(1.18); }
+
+.tube { fill: none; stroke: var(--neon); stroke-width: 4; stroke-linecap: round; visibility: hidden; }
+.neon .tube { stroke: #7cbcf0; }
+.neon-halo .tube { stroke-width: 11; stroke: #3b82c4; opacity: .8; }
+.tube.on { visibility: visible; }
+.relay .halo { fill: none; stroke: #e9e4d8; stroke-width: 2.5; }
+.relay:hover .halo, .relay:focus-visible .halo { stroke: #ffd9a0; stroke-width: 6; }
+.relay .shut { stroke: #ffb48a; stroke-width: 5; visibility: hidden; }
+.relay[aria-pressed="true"] .shut { visibility: visible; }
+.relay.idle .halo { opacity: .45; }
+#strike path { fill: none; stroke: #ffc27a; stroke-width: 3; stroke-dasharray: 10 9; }
+#strike circle { fill: none; stroke: #ffc27a; stroke-width: 3; }
+#strike text { font: 700 24px "Station", Arial, sans-serif; fill: #ffc27a; }
+#strike.done path { display: none; }
+#strike.done circle { fill: #ffc27a; opacity: .35; }
+
+.veil { mix-blend-mode: multiply; }
+.veil .wash { opacity: .35; }
+.veil.off { display: none; }
+.spot { fill: #0000; stroke: none; }
+.spot:focus-visible { stroke: #ffd9a0; stroke-width: 3; }
+#view-eye { cursor: crosshair; }
+
+.white { fill: #fffaf0; stroke: #e9c795; stroke-width: .8; }
+.white.dim { fill: #8a7a68; stroke: #77695b; }
+.switch .flip { transition: transform .08s linear; }
+.switch[aria-checked="false"] .flip { transform: translateY(-9px); }
+.switch[aria-checked="true"] .flip { transform: translateY(9px); }
+.key.down { fill: #e8c89a; }
+
+/* dock: the visitor's desk */
+#dock { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 6px 32px; padding: 12px 24px 14px; border-top: 1px solid #4a3f35; background: #191411; }
+#dock h1 { margin: 0 0 2px; font-size: 16px; color: #f3e7d6; }
+#dock p { margin: 0; }
+#goal { max-width: 62ch; }
+#note { max-width: 62ch; color: #e8cfa4; }
+#note:not(:empty) { margin-top: 4px; }
+#now { min-height: 24px; font: 700 17px/24px "Station", Arial, sans-serif; color: var(--lamp); letter-spacing: .04em; }
+#who { color: #a89a88; }
+#form { display: flex; gap: 8px; margin: 6px 0 8px; }
+#field { flex: 1; min-width: 0; height: 44px; padding: 0 12px; background: #0b0908; color: #f3e7d6; border: 1px solid #7a6a5a; border-radius: 3px; font: inherit; font-size: 16px; text-transform: uppercase; }
+#field::placeholder { color: #a39584; text-transform: none; }
+#dock button { min-height: 44px; padding: 0 16px; background: #b09888; color: #17110d; border: 0; border-radius: 3px; font: inherit; font-weight: 700; cursor: pointer; }
+#dock button:hover { background: #cbb3a2; }
+#moves { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; }
+#moves button { background: #2b231d; color: #f0dfc9; border: 1px solid #7a6a5a; font-weight: 400; }
+#moves button:hover { background: #41352b; }
+#dock :focus-visible { outline: 2px solid #ffd9a0; outline-offset: 2px; }
+.off { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  html, body { height: auto; }
+  #stage { flex: none; height: 78vw; max-height: 60vh; min-height: 230px; }
+  #view-map { overflow-x: auto; justify-content: flex-start; }
+  #view-map > svg { width: calc(100cqh * var(--ratio)); }
+  #dock { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 16px; flex: 1; align-content: start; }
+  #talk { order: -1; }
+  #moves button { flex: 1 1 auto; padding: 0 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talking #grille { animation: shiver .16s steps(2) infinite; }
+  @keyframes shiver { 50% { transform: translate(.5px, .4px); } }
+}

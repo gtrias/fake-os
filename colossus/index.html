@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PENYAL · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Bar and dock are ours, not the machine's. The keys 1-6 work outside the text field. -->
+  <nav class="site-bar" aria-label="PENYAL screens">
+    <a href="../">← collection</a>
+    <strong>PENYAL</strong>
+    <a href="../docs/colossus.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-room" role="tab" aria-controls="view-room" aria-selected="true">Room <kbd>1</kbd></button>
+        <button type="button" id="tab-station" role="tab" aria-controls="view-station" aria-selected="false">Station <kbd>2</kbd></button>
+        <button type="button" id="tab-map" role="tab" aria-controls="view-map" aria-selected="false">Map <kbd>3</kbd></button>
+        <button type="button" id="tab-eye" role="tab" aria-controls="view-eye" aria-selected="false">Eye <kbd>4</kbd></button>
+        <button type="button" id="tab-voice" role="tab" aria-controls="view-voice" aria-selected="false">Voice <kbd>5</kbd></button>
+        <button type="button" id="tab-lamps" role="tab" aria-controls="view-lamps" aria-selected="false">Lamps <kbd>6</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage">
+    <section class="view" id="view-room" role="tabpanel" aria-labelledby="tab-room"></section>
+    <section class="view" id="view-station" role="tabpanel" aria-labelledby="tab-station" hidden></section>
+    <section class="view" id="view-map" role="tabpanel" aria-labelledby="tab-map" tabindex="-1" hidden></section>
+    <section class="view" id="view-eye" role="tabpanel" aria-labelledby="tab-eye" hidden></section>
+    <section class="view" id="view-voice" role="tabpanel" aria-labelledby="tab-voice" hidden></section>
+    <section class="view" id="view-lamps" role="tabpanel" aria-labelledby="tab-lamps" hidden></section>
+  </main>
+
+  <div id="dock">
+    <div id="story">
+      <h1 id="title">You hold the line</h1>
+      <p id="goal"></p>
+      <p id="note" role="status"></p>
+    </div>
+    <div id="talk">
+      <p id="now"><span id="who"></span> <span id="said" role="log" aria-live="polite"></span></p>
+      <form id="form" autocomplete="off">
+        <label for="field" class="off">Type to the machine</label>
+        <input id="field" type="text" maxlength="80" placeholder="Type to the machine" enterkeyhint="send" autocapitalize="characters" spellcheck="false">
+        <button type="submit">Send</button>
+      </form>
+      <div id="moves" role="group" aria-label="What you can do now"></div>
+    </div>
+  </div>
+
+  <script src="map.js"></script>
+  <script src="talk.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
