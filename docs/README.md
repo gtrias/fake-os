@@ -410,6 +410,10 @@ Each system has a documentation post with the following structure:
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
 
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
+
 ## Methodology
 
 All tributes follow the same methodology:
