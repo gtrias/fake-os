@@ -181,6 +181,11 @@ body {
 }
 .city-strip b { display: block; color: var(--line-hi); font-weight: 600; }
 
+/* In a narrow window the four columns make two rows, so the countdown fits. */
+@media (max-width: 700px) {
+  .wall { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); aspect-ratio: auto; }
+}
+
 .wall-base {
   display: flex;
   gap: 1.2rem;

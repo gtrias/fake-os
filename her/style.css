@@ -27,7 +27,7 @@ body {
 }
 
 /* ---- stage and screen ---- */
-.stage { flex: 1; display: grid; min-height: 0; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
 .view {
   display: flex;
   flex-direction: column;
@@ -40,6 +40,7 @@ body {
 .screen {
   position: relative;
   width: min(92vw, 1080px);
+  max-width: 100%;
   height: min(76vh, 680px);
   background: var(--cream);
   border-radius: 6px;
