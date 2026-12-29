@@ -283,6 +283,10 @@ Each system has a documentation post with the following structure:
 
 - [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
 
+### Uplink (2001)
+
+- [DETOUR](uplink-os.md): Homage to the gateway of a hacker for hire, its map with a route of stops, its code lock and its trace, with its own name, agency, errands, machines and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
