@@ -1,7 +1,7 @@
 "use strict";
-/* ONA — a Her (2013) tribute for fake-os.
+/* WAVE — a Her (2013) tribute for fake-os.
    Researcher dossier: her-2013.md (tags A-/B/C/I, revision
-   2027-01-26). Tribute, not copy: own name (ONA), own palette and
+   2027-01-26). Tribute, not copy: own name (WAVE), own palette and
    redrawn trace; the wavy trace and the «OS1» mark are film
    identifying elements and are not reproduced (dossier
    recommendation; the checklist asks for own drawing, not the OS1 trace).
@@ -16,7 +16,7 @@
 const $ = (id) => document.getElementById(id);
 
 /* ---- estat ---- */
-const ONA = {
+const WAVE = {
   state: { view: "v1", seq: -1, morph: 0, morphTarget: 0, faded: false },
   beepAttempts: 0,
   lastBeep: null,
@@ -27,8 +27,8 @@ let soundOn = true;
 let actx = null;
 function chime() {
   if (!soundOn) return;
-  ONA.beepAttempts++;
-  ONA.lastBeep = 523;
+  WAVE.beepAttempts++;
+  WAVE.lastBeep = 523;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
@@ -229,9 +229,9 @@ function iconCount(i) {
 }
 
 function resetSeqVisuals() {
-  ONA.state.morph = 0;
-  ONA.state.morphTarget = 0;
-  ONA.state.faded = false;
+  WAVE.state.morph = 0;
+  WAVE.state.morphTarget = 0;
+  WAVE.state.faded = false;
   screens.v3.panel.classList.remove("faded");
   screens.v3.svg.classList.remove("faded");
   $("cap-user").textContent = "";
@@ -240,15 +240,15 @@ function resetSeqVisuals() {
 
 function applyStep(i, instant) {
   const s = SCRIPT[i];
-  ONA.state.seq = i;
+  WAVE.state.seq = i;
   setCaption(s, instant);
   updateIcons("v3", iconCount(i));
   if (s.morph || i > CIRCLE) {
-    ONA.state.morphTarget = 1;
-    if (instant) ONA.state.morph = 1;
+    WAVE.state.morphTarget = 1;
+    if (instant) WAVE.state.morph = 1;
   }
   if (s.fade || i > FADE) {
-    ONA.state.faded = true;
+    WAVE.state.faded = true;
     screens.v3.panel.classList.add("faded");
     screens.v3.svg.classList.add("faded");
   }
@@ -286,14 +286,14 @@ function jump(i) {
 /* ============ navigation and drawing (chrome) ============ */
 const VIEWS = ["v1", "v2", "v3"];
 function setView(v) {
-  ONA.state.view = v;
+  WAVE.state.view = v;
   document.body.className = "view-" + v;
   VIEWS.forEach((id) => {
     $("view-" + id).hidden = id !== v;
     $("tab-" + id).setAttribute("aria-selected", String(id === v));
   });
   $("replay").hidden = v !== "v3";
-  if (v === "v3" && ONA.state.seq < 0) startSeq();
+  if (v === "v3" && WAVE.state.seq < 0) startSeq();
   drawTraces();
 }
 
@@ -302,7 +302,7 @@ function drawTraces() {
   const b2 = breath.v2;
   screens.v1.path.setAttribute("d", tracePath(b1.phase, b1.ampNow, 0));
   screens.v2.path.setAttribute("d", tracePath(b2.phase, b2.ampNow, 0));
-  screens.v3.path.setAttribute("d", tracePath(b1.phase, b1.ampNow, ONA.state.morph));
+  screens.v3.path.setAttribute("d", tracePath(b1.phase, b1.ampNow, WAVE.state.morph));
 }
 
 let reduced = false;
@@ -311,9 +311,9 @@ function startLoop() {
     const dt = Math.min(60, ts - (startLoop.last ?? ts));
     startLoop.last = ts;
     breathe(dt);
-    const t = ONA.state.morphTarget;
-    ONA.state.morph += (t - ONA.state.morph) * Math.min(1, dt * 0.004);
-    if (Math.abs(t - ONA.state.morph) < 0.001) ONA.state.morph = t;
+    const t = WAVE.state.morphTarget;
+    WAVE.state.morph += (t - WAVE.state.morph) * Math.min(1, dt * 0.004);
+    if (Math.abs(t - WAVE.state.morph) < 0.001) WAVE.state.morph = t;
     drawTraces();
     if (window.requestAnimationFrame) window.requestAnimationFrame(step);
   };
@@ -343,19 +343,19 @@ function boot() {
 }
 
 /* fake-os chrome hooks for tests and captures */
-ONA.setView = setView;
-ONA.jump = jump;
-ONA.replay = startSeq;
-ONA.halt = clearTimers;
-ONA.step = (dt) => { breathe(dt); drawTraces(); };
-ONA.script = () => SCRIPT.map((s) => ({ id: s.id, voice: s.voice || "", user: s.user || "" }));
-ONA.icons = (v) => screens[v].icons.filter((ic) => ic.classList.contains("up")).length;
-ONA.iconsEls = (v) => screens[v].icons;
-ONA.traceD = (v) => screens[v].path.getAttribute("d");
-ONA.amp = (v) => breath[v].ampNow;
-ONA.panel = () => screens.v3.panel;
-ONA.traceEl = (v) => screens[v].svg;
-ONA.caption = () => ({ user: $("cap-user").textContent, voice: $("cap-voice").textContent });
-window.HER = ONA;
+WAVE.setView = setView;
+WAVE.jump = jump;
+WAVE.replay = startSeq;
+WAVE.halt = clearTimers;
+WAVE.step = (dt) => { breathe(dt); drawTraces(); };
+WAVE.script = () => SCRIPT.map((s) => ({ id: s.id, voice: s.voice || "", user: s.user || "" }));
+WAVE.icons = (v) => screens[v].icons.filter((ic) => ic.classList.contains("up")).length;
+WAVE.iconsEls = (v) => screens[v].icons;
+WAVE.traceD = (v) => screens[v].path.getAttribute("d");
+WAVE.amp = (v) => breath[v].ampNow;
+WAVE.panel = () => screens.v3.panel;
+WAVE.traceEl = (v) => screens[v].svg;
+WAVE.caption = () => ({ user: $("cap-user").textContent, voice: $("cap-voice").textContent });
+window.HER = WAVE;
 
 if (typeof document !== "undefined" && document.getElementById) boot();

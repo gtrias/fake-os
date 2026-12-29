@@ -1,5 +1,5 @@
 "use strict";
-/* ARNA's half of the talk: a parser with topics, a memory and a temper. No network, no language model.
+/* MOTH's half of the talk: a parser with topics, a memory and a temper. No network, no language model.
    Every name, place and sentence here is the tribute's own; none comes from the game.
 
    A line goes through three steps:
@@ -53,14 +53,14 @@
     ["lamp", "\\b(lamp|signal|beacon|lighthouse|light)\\b"],
     ["captain", "\\b(captain|berta|sunyer)\\b"],
     ["crew", "\\b(crew|everybody|everyone|people|passengers?|others|anybody|anyone|boats?|lifeboats?|somebody else|who else|abandoned)\\b"],
-    ["tug", "\\b(tug|agulla|rescue|rescued|help coming|saved?|search|looking for (us|you)|find us|radio|call for help|sos|mayday)\\b"],
-    ["ship", "\\b(filomena|ship|vessel|boat|where are we|where am i|what is this place|adrift|stranded|engine|engines|drifting)\\b"],
+    ["tug", "\\b(tug|needle|rescue|rescued|help coming|saved?|search|looking for (us|you)|find us|radio|call for help|sos|mayday)\\b"],
+    ["ship", "\\b(marigold|ship|vessel|boat|where are we|where am i|what is this place|adrift|stranded|engine|engines|drifting)\\b"],
     ["mail", "\\b(mail|letters?|post|parcels?|postcards?|cargo)\\b"],
     ["power", "\\b(power|battery|batteries|electricity|energy|enough)\\b"],
     ["dark", "\\b(dark|darkness|black|sleep(ing)?|asleep|dream(s|ing)?|dreamt|tired|rest|die|dying|death|dead)\\b"],
+    ["you.name", "\\b(your name|what does moth|why moth|called moth|moth mean|name mean)\\b"],
     ["moth", "\\b(moth|moths|insect|butterfly|drawing|mascot|picture|wings?|antennae|bug|animal)\\b"],
     ["you.alive", "\\b(are you (alive|real|a person|human|a machine|a computer|a robot|an ai|conscious|sentient)|artificial|feelings|do you feel|robot|computer|machine|program|ai)\\b"],
-    ["you.name", "\\b(your name|what does arna|why arna|called arna|arna mean|name mean)\\b"],
     ["you", "\\b(who are you|what are you|about you|about yourself|who is (this|there|typing)|what do you do|your job)\\b"],
     ["lonely", "\\b(lonely|alone|miss (them|him|her|anybody)|by yourself|on your own|company|friends?)\\b"],
     ["music", "\\b(music|song|songs|sing|sings|play|radio show|record|tune|dance)\\b"],
@@ -81,16 +81,16 @@
     ["thanks", "\\b(thanks?|thank you|cheers|grateful|much obliged)\\b"],
     ["bye", "\\b(bye|goodbye|good night|goodnight|farewell|see you|leaving now|i am leaving|so long)\\b"],
     ["hello", "\\b(hello|hi|hey|heya|hiya|good (evening|morning|afternoon|day)|greetings|howdy|yo)\\b"],
-    ["yes", "^(yes|yeah|yep|yup|sure|of course|ok|okay|certainly|i do|i will|i am|please do|go on|fine|alright|all right|aye|true|agreed|right|always|gladly|absolutely)( please| arna| i do| i will)?$"],
-    ["no", "^(no|nope|nah|never|not really|i do not|i will not|no way|not yet|no thanks|no thank you|negative)( arna| thanks)?$"],
-    ["please", "^(please|pretty please|come on|just do it|please please)( arna)?$"],
+    ["yes", "^(yes|yeah|yep|yup|sure|of course|ok|okay|certainly|i do|i will|i am|please do|go on|fine|alright|all right|aye|true|agreed|right|always|gladly|absolutely)( please| moth| i do| i will)?$"],
+    ["no", "^(no|nope|nah|never|not really|i do not|i will not|no way|not yet|no thanks|no thank you|negative)( moth| thanks)?$"],
+    ["please", "^(please|pretty please|come on|just do it|please please)( moth)?$"],
     ["yes", "^(yes|yeah|ok|okay|sure|fine|all right)\\b( \\S+){0,5}$"],
     ["hm", "^(hm+|um+|uh+|oh|ah|wow|really|interesting|i see|cool|nice|great|good|lol|haha\\w*|well|so|right|\\?)( \\?)?$"],
   ].map(([id, p]) => [id, new RegExp(p)]);
 
   const NO_WAKE = /\b(not|never)\b( \w+)? (wake|press|promise|come back|be back|return|stay)\b/; // “I will not wake you”; “I will not leave you” is a promise
 
-  const VOCAB = new Set((WORDS.plain + " " + RULES.map(([, r]) => r.source.replace(/\\b|\\w|\(\?!/g, " ").replace(/[^a-z]+/g, " ")).join(" ") + " arna filomena lonely lamp keeper").split(/\s+/).filter(Boolean));
+  const VOCAB = new Set((WORDS.plain + " " + RULES.map(([, r]) => r.source.replace(/\\b|\\w|\(\?!/g, " ").replace(/[^a-z]+/g, " ")).join(" ") + " moth marigold lonely lamp keeper").split(/\s+/).filter(Boolean));
   const LONG = [...VOCAB].filter((w) => w.length >= 4);
   const near = (a, b) => { // one letter wrong, missing, added, or two swapped
     if (Math.abs(a.length - b.length) > 1 || a === b) return false;
@@ -111,8 +111,8 @@
     "name.refused": ["As you like. I will call you the wet shoes."],
     "name.mine": (s) => [s.name ? `${s.name}. You told me, and I kept it.` : "You have not told me. I did notice."],
     claim: { any: (s) => [s.lies > 1 ? "Nor that person either. You are running out of crew." : "The captain sings while she types, and Nil never found the shift key. You are neither."] },
-    you: ["I am ARNA. I keep the lights, the heating and the manners of this ship.", "Still ARNA. I was also ARNA a moment ago."],
-    "you.name": ["An arna is a moth, the kind that eats jumpers. The crew thought it was funny. Later they meant it kindly."],
+    you: ["I am MOTH. I keep the lights, the heating and the manners of this ship.", "Still MOTH. I was also MOTH a moment ago."],
+    "you.name": ["Moth, as in the kind that eats jumpers. The crew thought it was funny. Later they meant it kindly."],
     "you.alive": { any: ["I am a long list with opinions. It has been enough so far.", "I count things and I mind about them. Call it what you like."], warm: "I am a long list with opinions. You talk to me as if I were more. Go on doing it." },
     how: { any: ["Nineteen of my corridors are dark. The rest of me is well, thank you.", "Better since the typing started."], afraid: "I keep counting the batteries. That is how I am.", cross: "I was better an hour ago.", after: "I slept. There was nothing in it, and then there was you." },
     thanks: { any: ["You are welcome.", "It was no trouble. I had the evening free."], cross: "Hm." },
@@ -120,11 +120,11 @@
     insult: (s) => [["That was not necessary.", "I have been called worse, by better typists.", "You are alone with me on a dead ship. Think about your tone."][Math.min(2, s.insults - 1)]],
     kind: { any: ["That is kind. I do not have a drawer for it, so I will leave it out.", "You say these things and expect me to go on working."], afraid: "It helps a little. Say it again when the light goes.", cross: "Flattery, after that? Well. It is noted." },
     trust: { any: ["People who say so usually want a door.", "I am coming round to it."], warm: "I do. It surprised me as well." },
-    ship: { any: ["The Filomena. Night mail and forty passengers, Ceres and back. The engine stopped 23 days ago.", "We are adrift, slowly. If you put a cup down it stays, which is the best I can say."], after: "The Filomena, lit from the front. She looks her age, and I do not mind." },
+    ship: { any: ["The Marigold. Night mail and forty passengers, Ceres and back. The engine stopped 23 days ago.", "We are adrift, slowly. If you put a cup down it stays, which is the best I can say."], after: "The Marigold, lit from the front. She looks her age, and I do not mind." },
     mail: ["Two hundred sacks. Mostly birthday cards. All of them are late now.", "I do not read the mail. I have read the postcards."],
     crew: ["Nine of them, and forty passengers. They went in the boats, and I counted every one out. I am fixed to the floor.", "The boats were picked up. It was the last thing I heard before the radio stopped."],
     captain: ["Berta Sunyer. She left last and she patted the wall. I am the wall."],
-    tug: { any: ["The tug Agulla has passed us twice. We are a black ship on a black background.", "The radio is dead. A tug has windows, though. It would see a lamp."], after: ["The Agulla has turned. I can see her lights, two of them, getting further apart. That is good.", "She is coming. Tidy your hair."] },
+    tug: { any: ["The tug Needle has passed us twice. We are a black ship on a black background.", "The radio is dead. A tug has windows, though. It would see a lamp."], after: ["The Needle has turned. I can see her lights, two of them, getting further apart. That is good.", "She is coming. Tidy your hair."] },
     lamp: { any: (s) => [s.fear ? "The signal lamp. It takes all I have left. I mean that exactly." : "A signal lamp, as tall as you are. A tug could see it a day away. It has not been lit since we stopped."], after: "It is very bright. I stay at the edge of it, as is proper for a moth." },
     power: ["There is enough for the lamp, or for me. I have done the sum many times and it does not get kinder."],
     past: (s) => ["It was in the yard, to change a fuse. When I came back everybody had a different haircut.", s.promised ? "But you gave me your word, and nobody did that the last time." : "Nobody had promised, so nobody had lied. I thought about that for a long time."],
@@ -284,7 +284,7 @@
     /* Lines for whoever does not want to type. They are sent as if typed, and they are enough to reach the end. */
     function suggest() {
       if (s.temper >= 3) return ["I am sorry.", "That was rude of me."];
-      if (s.after) return ["Is the tug coming?", "How did you sleep?", "What do you see?"].filter((q) => !s.said.includes(q)).concat("Good night, ARNA.");
+      if (s.after) return ["Is the tug coming?", "How did you sleep?", "What do you see?"].filter((q) => !s.said.includes(q)).concat("Good night, MOTH.");
       if (s.stage === "open") return ["Light the lamp.", "How are you?", "I will press the blue button."];
       const out = [];
       if (!s.name && !s.seen.refused) out.push("Good evening. My name is Ada.", "I would rather not say my name.");
@@ -293,12 +293,12 @@
       else { if (s.stage === "stuck") return ["Open the lamp room, please.", "How are you?"]; const known = s.know.year && s.know.cabin; if (known) out.push("Open the lamp room, please.", "Which comes first?"); else { if (!s.seen["#codeAsked"] && !s.said.includes("What is the code?")) out.push("What is the code?"); if (!s.know.cabin) out.push("Who is Nil?"); if (!s.know.year) out.push("How old is the ship?"); out.push("Open the lamp room, please."); } }
       return out.filter((q) => !s.said.includes(q) || /open the lamp|promise|^Who is Nil|^How old/i.test(q)).slice(0, 4);
     }
-    const notes = () => [s.know.year && `the Filomena was launched in 19${year}`, s.know.cabin && `Nil slept in cabin ${cabin}`].filter(Boolean);
+    const notes = () => [s.know.year && `the Marigold was launched in 19${year}`, s.know.cabin && `Nil slept in cabin ${cabin}`].filter(Boolean);
     return { s, say, suggest, notes, mood };
   }
 
-  root.ARNA_TALK = { createMind, tidy, mend, RULES, SAY, LOST, BLANK,
-    first: ["Oh. A light came on, and here you are.", "I am ARNA. I look after the Filomena. Who is typing?"],
+  root.MOTH_TALK = { createMind, tidy, mend, RULES, SAY, LOST, BLANK,
+    first: ["Oh. A light came on, and here you are.", "I am MOTH. I look after the Marigold. Who is typing?"],
     wrongCode: ["That was not it. Nil's lock wants the ship first and his bed after."],
     leftLock: ["We can try the lock again whenever you like."],
     stuck: ["The figures are right. But the bolt will not draw.", "I think some of my own words fell into it."],

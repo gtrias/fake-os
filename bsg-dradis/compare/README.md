@@ -1,4 +1,4 @@
-# RONDA — comparisons against the reference frames
+# PATROL — comparisons against the reference frames
 
 References: frames in `../../refs/bsg-dradis/`, from scifiinterfaces.com.
 Nothing comes from YouTube. Sources and rules in

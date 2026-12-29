@@ -1,4 +1,4 @@
-/* FANALER — the evening: what the visitor has done, who goes where because of it, and what the city writes down. No DOM. */
+/* LAMPLIGHTER — the evening: what the visitor has done, who goes where because of it, and what the city writes down. No DOM. */
 "use strict";
 function GAME(SQUARE, TEXTS) {
   const byId = Object.fromEntries(TEXTS.people.map((p) => [p.id, p])), walks = new Map([...TEXTS.people, ...TEXTS.children].map((p) => [p, SQUARE.walk(p)]));

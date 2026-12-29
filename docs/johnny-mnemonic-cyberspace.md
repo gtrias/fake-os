@@ -1,4 +1,4 @@
-# TERANYINA — homage to the cyberspace of Johnny Mnemonic (1995)
+# COBWEB — homage to the cyberspace of Johnny Mnemonic (1995)
 
 ## Intent
 
@@ -8,7 +8,7 @@ data seen from inside and crossed with two gloves. Reference dossier:
 `refs/johnny-mnemonic-cyberspace/`.
 
 The dossier says that the brands, people, places, texts, faces and textures of the film
-are protected. This one is called **TERANYINA** (spider web, in Catalan). Its people,
+are protected. This one is called **COBWEB**: a net that somebody left behind. Its people,
 hotel, towns, shop, messages, signs, lettering, pictures and sounds are our own.
 Composition, colours and times follow the frames.
 

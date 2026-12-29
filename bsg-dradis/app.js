@@ -1,5 +1,5 @@
 "use strict";
-/* RONDA — homage to the command-centre screens of Battlestar Galactica, the
+/* PATROL — homage to the command-centre screens of Battlestar Galactica, the
    miniseries (2003), per the Researcher dossier (bsg-dradis.md, tags A-/C/I)
    and the frames in refs/bsg-dradis/.
 
@@ -455,7 +455,7 @@
     for (const [a, t] of [[-60, "60"], [-31, "30"], [0, "0"], [31, "30"], [60, "60"]]) {
       type(g, t, 597 + 478 * Math.sin(a * Math.PI / 180), 552 - 458 * Math.cos(a * Math.PI / 180), 13, "white", { at: "middle" });
     }
-    type(inside, "GAVINA 12", 597, 628, 15, "white", { at: "middle" });
+    type(inside, "FULMAR 12", 597, 628, 15, "white", { at: "middle" });
     path(inside, "M597 578L608 606H586Z", "", { fill: "#eaf4ff" });
   }
 
@@ -529,7 +529,7 @@
     path(g, "M78 166V528M78 802V745", "rule", { "stroke-width": 3 });
 
     /* head: name of the system, the two views, and how many contacts of each kind */
-    for (const [x, w, t] of [[36, 112, "RONDA"], [156, 118, "GAVINA 12"]]) {
+    for (const [x, w, t] of [[36, 112, "PATROL"], [156, 118, "FULMAR 12"]]) {
       box(g, x, 28, w, 23, "tab", { rx: 8 });
       type(g, t, x + w / 2, 33, 13, "white", { at: "middle" });
     }
@@ -860,7 +860,7 @@
     });
     path(near, "M782 424H938", "none", { stroke: "#d8e8f4", "stroke-width": 4 });
     plot.ship = path(near, "M858 384L896 452H820ZM858 412L842 440H874Z", "", { fill: "#c4485c", "fill-rule": "evenodd" });
-    type(near, "GAVINA 12", 858, 360, 17, "pale", { at: "middle", bold: true });
+    type(near, "FULMAR 12", 858, 360, 17, "pale", { at: "middle", bold: true });
 
     mk(svg, "rect", { x: 966, y: 582, width: 24, height: 31, fill: "#a02c34", stroke: "#78a8c8", "stroke-width": 4 });
 
@@ -879,7 +879,7 @@
     put(plot.svg, "class", "plot" + (close ? " zoomed" : ""));
     aim(plot.svg, [$("plotScreen"), $("plotter")], "0 0 1290 840", "716 118 574 722");
     retype(plot.shift, "WATCH " + game.watch + "  SECTOR " + (41 + game.watch));
-    retype(plot.sheet, "GAVINA 12");
+    retype(plot.sheet, "FULMAR 12");
     [game.sections.filter((s) => !s.burning && !s.open).length, t.lost, t.hits, t.wrong].forEach((n, i) => retype(plot.sums[i], String(n)));
     ["SPENT", String(game.sections.reduce((n, s) => n + s.crew, 0)), "HALF"].forEach((w, i) => retype(plot.words[i], w));
     MARKS.forEach((_, i) => {
@@ -968,7 +968,7 @@
       path(svg, `M${x - 22} ${plan.y - 14}H${x + 22}M${x - 22} ${plan.y + 14}H${x + 22}`, "wire");
     }
     path(svg, thick, "wire");
-    type(svg, "GAVINA 12  FROM THE SIDE", 40, 66, 13, "ochre-ink").style.setProperty("color", "#8a7644");
+    type(svg, "FULMAR 12  FROM THE SIDE", 40, 66, 13, "ochre-ink").style.setProperty("color", "#8a7644");
     type(svg, "KEEL AND DECKS", 804, 90, 13).style.setProperty("color", "#8a7644");
     type(svg, "FROM ABOVE", 40, 556, 13).style.setProperty("color", "#8a7644");
     board.title = type(svg, "", 40, 462, 24, "", { bold: true });
@@ -1273,5 +1273,5 @@
   window.requestAnimationFrame(frame);
 
   /* fake-os inspection hooks, not from the film */
-  window.RONDA = { game, TIME, open, step(seconds) { for (let t = 0; t < seconds; t += 0.05) step(0.05); draw(); }, draw, pause(on) { paused = on; draw(); }, get view() { return view; } };
+  window.PATROL = { game, TIME, open, step(seconds) { for (let t = 0; t < seconds; t += 0.05) step(0.05); draw(); }, draw, pause(on) { paused = on; draw(); }, get view() { return view; } };
 })();

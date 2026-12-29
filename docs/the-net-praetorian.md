@@ -1,10 +1,10 @@
-# PETJADA — homage to the echo program of The Net (1995)
+# FOOTPRINT — homage to the echo program of The Net (1995)
 
 ## Intent
 
 Rebuild the program that shows what somebody typed at another desk, with some of the screens around it, and give it a purpose: not to follow a person, but to give a person her name back. The dossier is `memory/research/the-net-praetorian.md`; the frames are in `refs/the-net-praetorian/`.
 
-The dossier asks for a homage. The places, sizes and colours are measured on the frames. The name, the town, the people, the texts, the mark and the story are the tribute's. *Petjada* is Catalan for footprint: every key leaves one. The mark is the track of a wading bird.
+The dossier asks for a homage. The places, sizes and colours are measured on the frames. The name, the town, the people, the texts, the mark and the story are the tribute's. A *footprint* is what every key leaves behind. The mark is the track of a wading bird.
 
 ## Goals / Non-goals / Anti-goals
 

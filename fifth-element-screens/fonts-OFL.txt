@@ -1,7 +1,7 @@
-Filat Mono (mono.woff): subset of B612 Mono, renamed.
+Yarn Mono (mono.woff): subset of B612 Mono, renamed.
 Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)
 
-Filat Wide (wide.woff): subset of Michroma, renamed.
+Yarn Wide (wide.woff): subset of Michroma, renamed.
 Copyright 2011 The Michroma Project Authors (https://github.com/googlefonts/Michroma-font)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

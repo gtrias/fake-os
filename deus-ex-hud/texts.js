@@ -1,7 +1,7 @@
 "use strict";
 /* Every text of the place. All of it was written for this tribute. */
 (() => {
-  const PAPER = { head: "THE SALOBRE LAMP", line: "Evening edition - two tokens", body: "TRAM NINE MISSES ITS OWN BIRTHDAY\n\nThe oldest tram of the city turned sixty today and did not attend. It stood in Marrow Lane with a cake on the step while its passengers walked home in the rain.\n\n\"A tram without its route key is a shed,\" said a clerk who asked for a slice and not to be named.\n\nThe company promises that Nine will run tonight, as soon as somebody opens a door." };
+  const PAPER = { head: "THE BRINE LAMP", line: "Evening edition - two tokens", body: "TRAM NINE MISSES ITS OWN BIRTHDAY\n\nThe oldest tram of the city turned sixty today and did not attend. It stood in Marrow Lane with a cake on the step while its passengers walked home in the rain.\n\n\"A tram without its route key is a shed,\" said a clerk who asked for a slice and not to be named.\n\nThe company promises that Nine will run tonight, as soon as somebody opens a door." };
   const T = {
     call: { who: "Quima Soler", lines: ["You are in. Good. Tram nine cannot leave without its route key, and the night clerk has locked it in the strongroom and gone home.", "The office is on your right. He writes everything down: look for a slate on his desk."] },
     end: { who: "Quima Soler", lines: ["That is the one. I can hear nine warming up from here. Go home, the city will do the rest."] },
@@ -19,7 +19,7 @@
       { title: "Lost: One Green Umbrella", body: "Left on the harbour line on the second. It answers to nothing, being an umbrella. The finder may keep the bus tickets inside." },
       { title: "Sea Fog Until Morning", body: "Expect fog on the lower line until the first bell. Drivers will ring at every corner. Residents of the lower line have asked us to say that they know." },
     ],
-    path: (id, screen) => `Trellis/salobre.tram/marrow-lane/${{ desk: "office", panel: "watch", cash: "fare-bank", kiosk: "public" }[id]}:${screen}`,
+    path: (id, screen) => `Trellis/brine.tram/marrow-lane/${{ desk: "office", panel: "watch", cash: "fare-bank", kiosk: "public" }[id]}:${screen}`,
     owner: { desk: "Marrow Lane", panel: "the Watch", cash: "Fare Bank" },
   };
   if (typeof module !== "undefined") module.exports = T; else window.TEXTS = T;

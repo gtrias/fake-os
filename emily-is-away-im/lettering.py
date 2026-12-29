@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the lettering of CORDILL and writes cordill.ttf (needs fontTools).
+"""Draws the lettering of TWINE and writes twine.ttf (needs fontTools).
 Only for changing a letter: the page loads the finished file.
 
 One cell is one stroke wide and half a stroke high. Ten rows stand on the baseline,
@@ -85,7 +85,7 @@ fb = FontBuilder(1000, isTTF=True)
 fb.setupGlyphOrder(names); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics({n: (w, getattr(glyphs[n], "xMin", 0) or 0) for n, (w, _) in widths.items()})
 fb.setupHorizontalHeader(ascent=700, descent=-250)
-fb.setupNameTable({"familyName": "Cordill", "styleName": "Regular"})
+fb.setupNameTable({"familyName": "Twine", "styleName": "Regular"})
 fb.setupOS2(sTypoAscender=700, sTypoDescender=-250, sTypoLineGap=0, usWinAscent=700, usWinDescent=250, sxHeight=400, sCapHeight=500)
 fb.setupPost()
-fb.save(pathlib.Path(__file__).with_name("cordill.ttf"))
+fb.save(pathlib.Path(__file__).with_name("twine.ttf"))

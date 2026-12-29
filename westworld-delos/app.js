@@ -1,5 +1,5 @@
 "use strict";
-/* ARGILA: homage to the behaviour tablet and the control room of Westworld,
+/* CLAY: homage to the behaviour tablet and the control room of Westworld,
    season 1 (2016). Positions, proportions and colours are measured on the
    corrected frames (docs/westworld-delos.md); names, people, traits, texts,
    emblem and land are the tribute's.
@@ -9,7 +9,7 @@
    and is written in the log of the watch room.
 
    No timing of the series is measured: every duration here is provisional.
-   Inspection hooks (not film UI): window.ARGILA.* */
+   Inspection hooks (not film UI): window.CLAY.* */
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -146,7 +146,7 @@ const stroke = (col, w = 1.5, more = "") => `fill="none" stroke="${col}" stroke-
 const squiggle = (x, y, w, h, seed, step = 3) => { const r = rand(seed); let d = `M${x} ${y}`; for (let i = step; i <= w; i += step) d += `L${n1(x + i)} ${n1(y + (r() - .5) * h)}`; return d; };
 
 /* own emblem: a word in a pill, the crescent is a thumb mark in clay */
-const pill = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${P("M8 0h84q14 14 0 28H8q-8 0-8-8V8q0-8 8-8Z", stroke("#9fb8c2", 1.6))}${P("M93 0q17 14 0 28q12-14 0-28Z", `fill="#9fb8c2"`)}<text x="0" y="0" transform="translate(8 20.5) scale(1.2 1)" font-size="17.5" font-weight="800" fill="${C.white}">ARGILA</text></g>`;
+const pill = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${P("M8 0h84q14 14 0 28H8q-8 0-8-8V8q0-8 8-8Z", stroke("#9fb8c2", 1.6))}${P("M93 0q17 14 0 28q12-14 0-28Z", `fill="#9fb8c2"`)}<text x="0" y="0" transform="translate(8 20.5) scale(1.2 1)" font-size="17.5" font-weight="800" fill="${C.white}">CLAY</text></g>`;
 function statusIcons(x, y, gap, size, on) {
   const b = (i, d) => `<g transform="translate(${n1(x + gap * i)} ${y})">${R(-size / 2, -size / 2, size, size, `fill="#13303a" stroke="#2d5560"`)}${d}</g>`;
   return b(0, P("M-5 -3L0 -8L5 -3ZM-5 3L0 8L5 3Z", `fill="${on}"`)) + b(1, P("M0 -10Q8 0 0 10Q-8 0 0 -10Z", `fill="${on}"`))
@@ -244,7 +244,7 @@ function vitals() {
 function headSvg() {
   const p = PEOPLE[S.who], v = vitals(), X = 886, Y = 152;
   const ident = `FIGURE No. ${p.id}`;
-  const data = [["TRADE", p.trade.toUpperCase()], ["SECTOR", `[${p.sector}]  TERRABRUNA`], ["LAST ANSWER", QUESTIONS[S.question].short.toUpperCase()], ["CHANGES WAITING", String(pending().length)], ["MADE OF", "CLAY, COPPER, PATIENCE"]];
+  const data = [["TRADE", p.trade.toUpperCase()], ["SECTOR", `[${p.sector}]  UMBERFIELD`], ["LAST ANSWER", QUESTIONS[S.question].short.toUpperCase()], ["CHANGES WAITING", String(pending().length)], ["MADE OF", "CLAY, COPPER, PATIENCE"]];
   const tabs = ["TRAITS", "WORK", "MEMORY", "VOICE", "REST", "LOG"], tx = [1000, 1065, 1120, 1190, 1246, 1300], tw = [61, 51, 66, 52, 50, 46];
   const wave = (x, y, name, seed, col) => T(x, y + 4, name, 9.5, C.grey) + P(squiggle(x + 62, y, 104, 9, seed + Math.round(v.pulse), 2.6), stroke(col, 1.3));
   return P(`M${X} 47H1354Q1358 47 1358 51V226L1340 247H${X}`, stroke("#8fa9b4", 2.4))
@@ -322,7 +322,7 @@ function baseSvg() {
   return pill(22, 10, 1.02) + statusIcons(160, 24, 34.5, 28, C.box) + T(308, 28, "«", 15, C.dim) + O(334, 23, 3.4, `fill="${C.dim}"`) + P("M352 27L358 19L364 27Z", `fill="${C.dim}"`) + O(390, 17, 2.4, `fill="${C.pale}"`)
     + [0, 1, 2, 3, 4].map((i) => O(406 + i * 11, 24, 4.4, i < 3 ? `fill="${C.pale}"` : stroke("#a9bfc8", 1.8))).join("")
     + P("M480 14L472 24L480 34M522 14L530 24L522 34", stroke("#5f7681", 2.4)) + O(501, 24, 2.4, `fill="#8fa9b4"`)
-    + `<text x="538" y="32" font-size="25" font-weight="400" fill="#9db2bb"><tspan fill="#4f9fd4" font-weight="500">Terrabruna</tspan>/${esc(PEOPLE[S.who].work.replace(" ", "-"))}/${esc(PEOPLE[S.who].name)}</text>`
+    + `<text x="538" y="32" font-size="25" font-weight="400" fill="#9db2bb"><tspan fill="#4f9fd4" font-weight="500">Umberfield</tspan>/${esc(PEOPLE[S.who].work.replace(" ", "-"))}/${esc(PEOPLE[S.who].name)}</text>`
     + T(936, 30, "TRAIT WHEEL", 20, C.white, `font-weight="600"`) + [0, 1, 2, 3, 4, 5, 6].map((i) => R(1206 + i * 22, 15, 15, 15, stroke("#4f6b77", 1.6))).join("")
     + button(104, 100, "UPLOAD", "upload", wait) + button(212, 100, "CANCEL", "cancel", wait)
     + meter(110, 92, "WAITING", `${wait} OF 120`, 201, 84, Math.min(1, wait / 10)) + meter(110, 113, "RISK", `${risk()} PER CENT`, 215, 84, risk() / 100) + bodies
@@ -969,4 +969,4 @@ let running = true, last = 0;
 function frame(t) { if (running) { step(Math.min(100, t - last)); draw(); } last = t; requestAnimationFrame(frame); }
 draw();
 requestAnimationFrame(frame);
-window.ARGILA = { S, act, step, draw, hold: () => { running = false; }, answerFor, pending, risk, shift, wheelHit, barHit, vitals, deskPress, toRoom, toDesk, contours, wheelSvg, radarSvg, barsSvg, handSvg, NAMES, MAIN_AT, RADAR_AT, HITS, LIMIT, redraw };
+window.CLAY = { S, act, step, draw, hold: () => { running = false; }, answerFor, pending, risk, shift, wheelHit, barHit, vitals, deskPress, toRoom, toDesk, contours, wheelSvg, radarSvg, barsSvg, handSvg, NAMES, MAIN_AT, RADAR_AT, HITS, LIMIT, redraw };

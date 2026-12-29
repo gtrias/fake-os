@@ -143,7 +143,7 @@ function page({ calm = false, width = 1000, height = 700 } = {}) {
   for (const f of ["map.js", "rules.js"]) vm.runInContext(read(f), box, { filename: f });
   window.SCENE = { init: () => 1, resize() {}, render: () => ({ dark: 1, bright: 0 }), happen() {}, scale: 1, toward: () => ({ x: Math.sin(window.RULES.G.me.yaw), y: 0, z: -Math.cos(window.RULES.G.me.yaw) }) };
   for (const f of ["hud.js", "app.js"]) vm.runInContext(read(f), box, { filename: f });
-  timers.forEach((f) => f()); const A = window.CLOSCA;
+  timers.forEach((f) => f()); const A = window.CARAPACE;
   const p = { html, $: (id) => els.get(id), A, get G() { return A.G; }, heard, R: window.RULES, down: (key, more) => { let stopped = false; onWindow.keydown.forEach((f) => f({ key, preventDefault() { stopped = true; }, target: { closest: () => null }, ...more })); return stopped; }, blur: () => onWindow.blur.forEach((f) => f({})), up: (key) => onWindow.keyup.forEach((f) => f({ key })), run: (s) => { for (let i = 0; i < s * 60; i++) A.tick(1 / 60); A.words(); }, look: () => { drawn.length = 0; A.show(0); assert.ok(!drawn.some((d) => d[0] === "bad"), "a number is not finite"); return drawn; } };
   p.tap = (key) => { p.down(key); p.up(key); }; p.touch = (x, y) => { p.$("hud").fire("pointerdown", { clientX: x, clientY: y }); p.$("hud").fire("pointerup", { clientX: x, clientY: y }); };
   p.suited = () => { p.tap("Enter"); p.run(.3); Object.assign(p.G.me, { x: 10.1, z: 6.2 }); p.run(.2); assert.ok(p.G.suit); return p; }; return p;
@@ -186,6 +186,6 @@ test("page: a phone gets the same display, with nothing over something else", ()
 test("nothing of the game in the interface, and no address outside the site", () => {
   const text = ["index.html", "map.js", "rules.js", "scene.js", "hud.js", "app.js", "style.css"].map(read).join("\n").replaceAll("../docs/half-life-hev.html", "").replaceAll("docs/half-life-hev.md", "");
   for (const word of ["Half-Life", "Black Mesa", "Freeman", "HEV", "H.E.V", "lambda", "λ", "Valve ", "Sierra", "Xen", "Gordon", "Barney", "Mark IV", "crowbar", "Anomalous", "Aperture", "morphine", "fracture", "laceration", "very safe"]) assert.ok(!new RegExp(word.replace(/[.]/g, "\\."), word === "Xen" || word === "HEV" ? "" : "i").test(text), word);
-  assert.ok(!/https?:\/\//.test(text)); assert.ok(!systems().includes("CLOSCA")); function systems() { return fs.readFileSync(path.join(__dirname, "..", "systems.jsonl"), "utf8").split("\n").filter((l) => l && !l.includes('"half-life-hev"')).map((l) => JSON.parse(l).homage); }
+  assert.ok(!/https?:\/\//.test(text)); assert.ok(!systems().includes("CARAPACE")); function systems() { return fs.readFileSync(path.join(__dirname, "..", "systems.jsonl"), "utf8").split("\n").filter((l) => l && !l.includes('"half-life-hev"')).map((l) => JSON.parse(l).homage); }
 });
 console.log(count + " tests");

@@ -13,7 +13,7 @@ const Sound = (() => {
   const KINDS = {
     cut() { hiss(0, .09, 2400, .22); tone(1200, 0, .03, .04, "square"); }, link() { tone(660, 0, .09, .07); tone(990, .09, .16, .07); }, no() { tone(170, 0, .16, .09, "square", 150); }, seek() { hiss(0, .5, 700, .04, 6); tone(210, 0, .45, .02, "sawtooth", 260); },
     signal() { hiss(0, 1.1, 1700, .16, .7); for (let i = 0; i < 5; i++) tone([1320, 1320, 880, 1320, 660][i], i * .2, .12, .05, "square"); }, mark() { tone(880, 0, .07, .06); }, pick() { tone(520, 0, .03, .04, "square"); }, hook() { tone(70, 0, .5, .3, "sine", 38); hiss(0, .16, 420, .4); hiss(.12, .3, 1500, .06); }, bump() { tone(90, 0, .2, .2, "sine", 55); hiss(0, .06, 900, .12); }, expired() { for (let i = 0; i < 3; i++) tone(240, i * .22, .16, .09, "square"); },
-    say(e) { const n = Math.min(16, Math.ceil(e.text.length / 6)), low = e.who === "MASOVER"; for (let i = 0; i < n; i++) tone((low ? 190 : 330) * (1 + ((e.text.charCodeAt(i * 5 % e.text.length) % 7) - 3) * .035), i * .085, .07, .03, low ? "triangle" : "sine"); },
+    say(e) { const n = Math.min(16, Math.ceil(e.text.length / 6)), low = e.who === "CARETAKER"; for (let i = 0; i < n; i++) tone((low ? 190 : 330) * (1 + ((e.text.charCodeAt(i * 5 % e.text.length) % 7) - 3) * .035), i * .085, .07, .03, low ? "triangle" : "sine"); },
   };
   return { on, play(e) { if (c && on.now) KINDS[e.kind]?.(e); } };
 })();

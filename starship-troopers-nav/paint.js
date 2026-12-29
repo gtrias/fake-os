@@ -1,5 +1,5 @@
 "use strict";
-/* What ESTIMA draws on canvas. Units are the frames': a screen is 500 wide and 375 high (collision.jpg of the
+/* What RECKONING draws on canvas. Units are the frames': a screen is 500 wide and 375 high (collision.jpg of the
    studio has exactly that size). Places come from the frames; see compare/README.md. */
 
 const PAINT = (() => {
@@ -97,7 +97,7 @@ const PAINT = (() => {
       if (p.big) { g.imageSmoothingEnabled = false; const s = r * 2 / FACES[p.id].size * (p.id === "saturn" ? .62 : 1); g.drawImage(planet(p.id, 40), x - s / 2, y - s / 2, s, s); }
       else { g.fillStyle = p.colour; oval(g, x, y, r); g.fill(); }
       if (p.mark) { g.strokeStyle = C[p.mark]; g.lineWidth = 1.8 * k; oval(g, x, y, r + (p.mark === "home" ? 4 : 5.5) * k); g.stroke(); }
-      if (p.name) { g.fillStyle = C.star; g.font = `${8.5 * k}px "Estima Plain", sans-serif`; g.textAlign = x > w * .8 ? "right" : "left"; g.fillText(p.name, x + (x > w * .8 ? -1 : 1) * (r + 5 * k), y + 3 * k); }
+      if (p.name) { g.fillStyle = C.star; g.font = `${8.5 * k}px "Reckoning Plain", sans-serif`; g.textAlign = x > w * .8 ? "right" : "left"; g.fillText(p.name, x + (x > w * .8 ? -1 : 1) * (r + 5 * k), y + 3 * k); }
       if (p.ring > 0) { g.strokeStyle = C.ring; g.lineWidth = 2 * k; oval(g, x, y, p.ring * k); g.stroke(); }
     }
   }
@@ -189,7 +189,7 @@ const PAINT = (() => {
     }
     boat(g, cx, cy, k, (o.turn || 0) * Math.PI / 180);
   }
-  /* The Pardal from above: a stubby hull with two round tanks and three rows of parcels. */
+  /* The Sparrow from above: a stubby hull with two round tanks and three rows of parcels. */
   function boat(g, x, y, k, a) {
     g.save(); g.translate(x, y + 16 * k); g.rotate(a * 2); g.scale(k, k); g.lineJoin = "round";
     g.fillStyle = "#051818"; g.strokeStyle = "#07d8d4"; g.lineWidth = 1.3;
@@ -251,7 +251,7 @@ const PAINT = (() => {
       const [tx, ty] = PADS[i], f = clamp(p.f), sx = [.1, .32, .6, .9, .84, .2][i], swing = Math.sin(f * 5 + i) * .05 * (1 - f), x = w * (mix(sx, tx, f ** .8) + swing), y = h * mix(-.05, ty, f ** 1.15), s = mix(1, .1, f ** .6), W = 68 * s * k, H = 25 * s * k * mix(1, 1.25, f);
       const lost = p.lost && f >= 1;
       g.strokeStyle = lost ? "#fb2303" : "#06b21a"; g.lineWidth = 1.9 * k; g.beginPath(); g.roundRect(x - W / 2, y - H / 2, W, H, Math.min(W, H) * .42); g.stroke();
-      if (f >= 1) { g.fillStyle = g.strokeStyle; g.fill(); g.beginPath(); g.ellipse(x, y, 9 * k, 5 * k, 0, 0, TAU); g.stroke(); if (o.names) { g.font = `${8 * k}px "Estima Plain", sans-serif`; g.textAlign = "center"; g.fillStyle = "#dede00"; g.fillText(p.name, x, y + 15 * k); } }
+      if (f >= 1) { g.fillStyle = g.strokeStyle; g.fill(); g.beginPath(); g.ellipse(x, y, 9 * k, 5 * k, 0, 0, TAU); g.stroke(); if (o.names) { g.font = `${8 * k}px "Reckoning Plain", sans-serif`; g.textAlign = "center"; g.fillStyle = "#dede00"; g.fillText(p.name, x, y + 15 * k); } }
     });
   }
 

@@ -1,12 +1,12 @@
 "use strict";
 /* Puts the rules on the page: the deck and the tracker, the green desks, the breaker board, the opening, the input and the sound. */
 (() => {
-  const W = FressaWorld, D = FressaDesks, $ = (id) => document.getElementById(id), stage = $("stage");
+  const W = RustleWorld, D = RustleDesks, $ = (id) => document.getElementById(id), stage = $("stage");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const s = { world: W.create(), view: "tape", tape: 0, desk: null, boot: 0, blank: 0, zoom: 0, board: { place: 0, item: 0, t: 0, off: 0 }, up: 0, noteFor: 0, dark: 0, voice: 0, look: 0, tick: 0, told: 0, said: "", frozen: false };
   const held = { go: 0, side: 0, turn: 0, run: false }, down = new Set();
-  const deck = FressaDeck.make($("deck"), W), tape = FressaTape.make($("tape-canvas"));
-  let drawTracker = FressaTracker.make($("tracker"), .62), first = true;
+  const deck = RustleDeck.make($("deck"), W), tape = RustleTape.make($("tape-canvas"));
+  let drawTracker = RustleTracker.make($("tracker"), .62), first = true;
 
   /* ---- sound: all of it is made here, and it is off until the visitor asks ---- */
   const sound = (() => {
@@ -117,7 +117,7 @@
   function drawPlan() {
     const at = (x, y, t, full) => { const cx = 60 + x * 40, cy = 32 + y * 38.4, p = Array.from({ length: 8 }, (_, i) => `${(cx + 27 * Math.cos((i + .5) * Math.PI / 4)).toFixed(1)},${(cy + 27 * Math.sin((i + .5) * Math.PI / 4)).toFixed(1)}`).join(" "); return `<polygon class="icon${full ? " full" : ""}" points="${p}"/><text x="${cx}" y="${cy + 12}">${t}</text>`; };
     let edge = ""; for (let i = 0; i < 17; i++) for (const y of [0, 772]) edge += `<rect class="edge" x="${8 + i * 65}" y="${y}" width="34" height="21"/>`;
-    $("plan").innerHTML = `${edge}<g class="deck-plan"><path class="room" fill-rule="evenodd" d="${ALL}"/><path class="here" fill-rule="evenodd" d="${HERE[s.board.place]}"/><path class="lead" d="M340 685L420 742H560"/><text x="574" y="754">MURTA, STORE DECK</text>${at(24.4, 15.5, "B", true)}${at(12.5, .6, "L", s.world.power.lift)}${at(12.5, 4.5, "D", s.world.power.door)}${at(.6, 2.5, "1")}${at(24.4, 2.5, "2")}</g>`;
+    $("plan").innerHTML = `${edge}<g class="deck-plan"><path class="room" fill-rule="evenodd" d="${ALL}"/><path class="here" fill-rule="evenodd" d="${HERE[s.board.place]}"/><path class="lead" d="M340 685L420 742H560"/><text x="574" y="754">MYRTLE, STORE DECK</text>${at(24.4, 15.5, "B", true)}${at(12.5, .6, "L", s.world.power.lift)}${at(12.5, 4.5, "D", s.world.power.door)}${at(.6, 2.5, "1")}${at(24.4, 2.5, "2")}</g>`;
   }
   function drawBoard() {
     const b = s.board, w = s.world, S = W.SYSTEMS[b.place];
@@ -156,10 +156,10 @@
 
   /* ---- the opening and the end ---- */
   function openTape(end) {
-    show("tape"); s.tape = still.matches || end ? FressaTape.END : 0; s.ended = !!end; $("card").hidden = true; $("skip").hidden = !!end; if (s.tape) finishTape(); else tape(0);
+    show("tape"); s.tape = still.matches || end ? RustleTape.END : 0; s.ended = !!end; $("card").hidden = true; $("skip").hidden = !!end; if (s.tape) finishTape(); else tape(0);
   }
   function finishTape() {
-    s.tape = FressaTape.END; tape(s.tape); $("skip").hidden = true; $("card").hidden = false; const w = s.world, m = Math.floor(w.clock / 60), sec = String(Math.floor(w.clock % 60)).padStart(2, "0");
+    s.tape = RustleTape.END; tape(s.tape); $("skip").hidden = true; $("card").hidden = false; const w = s.world, m = Math.floor(w.clock / 60), sec = String(Math.floor(w.clock % 60)).padStart(2, "0");
     $("card-text").textContent = s.ended ? `The doors shut. Below, the lamps go down, and come back up.\n\nUp in ${m}:${sec}. ${w.caught ? `It found you ${w.caught === 1 ? "once" : `${w.caught} times`}.` : "It never found you."}` : "The last one on the store deck. Find the lift.\nSomething moves down here. You will only see it on the tracker.";
     $("begin").textContent = s.ended ? "GO DOWN AGAIN" : "GO IN"; if (!first || s.ended) $("begin").focus({ preventScroll: true }); if (s.ended) live($("card-text").textContent);
   }
@@ -194,7 +194,7 @@
   }
   function step(dt) {
     const w = s.world;
-    if (s.view === "tape") { if (s.tape < FressaTape.END) { s.tape += dt; if (s.tape >= FressaTape.END) finishTape(); else tape(s.tape); } return; }
+    if (s.view === "tape") { if (s.tape < RustleTape.END) { s.tape += dt; if (s.tape >= RustleTape.END) finishTape(); else tape(s.tape); } return; }
     if (s.view === "desk") { if (s.boot < 2.5) { s.boot += dt; phase(); } if (s.blank > 0 && (s.blank -= dt) <= 0) $("text").classList.remove("blank"); play(dt); }
     if (s.view === "board") boardPhase(dt);
     if (s.dark) { s.dark -= dt; if (s.dark <= 0) { s.dark = 0; $("dark").hidden = true; } return; }
@@ -222,7 +222,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), t = e.target, inPage = t === document.body || stage.contains(t) || t.closest?.("#hands"), control = t.closest?.("button, a, summary");
     if (!inPage && (e.key === "Enter" || e.key === " " || e.key === "Escape")) return;
-    if (s.view === "tape") { if (!control && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); if (s.tape < FressaTape.END) finishTape(); else begin(); } return; }
+    if (s.view === "tape") { if (!control && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); if (s.tape < RustleTape.END) finishTape(); else begin(); } return; }
     if (s.view === "deck") {
       if (KEYS[k]) { if (k.startsWith("arrow")) e.preventDefault(); down.add(KEYS[k]); hands(); }
       else if (k === " " && !e.repeat && !control) { e.preventDefault(); raise(); } else if ((k === "e" || k === "enter" && !control) && !e.repeat) { e.preventDefault(); use(); }
@@ -257,7 +257,7 @@
   $("again").addEventListener("click", restart); $("sound").addEventListener("click", () => { const on = $("sound").getAttribute("aria-pressed") !== "true"; $("sound").setAttribute("aria-pressed", String(on)); sound.toggle(on); });
 
   /* Hooks for the tests and the captures. They are not part of the interface. */
-  window.FRESSA = { s, W, D, show, sit, begin, finishTape, raise, use, drawDesk, drawBoard, phase, boardPhase, focusHere, deskDo, boardDo, fit, drawDeck, step, tape, openTape,
-    tracker(r, pulse = 1, lit = true) { drawTracker(r, pulse, lit); }, redraw(scale) { drawTracker = FressaTracker.make($("tracker"), scale); } };
-  hardware(); fit(); document.fonts.ready.then(() => { drawTracker = FressaTracker.make($("tracker"), .62); openTape(false); requestAnimationFrame((t) => { last = t; frame(t); }); });
+  window.RUSTLE = { s, W, D, show, sit, begin, finishTape, raise, use, drawDesk, drawBoard, phase, boardPhase, focusHere, deskDo, boardDo, fit, drawDeck, step, tape, openTape,
+    tracker(r, pulse = 1, lit = true) { drawTracker(r, pulse, lit); }, redraw(scale) { drawTracker = RustleTracker.make($("tracker"), scale); } };
+  hardware(); fit(); document.fonts.ready.then(() => { drawTracker = RustleTracker.make($("tracker"), .62); openTape(false); requestAnimationFrame((t) => { last = t; frame(t); }); });
 })();

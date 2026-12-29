@@ -1,4 +1,4 @@
-"""Draws "Fanaler Mono", the lettering of the labels, from strokes and writes fonts.css. Not used by the page.
+"""Draws "Lamplighter Mono", the lettering of the labels, from strokes and writes fonts.css. Not used by the page.
 
   python3 ctos-profiler/lettering.py          needs fonttools
 
@@ -64,7 +64,7 @@ def face():
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(drawn)
     fb.setupHorizontalMetrics(metrics); fb.setupHorizontalHeader(ascent=880, descent=-240)
-    fb.setupNameTable({"familyName": "Fanaler Mono", "styleName": "Regular"})
+    fb.setupNameTable({"familyName": "Lamplighter Mono", "styleName": "Regular"})
     fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, usWinAscent=880, usWinDescent=240, sCapHeight=743, sxHeight=553)
     fb.setupPost()
     out = io.BytesIO(); fb.font.flavor = "woff"; fb.font.save(out)
@@ -73,6 +73,6 @@ def face():
 
 data = face()
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts.css"), "w") as f:
-    f.write('/* "Fanaler Mono", drawn for this tribute by lettering.py. */\n')
-    f.write(f'@font-face {{ font-family: "Fanaler Mono"; src: url(data:font/woff;base64,{base64.b64encode(data).decode()}) format("woff"); }}\n')
+    f.write('/* "Lamplighter Mono", drawn for this tribute by lettering.py. */\n')
+    f.write(f'@font-face {{ font-family: "Lamplighter Mono"; src: url(data:font/woff;base64,{base64.b64encode(data).decode()}) format("woff"); }}\n')
 print(len(G), "letters,", len(data), "bytes")

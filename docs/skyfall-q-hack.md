@@ -1,10 +1,10 @@
-# MADEIXA — tribute to the code wall of Skyfall (2012)
+# SKEIN — tribute to the code wall of Skyfall (2012)
 
 ## Intent
 
 Bring to the browser the blue wall of Skyfall where a sealed file is shown as a net that changes its form, turns red and ends in the shape of a city, and give the visitor the key to find. The reference dossier is `memory/research/skyfall-q-hack.md`. The reference frames are in `refs/skyfall-q-hack/`.
 
-The dossier asks for a homage with its own name, logo and texts. The layout, proportions and colours are measured on the frames. The name, the city, its river, its transport lines, the people, the words and the drawings are the tribute's. *Madeixa* is the Catalan word for a skein of yarn.
+The dossier asks for a homage with its own name, logo and texts. The layout, proportions and colours are measured on the frames. The name, the city, its river, its transport lines, the people, the words and the drawings are the tribute's. A *skein* is a length of yarn wound in a loose coil.
 
 ## Goals / Non-goals / Anti-goals
 

@@ -1,4 +1,4 @@
-/* CALIU: the park. Ground, buildings, bodies and how each of them moves and warms. No DOM, no WebGL.
+/* EMBER: the park. Ground, buildings, bodies and how each of them moves and warms. No DOM, no WebGL.
    Metres. x to the right on the map, z towards the hill, y up. A heading of 0 looks along +z, and grows to the right.
    A part is 20 numbers: three rows of a 3x4 matrix, colour and own light, heat (0 to 1 on the infrared ramp), kind. */
 "use strict";

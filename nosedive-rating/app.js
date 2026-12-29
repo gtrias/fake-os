@@ -1,4 +1,4 @@
-// AFALAC: the phone, the profile and the wall. The rules are in story.js, the drawings in art.js.
+// FLATTERY: the phone, the profile and the wall. The rules are in story.js, the drawings in art.js.
 // Nothing is drawn while nothing moves. All movement runs on one clock, S.t, moved by tick().
 (function () {
   "use strict";
@@ -193,7 +193,7 @@
     if (!crowd) crowd = Array.from({ length: 28 }, (_, i) => { const e = document.createElement("canvas"); e.width = e.height = 72; ART.avatar(e.getContext("2d"), 72, ART.stranger(i + 1), i % 3 ? "wide" : "true"); return e; });
     const own = new Map(Object.entries(NODE).map(([id, i]) => [i, id]));
     DISCS.forEach(([x, y, q], i) => { if (!i) return; const id = own.get(i); if (id) { const e = small(id, 160); c.globalAlpha = g.cuts.includes(id) ? .3 : 1; c.drawImage(e, x - q, y - q, 2 * q, 2 * q); c.globalAlpha = 1; } else c.drawImage(crowd[i * 11 % 28], x - q, y - q, 2 * q, 2 * q); if (q > 15) ring(x, y, q, "rgba(60,90,96,.75)", 2); });
-    c.fillStyle = "#8b959d"; c.font = "300 14px Afalac"; c.fillText("MIDDLE RING", 1194, 520);
+    c.fillStyle = "#8b959d"; c.font = "300 14px Flattery"; c.fillText("MIDDLE RING", 1194, 520);
     marks(c, seg);
   }
   function marks(c, seg) {
@@ -203,13 +203,13 @@
   /* The number through the day: the other picture of the same wall. */
   function curve(c, seg) {
     const g = G(), X0 = 400, X1 = 1540, Y0 = 900, Y1 = 260, t0 = 435, t1 = 1140, x = (t) => X0 + (t - t0) / (t1 - t0) * (X1 - X0), y = (s) => Y0 - (Math.max(3800, Math.min(4600, s)) - 3800) / 800 * (Y0 - Y1), col = "#4d5a66";
-    marks(c, seg); seg(X0, 210, X0, Y0, "rgba(90,100,110,.6)", 1.6); seg(X1, 210, X1, Y0, "rgba(90,100,110,.6)", 1.6); c.font = "300 22px Afalac"; c.fillStyle = "#6f7880"; c.textAlign = "center";
+    marks(c, seg); seg(X0, 210, X0, Y0, "rgba(90,100,110,.6)", 1.6); seg(X1, 210, X1, Y0, "rgba(90,100,110,.6)", 1.6); c.font = "300 22px Flattery"; c.fillStyle = "#6f7880"; c.textAlign = "center";
     for (let h = 8; h <= 19; h++) { const px = x(h * 60); seg(px, Y0 + 14, px, Y0 + 22, col, 1.4); c.fillText(String(h), px, Y0 + 52); }
     c.setLineDash([10, 10]); seg(X0, y(4400), X1, y(4400), "#b46c6c", 2); c.setLineDash([]); c.textAlign = "left"; c.fillText("the door", X1 + 14, y(4400) + 7);
     const line = g.line, end = line.at(-1), last = g.down ? end[0] : STORY.minutes(day.now().time);
     for (let t = 442; t < last; t += 13) { const i = Math.max(1, line.findIndex(([q]) => q > t)), [ta, sa] = line[i - 1] || end, [tb, sb] = line.findIndex(([q]) => q > t) < 0 ? end : line[i], s = t >= end[0] ? end[1] : sa + (sb - sa) * (t - ta) / (tb - ta || 1); seg(x(t), y(s) + 6, x(t), Y0 - 60, "rgba(77,90,102,.13)", 1.6); } c.strokeStyle = col; c.lineWidth = 3.4; c.lineJoin = "round"; c.beginPath(); line.forEach(([t, s], i) => i ? c.lineTo(x(t), y(s)) : c.moveTo(x(t), y(s))); if (last > end[0]) c.lineTo(x(last), y(end[1])); c.stroke();
     line.forEach(([t, s]) => { seg(x(t), y(s) + 8, x(t), Y0, "rgba(77,90,102,.4)", 1.8); c.fillStyle = col; c.beginPath(); c.arc(x(t), y(s), 5.5, 0, 7); c.fill(); });
-    if (g.down) { c.fillStyle = "#6f7880"; c.font = "200 34px Afalac"; const right = x(end[0]) > 1050; c.textAlign = right ? "right" : "left"; c.fillText("Here the line ends. The day went on.", x(end[0]) + (right ? 0 : 20), y(end[1]) - 34); }
+    if (g.down) { c.fillStyle = "#6f7880"; c.font = "200 34px Flattery"; const right = x(end[0]) > 1050; c.textAlign = right ? "right" : "left"; c.fillText("Here the line ends. The day went on.", x(end[0]) + (right ? 0 : 20), y(end[1]) - 34); }
   }
   function wall() {
     const g = G(); face($("mine"), "me"); $("wname").textContent = ME.name; [$("wone").textContent, $("wtwo").textContent] = parts(g.me); $("outer").hidden = $("nodes").hidden = S.curve;
@@ -356,5 +356,5 @@
   buildKeys(); $("text").value = ME.text; ghost(); if (wide() && !calm()) S.move = { kind: "film", t: 0 }; render(); $("text").focus({ preventScroll: true }); $("text").setSelectionRange(99, 99); wake();
 
   /* Hooks for tests and captures, not part of the screens. */
-  window.AFALAC = { S, get day() { return day; }, go, post, choose, give, next, putDown, pickUp, listen, tap, cut, knock, again, render, tick, finish, FILM, hold: () => hold, run(s, dt = 1 / 30) { for (let i = 0, n = Math.round(s / dt); i < n; i++) tick(dt); } };
+  window.FLATTERY = { S, get day() { return day; }, go, post, choose, give, next, putDown, pickUp, listen, tap, cut, knock, again, render, tick, finish, FILM, hold: () => hold, run(s, dt = 1 / 30) { for (let i = 0, n = Math.round(s / dt); i < n; i++) tick(dt); } };
 })();

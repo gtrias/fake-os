@@ -1,5 +1,5 @@
 "use strict";
-/* ARGILA: the artificial people of Terrabruna and how they answer. All of it is
+/* CLAY: the artificial people of Umberfield and how they answer. All of it is
    the tribute's: names, trades, questions, answers and the rule that picks them. */
 
 const MAIN = ["Quick mind", "Steady hands", "Sense of danger", "Temper", "Devotion"];

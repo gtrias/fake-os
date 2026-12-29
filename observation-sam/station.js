@@ -1,11 +1,11 @@
 "use strict";
 /* The station: four rooms, the outside, and what moves in them, as solids. Its cameras, lights and what can be connected.
-   Rooms stand in a row along −z: NUS-04 at 0, TAL-02 at −7.4, MOL-09 at −14.8, with a short tunnel between.
-   SAL-01 (only on the tape) and the outside are far away, at x = 100 and x = 300. Metres. No page. */
+   Rooms stand in a row along −z: NOD-04 at 0, WKS-02 at −7.4, DCK-09 at −14.8, with a short tunnel between.
+   LIV-01 (only on the tape) and the outside are far away, at x = 100 and x = 300. Metres. No page. */
 const Station = (() => {
   const node = typeof module === "object", { M, V, Mesh, shape, luck } = node ? require("./solid.js") : Solid, { PIC, cell, part } = node ? require("./pictures.js") : Pictures;
-  const W = 3.4, H = 2.7, L = 5.6, STEP = 7.4, ROOM = { NUS: 0, TAL: -STEP, MOL: -2 * STEP };
-  const PI = Math.PI, turnY = M.ry, FAR = [300, 0, 0], SALA = [100, 0, 0];
+  const W = 3.4, H = 2.7, L = 5.6, STEP = 7.4, ROOM = { NOD: 0, WKS: -STEP, DCK: -2 * STEP };
+  const PI = Math.PI, turnY = M.ry, FAR = [300, 0, 0], LIVING = [100, 0, 0];
 
   /* kinds of surface */
   const K = {
@@ -69,9 +69,9 @@ const Station = (() => {
   function tunnel(m, z, d) { m.use(K.dim).loft(shape.round(1.5, 1.5, .3), z, shape.round(1.5, 1.5, .3), z - d); for (const k of [.2, .5, .8]) { m.use(K.dark); m.at(M.move(0, 0, z - d * k), (q) => { q.loft(shape.round(1.38, 1.38, .26), .03, shape.round(1.38, 1.38, .26), -.03).rim(shape.round(1.5, 1.5, .3), shape.round(1.38, 1.38, .26), .03); q.at(turnY(PI), (s) => s.rim(shape.round(1.5, 1.5, .3), shape.round(1.38, 1.38, .26), .03)); }); } }
 
   function rooms() {
-    const nus = new Mesh(), tal = new Mesh(), mol = new Mesh(), F = -L / 2, B = L / 2; tal.m = M.move(0, 0, ROOM.TAL); mol.m = M.move(0, 0, ROOM.MOL);
-    /* NUS-04, the node: white, well lit */
-    { const m = nus, r = luck(41);
+    const nod = new Mesh(), wks = new Mesh(), dck = new Mesh(), F = -L / 2, B = L / 2; wks.m = M.move(0, 0, ROOM.WKS); dck.m = M.move(0, 0, ROOM.DCK);
+    /* NOD-04, the node: white, well lit */
+    { const m = nod, r = luck(41);
       shell(m, { left: ["white", "quilt", "white", "dim"], right: ["white", "gear", "dim", "dim"], floor: ["blue", "white", "white"], top: ["quilt", "white", "white"] }, r); m.at(M.move(0, 0, F), (q) => gate(q, { seed: 8 })); m.at(M.mul(M.move(0, 0, B), turnY(PI)), (q) => { gate(q, { seed: 9 }); q.at(M.move(0, 0, -.36), (h) => hatch(h)); });
       m.at(M.move(-1.3, .02, F + 1.28), (q) => { q.use(K.quilt).box(0, 0, 0, .62, 2.3, .85, .03); q.use(K.pale).box(.316, .02, -.05, .012, 1.36, .5, .004); q.use({ ...K.quilt, c: [.95, .94, .9] }).box(.326, .02, -.05, .02, 1.2, .38, .004); q.use(K.black); for (const y of [.5, .0, -.5]) q.box(.33, y, .24, .05, .05, .08); rail(q, [.32, -.55, .3], [.32, .62, .3], [1, 0, 0]); rail(q, [.32, .3, -.36], [.32, .85, -.36], [1, 0, 0]); q.at(M.mul(M.move(.313, -.5, .1), turnY(PI / 2)), (s) => { sign(s, "stripes", .22, -.3, .16, .16); sign(s, "note", .24, .1, .12, .12); }); q.at(M.move(0, 0, .43), (s) => { sign(s, "stripes", .12, -.42, .17, .17, .002); sign(s, "eye", .12, -.2, .07, .07, .002); s.use({ c: [.85, .55, .50], pic: PIC.cloth, gloss: .1 }).box(.1, .12, .004, .13, .13, .008, .002); rail(s, [-.2, -.7, 0], [-.2, .5, 0]); arm(s, [[-.24, .78, .02], [-.05, .7, .13], [.14, .74, .06]], .016); s.use(K.navy).rod([-.6, -.12, .06], [.3, .1, .06], .016); }); });
       m.at(M.move(-.98, -.02, F + .1), (q) => { q.use(K.frame).box(0, 0, 0, .3, .52, .12, .02); q.use({ c: [.05, .2, .5], gloss: .5 }); for (let i = 0; i < 4; i++) q.box(-.105 + i * .07, -.11, .066, .055, .22, .03, .008); q.use({ c: [.16, .25, .36], gloss: .7 }).box(-.03, .17, .064, .19, .1, .015); });
@@ -82,8 +82,8 @@ const Station = (() => {
       m.use(K.black).cable([[-1.6, .3, 1.6], [-1.35, -.2, .9], [-1.42, -.62, .2], [-1.5, -1.05, -.6], [-.9, -1.24, -1.6], [-.2, -1.27, -2.2]], .012); m.use({ c: [.1, .42, .14], gloss: .5 }).cable([[-1.66, -.1, 1.4], [-1.5, -.5, .8], [-1.55, -.9, .1], [-1.2, -1.2, -.8], [-.5, -1.27, -1.9]], .012); m.use(K.navy).cable([[-1.3, -1.15, -1.0], [-.7, -1.2, -1.6], [0, -1.22, -1.8], [.7, -1.2, -1.7]], .011); m.use(K.red).cable([[-1.5, -.6, 1.3], [-1.38, -.95, .7], [-1.3, -1.2, 0]], .016);
       m.at(M.mul(M.move(-W / 2 + .06, 0, 0), turnY(PI / 2)), (q) => { arm(q, [[-.4, .35, .1], [-.32, -.12, .13], [-.22, -.18, .1]], .02); arm(q, [[-.62, .4, .1], [-.68, -.02, .12]], .02); rail(q, [-1.4, -.25, 0], [.2, -.2, 0], [0, 0, 1], K.navy); sign(q, "switches", -1.0, .3, .3, .3); sign(q, "stripes", .3, -.5, .15, .15); });
       m.use(K.black).lathe([.3, 1.3, F + 1.5], [.42, .98, F + 1.62], [[0, .1], [.3, .15], [.75, .15], [1, .12]], 18); m.use(K.dark).box(.36, 1.24, F + 1.52, .5, .2, .3, .03); tunnel(m, F - .42, .5); }
-    /* TAL-02, the workshop: red light at the left, a yellow door, the desk far down */
-    { const m = tal, r = luck(77);
+    /* WKS-02, the workshop: red light at the left, a yellow door, the desk far down */
+    { const m = wks, r = luck(77);
       shell(m, { left: ["dim", "pale", "dim", "gear"], right: ["gear", "dim", "dim", "white"], floor: ["dim", "gear", "dim"], top: ["gear", "dim", "gear"] }, r, { lamp: 0, edge: K.dim }); m.at(M.move(0, 0, F), (q) => gate(q, { wall: K.dim, seed: 12, name: "STBD", eye: { c: [1, .1, .05], glow: 2 } })); m.at(M.mul(M.move(0, 0, B), turnY(PI)), (q) => gate(q, { wall: K.dim, seed: 14 })); tunnel(m, F - .42, .5);
       m.at(M.mul(M.move(-W / 2 + .06, 0, 0), turnY(PI / 2)), (q) => {
         q.use(K.yellow); const A = shape.round(.78, 1.36, .07), C = shape.round(.7, 1.28, .05); q.at(M.move(.72, .1, .07), (s) => { s.loft(A, 0, A, -.08, true).rim(A, C, 0).loft(C, 0, C, -.012).face(C, -.012); for (const y of [.3, -.05, -.4]) { s.loft(shape.round(.6, .035, .015), .014, shape.round(.6, .06, .02), -.012, true).face(shape.round(.6, .035, .015), .014); s.at(M.move(0, y, 0), (t) => t.box(0, 0, -.004, .6, .035, .02, .006)); } sign(s, "stripes", .1, .3, .13, .13, -.01); });
@@ -97,8 +97,8 @@ const Station = (() => {
       m.at(M.mul(M.move(.1, -1.05, 1.1), M.rx(-.12)), (q) => { q.use({ c: [.42, .43, .33], pic: PIC.plain, gloss: .3 }).box(0, .02, 0, 1.3, .5, .85, .03); q.at(M.mul(M.move(-.05, .275, .02), M.rx(-PI / 2)), (s) => { s.use(K.dark).box(0, 0, .004, .8, .55, .02, .006); s.at(M.move(0, 0, .014), (t) => { t.use(K.sign).sheet([-.2, 0, 0], [0, 0, 1], .34, .44, cell("switches")); t.use(K.sign).sheet([.2, .02, 0], [0, 0, 1], .3, .44, cell("keys")); }); }); });
       m.use(K.cloth); m.at(M.move(.98, -.8, -.2), (q) => bag(q, .7, .62, .8, { ...K.cloth, c: [.7, .69, .66] })); m.at(M.mul(M.move(-.35, -1.02, -.7), turnY(.5)), (q) => { q.use({ ...K.cloth, c: [.72, .7, .64] }).box(0, 0, 0, .7, .34, .5, .03); q.at(M.move(0, .17, 0), (s) => laptop(s, .02)); });
       m.use(K.black).cable([[-1.5, 1.05, 2], [-.9, .92, 1], [-.4, 1.05, 0], [-.2, .9, -1], [.1, 1.0, -2.4]], .014); m.use(K.black).cable([[1.5, .9, 1.9], [1.2, .6, 1], [1.38, .2, .3], [1.2, -.3, -.4], [1.45, -.8, -1.2]], .012); m.use(K.steel).box(-.95, .28, F + .05, .2, .12, .12); }
-    /* MOL-09, the dock: blue walls, the desk at the left, the last hatch */
-    { const m = mol, r = luck(23);
+    /* DCK-09, the dock: blue walls, the desk at the left, the last hatch */
+    { const m = dck, r = luck(23);
       shell(m, { left: ["blue", "blue", "blue", "dim"], right: ["dim", "white", "blue", "white"], floor: ["blue", "blue", "blue"], top: ["quilt", "white", "white"] }, r, { lamp: 0, edge: K.pale }); m.at(M.move(0, 0, F), (q) => { gate(q, { wall: K.blue, frame: K.pale, seed: 21, deck: .62, eye: { c: [1, .1, .05], glow: 2 } }); q.at(M.move(0, 0, -.36), (h) => hatch(h)); }); m.at(M.mul(M.move(0, 0, B), turnY(PI)), (q) => gate(q, { wall: K.blue, frame: K.pale, seed: 22 }));
       m.at(M.move(-1.12, -.36, -.85), (q) => { // the desk, along the left wall
         q.use({ c: [.045, .13, .40], pic: PIC.plain, gloss: .45 }).box(0, 0, 0, .86, .05, 1.9, .012); q.use(K.steel); for (const z of [-.8, 0, .8]) { q.box(0, .027, z * .8, .82, .008, .05, .002); q.rod([.36, -.03, z], [-.3, -.55, z], .018); } q.rod([.40, -.06, -.95], [.40, -.06, .95], .022); q.use({ c: [.36, .24, .12], gloss: .3 }); for (const [z, R] of [[.42, .075], [.6, .06], [-.2, .07]]) q.ring([.40, -.06, z], [0, 0, 1], R, .016, 22);
@@ -113,12 +113,12 @@ const Station = (() => {
       m.at(M.move(1.12, -.72, -.55), (q) => { bag(q, .62, .8, .6, { ...K.cloth, c: [.78, .77, .74] }); }); m.at(M.mul(M.move(.98, -.38, -1.6), turnY(-.3)), (q) => { q.use({ c: [.44, .44, .43], pic: PIC.plain, gloss: .3 }).box(0, 0, 0, .56, .5, .2, .03); q.use(K.dark); for (let i = 0; i < 5; i++) q.box(-.2 + i * .1, 0, .1, .016, .4, .01, .002); q.use(K.pale).rod([-.1, .28, 0], [.1, .28, 0], .014); });
       m.at(M.mul(M.move(W / 2 - .06, 0, 0), turnY(-PI / 2)), (q) => { const A = shape.round(.95, 1.75, .06); q.use({ c: [.04, .1, .34], pic: PIC.plain, gloss: .4 }).at(M.move(.35, .02, .09), (s) => s.loft(A, 0, A, -.1, true).face(A, 0)); q.use({ c: [.5, .16, .13], gloss: .4 }).ring([.72, .55, .13], [0, 0, 1], .11, .016); q.rod([.8, .5, .13], [.86, -.5, .15], .02); q.use(K.trunk); for (let i = 0; i < 5; i++) q.cable([[1.35 + i * .07, .1 - i * .03, .06], [1.3 + i * .04, -.1, .2], [1.45, -.24 - i * .04, .16], [1.7 + i * .06, -.5 - i * .02, .08]], .012); for (let i = 0; i < 5; i++) sign(q, "yellow", 1.35 + (i % 2) * .25, .55 - (i >> 1) * .2, .12, .12, .004); });
       m.at(M.mul(M.move(0, -H / 2 + .03, 0), M.rx(-PI / 2)), (q) => { [["mark1", .1, .7, .3], ["mark2", .45, 1.35, .8], ["mark1", -.35, .1, .5], ["mark2", .55, .05, .2], ["mark1", .1, -.7, .6]].forEach(([n, x, y, t]) => sign(q, n, x, y, .22, .22, 0, t)); }); m.at(M.move(-1.05, -1.02, .6), (q) => { q.use({ c: [.68, .78, .76], pic: PIC.plain, gloss: .5 }).box(0, 0, 0, .7, .5, .6, .06); }); m.use(K.black).cable([[-1.3, .95, 1.8], [-1.0, 1.05, .6], [-1.2, .9, -.6], [-1.1, 1.0, -2.3]], .013); }
-    return { nus, tal, mol };
+    return { nod, wks, dck };
   }
 
-  /* SAL-01, the common room, only on the tape */
-  function sala() {
-    const m = new Mesh(), r = luck(66), R = 3.1; m.m = M.move(...SALA);
+  /* LIV-01, the common room, only on the tape */
+  function living() {
+    const m = new Mesh(), r = luck(66), R = 3.1; m.m = M.move(...LIVING);
     m.use(K.dim).lathe([0, -1.5, 0], [0, -1.42, 0], [[0, R], [1, R]], 32); m.use({ c: [.2, .19, .19], gloss: .3 }); for (let i = 0; i < 24; i++) m.at(M.mul(M.ry(i / 24 * 2 * PI), M.move(1.9, -1.415, 0)), (q) => q.box(0, 0, 0, 2.2, .01, .012, 0));
     for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI; m.at(M.mul(M.ry(a), M.move(0, 0, -R)), (q) => { const w = 2.62; q.use(i % 2 ? K.pale : K.white).box(0, -.95, .12, w, .95, .1, .02); q.use(K.pale).at(M.mul(M.move(0, 1.18, .42), M.rx(.72)), (s) => { s.box(0, 0, 0, w, 1.05, .06, .02); s.use(K.dark); for (const x of [-.65, .65]) s.box(x, 0, .034, .05, 1, .02, .004); }); q.use(K.dark).box(w / 2 - .02, .1, .16, .12, 2.6, .24, .03);
       if (i === 1 || i === 7) { const A = shape.round(w, 1.36, .02), C = shape.round(1.16, 1.0, .12), D = shape.round(.98, .84, .14); q.at(M.move(0, .16, .1), (s) => { s.use(K.pale).rim(A, C, 0).loft(C, 0, D, -.2); s.use(K.iron).rim(D, shape.round(.86, .72, .12), -.2).face(shape.round(.86, .72, .12), -.23); s.use(K.steel).ring([.06, 0, -.21], [0, 0, 1], .1, .018); s.use({ c: [.02, .03, .07], gloss: .95 }).ball([.06, 0, -.24], .09, 14); s.at(M.move(0, 0, -.21), (t) => { sign(t, "way", -.28, .1, .13, .13); sign(t, "yellow", .3, .0, .1, .1); sign(t, "paper", -.27, -.17, .1, .12); }); s.use(K.lamp).box(0, .6, .02, .9, .03, .03, .006); sign(s, "paper", .92, .14, .34, .42, .004); }); }
@@ -144,7 +144,7 @@ const Station = (() => {
     m.use({ c: [1, .75, .3], glow: 6 }).ball([14.8, 4.6, 1.02], .06, 8).ball([12.4, 1.9, .6], .05, 8); m.use({ c: [1, .15, .1], glow: 6 }).ball([17.2, 1.8, .3], .06, 8);
     return m;
   }
-  /* the ferry GAVINA, nose to +x, its collar at 0,0,0 */
+  /* the ferry GULL, nose to +x, its collar at 0,0,0 */
   function ferry() {
     const m = new Mesh(); m.use(K.hull2).lathe([.0, 0, 0], [.5, 0, 0], [[0, 1.32], [.3, 1.32], [.3, 1.0], [1, 1.1]], 40); m.use(K.hull).lathe([.5, 0, 0], [5, 0, 0], [[0, 1.1], [.14, 1.75], [.6, 1.78], [.72, 1.55], [.9, .95], [1, .35]], 48, true); for (const [x, R] of [[1.2, 1.77], [2.2, 1.8], [3.2, 1.79]]) m.use(K.hull2).ring([x, 0, 0], [1, 0, 0], R, .045, 44, 6);
     for (const a of [.1, -.55, -1.2, 2.6]) m.at(M.mul(M.rx(a), M.move(2.7, 0, 1.76)), (q) => { q.use(K.pit).lathe([0, 0, -.05], [0, 0, .05], [[0, .3], [1, .26]], 20); q.use({ c: [1, .78, .42], glow: 1.1 }).lathe([0, 0, .05], [0, 0, .055], [[0, .19], [1, .19]], 20); });
@@ -160,7 +160,7 @@ const Station = (() => {
   function pack() { const m = new Mesh(); m.at(M.move(0, 1.27, -.195), (q) => { q.use({ c: [.20, .215, .20], pic: PIC.cloth, gloss: .15, scale: 3 }).box(0, 0, 0, .25, .33, .09, .028); q.box(0, -.06, -.05, .19, .16, .05, .018); q.use(K.black).box(0, .085, -.047, .2, .02, .012, .004).box(-.09, 0, 0, .022, .345, .1, .004).box(.09, 0, 0, .022, .345, .1, .004); q.use(K.steel).box(-.09, .085, -.053, .03, .03, .01, .003).box(.09, .085, -.053, .03, .03, .01, .003); q.at(M.mul(M.move(0, -.05, -.077), turnY(PI)), (s) => sign(s, "patch", 0, 0, .09, .09)); q.use(K.dark).cable([[.1, -.1, -.03], [.17, -.16, .0], [.2, -.22, .1], [.13, -.24, .2]], .014, 8); }); return m; }
   function build() {
     const r = rooms(), one = (work) => { const m = new Mesh(); work(m); return m; };
-    return { ...r, sala: sala(), out: outside(), ferry: ferry(), hook: hook(), headset: headset(), pack: pack(), probe: one(probe), hatch: one((m) => hatch(m)) };
+    return { ...r, living: living(), out: outside(), ferry: ferry(), hook: hook(), headset: headset(), pack: pack(), probe: one(probe), hatch: one((m) => hatch(m)) };
   }
 
   /* ---- where things are, for the rules and the picture ---- */
@@ -168,9 +168,9 @@ const Station = (() => {
   /* fov: [wide, tele]; turn: how far it goes to each side, up and down */
   const cam = (id, letter, p, look, fov, turn = [.7, .4]) => { const [yaw, pitch] = M.aim(p, look); return { id, letter, p, yaw, pitch, fov, turn }; };
   const CAMS = [
-    cam("NUS-04", "A", inRoom("NUS", [.04, .32, 1.25]), inRoom("NUS", [.10, -.04, -2.8]), [1.44, .5]), cam("NUS-04", "B", inRoom("NUS", [-1.3, 1.0, -2.45]), inRoom("NUS", [.5, -.3, 1.6]), [1.45, .5]),
-    cam("TAL-02", "A", inRoom("TAL", [.28, 1.02, 2.35]), inRoom("TAL", [-.12, -.42, -.9]), [1.42, .5]), cam("TAL-02", "B", inRoom("TAL", [1.35, .95, -2.4]), inRoom("TAL", [-1, -.35, .9]), [1.42, .5]),
-    cam("MOL-09", "A", inRoom("MOL", [.95, 1.05, 1.75]), inRoom("MOL", [-.12, -.35, -1.55]), [1.42, .5]), cam("MOL-09", "B", inRoom("MOL", [-1.3, 1, 2.4]), inRoom("MOL", [.2, -.4, -1.2]), [1.42, .5]), cam("MOL-09", "C", inRoom("MOL", [1.35, .95, -2.4]), inRoom("MOL", [-1, -.4, -.2]), [1.42, .5]), cam("MOL-09", "D", inRoom("MOL", [-1.3, .2, -2.45]), inRoom("MOL", [-.3, -.1, 1]), [1.42, .5]),
+    cam("NOD-04", "A", inRoom("NOD", [.04, .32, 1.25]), inRoom("NOD", [.10, -.04, -2.8]), [1.44, .5]), cam("NOD-04", "B", inRoom("NOD", [-1.3, 1.0, -2.45]), inRoom("NOD", [.5, -.3, 1.6]), [1.45, .5]),
+    cam("WKS-02", "A", inRoom("WKS", [.28, 1.02, 2.35]), inRoom("WKS", [-.12, -.42, -.9]), [1.42, .5]), cam("WKS-02", "B", inRoom("WKS", [1.35, .95, -2.4]), inRoom("WKS", [-1, -.35, .9]), [1.42, .5]),
+    cam("DCK-09", "A", inRoom("DCK", [.95, 1.05, 1.75]), inRoom("DCK", [-.12, -.35, -1.55]), [1.42, .5]), cam("DCK-09", "B", inRoom("DCK", [-1.3, 1, 2.4]), inRoom("DCK", [.2, -.4, -1.2]), [1.42, .5]), cam("DCK-09", "C", inRoom("DCK", [1.35, .95, -2.4]), inRoom("DCK", [-1, -.4, -.2]), [1.42, .5]), cam("DCK-09", "D", inRoom("DCK", [-1.3, .2, -2.45]), inRoom("DCK", [-.3, -.1, 1]), [1.42, .5]),
   ];
   const far = (p) => V.add(FAR, p);
   const OUT = [cam("EXT-1", "1", far([-7.5, -7.6, 13.5]), far([1.6, -2.9, 0]), [1.2, .36], [.75, .5]), cam("EXT-2", "2", far([-7.2, 3.2, 8.6]), far([9, -1.6, 0]), [1.2, .22], [.55, .4])];
@@ -178,12 +178,12 @@ const Station = (() => {
 
   /* what a camera or the probe can connect to; size is the half of its frame in metres */
   const LINKS = [
-    { id: "hatch1", label: "HATCH 1", room: "NUS", at: inRoom("NUS", [0, 0, -3.1]), size: [.66, .66] }, { id: "panel", label: "LAMP PANEL", room: "NUS", at: inRoom("NUS", [-.98, 0, -2.62]), size: [.2, .3] },
-    { id: "laptop", label: "LAPTOP", room: "TAL", at: inRoom("TAL", [-.62, .6, -2.5]), size: [.2, .18] }, { id: "probe", label: "BALDUFA", room: "TAL", at: inRoom("TAL", [-.38, .3, .15]), size: [.2, .2] }, { id: "hatch2", label: "HATCH 2", room: "TAL", at: inRoom("TAL", [0, 0, -3.1]), size: [.66, .66] },
-    { id: "headset", label: "HEADSET", room: "MOL", at: inRoom("MOL", [-.95, .34, -.66]), size: [.17, .17] }, { id: "bus", label: "CAMERA LINE", room: "MOL", at: inRoom("MOL", [-1.1, -.22, -.6]), size: [.26, .2] },
+    { id: "hatch1", label: "HATCH 1", room: "NOD", at: inRoom("NOD", [0, 0, -3.1]), size: [.66, .66] }, { id: "panel", label: "LAMP PANEL", room: "NOD", at: inRoom("NOD", [-.98, 0, -2.62]), size: [.2, .3] },
+    { id: "laptop", label: "LAPTOP", room: "WKS", at: inRoom("WKS", [-.62, .6, -2.5]), size: [.2, .18] }, { id: "probe", label: "PEGTOP", room: "WKS", at: inRoom("WKS", [-.38, .3, .15]), size: [.2, .2] }, { id: "hatch2", label: "HATCH 2", room: "WKS", at: inRoom("WKS", [0, 0, -3.1]), size: [.66, .66] },
+    { id: "headset", label: "HEADSET", room: "DCK", at: inRoom("DCK", [-.95, .34, -.66]), size: [.17, .17] }, { id: "bus", label: "CAMERA LINE", room: "DCK", at: inRoom("DCK", [-1.1, -.22, -.6]), size: [.26, .2] },
     { id: "clamp", label: "CLAMP", room: "OUT", at: far([CLAMP, 0, 0]), size: [1.7, 1.7] },
   ];
 
-  return { K, W, H, L, STEP, ROOM, FAR, SALA, CLAMP, CAMS, OUT, CLAMPCAM, LINKS, HOLE, build, inRoom, far, probe };
+  return { K, W, H, L, STEP, ROOM, FAR, LIVING, CLAMP, CAMS, OUT, CLAMPCAM, LINKS, HOLE, build, inRoom, far, probe };
 })();
 if (typeof module === "object") module.exports = Station;

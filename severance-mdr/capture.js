@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with one headless Chrome via CDP (native Node WebSocket).
-   The page clock is frozen and moved with the window.GARBELL.* hooks, so
+   The page clock is frozen and moved with the window.SIEVE.* hooks, so
    every capture is exact. Prints any console error and any request that
    leaves the page folder. Serve the repo first:
      python3 -m http.server 8731
@@ -40,7 +40,7 @@ const STATES = {
   "narrow-reward": { narrow: true, js: "G.setView('reward'); G.step(8800)" },
 };
 
-const profile = "/tmp/capture-garbell-" + PORT;
+const profile = "/tmp/capture-sieve-" + PORT;
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars",
   "--disable-gpu", "--no-first-run", "--user-data-dir=" + profile, "about:blank",
@@ -92,7 +92,7 @@ async function main() {
       : { width: 1280, height: 960, deviceScaleFactor: st.tube ? 2 : 1.25, mobile: false });
     await send("Page.navigate", { url: URL_BASE });
     await sleep(900);
-    await run(`{const G=GARBELL,S=G.state; G.frozen=true; ${st.js}; G.draw();} 0`);
+    await run(`{const G=SIEVE,S=G.state; G.frozen=true; ${st.js}; G.draw();} 0`);
     const clip = st.tube ? await run(`(()=>{const b=document.getElementById("screen").getBoundingClientRect();
       return {x:b.x,y:b.y,width:b.width,height:b.height,scale:1}})()`) : undefined;
     const wide = await run("document.documentElement.scrollWidth > innerWidth");

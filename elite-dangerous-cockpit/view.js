@@ -6,7 +6,7 @@
 (function () {
   const F = window.FLIGHT, A = window.SHAPES, TAU = Math.PI * 2, { clamp } = F;
   const C = { line: "#b45804", hot: "#dc8606", text: "#d88400", bright: "#ee9c04", mark: "#f8c000", lock: "#f8f000", cyan: "#b8f8f8", red: "#f00000", gold: "#e69a06", white: "#f0f0f0", shield: "#98dede" };
-  const TEXT = '"Timonera", sans-serif', FIGS = '"Timonera Figures", monospace';
+  const TEXT = '"Wheelhouse", sans-serif', FIGS = '"Wheelhouse Figures", monospace';
   /* Half of the angle between the two lines of the scanner, read on the frame: 31.5°. It is
      also half of what the window shows from side to side, so the lines are true. */
   const CONE = .55, FOCAL = 960 / Math.tan(CONE);
@@ -108,7 +108,7 @@
 
   /* ---------- S3: the berth, S4: the ground ---------- */
   function slab(X, Z, h = 0) { const w = 1 + .117 * Z; return [957 + 126.3 * X / w, (927 + 32.5 * Z) / w - 92 * h / w]; }
-  const UNIT = 45, ship = A.puput();
+  const UNIT = 45, ship = A.hoopoe();
   function berth(S) {
     const o = F.over(S), shape = [[-.86, 1], [.86, 1], [.93, .94], [.94, .42], [1, .36], [1, -.1], [1.04, -.13], [1.04, -.9], [.96, -1], [-.96, -1], [-1.04, -.9], [-1.04, -.13], [-1, -.1], [-1, .36], [-.94, .42], [-.93, .94]].map(([x, z]) => slab(x * .985, z));
     fill(shape, "rgba(60,12,4,.72)"); line(shape, "#d08018", 1.8, true);
@@ -149,7 +149,7 @@
     const lift = .5, k = size / r; /* seen a little from above and from the right, so that a wheel does not become a circle */
     model(parts, (p) => { const x = p[0] * right[0] + p[1] * right[1] + p[2] * right[2], y = p[0] * u[0] + p[1] * u[1] + p[2] * u[2], z = p[0] * f[0] + p[1] * f[1] + p[2] * f[2], x2 = x * .87 + z * .49, z2 = z * .87 - x * .49; return [cx + x2 * k, cy - (y * Math.cos(lift) + z2 * Math.sin(lift)) * k, z2]; }, look);
   }
-  const PORT = A.candela(F.DECK), HOLO = { station: [PORT, 1010], field: [A.hort(), 190], buoy: [A.lamp(), 24], ship: [A.skiff(), 20] };
+  const PORT = A.tallow(F.DECK), HOLO = { station: [PORT, 1010], field: [A.garden(), 190], buoy: [A.lamp(), 24], ship: [A.skiff(), 20] };
   function pedestal(cx, cy, flip) {
     const t = .1 * flip; line(oval(cx, cy - 26, 66, 25, t), "#7c3006", 1.7); line(oval(cx, cy - 14, 88, 35, t), "#a04808", 1.8); for (const d of [0, 10]) line(oval(cx - 4 * flip, cy + d + 2, 95, 42, t, .12, Math.PI - .12, 30), "#a86010", 1.7);
     for (const [q, c] of [[1.8, "#48140460"], [1, "#f89020"], [.55, "#ffd040"]]) fill(oval(cx, cy + 24, 17 * q, 6.5 * q, t, 0, TAU, 20), c);
@@ -216,7 +216,7 @@
       for (const [x, y, paths, lit] of ICONS) for (const p of paths) line(p.map(([a, b]) => [x + a, y + b]), lit ? C.bright : "#a04a08", lit ? 2.4 : 1.9, lit);
       if (S.news) { fill(rect(258, 74, 19, 16, .19), C.gold); text(String(S.news), 267.5, 88.5, 9, { align: "center", slope: .19, color: "#201000", figs: true }); }
     }
-    line([[1267.7, 138], [1808, 33]], "#944a02", 2); line([[1267.7, 165.8], [1808, 67.3]], "#d48806", 2.6); fill([[1270, 112], [1352, 96], [1352, 120], [1270, 136]], "rgba(130,20,0,.45)"); text("PUPUT", 1277, 128, 12.5, { slope: -.196, color: "#f08410" }); text("INFO", 1274.6, 156, 14, { slope: -.196, color: C.text });
+    line([[1267.7, 138], [1808, 33]], "#944a02", 2); line([[1267.7, 165.8], [1808, 67.3]], "#d48806", 2.6); fill([[1270, 112], [1352, 96], [1352, 120], [1270, 136]], "rgba(130,20,0,.45)"); text("HOOPOE", 1277, 128, 12.5, { slope: -.196, color: "#f08410" }); text("INFO", 1274.6, 156, 14, { slope: -.196, color: C.text });
     text(clock(S.clock), 1802, 57, 13.5, { figs: true, slope: -.19, align: "right", color: C.bright, wide: 1.12 });
     const lines = S.log.filter((l) => S.t - l.t < 14).slice(V.narrow ? -2 : -4); lines.forEach((l, i) => text("> " + l.text, 1277, 186 + i * 21, 13, { slope: -.196, color: "#f0a020", wide: .82 }));
   }
@@ -261,10 +261,10 @@
     return cam = { o: [S.p[0], S.p[1] + 7, S.p[2]], m: [q, m[1], f], f: focal(), c: [V.w / 2, V.narrow ? V.h * .4 : (V.h - 1080 * V.u) / 2 + 540 * V.u] };
   }
   const SUNS = { yellow: ["#fff4c8", "#ffb84c", [1, .96, .86]], orange: ["#ffe0a8", "#ff8c30", [1, .9, .78]], blue: ["#e8f4ff", "#6ca8ff", [.84, .93, 1]], red: ["#ffc8a0", "#f04820", [1, .78, .68]], white: ["#ffffff", "#c8d8ff", [.96, .98, 1]] };
-  const sunOf = (S) => { const v = S.system === "salobre" ? [.5, .3, .8] : S.system === "trespins" ? [-.62, .5, -.6] : [.4, .22, .9], l = Math.hypot(...v); return v.map((q) => q / l); };
+  const sunOf = (S) => { const v = S.system === "saltern" ? [.5, .3, .8] : S.system === "threepines" ? [-.62, .5, -.6] : [.4, .22, .9], l = Math.hypot(...v); return v.map((q) => q / l); };
   function makeStars() { let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, out = []; for (let i = 0; i < 1500; i++) { const z = r() * 2 - 1, a = r() * TAU, q = Math.sqrt(1 - z * z), band = i > 900; const y = band ? z * .18 + .1 * Math.sin(a * 2) : z; out.push([q * Math.cos(a), y, q * Math.sin(a), .8 + r() ** 4 * 2.2, ["#ffffff", "#c8d8ff", "#ffe8c8", "#ffd0b0"][Math.floor(r() * 4)], .4 + r() * .6 * (band ? .55 : 1)]); } return out; }
   function heavens(S, stretch) {
-    const c = camera(S), g = sky, near = S.system === "salobre";
+    const c = camera(S), g = sky, near = S.system === "saltern";
     g.fillStyle = "#000"; g.fillRect(0, 0, V.w, V.h);
     if (S.jump && S.jump.phase === "dark") return;
     stars ||= makeStars();
@@ -273,7 +273,7 @@
   }
   function disk(g, x, y, r, core, glow) { const q = g.createRadialGradient(x, y, 0, x, y, r * 5); q.addColorStop(0, core); q.addColorStop(.17, core); q.addColorStop(.21, glow); q.addColorStop(.3, glow + "60"); q.addColorStop(.6, glow + "18"); q.addColorStop(1, glow + "00"); g.fillStyle = q; g.fillRect(x - r * 5, y - r * 5, r * 10, r * 10); }
 
-  /* The ground of Cendra: a ray for each cell of a small picture, on a world of 70 km. */
+  /* The ground of Cinder: a ray for each cell of a small picture, on a world of 70 km. */
   let soil = null, paper = null;
   function makeSoil() {
     const n = 256, a = new Float32Array(n * n), hash = (x, y, s) => { const v = Math.sin((x * 127.1 + y * 311.7 + s * 74.7)) * 43758.5453; return v - Math.floor(v); };
@@ -319,7 +319,7 @@
   function struts(S) {
     const g = sky, u = V.narrow ? null : V.u, x0 = (V.w - 1920 * V.u) / 2, X = (x) => V.narrow ? x / 1920 * V.w : x0 + (x - V.turn * 1700) * u, Y = (y) => V.narrow ? y / 1080 * V.h : y < 400 ? y * u : V.h - (1080 - y) * u;
     const shape = (pts, color) => { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); g.fillStyle = color; g.fill(); }, wash = (x1, y1, x2, y2, ...stops) => { const q = g.createLinearGradient(X(x1), Y(y1), X(x2), Y(y2)); stops.forEach((c, i) => q.addColorStop(i / (stops.length - 1), c)); return q; };
-    const day = S.system === "salobre" ? .5 : .62, tone = (r, gr, b, k) => `rgb(${Math.round(r * k * day)},${Math.round(gr * k * day)},${Math.round(b * k * day)})`;
+    const day = S.system === "saltern" ? .5 : .62, tone = (r, gr, b, k) => `rgb(${Math.round(r * k * day)},${Math.round(gr * k * day)},${Math.round(b * k * day)})`;
     for (const s of [1, -1]) {
       const m = (pts) => pts.map(([x, y]) => [s > 0 ? x : 1920 - x, y]), k = s > 0 ? 1 : .42;
       shape(m([[-420, -60], [150, -60], [752, 738], [706, 748], [612, 700], [70, 96], [-420, 60]]), wash(s > 0 ? 60 : 1860, 0, s > 0 ? 740 : 1180, 740, tone(96, 92, 90, k), tone(74, 70, 70, k), tone(24, 23, 24, k)));

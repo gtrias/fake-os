@@ -1,10 +1,10 @@
-# CALITJA — tribute to the recording editor and the code matrix of Cyberpunk 2077 (2020)
+# HAZE — tribute to the recording editor and the code matrix of Cyberpunk 2077 (2020)
 
 ## Intent
 
 Reproduce two interfaces of Cyberpunk 2077 (CD Projekt Red, 2020) as they look in version 1.0: the braindance editor, which plays a recorded memory in three layers, and Breach Protocol, a matrix of codes with a clock. The reference dossier is `memory/research/cyberpunk-braindance.md`. The reference frames are in `refs/cyberpunk-braindance/`.
 
-The dossier asks for a homage with its own name, company, texts, scene and drawings. Layout, proportions, colours, rules and speeds are measured on the frames. The rest is the tribute's. *Calitja* is Catalan for haze: the memory looks like one.
+The dossier asks for a homage with its own name, company, texts, scene and drawings. Layout, proportions, colours, rules and speeds are measured on the frames. The rest is the tribute's. A *haze* is a thin mist in the air: the memory looks like one.
 
 ## Goals / Non-goals / Anti-goals
 

@@ -1,5 +1,5 @@
 "use strict";
-/* Captures with headless Chrome. States are set through window.CLOSCA (not part of the display).
+/* Captures with headless Chrome. States are set through window.CARAPACE (not part of the display).
    Usage: node half-life-hev/capture.js <out-dir> [state ...]     captures of the stage alone
           node half-life-hev/capture.js --play <out-dir> [1440|360]   real keys and mouse at 1440 px, real touch at 360 px */
 const fs = require("node:fs");
@@ -42,14 +42,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function work({ send, run, open, problems }) {
     const page = async (width, height, reduce = false) => {
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 }); await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
-      await open("/half-life-hev/"); for (let i = 0; i < 200 && !(await run("CLOSCA.ready")); i++) await sleep(50);
+      await open("/half-life-hev/"); for (let i = 0; i < 200 && !(await run("CARAPACE.ready")); i++) await sleep(50);
     };
     const save = async (name, clip) => { const shot = await send("Page.captureScreenshot", { format: "png", ...(clip ? { clip: { ...clip, scale: 1 } } : {}) }); fs.writeFileSync(path.join(outDir, name + ".png"), Buffer.from(shot.data, "base64")); };
     if (!live) {
       const list = wanted.length ? wanted : Object.keys(STATES); let lost = 0; await page(1920, 1400);
       while (list.length) { const name = list.shift();
         const [script, w, h] = STATES[name];
-        await run(`(async () => { const s = document.getElementById("stage"); s.style.cssText = "flex:none;width:${w}px;height:${h}px"; document.getElementById("next").style.display = "none"; CLOSCA.freeze(); CLOSCA.calm(false); window.fit ||= HUD.scale; HUD.scale = ${w} === 1920 ? () => 1 : window.fit; SCENE.scale = 1; const R = RULES; R.reset(); document.querySelector("[data-do=restart]").click(); const G = CLOSCA.G; ${script} SCENE.clear(); CLOSCA.size(); SCENE.settle(40); CLOSCA.show(0); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); CLOSCA.show(0); })()`);
+        await run(`(async () => { const s = document.getElementById("stage"); s.style.cssText = "flex:none;width:${w}px;height:${h}px"; document.getElementById("next").style.display = "none"; CARAPACE.freeze(); CARAPACE.calm(false); window.fit ||= HUD.scale; HUD.scale = ${w} === 1920 ? () => 1 : window.fit; SCENE.scale = 1; const R = RULES; R.reset(); document.querySelector("[data-do=restart]").click(); const G = CARAPACE.G; ${script} SCENE.clear(); CARAPACE.size(); SCENE.settle(40); CARAPACE.show(0); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); CARAPACE.show(0); })()`);
         if (await run("SCENE.lost()")) { if (++lost > 4) throw new Error("WebGL is lost again and again"); await sleep(3000); await page(1920, 1400); list.unshift(name); continue; }
         const b = await run("(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })()"); await save(name, b); console.log(name, `${b.width}x${b.height}`);
       }
@@ -59,11 +59,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 })().catch((e) => { console.error(e); process.exit(1); });
 
 async function play({ send, run, page, save, problems }) {
-  const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) { problems.push(what); run("JSON.stringify([CLOSCA.G.phase, CLOSCA.G.me, CLOSCA.G.health])").then((s) => console.log("     " + s)); } };
+  const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) { problems.push(what); run("JSON.stringify([CARAPACE.G.phase, CARAPACE.G.me, CARAPACE.G.health])").then((s) => console.log("     " + s)); } };
   const CODES = { w: 87, x: 88, e: 69, f: 70, r: 82, 1: 49, 3: 51, 5: 53, Enter: 13, Escape: 27, " ": 32, ArrowLeft: 37, ArrowRight: 39 };
   const key = (type, k) => send("Input.dispatchKeyEvent", { type, key: k, windowsVirtualKeyCode: CODES[k], ...(type === "keyDown" && k.length === 1 ? { text: k } : {}) });
   const hit = async (k, ms = 40) => { await key("keyDown", k); await sleep(ms); await key("keyUp", k); await sleep(40); };
-  const get = (e) => run(`(() => { const G = CLOSCA.G; return ${e}; })()`);
+  const get = (e) => run(`(() => { const G = CARAPACE.G; return ${e}; })()`);
   const until = async (e, ms = 20000) => { for (let t = 0; t < ms; t += 40) { if (await get(e)) return true; await sleep(40); } return false; };
   for (const [width, height, reduce] of [[1440, 900, false], [360, 740, true]].filter(([w]) => !wanted.length || wanted.includes(String(w)))) {
     const tag = `${width} px${reduce ? ", reduced motion" : ""}: `, narrow = width < 640; await page(width, height, reduce);
@@ -95,8 +95,8 @@ async function play({ send, run, page, save, problems }) {
     if (narrow) await press("#col1"); else await hit("1"); want(await get("G.menu && G.menu.id === 'bar'"), tag + "1 opens the first column"); if (narrow) await press("#col3"); else await hit("3"); want(await get("G.menu.id === 'foam'"), tag + "3 opens the third"); await save(`play_${width}_menu`); await press("#hud"); want(await get("G.hand === 'foam' && !G.menu"), tag + "a tap takes the tool");
     await face(29, 6.1); for (let i = 0; i < 6 && await get("G.jets[0] < 3"); i++) { await until("!G.wait && !G.reload", 4000); if (narrow) await press("[data-hold=fire]"); else await hit("x"); } want(await get("G.jets[0] >= 3"), tag + "foam plugs the first leak");
     const before = await get("G.health + G.energy"); await go(31.6, 8, .3); await go(32.6, 8, .3); want(await until(`G.health + G.energy < ${before}`, 4000) && await until("G.tiles.length > 0", 500), tag + "standing in the next one hurts"); await save(`play_${width}_hurt`);
-    await run("(() => { const G = CLOSCA.G; G.power = true; G.health = 100; G.phase = 'walk'; G.jets = [3, 3, 3]; Object.assign(G.me, { x: 55, y: 0, z: 14.4, yaw: Math.PI }); })()"); await sleep(300); want(await go(54.8, 19.1, .45), tag + "on the first duct"); want(await go(55.6, 22.8, .6, true) && await get("G.me.y > -.3"), tag + "Space jumps to the next");
-    await run("(() => { const G = CLOSCA.G; G.health = 100; G.phase = 'walk'; Object.assign(G.me, { x: 55, y: -8, z: 72.4, yaw: Math.PI, pitch: 0 }); })()"); await go(56, 73.7, .35); await face(56.5, 74.6); if (narrow) await press("[data-hold=use]", 200); else await hit("e", 200); want(await until("G.phase === 'leave'", 2000), tag + "the lever starts the hoist"); want(await until("G.phase === 'done'", 20000), tag + "and the walk ends"); await sleep(2500); await save(`play_${width}_end`);
+    await run("(() => { const G = CARAPACE.G; G.power = true; G.health = 100; G.phase = 'walk'; G.jets = [3, 3, 3]; Object.assign(G.me, { x: 55, y: 0, z: 14.4, yaw: Math.PI }); })()"); await sleep(300); want(await go(54.8, 19.1, .45), tag + "on the first duct"); want(await go(55.6, 22.8, .6, true) && await get("G.me.y > -.3"), tag + "Space jumps to the next");
+    await run("(() => { const G = CARAPACE.G; G.health = 100; G.phase = 'walk'; Object.assign(G.me, { x: 55, y: -8, z: 72.4, yaw: Math.PI, pitch: 0 }); })()"); await go(56, 73.7, .35); await face(56.5, 74.6); if (narrow) await press("[data-hold=use]", 200); else await hit("e", 200); want(await until("G.phase === 'leave'", 2000), tag + "the lever starts the hoist"); want(await until("G.phase === 'done'", 20000), tag + "and the walk ends"); await sleep(2500); await save(`play_${width}_end`);
     if (narrow) await press("#next"); else await hit("Enter"); want(await until("G.phase === 'ride'", 1000), tag + "Enter starts again"); await press("#sound"); want(await run("document.getElementById('sound').getAttribute('aria-pressed') === 'true'"), tag + "sound turns on"); await press("#sound");
     if (narrow) await send("Emulation.setTouchEmulationEnabled", { enabled: false });
   }

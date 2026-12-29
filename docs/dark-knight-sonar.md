@@ -1,8 +1,8 @@
-# SOTAVEU — tribute to the wall of sonar screens of The Dark Knight (2008)
+# UNDERTONE — tribute to the wall of sonar screens of The Dark Knight (2008)
 
 ## Intent
 
-SOTAVEU (Catalan for "in a low voice") rebuilds the curved wall of screens that shows a city by sound. It is a homage: the layout, the proportions and the colours come from stills; the name, the town, the people, the voices and the errand are its own.
+UNDERTONE (a low voice under the others) rebuilds the curved wall of screens that shows a city by sound. It is a homage: the layout, the proportions and the colours come from stills; the name, the town, the people, the voices and the errand are its own.
 
 ## Goals
 

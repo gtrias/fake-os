@@ -1,4 +1,4 @@
-/* CLOSCA. The display itself is drawn in hud.js; here is the room around it. */
+/* CARAPACE. The display itself is drawn in hud.js; here is the room around it. */
 :root { --back: #0b0c0d; --line: #34383a; --text: #d9dcd6; --dim: #a3a9a4; --amber: #ffa000; }
 * { box-sizing: border-box; }
 html { background: var(--back); color: var(--text); color-scheme: dark; }

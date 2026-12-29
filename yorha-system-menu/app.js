@@ -1,7 +1,7 @@
 "use strict";
-/* SARGIT: the page. The rules are in core.js and knots.js, the drawings in scene.js and knotview.js. */
+/* TWILL: the page. The rules are in core.js and knots.js, the drawings in scene.js and knotview.js. */
 (() => {
-  const $ = (id) => document.getElementById(id), { CHIPS, KINDS, KIND_NAMES, PARTS, PART_NAMES, ITEMS, TOOLS, ARCHIVE } = CORE, KEEP = "sargit";
+  const $ = (id) => document.getElementById(id), { CHIPS, KINDS, KIND_NAMES, PARTS, PART_NAMES, ITEMS, TOOLS, ARCHIVE } = CORE, KEEP = "twill";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEEP)); } catch { return null; } };
   let G = CORE.create(load()), S = G.S;
   const save = () => { try { localStorage.setItem(KEEP, JSON.stringify(S)); } catch { /* private window: the visit is not kept */ } };
@@ -354,7 +354,7 @@
   wants.addEventListener?.("change", () => stage.classList.toggle("calm", calm()));
 
   /* For tests and captures, not part of the interface. */
-  const expose = () => { window.SARGIT = { G, S, at, out,  show, openTab, openMenu, goOut, bootUp, tie, tear, hud, draw, advance, leave, get mode() { return mode; }, get knot() { return K; }, hold: (on) => { held = on; }, calm: (on) => { still = on; stage.classList.toggle("calm", calm()); } }; };
+  const expose = () => { window.TWILL = { G, S, at, out,  show, openTab, openMenu, goOut, bootUp, tie, tear, hud, draw, advance, leave, get mode() { return mode; }, get knot() { return K; }, hold: (on) => { held = on; }, calm: (on) => { still = on; stage.classList.toggle("calm", calm()); } }; };
   { /* how far each point moves when the colours come apart: nothing in the middle, most at the edges */
     const k = document.createElement("canvas"), n = k.width = k.height = 64, c = k.getContext("2d"), px = c.createImageData(n, n), bend = (i) => { const v = i / (n - 1) * 2 - 1; return 127.5 + 127.5 * Math.sign(v) * Math.max(0, (Math.abs(v) - .15) / .85); };
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) px.data.set([bend(x), bend(y) * .5 + 64, 0, 255], (y * n + x) * 4);

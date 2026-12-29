@@ -1,5 +1,5 @@
 "use strict";
-/* Shapes of TORB: the lettering, the coast traced for the wall, and two
+/* Shapes of SNOWDRIFT: the lettering, the coast traced for the wall, and two
    painted characters of our own. Sources and measurements: see the sheet in
    docs/. */
 

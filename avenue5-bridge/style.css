@@ -1,0 +1,30 @@
+/* Show deck: gold, measured on the design frames. Real deck: blue-green. The controls under the screen follow the deck. */
+:root { --bg: #000; --panel: #0d0905; --edge: #6d5029; --line: #ba965b; --text: #f3e6cf; --soft: #c9ac7c; --full: #ead6bd; --ink: #2a1804; --face: "Exo 2", "Rajdhani", "Bahnschrift", "DIN Alternate", ui-sans-serif, system-ui, sans-serif; }
+body[data-deck="real"] { --bg: #010305; --panel: #04100f; --edge: #17686a; --line: #1aa3a5; --text: #dbe6e6; --soft: #8fb5b6; --full: #17c3c6; --ink: #02282a; }
+body[data-deck="show"].glass { --bg: #0a1418; --panel: #0f1d22; --edge: #4f696f; --line: #a8bcbf; --text: #eaf2f2; --soft: #b0c4c7; --full: #c3d3d5; --ink: #14262b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 500 15px/1.35 var(--face); }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#stage { flex: 1; min-height: 220px; display: grid; place-items: center; overflow: hidden; }
+#screen { display: block; touch-action: manipulation; }
+#desk { flex: none; display: grid; grid-template-columns: 1fr 330px; gap: 14px 28px; padding: 10px 18px 12px; background: var(--panel); border-top: 1px solid var(--edge); }
+#work { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+#words { min-height: 44px; } #words p { margin: 0; } #next { color: var(--soft); } #next::before { content: "Next: "; font-weight: 700; } #next:empty { display: none; }
+#acts, #screens { display: flex; flex-wrap: wrap; gap: 6px; } #acts { min-height: 40px; }
+#desk button { min-height: 40px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 8px; background: none; color: var(--text); font: 600 15px/1.2 var(--face); letter-spacing: .03em; cursor: pointer; touch-action: manipulation; }
+body[data-deck="real"] #desk button { border-radius: 0; }
+#desk button:hover { border-color: var(--full); } #desk button.main, #desk button[aria-pressed="true"] { background: var(--full); border-color: var(--full); color: var(--ink); }
+#desk button[aria-disabled="true"] { opacity: .55; cursor: default; }
+#desk :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#desk #screens button { min-height: 34px; padding: 4px 11px; font-size: 14px; }
+kbd { font: 600 11px/1 var(--face); color: inherit; opacity: .8; margin-left: 6px; } #keys kbd { margin: 0; border: 1px solid var(--edge); padding: 1px 5px; border-radius: 3px; }
+#facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; } #facts div { display: flex; gap: 8px; align-items: baseline; min-width: 0; } dt { color: var(--soft); font-size: 13px; } dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+meter { width: 58px; height: 10px; margin-right: 6px; } #decks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } #desk #decks button { min-height: 44px; } #keys { margin: 7px 0 0; font-size: 13px; color: var(--soft); }
+#report { margin: 0; }
+@media (max-width: 760px) {
+  body { height: auto; min-height: 100%; } #stage { flex: none; min-height: 0; }
+  #desk { display: flex; flex-direction: column; padding: 8px 12px 16px; gap: 10px; } #work, #side { display: contents; }
+  #facts { order: -1; } #words { min-height: 82px; } #desk button { min-height: 44px; padding: 6px 12px; } #desk #screens button { min-height: 44px; } #decks { margin: 0; } #desk kbd, #keys { display: none; }
+}
+@media (max-height: 520px) and (min-width: 761px) { body { height: auto; min-height: 100%; } #stage { flex: none; } }

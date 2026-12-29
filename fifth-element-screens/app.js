@@ -1,8 +1,8 @@
 "use strict";
 /* What the four screens share: tabs, the deck with the task and its buttons,
-   the clock, the keyboard and the sound. window.FILAT is for tests and captures. */
+   the clock, the keyboard and the sound. window.YARN is for tests and captures. */
 
-const FILAT = (() => {
+const YARN = (() => {
   const $ = (id) => document.getElementById(id);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const screens = {}, order = ["scan", "taxi", "lab", "ship"];
@@ -79,7 +79,7 @@ const FILAT = (() => {
     window.addEventListener("resize", () => { screens[now].draw(); });
     for (const n of order) screens[n].init?.();
     open("scan"); fresh = false;
-    if (document.fonts) Promise.all(["Filat Mono", "Filat Wide"].map((f) => document.fonts.load(`20px '${f}'`))).then(() => screens[now].draw());   // a still canvas does not see a font arrive
+    if (document.fonts) Promise.all(["Yarn Mono", "Yarn Wide"].map((f) => document.fonts.load(`20px '${f}'`))).then(() => screens[now].draw());   // a still canvas does not see a font arrive
   }
 
   return {
@@ -90,4 +90,4 @@ const FILAT = (() => {
     run(seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) screens[now].step(dt); screens[now].draw(); },
   };
 })();
-window.FILAT = FILAT;
+window.YARN = YARN;

@@ -266,7 +266,7 @@
     },
 
     /* The hidden station: a paper mask of a magpie, under a hood. */
-    garsa(b, m) {
+    magpie(b, m) {
       b.f(.13, "M-2 91V40C-2 8 8 -4 26 -4S54 8 54 40V91Z"); b.f(.3, "M-2 52C-2 14 8 -3 24 -4C10 8 6 24 6 48L-2 91Z");
       b.f(.03, "M7 40C7 14 14 5 26 5S45 14 45 40V66L38 80H14L7 66Z");
       neck(b, .6, 66, 8);

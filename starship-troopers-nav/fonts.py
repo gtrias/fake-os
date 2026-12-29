@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the lettering of ESTIMA and writes estima-*.woff. Needs fontTools; the files are committed, so the page needs nothing.
+"""Draws the lettering of RECKONING and writes reckoning-*.woff. Needs fontTools; the files are committed, so the page needs nothing.
 Own strokes: a square monoline of the family that the frames show, not traced from any font.
 "square" has a flat A, M and Y for signs; "plain" has pointed ones for the keys.
 Usage: python3 starship-troopers-nav/fonts.py"""
@@ -134,11 +134,11 @@ def build(name, glyphs, stroke):
         if g.numberOfContours > 0: g.flags[0] |= 0x40   # contours overlap
     fb.setupHorizontalMetrics({k: (a, getattr(shapes[k], "xMin", 0) if shapes[k].numberOfContours else 0) for k, (a, _) in metrics.items()})
     fb.setupHorizontalHeader(ascent=850, descent=-150)
-    fb.setupNameTable({"familyName": "Estima", "styleName": name})
+    fb.setupNameTable({"familyName": "Reckoning", "styleName": name})
     fb.setupOS2(sTypoAscender=850, sTypoDescender=-150, usWinAscent=850, usWinDescent=150)
     fb.setupPost()
     fb.font.flavor = "woff"
-    fb.save(Path(__file__).parent / f"estima-{name}.woff")
+    fb.save(Path(__file__).parent / f"reckoning-{name}.woff")
 
 if __name__ == "__main__":
     build("square", G, 9.5)

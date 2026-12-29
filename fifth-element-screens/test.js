@@ -45,8 +45,8 @@ function boot({ calm = false } = {}) {
   class AudioContext { constructor() { heard.push("context"); this.currentTime = 0; } resume() {} createOscillator() { return { frequency: param, connect() {}, start() { heard.push("start"); }, stop() {} }; } createGain() { return { gain: param, connect() {} }; } }
   const window = { matchMedia: () => ({ matches: calm }), addEventListener() {}, AudioContext, devicePixelRatio: 1 };
   const page = { share, window, document, performance: { now: () => clock }, requestAnimationFrame: (f) => frames.push(f), cancelAnimationFrame: () => { frames = []; } };
-  new Function(...Object.keys(page), FILES.map((f) => src[f]).join("\n") + "\n;window.FACES = FACES; window.PEOPLE = PEOPLE; share(FACES); FILAT.start();")(...Object.values(page));   // a vm context makes Math far slower
-  const F = window.FILAT, key = (k) => { let used = false; docOn.keydown({ key: k, preventDefault: () => { used = true; } }); if (!used && k === "Enter" && active?.tagName === "BUTTON") active.click(); return used; };
+  new Function(...Object.keys(page), FILES.map((f) => src[f]).join("\n") + "\n;window.FACES = FACES; window.PEOPLE = PEOPLE; share(FACES); YARN.start();")(...Object.values(page));   // a vm context makes Math far slower
+  const F = window.YARN, key = (k) => { let used = false; docOn.keydown({ key: k, preventDefault: () => { used = true; } }); if (!used && k === "Enter" && active?.tagName === "BUTTON") active.click(); return used; };
   const go = (s, dt = 1 / 20) => { for (let t = 0; t < s; t += dt) { clock += dt * 1000; const due = frames; frames = []; for (const f of due) f(clock); } };
   const until = (test, s = 60) => { for (let t = 0; t < s; t += .1) { if (test()) return true; go(.1); } return test(); };
   return { F, q: F.screens, P: window.PEOPLE, faces: window.FACES, $: (id) => ids.get(id), link, heard, drawn, key, go, until, get focus() { return document.activeElement; }, button: (k) => ids.get("keys").children.find((b) => b.dataset.key === k), text: () => ids.get("text").textContent, frames: () => frames.length };

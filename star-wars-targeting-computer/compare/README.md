@@ -1,4 +1,4 @@
-# GUALDA — comparisons against the reference frames
+# SAFFRON — comparisons against the reference frames
 
 References: frames of two clips, downloaded with yt-dlp and cut with ffmpeg.
 The mp4s are not committed; the frames are in
@@ -9,7 +9,7 @@ The mp4s are not committed; the frames are in
 
 Captures made with `node star-wars-targeting-computer/capture.js <out-dir>`:
 headless Chrome, picture of exactly 1920x808, states set with the
-`window.GUALDA.*` hooks (not film UI).
+`window.SAFFRON.*` hooks (not film UI).
 
 Each `compare_*.jpg`: frame on the left, build on the right, same scale.
 

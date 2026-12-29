@@ -1,5 +1,5 @@
 "use strict";
-/* TORB: the desk and the control room of the Long Night Board, an office of our
+/* SNOWDRIFT: the desk and the control room of the Long Night Board, an office of our
    own that lends daylight to harbours with a mirror in orbit. Every shape is
    placed in the pixels of its still (1920 x 832) after squaring it. What the
    controls do, the order of the states and all timing are provisional: see the
@@ -35,8 +35,8 @@
   /* ---- harbours that are owed light: invented, on the traced coast ---- */
   const HARBOURS = [
     { name: "HOLMEN OUTER LIGHT", long: "005500000", lat: "148900000", owed: 84215370 },
-    { name: "PORT SANTA EULA MOLE", long: "351050000", lat: "128700000", owed: 61034218 },
-    { name: "XALOC ISLAND HARBOUR AND SLIP", long: "015087215", lat: "127064180", owed: 48552007 },
+    { name: "PORT SAINT OLAF MOLE", long: "351050000", lat: "128700000", owed: 61034218 },
+    { name: "FOEHN ISLAND HARBOUR AND SLIP", long: "015087215", lat: "127064180", owed: 48552007 },
     { name: "WHITE CAPE COLD STORES", long: "343012000", lat: "110850000", owed: 32118645 },
     { name: "SALT RIVER BAR", long: "012350000", lat: "083920000", owed: 27090216 },
     { name: "NINE STAIRS FERRY QUAY", long: "018420000", lat: "056100000", owed: 20604831 },
@@ -244,7 +244,7 @@
     const label = (s, x, y, fit, color = "#7f95ff") => type(s, x, y, 11, { stem: 2.6, bar: 2.2, gap: 2.6, fit, color });
     const pad = (x, y, r, act, on) => `<g data-do="${act}">` + oval(x, y, r + 11, r + 8, "transparent") + oval(x, y, r, r * 0.8, on ? "#d6d4ff" : "#93a2ff") + "</g>";
     let g = box(0, 0, 800, 600, "url(#dDark)") + box(0, 0, 800, 82, "url(#dBlueTop)") + line("M0 26H800M0 50H380M420 0V82M600 0V82", "#1c2abb", 3)
-      + label("TORB  LINK 2", 24, 8, 128) + label("SHORE STATION", 190, 33, 140) + label("ORRI HILL DISH", 190, 57, 146, "#97a8ff") + label("BEARING", 432, 34, 78) + label("CLEAN", 432, 57, 54) + label("NIGHT", 620, 34, 54) + label("SHIFT", 620, 57, 54);
+      + label("SNOWDRIFT  LINK 2", 24, 8, 156) + label("SHORE STATION", 190, 33, 140) + label("CAIRN HILL DISH", 190, 57, 146, "#97a8ff") + label("BEARING", 432, 34, 78) + label("CLEAN", 432, 57, 54) + label("NIGHT", 620, 34, 54) + label("SHIFT", 620, 57, 54);
     g += box(122, 166, 620, 170, "#10163a") + box(140, 174, 205, 156, "url(#dBlueBack)") + at("translate(176 178) scale(1.16 .72)", gull(false)) + box(140, 174, 205, 156, "#2b35e0", 'opacity=".5"')
       + line("M122 169H742M122 333H742", "#5c6de1", 7) + line("M131 169V333", "#4a57cf", 18)
       + type(good ? "THE DISH IS TRUE" : "THE DISH IS OFF", 392, 217, 24, { ...bits, stem: 6, fit: 318, color: "#6a80ff" }) + type(good ? "PLEASE SEND" : "PLEASE TRIM", 392, 253, 24, { ...bits, stem: 6, fit: 240, color: "#6a80ff" });
@@ -411,7 +411,7 @@
   const GREEN = "#52f585", DIM = "#2f9a57", ICE = "#8fd4e4", HOUR = "#4a6d95";
   const wallType = (s, x, y, h, fit, color) => type(s, x, y, h, { stem: h * 0.24, bar: h * 0.19, gap: h * 0.24, fit, color });
   const wide = (s, x, y, h, gw, color) => type(s, x, y, h, { stem: h * 0.24, bar: h * 0.19, gap: h * 0.24, gw, color });
-  const PLACES = [["HOLMEN", 108, "16:43"], ["SANTA EULA PT", 203, "15:43"], ["SALT R", 108, "17:43"]];
+  const PLACES = [["HOLMEN", 108, "16:43"], ["SAINT OLAF PT", 203, "15:43"], ["SALT R", 108, "17:43"]];
   const coastPath = COAST.map(polyline).join("");
   const opened = () => (R.phase === "opening" ? R.t / 1000 : R.phase === "fault" ? OPENING / 1000 : 0);
   function ledger() {
@@ -458,7 +458,7 @@
     const [lon, lat] = R.rows ? fromWall(...where().now) : [0, 0];
     const f = (v) => v.toFixed(3).padStart(7, "0");
     let g = box(0, 0, 800, 600, "#030c0e") + shape("M0 0H800V136H765V104H632L618 126H250L238 104H36L20 120H0Z", "url(#rBarTop)") + shape("M250 92H618L606 124H262Z", "#3f9efb") + shape("M0 452H262V478H505V452H800V600H0Z", "url(#rBarLow)") + line("M0 454H262M505 454H800", "#4d8cc4", 4);
-    g += [30, 50, 74].map((y, i) => blueType(["TORB", "ROOM", "NIGHT"][i], 26, y, 13, 74)).join("") + box(140, 26, 62, 66, "#2f7fd0") + line("M150 40H190M150 54H180M150 68H192M150 82H176", "#123f74", 5) + line("M222 34V90", "#4fa3e8", 8, 'stroke-dasharray="8 8"')
+    g += [30, 50, 74].map((y, i) => blueType(["SNOWDRIFT", "ROOM", "NIGHT"][i], 26, y, i ? 13 : 11, i ? 74 : 106)).join("") + box(140, 26, 62, 66, "#2f7fd0") + line("M150 40H190M150 54H180M150 68H192M150 82H176", "#123f74", 5) + line("M222 34V90", "#4fa3e8", 8, 'stroke-dasharray="8 8"')
       + blueType("MIRROR", 258, 40, 15, 66) + shape(hexagon(374, 44, 26), "none", 'stroke="#4fa3e8" stroke-width="7"') + blueType("LENDING", 414, 40, 15, 82) + blueType("OF LIGHT", 520, 40, 15, 88) + box(656, 24, 84, 68, "#46c0ee") + line("M666 38H728M666 52H716M666 66H730M666 80H706", "#1a6aa4", 5) + line("M776 30V94", "#4fa3e8", 14, 'stroke-dasharray="11 9"');
     g += line("M130 146H672V446H130ZM130 162H672M146 216H656M130 326H672M130 386H672M130 424H672M130 440H672", "#14454f", 4)
       + (R.rows ? blueType("LAT " + f(lat + 90), 155, 179, 21, 228) + blueType("LONG " + f((lon + 360) % 360), 416, 179, 21, 236) : blueType("LAT ---.---", 155, 179, 21, 228) + blueType("LONG ---.---", 416, 179, 21, 236))
@@ -478,7 +478,7 @@
     const stuck = R.phase === "fault", turn = R.rows ? Math.round(R.leg * 40 + (R.phase === "pass" && !calm.matches ? (R.t / LEG) * 40 : 40)) : 0;
     const balls = (cx, cy, r) => Array.from({ length: 12 }, (_, i) => { const a = (i * 30 + turn) * rad; return oval(r1(cx + r * Math.cos(a)), r1(cy + r * Math.sin(a) * 1.5), 6, 7, "#3f8fe0"); }).join("");
     let g = box(0, 0, 800, 600, "#030806") + line(hillPath, PLAN, 4, 'stroke-linejoin="round"') + line("M0 160H140M478 160H800M480 172H668M140 300V600M478 170V600M152 318H470", "#23382c", 7) + line(logRows, "#356f45", 7);
-    g += type("ORRI HILL", 556, 44, 11, { stem: 2.6, bar: 2.2, gap: 3, fit: 84, color: PLAN_LIT });
+    g += type("CAIRN HILL", 556, 44, 11, { stem: 2.6, bar: 2.2, gap: 3, fit: 84, color: PLAN_LIT });
     g += box(165, 155, 280, 138, "#042750") + line("M175 196Q300 236 410 190M320 160V250", "#2f6fc0", 5) + box(204, 218, 44, 34, "#5fc0ff") + box(252, 230, 44, 22, "#4db0f4") + line("M316 226H404M316 244H404M330 236L398 214", "#4a9ae8", 7) + line("M438 172V250", "#4a9ae8", 12, 'stroke-dasharray="11 7"') + line("M172 274H436", "#4db8f1", 28, 'stroke-dasharray="30 4 22 3 48 5"');
     g += box(170, 345, 150, 230, "#3f8ae0") + box(345, 345, 90, 230, "#2f74b8") + line("M170 368H320M170 392H320M170 528H320M170 552H320M345 368H435M345 392H435M345 528H435M345 552H435", "#7cc0ff", 4)
       + oval(245, 460, 72, 112, "#012046") + oval(345, 460, 82, 112, "#03101c") + balls(245, 460, 54) + oval(245, 460, 26, 40, "#0b3a78") + box(320, 340, 25, 240, "#030806") + line("M352 470H420M364 484H430", "#1f5a3c", 8);
@@ -606,7 +606,7 @@
     drawHud();
     $("zoomOut").disabled = V.zoom === 0;
     $("zoomIn").disabled = V.zoom === ZOOMS.length - 1;
-    const say = V.note || (R.phase !== "fault" ? "The visor looks at the dish of Orri Hill. Nothing to report. Aim, zoom and print." : proof() ? "There it is: a yellow swim ring, caught in the bearing. Print it." : seesRing() ? "Something yellow. Zoom in." : "Something stopped the dish. Look for something yellow at the bearing, under the dish.");
+    const say = V.note || (R.phase !== "fault" ? "The visor looks at the dish of Cairn Hill. Nothing to report. Aim, zoom and print." : proof() ? "There it is: a yellow swim ring, caught in the bearing. Print it." : seesRing() ? "Something yellow. Zoom in." : "Something stopped the dish. Look for something yellow at the bearing, under the dish.");
     if ($("visorSay").textContent !== say) $("visorSay").textContent = say;
   }
   function drawHud() {
@@ -759,5 +759,5 @@
   drawRoom();
   drawVisor();
   open("desk");
-  window.TORB = { S, R, V, open, HARBOURS, CLUES };
+  window.SNOWDRIFT = { S, R, V, open, HARBOURS, CLUES };
 })();

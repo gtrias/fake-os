@@ -168,7 +168,7 @@ function act(s, cmd, line) {
     }
     case "help": return free(["Type what you want to do: READ NOTICE, GO IN, TAKE COAT, TURN IT OFF. The first letters of a word are enough.", "X looks at a thing closely, L at the place, I at what you have. UNDO takes back a turn. HINT helps."]);
     case "hint": return free(hint(s));
-    case "about": return free("SLACK WATER by ESTOA. Slack water is the short time between two tides, when nothing moves.");
+    case "about": return free("SLACK WATER by EBBTIDE. Slack water is the short time between two tides, when nothing moves.");
     case "score": return free(`${s.turns} ${s.turns === 1 ? "turn" : "turns"}. The game keeps no other score.`);
     case "save": return free("There is no need: your place is kept in this browser after each turn.");
     case "quit": return free("You can leave when you like. Your place is kept. RESTART begins again.");

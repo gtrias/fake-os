@@ -1,10 +1,10 @@
-# FRESSA — homage to the tracker and terminals of Alien: Isolation (2014)
+# RUSTLE — homage to the tracker and terminals of Alien: Isolation (2014)
 
 ## Intent
 
 Rebuild the motion tracker, the green terminals and the yellow rewiring console of Alien: Isolation, and give them the use they have in the game: to cross a dark place where something moves. The dossier is `memory/research/alien-isolation-terminals.md`; the frames are in `refs/alien-isolation-terminals/`.
 
-The dossier asks for a homage. Layout, colours and start sequences are measured. The name, the depot, its people, every text, the marks, the plan, the codes and the typefaces are the tribute's. *Fressa* is Catalan for a rustle.
+The dossier asks for a homage. Layout, colours and start sequences are measured. The name, the depot, its people, every text, the marks, the plan, the codes and the typefaces are the tribute's. A rustle is the small dry noise of something that moves in the dark.
 
 ## Goals / Non-goals / Anti-goals
 

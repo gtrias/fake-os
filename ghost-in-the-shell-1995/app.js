@@ -1,11 +1,11 @@
 "use strict";
-/* GUAITA — tribute to the computer screens of Ghost in the Shell (1995).
+/* LOOKOUT — tribute to the computer screens of Ghost in the Shell (1995).
    Labels as in the dossier: A- = measured on a frame, C = third party,
    I = inference, own = invented for the tribute. All screens but the keyboard
    are drawn in pixels of the reference stills, 592 x 320. */
 (() => {
   const $ = (id) => document.getElementById(id);
-  const SHAPES = window.GUAITA_SHAPES;
+  const SHAPES = window.LOOKOUT_SHAPES;
   const W = 592, H = 320, TAU = Math.PI * 2;
   const quiet = window.matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -30,7 +30,7 @@
     c.save();
     c.translate(x, y); if (turn) c.rotate(turn);
     c.transform(wide, 0, lean, 1, 0, 0);
-    c.font = `${size}px "Guaita ${font}", serif`; c.textAlign = align; c.textBaseline = "alphabetic";
+    c.font = `${size}px "Lookout ${font}", serif`; c.textAlign = align; c.textBaseline = "alphabetic";
     if (shade) { c.fillStyle = shade; c.fillText(str, 1.4, 1.4); }
     c.fillStyle = fill; c.fillText(str, 0, 0);
     if (heavy) { c.strokeStyle = fill; c.lineWidth = heavy; c.strokeText(str, 0, 0); }
@@ -144,20 +144,20 @@
 
   function drawLogin(c) {
     const it = (s, x, y, fill, halo, size = 44) => glow(c, halo, 5, () => text(c, s, x, y, "Italic", size, fill, { wide: .765, heavy: .7 }));
-    it("Welcome to the Guaita", 141, 117, "#62b062", "#00a020");
+    it("Welcome to the Lookout", 141, 117, "#62b062", "#00a020");
     it("Login :", 117, 169, "#256312", "#0a4000", 42);
     it("Password :", 113, 215, "#256312", "#0a4000", 42);
     it(USER.slice(0, con.name), 246, 168, "#a6e6d4", "#20b050", 46);
     glow(c, "#20b060", 4, () => { for (let i = 0; i < con.dots; i++) disc(c, 291 + i * 11.8, 215, 3.4, "#b4ece4"); });
   }
-  const BAND = "NIGHT WATCH GUAITA NIGHT WATCH GUAITA ";
+  const BAND = "NIGHT WATCH LOOKOUT NIGHT WATCH LOOKOUT ";
   function drawBand(c, front) {
     if (!front) { const g = c.createLinearGradient(139, 0, 461, 0); g.addColorStop(0, "rgba(90,120,0,.34)"); g.addColorStop(.5, "rgba(60,90,0,.2)"); g.addColorStop(1, "rgba(90,120,0,.34)"); c.fillStyle = g; c.fillRect(139, 143, 322, 27); }                     /* the turning ring of text (A-); own words */
     for (let i = 0; i < BAND.length; i++) {
       const a = i / BAND.length * TAU + con.spin * 1.1, z = Math.cos(a);
       if ((z > 0) !== front) continue;
       c.save(); c.translate(300 + Math.sin(a) * 160, 168); c.scale(z * 1.25 || .01, 1);
-      c.font = '35px "Guaita Menu", serif'; c.textAlign = "center"; c.textBaseline = "alphabetic";
+      c.font = '35px "Lookout Menu", serif'; c.textAlign = "center"; c.textBaseline = "alphabetic";
       const inside = Math.abs(Math.sin(a) * 160) < 86;
       c.fillStyle = front && inside ? "rgba(4,70,0,.42)" : front ? "#86a818" : "#4c6a08";
       c.fillText(BAND[i], 0, 0); c.restore();
@@ -926,8 +926,8 @@
   function frame(now) { const dt = clamp((now - last) / 1000, 0, .1); last = now; if (!api.still) tick(dt); draw(); requestAnimationFrame(frame); }
 
   /* Inspection hooks for tests and captures (not film UI). */
-  const api = window.GUAITA = { con, map, scan, typing, KEYS, BAYS, net, legs, still: false, open, tick, draw, refresh, toPhase, toView, weight, most, clock, course, route, nearest, light, plot, RECORD, get tab() { return tab; } };
+  const api = window.LOOKOUT = { con, map, scan, typing, KEYS, BAYS, net, legs, still: false, open, tick, draw, refresh, toPhase, toView, weight, most, clock, course, route, nearest, light, plot, RECORD, get tab() { return tab; } };
   window.addEventListener("resize", () => { fit(); draw(); });
   fit(); refresh(); requestAnimationFrame((t) => { last = t; frame(t); });
-  if (document.fonts) Promise.allSettled(["Italic", "Menu", "Map", "Sans"].map((f) => document.fonts.load(`20px "Guaita ${f}"`))).then(() => { boardPaint = null; });
+  if (document.fonts) Promise.allSettled(["Italic", "Menu", "Map", "Sans"].map((f) => document.fonts.load(`20px "Lookout ${f}"`))).then(() => { boardPaint = null; });
 })();

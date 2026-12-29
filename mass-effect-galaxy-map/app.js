@@ -3,7 +3,7 @@
    survey of a world, the wheel of answers and the codex. Rules and places are in trip.js,
    talks and codex in texts.js, the sky in sky.js, drawings in art.js.
    A point of the page and a point of the plane of the map are the same thing seen by two
-   sides: project() and unproject(). window.SINGLADURA is for tests and captures. */
+   sides: project() and unproject(). window.DAYSAIL is for tests and captures. */
 (function () {
   const T = window.TRIP, X = window.TEXTS, A = window.ART;
   const $ = (id) => document.getElementById(id);
@@ -23,8 +23,8 @@
   let now = 0, last = 0, pointer = null, touch = null, cam = null, quality = 1, fixed = false, slow = 0, painted = "", waiting = [];
 
   /* ---------- the visit is kept on the visitor's computer ---------- */
-  function load() { try { const v = JSON.parse(window.localStorage.getItem("singladura")); if (v && T.system(v.trip.at)) { S.trip = { ...T.fresh(), ...v.trip }; S.codex.seen = v.seen; } } catch { /* no visit, or no storage */ } }
-  function save() { try { window.localStorage.setItem("singladura", JSON.stringify({ trip: S.trip, seen: S.codex.seen })); } catch { /* private window */ } }
+  function load() { try { const v = JSON.parse(window.localStorage.getItem("daysail")); if (v && T.system(v.trip.at)) { S.trip = { ...T.fresh(), ...v.trip }; S.codex.seen = v.seen; } } catch { /* no visit, or no storage */ } }
+  function save() { try { window.localStorage.setItem("daysail", JSON.stringify({ trip: S.trip, seen: S.codex.seen })); } catch { /* private window */ } }
 
   /* ---------- sound: own synthesis, off by default ---------- */
   const sound = {
@@ -88,7 +88,7 @@
     if (page === "system") { const s = T.system(S.system); return s.worlds.map((w, i) => ({ id: w.id, name: w.name, x: orbit(s, i) * Math.cos(angle(w)), y: orbit(s, i) * Math.sin(angle(w)), r: orbit(s, i), ship: S.trip.near === w.id, world: w })); }
     return [];
   }
-  const width = (text, size) => { pen.font = size + 'px "Singladura Text", sans-serif'; return pen.measureText(text).width; };
+  const width = (text, size) => { pen.font = size + 'px "Daysail Text", sans-serif'; return pen.measureText(text).width; };
   /* Ring and flag of a place, in pixels of the page. */
   function spot(p) {
     const u = Math.max(view.u, view.narrow ? .8 : .72), at = project(cam, p.x, p.y), size = 19 * u, ring = RIGS[S.page].ring * view.f / Math.max(at.z, .1);
@@ -427,7 +427,7 @@
       shape([[left, top + 3 * u], [R - 2 * u, top + 3 * u], [R - 24 * u, B], [left, B]]); pen.fillStyle = "#012435d0"; pen.fill(); const g = pen.createLinearGradient(left, 0, R, 0); g.addColorStop(0, "#00202000"); g.addColorStop(1, "#1c6c80a0"); pen.fillStyle = g; pen.fill(); stroke("#1c6478", 1 * u);
       shape([[left - 3 * u, top], [R + 4 * u, top], [R, top + 4 * u], [left, top + 4 * u]]); pen.fillStyle = "#1f8098"; pen.fill();
     }
-    pen.font = s.size + 'px "Singladura Text", sans-serif'; pen.textAlign = "left"; pen.textBaseline = "alphabetic"; pen.fillStyle = s.hot ? "#ffa878" : "#b8d8dc"; pen.fillText(s.name, left + (flip ? w - width(s.name, s.size) - 5 * u : 4 * u), top + (s.hot ? 20.5 : 21.5) * u);
+    pen.font = s.size + 'px "Daysail Text", sans-serif'; pen.textAlign = "left"; pen.textBaseline = "alphabetic"; pen.fillStyle = s.hot ? "#ffa878" : "#b8d8dc"; pen.fillText(s.name, left + (flip ? w - width(s.name, s.size) - 5 * u : 4 * u), top + (s.hot ? 20.5 : 21.5) * u);
   }
   function drawMap() {
     const u = view.u, all = places().map(spot), t = Math.max(u, .6);
@@ -535,17 +535,17 @@
     const e = calm ? 1 : 1 - Math.exp(-dt * 6); S.aim.x += (S.aimTo.x - S.aim.x) * e; S.aim.y += (S.aimTo.y - S.aim.y) * e; const lift = S.survey ? 1 : 0; S.lift = calm ? lift : (S.lift ?? 0) + (lift - (S.lift ?? 0)) * e;
     if (pointer) follow(); paint(); words();
   }
-  function brief() { setText("subs", S.trip.end ? "Bruna: The map is yours, captain." : S.trip.jumps ? "Bruna: Whenever you like." : "Bruna: Find the world where the Oreneta came down. The map is behind that rail."); }
+  function brief() { setText("subs", S.trip.end ? "Bruna: The map is yours, captain." : S.trip.jumps ? "Bruna: Whenever you like." : "Bruna: Find the world where the Swallow came down. The map is behind that rail."); }
 
   load();
   for (let i = 0; i < T.TANK; i++) $("cells").appendChild(document.createElement("i"));
   if (sky.weak) quality = .5;
   wire(); resize(); S.system = S.trip.at; S.cluster = T.system(S.trip.at).cluster; if (S.trip.near) S.world = S.trip.near;
   show("bridge"); if (S.trip.jumps || S.trip.end) brief(); else talk("hello");
-  if (document.fonts) Promise.all([document.fonts.load('20px "Singladura Text"'), document.fonts.load('20px "Singladura Title"')]).then(() => { painted = ""; }, () => {});
+  if (document.fonts) Promise.all([document.fonts.load('20px "Daysail Text"'), document.fonts.load('20px "Daysail Title"')]).then(() => { painted = ""; }, () => {});
   const loop = (t) => { step(t); window.requestAnimationFrame(loop); }; window.requestAnimationFrame(loop);
 
-  window.SINGLADURA = {
+  window.DAYSAIL = {
     S, T, view, sky, act, show, talk, codex, skip, project: (x, y) => project(cam, x, y), pick, places, finish, setHot, busy, listen,
     /* For captures: a level as it is, without the way in. */
     pose(page, { cluster, system, world, cursor, hot, fuel } = {}) { S.move = null; veil(0); lens(1, 0); if (S.talk) { S.talk = null; $("wheel").hidden = true; setText("subs", ""); } if (cluster) S.cluster = cluster; if (system) { S.system = system; S.cluster = T.system(system).cluster; S.trip.at = system; } if (world) S.world = world; if (fuel !== undefined) S.trip.fuel = fuel; show(page); $("panel").className = ""; waiting = []; pointer = null; if (hot) { const p = places().find((q) => q.id === hot); cursor = [p.x, p.y]; } if (cursor) { S.cursor = { x: cursor[0], y: cursor[1] }; S.aim = { ...S.cursor }; S.aimTo = { ...S.cursor }; } S.hot = hot || null; quality = 1; fixed = true; if (sky.weak) { sky.weak = false; sky.maps = {}; } painted = ""; slider(); },

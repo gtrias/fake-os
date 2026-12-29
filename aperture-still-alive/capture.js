@@ -35,7 +35,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-lluerna-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-glowworm-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -86,7 +86,7 @@ async function main() {
     fs.writeFileSync(file, Buffer.from(shot.result.data, "base64"));
   };
   const show = async ([t, line]) => {
-    await run(`(() => { const L = LLUERNA, order = document.getElementById("order");
+    await run(`(() => { const L = GLOWWORM, order = document.getElementById("order");
       L.pause(); L.seek(Math.min(${t}, L.END)); order.value = ${JSON.stringify(line || "")}; L.submit(); order.blur(); })()`);
     await sleep(120);
   };

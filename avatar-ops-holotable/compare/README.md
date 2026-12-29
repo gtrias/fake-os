@@ -1,10 +1,10 @@
-# LLINDAR — comparisons against the reference frames
+# THRESHOLD — comparisons against the reference frames
 
 References in `../../refs/avatar-ops-holotable/`. Addresses and rules in
 [docs/avatar-ops-holotable.md](../../docs/avatar-ops-holotable.md).
 
 Captures made with `node avatar-ops-holotable/capture.js <out-dir>`: headless Chrome, the clock
-stopped through `window.LLINDAR`. Left or top: the reference. Right or bottom: the tribute.
+stopped through `window.THRESHOLD`. Left or top: the reference. Right or bottom: the tribute.
 
 | Montage | Reference | Notes |
 |---|---|---|

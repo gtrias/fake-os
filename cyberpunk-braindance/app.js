@@ -1,8 +1,8 @@
 "use strict";
-/* CALITJA — tribute to the recording editor and the code matrix of a 2020 game.
+/* HAZE — tribute to the recording editor and the code matrix of a 2020 game.
    Layout, colours, order of the picks, clock and speeds come from the frames in
    refs/ and from the dossier (A-); story, names, texts and clues are our own.
-   No requests, no dependencies. window.CALITJA.* are hooks for the tests and
+   No requests, no dependencies. window.HAZE.* are hooks for the tests and
    the captures, not game UI. */
 
 const $ = (id) => document.getElementById(id);
@@ -582,4 +582,4 @@ refresh(); setView("editor");
 guide("Someone took the starter. Play the memory (Space).");
 window.requestAnimationFrame(tick);
 
-window.CALITJA = { E, M, LOCKS, SCENE, SCAN, step, draw, refresh, setLayer, seek, setView, newLock, pick, legal, progress, drawLock, discover, sections, ready, look, guide, freeze(on = true) { frozen = on; } };
+window.HAZE = { E, M, LOCKS, SCENE, SCAN, step, draw, refresh, setLayer, seek, setView, newLock, pick, legal, progress, drawLock, discover, sections, ready, look, guide, freeze(on = true) { frozen = on; } };

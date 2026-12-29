@@ -1,8 +1,8 @@
-# BALMA — tribute to the healing table and the sand table of Black Panther (2018)
+# GROTTO — tribute to the healing table and the sand table of Black Panther (2018)
 
 ## Intent
 
-BALMA (Catalan for a shelter under a rock) rebuilds two screens of the laboratory in the film: the panel of light on the wall of the healing bay, with the hologram of a broken back, and the table of black sand that takes the shape of places and people. It is a homage: layout, proportions and colours come from stills; the name, the valley, the people, the signs and the errand are its own.
+GROTTO (a small cave, here a shelter under a rock) rebuilds two screens of the laboratory in the film: the panel of light on the wall of the healing bay, with the hologram of a broken back, and the table of black sand that takes the shape of places and people. It is a homage: layout, proportions and colours come from stills; the name, the valley, the people, the signs and the errand are its own.
 
 ## Goals
 
@@ -14,7 +14,7 @@ BALMA (Catalan for a shelter under a rock) rebuilds two screens of the laborator
 ## Non-goals
 
 - No names, lines, faces, emblem or music of the film, and no weapons.
-- The film's alphabet is not copied. The 36 signs of BALMA are lines between the seven points of a wall tile; no script that people use was a model.
+- The film's alphabet is not copied. The 36 signs of GROTTO are lines between the seven points of a wall tile; no script that people use was a model.
 - The murals of the laboratory are not copied. The slanted wall has height lines of a hill.
 - No hologram car, seat of sand, beads, wrist rings or cockpit.
 

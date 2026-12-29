@@ -1,9 +1,9 @@
-"""Draws the lettering of CORRIOL and writes fonts.css. Not used by the page.
+"""Draws the lettering of FOOTPATH and writes fonts.css. Not used by the page.
 
   python3 cuff-links/lettering.py <NotoSans-Regular.ttf>     needs fonttools, brotli and shapely
 
-Two faces of our own, as strokes: "Corriol Line" for the titles (tall capitals, low small capitals, broken
-strokes) and "Corriol Mono" for figures and column heads (square, fixed width, in two weights). The text face is a
+Two faces of our own, as strokes: "Footpath Line" for the titles (tall capitals, low small capitals, broken
+strokes) and "Footpath Mono" for figures and column heads (square, fixed width, in two weights). The text face is a
 subset of Noto Sans (SIL Open Font License 1.1)."""
 import base64, io, math, os, sys
 from fontTools import subset
@@ -143,14 +143,14 @@ def text_face(path):
 
 
 faces = [
-    ("Corriol Line", 400, build("Corriol Line", shift(LINE, 60), lambda c, w: 230 if c == " " else round(w + 70), 52, 95, 720, 470)),
-    ("Corriol Mono", 300, build("Corriol Mono Light", shift(MONO, 60), lambda c, w: 580, 40, 105, 700, 480, 300)),
-    ("Corriol Mono", 600, build("Corriol Mono", shift(MONO, 60), lambda c, w: 580, 88, 105, 700, 480, 600)),
-    ("Corriol Text", 400, text_face(sys.argv[1])),
+    ("Footpath Line", 400, build("Footpath Line", shift(LINE, 60), lambda c, w: 230 if c == " " else round(w + 70), 52, 95, 720, 470)),
+    ("Footpath Mono", 300, build("Footpath Mono Light", shift(MONO, 60), lambda c, w: 580, 40, 105, 700, 480, 300)),
+    ("Footpath Mono", 600, build("Footpath Mono", shift(MONO, 60), lambda c, w: 580, 88, 105, 700, 480, 600)),
+    ("Footpath Text", 400, text_face(sys.argv[1])),
 ]
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts.css"), "w") as f:
-    f.write("""/* CORRIOL — the lettering, made by lettering.py. "Corriol Line" and "Corriol Mono" are drawn for this tribute.
-   "Corriol Text" is a subset of Noto Sans, Copyright 2022 The Noto Project Authors
+    f.write("""/* FOOTPATH — the lettering, made by lettering.py. "Footpath Line" and "Footpath Mono" are drawn for this tribute.
+   "Footpath Text" is a subset of Noto Sans, Copyright 2022 The Noto Project Authors
    (https://github.com/notofonts/latin-greek-cyrillic), SIL Open Font License 1.1 (https://openfontlicense.org). */
 """)
     for family, weight, data in faces:

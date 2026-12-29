@@ -1,5 +1,5 @@
 "use strict";
-/* Captures with headless Chrome, one browser for all states. States come from window.FANALER (not part of the screen).
+/* Captures with headless Chrome, one browser for all states. States come from window.LAMPLIGHTER (not part of the screen).
    Usage: node ctos-profiler/capture.js <out-dir> [state ...]   (default: every state)
           node ctos-profiler/capture.js <out-dir> --play        (one evening from a fresh visit, by keys alone; --draw paints it too, slowly) */
 const fs = require("node:fs"), path = require("node:path");
@@ -32,11 +32,11 @@ const STATES = {   /* script, width, height */
   "small-street": ["", 360, 740], "small-phone": [at(2, 40, "brandt") + "F.deed('read'); F.run(1);", 360, 740], "small-net": ["F.enterNet(); F.run(1.4);", 360, 740], "small-map": ["F.openMap(); F.run(.1);", 360, 740], "small-call": ["F.game.G.open = true;" + at(5, 30, "phone") + "F.deed('act'); F.run(1);", 360, 740], "small-end": ["F.finish();", 360, 740],
 };
 
-/* An evening as a visitor plays it: real keys, and nothing known but the words on the page. window.FANALER is not there.
+/* An evening as a visitor plays it: real keys, and nothing known but the words on the page. window.LAMPLIGHTER is not there.
    Time is the page's own: like app.js, it counts at most 0.1 s for a frame, so a slow machine plays the same evening. */
 async function play({ send, run, open, problems }, sleep) {
   const VK = { Enter: 13, Tab: 9, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 }; let keys = 0;
-  await send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(window, "FANALER", { set() {}, get() { throw new Error("no hook here"); } }); { let last = 0; window.clock = 0; requestAnimationFrame(function f(now) { window.clock += Math.min(100, now - last || 16) / 1000; last = now; requestAnimationFrame(f); }); }` });
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: `Object.defineProperty(window, "LAMPLIGHTER", { set() {}, get() { throw new Error("no hook here"); } }); { let last = 0; window.clock = 0; requestAnimationFrame(function f(now) { window.clock += Math.min(100, now - last || 16) / 1000; last = now; requestAnimationFrame(f); }); }` });
   if (!wanted.includes("--draw")) await send("Page.addScriptToEvaluateOnNewDocument", { source: require("./nogl.js") });
   await send("Emulation.setDeviceMetricsOverride", { width: 960, height: 640, deviceScaleFactor: 1, mobile: false }); await open("/ctos-profiler/");
   const now = () => run("clock"), wait = async (s) => { const end = await now() + s; while (await now() < end) await sleep(40); };
@@ -84,9 +84,9 @@ async function play({ send, run, open, problems }, sleep) {
     if (wanted[0] === "--play") return play(kit, sleep); const { send, run, open, problems } = kit;
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [script, width = 1920, height = 1125] = STATES[name], began = Date.now();
-      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 }); await open("/ctos-profiler/"); await sleep(200); await run(`(async () => { const F = window.FANALER, S = F.S; await document.fonts.ready; S.frozen = true; ${script} F.tick(.0001); })()`); await sleep(250);
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 640 }); await open("/ctos-profiler/"); await sleep(200); await run(`(async () => { const F = window.LAMPLIGHTER, S = F.S; await document.fonts.ready; S.frozen = true; ${script} F.tick(.0001); })()`); await sleep(250);
       const box = await run("(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, over: document.documentElement.scrollWidth - innerWidth }; })()"); if (box.over > 0) console.log(name, "sideways", box.over); delete box.over;
-      await run("window.FANALER.tick(.0001)"); const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 90, clip: { ...box, scale: 1 } }); fs.writeFileSync(path.join(out, name + ".jpg"), Buffer.from(shot.data, "base64")); console.log(name, `${Date.now() - began} ms`, ...problems.splice(0));
+      await run("window.LAMPLIGHTER.tick(.0001)"); const shot = await send("Page.captureScreenshot", { format: "jpeg", quality: 90, clip: { ...box, scale: 1 } }); fs.writeFileSync(path.join(out, name + ".jpg"), Buffer.from(shot.data, "base64")); console.log(name, `${Date.now() - began} ms`, ...problems.splice(0));
     }
   });
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -1,5 +1,5 @@
 "use strict";
-/* Captures with headless Chrome, one browser for everything. The states come from window.RESCLOSA (not game interface).
+/* Captures with headless Chrome, one browser for everything. The states come from window.WEIR (not game interface).
    Usage: node uac-terminal/capture.js <out-dir> [--narrow] [state ...] */
 const fs = require("node:fs"), path = require("node:path");
 const args = process.argv.slice(2), narrow = args.includes("--narrow"), [out, ...wanted] = args.filter((a) => a !== "--narrow");
@@ -18,7 +18,7 @@ const STATES = {
     await send("Emulation.setDeviceMetricsOverride", narrow ? { width: 360, height: 740, deviceScaleFactor: 1, mobile: true } : { width: 1600, height: 1040, deviceScaleFactor: 1, mobile: false }); await open("/uac-terminal/"); await run("document.fonts.ready.then(() => 1)");
     if (!narrow) await run("document.querySelector('#stage').style.width = '1600px'");
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
-      await run(`(() => { const Q = RESCLOSA; Q.freeze(); Q.begin(5); const B = Q.base, U = Q.ui; U.now = 1; ${STATES[name]} document.activeElement?.blur(); })()`); await sleep(350); await run("document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } })"); await sleep(150);
+      await run(`(() => { const Q = WEIR; Q.freeze(); Q.begin(5); const B = Q.base, U = Q.ui; U.now = 1; ${STATES[name]} document.activeElement?.blur(); })()`); await sleep(350); await run("document.getAnimations().forEach((a) => { try { a.finish(); } catch { /* endless */ } })"); await sleep(150);
       const clip = await run(`(() => { const r = document.querySelector(${narrow ? "'body'" : "'#stage'"}).getBoundingClientRect(); return { x: 0, y: r.y + scrollY, width: r.width, height: r.height, scale: 1 }; })()`);
       const wide = await run("document.documentElement.scrollWidth - innerWidth"); if (wide > 0) console.log(name, "too wide by", wide);
       const s = await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true }); fs.writeFileSync(path.join(out, name + ".png"), Buffer.from(s.data, "base64"));

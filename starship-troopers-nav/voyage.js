@@ -1,5 +1,5 @@
 "use strict";
-/* One voyage of the post boat Pardal, without a page: what a port asks, the rock on the line, the ground to
+/* One voyage of the post boat Sparrow, without a page: what a port asks, the rock on the line, the ground to
    land on, and what the news says at the end. Everything here belongs to the tribute; none of it is in the film. */
 
 const VOYAGE = (() => {
@@ -61,7 +61,7 @@ const VOYAGE = (() => {
     const days = Math.round(v.course.days * (1 + (v.burn?.days ?? 0))), fuel = Math.max(0, Math.round(v.course.fuel * 100 - (v.burn?.fuel ?? 0)));
     const lost = (v.burn?.lost ?? 0) + landing(v.flat ?? 100), down = PARCELS - lost, soon = days <= v.ask.days, full = fuel >= v.ask.fuel;
     const said = [soon ? `on time, in ${days} days` : `${days - v.ask.days} days late`, full ? `with ${fuel}% in the tank` : `with the tank at ${fuel}%, less than the port needs`, down === PARCELS ? "and nothing broken" : `and ${lost} ${lost === 1 ? "parcel" : "parcels"} short`];
-    return { days, fuel, down, soon, full, good: soon && full && down === PARCELS, text: `The Pardal came in ${said.join(", ")}.` };
+    return { days, fuel, down, soon, full, good: soon && full && down === PARCELS, text: `The Sparrow came in ${said.join(", ")}.` };
   }
 
   return { PARCELS, PORTS, ask, TIME, CLOSING, SAFE, LIMIT, rock, pass, cost, burn, COLS, ROWS, ground, landing, settle, random };
