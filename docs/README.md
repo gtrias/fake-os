@@ -147,6 +147,10 @@ Each system has a documentation post with the following structure:
 
 - [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
 
+### Deus Ex (2000)
+
+- [NERVI](deus-ex-hud.md): Homage to the display, the menus, and the terminals, with its own name, depot, people, implants, icons, typefaces, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
