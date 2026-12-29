@@ -1,5 +1,5 @@
 "use strict";
-/* TALAIA — homage to the command-centre screens of Battlestar Galactica, the
+/* RONDA — homage to the command-centre screens of Battlestar Galactica, the
    miniseries (2003), per the Researcher dossier (bsg-dradis.md, tags A-/C/I)
    and the frames in refs/bsg-dradis/.
 
@@ -529,7 +529,7 @@
     path(g, "M78 166V528M78 802V745", "rule", { "stroke-width": 3 });
 
     /* head: name of the system, the two views, and how many contacts of each kind */
-    for (const [x, w, t] of [[36, 112, "TALAIA"], [156, 118, "GAVINA 12"]]) {
+    for (const [x, w, t] of [[36, 112, "RONDA"], [156, 118, "GAVINA 12"]]) {
       box(g, x, 28, w, 23, "tab", { rx: 8 });
       type(g, t, x + w / 2, 33, 13, "white", { at: "middle" });
     }
@@ -1273,5 +1273,5 @@
   window.requestAnimationFrame(frame);
 
   /* fake-os inspection hooks, not from the film */
-  window.TALAIA = { game, TIME, open, step(seconds) { for (let t = 0; t < seconds; t += 0.05) step(0.05); draw(); }, draw, pause(on) { paused = on; draw(); }, get view() { return view; } };
+  window.RONDA = { game, TIME, open, step(seconds) { for (let t = 0; t < seconds; t += 0.05) step(0.05); draw(); }, draw, pause(on) { paused = on; draw(); }, get view() { return view; } };
 })();

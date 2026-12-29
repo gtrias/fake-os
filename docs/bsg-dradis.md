@@ -1,4 +1,4 @@
-# TALAIA — homage to Battlestar Galactica, the miniseries (2003)
+# RONDA — homage to Battlestar Galactica, the miniseries (2003)
 
 ## Intent
 
@@ -8,7 +8,7 @@ the jump and the check of the position after it, and the damage board. Reference
 dossier: `memory/research/bsg-dradis.md`. Frames: `refs/bsg-dradis/`.
 
 The dossier says that names, emblems, ships, characters and phrases are
-protected. This one is called **TALAIA** (a watchtower, in Catalan). It has its
+protected. This one is called **RONDA** (the round of a night watch, in Catalan). It has its
 own ship (the *Gavina 12*, a gull), contacts, passwords, sections, texts, figures
 and lettering. Composition, proportions and colours follow the frames.
 
@@ -100,7 +100,7 @@ bsg-dradis/
 ```bash
 node bsg-dradis/test.js
 python3 -m http.server 8741 &
-node bsg-dradis/capture.js /tmp/talaia               # all states
+node bsg-dradis/capture.js /tmp/ronda               # all states
 node bsg-dradis/capture.js --probe 360 /tmp/m.png    # 360 px wide
 ```
 

@@ -1,0 +1,102 @@
+<h1>GRANA — tribute to the talking dashboard</h1>
+<p class="subtitle">Three red columns that move when the car talks, and the panels around them</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Knight Rider</td></tr>
+      <tr><th>Years</th><td>1982–86; this dashboard, 1984–86</td></tr>
+      <tr><th>Created by</th><td>Glen A. Larson</td></tr>
+      <tr><th>System</th><td>The dashboard and voice module of KITT, the talking car, in the version of seasons 3 and 4 (A-). The auxiliary panel is from season 4.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions and colours are measured on stills (A-); the rhythm comes from the dossier; replies, texts and what each key does are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#ee3b36" title="voice segments (A-)"></span><span class="swatch" style="background:#5ad054" title="NORMAL lamp (A-)"></span><span class="swatch" style="background:#bcb957" title="upper keys (A-)"></span><span class="swatch" style="background:#dc3327" title="lower keys (A-)"></span><span class="swatch" style="background:#f5e291" title="amber lamps (A-)"></span><span class="swatch" style="background:#0d0d10" title="plastic (A-)"></span></span>
+        #ee3b36, #5ad054, #bcb957, #dc3327, #f5e291, #0d0d10, matched to the stills (A-).</td></tr>
+      <tr><th>Typography</th><td>Condensed capitals, not identified. The tribute draws its own, and its own seven and fourteen segment figures.</td></tr>
+      <tr><th>Behavior</th><td>The visitor writes to the car. It answers, the three columns move with the reply, and the monitor and the speed react. Modes, keys, compass and brake work by keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>kitt-dash/</code> · <a href="../kitt-dash/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Knight Rider, a car talks to its driver. When it speaks, the camera cuts to a module on the dashboard: three columns of red segments that grow from the middle, up and down. Seasons 3 and 4 have a new dashboard around it, with keys on both sides, a speed and radio panel, a curved tachometer and one monitor. Season 4 adds a small panel with two units, one for a higher speed and one for braking.</p>
+  <h3>How the interactive version works</h3>
+  <p>Each reply is turned into a height for each column and each film frame. The heights keep the limits measured on the series: always even, the centre one always taller, about 19 changes a second, and a dark frame between some words. The lamps, the figures, the strip and the monitor follow the mode and the speed. The hooks <code>window.GRANA.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Published stills from <a href="http://oregonkitt83.blogspot.com/2014/08/season-four-voice-box.html">KITT83</a> (<code>ok</code>) and <a href="http://www.knightriderarchives.com/knight_rider/season_three/knight_of_the_drones">Knight Rider Archives</a> (<code>kd</code>, “Knight of the Drones”; <code>kb</code>, “Knight Behind Bars”). The episode time is not known.</p>
+  <ul class="frames">
+    <li>Season 4: the voice module in NORMAL, talking.</li>
+    <li>Season 4: PURSUIT, with its lamp and the lower light of the small bar.</li>
+    <li>Season 4: AUTO CRUISE, columns dark.</li>
+    <li>Season 3: the same module, with NORMAL CRUISE.</li>
+    <li>Season 3: the whole dashboard. From left to right: speed, voice, tachometer, monitor.</li>
+    <li>Season 4: the dashboard at 54 miles an hour, cruise lamp lit.</li>
+    <li>Season 4: 289 MPH, the whole strip lit.</li>
+    <li>Season 4: the left panel with the compass, 004 MPH.</li>
+    <li>Season 4: the same panel switched off.</li>
+    <li>Season 3: the compass from the front.</li>
+    <li>Season 4: the auxiliary panel, both units lit.</li>
+    <li>Season 4: the auxiliary panel, dark, its door half open.</li>
+    <li>Season 4: monitor, five gauges.</li>
+    <li>Season 4: monitor, scan of a house.</li>
+    <li>Season 3: monitor, wire car.</li>
+    <li>Season 4: monitor, message.</li>
+    <li>Season 4: monitor, fault.</li>
+    <li>Season 4: monitor, map.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without episode time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Three columns of 18 segments, lit from the middle out, the centre one taller</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ok_s4_voice_normal, ok_s3_voice; rhythm measured by the dossier on video</td></tr>
+<tr><td>Lamps NORMAL, AUTO CRUISE and PURSUIT, with a small bar of three lights</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ok_s4_voice_normal, _cruise, _pursuit</td></tr>
+<tr><td>Five keys on each side, two amber and three red</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>position and colour from the frame; SAT LINK and MAP are own labels</td></tr>
+<tr><td>Speed in three figures, strip of 14 segments, counter, seven bands and nine figures of search</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ok_s4_speed_289, ok_s3_speed_012</td></tr>
+<tr><td>Compass with four arrows and four bars</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ok_s4_speed_004 and ok_s3_compass</td></tr>
+<tr><td>Auxiliary panel with two units, steel frame</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ok_s4_aux_on; season 4 only; own texts</td></tr>
+<tr><td>One monitor, with status, scan, wire car, message, fault and map</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>layout from the frames; house and map traced, own texts, names, car and figure</td></tr>
+<tr><td>Acceleration of 11 mph a second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on video</td></tr>
+<tr><td>Panel designed by Michael Scheffe</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>a fan forum, according to the dossier; not verified</td></tr>
+<tr><td>The letters of a reply set the height of the bars</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the film gives no rule</td></tr>
+<tr><td>What each key does; strip between the three stills; radio rhythm</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>not shown in the film</td></tr>
+<tr><td>Name GRANA, replies, lettering, wire car, names on the map</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the series</td></tr>
+<tr><td>Murmur of the voice</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the series</td></tr>
+<tr><td>Tachometer, engine strip, upper keys, console, wireframe city</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Timings: YouTube asked for a bot check, so the clips were not opened again. The rhythm of the voice and the acceleration are the dossier’s measurements.</li>
+<li>Keys: the series does not show what most of them do. Here each one asks the car about its subject.</li>
+<li>Movement on the monitor: only stills were available, so the turn of the car and the walk of the red figure are the tribute’s.</li>
+<li>Place of the auxiliary panel: no frame shows it together with the rest.</li>
+<li>Colours: the grading of the stills changes from shot to shot; where they disagree, a value in between is used.</li>
+<li>Not built: the tachometer and the panel beside it, the upper keys, the console and the wireframe city.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/kitt-dash.md</code></li>
+<li>Frames <code>ok</code>: KITT83, <a href="http://oregonkitt83.blogspot.com/2014/08/season-four-voice-box.html">voice module, season 4</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-three-kitt-voice-box.html">voice module, season 3</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-four-dash-electronics-speedometer.html">speed panel, season 4</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-three-electronics-speedometer.html">speed panel, season 3</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-three-electronics-compass.html">compass</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-four-super-pursuit-mode.html">auxiliary panel, message</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-four-one-tv-wdisplays.html">monitor, season 4</a>, <a href="http://oregonkitt83.blogspot.com/2014/08/season-three-kitt-one-tv-w-displays.html">monitor, season 3</a></li>
+<li>Frames <code>kd</code> and <code>kb</code>: Knight Rider Archives, <a href="http://www.knightriderarchives.com/knight_rider/season_three/knight_of_the_drones">“Knight of the Drones”</a>, <a href="http://www.knightriderarchives.com/knight_rider/season_four/knight_behind_bars">“Knight Behind Bars”</a></li>
+<li>Clips measured by the dossier: <a href="https://www.youtube.com/watch?v=KtLrh1PB9b0">The New And Improved KITT</a>, <a href="https://www.youtube.com/watch?v=aWn_Q41X2RE">Super Pursuit Mode Activated</a></li>
+<li>On the car: <a href="https://en.wikipedia.org/wiki/KITT">Wikipedia, KITT</a></li>
+<li>Documentation post: <a href="kitt-dash.md">kitt-dash.md</a></li>
+  </ul>
+</section>

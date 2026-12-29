@@ -1,0 +1,80 @@
+<h1>WOPR — WOPR</h1>
+<p class="subtitle">War Operation Plan Response — the computer that simulates nuclear wars</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>WOPR</td></tr>
+      <tr><th>Subtitle</th><td>War Operation Plan Response — the computer that simulates nuclear wars</td></tr>
+      <tr><th>Movie / series</th><td>WarGames (1983)</td></tr>
+      <tr><th>Year</th><td>1983</td></tr>
+      <tr><th>Director</th><td>John Badham</td></tr>
+      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — only the cyan of S1 comes from dossier samples (A-); the green of S2/S3, the maps and the durations are working values (I) and the VT323 font is a fan choice (C).</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#4ff1fd" title="cyan of S1 — dossier sample (A-)"></span><span class="swatch" style="background:#030308" title="background of S1 — dossier sample (A-)"></span><span class="swatch" style="background:#35f05a" title="green of S2/S3 — working value (I)"></span><span class="swatch" style="background:#f4fbff" title="text brightness"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>VT323 — fan choice (C); the real font of the movie is not identified.</td></tr>
+      <tr><th>Behavior</th><td>Three separable views with F1-F3 tabs. Teletype engine: text letter by letter with a block cursor. The tic-tac-toe of S3 is played against an AI that always chooses NONE (as in the movie). SVG vector maps. Keyboard only; colors and durations provisional; the horizontal sweep is a CSS overlay (I), not the optical raster of the video.</td></tr>
+      <tr><th>Folder</th><td><code>wopr/</code> · <a href="../wopr/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>WOPR (War Operation Plan Response) is the defense operation system of WarGames (1983): the military computer that simulates nuclear wars and plays the games. David Lightman, a young man who connects believing it is a game computer, enters playing. The tribute implements the literal sequence of the dossier: logon with «INDENTIFICATION NOT RECOGNIZED BY SYSTEM», help, list of 15 games (including <code>GLOBAL THERMONUCLEAR WAR</code>), conversation with Joshua, side choice («WHICH SIDE DO YOU WANT?»), «AWAITING FIRST STRIKE COMMAND», the NORAD kill ratio table with the time strip and <code>ZERO</code>, and the wall of screens with vector maps (USA in blue, USSR in red), tic-tac-toe, <code>NONE</code> strategies and the final message letter by letter.</p>
+  <h3>How the interactive version works</h3>
+  <p>The teletype engine writes letter by letter with a block cursor as in the movie. The S1 sequences (logon, games, conversation, side, first strike) and S2 (NORAD counters, ZERO) are deterministic scripts; S3 zero→panel generates the wall with maps, tic-tac-toe, strategy list and final message. The states can be skipped with the <code>window.WOPR.*</code> hooks (fake-os chrome, not from the movie).</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>Clip LG 1:10: block cursor at <code>LOGON:</code> (S1).</li>
+    <li>Clip LG 2:10: games list with <code>GLOBAL THERMONUCLEAR WAR</code>.</li>
+    <li>Clip SP 5:30: «AWAITING FIRST STRIKE COMMAND».</li>
+    <li>Clip MC4 0:32: NORAD kill ratio table with the time strip.</li>
+    <li>Clip MC7 0:40: the wall of screens (S3).</li>
+    <li>Clip MC10 0:30: the tic-tac-toe.</li>
+    <li>Clip MC11 1:40: the final message letter by letter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Literal logon sequence (identification, help, games, Joshua, side, first strike)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>frames from the dossier lg/sp clips</td></tr>
+<tr><td>Cyan of S1 #4ff1fd–#67fafd on #030308–#061423</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier samples</td></tr>
+<tr><td>NORAD kill ratio table and time strip</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip MC4</td></tr>
+<tr><td>Vector maps USA (blue) / USSR (red), tic-tac-toe, NONE strategies, final message</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clips MC7/MC10/MC11</td></tr>
+<tr><td>Green of S2/S3, map colors, orange of the markers</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>working values, no sample in the dossier</td></tr>
+<tr><td>VT323 font</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>fan choice; the real font is not identified</td></tr>
+<tr><td>Horizontal sweep</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>CSS overlay, not the optical raster of the video</td></tr>
+<tr><td>Joshua&#x27;s voice</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not verified; not implemented</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Colors: only the cyan of S1 comes from dossier samples; the green of S2/S3, the blue/red/green of the maps, the orange of the markers and the bluish-white of S3 are working values (I).</li>
+<li>Typography: VT323 is the fan choice (C); the real font of the movie is not identified.</li>
+<li>Provisional durations: the rhythm of the teletype and of the counters is not documented.</li>
+<li>The horizontal sweep is a CSS overlay (I), not the optical raster of the video.</li>
+<li>Not built: S4 (WOPR/LED) and S5 (outside the scope of the dossier), Joshua&#x27;s voice (not verified) and the telex sound.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/wargames-1983.md</code></li>
+<li>Clips: MGM <a href="https://www.youtube.com/watch?v=YIh41wZEd5c">YIh41wZEd5c</a>, <a href="https://www.youtube.com/watch?v=O1HuoYIsfhI">O1HuoYIsfhI</a>; Movieclips <a href="https://www.youtube.com/watch?v=bh2ShAQ4lw0">bh2ShAQ4lw0</a>, <a href="https://www.youtube.com/watch?v=9RRGvAB4HF8">9RRGvAB4HF8</a>, <a href="https://www.youtube.com/watch?v=F7qOV8xonfY">F7qOV8xonfY</a>, <a href="https://www.youtube.com/watch?v=MpmGXeAtWUw">MpmGXeAtWUw</a>; fan 4K extract <a href="https://www.youtube.com/watch?v=Lmr9iaFr694">Lmr9iaFr694</a> (matches the official MGM clip)</li>
+<li>Documentation post (English): <a href="wopr.md">wopr.md</a></li>
+  </ul>
+</section>

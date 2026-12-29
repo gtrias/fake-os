@@ -12,9 +12,9 @@ const { spawn } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const K = "const k = (...a) => a.forEach((key) => window.dispatchEvent(new KeyboardEvent('keydown', { key }))); const go = (s) => TALAIA.step(s);";
+const K = "const k = (...a) => a.forEach((key) => window.dispatchEvent(new KeyboardEvent('keydown', { key }))); const go = (s) => RONDA.step(s);";
 /* A watch kept well: every contact is asked and marked, every fire put out. */
-const KEEP = "const keep = (s) => { for (let t = 0; t < s; t += 2) { go(2); const c = TALAIA.game.contacts.find((x) => !x.mark); if (c) { TALAIA.game.pick = c.id; k('1', 'q'); go(1.3); k(c.kind === 'ours' ? 'f' : 'h'); } TALAIA.game.sections.forEach((x, i) => { if (x.burning === x.open) return; TALAIA.game.section = i; k('3', 'k'); }); } };";
+const KEEP = "const keep = (s) => { for (let t = 0; t < s; t += 2) { go(2); const c = RONDA.game.contacts.find((x) => !x.mark); if (c) { RONDA.game.pick = c.id; k('1', 'q'); go(1.3); k(c.kind === 'ours' ? 'f' : 'h'); } RONDA.game.sections.forEach((x, i) => { if (x.burning === x.open) return; RONDA.game.section = i; k('3', 'k'); }); } };";
 const JUMP = "keep(16); k('a'); keep(100); k('2', 'k', 'k', 'j');";
 /* name: [box to capture, width, keys pressed before the shot] */
 const STATES = {
@@ -24,7 +24,7 @@ const STATES = {
   post_out: ["keyPost", 520, "k('2');"],
   post_in: ["keyPost", 520, "keep(16); k('a', '2', 'k'); go(20); k('2')"],
   post_turned: ["keyPost", 520, "keep(16); k('a'); keep(100); k('2', 'k', 'k');"],
-  plot_wide: ["plotScreen", 1290, JUMP + "TALAIA.game.zoom = 0;"],
+  plot_wide: ["plotScreen", 1290, JUMP + "RONDA.game.zoom = 0;"],
   plot_near: ["plotScreen", 1290, JUMP],
   plot_done: ["plotScreen", 1290, JUMP + "k('s', 's', 's', 'Enter');"],
   board: ["boardScreen", 1640, "k('3');"],
@@ -45,7 +45,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-talaia-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-ronda-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -100,7 +100,7 @@ async function main() {
   };
   const shots = [];
   for (const [name, [id, width, code]] of Object.entries(STATES)) {
-    await run(`(() => { ${K} ${KEEP} k('n', '1'); TALAIA.pause(true); ${code}; TALAIA.draw(); })()`);
+    await run(`(() => { ${K} ${KEEP} k('n', '1'); RONDA.pause(true); ${code}; RONDA.draw(); })()`);
     if (probe) {
       await sleep(150);
       const m = await run("({ wide: document.documentElement.scrollWidth, tall: document.documentElement.scrollHeight })");

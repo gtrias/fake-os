@@ -1,0 +1,82 @@
+<h1>GIBSON — Gibson</h1>
+<p class="subtitle">The 3D visualization of files and network</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Gibson</td></tr>
+      <tr><th>Subtitle</th><td>The 3D visualization of files and network</td></tr>
+      <tr><th>Movie / series</th><td>Hackers (1995)</td></tr>
+      <tr><th>Year</th><td>1995</td></tr>
+      <tr><th>Director</th><td>Iain Softley</td></tr>
+      <tr><th>Status</th><td><span class="badge verified">Verified</span> — the blue of the towers (#2040a0–#2040c0) and the purple circuit-board floor come from the dossier (A-) with 24 frames; neons, greens and attacks are working values (I).</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#2040a0" title="blue glass towers — dossier sample (A-)"></span><span class="swatch" style="background:#2040c0" title="blue glass towers — dossier sample (A-)"></span><span class="swatch" style="background:#8a4fd8" title="purple circuit-board floor — dossier sample (A-)"></span><span class="swatch" style="background:#9a30d0" title="walls under attack — dossier sample (A-)"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>Bold poster (Impact) and monospace (Courier New) — inference (I); the dossier has nothing.</td></tr>
+      <tr><th>Behavior</th><td>Simulated 2.5D camera flight (parallax layers + floor with <code>rotateX</code>), file navigation (△ opens second column, preview), flickering grid, panel 90, attack and Da Vinci. Only the keyboard responds (F1-F3 tabs and attack button are chrome); the mouse is decorative. Names, icons and texts are specific to the tribute; «system command shell», «LAUNCHING» and «Da Vinci» are authorized by the dossier/brief.</td></tr>
+      <tr><th>Folder</th><td><code>hackers/</code> · <a href="../hackers/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>Gibson is the interface of Hackers (1995): the 3D visualization of the file and network structure. The tribute reproduces three documented layers. S1 the text city: translucent blue glass towers with columns of text, neon-outlined file labels with directory <code>△</code>, purple circuit-board floor and cursorless camera flight. S2 the data walls of Ellingson&#x27;s room: green/yellow grid that lights up and goes out, purple/red under attack, sign «system command shell» in the middle. S3 the viruses in 90s multimedia style: sign «LAUNCHING», launch panel with big icons, cartoon character that eats columns of numbers and the red-wire Da Vinci threat.</p>
+  <h3>How the interactive version works</h3>
+  <p>The text city (S1) is generated with translucent blue glass towers and circuit-board floor; the flight is simulated with CSS transforms and 2.5D JavaScript. The data walls (S2) change color according to the state (green/yellow normal, purple/red attack). The multimedia virus (S3) is generated with big icons and red wire. The states are skipped with the <code>window.HACKERS.*</code> hooks (fake-os chrome, not from the movie).</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>Clip MC 0:02 (A-): sign «LAUNCHING».</li>
+    <li>Clip MC 0:05 (A-): cartoon character that eats columns of numbers.</li>
+    <li>Clip MC 0:26 (A-): green/yellow data wall at rest.</li>
+    <li>Clip MC 0:36 (A-): purple/red wall under attack.</li>
+    <li>Clip MC 1:12 (A-): text towers of the city.</li>
+    <li>Clip MC 1:16 (A-): neon-outlined file labels.</li>
+    <li>Clip MC 0:51 (A-): the red wire (Da Vinci threat).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Blue glass towers #2040a0–#2040c0 with columns of text</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>MC frames from the dossier</td></tr>
+<tr><td>Purple circuit-board floor</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>MC frames</td></tr>
+<tr><td>Neon-outlined file labels with directory △</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>MC 1:16</td></tr>
+<tr><td>Green/yellow data walls and purple/red attack</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>MC 0:26 and 0:36</td></tr>
+<tr><td>«system command shell», «LAUNCHING»</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>authorized by the dossier; screen texts seen</td></tr>
+<tr><td>Character that eats numbers and red-wire Da Vinci</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>MC 0:05 and 0:51</td></tr>
+<tr><td>Exact values of the neons, greens and attacks</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>working values</td></tr>
+<tr><td>Poster + monospace typography</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>inference; dossier empty</td></tr>
+<tr><td>Real camera flight</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the movie built the city with models and motion control (Morrison, Art of the Title); here it is 2.5D simulation</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Colors: the blue of the towers (#2040a0–#2040c0) and the purple of the floor are from the dossier (A-); the exact values of the neons, greens and attacks are working values (I).</li>
+<li>Typography: the dossier has nothing; the bold poster and the monospace are inference (I).</li>
+<li>The flight is a 2.5D simulation (parallax layers + floor with rotateX), not a real camera flight.</li>
+<li>Not built: the 3D fractal preview, the real ship intercut, the television hack and the laptops.</li>
+<li>Texts, names and icons: specific to the tribute; «system command shell», «LAUNCHING» and «Da Vinci» are authorized by the dossier/brief.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/hackers-1995.md</code></li>
+<li>Clips: MC <a href="https://www.youtube.com/watch?v=Bmz67ErIRa4">Bmz67ErIRa4</a> (Movieclips, «Hack the Gibson», 155 s, 720p) and VS <a href="https://www.youtube.com/watch?v=hTekDcdtVcg">hTekDcdtVcg</a> (Jeremy Hart, «Hackers Virus Scene», 44 s, 270p)</li>
+<li>Credits: screen graphics by Neville Brody, titles by Richard Morrison</li>
+<li>Documentation post (English): <a href="hackers.md">hackers.md</a></li>
+  </ul>
+</section>

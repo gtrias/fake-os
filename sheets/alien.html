@@ -1,0 +1,80 @@
+<h1>ALIEN — MU/TH/UR 6000</h1>
+<p class="subtitle">The computer of the Nostromo ship, «Mother»</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>MU/TH/UR 6000</td></tr>
+      <tr><th>Subtitle</th><td>The computer of the Nostromo ship, «Mother»</td></tr>
+      <tr><th>Movie / series</th><td>Alien (1979)</td></tr>
+      <tr><th>Year</th><td>1979</td></tr>
+      <tr><th>Director</th><td>Ridley Scott</td></tr>
+      <tr><th>Status</th><td><span class="badge verified">Verified</span> — the greens of S1 come from dossier samples (A-) and the four families of screens are documented with 24 frames; the other tones of S2–S4 are working values (I) documented on the page.</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#78d890" title="phosphor green of S1 — dossier sample (A-)"></span><span class="swatch" style="background:#80e098" title="new lines of S1 — dossier sample (A-)"></span><span class="swatch" style="background:#28a858" title="response of S1 — dossier sample (A-)"></span><span class="swatch" style="background:#000404" title="pure black of the background"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>«Eurostile Extended» is an inference (empty in the dossier); the chosen web substitute is Michroma + Share Tech Mono (I).</td></tr>
+      <tr><th>Behavior</th><td>Four separable views with tab navigation. Text letter by letter with a block cursor with halo. Keyboard only on S1. The octagon of S4 is generated with SVG and changes from blue to red according to the counter. The bridge vectors (S3) are generated with SVG. The movie&#x27;s dialogues are not copied: the text is specific to the tribute.</td></tr>
+      <tr><th>Folder</th><td><code>alien/</code> · <a href="../alien/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>MU/TH/UR 6000 is the ship&#x27;s computer of the Nostromo in Alien (1979), known as «Mother». The tribute reproduces four documented families of screens: S1 the Mother room, green on black, with the sequence telex noise → address table («OVERMONITORING ADDRESS MATRIX») → sign → indicator → question → response with light bar, and keyboard to write queries with tribute-specific responses of 1-5 lines. S2 the ship boot with block sign and panels lighting up (magenta/green/blue). S3 the bridge with blue/cyan vectors (simulation of the FR80 movie plotter), data clock, dot map, motion detector, orange relief and orbital insertion. S4 the self-destruction with octagon that goes from blue to red and counter.</p>
+  <h3>How the interactive version works</h3>
+  <p>The S1 sequence is a deterministic script: noise → address matrix → sign → indicator → question → response with light bar; the keyboard only acts on S1 and the responses have tribute-specific 1-5 lines. S2 lights up colored panels; S3 generates SVG vectors that simulate the FR80 movie plotter; S4 generates the SVG octagon with counter. The states are skipped with the <code>window.MOTHER.*</code> hooks (from fake-os, not from the movie).</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>S1: boot noise of the Mother room.</li>
+    <li>Clip BT 1:04 (A-): «OVERMONITORING ADDRESS MATRIX», noise + horizontal lines.</li>
+    <li>Clip UI 0:40 (A-): indicator + question with block cursor.</li>
+    <li>S1: special order in the Mother room.</li>
+    <li>Clip UI 0:02 (A-): block sign of the boot.</li>
+    <li>S2: panels in green tables of the boot.</li>
+    <li>Clip UI 1:10 (A-): orbital graphic of the bridge.</li>
+    <li>Clip UI 4:20 (A-): orange octagon + self-destruction counter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Greens of S1 #78d890–#80e098 (new lines), #28a858 (response), pure black</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier samples</td></tr>
+<tr><td>Mother room sequence: noise → matrix → sign → indicator → question → response</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>UI/BT frames from the dossier</td></tr>
+<tr><td>Block sign and panels of the boot (S2)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>UI frames</td></tr>
+<tr><td>Bridge vectors, orange relief, data clock, dot map (S3)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>UI frames</td></tr>
+<tr><td>Octagon and self-destruction counter (S4)</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>UI frames 4:20</td></tr>
+<tr><td>Magenta, blue/cyan, orange, yellow-green and red of S2–S4</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>working values without sample in the dossier</td></tr>
+<tr><td>«Eurostile Extended»</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>inference; empty in the dossier</td></tr>
+<tr><td>Movie dialogues</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not copied; the dossier only describes the form, not the text</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Colors: the greens of S1 come from the dossier samples (A-); the rest of the tones (magenta, blue/cyan, orange, yellow-green, red of S4) are working values (I) in style.css, without sample in the dossier.</li>
+<li>Typography: «Eurostile Extended» is an inference (empty in the dossier); Michroma + Share Tech Mono are the web substitute chosen here (I).</li>
+<li>Provisional rhythms and durations: the rhythm of the telex and of the sequences is not documented.</li>
+<li>Not built: the complete dialogues of Mother (the dossier only describes the form), the voice of MU/TH/UR and the system sound.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/alien-1979.md</code></li>
+<li>Clips: 4 movie clips: <a href="https://www.youtube.com/watch?v=4ivoXZnkdyA">4ivoXZnkdyA</a> (UI), <a href="https://www.youtube.com/watch?v=2ywWFvjE-yU">2ywWFvjE-yU</a> (BT), <a href="https://www.youtube.com/watch?v=6Xr4VBgxr58">6Xr4VBgxr58</a> (RT), <a href="https://www.youtube.com/watch?v=-ToFt7_fi9Q">-ToFt7_fi9Q</a> (SO1)</li>
+<li>Documentation post (English): <a href="alien.md">alien.md</a></li>
+  </ul>
+</section>

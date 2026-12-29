@@ -1,0 +1,94 @@
+<h1>GREGAL — tribute to the helmet HUD and the workshop computer</h1>
+<p class="subtitle">Two flight visors, a light table with a hologram, glass keys and a drawing board</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Iron Man</td></tr>
+      <tr><th>Year</th><td>2008</td></tr>
+      <tr><th>Direction</th><td>Jon Favreau</td></tr>
+      <tr><th>System</th><td>The display inside the helmet and the workshop computer. The Orphanage made the helmet graphics, with Dav Rauch as design supervisor (B). Who made the workshop screens is a gap in the dossier.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout and palette are measured on frames (A-); lettering, texts, objects and backgrounds are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#6fd0e8" title="visor lines (A-, one step more saturated, I)"></span><span class="swatch" style="background:#35d06a" title="altitude (A-)"></span><span class="swatch" style="background:#ee3a50" title="pitch and alarms (A-)"></span><span class="swatch" style="background:#f0ecec" title="field visor (A-)"></span><span class="swatch" style="background:#58dc8c" title="hologram (A-)"></span><span class="swatch" style="background:#3cb4ae" title="rings of the light table (A-)"></span><span class="swatch" style="background:#58b8f0" title="glass keys (A-)"></span><span class="swatch" style="background:#2fa8bc" title="drawing board (A-)"></span></span>
+        #6fd0e8, #35d06a, #ee3a50, #f0ecec, #58dc8c, #3cb4ae, #58b8f0, #2fa8bc. Based on frame samples (A-), raised a little to make up for video compression (I).</td></tr>
+      <tr><th>Typography</th><td>Unknown in the film: wide, square, heavy sans-serif. Here Michroma (SIL Open Font License), narrowed to 77 % to match the measured width.</td></tr>
+      <tr><th>Behavior</th><td>Four screens (<code>F1</code>–<code>F4</code>) with eight shots. The visor wakes, locks on objects, climbs until it freezes. The field visor marks figures by itself until the visitor takes the sight. The hologram is taken apart, thrown away or worn on the hand. Works by keyboard, mouse and touch.</td></tr>
+      <tr><th>Folder</th><td><code>iron-man-jarvis/</code> · <a href="../iron-man-jarvis/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>The film goes inside the helmet twice. The first visor is cyan: thin scales at the edges, five round gauges half hidden below, and rings that jump from one object to the next. The second one is white with red marks. In the workshop the same hand works on a white light table, where a green hologram floats in parts, on a keyboard of dark glass that lights up when touched, and on monitors with cyan drawings.</p>
+  <h3>How the interactive version works</h3>
+  <p>Every shot is one drawing of 1920 x 800 pixels, the size of the frames without their black bars. Lights, valley and room are outlines traced over the frames. The film’s names, texts, weapons, faces and helmet are not there: a lift pod takes the place of the helmet on the drawing board, and plywood figures stand on the range. The hooks <code>window.GREGAL.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames of four clips, cut with ffmpeg, and stills from scifiinterfaces.com. Times are clip seconds, not film time.</p>
+  <ul class="frames">
+    <li>scifiinterfaces.com, ironman1_hud19: the lock ring on the big wheel, clip FF about 1:43 (F1, harbour).</li>
+    <li>scifiinterfaces.com, ironman1_hud21: the information sheet, clip FF about 1:54 (F1, harbour).</li>
+    <li>scifiinterfaces.com, ironman1_hud17: map, globe, tower log and card, clip FF about 1:03 (F1, map).</li>
+    <li>Clip FF 2:12.0: height scale, record panel and moon (F1, climb).</li>
+    <li>Clip FF 2:21.0: the ice warning (F1, climb).</li>
+    <li>Clip GF 1:47.0: red and white marks, crosshair (F2, range).</li>
+    <li>Clip GF 2:31.2: zoom circle and sheet (F2, valley).</li>
+    <li>Clip GF 3:06.0: the big dial (F2, valley, with the sheet closed).</li>
+    <li>Clip HT 2:48.3: light table and hologram in parts (F3, hologram).</li>
+    <li>Clip HT 0:01.5: glass keyboard (F3, glass keys).</li>
+    <li>Clip BM 6:08.5: drawing board (F4).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without film time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Cyan visor: compass on top, speed, green altitude and red pitch columns, two data boxes, five round gauges cut by the lower edge</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>FF 1:43 and 1:54; places and sizes measured in pixels</td></tr>
+<tr><td>Lock ring with thick arcs and tabs, and a sheet for the object</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>FF 1:43 and 1:54</td></tr>
+<tr><td>Map: wire land, globe with N, E, S and W, aircraft with labels, green tower log, card with a mesh</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>FF 1:02–1:04; ridge and shore traced over the frame, the mesh between them is generated</td></tr>
+<tr><td>Climb: height scale with a red top, record marker, record panel, moon, warning in red</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>FF 2:12–2:21. The warning about ice is read on the frame</td></tr>
+<tr><td>The gauges open when looked at</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>Before &amp; After, 2019. Here pointer or keyboard focus stands for the eye</td></tr>
+<tr><td>The visor goes completely dark and wakes with a key</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dossier lists the full blackout as a gap</td></tr>
+<tr><td>White visor: two thin scales, ruler, crosshair, round sight, red marks and white labels, five small icons</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GF 1:47, 2:31 and 3:06</td></tr>
+<tr><td>Firing at every marked target at once</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GF 1:47–1:50. Here it is paint, on plywood figures</td></tr>
+<tr><td>Light table with rings, menu boxes and a green hologram in parts</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HT 2:48 and 2:52; the table was rectified from its corners, and its rings are true circles</td></tr>
+<tr><td>Taking parts, throwing them away, putting the hand inside</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HT 2:44–2:54</td></tr>
+<tr><td>Glass keyboard that lights up under the hand: fan of arcs and four curved rows</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HT 0:00–0:02</td></tr>
+<tr><td>The fan keys act on the hologram</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the film’s fan carries file commands; what they do is not seen</td></tr>
+<tr><td>Drawing board: outline, dots with labels, slider, ruler, side view with ring</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>BM 6:06–6:08</td></tr>
+<tr><td>Name GREGAL, places, flights, tower log, record, range figures, weather rockets, wind-gauge arm, lift pod</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the film</td></tr>
+<tr><td>Lettering</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>Michroma (SIL Open Font License), narrowed to 77 % to match the measured width; the film’s typeface is not identified</td></tr>
+<tr><td>The Orphanage made the visor graphics; Dav Rauch supervised their design</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>Before &amp; After, 2019. Who made the workshop screens is a gap</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul>
+    <li>Lettering: the film’s typeface is not identified.</li>
+    <li>Rhythms: the start-up, the jump of the ring and the wait before the ice are not measured.</li>
+    <li>Sound: a gap in the dossier; there is none.</li>
+    <li>Not built: the shots of the pilot’s face with mirrored text, the calibration among the cars, the phone call, the colour screen of the armour and the hologram of the whole suit.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul>
+    <li>Dossier: <code>memory/research/iron-man-2008-jarvis.md</code></li>
+    <li>Clips: <a href="https://www.youtube.com/watch?v=PvYhZT99g1s">FF, first flight</a> · <a href="https://www.youtube.com/watch?v=PjJofEuSA78">GF, Gulmira</a> · <a href="https://www.youtube.com/watch?v=GRCRCzrcAdc">HT, light table</a> · <a href="https://www.youtube.com/watch?v=Fbn49boptJg">BM, building the armour</a> · <a href="https://www.youtube.com/watch?v=_873UeiwnVA">F22, phone call</a></li>
+    <li>Stills and analysis: <a href="https://scifiinterfaces.com/2015/07/21/iron-man-hud-1-person-view/">scifiinterfaces, first-person view</a> · <a href="https://scifiinterfaces.com/2015/07/29/iron-man-hud-2-person-view/">second-person view</a></li>
+    <li>Production: <a href="https://beforesandafters.com/2019/03/18/heads-up-the-oral-history-of-iron-mans-original-hud">Before &amp; After, the oral history of the original HUD</a></li>
+    <li>Documentation post (English): <a href="iron-man-jarvis.md">iron-man-jarvis.md</a></li>
+  </ul>
+</section>

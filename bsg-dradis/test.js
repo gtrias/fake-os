@@ -59,7 +59,7 @@ function open({ reduced = false, narrow = false } = {}) {
   const context = vm.createContext({ window, console, setTimeout: () => 0, document: { body, getElementById: $, createElementNS: (_, t) => new El(t) } });
   for (const file of ["shapes.js", "app.js"]) vm.runInContext(read(file), context, { filename: file });
   const page = {
-    $, context, body, app: window.TALAIA, game: window.TALAIA.game,
+    $, context, body, app: window.RONDA, game: window.RONDA.game,
     say: () => $("say").textContent,
     press(...keys) { for (const key of keys) window.listeners.keydown.forEach((fn) => fn({ key, target: body, preventDefault() {} })); },
     pass(seconds) {
@@ -326,7 +326,7 @@ function open({ reduced = false, narrow = false } = {}) {
   const p = open({ reduced: true }), g = p.game;
   p.press("a", "2");
   p.pass(1.4);
-  const parts = p.context.window.TALAIA.TIME.clock - g.clock;
+  const parts = p.context.window.RONDA.TIME.clock - g.clock;
   assert.ok(parts > 1);
   Object.assign(g, { clock: 0.01, salvo: 2 });       /* no more salvos: straight to zero */
   p.pass(0.1);

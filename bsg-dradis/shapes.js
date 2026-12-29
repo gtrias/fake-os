@@ -1,5 +1,5 @@
 "use strict";
-/* TALAIA: own lettering, own monitor frame and own ship.
+/* RONDA: own lettering, own monitor frame and own ship.
    The lettering of the film cannot be read or identified. This one is drawn in
    strokes on a 4 x 6 grid, square like the letters of refs ftl_image051. */
 

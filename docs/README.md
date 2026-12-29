@@ -127,9 +127,17 @@ Each system has a documentation post with the following structure:
 
 - [BESSONA](br2049-lapd.md): Tribute to the DNA archive and the spinner panel, with its own name, force, case, and records.
 
+### Oblivion (2013)
+
+- [TALAIA](oblivion-tower-desk.md): Tribute to the light table of the tower, the ship's display and the drone's view, with its own name, map, pictograms, and text.
+
+### GoldenEye (1995)
+
+- [TORB](goldeneye-severnaya.md): Homage to the programmer's terminal, the control room, and the visor, with its own name, office, harbours, and emblem.
+
 ### Battlestar Galactica, the miniseries (2003)
 
-- [TALAIA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
+- [RONDA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
 
 ## Methodology
 

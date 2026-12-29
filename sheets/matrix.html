@@ -1,0 +1,82 @@
+<h1>MATRIX — The Matrix</h1>
+<p class="subtitle">The code rain, the green terminal and the ship consoles</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>The Matrix</td></tr>
+      <tr><th>Subtitle</th><td>The code rain, the green terminal and the ship consoles</td></tr>
+      <tr><th>Movie / series</th><td>The Matrix (1999) · The Matrix Reloaded (2003)</td></tr>
+      <tr><th>Year</th><td>1999 · 2003</td></tr>
+      <tr><th>Director</th><td>Lana and Lilly Wachowski</td></tr>
+      <tr><th>Status</th><td><span class="badge verified">Verified</span> — the greens of the rain and of the terminal and the bluish-green of S4 come from the dossier (A-) with 14 frames; density, glyphs and layouts are provisional (I).</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#eafff5" title="almost-white head of the rain — dossier sample (A-)"></span><span class="swatch" style="background:#60f090" title="green of the terminal — dossier sample (A-)"></span><span class="swatch" style="background:#208040" title="dark green tail — dossier sample (A-)"></span><span class="swatch" style="background:#60d0c0" title="bluish-green of S4 — dossier sample (A-)"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>Inferred terminal monospace (I); the glyphs of the rain are hand-drawn (I) — Whiteley&#x27;s katakana (B) is not transcribed.</td></tr>
+      <tr><th>Behavior</th><td>Four separable views (F1-F4 tabs and the «obertura» button are chrome). Rain engine with hand-drawn glyphs and 20 px cells, automatic writing on the terminal without response to keys, ship console and S4 shell with real unix commands (<code>nmap</code>/<code>rootreset</code>/<code>ssh</code>/<code>nodectl</code>). Texts specific to the tribute; the famous lines of the movie («Wake up, Neo...», «Follow the white rabbit») are not copied.</td></tr>
+      <tr><th>Folder</th><td><code>matrix/</code> · <a href="../matrix/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>The computer systems of The Matrix (1999) and The Matrix Reloaded (2003). The tribute reproduces four documented views. S1 the code rain: vertical columns of glyphs with almost-white head and dark green tail, characters that change while they fall, and the opening where the rain fades and leaves the title «MATRIX». S2 the green terminal where the machine writes alone at top-left with a block cursor; the text does not respond to keys (as in the movie). S3 the ship console with tube monitors hung at different heights (rain, blue graphics, maps, magenta and cyan reticles) and glass with reflections. S4 Trinity&#x27;s nmap in Reloaded: real unix commands with tribute-specific names, thin-framed bluish-green window, popup windows with two little squares, «access granted», node list and network schema.</p>
+  <h3>How the interactive version works</h3>
+  <p>The rain (S1) is generated with hand-drawn glyphs (rotated katakana, numbers) that fall with a luminous head and green tail; the opening fades the rain and leaves the title. The terminal (S2) writes alone without responding to keys. The console (S3) has tube monitors with rain and blue/magenta graphics. The nmap (S4) uses real unix commands with popup windows and network schema. The states are skipped with the <code>window.MATRIX.*</code> hooks (fake-os chrome, not from the movie).</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>Clip OP 0:02 (A-): the code rain.</li>
+    <li>Clip OP 0:07 (A-): the title that forms within the rain.</li>
+    <li>Clip OP 0:19 (A-): the green terminal that writes alone.</li>
+    <li>Clip NB 0:04 (A-): the ship cabin with the tube monitors.</li>
+    <li>Clip TR 0:20 (A-): «access granted» notice and offline nodes (Trinity&#x27;s nmap).</li>
+    <li>Clip TR 0:23 (A-): the network schema.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Code rain: columns with almost-white head and dark green tail</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>OP/NB frames from the dossier</td></tr>
+<tr><td>Greens of the rain and of the terminal</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier samples</td></tr>
+<tr><td>Green terminal that writes alone without responding to keys</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>OP 0:19</td></tr>
+<tr><td>Ship console with ~10–15 tube monitors</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>NB; the exact number is provisional</td></tr>
+<tr><td>Blue, magenta and cyan of the ship graphics</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier</td></tr>
+<tr><td>Structure of the S4 nmap</td><td class="lbl-cell"><span class="lbl ln">A-/B</span></td><td>described from the dossier; not transcribed</td></tr>
+<tr><td>Bluish-green of S4</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier</td></tr>
+<tr><td>Glyphs of the rain</td><td class="lbl-cell"><span class="lbl ln">B/I</span></td><td>the ones in the movie are Whiteley&#x27;s katakana (B); the ones in this tribute are hand-drawn (I)</td></tr>
+<tr><td>«Wake up, Neo...», «Follow the white rabbit»</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not copied</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Density and brightness of the rain: the reference is a 640×266 clip (enlarged); the construction makes 20 px cells at 1280×960 with provisional tail and alpha (I).</li>
+<li>Glyphs: hand-drawn for the tribute (I); the ones in the movie are Whiteley&#x27;s katakana (B) and are not transcribed.</li>
+<li>S2: the cut to a large grainy close-up is (I); the texts of the reference are not transcribed.</li>
+<li>S3: fifteen monitors and their layout are provisional (A- says ~10–15); the blue, the magenta and the cyan are from the dossier (A-), the exact values (I).</li>
+<li>S4: the structure is described from the dossier (A-/B), not transcribed; the names and parameters are specific to the tribute (I).</li>
+<li>Not built: the zoom inside a character of the opening (I) and the sound.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/matrix-1999.md</code></li>
+<li>Clips: OP <a href="https://www.youtube.com/watch?v=YYNFwguI_OQ">YYNFwguI_OQ</a> (23 s), KN <a href="https://www.youtube.com/watch?v=kdAMq5LdAvs">kdAMq5LdAvs</a> (128 s), NB <a href="https://www.youtube.com/watch?v=MvEXkd3O2ow">MvEXkd3O2ow</a> (155 s), TR <a href="https://www.youtube.com/watch?v=0PxTAn4g20U">0PxTAn4g20U</a> (26 s), SH <a href="https://www.youtube.com/watch?v=-Ddyt-eYofE">-Ddyt-eYofE</a> (226 s)</li>
+<li>Credits: the code rain was designed by Simon Whiteley</li>
+<li>Documentation post (English): <a href="matrix.md">matrix.md</a></li>
+  </ul>
+</section>
