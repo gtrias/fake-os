@@ -21,32 +21,37 @@ function open({ reduced = false, stored = null, width = 1280, height = 720 } = {
   const pen = { measureText: (t) => ({ width: t.length * 9 }), createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) };
   for (const k of "save restore translate rotate scale setTransform clearRect fillRect fillText beginPath closePath moveTo lineTo arc ellipse rect quadraticCurveTo bezierCurveTo fill stroke clip drawImage".split(" ")) pen[k] = () => {};
   class El {
-    constructor(tag, id = "") { Object.assign(this, { tagName: tag.toUpperCase(), id, own: {}, on: {}, children: [], parent: null, text: "", hidden: false, disabled: false, className: "", type: "", title: "", width: 0, height: 0, scrollTop: 0, scrollHeight: 100, clientHeight: 100, offsetWidth: 1, style: { setProperty() {} }, classList: { toggle: (k, on) => { this.own["." + k] = on; } } }); }
+    constructor(tag, own = {}) { Object.assign(this, { tagName: tag.toUpperCase(), id: own.id || "", own: { ...own }, on: {}, children: [], parent: null, text: "", hidden: "hidden" in own, disabled: false, className: own.class || "", type: "", title: "", width: 0, height: 0, scrollTop: 0, scrollHeight: 100, clientHeight: 100, offsetWidth: 1, style: { setProperty() {} }, classList: { toggle: (k, on) => { this.own["." + k] = on; } } }); }
     get textContent() { return this.text + this.children.map((k) => k.textContent).join(""); }
     set textContent(v) { this.text = String(v); this.children = []; }
     get firstChild() { return this.children[0] || null; }
     appendChild(n) { n.parent = this; this.children.push(n); return n; }
-    removeChild(n) { this.children.splice(this.children.indexOf(n), 1); if (document.activeElement === n) document.activeElement = document.body; }
+    removeChild(n) { this.children.splice(this.children.indexOf(n), 1); if (n.contains(document.activeElement)) document.activeElement = document.body; n.parent = null; }
     setAttribute(k, v) { this.own[k] = String(v); }
     getAttribute(k) { return this.own[k] ?? null; }
     toggleAttribute(k, on) { if (on) this.own[k] = ""; else delete this.own[k]; }
     addEventListener(t, f) { (this.on[t] ??= []).push(f); }
     fire(t, more = {}) { const e = { target: this, preventDefault() {}, ...more }; for (const f of this.on[t] || []) f(e); }
-    click() { this.fire("click"); }
-    focus() { document.activeElement = this; this.fire("focus"); }
+    click() { if (!this.disabled) this.fire("click"); }
+    focus() { if (this.disabled || this.closest("[hidden]")) return; document.activeElement = this; this.fire("focus"); }
     blur() { document.activeElement = document.body; }
-    closest() { return null; }
+    contains(n) { for (; n; n = n.parent) if (n === this) return true; return false; }
+    closest(what) { for (let n = this; n; n = n.parent) if (what === "[hidden]" ? n.hidden : n.className.split(" ").includes(what.slice(1))) return n; return null; }
     getBoundingClientRect() { return { left: 0, top: 0, width, height, x: 0, y: 0 }; }
     getContext(kind) { return kind === "2d" ? pen : null; }
   }
+  /* The tree of index.html, so that Tab goes the way it does in a browser. */
+  const body = new El("body"); let into = body;
+  for (const [, shut, tag, rest, alone] of HTML.slice(HTML.indexOf("<body>") + 6, HTML.indexOf("<noscript>")).replace(/<!--[^]*?-->/g, "").matchAll(/<(\/?)([a-z][a-z0-9]*)([^>]*?)(\/?)>/gi)) {
+    if (shut) { into = into.parent; continue; }
+    const e = into.appendChild(new El(tag, Object.fromEntries([...rest.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map((m) => [m[1], m[2] ?? ""])))); if (e.id) ids.set(e.id, e); if (!alone) into = e;
+  }
+  assert.strictEqual(into, body, "every tag of index.html is closed");
   const document = {
-    body: new El("body"), createElement: (t) => new El(t), fonts: { load: () => Promise.resolve() },
-    getElementById(id) {
-      assert.ok(HTML.includes(`id="${id}"`), "no element with id " + id);
-      if (!ids.has(id)) { const e = new El(/^(b-|tab-|open|again|roam|sound)/.test(id) ? "button" : "div", id); e.hidden = new RegExp(`id="${id}"[^>]* hidden`).test(HTML); if (/^b-/.test(id)) { e.appendChild(new El("span")); e.appendChild(new El("span")); } ids.set(id, e); }
-      return ids.get(id);
-    },
+    body, createElement: (t) => new El(t), fonts: { load: () => Promise.resolve() },
+    getElementById(id) { assert.ok(ids.has(id), "no element with id " + id); return ids.get(id); },
   };
+  const every = (n) => [n, ...n.children.flatMap(every)], stops = (n) => !n.disabled && !n.closest("[hidden]") && n.own.tabindex !== "-1" && (n.tagName === "BUTTON" || n.tagName === "A" || n.own.tabindex === "0");
   document.activeElement = document.body;
   const window = {
     matchMedia: () => ({ matches: reduced }), performance: { now: () => now }, requestAnimationFrame: (f) => frames.push(f), devicePixelRatio: 1, navigator: { getGamepads: () => [pad] },
@@ -57,10 +62,11 @@ function open({ reduced = false, stored = null, width = 1280, height = 720 } = {
   const $ = document.getElementById, G = window.SINGLADURA;
   const p = {
     $, G, S: G.S, T: window.TRIP, X: window.TEXTS, store, audio: () => audio, document,
-    pass(ms) { for (const end = now + ms; now < end;) { now = Math.min(end, now + 32); const due = frames; frames = []; for (const f of due) f(now); } },
+    pass(ms) { for (const end = now + ms; now < end;) { now = Math.min(end, now + 32); const due = frames; frames = []; for (const f of due) f(now); const a = document.activeElement; if (a.disabled || a.closest("[hidden]")) a.blur(); /* as a browser does */ } },
     raw: (e) => listeners.keydown(e),
-    down: (key) => listeners.keydown({ key, target: document.activeElement, preventDefault() {} }), up: (key) => listeners.keyup({ key }),
+    down(key) { const target = document.activeElement; let stopped = false; listeners.keydown({ key, target, preventDefault() { stopped = true; } }); if (key === "Enter" && !stopped && target.tagName === "BUTTON") target.click(); }, up: (key) => listeners.keyup({ key }),
     key(key, wait = 1200) { p.down(key); p.up(key); p.pass(wait); },
+    tab(back) { p.down("Tab"); const all = every(body), at = all.indexOf(document.activeElement), next = back ? all.slice(0, at).filter(stops).pop() : all.slice(at + 1).find(stops); if (next) next.focus(); else document.activeElement = body; return document.activeElement; },
     mouse(x, y) { $("scene").fire("pointermove", { pointerType: "mouse", clientX: x, clientY: y }); }, click(x, y) { $("scene").fire("click", { pointerType: "mouse", clientX: x, clientY: y }); },
     tap(x, y) { const e = { pointerType: "touch", clientX: x, clientY: y }; $("scene").fire("pointerdown", e); $("scene").fire("pointerup", e); p.pass(1200); },
     pad(v) { pad = v; },
@@ -128,7 +134,7 @@ const same = (a, b, why) => assert.deepStrictEqual([...a], [...b], why);
   const p = open(), { $, S } = p; p.begin(); for (let i = 0; i < 3; i++) p.key("x");
   const x = S.cursor.x; p.down("ArrowRight"); p.pass(500); p.up("ArrowRight"); assert.ok(S.cursor.x > x + .3, "an arrow moves it while it is held"); const y = S.cursor.x; p.pass(300); assert.ok(Math.abs(S.cursor.x - y) < .2);
   $("places").children[1].focus(); p.pass(900); assert.strictEqual(S.hot, "verdigris"); assert.match($("under").textContent, /Verdigris: 2 systems/); const c = p.spot("verdigris"); assert.ok(Math.abs(c.x - 640) < 30 && Math.abs(c.y - 385) < 30, "the map turns until the cross is near the middle");
-  p.key("Enter"); p.document.activeElement.blur(); p.key("a"); assert.strictEqual(p.at(), "cluster verdigris"); assert.match($("under").textContent, /oxygen/);
+  p.key("Enter"); assert.strictEqual(p.at(), "cluster verdigris"); assert.match($("under").textContent, /oxygen/);
   /* mouse: the place under it is taken, a click goes in; from afar only the sun is known */
   for (let i = 0; i < 80; i++) { const s = p.spot("penny"); p.mouse(s.x, s.y); p.pass(16); } assert.strictEqual(S.hot, "penny"); assert.strictEqual($("under").textContent, "One red giant. 3 cells away."); assert.match($("b-a").children[0].textContent, /Travel\s+−3/);
   same($("cells").children.map((k) => k.className), ["on", "on", "on", "on", "use", "use", "use", "", "", ""], "the cells of the jump are marked");
@@ -181,6 +187,17 @@ for (const [seat, end, words] of [["ArrowUp", "stay", /Nobody switches it off/],
 {
   const p = open(), { S, $ } = p, link = { tagName: "A", closest: () => link }; let stopped = false; p.raw({ key: "Enter", target: link, preventDefault() { stopped = true; } }); assert.ok(!stopped && S.talk, "Enter on a link of the bar opens the link");
   p.document.activeElement = $("tab-codex"); $("tab-codex").click(); assert.strictEqual(p.at(), "codex"); assert.strictEqual(p.document.activeElement.id, "stage");
+}
+
+/* ---- the focus is in the map from the start, without a click, and is never held there ---- */
+for (const reduced of [false, true]) {
+  const p = open({ reduced }), { $, S } = p, focus = () => p.document.activeElement, home = (why) => assert.strictEqual(focus().id, "stage", why), first = () => { assert.strictEqual(p.tab(), $("places").children[0], "the first Tab goes to the first place"); assert.strictEqual(S.hot, focus().getAttribute("data-place")); };
+  home("on load"); assert.strictEqual(p.tab().parent, $("wheel"), "the first Tab: an answer"); p.key("ArrowRight"); home("the arrows turn the wheel"); p.begin(); home("on a world"); assert.strictEqual(p.at(), "planet vesper");
+  assert.strictEqual(p.tab().id, "text"); assert.strictEqual(p.tab().id, "b-x"); p.key("Enter"); assert.strictEqual(p.at(), "system hearth"); home("Zoom Out pressed with Enter"); first();
+  p.key("x"); home("the place is gone"); p.key("x"); home("galaxy"); first(); p.key("Enter"); assert.strictEqual(p.at(), "cluster ropewalk"); home("cluster"); first(); p.key("Enter"); assert.strictEqual(p.at(), "system hearth"); home("system"); first(); p.key("Enter"); assert.match(p.at(), /^planet/); home("world");
+  p.key("x"); first(); assert.strictEqual(p.tab(true).id, "sound", "Shift+Tab goes back to the bar"); p.pass(500); assert.strictEqual(focus().id, "sound", "and stays"); first(); let n = 0; while (focus() !== p.document.body) { assert.ok($("stage").contains(focus()) && n++ < 12, "Tab gets out"); p.tab(); } p.pass(500); assert.strictEqual(focus(), p.document.body, "nothing pulls it back"); assert.strictEqual(p.tab().tagName, "A", "the bar");
+  $("b-y").focus(); p.key("Enter"); assert.ok(S.talk); home("the pilot"); const seat = p.tab(); assert.strictEqual(seat.parent, $("wheel")); p.key("Enter"); home("the next line of the talk"); p.key("F3"); assert.strictEqual(p.at(), "codex"); home("the codex"); assert.strictEqual(p.tab(), $("entries").children[0]); p.key("Escape"); home("out of the codex"); assert.match(p.at(), /^system/);
+  p.travel("orchard", "medlar"); home("after a jump"); p.enter("windfall"); while (focus().id !== "b-a") p.tab(); p.key("Enter"); assert.ok(S.survey); home("in a survey"); p.G.finish("stay"); p.pass(2000); assert.strictEqual(focus().id, "again"); p.key("Enter"); assert.ok(S.talk); home("a new trip");
 }
 
 /* ---- the codex ---- */

@@ -30,7 +30,7 @@ ship, people, texts, letters and pictures are our own.
 | Key | Button | What it does |
 |---|---|---|
 | arrows, mouse, finger, stick | | move the cross; on a world, scroll the text |
-| Tab | | jumps to the next place |
+| Tab | | jumps to the next place, then to the buttons and out to the bar; Shift+Tab goes back |
 | Enter, Space, `A`, click | A | goes in, travels, surveys, skims, answers |
 | `X`, Esc, Backspace, right click, wheel | X | zooms out |
 | `Y`, F2 | Y | calls the pilot |

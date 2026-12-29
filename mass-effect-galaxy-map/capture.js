@@ -72,12 +72,22 @@ async function journey({ send, run, open, problems }) {
   const down = (name) => send("Input.dispatchKeyEvent", { type: name === "Enter" || name.length === 1 ? "keyDown" : "rawKeyDown", key: name, code: name, windowsVirtualKeyCode: codes[name] ?? name.toUpperCase().charCodeAt(0), ...(name === "Enter" ? { text: "\r" } : name.length === 1 ? { text: name } : {}) });
   const up = (name) => send("Input.dispatchKeyEvent", { type: "keyUp", key: name, code: name, windowsVirtualKeyCode: codes[name] ?? name.toUpperCase().charCodeAt(0) });
   const key = async (name) => { await down(name); await up(name); await sleep(60); };
+  const shiftTab = async () => { for (const type of ["rawKeyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8 }); await sleep(60); };
+  /* where the keys go: "stage", a place, an id, or the words of the element */
+  const focus = () => run("(() => { const e = document.activeElement; return e.dataset.place ? 'place ' + [...e.parentNode.children].indexOf(e) : e.closest('#wheel') ? 'answer' : e.closest('#entries') ? 'entry' : e.id || (e === document.body ? 'body' : e.textContent); })()");
+  const at = async (where, what) => { const f = await focus(); want(f === where, `focus: ${what}${f === where ? "" : ", not " + f}`); };
   const page = () => run("SINGLADURA.S.page + ' ' + ({ cluster: SINGLADURA.S.cluster, system: SINGLADURA.S.system, planet: SINGLADURA.S.world }[SINGLADURA.S.page] || '')");
   const fresh = async (width, height, touch) => { await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: touch }); await send("Emulation.setTouchEmulationEnabled", { enabled: touch }); await visit({ run, open }); await sleep(400); };
 
   if (!only) {
   console.log("keyboard, 1280 px, with motion");
   await fresh(1280, 765, false);
+  await at("stage", "in the map on load, without a click"); await key("Enter"); await idle(); await at("stage", "on the world"); await key("Tab"); await at("text", "the first Tab on a world");
+  await key("Tab"); await at("b-x", "then its buttons"); await fresh(1280, 765, false);
+  await key("Enter"); await idle(); for (const level of ["system", "cluster", "galaxy"]) { await key("x"); await idle(); await at("stage", "after the zoom out to the " + level); }
+  for (const level of ["cluster", "system", "planet"]) { await key("Tab"); await at("place 0", "the first Tab goes to the first place"); await key("Enter"); await idle(); want((await page()).startsWith(level), "Enter goes in: " + level); await at("stage", "after the zoom in"); }
+  await key("x"); await idle(); await key("Tab"); await shiftTab(); await at("sound", "Shift+Tab goes back to the bar"); let steps = 0, seen = ""; while (seen !== "← collection" && steps++ < 14) { await key("Tab"); seen = await focus(); } want(seen === "← collection", `Tab gets out of the map, to the bar, after ${steps} steps`);
+  await fresh(1280, 765, false); await key("Tab"); await at("answer", "the first Tab with the pilot"); await key("F3"); await at("stage", "in the codex"); await key("Tab"); await at("entry", "the first Tab in the codex"); await fresh(1280, 765, false);
   want(await run("document.getElementById('subs').textContent.startsWith('Bruna: Morning')"), "the pilot speaks first");
   await key("ArrowUp"); want(await run("SINGLADURA.S.talk.pick") === "r0", "the arrows turn the wheel"); await key("ArrowDown");
   const t0 = Date.now(); await key("Enter"); want(await run("SINGLADURA.busy()"), "the camera goes to the hologram"); await idle(); want(await page() === "planet vesper", `the map opens where the ship is, after ${((Date.now() - t0) / 1000).toFixed(1)} s`);

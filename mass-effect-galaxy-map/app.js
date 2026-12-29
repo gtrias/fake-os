@@ -130,10 +130,14 @@
     return { x: none, a: none, y: none, b: none };
   }
 
+  /* The keys work from inside the map. When a change of screen takes away what had the focus, or shows a new level, the map takes it,
+     and the next Tab goes to the first thing in it. The bar at the top keeps its own. Only called on such changes:
+     a focus that left by Tab must not be pulled back. */
+  function hold(fresh) { const a = document.activeElement; if (!a || a === document.body || stage.contains(a) && (fresh || a.disabled || a.closest("[hidden]"))) stage.focus({ preventScroll: true }); }
   function setText(id, text) { const e = $(id); if (e.textContent !== text) e.textContent = text; }
   function words() {
     const all = busy() ? { x: ["", null], a: ["", null], y: ["", null], b: ["", null] } : buttons();
-    for (const k of "xayb") { const [text, , allowed = true] = all[k], b = $("b-" + k), label = b.children[k === "x" || k === "a" ? 0 : 1]; if (label.textContent !== text) label.textContent = text; b.disabled = !text || !allowed; b.title = text ? `${text.trim()} (key ${k.toUpperCase()})` : ""; }
+    for (const k of "xayb") { const [text, , allowed = true] = all[k], b = $("b-" + k), label = b.children[k === "x" || k === "a" ? 0 : 1]; if (label.textContent !== text) label.textContent = text; const off = !text || !allowed; if (off !== b.disabled) { b.disabled = off; if (off && b === document.activeElement) hold(); } b.title = text ? `${text.trim()} (key ${k.toUpperCase()})` : ""; }
     $("bar").toggleAttribute("data-a", Boolean(all.a[0])); $("bar").toggleAttribute("data-y", Boolean(all.y[0]));
     setText("under", busy() ? "" : sentence());
     const n = S.trip.fuel, use = !busy() && S.page === "cluster" && S.hot ? T.cost(S.trip.at, S.hot) : 0, cells = $("cells");
@@ -145,16 +149,16 @@
     setText("title", name); $("title").className = name.length > 13 ? "long" : "";
     stage.setAttribute("data-level", S.page); stage.toggleAttribute("data-talk", Boolean(S.talk)); stage.toggleAttribute("data-survey", Boolean(S.survey));
     $("bar").hidden = S.page === "end" || S.page === "transit" || Boolean(S.talk); $("head").hidden = S.page === "end" || S.page === "transit"; $("codex").hidden = S.page !== "codex"; $("end").hidden = S.page !== "end"; $("tag").hidden = S.page !== "bridge" || Boolean(S.talk) || Boolean(S.move);
-    $("tab-map").setAttribute("aria-selected", String(!S.talk && RIGS[S.page] !== undefined || S.page === "planet" && !S.talk)); $("tab-codex").setAttribute("aria-selected", String(S.page === "codex")); $("tab-talk").setAttribute("aria-selected", String(Boolean(S.talk)));
+    $("tab-map").setAttribute("aria-selected", String(!S.talk && RIGS[S.page] !== undefined || S.page === "planet" && !S.talk)); $("tab-codex").setAttribute("aria-selected", String(S.page === "codex")); $("tab-talk").setAttribute("aria-selected", String(Boolean(S.talk))); hold();
   }
 
   /* Buttons that only the keyboard and readers use, one for each place. */
   function listPlaces() {
-    const box = $("places"); while (box.firstChild) box.removeChild(box.firstChild);
+    const box = $("places"); while (box.firstChild) box.removeChild(box.firstChild); hold();
     if (!RIGS[S.page] || S.talk) return;
     for (const p of places()) {
       const b = document.createElement("button"); b.type = "button"; b.textContent = p.name; b.setAttribute("data-place", p.id);
-      b.addEventListener("focus", () => { if (busy()) return; pointer = null; setHot(p.id); S.cursor = { x: p.x, y: p.y }; S.aimTo = { x: p.x, y: p.y }; });
+      b.addEventListener("focus", () => { if (!hurry()) return; pointer = null; setHot(p.id); S.cursor = { x: p.x, y: p.y }; S.aimTo = { x: p.x, y: p.y }; });
       b.addEventListener("click", () => { setHot(p.id); act("a"); });
       box.appendChild(b);
     }
@@ -176,7 +180,7 @@
   function show(page) {
     S.page = page; S.hot = null; painted = ""; const rig = RIGS[page];
     if (rig) { const from = page === "galaxy" && S.from ? T.cluster(S.from).at : page === "cluster" && S.from ? T.system(S.from).at : rig.start; S.cursor = { x: from[0], y: from[1] }; S.aim = { ...S.cursor }; S.aimTo = { ...S.cursor }; cam = camera(page, S.aim); }
-    S.from = null; titles(); listPlaces(); $("panel").hidden = page !== "planet" || Boolean(S.talk); if (page === "planet") { S.trip.near = S.world; fillPanel(); } words(); if (pointer) follow();
+    S.from = null; hold(true); titles(); listPlaces(); $("panel").hidden = page !== "planet" || Boolean(S.talk); if (page === "planet") { S.trip.near = S.world; fillPanel(); } words(); if (pointer) follow();
   }
   /* In: the picture runs into the place and loses focus; the name changes first, then the picture (ns16 141). */
   function zoom(way, change, at) {
@@ -274,7 +278,7 @@
       const b = document.createElement("button"); b.type = "button"; b.textContent = a[0]; b.className = k[0]; b.setAttribute("data-seat", k); b.style.setProperty("--x", SEATS[k][0]);
       b.addEventListener("pointerenter", () => choose(k)); b.addEventListener("focus", () => choose(k)); b.addEventListener("click", () => { choose(k); say(); }); box.appendChild(b);
     }
-    seat(); choose(S.talk.pick, true); words();
+    seat(); choose(S.talk.pick, true); words(); hold();
   }
   function seat() { for (const b of $("wheel").children) { const k = b.getAttribute("data-seat"), at = wheelAt(); b.style.top = at.y + (view.narrow ? 62 + 46 * Number(k[1]) : SEATS[k][1] * at.u) + "px"; } }
   const wheelAt = () => (view.narrow ? { x: view.w / 2, y: view.h - 190, u: 1.05 } : { x: view.w / 2 + 1.8 * view.u, y: view.h - 80 * view.u, u: view.u });
@@ -297,6 +301,7 @@
 
   /* ---------- the codex ---------- */
   function codex(open) {
+    hold(true);
     if (open) { if (S.talk) hangUp(); dropSurvey(true); if (S.page !== "codex") S.under = S.page === "end" ? "bridge" : S.page; S.page = "codex"; $("panel").hidden = true; if (S.codex.seen.includes("orders") && !S.codex.seen.includes("notes")) { S.codex.open = 0; S.codex.id = "notes"; } titles(); listPlaces(); listCodex(); readCodex(); setText("subs", ""); sound.press(); words(); }
     else if (S.page === "codex") { S.page = S.under; painted = ""; titles(); listPlaces(); $("panel").hidden = S.page !== "planet"; if (S.page === "planet") fillPanel(); if (S.page === "bridge") brief(); sound.press(); words(); }
   }
@@ -330,10 +335,10 @@
     if (busy()) { if (!(k === "Enter" || k === " " || k === "Escape" || k === "Backspace" || /^[axyb]$/i.test(k))) return; if (!hurry()) { e.preventDefault(); skip(); return; } }
     if (k in ARROWS) {
       e.preventDefault();
-      if (S.talk) { if (!e.repeat) { turnWheel(ARROWS[k]); for (const b of $("wheel").children) if (b === document.activeElement) document.activeElement.blur(); } }
+      if (S.talk) { if (!e.repeat) { turnWheel(ARROWS[k]); for (const b of $("wheel").children) if (b === document.activeElement) stage.focus(); } }
       else if (S.page === "codex") { if (document.activeElement === $("entry")) $("entry").scrollTop -= ARROWS[k][1] * 48; else if (ARROWS[k][1]) rowMove(-ARROWS[k][1]); }
       else if (S.page === "planet" && !S.survey) { $("text").scrollTop -= ARROWS[k][1] * 52; slider(); }
-      else if (RIGS[S.page] || S.survey) { if (on) e.target.blur(); pointer = null; keys.add(k); }
+      else if (RIGS[S.page] || S.survey) { if (on) stage.focus(); pointer = null; keys.add(k); }
       return;
     }
     if (k === "Escape") { if (S.talk) act("b"); else if (S.page === "codex") codex(false); else if (S.page === "galaxy") act("b"); else act("x"); return; }
