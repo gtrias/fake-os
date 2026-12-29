@@ -1,4 +1,4 @@
-# MADEIXA — comparisons against the reference frames
+# SKEIN — comparisons against the reference frames
 
 References in `../../refs/skyfall-q-hack/`: one image of the site of Shaun Yue (`sy`) and eight of two
 interviews in Pushing Pixels (`pp`). Nothing comes from YouTube. Addresses and rules in

@@ -64,7 +64,7 @@ function page({ reduce = false } = {}) {
   const win = { document: doc, matchMedia: (q) => ({ matches: /reduced/.test(q) && reduce, addEventListener() {} }), addEventListener() {}, requestAnimationFrame: (f) => { win.next = f; }, console, Promise }; win.window = win; vm.createContext(win); for (const s of SCRIPTS) vm.runInContext(file(s), win, { filename: s });
   let now = 100; const go = (s) => { for (let t = 0; t < s; t += .05) { now += 50; win.next(now); } };
   const key = (k) => { let stopped = false; for (const f of keys) f({ key: k, preventDefault() { stopped = true; } }); const e = doc.activeElement; if (stopped) return; if (k === "Enter") e.id === "line" ? byId.box.fire("submit") : e.tag === "button" && e.click(); else if (k.length === 1 && e.id === "line") e.value += k; };
-  const type = (t) => { byId.line.focus(); byId.line.value = t; key("Enter"); }; return { C: win.CAPARRUT, byId, doc, go, key, type, inMain: () => byId.stage.parent.contains(doc.activeElement) };
+  const type = (t) => { byId.line.focus(); byId.line.value = t; key("Enter"); }; return { C: win.MULE, byId, doc, go, key, type, inMain: () => byId.stage.parent.contains(doc.activeElement) };
 }
 test("a fresh visit, no click: the line has the focus, Enter acts in the talk, Tab stays inside the tribute", () => {
   const p = page(); assert.equal(p.doc.activeElement.id, "line"); assert.ok(p.inMain()); assert.ok(!p.C.done); p.key("Enter"); assert.ok(p.C.done, "Enter shows the rest"); assert.match(p.byId.caption.textContent, /There is a moon in front of us/); p.key("Enter"); assert.equal(p.byId.you.textContent, "You: What moon?"); assert.equal(p.doc.activeElement.id, "line");

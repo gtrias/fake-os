@@ -80,5 +80,5 @@
     return { S, path, way, cell, people, select, echo, crossing, open, back, pick, go, move, left, her, enter, home, keep, turn, hold, tick, burnt, level, wet, nextDir, running, rest: () => Math.max(0, LIMIT - S.time) };
   }
   const CORE = { ROWS, COLS, N, ROW, LIMIT, SPEED, WALK, BURN, REACH, PLACE, STREETS, LINES, CALL, SEEK, DIRS, hash, clamp, at, rc, step, dist, onRing, clear, garble, ground, talkers, voice, placeName, create };
-  if (typeof module !== "undefined") module.exports = CORE; else window.SOTAVEU_CORE = CORE;
+  if (typeof module !== "undefined") module.exports = CORE; else window.UNDERTONE_CORE = CORE;
 })();

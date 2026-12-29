@@ -46,7 +46,7 @@ function page(storage = {}) {
   document.getElementById = (id) => root.find((e) => e.id === id);
   const w = { document, matchMedia: () => ({ matches: false }), localStorage: { getItem: (k) => storage[k] ?? null, setItem: (k, v) => { storage[k] = v; } }, requestAnimationFrame() {}, setTimeout: (f) => f(), devicePixelRatio: 1 };
   w.window = w; w.addEventListener = on(queue); for (const f of ["core.js", "knots.js", "scene.js", "knotview.js", "app.js"]) vm.compileFunction(read(f), Object.keys(w), { filename: f })(...Object.values(w));   /* in a vm context every use of Math is far slower */
-  const $ = document.getElementById, X = w.SARGIT, wait = (s) => { for (let i = 0; i < s * 60; i++) X.advance(1 / 60); };
+  const $ = document.getElementById, X = w.TWILL, wait = (s) => { for (let i = 0; i < s * 60; i++) X.advance(1 / 60); };
   /** A key as a browser gives it: the page first, then what the browser does by itself. */
   function key(k) {
     const t = document.activeElement, e = { key: k, target: t, preventDefault() { this.prevented = true; } }; for (const f of queue.handlers.keydown) f(e); if (e.prevented) return e;
@@ -54,7 +54,7 @@ function page(storage = {}) {
     if (k === "Enter" && t.tagName === "BUTTON") t.click(); return e;
   }
   const up = (k) => { for (const f of queue.handlers.keyup) f({ key: k }); };
-  return { $, X: () => w.SARGIT, wait, key, up, document, storage, blur: () => { for (const f of queue.handlers.blur) f(); }, focus: () => document.activeElement, text: (id) => $(id).textContent };
+  return { $, X: () => w.TWILL, wait, key, up, document, storage, blur: () => { for (const f of queue.handlers.blur) f(); }, focus: () => document.activeElement, text: (id) => $(id).textContent };
 }
 const opened = (storage) => { const p = page(storage); p.key("Enter"); p.wait(2.5); assert.equal(p.X().mode, "menu"); return p; };
 const to = (p, tab) => { for (let i = 0; i < 9 && p.X().at.tab !== tab; i++) p.key("ArrowRight"); assert.equal(p.X().at.tab, tab); };
@@ -105,7 +105,7 @@ test("a knot by keyboard: moves, waits while paused or away, and a win brings th
   p.key("Escape"); const t = G.t; p.wait(1); assert.equal(G.t, t); p.key("Enter"); p.wait(.2); assert.ok(G.t > t); p.blur(); const u = G.t; p.wait(1); assert.equal(G.t, u); p.key("Enter");
   G.nodes.forEach((n) => { n.lit = true; }); p.wait(2.6); assert.equal(G.phase, "play"); p.key(" "); p.wait(.3); assert.ok(G.shots.length); G.core.hp = .1; G.dots = []; p.wait(1); assert.equal(G.phase, "won"); p.wait(5); assert.equal(p.X().mode, "menu"); assert.equal(p.X().at.tab, "chips"); assert.equal(p.X().at.row, "sight"); });
 test("a lost knot tears the menu for a moment and leads back to it", () => { const p = opened(); p.X().tie(1, 3); const G = p.X().knot; G.hold = 1; G.dots = [{ x: G.ship.x, z: G.ship.z, vx: 0, vz: 0 }]; p.wait(1.4); assert.equal(G.phase, "lost"); p.wait(2.6); assert.equal(p.X().mode, "menu"); assert.equal(p.X().at.row, "knot-voice"); assert.ok(p.$("menu").classList.contains("torn")); p.wait(4); assert.ok(!p.$("menu").classList.contains("torn")); assert.equal(p.$("tab-field").textContent, "FIELD"); });
-test("the end: five holes by keyboard, and the note on the gate can be read", () => { const g = mended(); g.use("reel"); g.read("last"); for (const c of ["calm", "wick", "unpick", "rest"]) g.toggle(c); CORE.PARTS.forEach((x) => g.toggle(x)); const p = opened({ sargit: JSON.stringify(g.S) }); p.X().goOut(); p.key("n"); p.wait(2.2); for (let i = 0; i < 4 && p.$("holes").hidden; i++) p.key("Enter"); for (let i = 1; i <= 5; i++) { p.key(String(i)); p.wait(3.5); assert.equal(p.X().S.gaps.length, i); } assert.ok(p.X().S.done); assert.ok(p.X().G.open(CORE.ARCHIVE.find((e) => e.id === "note"))); });
+test("the end: five holes by keyboard, and the note on the gate can be read", () => { const g = mended(); g.use("reel"); g.read("last"); for (const c of ["calm", "wick", "unpick", "rest"]) g.toggle(c); CORE.PARTS.forEach((x) => g.toggle(x)); const p = opened({ twill: JSON.stringify(g.S) }); p.X().goOut(); p.key("n"); p.wait(2.2); for (let i = 0; i < 4 && p.$("holes").hidden; i++) p.key("Enter"); for (let i = 1; i <= 5; i++) { p.key(String(i)); p.wait(3.5); assert.equal(p.X().S.gaps.length, i); } assert.ok(p.X().S.done); assert.ok(p.X().G.open(CORE.ARCHIVE.find((e) => e.id === "note"))); });
 test("keys on the bar belong to the bar", () => { const p = opened(); const link = p.document.body.querySelector(".site-bar a"); link.focus(); const e = p.key("Enter"); assert.ok(!e.prevented); assert.equal(p.X().at.level, "tabs"); assert.equal(p.focus(), link); });
 
 /* ---- what must not be here ---- */

@@ -49,7 +49,7 @@ function page({ reduce = false, narrow = false } = {}) {
   const win = { document: doc, matchMedia: (q) => ({ matches: /reduced/.test(q) ? reduce : narrow, addEventListener() {} }), addEventListener: (t, f) => { (on[t] ||= []).push(f); }, requestAnimationFrame: (f) => { win.next = f; }, devicePixelRatio: 1, scrollTo() {}, setTimeout: (f) => f(), console, Math, Object, Set, Map, Promise };
   win.window = win; vm.createContext(win); for (const s of SCRIPTS) vm.runInContext(file(s), win, { filename: s }); let now = 0; win.next(0);
   const go = (s) => { for (let t = 0; t < s; t += .25) { now += 250; win.next(now); } }, key = (k) => { const e = doc.activeElement; let stopped = false; for (const f of on.keydown) f({ key: k, target: e, preventDefault() { stopped = true; } }); if (!stopped && doc.activeElement.tag === "button" && k === "Enter") doc.activeElement.click(); if (!stopped && doc.activeElement.id === "key") { const i = doc.activeElement; if (k === "Enter") byId.keybox.fire("submit"); else if (k.length === 1) { i.value += k; i.fire("input"); } } };
-  return { M: win.MADEIXA, byId, doc, go, key, inStage: () => { for (let e = doc.activeElement; e; e = e.parent) if (e.id === "stage") return true; return false; } };
+  return { M: win.SKEIN, byId, doc, go, key, inStage: () => { for (let e = doc.activeElement; e; e = e.parent) if (e.id === "stage") return true; return false; } };
 }
 test("a fresh visit, no click: the net has the focus, Enter opens the file, Tab goes on inside the tribute", () => {
   const p = page(); assert.equal(p.doc.activeElement.id, "touch"); assert.ok(p.inStage()); assert.equal(p.M.S.phase, "rings"); p.key("Enter"); assert.equal(p.M.S.phase, "white"); assert.equal(p.M.at, "wall"); assert.equal(p.doc.activeElement.id, "touch");

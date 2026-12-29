@@ -1,5 +1,5 @@
 "use strict";
-/* The page of MADEIXA: camera, wall, the other screens, keys, sound. The story is in core.js, the pictures in the other files. */
+/* The page of SKEIN: camera, wall, the other screens, keys, sound. The story is in core.js, the pictures in the other files. */
 (() => {
   const $ = (id) => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)"), small = matchMedia("(max-width: 760px)");
   const city = CORE.city(), net = NET.make(city), game = CORE.create(1 + Math.floor(Math.random() * 9000)), S = game.S;
@@ -154,11 +154,11 @@
   addEventListener("resize", resize); small.addEventListener("change", resize); calm.addEventListener("change", resize);
 
   buildWall(); resize(); rows(); squares(); $("touch").focus({ preventScroll: true });
-  document.fonts.ready.then(() => { dirty = true; }); for (const f of ["Title", "Label", "Mono"]) document.fonts.load(`16px "Madeixa ${f}"`).then(() => { dirty = true; });
+  document.fonts.ready.then(() => { dirty = true; }); for (const f of ["Title", "Label", "Mono"]) document.fonts.load(`16px "Skein ${f}"`).then(() => { dirty = true; });
   requestAnimationFrame((t) => { last = t; frame(t); });
 
   /* for tests and captures, not part of the screens */
-  window.MADEIXA = { game, S, trace, tunnels, coast, open, camera, sheet, layers, get view() { return view; }, get at() { return at; }, get time() { return time; },
+  window.SKEIN = { game, S, trace, tunnels, coast, open, camera, sheet, layers, get view() { return view; }, get at() { return at; }, get time() { return time; },
     freeze(t = 12) { frozen = true; time = t; }, run() { frozen = false; }, paint(dt = 9) { dirty = true; draw(dt); dirty = true; draw(0); },
     pose({ level = 0, phase = "white", t = 0, form = 0, seed = 3, picks = [] } = {}) { S.seed = seed; S.level = level; S.phase = "white"; game.touch(); Object.assign(S, { phase, t, form, last: form, since: 9, picks: [] }); for (const [r, c] of picks === "all" ? S.sheet.answer : picks) { const p = S.phase; S.phase = "white"; game.pick(r, c); S.phase = p; } S.found = CORE.LEVELS.slice(0, phase === "white" || phase === "rings" ? level : level + 1).map((l) => l.place); message = ""; sheet(); this.paint(); } };
 })();

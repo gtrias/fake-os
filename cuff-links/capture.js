@@ -33,7 +33,7 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setFocusEmulationEnabled", { enabled: true });
       await open("/cuff-links/");
-      for (let i = 0; i < 100 && !await run("!!window.CORRIOL?.S.ready"); i++) await sleep(60);
+      for (let i = 0; i < 100 && !await run("!!window.FOOTPATH?.S.ready"); i++) await sleep(60);
       await sleep(300);
     };
     let bad = 0; const want = (ok, what, seen) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}${ok ? "" : " " + JSON.stringify(seen)}`); if (!ok) bad++; };
@@ -41,13 +41,13 @@ async function main() {
     const centre = (sel) => run(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = document.elementFromPoint(x, y); return [x, y, r.width, r.height, hit === e || e.contains(hit)]; })()`);
     const at = async (x, y, touch) => { if (touch) { await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] }); await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }); } else for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, button: "left", clickCount: 1, x, y }); await sleep(120); };
     const press = async (k, touch) => { const c = await centre(`[data-key="${k}"]`); if (!c || !c[4]) { want(false, `${k} can be pressed`, c); return; } if (touch && c[3] < 40) want(false, `${k} is big enough`, c); await at(c[0], c[1], touch); };
-    const S = (e) => run(`(() => { const S = CORRIOL.S; return ${e}; })()`);
+    const S = (e) => run(`(() => { const S = FOOTPATH.S; return ${e}; })()`);
     const until = async (e, ms = 60000) => { for (const t = Date.now(); Date.now() - t < ms; await sleep(80)) if (await S(e)) return true; return false; };
 
     if (!wanted.includes("visit")) for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [script, [w, h]] = STATES[name];
       await page(w, h + 45);
-      await run(`{ const C = CORRIOL; ${END} ${script} }`); await sleep(name === "report0" ? 60 : 1500);
+      await run(`{ const C = FOOTPATH; ${END} ${script} }`); await sleep(name === "report0" ? 60 : 1500);
       const r = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 45, width: w, height: h, scale: 1 } });
       fs.writeFileSync(path.join(out, `cap_${name}.png`), Buffer.from(r.data, "base64")); console.log(name);
     } else {
@@ -74,7 +74,7 @@ async function main() {
         want(await run("document.documentElement.scrollWidth") <= w, tag + "no sideways scroll while drawing", await run("document.documentElement.scrollWidth"));
         for (let i = 0; i < 12 && !await S("S.points.length > 1 && S.points.at(-1)[0] === 2320"); i++) {
           await sleep(reduce ? 60 : 900);
-          const p = await run(`(() => { const C = CORRIOL, S = C.S, g = document.getElementById("ground"); g.scrollIntoView({ block: "center" }); const b = g.getBoundingClientRect(), [sx, sy] = C.sight(), k = b.width > 900 ? b.width / 1920 : .62, last = S.points.at(-1), d = [2320 - last[0], 1500 - last[1]], n = Math.hypot(...d), m = Math.min(n, touch = 95), v = { ...S.view, zoom: S.view.zoom * k, sx, sy }, q = RELIEF.project(S.relief, v, last[0] + d[0] / n * m, last[1] + d[1] / n * m); return [b.x + q[0], b.y + q[1]]; })()`.replace("touch = 95", "95"));
+          const p = await run(`(() => { const C = FOOTPATH, S = C.S, g = document.getElementById("ground"); g.scrollIntoView({ block: "center" }); const b = g.getBoundingClientRect(), [sx, sy] = C.sight(), k = b.width > 900 ? b.width / 1920 : .62, last = S.points.at(-1), d = [2320 - last[0], 1500 - last[1]], n = Math.hypot(...d), m = Math.min(n, touch = 95), v = { ...S.view, zoom: S.view.zoom * k, sx, sy }, q = RELIEF.project(S.relief, v, last[0] + d[0] / n * m, last[1] + d[1] / n * m); return [b.x + q[0], b.y + q[1]]; })()`.replace("touch = 95", "95"));
           const before = await S("S.points.length"); await at(p[0], p[1], touch); if (await S("S.points.length") === before) want(false, tag + "a click on the ground sets a point", p);
         }
         want(await S("S.points.at(-1)[0]") === 2320, tag + "the route reaches the house", await S("S.points")); await sleep(reduce ? 100 : 700); await shoot(`page_${w}_draw`);

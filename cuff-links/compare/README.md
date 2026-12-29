@@ -1,4 +1,4 @@
-# CORRIOL — comparisons
+# FOOTPATH — comparisons
 
 Left, the frame (`refs/cuff-links/`); right, the tribute in headless Chrome at 1920 × 1080, below the site bar. Work material: the site does not show it.
 
