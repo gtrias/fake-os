@@ -163,8 +163,10 @@
     restart() { D.stop(); start(); hud(); }, advance(s) { for (let i = Math.round(s * 30); i > 0; i--) { advance(1 / 30); events(); } hud(); }, settle() { const l = G.line(); for (const id in talk) talk[id] = l.some((q) => q.who === id) ? 1 : 0; held = G.mode === "pause" ? 1 : 0; door = G.open ? 1 : 0; }, noise(r) { G.stage = "recovering"; G.since = r; } };
   const fit = () => { const w = stage.clientWidth, h = stage.clientHeight; stage.style.setProperty("--u", Math.max(Math.min(w / 1920, h / 1080), Math.min(.54, w / 668)) + "px"); stage.style.setProperty("--v", h / 1080 + "px"); };
   new ResizeObserver(fit).observe(stage); fit();
-  V.init(world); show("nogl", !V.ok); start(); hud(); document.fonts?.ready.then(() => Promise.all(["300", "400", "600"].map((w) => document.fonts.load(`${w} 20px Traces`)))).catch(() => { /* no typeface: the panels keep the one of the system */ }).then(() => V.paint());
-  if (!HELD) { V.scale = .25;
+  V.init(world); show("nogl", !V.ok); start(); hud(); document.fonts?.ready.then(() => Promise.all(["300", "400", "600"].map((w) => document.fonts.load(`${w} 20px Traces`)))).catch(() => { /* no typeface: the panels keep the one of the system */ }).then(() => {
+    V.paint(); if (HELD || G.stage !== "sign") return;
     /* behind the sign-in panel, one picture with everything in it: the browser prepares its shaders now and not at the first key */
-    for (const held of [0, .5]) V.draw(Object.assign(scene(), { on: true, figures: true, shard: false, held, t: 14, pose: 14, helper: C.helper(14), grain: .01, blocks: .01 })); requestAnimationFrame(loop); }
+    V.draw(Object.assign(scene(), { on: true, figures: true, shard: false, t: 14, pose: 14, helper: C.helper(14), grain: .01, blocks: .01 }));
+  });
+  if (!HELD) { V.scale = .25; requestAnimationFrame(loop); }
 })();
