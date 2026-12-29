@@ -50,11 +50,12 @@ function load({ reduced = false, width = 1920, paint = false } = {}) {
   }
   let raf = null, clock = 0;
   const window = { ...listener(), AudioContext, matchMedia: () => ({ matches: reduced }), requestAnimationFrame: (fn) => { raf = fn; } };
-  const box = vm.createContext({ window, document, console });
-  vm.runInContext(scene, box, { filename: "scene.js" });
+  /* in a vm context every use of Math is far slower */
+  const run = (src, filename, names) => vm.compileFunction(src, Object.keys(names), { filename })(...Object.values(names));
+  run(scene, "scene.js", { window });
   /* painting is slow and only one part looks at the picture */
   if (!paint) window.SCENE.render = (ctx, t) => window.SCENE.world(t);
-  vm.runInContext(app, box, { filename: "app.js" });
+  run(app, "app.js", { window, document, SCENE: window.SCENE });
   const C = window.CALITJA, none = new El("body");
   const key = (type, k, on = none, more = {}) => { let stopped = false; window.on[type]({ key: k, target: on, preventDefault() { stopped = true; }, ...more }); return stopped; };
   const point = (type, id, more = {}) => document.on[type]({ target: id ? ids.get(id) : none, button: 0, clientX: 0, clientY: 0, preventDefault() {}, ...more });
