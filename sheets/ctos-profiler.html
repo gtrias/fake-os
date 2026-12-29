@@ -1,0 +1,101 @@
+<h1>FANALER — tribute to the profiler of Watch Dogs</h1>
+<p class="subtitle">A square at evening, thirty walkers, six cameras, and one person who needs help</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Watch Dogs</td></tr>
+      <tr><th>Year</th><td>2014</td></tr>
+      <tr><th>Created by</th><td>Ubisoft Montreal. The credits of the game name Maxime Sole-Major as team lead UI, and Mathieu Gasse, Hervé Lalo and Timothé Lapetite as graphic designers (B). They do not say who drew each screen.</td></tr>
+      <tr><th>System</th><td>The profiler: a card beside whoever the player looks at; with it, the cards on objects, the jump between cameras, the net of data lines, the opening of a district and the phone (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: the card, its colours and the times of the card and of the jump are measured (A-); the puzzle of the wires, the square and every name are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#f0f0f0" title="box of the name (A-)"></span><span class="swatch" style="background:#f8f8f8" title="box of the fact (A-)"></span><span class="swatch" style="background:#080808" title="strips (A-)"></span><span class="swatch" style="background:#30c0f0" title="open phone, data lines (A-)"></span><span class="swatch" style="background:#d03838" title="shut (A-)"></span><span class="swatch" style="background:#c0d038" title="opened (A-)"></span><span class="swatch" style="background:#f82830" title="hang up (A-)"></span></span>
+        #f0f0f0, #f8f8f8, #080808, #30c0f0, #d03838, #c0d038, #f82830, sampled on the stills and clips (A-).</td></tr>
+      <tr><th>Typography</th><td>Not identified. The card uses a neutral grotesque like Helvetica or Arial (I), so the tribute asks for those. The small narrow monospaced letters are drawn for the tribute.</td></tr>
+      <tr><th>Behavior</th><td>The visitor looks at walkers, reads their cards and open phones, jumps from camera to camera, opens the wires of the east side, calls a telephone and blinks a lamp, so that two people find each other. By keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>ctos-profiler/</code> · <a href="../ctos-profiler/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Watch Dogs the player looks at somebody in the street, and a card appears: a square photo, a name in a white box, an odd fact in a bigger white box with a point towards the photo, and three black strips with age, work and income. Nothing has to be pressed. The text is written in half a second, with wrong signs at the end of each line. When there is something to take from that person, the edge of the photo turns cyan.</p>
+  <h3>How the interactive version works</h3>
+  <p>The street is the tribute’s own: Linden Square, at evening, after rain. Thirty walkers go about it, and each has a small life that can be understood from a few facts: a baker who bakes one loaf too many, a student who takes the long way home past the bakery, a judge who lost a red umbrella and a piano tuner who still carries it. Most facts are only funny. One is not.</p>
+  <p>The goal is to find who needs help tonight, and to help without being seen. The visitor cannot walk, only look, jump to a camera and use the few things on the square that listen. Asking somebody directly is allowed, but then one has been seen. A button gives hints, each plainer than the one before.</p>
+  <p>At the end the page shows the card that the square keeps about the visitor. It is a count of what was done in this visit and nothing else, and it says so. The page reads nothing about the real visitor, stores nothing and sends nothing.</p>
+  <p>The square is drawn with WebGL2 from numbers and simple shapes; there are no image files. The hooks <code>window.FANALER.*</code> are for tests and captures, not part of the screen.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Six stills at 3840 × 2160 and frames of two clips at 60 frames a second, from Interface In Game (<code>iig</code>), and frames of a recording by World of Longplays at archive.org, 1280 × 720 (<code>wl</code>, with the second of part 1 or 2).</p>
+  <ul class="frames">
+    <li><code>iig_new-skills-available</code>: a whole card, sharp, beside the player seen from behind; task and small map. S1.</li>
+    <li><code>iig_camera-view</code>: a card half written, inside a camera: thin frame, dark corners, a diamond on another camera. S1, S3.</li>
+    <li><code>iig_hack-people</code>, 0.1–1.1 s: the change from one person to another, white flash, wrong signs, cyan edge and cyan box. S1.</li>
+    <li><code>iig_hack-people</code>, 3.3 s: the same card on an object, with a diamond and a short label. S2.</li>
+    <li><code>iig_access-denied</code>: the card of something shut, all red. S2.</li>
+    <li><code>iig_access-camera</code>, 0.6–3.9 s: the jump into a camera and back, through grey points, lines and bands. S3.</li>
+    <li><code>wl_net</code>, part 1, 8566 and 8569 s; part 2, 2934 s: dotted lines, rings and diamonds on black, white triangles in the corners. S4.</li>
+    <li><code>wl_city</code>, part 1, 8586–8590 s: a town made of white points, seen from the air. S5.</li>
+    <li><code>wl_ribbon</code>, part 1, 8594–8599 s: a small title and a ribbon in yellow-green. S5.</li>
+    <li><code>iig_world-map</code>, <code>wl_map</code>, part 1, 8606 s: a dark map with a black title. S5.</li>
+    <li><code>wl_call</code>, part 1, 150 s: a call: yellow wave, grey photo, name, red button. S6.</li>
+    <li><code>iig_car-on-demand</code>, <code>iig_alarm-clock</code>: two panels of the phone. Not built.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without game time · <span class="lbl lb">B</span> production material, or words of the makers · <span class="lbl lc">C</span> press and third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>S1: photo, two lines of tag, bar of asterisks, name, fact with a point, three strips, each as wide as its text</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places and colours measured on iig_new-skills-available</td></tr>
+<tr><td>S1: written in 0.50 s, one to three wrong signs at the end; one white flash when the person changes</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_hack-people, 60 frames a second</td></tr>
+<tr><td>S1: cyan edge when there is something to take, and the box of the name in cyan a moment later</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_hack-people. Here it means an open phone</td></tr>
+<tr><td>S1: the card slopes a little in the street</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>less than in the still; flat inside cameras</td></tr>
+<tr><td>S2: the same card on objects, a diamond with a short label, all red when shut</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_hack-people, iig_access-denied. The sign of the gate is ours</td></tr>
+<tr><td>S3: 1.00 s in, 1.07 s back, almost without colour</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_access-camera</td></tr>
+<tr><td>S3: thin frame at 6.6–93 % and 6.7–93.4 %, dark corners, diamonds on the other cameras</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_camera-view</td></tr>
+<tr><td>S4: dotted cyan lines, dashed rings, diamonds, a lock, four strokes in the middle, triangles and crosses at the edge</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>wl_net; the net itself is ours</td></tr>
+<tr><td>S4b: pieces that turn until a blue line goes from the entry to the exit</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>only text of third parties. <strong>Its look here is ours</strong>, drawn with the parts of S4</td></tr>
+<tr><td>S5: town of points for 7 s, title that writes itself, ribbon for 3.5 s, map</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>wl_city, wl_ribbon, wl_map; the red card and the video before it are left out</td></tr>
+<tr><td>S6: call with wave, grey photo, name, red button and three signs</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>wl_call; here it hangs over the street</td></tr>
+<tr><td>Follow, Ask, the hints, the goal and the card about the visitor</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Name FANALER, Linden Square, people, faces, facts, messages, shops, signs, letters</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the dossier heard none</td></tr>
+<tr><td>Panels of the phone (cars, alarm), list of contacts, warning on enemies, card of somebody who cannot be recognised, tree of skills, towers</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built. No permitted frame shows the opening of a tower</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>The puzzle of turning pieces: no permitted frame shows it. Shape, colours and rhythm are the tribute’s.</li>
+<li>How the card goes away is not known. Here it is a cut, a little after its person leaves the picture.</li>
+<li>The opening lasts 30 s in the recording. Here the parts that are kept take about 12 s before the map, and can be skipped.</li>
+<li>The path of the camera over the town, and the light that wakes, are ours. The frames only show three moments.</li>
+<li>Typefaces: none is identified (I).</li>
+<li>With reduced motion there are no flights, no flash and no writing of the text, and the walkers move in steps of two seconds.</li>
+<li>Not used: anything from YouTube.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/ctos-profiler.md</code></li>
+<li>Frames <code>iig</code>: Interface In Game, <a href="https://interfaceingame.com/games/watch-dogs/">Watch Dogs</a>: <a href="https://interfaceingame.com/screenshots/watch-dogs-new-skills-available/">the whole card</a>, <a href="https://interfaceingame.com/screenshots/watch-dogs-camera-view/">inside a camera</a>, <a href="https://interfaceingame.com/screenshots/watch-dogs-hack-people/">the change of person</a>, <a href="https://interfaceingame.com/screenshots/watch-dogs-access-denied/">the red card</a>, <a href="https://interfaceingame.com/screenshots/watch-dogs-access-camera/">the jump</a> and <a href="https://interfaceingame.com/screenshots/watch-dogs-car-on-demand/">a panel of the phone</a></li>
+<li>Frames <code>wl</code>, and the credits of the game: World of Longplays, <a href="https://archive.org/details/PC_Longplay_529_Watch_Dogs">PC Longplay [529] Watch Dogs</a></li>
+<li>On the puzzle of pieces: Gamepressure, <a href="https://www.gamepressure.com/watchdogs/main-uses/z36319">Watch Dogs: Hacking</a></li>
+<li>On the game: Wikipedia, <a href="https://en.wikipedia.org/wiki/Watch_Dogs_(video_game)">Watch Dogs (video game)</a></li>
+<li>Documentation post: <a href="ctos-profiler.md">ctos-profiler.md</a></li>
+  </ul>
+</section>
