@@ -8,7 +8,6 @@
   --chrome: #101418;
   --chrome-line: #232a30;
   --chrome-text: #a9b8bf;
-  --accent: #7fb069;
   --p: 12 215 23;
   --ink: #000;
   --ui: ui-sans-serif, system-ui, sans-serif;
@@ -26,34 +25,10 @@ body {
 }
 
 /* ---- fake-os chrome (not game UI) ---- */
-.views {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .4rem .75rem;
-  padding: .5rem .9rem;
-  background: var(--chrome);
-  border-bottom: 1px solid var(--chrome-line);
-  font-size: .85rem;
-}
-.views .back { color: var(--accent); text-decoration: none; }
-.tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-.sys + .tabs { margin-left: auto; }
-.views button {
-  font: inherit;
-  color: var(--chrome-text);
-  background: #182026;
-  border: 1px solid #2c363d;
-  border-radius: 4px;
-  padding: .35rem .7rem;
-  cursor: pointer;
-}
-.views button:hover { color: #fff; }
-.views button[aria-pressed="true"] { color: #fff; border-color: var(--accent); background: #1c2a1a; }
-.views .dot { width: 1.9rem; height: 1.9rem; padding: 0; border-radius: 50%; }
+.site-bar .dot { aspect-ratio: 1; padding: 0; border-radius: 50%; }
+.site-bar .dot[aria-pressed="true"] { box-shadow: 0 0 0 2px #050508, 0 0 0 4px #fff; }
 #theme-green { background: #0cd717; } #theme-amber { background: #eeab44; }
 #theme-blue { background: #4fb4ff; } #theme-white { background: #e2f2ea; }
-.views .dot[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 2px; }
 .help { padding: .45rem .9rem .55rem; background: var(--chrome); border-top: 1px solid var(--chrome-line); font-size: .82rem; }
 .help p { margin: 0; }
 #note { color: #e4ecdf; min-height: 1.35em; }
@@ -255,9 +230,9 @@ body {
 .ctl .turn { opacity: 0; }
 
 /* ---- only: no chrome, for the captures of the case ---- */
-.only :is(.views, .help) { display: none; }
+.only :is(.site-bar, .help) { display: none; }
 /* ---- bare: only the screen, for the captures in compare/ ---- */
-.bare .views, .bare .help, .bare .case, .bare .ctl, .bare .shine { display: none; }
+.bare .site-bar, .bare .help, .bare .case, .bare .ctl, .bare .shine { display: none; }
 .bare .stage { overflow: visible; background: #000; }
 .bare .dev { transform: none !important; }
 .bare .glass { inset: 0 !important; width: 1440px !important; height: 1080px !important; border-radius: 0 !important; }
@@ -274,10 +249,6 @@ body {
 /* ---- narrow screens: the glass becomes a column and the case, a strip of buttons ---- */
 @media (max-width: 760px) {
   body { height: auto; min-height: 100%; }
-  .views { padding: .4rem .6rem; gap: .35rem .5rem; }
-  .views .sys { font-size: .75rem; }
-  .views button { padding: .4rem .5rem; font-size: .78rem; }
-  .sys + .tabs { margin-left: 0; }
   .stage { flex: none; }
   .dev { width: 620px; height: auto; padding: 8px 8px 12px; background: #2b2a20; }
   .dev.ma { background: #20271f; }

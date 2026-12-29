@@ -15,7 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-s1">
   <!-- Navigation bar: fake-os chrome, NOT film UI.
@@ -24,15 +26,18 @@
        the S2/S4 terminals and the tabs navigate between screens (also
        F1-F4). The mouse does not respond: everything that is not keyboard or tab
        is decorative. -->
-  <nav class="views" aria-label="ENCOM OS screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">ENCOM OS — Tron: Legacy (2010)</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · boardroom wall</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · light table</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · tablet and phone</button>
-      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · hidden office</button>
-    </span>
+  <nav class="site-bar" aria-label="ENCOM OS screens">
+    <a href="../">← collection</a>
+    <strong>ENCOM OS</strong>
+    <a href="../docs/tron.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 · boardroom wall</button>
+        <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 · light table</button>
+        <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 · tablet and phone</button>
+        <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 · hidden office</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

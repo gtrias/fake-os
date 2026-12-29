@@ -6,7 +6,6 @@
   --chrome: #101418;
   --chrome-line: #232a30;
   --chrome-text: #a9b8bf;
-  --accent: #7fb069;
   --caption: #e9e2d4;
   --slow: 0;                 /* 0..1, share of the core taken out */
   --ui: ui-sans-serif, system-ui, sans-serif;
@@ -25,19 +24,7 @@ body {
   font-family: var(--ui);
 }
 
-/* ---- navigation chrome (not film UI) ---- */
-.views {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .4rem .75rem;
-  padding: .5rem .9rem;
-  background: var(--chrome);
-  border-bottom: 1px solid var(--chrome-line);
-  font-size: .85rem;
-}
-.views .back { color: var(--accent); text-decoration: none; }
-.tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin-left: auto; }
+/* ---- controls (not film UI) ---- */
 button {
   font: inherit;
   font-size: .85rem;
@@ -49,7 +36,6 @@ button {
   cursor: pointer;
 }
 button:hover { color: #fff; }
-.tab[aria-selected="true"] { color: #fff; border-color: #a01410; background: #2a1010; }
 
 /* ---- stage ---- */
 .stage { flex: 1 1 auto; min-height: 0; background: #000; }
@@ -97,14 +83,10 @@ button:hover { color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* bare: only the screen, for the captures in compare/ */
-.bare .views, .bare .talk { display: none; }
+.bare .site-bar, .bare .talk { display: none; }
 
 @media (max-width: 700px) {
   body { height: auto; }
-  .views { padding: .4rem .6rem; }
-  .views .sys { font-size: .75rem; }
-  .tabs { margin-left: 0; }
-  .tab { padding: .45rem .55rem; font-size: .78rem; }
   .stage { flex: 0 0 auto; }
   .view, .view svg { height: auto; }
   /* only the caption and the box stay in sight over the tall screens */

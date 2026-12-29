@@ -27,16 +27,9 @@ body { margin: 0; background: #06080b; color: #cbd8de; font-family: ui-sans-seri
 button { font: inherit; }
 
 /* ---- page chrome (not film UI) ---- */
-.views {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
-  padding: .45rem .9rem; background: #0c1218; border-bottom: 1px solid #1d2c36; font-size: .85rem;
-}
-.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
-.views .sys { color: #93a7b1; }
-.views .tabs { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
-.tab, .deck button { color: #cbd8de; background: #101b23; border: 1px solid #29414e; padding: .35rem .7rem; cursor: pointer; }
-.tab[aria-selected="true"], .deck button[aria-pressed="true"] { color: #eafaff; border-color: #6fd0e8; background: #143542; }
-.views a:focus-visible, .tab:focus-visible, .deck button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+.deck button { color: #cbd8de; background: #101b23; border: 1px solid #29414e; padding: .35rem .7rem; cursor: pointer; }
+.deck button[aria-pressed="true"] { color: #eafaff; border-color: #6fd0e8; background: #143542; }
+.deck button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
 
 .deck {
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .6rem .9rem; font-size: .85rem;
@@ -78,8 +71,6 @@ button { font: inherit; }
   #stage { width: 1104px; height: 460px; }
   .deck, .pov { min-width: 0; }
   .deck { width: 100vw; }
-  .views .tabs { margin-left: 0; width: 100%; }
-  .tab { flex: 1; padding: .5rem .2rem; font-size: .78rem; white-space: nowrap; }
   .deck button { padding: .55rem .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {

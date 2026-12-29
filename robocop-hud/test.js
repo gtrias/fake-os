@@ -180,7 +180,7 @@ test("own words, no network, no film stills", () => {
   const src = ["index.html", "app.js", "scenes.js", "style.css"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n");
   assert.doesNotMatch(src, /PRIME DIRECTIVE|PUBLIC TRUST|PROTECT THE INNOCENT|UPHOLD THE LAW|CLASSIFIED|BODDICKER|COMMAND\.COM|DETROIT/i);
   assert.doesNotMatch(src, /(https?:)?\/\/[a-z0-9-]+\.[a-z]{2,}|fetch\(|XMLHttp|@import|url\(["']?[^#"']/);
-  for (const m of src.matchAll(/(?:src|href)="([^"$]+)"/g)) assert.match(m[1], /^(data:,|style\.css|scenes\.js|app\.js|\.\.\/)$/);
+  for (const m of src.matchAll(/(?:src|href)="([^"$]+)"/g)) assert.match(m[1], /^(data:,|style\.css|scenes\.js|app\.js|\.\.\/|\.\.\/site\/bar\.css|\.\.\/docs\/robocop-hud\.html)$/);
 });
 
 console.log(`robocop-hud/test.js: ${count} tests passed`);

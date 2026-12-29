@@ -153,7 +153,7 @@ input.addEventListener("keydown", (e) => {
     histIndex++;
     input.value = histIndex === history.length ? draft : history[histIndex];
     renderTyped();
-  } else if (e.key === "Tab") {
+  } else if (e.key === "Tab" && !e.shiftKey) { // Shift+Tab leaves the terminal, to the site bar
     e.preventDefault();
     const value = input.value;
     const parts = value.split(/\s+/);

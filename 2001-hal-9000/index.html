@@ -6,19 +6,23 @@
 <title>ARGUS 41 — homage to HAL 9000 · 2001: A Space Odyssey (1968) · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-eye">
   <!-- Navigation bar: fake-os chrome, NOT film UI. Also F1-F5. -->
-  <nav class="views" aria-label="ARGUS 41 screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">ARGUS 41 — after HAL 9000, 2001: A Space Odyssey (1968)</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" class="tab" id="tab-eye" role="tab" aria-selected="true">S1 · Eye</button>
-      <button type="button" class="tab" id="tab-console" role="tab" aria-selected="false">S2 · Console</button>
-      <button type="button" class="tab" id="tab-vitals" role="tab" aria-selected="false">S3 · Life signs</button>
-      <button type="button" class="tab" id="tab-core" role="tab" aria-selected="false">S4 · Core</button>
-      <button type="button" class="tab" id="tab-chess" role="tab" aria-selected="false">Desk · Chess</button>
-    </span>
+  <nav class="site-bar" aria-label="ARGUS 41 screens">
+    <a href="../">← collection</a>
+    <strong>ARGUS 41</strong>
+    <a href="../docs/2001-hal-9000.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-eye" role="tab" aria-selected="true">S1 · Eye</button>
+        <button type="button" id="tab-console" role="tab" aria-selected="false">S2 · Console</button>
+        <button type="button" id="tab-vitals" role="tab" aria-selected="false">S3 · Life signs</button>
+        <button type="button" id="tab-core" role="tab" aria-selected="false">S4 · Core</button>
+        <button type="button" id="tab-chess" role="tab" aria-selected="false">Desk · Chess</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

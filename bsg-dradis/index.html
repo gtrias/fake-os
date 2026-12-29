@@ -7,21 +7,25 @@
 <!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation bar: fake-os chrome, not from the film. -->
-  <nav class="views" aria-label="RONDA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">RONDA — homage to Battlestar Galactica, the miniseries (2003)</span>
-    <button type="button" id="again">N New watch</button>
-    <button type="button" id="pause" aria-pressed="false">P Pause</button>
-    <button type="button" id="sound" aria-pressed="false">M Sound off</button>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" role="tab" id="tab-radar" aria-controls="view-screen">1 Radar <b id="badge-radar"></b></button>
-      <button type="button" role="tab" id="tab-jump" aria-controls="view-screen">2 Jump <b id="badge-jump"></b></button>
-      <button type="button" role="tab" id="tab-damage" aria-controls="view-damage">3 Damage <b id="badge-damage"></b></button>
-      <button type="button" role="tab" id="tab-walls" aria-controls="view-walls">4 Walls <b id="badge-walls"></b></button>
-    </span>
+  <nav class="site-bar" aria-label="RONDA screens">
+    <a href="../">← collection</a>
+    <strong>RONDA</strong>
+    <a href="../docs/bsg-dradis.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="again">N New watch</button>
+      <button type="button" id="pause" aria-pressed="false">P Pause</button>
+      <button type="button" id="sound" aria-pressed="false">M Sound off</button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-radar" aria-controls="view-screen">1 Radar <b id="badge-radar"></b></button>
+        <button type="button" role="tab" id="tab-jump" aria-controls="view-screen">2 Jump <b id="badge-jump"></b></button>
+        <button type="button" role="tab" id="tab-damage" aria-controls="view-damage">3 Damage <b id="badge-damage"></b></button>
+        <button type="button" role="tab" id="tab-walls" aria-controls="view-walls">4 Walls <b id="badge-walls"></b></button>
+      </span>
+    </div>
   </nav>
 
   <main>

@@ -7,14 +7,18 @@
 <!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation bar: fake-os chrome, not from the film. -->
-  <nav class="views" aria-label="BALANDRA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">BALANDRA — tribute to WALL·E (2008)</span>
-    <button type="button" id="sound" aria-pressed="false">Sound off</button>
-    <span class="tabs" role="tablist" aria-label="Screens" id="tabs"></span>
+  <nav class="site-bar" aria-label="BALANDRA screens">
+    <a href="../">← collection</a>
+    <strong>BALANDRA</strong>
+    <a href="../docs/walle-axiom.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <span role="tablist" aria-label="Screens" id="tabs"></span>
+    </div>
   </nav>
 
   <main>

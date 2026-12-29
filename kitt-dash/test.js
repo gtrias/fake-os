@@ -189,7 +189,7 @@ const plain = (v) => JSON.parse(JSON.stringify(v));   /* out of the vm */
 /* ---- homage: no names of the series on the page, no network ---- */
 {
   const t = load();
-  const page = html.replace(/<!--[\s\S]*?-->/g, "");
+  const page = html.replace(/<!--[\s\S]*?-->/g, "").replace("../docs/kitt-dash.html", "");
   assert.ok(!/k\.?i\.?t\.?t|knight|michael|super pursuit|hasselhoff/i.test(page + t.drawn()), "own names only");
   for (const [name, src] of [["index.html", html], ["style.css", read("style.css")], ["shapes.js", shapes], ["app.js", app]]) assert.ok(!/https?:|fetch\(|@import|url\((?!#)/.test(src), name + " makes no requests");
 }

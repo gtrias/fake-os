@@ -278,7 +278,7 @@ const p = open();
 
 /* ---- nothing protected on the page (the title of the film is a credit) ---- */
 {
-  const page = ["index.html", "app.js", "shapes.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n").replaceAll("Blade Runner 2049 (2017)", "");
+  const page = ["index.html", "app.js", "shapes.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n").replaceAll("Blade Runner 2049 (2017)", "").replace("../docs/br2049-lapd.html", ""); // nor is the address of its sheet
   for (const word of [/blade runner/i, /wallace/i, /ウォレス/, /tyrell/i, /\bjoi\b/i, /lapd\b(?!\.md)/i, /los angeles/i, /peugeot/i, /denabase"/i, /\b(4847|2181)\b/, /morrill/i, /kd6/i]) {
     assert.ok(!word.test(page), "protected: " + word);
   }

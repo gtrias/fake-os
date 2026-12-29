@@ -322,7 +322,7 @@ assert.ok(!open().app.sound.on && open().app.sound.ctx === null);
   p.press("F4"); p.press("o");
   const drawn = [...lines].join("\n");
   assert.ok(lines.has("AUTO HELM"), "the lettering is being listened to");
-  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace(/WALL·E \(2008\)/g, "");
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8").replace(/<!--[\s\S]*?-->/g, "").replace("../docs/walle-axiom.html", "").replace(/WALL·E \(2008\)/g, ""); // the address of its sheet is no text
   const labels = [];
   for (const id of ["bridgeStatus", "bridgeProbes", "helmScreen", "boatScreen", "chairScreen", "jumpScreen", "visorScreen", "probeScreen", "gaugeScreen"]) p.$(id).all((n) => n.attrs["aria-label"] && labels.push(n.attrs["aria-label"]));
   for (const text of [drawn, html, labels.join("\n")]) assert.doesNotMatch(text, /wall.?e\b|\beve\b|axiom\b(?!\/)|buy ?n|\bbnl\b|pixar|disney|a113|directive|mccrea|self-destruct|solar charge/i);

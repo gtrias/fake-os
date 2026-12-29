@@ -21,6 +21,7 @@ the data, and the result is committed, because the deploy has no build step:
 node tools/build.mjs           # writes the pages
 node tools/build.mjs --check   # fails if a committed page differs from the data
 node tools/pages.test.mjs      # uses the pages in headless Chrome, 1440 and 360 px
+node tools/bar.test.mjs        # uses the bar of every tribute, 1440 and 360 px
 ```
 
 | Source | Page |
@@ -35,6 +36,8 @@ resolve the sources and run the script again.
 - `site/site.css` — the styles; `site/list.js` — search, facets, sort, grid
   and pages; `site/sheet.js` — the evidence filter. Without JavaScript the
   lists, the sheets and the links still work.
+- `site/bar.css` — the bar at the top of every tribute; see "Adding a new
+  system".
 - `site/tokens.css` — an exact copy of `dist/tokens.css` of genar-brand.
   To update it, copy the file again. `site/tokens.local.css` has the two
   values that genar-brand does not have yet.
@@ -530,9 +533,59 @@ README. `tributes/manifest.jsonl` gets its line only after the review.
 
 Run every command from the root of the repo.
 
-1. Build the tribute in `<slug>/` (lower case, digits and hyphens). Its page
-   needs the link back, `<a href="../">`, in the bar at the top. Do not share
-   code between systems until it repeats.
+1. Build the tribute in `<slug>/` (lower case, digits and hyphens). Do not share
+   code between systems until it repeats. Every page has the same bar at the top,
+   from `site/bar.css`; do not write another one. Load it after the page's own
+   styles:
+
+   ```html
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="../site/bar.css">
+   ```
+
+   and make it the first element of `<body>`:
+
+   ```html
+   <nav class="site-bar" aria-label="NAME screens">
+     <a href="../">← collection</a>
+     <strong>NAME</strong>
+     <a href="../docs/<sheet>.html">sheet</a>
+     <div class="site-bar-tools">
+       <span role="tablist" aria-label="Screens">
+         <button type="button" id="tab-one" role="tab" aria-selected="true">One <kbd>F1</kbd></button>
+       </span>
+       <button type="button" id="sound" aria-pressed="false">Sound</button>
+     </div>
+   </nav>
+   ```
+
+   - `site-bar-tools` holds the page's own controls (screens, sound). Leave it
+     out if there are none. `bar.css` styles `button`, `kbd`, `b` (a badge) and
+     `label` with a checkbox; the state comes from `aria-selected` or
+     `aria-pressed`. The styles of the page do not reach the bar.
+   - The bar is 45 px high in a wide window and has more lines in a narrow one.
+     To fill the rest of the window, make `<body>` a flex column and give the
+     stage `flex: 1; min-height: 0`.
+   - A tribute that fills the window, such as `s1/`, uses the quiet version: a
+     small button in the corner that opens the links over the page, without a
+     script. Its controls stay in the page.
+
+     ```html
+     <nav class="site-bar quiet" aria-label="fiction-os">
+       <button type="button" popovertarget="site-links" aria-label="Collection and sheet" title="Collection and sheet">≡</button>
+       <div id="site-links" popover>
+         <a href="../">← collection</a>
+         <strong>NAME</strong>
+         <a href="../docs/<sheet>.html">sheet</a>
+       </div>
+     </nav>
+     ```
+
+     A text field in such a page must let Shift+Tab go, so that the keyboard
+     reaches the button.
+   - If `test.js` looks for protected names in the page, leave the address of
+     the sheet out of that text: it can hold the title of the work.
+   - Check it with `node tools/bar.test.mjs <slug>` (needs Chrome).
 2. Write the sheet. Start from a copy:
    `cp sheets/br2049-lapd.html sheets/<slug>.html`. The file has no `<html>`,
    `<head>`, navigation or footer; the script adds them. Keep these parts:

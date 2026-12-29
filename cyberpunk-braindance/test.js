@@ -200,7 +200,7 @@ const table = (C) => {
 {
   const p = load();
   p.C.SCENE.CLUES.forEach((c) => p.C.discover(c.id)); p.C.newLock(1);
-  const shown = (html.replace(/<!--[\s\S]*?-->/g, "") + p.written() + JSON.stringify(p.C.SCENE.CLUES) + JSON.stringify(p.C.SCENE.LINES)).toLowerCase();
+  const shown = (html.replace(/<!--[\s\S]*?-->/g, "").replace("../docs/cyberpunk-braindance.html", "") + p.written() + JSON.stringify(p.C.SCENE.CLUES) + JSON.stringify(p.C.SCENE.LINES)).toLowerCase();
   for (const w of ["cyberpunk", "braindance", "night city", "kiroshi", "arasaka", "militech", "nettech", "zetatech", "icepick", "datamine", "breach", "daemon", "quickhack", "netrunner", "judy", "yorinobu", "relic"]) assert.ok(!shown.includes(w), "the interface says " + w);
   for (const [name, src] of Object.entries({ html, css, scene, app })) assert.ok(!/https?:|@import|\bfetch\(|XMLHttpRequest|WebSocket/.test(src), name + " asks the network");
   assert.match(read("OFL.txt"), /Indian Type Foundry[\s\S]*SIL OPEN FONT LICENSE/i);
