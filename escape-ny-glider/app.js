@@ -1,7 +1,7 @@
 "use strict";
-/* ESTEL: the page. Three screens: the opening map, the navigation screen of the
+/* KITE: the page. Three screens: the opening map, the navigation screen of the
    glider and the control room that follows it. The city, the flight, the
-   lettering and the picture are in their own files. window.ESTEL is for tests
+   lettering and the picture are in their own files. window.KITE is for tests
    and captures, not from the film. */
 (function () {
   const { CITY, FLIGHT, LETTERS, RENDER } = window;
@@ -419,7 +419,7 @@
   openingMap(); neonMap(); setView("nose");
   window.requestAnimationFrame(frame);
 
-  window.ESTEL = {
+  window.KITE = {
     S, get flight() { return f; }, open, begin, paint, labels, advice, setView,
     /* tests and captures: stop the clock, then move it by hand */
     freeze(on = true) { S.frozen = on; }, step(s) { for (let t = 0; t < s - 1e-9; t += 1 / 30) advance(1 / 30); paint(); },

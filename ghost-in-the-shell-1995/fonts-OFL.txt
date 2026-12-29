@@ -1,4 +1,4 @@
-Fonts of GUAITA: subsets (ASCII) of three families, renamed in style.css.
+Fonts of LOOKOUT: subsets (ASCII) of three families, renamed in style.css.
 
 garamond-italic.woff2, garamond.woff2 — Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 serif.woff2 — Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)

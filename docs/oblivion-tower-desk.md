@@ -1,4 +1,4 @@
-# TALAIA — tribute to the light table of Oblivion (2013)
+# WATCHTOWER — tribute to the light table of Oblivion (2013)
 
 ## Intent
 
@@ -8,8 +8,7 @@ drone sees. Reference dossier: `memory/research/oblivion-tower-desk.md`.
 Frames: `refs/oblivion-tower-desk/`.
 
 The dossier says that names, logo, characters, phrases, ship, drones and the
-satellite picture are protected. This one is called **TALAIA** (a watchtower, in
-Catalan). It has its own emblem, station (31), coast, closed zone, ship, drones,
+satellite picture are protected. This one is called **WATCHTOWER**. It has its own emblem, station (31), coast, closed zone, ship, drones,
 barges, officer, pilot, goat and texts. Composition, proportions, colours and
 rhythm follow the frames.
 
@@ -89,8 +88,8 @@ to the frame. The thin display words are own strokes.
 
 ```bash
 node oblivion-tower-desk/test.js
-node oblivion-tower-desk/capture.js /tmp/talaia          # all states
-node oblivion-tower-desk/capture.js --run /tmp/talaia    # real input, 1440 and 360 px
+node oblivion-tower-desk/capture.js /tmp/watchtower          # all states
+node oblivion-tower-desk/capture.js --run /tmp/watchtower    # real input, 1440 and 360 px
 uv run --with numpy,numba,pillow oblivion-tower-desk/terrain.py
 ```
 

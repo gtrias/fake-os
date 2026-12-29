@@ -9,15 +9,15 @@ const HERE = import.meta.dirname;
 const words = (a, b = "") => `(S) => { S.sign = [${JSON.stringify(a)}, ${JSON.stringify(b)}]; }`;
 // name: [frame, part of the frame (x, y, w, h), svg, part of the svg, size of the svg's box, state]
 const SHOTS = {
-  s1_room: ["s1_sign_room.png", [0, 0, 1021, 434], "room-svg", [0, 0, 1021, 434], `PENYAL.hold("room", ${words("LISTENING")})`],
-  s1_sign: ["s1_sign_room.png", [270, 170, 330, 264], "room-svg", [270, 170, 330, 264], `PENYAL.hold("room", ${words("LISTENING")})`],
-  s1_terminal: ["s1_terminal_text.png", [180, 0, 790, 434], "sta", [0, 0, 790, 434], `PENYAL.hold("station", ${words("YOU MAY", "ASK MORE WITH FEWER")}); document.querySelector("#sta-text").innerHTML = glass(["YOU MAY", "ASK MORE", "WITH A NUMBER"])`],
-  s1_printer: ["s1_room_terminal.png", [650, 0, 335, 434], "sta", [0, 0, 790, 640], `PENYAL.hold("station", ${words("WAIT")}); document.querySelector("#sta-text").innerHTML = glass(["WAIT"])`],
-  s2_map: ["s2_map_search_f088.png", [100, 0, 780, 434], "map-svg", [0, 0, 1560, 880], `PENYAL.hold("map", (S) => { S.tubes = BASE.concat(STATES[4][1]); })`],
-  s3_room: ["s3_view_room.png", [0, 0, 1021, 434], "eye-svg", [0, 0, 1021, 434], `PENYAL.hold("eye"); PENYAL.eye.on = false; paintEye()`],
-  s3_circle: ["s3_view_circle.png", [0, 0, 1021, 434], "eye-svg", [0, 0, 1021, 434], `PENYAL.hold("eye"); PENYAL.aim(515, 217, 214)`],
-  s4_voice: ["s4_speaker.png", [0, 0, 1021, 434], "voice-svg", [0, 0, 1021, 434], `PENYAL.hold("voice")`],
-  s5_lamps: ["s5_lamps.png", [270, 70, 440, 250], "lamps-svg", [0, 0, 440, 250], `PENYAL.hold("lamps", (S) => { S.phase = "tongue"; S.road = ROADS[0]; }); CAPS.forEach((c, i) => [0, 1].forEach((n) => $("cap-" + n + "-" + i).setAttribute("fill", HUE[c])))`],
+  s1_room: ["s1_sign_room.png", [0, 0, 1021, 434], "room-svg", [0, 0, 1021, 434], `CRAG.hold("room", ${words("LISTENING")})`],
+  s1_sign: ["s1_sign_room.png", [270, 170, 330, 264], "room-svg", [270, 170, 330, 264], `CRAG.hold("room", ${words("LISTENING")})`],
+  s1_terminal: ["s1_terminal_text.png", [180, 0, 790, 434], "sta", [0, 0, 790, 434], `CRAG.hold("station", ${words("YOU MAY", "ASK MORE WITH FEWER")}); document.querySelector("#sta-text").innerHTML = glass(["YOU MAY", "ASK MORE", "WITH A NUMBER"])`],
+  s1_printer: ["s1_room_terminal.png", [650, 0, 335, 434], "sta", [0, 0, 790, 640], `CRAG.hold("station", ${words("WAIT")}); document.querySelector("#sta-text").innerHTML = glass(["WAIT"])`],
+  s2_map: ["s2_map_search_f088.png", [100, 0, 780, 434], "map-svg", [0, 0, 1560, 880], `CRAG.hold("map", (S) => { S.tubes = BASE.concat(STATES[4][1]); })`],
+  s3_room: ["s3_view_room.png", [0, 0, 1021, 434], "eye-svg", [0, 0, 1021, 434], `CRAG.hold("eye"); CRAG.eye.on = false; paintEye()`],
+  s3_circle: ["s3_view_circle.png", [0, 0, 1021, 434], "eye-svg", [0, 0, 1021, 434], `CRAG.hold("eye"); CRAG.aim(515, 217, 214)`],
+  s4_voice: ["s4_speaker.png", [0, 0, 1021, 434], "voice-svg", [0, 0, 1021, 434], `CRAG.hold("voice")`],
+  s5_lamps: ["s5_lamps.png", [270, 70, 440, 250], "lamps-svg", [0, 0, 440, 250], `CRAG.hold("lamps", (S) => { S.phase = "tongue"; S.road = ROADS[0]; }); CAPS.forEach((c, i) => [0, 1].forEach((n) => $("cap-" + n + "-" + i).setAttribute("fill", HUE[c])))`],
 };
 
 const args = process.argv.slice(2);

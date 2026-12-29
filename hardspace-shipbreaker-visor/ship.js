@@ -38,8 +38,8 @@ const SHIP = (() => {
     { name: "Joss Merrow", what: "engineer", watch: "12 to 4", now: 58, reply: "I played cards, and only for money. At four I was off, and by five past I was asleep." },
     { name: "Ruben Aske", what: "mate", watch: "4 to 8", now: 66, right: true, reply: "Nineteen years! I went to hospital in the middle of that game, and then she was sold. Please do not move anything. It is Sella's turn." }
   ];
-  const LID = "White: me. Black: Sella, at Harrow Light. By radio, one move a night, at half past four.";
-  const LAST = "From Harrow Light, for whoever found the board: knight to f6. Tell Ruben that I have had time to think about it.";
+  const LID = "White: me. Black: Sella, at Tarrock Light. By radio, one move a night, at half past four.";
+  const LAST = "From Tarrock Light, for whoever found the board: knight to f6. Tell Ruben that I have had time to think about it.";
 
   const fresh = () => ({
     level: { power: 1, fuel: 1, cool: 1, air: 1, core: 1 }, open: {}, lost: [], known: {}, sounded: false,

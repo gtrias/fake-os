@@ -4,8 +4,8 @@
    the lost book. The order camera, category, net, boxes, red strip and the two
    times between -003.478, -002.612 and -001.145 come from the frames (A-). */
 
-FILAT.screens.scan = (() => {
-  const { $, deck, wake, beep } = FILAT, { line, col } = FACES, { book, doors, get } = PEOPLE;
+YARN.screens.scan = (() => {
+  const { $, deck, wake, beep } = YARN, { line, col } = FACES, { book, doors, get } = PEOPLE;
   const GREEN = "#62ca5c", RED = "#d2512f";
   const NET = -3.478, BOXES = -2.612, RESULT = -1.145, BEGIN = -4.2;   // seconds on the counter
   const PARTS = [["hair", "hair line", 2, 4, 1, 1], ["eyes", "eyes", 4, 7, 1, 1], ["mouth", "mouth", 2, 6, 2, 1]]; // name, text, columns, rows over and under its line
@@ -48,7 +48,7 @@ FILAT.screens.scan = (() => {
     for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${r() < .5 ? "255,255,255" : "70,90,95"},${.05 * r()})`; c.fillRect(W * r(), 460 * r(), 4 + 60 * r() * r(), 20 + 190 * r()); }
     c.strokeStyle = "rgba(60,80,84,.4)"; c.lineWidth = 3; for (let x = 60; x < W; x += 236) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 2, 460); c.stroke(); } c.beginPath(); c.moveTo(0, 208); c.lineTo(W, 214); c.stroke();
     const dx = W / 2 + 6; c.fillStyle = ["#40606a", "#6a4a3c", "#4c5a40"][S.door]; c.fillRect(dx - 196, 24, 392, 440); c.fillStyle = "rgba(10,16,18,.35)"; for (const x of [-170, 14]) c.fillRect(dx + x, 50, 156, 420); c.strokeStyle = "rgba(20,28,30,.7)"; c.lineWidth = 8; c.strokeRect(dx - 196, 24, 392, 460);
-    c.fillStyle = "#eef0e6"; c.fillRect(dx + 214, 92, 74, 52); c.fillStyle = "#26363a"; c.font = "700 34px 'Filat Mono', monospace"; c.textAlign = "center"; c.fillText(["12", "3", "40"][S.door], dx + 251, 130);
+    c.fillStyle = "#eef0e6"; c.fillRect(dx + 214, 92, 74, 52); c.fillStyle = "#26363a"; c.font = "700 34px 'Yarn Mono', monospace"; c.textAlign = "center"; c.fillText(["12", "3", "40"][S.door], dx + 251, 130);
     for (const x of [dx - 560, dx + 420]) { c.fillStyle = "#3a4c54"; c.fillRect(x, 56, 150, 190); c.fillStyle = "rgba(190,220,226,.35)"; c.fillRect(x + 8, 64, 63, 84); c.fillRect(x + 79, 64, 63, 84); c.fillRect(x + 8, 156, 63, 82); c.fillStyle = "#d9dccf"; c.fillRect(x - 10, 246, 170, 12); }
     S.order.forEach((id, i) => { const p = get(id), g = FACES.shape(p), z = .5; c.save(); c.translate(VIEW[2] / 2 + 18 + i * GAP - g.cx * z, 212 + (p.seed % 5) * 4 - g.eyeY * z); c.scale(z, z); FACES.person(c, p); c.restore(); });
     c.fillStyle = "rgba(196,222,228,.2)"; c.fillRect(0, 0, W, 460);
@@ -62,7 +62,7 @@ FILAT.screens.scan = (() => {
     c.save(); c.beginPath(); c.roundRect(x, y, w, h, [6, 6, 10, 44]); c.clip(); c.drawImage(img, S.pan * GAP * k, 0, w * k, h * k, x, y, w, h);
     if (S.flash > 0) { c.fillStyle = `rgba(240,250,255,${Math.min(1, S.flash * 3)})`; c.fillRect(x, y, w, h); }
     c.strokeStyle = "rgba(74,196,104,.95)"; c.lineWidth = 3; c.beginPath(); for (const v of [220, 1009]) { c.moveTo(v, y); c.lineTo(v, y + h); } for (const v of [124, 451]) { c.moveTo(x, v); c.lineTo(x + w, v); } c.stroke();
-    c.font = "21px 'Filat Mono', monospace"; c.textAlign = "center"; c.letterSpacing = "4px";
+    c.font = "21px 'Yarn Mono', monospace"; c.textAlign = "center"; c.letterSpacing = "4px";
     S.order.forEach((id, i) => { const name = S.known[id]; if (!name) return; const X = 615 + (i - S.pan) * GAP; c.fillStyle = "rgba(5,20,8,.78)"; c.fillRect(X - 128, 461, 256, 36); c.fillStyle = GREEN; c.fillText(name, X + 2, 487); });
     c.letterSpacing = "0px"; c.restore();
     c.save(); c.fillStyle = "#b9aea4"; c.font = "17px 'Helvetica Neue', Arimo, 'Liberation Sans', Arial, sans-serif"; c.textAlign = "center"; c.translate(1229, 260); c.rotate(-Math.PI / 2); c.fillText("QUAY UNIT 7", 150, 0); c.fillText("REF. No. 0" + (S.door + 1) + "7 / " + door().place.split(",")[0].toUpperCase(), -120, 0); c.restore();
@@ -81,13 +81,13 @@ FILAT.screens.scan = (() => {
     c.restore();
     const thumb = strip(book[S.state === "result" && S.found ? book.indexOf(S.found) : S.seen % book.length]), img = (y, h) => c.drawImage(thumb, 0, y * 2, 96, h * 2, 0, y, 48, h);
     img(0, 106); img(156, 150); img(356, 151);
-    c.fillStyle = "#050810"; c.fillRect(0, 106, 48, 50); c.fillRect(0, 306, 48, 50); c.fillStyle = "rgba(150,190,180,.7)"; c.font = "11px 'Filat Mono', monospace"; c.textAlign = "left"; c.fillText(String(S.seen % book.length + 1).padStart(3, "0"), 4, 130); c.fillText("book", 4, 334);
+    c.fillStyle = "#050810"; c.fillRect(0, 106, 48, 50); c.fillRect(0, 306, 48, 50); c.fillStyle = "rgba(150,190,180,.7)"; c.font = "11px 'Yarn Mono', monospace"; c.textAlign = "left"; c.fillText(String(S.seen % book.length + 1).padStart(3, "0"), 4, 130); c.fillText("book", 4, 334);
     c.strokeStyle = wire ? "rgba(74,190,70,.74)" : "rgba(70,176,72,.8)"; c.lineWidth = 2.2; c.beginPath();
     for (let i = 0; i <= 10; i++) { c.moveTo(col(i), 0); c.lineTo(col(i), 507); } c.moveTo(48, 0); c.lineTo(48, 507);
     for (let n = 17; n <= 27; n++) { c.moveTo(48, line(n)); c.lineTo(674, line(n)); } c.stroke();
-    c.fillStyle = "rgba(176,196,200,.85)"; c.font = "15px 'Filat Mono', monospace"; for (let n = 18; n <= 27; n++) c.fillText(n, 74, line(n) - 10);
+    c.fillStyle = "rgba(176,196,200,.85)"; c.font = "15px 'Yarn Mono', monospace"; for (let n = 18; n <= 27; n++) c.fillText(n, 74, line(n) - 10);
     if (S.state === "fit" || S.state === "search") boxes(c);
-    c.fillStyle = GREEN; c.fillRect(0, 507, 677, 29); c.fillStyle = "#0f320d"; c.font = "31px 'Filat Mono', monospace"; c.letterSpacing = "10px";
+    c.fillStyle = GREEN; c.fillRect(0, 507, 677, 29); c.fillStyle = "#0f320d"; c.font = "31px 'Yarn Mono', monospace"; c.letterSpacing = "10px";
     c.fillText({ house: "HOUSE PICTURE", boat: "BOAT PICTURE" }[S.view] ?? (wire ? "FACE NET ON" : "FACE PICTURE TAKEN"), 16, 533); c.letterSpacing = "0px";
   }
   const frameOf = ([n, , a, b, over, under]) => { const v = S.box[n]; return [col(a), line(v - over), col(b) - col(a), line(v + under) - line(v - over)]; };
@@ -109,7 +109,7 @@ FILAT.screens.scan = (() => {
   function house(c) {
     c.fillStyle = T(1); c.fillRect(102, 0, 570, 507); c.fillStyle = T(.86); c.fillRect(170, 40, 430, 360); c.fillStyle = T(.3); c.beginPath(); c.moveTo(150, 46); c.lineTo(210, -30); c.lineTo(560, -30); c.lineTo(620, 46); c.fill();
     const r = FACES.dice(S.door + 9); for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const x = 200 + i * 98, y = 72 + j * 118; c.fillStyle = T(.12 + .2 * r()); c.fillRect(x, y, 62, 84); c.strokeStyle = T(.98); c.lineWidth = 5; c.strokeRect(x, y, 62, 84); c.beginPath(); c.moveTo(x + 31, y); c.lineTo(x + 31, y + 84); c.moveTo(x, y + 34); c.lineTo(x + 62, y + 34); c.stroke(); if (r() < .5) { c.fillStyle = T(.4); c.fillRect(x - 6, y + 84, 74, 12); } }
-    c.fillStyle = T(.18); c.beginPath(); c.roundRect(342, 312, 86, 100, [43, 43, 0, 0]); c.fill(); c.fillStyle = T(.1); c.font = "700 30px 'Filat Mono', monospace"; c.textAlign = "center"; c.fillText(["12", "3", "40"][S.door], 385, 306); c.textAlign = "left";
+    c.fillStyle = T(.18); c.beginPath(); c.roundRect(342, 312, 86, 100, [43, 43, 0, 0]); c.fill(); c.fillStyle = T(.1); c.font = "700 30px 'Yarn Mono', monospace"; c.textAlign = "center"; c.fillText(["12", "3", "40"][S.door], 385, 306); c.textAlign = "left";
     c.fillStyle = T(.62); c.fillRect(102, 400, 570, 20); water(c, 420);
   }
   function water(c, y0) { c.fillStyle = T(.34); c.fillRect(102, y0, 570, 507 - y0); c.lineCap = "round"; const r = FACES.dice(77); for (let i = 0; i < 90; i++) { const y = y0 + (507 - y0) * r(), x = 102 + 570 * r(), w = 12 + 60 * r(); c.strokeStyle = T(.2 + .6 * r()); c.lineWidth = 2 + 2 * r(); c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + w / 2, y - 6, x + w, y); c.stroke(); } }
@@ -117,14 +117,14 @@ FILAT.screens.scan = (() => {
     c.fillStyle = T(.95); c.fillRect(102, 0, 570, 507); c.fillStyle = T(.8); c.fillRect(102, 150, 570, 120); water(c, 270); if (!door().boat) return;
     c.fillStyle = T(.1); c.beginPath(); c.moveTo(150, 286); c.quadraticCurveTo(170, 392, 262, 398); c.lineTo(540, 398); c.quadraticCurveTo(620, 380, 646, 266); c.quadraticCurveTo(560, 312, 400, 312); c.quadraticCurveTo(240, 312, 150, 286); c.fill(); c.strokeStyle = T(1); c.lineWidth = 7; c.beginPath(); c.moveTo(160, 304); c.quadraticCurveTo(250, 330, 400, 330); c.quadraticCurveTo(560, 330, 638, 286); c.stroke();
     c.fillStyle = T(.88); c.fillRect(270, 214, 190, 100); c.fillStyle = T(.2); for (const x of [286, 346, 406]) c.fillRect(x, 232, 42, 42); c.fillStyle = T(.4); c.fillRect(256, 200, 220, 18); c.fillRect(500, 120, 9, 200); c.fillStyle = T(.55); c.beginPath(); c.moveTo(509, 124); c.lineTo(580, 146); c.lineTo(509, 168); c.fill();
-    c.fillStyle = T(1); c.font = "700 27px 'Filat Mono', monospace"; c.fillText(/: (\w+)/.exec(door().boat[0])[1].toUpperCase(), 330, 374);
+    c.fillStyle = T(1); c.font = "700 27px 'Yarn Mono', monospace"; c.fillText(/: (\w+)/.exec(door().boat[0])[1].toUpperCase(), 330, 374);
   }
 
   /* ---- the column of text ---- */
   const HEAD = () => [`Quay patrol: door ${S.door + 1} of ${doors.length}`, `lost thing -0.04${S.door + 1}7`, "Looking for the owner of", `one ${door().short}`];
   function lines(el, text) { const want = text.join("\n"); if (el.textContent !== want) el.textContent = want; }
   function column() {
-    const st = S.state, all = HEAD().join("\n"), text = all.slice(0, FILAT.calm ? all.length : Math.floor(S.shown));
+    const st = S.state, all = HEAD().join("\n"), text = all.slice(0, YARN.calm ? all.length : Math.floor(S.shown));
     lines($("head"), text.split("\n"));
     $("title").textContent = st === "pick" ? "LOOK UP WHAT" : "COMPARE";
     const left = search(S.box), done = st === "search" ? Math.floor((S.est - BOXES) / (RESULT - BOXES) * 3.6) : 3;
@@ -156,14 +156,14 @@ FILAT.screens.scan = (() => {
         : S.found ? `In the book: ${name}, lost ${S.found.lost}.` : "All three boxes were full. This person is not in the lost book."), loose.length ? [again, else_, give] : S.found?.lost === d.thing ? [give, else_] : [else_, give]);
     }
     if (S.state === "given") deck("Given back", S.said, [["next", S.door + 1 < doors.length ? "Go to the next door" : "End the shift", () => next(), "Enter"]]);
-    if (S.state === "end") deck("The shift is over", `${S.back} things are home again. You compared ${S.tries} ${S.tries === 1 ? "face" : "faces"} and offered ${S.wrong === 0 ? "nothing to the wrong person" : `something to the wrong person ${S.wrong} ${S.wrong === 1 ? "time" : "times"}`}.`, [["taxi", "Take the taxi home", () => FILAT.open("taxi")], ["new", "Another shift", () => { begin(); }]]);
+    if (S.state === "end") deck("The shift is over", `${S.back} things are home again. You compared ${S.tries} ${S.tries === 1 ? "face" : "faces"} and offered ${S.wrong === 0 ? "nothing to the wrong person" : `something to the wrong person ${S.wrong} ${S.wrong === 1 ? "time" : "times"}`}.`, [["taxi", "Take the taxi home", () => YARN.open("taxi")], ["new", "Another shift", () => { begin(); }]]);
   }
   function go(state) { S.state = state; if (state === "camera") { S.note = null; S.view = "face"; S.found = null; } column(); ask(); wake(); }   // the column first: a hidden button takes no focus
-  function turn(d) { if (S.state !== "camera") return; S.at = Math.max(0, Math.min(2, S.at + d)); if (FILAT.calm) S.pan = S.at; beep(320, .04); $("camera").setAttribute("aria-label", `Camera: person ${S.at + 1} of 3 at ${door().place}`); wake(); }
-  function shoot() { S.flash = FILAT.calm ? 0 : .35; S.pan = S.at; S.shown = 0; S.note = null; S.view = "face"; S.said = null; beep(1200, .05); beep(240, .16, "sawtooth", .03, 90); go("pick"); }
+  function turn(d) { if (S.state !== "camera") return; S.at = Math.max(0, Math.min(2, S.at + d)); if (YARN.calm) S.pan = S.at; beep(320, .04); $("camera").setAttribute("aria-label", `Camera: person ${S.at + 1} of 3 at ${door().place}`); wake(); }
+  function shoot() { S.flash = YARN.calm ? 0 : .35; S.pan = S.at; S.shown = 0; S.note = null; S.view = "face"; S.said = null; beep(1200, .05); beep(240, .16, "sawtooth", .03, 90); go("pick"); }
   function look(what) {
     if (S.state !== "pick") return; beep(700, .05);
-    if (what === "face") { S.view = "face"; S.state = "mesh"; S.est = BEGIN; S.net = 0; S.box = { hair: 21, eyes: 24, mouth: 23 }; S.on = "hair"; S.found = null; if (FILAT.calm) S.est = NET; ask(); }
+    if (what === "face") { S.view = "face"; S.state = "mesh"; S.est = BEGIN; S.net = 0; S.box = { hair: 21, eyes: 24, mouth: 23 }; S.on = "hair"; S.found = null; if (YARN.calm) S.est = NET; ask(); }
     else { S.view = what; S.note = door()[what] ?? ["No boat at this door.", "They walk."]; $("text").textContent = S.note.join(" "); }
     wake();
   }
@@ -190,9 +190,9 @@ FILAT.screens.scan = (() => {
     if (S.pan !== S.at) { const d = S.at - S.pan, m = dt * 3.2; S.pan = Math.abs(d) <= m ? S.at : S.pan + Math.sign(d) * m; busy = true; }
     if (S.state !== "camera" && S.shown < 110) { S.shown += dt * 62; busy = true; }
     if (S.state === "mesh") {
-      S.est += dt; busy = true; S.net = Math.min(1, (S.est - BEGIN) / (NET - BEGIN)); if (FILAT.calm) S.net = 1;
+      S.est += dt; busy = true; S.net = Math.min(1, (S.est - BEGIN) / (NET - BEGIN)); if (YARN.calm) S.net = 1;
       if (S.est >= BOXES) { S.est = BOXES; S.state = "fit"; beep(900, .05); ask(); }
-    } else if (S.state === "search") { S.est += dt; busy = true; const seen = FILAT.calm ? S.seen : Math.floor(S.t * 9); if (seen !== S.seen) { S.seen = seen; beep(1400, .015, "square", .02); } if (S.est >= RESULT) result(); }
+    } else if (S.state === "search") { S.est += dt; busy = true; const seen = YARN.calm ? S.seen : Math.floor(S.t * 9); if (seen !== S.seen) { S.seen = seen; beep(1400, .015, "square", .02); } if (S.est >= RESULT) result(); }
     return busy;
   }
   function draw() { if (S.state === "camera" || S.state === "end") drawCamera(); else drawPhoto(); column(); }
@@ -212,7 +212,7 @@ FILAT.screens.scan = (() => {
   /* ---- pointer: a tap on a person, a drag on a box ---- */
   const spot = (e, el, w, h) => { const r = el.getBoundingClientRect(), k = Math.max(r.width / w, r.height / h); return [(e.clientX - r.left - r.width / 2) / k + w / 2, (e.clientY - r.top - r.height / 2) / k + h / 2]; };   // object-fit: cover
   function init() {
-    camera = FILAT.sheet("camera", 1280, 536); photo = FILAT.sheet("photo", 677, 536); arrive();
+    camera = YARN.sheet("camera", 1280, 536); photo = YARN.sheet("photo", 677, 536); arrive();
     for (const n of ["face", "house", "boat"]) $("cat-" + n).addEventListener("click", () => { if (S.state === "pick") look(n); });
     $("camera").addEventListener("click", (e) => { if (S.state !== "camera") return; const i = Math.max(0, Math.min(2, Math.round(S.pan + (spot(e, $("camera"), 1280, 536)[0] - 615) / GAP))); if (i === S.at) shoot(); else turn(i - S.at); });
     const el = $("photo");

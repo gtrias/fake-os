@@ -1,4 +1,4 @@
-/* OBAGA. The picture is a canvas; its controls are real buttons that lie over it, and the same actions are below. */
+/* NORTHSLOPE. The picture is a canvas; its controls are real buttons that lie over it, and the same actions are below. */
 :root { --night: #0d0b0d; --panel: #2f2a30; --line: #6b6570; --text: #efe9ee; --soft: #c4bcc6; --green: #1ac834; --ink: #07120a; --lamp: #e0621f; --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
 * { box-sizing: border-box; }
 html { background: var(--night); color-scheme: dark; }

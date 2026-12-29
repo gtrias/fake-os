@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, one browser for all states, plus real
-   runs by keyboard and by pointer. States come from window.ARGILA.* (not film
+   runs by keyboard and by pointer. States come from window.CLAY.* (not film
    UI). A picture is the element of the page, at two device pixels each.
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
@@ -45,7 +45,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const profile = fs.mkdtempSync("/tmp/capture-argila-");
+  const profile = fs.mkdtempSync("/tmp/capture-clay-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu", "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
     const debug = await new Promise((resolve, reject) => {
@@ -76,7 +76,7 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : 900, deviceScaleFactor: 2, mobile: width < 640 });
       await send("Page.navigate", { url: `${origin}/westworld-delos/` });
-      for (let i = 0; i < 60 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.ARGILA", returnByValue: true })).result?.value; i++) await sleep(100);
+      for (let i = 0; i < 60 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.CLAY", returnByValue: true })).result?.value; i++) await sleep(100);
       await run("document.fonts.ready.then(() => 1)"); await sleep(250);
     };
     for (const d of ["Page", "Runtime", "Log", "Network"]) await send(d + ".enable");
@@ -84,7 +84,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [element, script, width = 1400] = STATES[name];
       await open(width, true);
-      await run(`{ const { S, act, step, hold, draw, redraw } = window.ARGILA; hold(); document.querySelector('.dock').style.position = 'static'; ${script}; S.shown = S.draft.slice(); redraw('all'); draw(); }`);
+      await run(`{ const { S, act, step, hold, draw, redraw } = window.CLAY; hold(); document.querySelector('.dock').style.position = 'static'; ${script}; S.shown = S.draft.slice(); redraw('all'); draw(); }`);
       await sleep(250);
       const box = await run(`(() => { const e = document.documentElement, r = ${element ? `document.querySelector('${element}').getBoundingClientRect()` : "{ x: 0, y: 0, width: innerWidth, height: e.scrollHeight }"}; return { x: r.x, y: r.y + ${element ? "scrollY" : 0}, width: r.width, height: r.height, over: e.scrollWidth - innerWidth }; })()`);
       const { over, ...rect } = box;
@@ -113,7 +113,7 @@ async function runs({ open, run, send, problems }) {
   const mouse = (type, x, y) => send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons: type === "mouseReleased" ? 0 : 1, clickCount: 1 });
   const point = (sel, fx = .5, fy = .5) => run(`(() => { const e = document.querySelector('${sel}'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + r.width * ${fx}, r.y + r.height * ${fy}]; })()`);
   const click = async (sel, fx, fy) => { const [x, y] = await point(sel, fx, fy); await mouse("mousePressed", x, y); await mouse("mouseReleased", x, y); await sleep(140); };
-  const state = () => run("({ sel: ARGILA.NAMES[ARGILA.S.sel], v: ARGILA.S.draft[ARGILA.S.sel], saved: ARGILA.S.saved[ARGILA.S.who][ARGILA.S.sel], over: !!ARGILA.S.over, view: ARGILA.S.view, step: ARGILA.S.hand.step, hour: ARGILA.S.room.hour, who: ARGILA.S.who, said: document.getElementById('answer').textContent, focus: document.activeElement.id })");
+  const state = () => run("({ sel: CLAY.NAMES[CLAY.S.sel], v: CLAY.S.draft[CLAY.S.sel], saved: CLAY.S.saved[CLAY.S.who][CLAY.S.sel], over: !!CLAY.S.over, view: CLAY.S.view, step: CLAY.S.hand.step, hour: CLAY.S.room.hour, who: CLAY.S.who, said: document.getElementById('answer').textContent, focus: document.activeElement.id })");
   for (const [width, reduce] of [[1440, false], [360, true]]) {
     const tag = `${width} px${reduce ? ", reduced motion" : ""}: `;
     await open(width, reduce);
@@ -133,7 +133,7 @@ async function runs({ open, run, send, problems }) {
     const hit = await run("(() => { const e = document.getElementById('bars'); e.scrollIntoView({ block: 'center' }); const m = e.getScreenCTM(); return [m.a * 1080 + m.e, m.d * 790 + m.f, m.d * 660 + m.f]; })()");
     await mouse("mousePressed", hit[0], hit[1]); await mouse("mouseMoved", hit[0], hit[2]); await mouse("mouseReleased", hit[0], hit[2]); await sleep(200); s = await state();
     want(s.sel === "Quick mind" && s.v === 11, tag + `dragging the first column sets it (${s.sel} ${s.v})`);
-    const w = await run("(() => { const e = document.getElementById('wheel'); e.scrollIntoView({ block: 'center' }); const m = e.getScreenCTM(), a = (4.74 + 6 * 20) * Math.PI / 180, p = (r) => [m.a * (483 + r * Math.sin(a)) + m.e, m.d * (547 - r * Math.cos(a)) + m.f]; return [ARGILA.NAMES[20], ARGILA.S.draft[20], ...p(360), ...p(405)]; })()");
+    const w = await run("(() => { const e = document.getElementById('wheel'); e.scrollIntoView({ block: 'center' }); const m = e.getScreenCTM(), a = (4.74 + 6 * 20) * Math.PI / 180, p = (r) => [m.a * (483 + r * Math.sin(a)) + m.e, m.d * (547 - r * Math.cos(a)) + m.f]; return [CLAY.NAMES[20], CLAY.S.draft[20], ...p(360), ...p(405)]; })()");
     await mouse("mousePressed", w[2], w[3]); await mouse("mouseMoved", w[4], w[5]); await mouse("mouseReleased", w[4], w[5]); await sleep(200); s = await state();
     want(s.sel === w[0] && s.v === w[1] + 5, tag + `dragging a name outwards raises it (${s.sel} ${s.v})`);
     await click("#tab-field"); await click("#hand", .5, .3945); s = await state();

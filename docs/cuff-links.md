@@ -1,10 +1,10 @@
-# CORRIOL — homage to the wrist map of Death Stranding (2019)
+# FOOTPATH — homage to the wrist map of Death Stranding (2019)
 
 ## Intent
 
 Rebuild the map that the wrist device of Death Stranding projects, with the screens around it, and let the visitor use it for what it is for: carry something to somebody, on foot. The dossier is `memory/research/cuff-links.md`; the frames are in `refs/cuff-links/`.
 
-The dossier asks for a homage. Places, slopes and colours are measured. The name, the country, its houses and people, the things, the signs, the seal, the rose, the letters and every text are the tribute's. *Corriol* is Catalan for a narrow path made by walking, and also for a plover, the small bird of the seal.
+The dossier asks for a homage. Places, slopes and colours are measured. The name, the country, its houses and people, the things, the signs, the seal, the rose, the letters and every text are the tribute's. A *footpath* is a narrow path made by walking. The bird of the seal is a plover, a small one that runs along the ground.
 
 ## Goals / Non-goals / Anti-goals
 

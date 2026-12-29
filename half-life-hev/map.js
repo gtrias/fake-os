@@ -1,5 +1,5 @@
 "use strict";
-/* CLOSCA — the works. Only geometry and places: no screen, no rules.
+/* CARAPACE — the works. Only geometry and places: no screen, no rules.
    Metres; x east, y up, z south. The place is carved out of solid rock with boxes:
    ROOM opens, FILL closes, and a later line wins over an earlier one. */
 (() => {

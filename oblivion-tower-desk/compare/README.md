@@ -1,4 +1,4 @@
-# TALAIA — comparisons against the reference frames
+# WATCHTOWER — comparisons against the reference frames
 
 Frames in `../../refs/oblivion-tower-desk/`: `gm_*` from
 <https://gmunk.com/Oblivion-GFX>, `fg_*` from
@@ -7,7 +7,7 @@ Frames in `../../refs/oblivion-tower-desk/`: `gm_*` from
 first; the agent name says what it is.
 
 Captures: `node oblivion-tower-desk/capture.js <out-dir>`, headless Chrome at
-1280 px with reduced motion. States are set with `window.TALAIA`, not film UI.
+1280 px with reduced motion. States are set with `window.WATCHTOWER`, not film UI.
 Frame above or on the left, build below or on the right, same crop and scale.
 
 - `compare_1_table` to `compare_4_table_right` — `gm_table_02`, clean render: whole and by columns.

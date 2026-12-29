@@ -1,5 +1,5 @@
 "use strict";
-/* GUALDA — tribute to the targeting computer of Star Wars (1977).
+/* SAFFRON — tribute to the targeting computer of Star Wars (1977).
    Labels as in the dossier: A- = measured on a frame, I = inference.
 
    The picture is computed, not traced. The unit of time is the film frame:
@@ -364,7 +364,7 @@
   }
 
   /* Hooks for tests and captures, not film UI. */
-  window.GUALDA = {
+  window.SAFFRON = {
     G, count, framesTo, barAt, wallAt, ribsAt, scene, state, advance, run, fire, hold, display, reset, draw, LATE, EARLY,
     /* Draws one film frame of a run; after = frames since zero. */
     show(n, after = 0) {

@@ -1,5 +1,5 @@
 "use strict";
-/* What happens in BALMA, without a page: the bones, the two waves, the talk, the sand and the people under it. */
+/* What happens in GROTTO, without a page: the bones, the two waves, the talk, the sand and the people under it. */
 (function (root) {
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
   const toward = (v, to, step) => v < to ? Math.min(to, v + step) : Math.max(to, v - step);

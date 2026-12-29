@@ -1,5 +1,5 @@
 "use strict";
-/* CALITJA, the recording: a bakery at four in the morning, drawn as a cloud of
+/* HAZE, the recording: a bakery at four in the morning, drawn as a cloud of
    points. Own scene, own people, own objects.
 
    Every surface is sampled once into points. Each point carries three colours,

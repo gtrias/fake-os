@@ -1,4 +1,4 @@
-# ESTOA — homage to the screens of Stories Untold (2017)
+# EBBTIDE — homage to the screens of Stories Untold (2017)
 
 ## Intent
 
@@ -8,8 +8,8 @@ of instruments and a shore radio. Places, bend, colours and times are measured o
 dossier is `memory/research/stories-untold.md`. The frames are in `refs/stories-untold/`.
 
 It is a homage, not a copy. The name, the adventure, the title picture, the seal, the labels, the
-photographs, the box and the lettering are the tribute's own. *Estoa* is Catalan for slack water, the
-short time between two tides when nothing moves.
+photographs, the box and the lettering are the tribute's own. The *ebb tide* is the water going out;
+the adventure happens in the slack water after it, when nothing moves.
 
 ## Goals / Non-goals / Anti-goals
 

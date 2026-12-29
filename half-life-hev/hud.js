@@ -1,5 +1,5 @@
 "use strict";
-/* CLOSCA — the display of the suit. It draws light, not paint: the canvas is added to the scene
+/* CARAPACE — the display of the suit. It draws light, not paint: the canvas is added to the scene
    (mix-blend-mode in style.css), so an intensity of 100 out of 255 is a darker amber, never a transparent one.
    Positions follow the published client code and agree with the frames to 2 px at 1024 x 768;
    figures, cross, silhouette, lamp, tools and signs are our own drawings. */
@@ -158,11 +158,11 @@
   function ride(still) {
     const t = G.t, up = still ? (t < 4.5 ? 1 : 0) : Math.min(1, Math.max(0, (t - .5) / .5)) * Math.min(1, Math.max(0, 5 - t));
     if (up > 0) {                                                             /* the name, in thin letters set far apart */
-      const word = "CLOSCA", wide = Math.min(W * .25, 480), size = wide * .083; c.strokeStyle = light([176, 176, 176], 255 * up); c.lineWidth = Math.max(1.6, size * .16); c.lineCap = "butt"; c.lineJoin = "miter";
-      const letters = { C: "M10 1.5L7 0H3L0 3V7L3 10H7L10 8.5", L: "M0 0V10H8", O: "M3 0H7L10 3V7L7 10H3L0 7V3Z", S: "M10 1H3L0 3L10 7L7 9H0", A: "M0 10L5 0L10 10" };
-      [...word].forEach((ch, i) => at(W / 2 - wide / 2 + i * (wide - size) / 5, H * .5 - size / 2, () => { c.scale(size / 10, size / 10); c.lineWidth = 1.5; c.stroke(path(letters[ch])); }));
+      const word = "CARAPACE", wide = Math.min(W * .25, 480), size = wide * .083; c.strokeStyle = light([176, 176, 176], 255 * up); c.lineWidth = Math.max(1.6, size * .16); c.lineCap = "butt"; c.lineJoin = "miter";
+      const letters = { C: "M10 1.5L7 0H3L0 3V7L3 10H7L10 8.5", L: "M0 0V10H8", O: "M3 0H7L10 3V7L7 10H3L0 7V3Z", S: "M10 1H3L0 3L10 7L7 9H0", A: "M0 10L5 0L10 10", R: "M0 10V0H7L10 3V4L7 6H0M5 6L10 10", P: "M0 10V0H7L10 3V4L7 7H0", E: "M10 0H0V10H10M0 5H7" };
+      [...word].forEach((ch, i) => at(W / 2 - wide / 2 + i * (wide - size) / (word.length - 1), H * .5 - size / 2, () => { c.scale(size / 10, size / 10); c.lineWidth = 1.5; c.stroke(path(letters[ch])); }));
     }
-    written(["Fondalta Geothermal Works", "Shaft Two, Gallery 3"], H * .497, 14, { at: 5.6, each: .01, hold: 4.4, fade: 1 }, still);
+    written(["Deepwell Geothermal Works", "Shaft Two, Gallery 3"], H * .497, 14, { at: 5.6, each: .01, hold: 4.4, fade: 1 }, still);
     NAMES.forEach((name, i) => { const age = t - 14 - i * 3; if (age < 0 || age > 3) return; c.font = `bold 14px ${FONT}`; c.textAlign = "left"; c.fillStyle = light([128, 128, 128], 255 * (still ? 1 : Math.min(1, age / .5, Math.max(0, (3 - age) / .5)))); c.fillText(name, W * .1, H * .81); });
   }
   function report(still) {

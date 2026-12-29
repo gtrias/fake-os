@@ -1,4 +1,4 @@
-# MINVA — comparisons against the reference stills
+# WANE — comparisons against the reference stills
 
 References: published stills in `../../refs/id4-virus-upload/`, fetched with an
 agent name that says what it is. starringthecomputer.com has no robots.txt (the
@@ -8,7 +8,7 @@ Montages: squared still on the left, tribute on the right, both 800 x 600.
 
 - `compare_1_laptop_screen` — `stc_powerbook_5300_1`, screen squared by its four
   corners to 1280 x 960. The tribute is posed at the same time and with the
-  upper stripes upright (`MINVA.pose`).
+  upper stripes upright (`WANE.pose`).
 - `compare_2_laptop_body` — the same still, not squared, with the whole lid.
 - `compare_3_feed_table` — `stc_apple_macintosh_iix_2`, screen squared. The
   frame cuts off its top edge.

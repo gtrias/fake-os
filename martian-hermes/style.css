@@ -1,11 +1,11 @@
-/* ROVELL. The screens are drawn in px of the frames by ship.js, field.js and ground.js; here is what is around them. */
+/* YOLK. The screens are drawn in px of the frames by ship.js, field.js and ground.js; here is what is around them. */
 :root {
   --cyan: #58dcd0;   /* lines of the ship, between the samples of three design files (B) */
   --ink: #e8f1f0; --soft: #9fb3b1; --edge: #35504d; --plate: #0b1615;
 }
 * { box-sizing: border-box; }
 html { background: #000; color-scheme: dark; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--ink); font: 500 15px/1.4 "Rovell Ship", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--ink); font: 500 15px/1.4 "Yolk Ship", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -54,7 +54,7 @@ svg.crop { display: block; width: 100%; margin-bottom: 8px; background: #000; }
 .end { text-align: center; margin: 0 0 14px; }
 
 #ring { width: 300px; max-width: 100%; }
-#ring text { font-family: "Rovell Hand", cursive; fill: #111; pointer-events: none; }
+#ring text { font-family: "Yolk Hand", cursive; fill: #111; pointer-events: none; }
 .sign { cursor: pointer; }
 .sign rect { fill: #a9adac; stroke: #e6e6e6; stroke-width: 1; }
 .sign:hover rect, .sign.seen rect { fill: var(--cyan); }

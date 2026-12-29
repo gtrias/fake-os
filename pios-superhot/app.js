@@ -1,10 +1,10 @@
 "use strict";
-/* CALAIX: what is on the glass, and the hands that touch it. The rules are in core.js. */
+/* DRAWER: what is on the glass, and the hands that touch it. The rules are in core.js. */
 (() => {
   const { STEP, PAPERS, TALKS, WALLS, PACE, Spider, Lamps } = CORE;
   const $ = (id) => document.getElementById(id), canvas = $("screen"), word = $("word"), tube = new Tube(canvas);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const VERSION = "CALAIX 4.2 oak", STORE = "calaix";
+  const VERSION = "DRAWER 4.2 oak", STORE = "drawer";
 
   /* ---- what stays in this browser ---- */
   const FRESH = { step: 0, glow: 1, curve: 1, calm: false, best: {} };
@@ -81,16 +81,16 @@
   const VIEWS = {
     /* ---- start: 10 s, as measured ---- */
     boot: () => {
-      const lines = [["Waking up CALAIX 4.2", .8, 0], ["Handles:", 1.8, 2, " all there."], ["Drawers:", 2.6, 3, " five, shut."], ["Dust:", 3.4, 4, " a great deal."], ["Cellar:", 4.1, 5, " do not ask."]];
+      const lines = [["Waking up DRAWER 4.2", .8, 0], ["Handles:", 1.8, 2, " all there."], ["Drawers:", 2.6, 3, " five, shut."], ["Dust:", 3.4, 4, " a great deal."], ["Cellar:", 4.1, 5, " do not ask."]];
       const art = (text) => Array.from({ length: 10 }, (_, r) => [...text].map((ch) => Array.from({ length: 8 }, (_, x) => (FONT[ch][r + 3] & (128 >> x) ? "#" : " ")).join("")).join(""));
       return {
-        enter() { say("CALAIX is starting. Press any key to go on."); },
+        enter() { say("DRAWER is starting. Press any key to go on."); },
         tick(dt) { const was = this.t - dt; if (calm() && this.t < 7.2) this.t = 7.2; if (this.t < 9 || calm()) dirty = true; for (const [text, at] of lines) if (was < at && this.t >= at) hiss(.08, .02, 900); if (was < 6.6 && this.t >= 6.6) S.heavy(); },
         draw() {
           const { R } = tube, t = this.t;
           if (t < 4.9) for (const [text, at, r, end] of lines) { if (t < at) continue; const c = tube.text(0, r, text.slice(0, Math.floor((t - at) * PACE.start)), r ? GREY : WHITE); if (end && t > at + .45) tube.text(c, r, end.slice(0, Math.floor((t - at - .45) * PACE.start)), GREY); }
           if (t < 6.6) return;
-          const all = narrow ? [...art("CAL"), "", ...art("AIX")] : art("CALAIX"), w = all[0].length, top = narrow ? 1 : 3, up = Math.min(1, (t - 6.6) / .6);
+          const all = narrow ? [...art("DRA"), "", ...art("WER")] : art("DRAWER"), w = all[0].length, top = narrow ? 1 : 3, up = Math.min(1, (t - 6.6) / .6);
           all.forEach((l, i) => { const r = Math.round(top + i + (1 - up) * (R - top)); if (r < R) tube.text(Math.floor((tube.C - w) / 2) - (narrow ? 0 : 1), r, l); });
           if (t > 7.2) centre(narrow ? 23 : 15, '"a place for each thing"', GREY);
           if (t > 8) centre(narrow ? 25 : 20, "press ENTER to open the drawers");
@@ -121,7 +121,7 @@
           zone(x0, r, narrow ? C : v2, r, () => { if (this.at === i) this.open(); else { this.at = i; S.move(); this.tell(); } });
         });
         tube.label(x1 - 7, 0, hour()); const v = VERSION; tube.label(x1 - 2 - v.length, R - 1, v);
-        tube.text(name, R - 2, `CALAIX:\\${this.path ? this.path + "\\" : ""}`);
+        tube.text(name, R - 2, `DRAWER:\\${this.path ? this.path + "\\" : ""}`);
         const hint = "ENTER opens"; tube.text(x1 - 1 - hint.length, R - 2, hint, GREY);
         this.panel(l[this.at], narrow ? 2 : 27, narrow ? low + 1 : 1, narrow ? C - 3 : 58, R - 4);
         if (this.call) {
@@ -173,7 +173,7 @@
     /* ---- a picture ---- */
     picture: (name, path) => ({
       fine: true, turn: 0, now: 0,
-      enter() { say({ boat: "A sailing boat on the sea. On her side is the name GARSA.", candle: "A candle in a dish. The flame moves.", moon: "The moon, with its craters. Left and right turn it." }[name]); this.now = 3; },
+      enter() { say({ boat: "A sailing boat on the sea. On her side is the name MAGPIE.", candle: "A candle in a dish. The flame moves.", moon: "The moon, with its craters. Left and right turn it." }[name]); this.now = 3; },
       tick(dt) { if (calm()) return; const was = Math.floor(this.now * 9); this.now += dt; if (Math.floor(this.now * 9) !== was) dirty = true; },
       draw() { frame(`PICTURE: ${name}.pic`, "press ESC to put it back"); const c = Math.floor((tube.C - 60) / 2), r = Math.floor((tube.R - 20) / 2); PICTURES[name](this.now, this.turn).forEach((l, i) => [...l].forEach((ch, x) => { if (ch !== " ") tube.set(c + x, r + i, ch, name === "boat" && i > 16 ? GREY : WHITE); })); },
       key(k) { if (k === "ArrowLeft") this.turn--; else if (k === "ArrowRight") this.turn++; else if (k === "Escape" || k === "Enter" || k === "Backspace") { S.back(); files(path, `${name}.pic`); } else if (calm()) this.now += .3; }, click(c) { this.key(c < tube.C / 2 ? "ArrowLeft" : "ArrowRight"); },
@@ -216,7 +216,7 @@
           }
           for (let c = 0; c < C; c++) { cells[c].ch = " "; cells[c].back = 0; }
           if (this.over) { const t = "-- LINE CUT --", a = Math.floor((C - t.length) / 2) - 2; tube.box(a, this.foot, a + t.length + 3, this.foot + 2); tube.text(a + 2, this.foot + 1, t.slice(0, calm() ? 99 : Math.floor((2.2 - this.wait) * 30)), GREY); }
-          frame(n === 0 || n < 0 ? "xerra: Berta" : "xerra: ?", "press ESC to hang up"); for (let c = 0; c < 1; c++) tube.set(c, R - 1, "└", GREY);
+          frame(n === 0 || n < 0 ? "chat: Berta" : "chat: ?", "press ESC to hang up"); for (let c = 0; c < 1; c++) tube.set(c, R - 1, "└", GREY);
         },
         end() {
           if (n < 0) return files("", "line.exe"); reach(STEP.SPIDER + [0, 2, 5][n]);
@@ -397,7 +397,7 @@
   function loop(now) { const dt = Math.min(.1, (now - before) / 1000); before = now; if (!stopped) { advance(dt); if (dirty) paint(); } requestAnimationFrame(loop); }
 
   // For tests and captures. Not part of the machine.
-  const app = window.CALAIX = {
+  const app = window.DRAWER = {
     CORE, tube, saved: () => saved, get view() { return view; }, show, files, key, paint, now: null,
     stop() { stopped = true; }, go() { stopped = false; }, at(s) { saved.step = s; }, run(seconds, dt = .05) { for (let t = 0; t < seconds - 1e-6; t += dt) advance(dt); paint(); },
     text: () => Array.from({ length: tube.R }, (_, r) => tube.cells.slice(r * tube.C, (r + 1) * tube.C).map((q) => q.ch).join("").trimEnd()).join("\n"),

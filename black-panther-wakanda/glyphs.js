@@ -38,7 +38,7 @@
     ctx.beginPath(); path(ctx, text.split("").map((c, i) => i < n ? "\u0001" : c).join("").replace(/\u0001/g, "~"), left + n * 0, y, h);
     if (n) { // the letters stand where the signs were
       ctx.beginPath(); let at = left; [...text].forEach((c, i) => { if (i >= n) path(ctx, c, at, y, h); at += (latin(c) ? ADVANCE : SPACE) * h; }); ctx.stroke();
-      ctx.save(); ctx.font = `${weight > .12 ? 600 : 400} ${h * 1.12}px "Balma", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; at = left;
+      ctx.save(); ctx.font = `${weight > .12 ? 600 : 400} ${h * 1.12}px "Grotto", sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; at = left;
       const room = ADVANCE * h * 1.02; [...text].forEach((c, i) => { if (i < n && c !== " ") { const cw = ctx.measureText(c.toUpperCase()).width; ctx.save(); ctx.translate(at + .31 * h, y + h * .90); if (cw > room) ctx.scale(room / cw, 1); ctx.fillText(c.toUpperCase(), 0, 0); ctx.restore(); } at += (latin(c) ? ADVANCE : SPACE) * h; }); ctx.restore();
     } else ctx.stroke();
     return w;

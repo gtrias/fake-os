@@ -49,7 +49,7 @@ function load({ reduced = false } = {}) {
   vm.runInContext(shapes, box, { filename: "shapes.js" });
   vm.runInContext(app, box, { filename: "app.js" });
   const on = (id) => ids.get(id).set.has("on");
-  const G = window.GRANA;
+  const G = window.GARNET;
   const column = (c) => Array.from({ length: 18 }, (_, i) => on(`bar${c}_${i}`));
   const say = ids.get("say");
   return {

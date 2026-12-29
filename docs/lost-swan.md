@@ -1,10 +1,10 @@
-# VETLLA — tribute to the terminal of the Swan station, Lost (2004–2010)
+# VIGIL — tribute to the terminal of the Swan station, Lost (2004–2010)
 
 ## Intent
 
 Reproduce the green computer terminal of the Swan station, from season 2 of Lost: a black screen with a prompt, `>:`, and a block cursor, where someone has to type six numbers before the time runs out, again and again. The reference dossier is `memory/research/lost-swan.md`. The reference frames are in `refs/lost-swan/`.
 
-The dossier asks for a homage. The layout, proportions and colours are measured on a frame. The name (VETLLA), the station, the emblem, the sequence, the interval, the lettering and the texts are the tribute's. *Vetlla* is Catalan for a vigil, the act of staying awake to watch over something.
+The dossier asks for a homage. The layout, proportions and colours are measured on a frame. The name (VIGIL), the station, the emblem, the sequence, the interval, the lettering and the texts are the tribute's. A *vigil* is the act of staying awake to watch over something.
 
 ## Goals / Non-goals / Anti-goals
 

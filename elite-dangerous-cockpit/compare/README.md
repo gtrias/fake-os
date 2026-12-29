@@ -1,4 +1,4 @@
-# TIMONERA — comparisons against the reference frames
+# WHEELHOUSE — comparisons against the reference frames
 
 References in `../../refs/elite-dangerous-cockpit/`: official stills of the Steam page
 (`steam`), stills of interfaceingame.com (`iig`) and frames of its clips (`clip`, with the

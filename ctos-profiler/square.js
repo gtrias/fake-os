@@ -1,4 +1,4 @@
-/* FANALER — the square: where things stand, who walks where at a given second, cameras, the wires. No DOM, no drawing.
+/* LAMPLIGHTER — the square: where things stand, who walks where at a given second, cameras, the wires. No DOM, no drawing.
    Metres; x to the east, y to the north, z up. Angles in radians, 0 = north, clockwise. */
 "use strict";
 const SQUARE = (() => {

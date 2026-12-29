@@ -1,4 +1,4 @@
-# CORDILL — comparisons against the reference frames
+# TWINE — comparisons against the reference frames
 
 References in `../../refs/emily-is-away-im/`: five stills (`e1-`) and thirteen
 frames of the trailer (`t1-`) of the Steam page. Nothing comes from YouTube.

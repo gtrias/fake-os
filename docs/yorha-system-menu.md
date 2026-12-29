@@ -1,8 +1,8 @@
-# SARGIT — tribute to the system menu of NieR:Automata (2017)
+# TWILL — tribute to the system menu of NieR:Automata (2017)
 
 ## Intent
 
-SARGIT (Catalan for "darning") rebuilds the system menu of *NieR:Automata* and the screens around it: the chips, the start-up check, the display, the hacking game and the faults. It is a homage: the layout, the proportions, the colours and the times come from frames; the name, the machine, the people, the place, the icons, the shapes and the texts are its own.
+TWILL (a strong cloth with slanted lines) rebuilds the system menu of *NieR:Automata* and the screens around it: the chips, the start-up check, the display, the hacking game and the faults. It is a homage: the layout, the proportions, the colours and the times come from frames; the name, the machine, the people, the place, the icons, the shapes and the texts are its own.
 
 ## Goals
 

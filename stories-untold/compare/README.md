@@ -1,11 +1,11 @@
-# ESTOA — comparisons against the reference frames
+# EBBTIDE — comparisons against the reference frames
 
 References in `../../refs/stories-untold/`: four stills of Steam (`ss_`), frames of the launch trailer
 (`tl_`, with the second) and of the accolades trailer (`ta_`). Nothing comes from YouTube. Addresses and
 rules in [docs/stories-untold.md](../../docs/stories-untold.md).
 
 Captures made with `node stories-untold/capture.js <out-dir>`: headless Chrome, the picture at 1920 × 816,
-the clock stopped through `window.ESTOA`. Above or at the left, the game; then the tribute.
+the clock stopped through `window.EBBTIDE`. Above or at the left, the game; then the tribute.
 
 | Montage | Frame | Note |
 |---|---|---|

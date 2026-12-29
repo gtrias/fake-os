@@ -1,5 +1,5 @@
 "use strict";
-/* The two programs that ARNA opens on the glass: Nil's lock and the bolt motor. Rules only, no drawing. */
+/* The two programs that MOTH opens on the glass: Nil's lock and the bolt motor. Rules only, no drawing. */
 (function (root) {
   /* Four boxes. Wrong code: red 0.10 s, lime 0.23 s, red 0.20 s, then empty (measured, trailer 42.37 to 42.87 s). */
   const BLINK = [["red", .10], ["lime", .23], ["red", .20]];
@@ -22,7 +22,7 @@
   }
 
   /* Twelve by twelve letters, read from the upper left corner: orange = not read, green = being read, white = read.
-     Five of ARNA's words are among them. Held in time they turn red and stay out of the bolt; a letter of theirs
+     Five of MOTH's words are among them. Held in time they turn red and stay out of the bolt; a letter of theirs
      that gets read, or a wrong pick, adds one to the alert. At 25, or at the end with a word missing, it starts over.
      The colours, the way it spreads and the two figures are from the frames; the rule is ours. */
   const SIZE = 12, NOISE = "vwxkzc", STUCK = ["goodnight", "alone", "sleep", "dark", "stay"], LIMIT = 25;
@@ -65,5 +65,5 @@
     g.percent = () => Math.floor(g.done / order.length * 100);
     return g;
   }
-  root.ARNA_WORKS = { createLock, createGrid, BLINK, SIZE, LIMIT, NOISE, STUCK };
+  root.MOTH_WORKS = { createLock, createGrid, BLINK, SIZE, LIMIT, NOISE, STUCK };
 })(typeof window === "undefined" ? globalThis : window);

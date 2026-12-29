@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUTAWAY — four cameras, two seconds, one secret · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the desk. -->
+  <nav class="site-bar" aria-label="CUTAWAY screens">
+    <a href="../">← collection</a>
+    <strong>CUTAWAY</strong>
+    <a href="../docs/not-for-broadcast-desk.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Where you look">
+        <button type="button" id="tab-desk" role="tab" aria-selected="true">Desk <kbd>F1</kbd></button>
+        <button type="button" id="tab-tapes" role="tab" aria-selected="false">Tapes <kbd>F2</kbd></button>
+        <button type="button" id="tab-power" role="tab" aria-selected="false">Power <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="pause" aria-pressed="false">Pause <kbd>P</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1" data-view="desk">
+    <h1 class="sr-only">CUTAWAY: the vision desk of The Evening Lamp, a live programme</h1>
+    <section id="words" aria-label="What to do">
+      <p id="said" aria-live="off"></p>
+      <p id="now" role="status"></p>
+      <button type="button" id="go">Go on the air</button>
+    </section>
+    <!-- The desk is one picture of 1920 x 1080 points; on a narrow window its parts stand below each other. -->
+    <section id="desk" aria-label="Desk"><canvas id="view" width="1920" height="1080" aria-hidden="true"></canvas></section>
+    <section id="report" aria-label="After the programme" hidden>
+      <h2 id="verdict"></h2>
+      <canvas id="reel" width="1000" height="150" role="img" aria-label="Five moments of the evening, as they went out"></canvas>
+      <dl id="rows"></dl>
+    </section>
+  </main>
+  <noscript><p>This page draws its desk with JavaScript.</p></noscript>
+  <script src="pen.js"></script>
+  <script src="show.js"></script>
+  <script src="studio.js"></script>
+  <script src="desk.js"></script>
+  <script src="rooms.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 "use strict";
-/* Behaviour tests for GUAITA with a DOM stub: node ghost-in-the-shell-1995/test.js */
+/* Behaviour tests for LOOKOUT with a DOM stub: node ghost-in-the-shell-1995/test.js */
 
 const assert = require("node:assert");
 const fs = require("node:fs");
@@ -46,7 +46,7 @@ function load({ reduced = false } = {}) {
   const win = { matchMedia: () => ({ matches: reduced }), addEventListener() {}, devicePixelRatio: 1, AudioContext: Audio };
   const box = vm.createContext({ window: win, document: doc, requestAnimationFrame: (f) => frames.push(f), console, performance });
   vm.runInContext(shapesText, box); vm.runInContext(appText, box);
-  const G = win.GUAITA;
+  const G = win.LOOKOUT;
   const t = {
     G, ids, doc, tabs, texts, sounds,
     wait(sec, step = 1 / 30) { for (let s = 0; s < sec; s += step) G.tick(step); G.draw(); },

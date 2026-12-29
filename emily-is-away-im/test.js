@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const HTML = read("index.html");
 
 function open({ stored = null } = {}) {
-  const ids = new Map(), store = new Map(stored ? [["cordill", stored]] : []), keys = [];
+  const ids = new Map(), store = new Map(stored ? [["twine", stored]] : []), keys = [];
   let now = 0, serial = 0, timers = [], audio = 0;
   class El {
     constructor(tag, id = "") { const set = new Set(); Object.assign(this, { tagName: tag, id, own: {}, on: {}, children: [], parent: null, text: "", style: {}, dataset: {}, className: "", value: "", disabled: false, hidden: false, scrollHeight: 0, clientHeight: 0, scrollTop: 0, quick: {}, classList: { add: (k) => set.add(k), remove: (k) => set.delete(k) } }); }
@@ -50,7 +50,7 @@ function open({ stored = null } = {}) {
   const context = vm.createContext({ window, document, console, Math, JSON });
   for (const f of ["story.js", "app.js"]) vm.runInContext(read(f), context, { filename: f });
   const pass = (ms) => { const end = now + ms; for (;;) { const next = timers.filter((t) => t.at <= end).sort((a, b) => a.at - b.at || a.id - b.id)[0]; if (!next) break; now = next.at; timers = timers.filter((t) => t !== next); next.f(); } now = end; };
-  const p = { C: window.CORDILL, T: window.STORY, $, pass, store, audio: () => audio, document,
+  const p = { C: window.TWINE, T: window.STORY, $, pass, store, audio: () => audio, document,
     key: (key, more = {}) => { const e = { key, target: document.activeElement, preventDefault() { this.prevented = true; }, ...more }; for (const f of keys) f(e); return e; },
     log: () => $("log").children.map((c) => c.textContent), draft: () => $("reply").textContent,
     sign() { $("nick").value = "paperboat"; $("nick").fire("input"); $("name").value = "Alex"; $("name").fire("input"); $("sign").fire("submit"); $("icon-ok").click(); },
@@ -153,7 +153,7 @@ test("four ends, and the last evening can be played again from where it was", ()
   const p = open(); p.sign(); p.through(best(p)); assert.equal(p.$("end-name").textContent, "Wind in April"); console.log("    nearest:", p.C.S.near);
   for (const [i, name] of [[1, "A Street on Paper"], [2, "A Good Line"]]) { const near = p.C.S.near; p.$("again-last").click(); assert.equal(p.C.S.evening, 4); p.through((n, b) => (p.T.evenings[n].beats[b].last ? i : best(p)(n, b))); assert.equal(p.C.S.near, near); assert.equal(p.$("end-name").textContent, name); }
   assert.equal(p.$("end-count").textContent, "3 of 4 ends seen");
-  const again = open({ stored: p.store.get("cordill") }); assert.equal(again.C.S.evening, 4); assert.equal(again.C.S.seen.length, 3); assert.ok(again.C.S.near < p.C.S.near);
+  const again = open({ stored: p.store.get("twine") }); assert.equal(again.C.S.evening, 4); assert.equal(again.C.S.seen.length, 3); assert.ok(again.C.S.near < p.C.S.near);
   p.$("again-all").click(); assert.equal(p.C.S.near, 0); assert.equal(p.C.S.nick, "paperboat"); p.through(worst(p)); assert.equal(p.$("end-name").textContent, "Nobody’s Turn"); console.log("    farthest:", p.C.S.near);
   assert.equal(p.$("end-count").textContent, "4 of 4 ends seen");
 });

@@ -1,8 +1,8 @@
 "use strict";
-/* The net of MADEIXA on a canvas: rings, white net, red net, transport lines, city. Units of the wall, 1900 x 1000. */
+/* The net of SKEIN on a canvas: rings, white net, red net, transport lines, city. Units of the wall, 1900 x 1000. */
 (function (root) {
   const CORE = root.CORE || require("./core.js"), { clamp, CENTRE, STATIONS, LINES, SHUT, PLACE } = CORE, TAU = Math.PI * 2;
-  const WHITE = "#cdd4d8", RED = "#c13d54", MONO = '"Madeixa Mono", monospace', LABEL = '"Madeixa Label", sans-serif';
+  const WHITE = "#cdd4d8", RED = "#c13d54", MONO = '"Skein Mono", monospace', LABEL = '"Skein Label", sans-serif';
   const MID = [975, 490];   /* where the free forms turn; the flat net has its own centre */
 
   function make(city) {

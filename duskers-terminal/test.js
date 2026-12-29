@@ -112,7 +112,7 @@ function open({ width = 1600, height = 945, reduced = false, coarse = false } = 
   const window = { innerWidth: width, innerHeight: height, devicePixelRatio: 1, addEventListener(t, f) { (listeners[t] ??= []).push(f); }, requestAnimationFrame(f) { frame = f; }, matchMedia: (q) => ({ matches: q.includes("motion") ? reduced : q.includes("pointer") ? coarse : width <= 1100 }), AudioContext: class { constructor() { audio++; this.currentTime = 0; } createOscillator() { return { frequency: { setValueAtTime() {} }, connect() {}, start() {}, stop() {} }; } createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; } } };
   window.window = window; const context = vm.createContext({ window, document, console, setTimeout: () => {}, Path2D: class {} });
   for (const f of CODE) vm.runInContext(read(f), context, { filename: f });
-  const $ = document.getElementById, A = window.GARFI;
+  const $ = document.getElementById, A = window.GRAPNEL;
   const key = (k, more = {}) => { let stopped = false; const e = { key: k, target: document.activeElement, ctrlKey: false, altKey: false, metaKey: false, shiftKey: false, preventDefault() { stopped = true; }, ...more }; listeners.keydown.forEach((f) => f(e)); const on = document.activeElement;
     if (stopped) return; if (on === $("line")) { if (k.length === 1) { on.value += k; on.selectionStart = on.value.length; on.fire("input"); } else if (k === "Enter") $("entry").fire("submit"); } else if (k === "Enter" || k === " ") on.fire("click"); };
   const all = (el, out = []) => { if (el.nodeType === 1) { out.push(el); el.kids.forEach((k) => all(k, out)); } return out; };

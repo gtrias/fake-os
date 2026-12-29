@@ -45,7 +45,7 @@ function open({ reduced = false, narrow = false } = {}) {
   const context = vm.createContext({ window, document, console, setTimeout: (fn) => fn() });
   for (const f of ["shapes.js", "app.js"]) vm.runInContext(read(f), context, { filename: f });
   const page = {
-    app: window.TORB, $, context,
+    app: window.SNOWDRIFT, $, context,
     say: (v) => $(v + "Say").textContent,
     art: (id) => $(id).innerHTML,
     shows: (id, text) => $(id).innerHTML.includes(`data-text="${text}"`),

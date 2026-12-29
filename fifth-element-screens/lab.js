@@ -4,8 +4,8 @@
    a canal animal from its bones. Places: sfi_lab_0151 and _029, right half (A-).
    The animals, their bones and the texts are the tribute's own. */
 
-FILAT.screens.lab = (() => {
-  const { $, deck, wake, beep } = FILAT, W = 960, H = 440, OY = 40, L = 34, R = 911, MID = 218 + OY;
+YARN.screens.lab = (() => {
+  const { $, deck, wake, beep } = YARN, W = 960, H = 440, OY = 40, L = 34, R = 911, MID = 218 + OY;
   const S = { state: "start", at: 0, part: 0, flesh: 0, good: 0, sum: 0, wrong: [], t: 0 };
   const GREEN = "#74d06c", FLESH = "#a02a34", PALE = "#b9d6cc";
   let sheet;
@@ -63,7 +63,7 @@ FILAT.screens.lab = (() => {
     for (const { p, x, z } of list) if (z >= a && x <= b) p.forEach(([u, v], i) => { if (i) c.lineTo(L + u, MID + v); else c.moveTo(L + u, MID + v); }); c.stroke(); c.restore();
   }
   function helix(c) {   // balls on four strands, near ones over far ones
-    const balls = [], turn = FILAT.calm ? .6 : S.t * .35, r = FACES.dice(31 + S.at);
+    const balls = [], turn = YARN.calm ? .6 : S.t * .35, r = FACES.dice(31 + S.at);
     for (const [phase, set] of [[0, ["#3a50d8", "#5a3fc0", "#3a50d8", "#7a46c0", "#3a50d8"]], [2.1, ["#b56a3a", "#a83a34", "#b56a3a", "#8c2f38", "#b56a3a"]], [4.2, null]]) for (let i = 0; i < 74; i++) for (let k = 0; k < (set ? 5 : 1); k++) {
       const x = 506 + i * 5.45 + (r() - .5) * 5, a = i * .165 + phase + turn + (set ? k - 2 : 0) * .33, wide = 58 + (r() - .5) * 9; balls.push([Math.sin(a), x, 76 + Math.cos(a) * wide, set ? 6 + 2.4 * r() : 10, set?.[k]]);
     }
@@ -72,7 +72,7 @@ FILAT.screens.lab = (() => {
     c.restore();
   }
   function draw() {
-    const c = sheet(), at = S.part * (R - L), m = made[S.at], text = (t, x, y, size, tone, align = "left") => { c.font = `${size}px 'Filat Mono', monospace`; c.fillStyle = tone; c.textAlign = align; c.fillText(t, x, y); };
+    const c = sheet(), at = S.part * (R - L), m = made[S.at], text = (t, x, y, size, tone, align = "left") => { c.font = `${size}px 'Yarn Mono', monospace`; c.fillStyle = tone; c.textAlign = align; c.fillText(t, x, y); };
     c.fillStyle = "#040202"; c.fillRect(0, 0, W, H); c.lineJoin = "round"; c.lineCap = "round"; helix(c);
     c.strokeStyle = PALE; c.lineWidth = 1.4; c.beginPath(); c.moveTo(118, 14); c.lineTo(118, 31 + OY); c.lineTo(57.5, 31 + OY); c.lineTo(57.5, 61 + OY); c.lineTo(118, 61 + OY); c.lineTo(118, 80 + OY); c.lineTo(233, 80 + OY); c.lineTo(233, 14); c.closePath(); c.stroke();
     text(`${S.at + 1} / 3`, 88, 50 + OY, 13, PALE, "center"); text(`FROM ${CASES[S.at].from.toUpperCase()}`, 175, 127 + OY, 11, "#6f8f86", "center");
@@ -92,28 +92,28 @@ FILAT.screens.lab = (() => {
   /* ---- what can be done ---- */
   function ask() {
     const q = CASES[S.at], n = `Animal ${S.at + 1} of ${CASES.length}`;
-    if (S.state === "start") deck(n, `Somebody sent ${q.from} from the canals. The panel draws the bones, and you name the animal: the sooner, the better.`, [["begin", "Begin", begin, "Enter"], ["patrol", "Back to the patrol", () => FILAT.open("scan")]]);
-    if (S.state === "draw") deck("What is it?", S.wrong.length ? `Not a ${S.wrong.at(-1).toLowerCase()}. Look again.` : "The bones appear from left to right.", [...q.all.filter((a) => !S.wrong.includes(a)).map((a) => ["is-" + a, a, () => name(a), String(q.all.indexOf(a) + 1)]), ...(FILAT.calm && S.part < 1 ? [["more", "Draw more", () => { S.part = Math.min(1, S.part + .2); ask(); wake(); }]] : [])]);
+    if (S.state === "start") deck(n, `Somebody sent ${q.from} from the canals. The panel draws the bones, and you name the animal: the sooner, the better.`, [["begin", "Begin", begin, "Enter"], ["patrol", "Back to the patrol", () => YARN.open("scan")]]);
+    if (S.state === "draw") deck("What is it?", S.wrong.length ? `Not a ${S.wrong.at(-1).toLowerCase()}. Look again.` : "The bones appear from left to right.", [...q.all.filter((a) => !S.wrong.includes(a)).map((a) => ["is-" + a, a, () => name(a), String(q.all.indexOf(a) + 1)]), ...(YARN.calm && S.part < 1 ? [["more", "Draw more", () => { S.part = Math.min(1, S.part + .2); ask(); wake(); }]] : [])]);
     if (S.state === "grow") deck(`A ${q.name.toLowerCase()}!`, `You knew it at ${Math.round(S.knew * 100)} per cent of the bones. Now it wakes up.`, []);
     if (S.state === "done") deck(`The ${q.name.toLowerCase()} is awake`, q.bye, [["next", S.at + 1 < CASES.length ? "Next animal" : "Finish", next, "Enter"]]);
-    if (S.state === "end") deck("All three are back in the canals", `You needed ${Math.round(S.sum / CASES.length * 100)} per cent of the bones on average.`, [["ship", "See the ship", () => FILAT.open("ship")], ["again", "Again", () => { Object.assign(S, { at: 0, sum: 0 }); reset(); }]]);
+    if (S.state === "end") deck("All three are back in the canals", `You needed ${Math.round(S.sum / CASES.length * 100)} per cent of the bones on average.`, [["ship", "See the ship", () => YARN.open("ship")], ["again", "Again", () => { Object.assign(S, { at: 0, sum: 0 }); reset(); }]]);
   }
   function reset() { Object.assign(S, { state: "start", part: 0, flesh: 0, wrong: [] }); ask(); wake(); }
-  function begin() { S.state = "draw"; if (FILAT.calm) S.part = .2; beep(200, .3, "sine", .08, 420); ask(); wake(); }
+  function begin() { S.state = "draw"; if (YARN.calm) S.part = .2; beep(200, .3, "sine", .08, 420); ask(); wake(); }
   function name(a) {
     if (S.state !== "draw") return; if (a !== CASES[S.at].name) { S.wrong.push(a); S.part = Math.min(1, S.part + .1); beep(170, .2); ask(); wake(); return; }
     S.knew = S.part; S.sum += S.part; S.state = "grow"; beep(523, .12, "triangle", .08, 784); ask(); wake();
   }
   function next() { if (S.at + 1 < CASES.length) { S.at++; reset(); } else { S.state = "end"; ask(); } }
   function step(dt) {
-    S.t += dt; const live = !FILAT.calm;   // the helix turns
+    S.t += dt; const live = !YARN.calm;   // the helix turns
     if (S.state === "draw" && live) { const was = Math.floor(S.part * 37); S.part = Math.min(1, S.part + dt / 16); if (Math.floor(S.part * 37) !== was) beep(1100, .012, "square", .02); }
     if (S.state === "grow") { if (S.part < 1) S.part = live ? Math.min(1, S.part + dt * .9) : 1; else S.flesh = live ? Math.min(1, S.flesh + dt / 2.4) : 1; if (S.flesh >= 1) { S.state = "done"; ask(); } return true; }
     return live;
   }
   function key(k) { const n = "123".indexOf(k); if (S.state === "draw" && n >= 0 && k) { const a = CASES[S.at].all[n]; if (!S.wrong.includes(a)) name(a); return true; } return false; }
   function init() {
-    sheet = FILAT.sheet("lab", W, H);
+    sheet = YARN.sheet("lab", W, H);
     $("lab").addEventListener("click", (e) => { const r = $("lab").getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; if (y < 400) return; if (x < 290 && S.state === "start") begin(); else if (x > 660 && S.state === "done") next(); });
   }
   return { S, init, enter: ask, step, draw, key, first: () => S.state === "draw" && !S.wrong.length ? $("stage") : null, begin, name, next, reset, CASES };

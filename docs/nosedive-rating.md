@@ -1,10 +1,10 @@
-# AFALAC — homage to the rating app of Black Mirror: Nosedive (2016)
+# FLATTERY — homage to the rating app of Black Mirror: Nosedive (2016)
 
 ## Intent
 
 Rebuild the screens with which everybody rates everybody in "Nosedive", and let the visitor find out what a star costs, and what happens when one stops giving them. The dossier is `memory/research/nosedive-rating.md`; the frames are in `refs/nosedive-rating/`.
 
-The dossier asks for a homage. Places, proportions and colours are measured. The name, the street, its people, portraits, pictures, texts and rules are the tribute's. *Afalac* is Catalan for flattery.
+The dossier asks for a homage. Places, proportions and colours are measured. The name, the street, its people, portraits, pictures, texts and rules are the tribute's. *Flattery* is praise that wants something back.
 
 ## Goals / Non-goals / Anti-goals
 

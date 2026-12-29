@@ -1,4 +1,4 @@
-# BESSONA — comparisons against the reference frames
+# TWIN — comparisons against the reference frames
 
 References: published frames in `../../refs/br2049-lapd/`. Nothing comes from
 YouTube. Sources and rules in [docs/br2049-lapd.md](../../docs/br2049-lapd.md).

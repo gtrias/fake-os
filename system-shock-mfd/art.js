@@ -1,5 +1,5 @@
 "use strict";
-/* CARLINGA: palette, lettering, metal, icons, textures, faces. Everything is drawn here by code; no DOM.
+/* KEELSON: palette, lettering, metal, icons, textures, faces. Everything is drawn here by code; no DOM.
    The screen is 320 x 200 (places from the game's published source and the 1994 picture). It is kept at
    640 x 400 so that the letters can be finer than the picture, as in the reference frames.
    "lo" is a pixel of 320 x 200; "hi" a pixel of 640 x 400. */
@@ -363,9 +363,9 @@
     }
     return made[id] = p;
   }
-  /* OMBRA: a mask that is only a disturbance in closed blinds. Horizontal slats, two shut lids, no mouth. */
-  function ombra(w = 74, h = 58) {
-    if (made.ombra) return made.ombra;
+  /* GLOAM: a mask that is only a disturbance in closed blinds. Horizontal slats, two shut lids, no mouth. */
+  function gloam(w = 74, h = 58) {
+    if (made.gloam) return made.gloam;
     const p = new Pic(w, h), ink = ["#000000", "#0b170b", "#13270f", "#234317", "#3b6b1f", "#5f8f2b", "#8cb63d", "#b3d76b"].map(hex);
     const bump = (a, w) => Math.exp(-((a / w) ** 2));
     const relief = (x, y) => {                       /* height of the mask; x and y from -1 to 1 */
@@ -384,9 +384,9 @@
         p.d[y * w + x] = ink[Math.max(0, Math.min(7, Math.round(l)))];
       }
     }
-    return made.ombra = p;
+    return made.gloam = p;
   }
 
-  const api = { W, H, C, METAL, BAYER, AT, T, Pic, hex, rgb, shade, hash, noise, width, wrap, viewSpan, metal, display, chevrons, icon, figure, ball, thing, tex, sprite, portrait, ombra, FONT };
+  const api = { W, H, C, METAL, BAYER, AT, T, Pic, hex, rgb, shade, hash, noise, width, wrap, viewSpan, metal, display, chevrons, icon, figure, ball, thing, tex, sprite, portrait, gloam, FONT };
   if (typeof module !== "undefined") module.exports = api; else window.ART = api;
 })();

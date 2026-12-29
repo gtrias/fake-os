@@ -1,6 +1,6 @@
-/* GEBRE: one night at the relay post. The rules are in rules.js and the pictures in the files of the machines;
+/* HOARFROST: one night at the relay post. The rules are in rules.js and the pictures in the files of the machines;
    here are the visitor's hands, the clock and the words. */
-const GEBRE = (() => {
+const HOARFROST = (() => {
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), slim = matchMedia("(max-width: 700px)");
   const ORDER = ["board", "boot", "cards", "store", "lock", "cab"];
@@ -18,7 +18,7 @@ const GEBRE = (() => {
 
   const TEXT = {
     board: { name: "1. Fuse board", goal: () => `Bring rail A to ${S.night.board.want[0]} volts and rail B to ${S.night.board.want[1]}, then pull the red lever.`, note: "Elna’s note: “The current runs from left to right. In a column that is on, a coil adds its volts, striped resistors halve, and the round contacts make A and B change places. The order matters.”" },
-    boot: { name: "2. The computer wakes up", goal: () => "Read what GEBRE needs tonight. The stores ask for a card with a number.", note: "Elna’s note: “It talks to itself for seven seconds. Let it.”" },
+    boot: { name: "2. The computer wakes up", goal: () => "Read what HOARFROST needs tonight. The stores ask for a card with a number.", note: "Elna’s note: “It talks to itself for seven seconds. Let it.”" },
     cards: { name: "3. Card desk", goal: () => S.cards.phase === "empty" ? "Put a blank card in the slot." : `Set the dots so that the five figures say ${S.night.code.join(" ")}, then print the card.`, note: "Elna’s note: “In every column the top dot is worth 4, the middle one 2 and the bottom one 1.”" },
     store: { name: "4. Store under the snow", goal: () => `Steer the yellow carriage to shelf ${S.night.store.goal[0] + 1}, box ${S.night.store.goal[1] + 1}, and press the middle key.`, note: "Elna’s note: “Parcels that stick out stop the carriage. Go around them.”" },
     lock: { name: "5. Lock of the tractor hall", goal: () => "Move the four pins until every dark joint lies on the white line. LISTEN takes a new picture.", note: "Elna’s note: “The picture is always the last echo. Move first, listen after.”" },
@@ -105,7 +105,7 @@ const GEBRE = (() => {
   }
 
   /* 2. Start */
-  const ready = () => { if (S.done.boot) return; finish(`GEBRE is awake. The stores want a card with the number ${S.night.code.join(" ")}.`); };
+  const ready = () => { if (S.done.boot) return; finish(`HOARFROST is awake. The stores want a card with the number ${S.night.code.join(" ")}.`); };
 
   /* 3. Cards */
   function insert() {
@@ -149,7 +149,7 @@ const GEBRE = (() => {
   function unlike() { const { set } = S.cab, { goal } = S.night.wave; return set.speed !== goal.speed ? `The line has ${set.speed < goal.speed ? "more" : "fewer"} waves.` : set.lift !== goal.lift ? `The line’s wave is ${set.lift < goal.lift ? "higher" : "lower"}.` : "The line’s wave begins at another place."; }
   function join() { const C = S.cab; if (S.done.cab) return; if (!same()) { sound("trip"); say(`The breaker opens again. ${unlike()}`, true); return; } C.joined = true; S.done.cab = true; sound("power"); say("Joined. The engine pulls, and the line takes it."); words(); dawn(); }
   function dawn() {
-    const C = S.cab, end = () => { C.rooms = 5; C.thaw = 1; C.lamps = true; dirty = true; sound("done"); say(`Pla Blanc has power again. Heat in every room, ice off the glass, and the snow gauges report. ${S.helps ? `You asked for help ${S.helps === 1 ? "once" : `${S.helps} times`}.` : "You did it without help."}`); words(); $("next").focus({ preventScroll: !slim.matches }); };
+    const C = S.cab, end = () => { C.rooms = 5; C.thaw = 1; C.lamps = true; dirty = true; sound("done"); say(`White Lea has power again. Heat in every room, ice off the glass, and the snow gauges report. ${S.helps ? `You asked for help ${S.helps === 1 ? "once" : `${S.helps} times`}.` : "You did it without help."}`); words(); $("next").focus({ preventScroll: !slim.matches }); };
     forget("dawn"); if (calm.matches) { end(); return; }
     for (let i = 1; i <= 8; i++) after(i * .4, () => { C.thaw = Math.max(C.thaw, i / 9); C.rooms = Math.min(5, 1 + Math.floor(i / 2)); dirty = true; }, "dawn"); after(3.6, end, "dawn");
   }

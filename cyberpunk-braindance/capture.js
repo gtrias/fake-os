@@ -1,7 +1,7 @@
 "use strict";
 /* Deterministic captures with headless Chrome over CDP, plus one run by real
    keyboard and pointer at 1440 and at 360 px. States come from
-   window.CALITJA.* (not game UI). At 1920 px wide one pixel is one pixel of
+   window.HAZE.* (not game UI). At 1920 px wide one pixel is one pixel of
    the reference frames.
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
@@ -56,7 +56,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const profile = fs.mkdtempSync("/tmp/capture-calitja-");
+  const profile = fs.mkdtempSync("/tmp/capture-haze-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -88,7 +88,7 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : width === 1920 ? 1200 : 860, deviceScaleFactor: width < 640 ? 2 : 1, mobile: width < 640 });
       await send("Page.navigate", { url: `${origin}/cyberpunk-braindance/` });
-      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.CALITJA", returnByValue: true })).result.value; i++) await sleep(100);
+      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.HAZE", returnByValue: true })).result.value; i++) await sleep(100);
       await run("Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(w + ' 20px Rajdhani'))).then(() => 0)"); await sleep(150);
     };
     for (const d of ["Page", "Runtime", "Log", "Network"]) await send(d + ".enable");
@@ -96,7 +96,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [panel, script, width = 1920] = STATES[name];
       await open(width);
-      await run(`{ const C = window.CALITJA; C.freeze(); document.getElementById('veil').className = 'veil'; ${script}; document.getElementById('veil').className = 'veil'; if (!document.getElementById('editor').hidden) C.step(0); }`);
+      await run(`{ const C = window.HAZE; C.freeze(); document.getElementById('veil').className = 'veil'; ${script}; document.getElementById('veil').className = 'veil'; if (!document.getElementById('editor').hidden) C.step(0); }`);
       await sleep(250);
       const box = await run(`(() => { const e = document.documentElement, r = ${panel ? `document.querySelector('${panel}').getBoundingClientRect()` : "{ x: 0, y: 0, width: innerWidth, height: e.scrollHeight }"};
         return { x: r.x, y: r.y, width: r.width, height: r.height, over: e.scrollWidth - innerWidth }; })()`);
@@ -115,7 +115,7 @@ async function main() {
       const spot = (selector) => run(`(() => { const e = document.querySelector('${selector}'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
       const mouse = (type, p) => send("Input.dispatchMouseEvent", { type, button: type === "mouseMoved" ? "none" : "left", clickCount: 1, ...p });
       const click = async (selector, wait = 0) => { const p = await spot(selector); await mouse("mouseMoved", p); await mouse("mousePressed", p); await sleep(wait); await mouse("mouseReleased", p); await sleep(80); };
-      const now = () => run("({ t: CALITJA.E.t, run: CALITJA.E.run, layer: CALITJA.E.layer, found: [...CALITJA.E.found], yaw: CALITJA.E.cam.yaw, buffer: [...CALITJA.M.buffer], phase: CALITJA.M.phase, time: CALITJA.M.time })");
+      const now = () => run("({ t: HAZE.E.t, run: HAZE.E.run, layer: HAZE.E.layer, found: [...HAZE.E.found], yaw: HAZE.E.cam.yaw, buffer: [...HAZE.M.buffer], phase: HAZE.M.phase, time: HAZE.M.time })");
       const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) problems.push(what); };
       for (const [width, reduce] of [[1440, false], [360, true]]) {
         const tag = `${width} px${reduce ? ", reduced motion" : ""}: `;
@@ -129,27 +129,27 @@ async function main() {
         await click("[data-hold=rew]", 700);
         want((await now()).t < f.t - 0.6, tag + "holding the Rewind button goes back");
         await tap("l"); want((await now()).layer === "thermal", tag + "L changes the layer");
-        await run("CALITJA.seek(24)"); await sleep(120);
+        await run("HAZE.seek(24)"); await sleep(120);
         await click("#m-tray", 1900);
         want((await now()).found.includes("tray"), tag + "holding a marker scans it");
-        await tap("l"); await run("CALITJA.seek(14)");
+        await tap("l"); await run("HAZE.seek(14)");
         await key("keyDown", "f"); await sleep(2600); await key("keyUp", "f");
         want((await now()).found.includes("phone"), tag + "holding F turns to a clue and scans it");
         const p = await spot("#view"), yaw = (await now()).yaw;
         await mouse("mousePressed", p); await mouse("mouseMoved", { x: p.x - 60, y: p.y, buttons: 1 }); await mouse("mouseReleased", { x: p.x - 60, y: p.y });
         want((await now()).yaw > yaw + 0.05, tag + "dragging looks around");
         await tap("F2"); await sleep(900);
-        const [a, b] = await run("CALITJA.M.walk.map(([r, c]) => '#c' + r + c)");
+        const [a, b] = await run("HAZE.M.walk.map(([r, c]) => '#c' + r + c)");
         await click(a); await sleep(300);
         s = await now();
         want(s.buffer.length === 1 && s.time < 30, tag + "a click picks a code and starts the clock");
-        for (let i = 0; i < 5; i++) { await tap("ArrowDown"); if (await run("'#c' + CALITJA.M.at.r + CALITJA.M.at.c") === b) break; }
+        for (let i = 0; i < 5; i++) { await tap("ArrowDown"); if (await run("'#c' + HAZE.M.at.r + HAZE.M.at.c") === b) break; }
         await tap("Enter"); await sleep(2600);
         want((await now()).phase === "done", tag + "Enter picks the second code and the lock opens");
         await click("#leave"); await sleep(300);
         want(await run("!document.getElementById('editor').hidden && /Do you have the jar/.test(document.getElementById('d-note').textContent)"), tag + "the open lock gives the message back to the editor");
         await click("#sound"); want(await run("document.getElementById('sound').getAttribute('aria-pressed')") === "true", tag + "sound turns on");
-        if (!reduce) { const ms = await run("(() => { const a = performance.now(); for (let i = 0; i < 20; i++) CALITJA.draw(); return (performance.now() - a) / 20; })()"); console.log("     one picture takes " + ms.toFixed(1) + " ms"); }
+        if (!reduce) { const ms = await run("(() => { const a = performance.now(); for (let i = 0; i < 20; i++) HAZE.draw(); return (performance.now() - a) / 20; })()"); console.log("     one picture takes " + ms.toFixed(1) + " ms"); }
       }
     }
     ws.close();

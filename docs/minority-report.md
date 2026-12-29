@@ -1,4 +1,4 @@
-# VIDRE — Minority Report (2002)
+# PANE — Minority Report (2002)
 
 ## Intent
 
@@ -20,7 +20,7 @@ Reproduce the Precrime interface from Minority Report (2002) as a tribute with g
 **Anti-goals:**
 - Don't invent texts or shapes that don't follow the dossier's principles.
 - Don't copy movie texts without verified sources.
-- Don't use the name «Precrime» (the tribute is called VIDRE).
+- Don't use the name «Precrime» (the tribute is called PANE).
 
 ## How it's built
 

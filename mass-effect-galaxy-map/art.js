@@ -8,7 +8,7 @@
   const ball = (c, x, y, r, ...stops) => { const g = c.createRadialGradient(x, y, 0, x, y, r); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
   const dice = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
-  /* The Merla from above, nose to the right, from -1 to 1. Two swept radiators and a drum. */
+  /* The Blackbird from above, nose to the right, from -1 to 1. Two swept radiators and a drum. */
   const HULL = [[1, 0], [.5, .07], [.3, .16], [.02, .17], [-.2, .13], [-.62, .15], [-.72, .08], [-.72, -.08], [-.62, -.15], [-.2, -.13], [.02, -.17], [.3, -.16], [.5, -.07]];
   const WING = [[.02, .15], [-.3, .52], [-.86, .66], [-1, .58], [-.7, .4], [-.42, .13]];
   function ship(c, x, y, size, line = "#58a8b8", dark = "#04161ee0") {
@@ -29,7 +29,7 @@
     c.restore();
   }
 
-  /* The Oreneta: a seed on three legs with one long wing out. */
+  /* The Swallow: a seed on three legs with one long wing out. */
   function probe(c, x, y, size, lit = "#e8c8b0", dark = "#1c1a20") {
     c.save(); c.translate(x, y); c.scale(size, size); c.lineCap = "round"; c.lineWidth = .03; c.strokeStyle = dark;
     path(c, [[-.1, -.3], [-.3, 0], [-.36, 0]]); c.stroke(); path(c, [[.1, -.3], [.3, 0], [.36, 0]]); c.stroke(); path(c, [[0, -.3], [.03, -.02], [.08, -.02]]); c.stroke();
@@ -115,7 +115,7 @@
   }
 
   /* Pictures of the codex, 512 × 256. */
-  const label = (c, text, x, y, align = "center", col = "#b4e4ec", size = 16) => { c.font = size + 'px "Singladura Text", sans-serif'; c.textAlign = align; c.fillStyle = col; c.fillText(text, x, y); };
+  const label = (c, text, x, y, align = "center", col = "#b4e4ec", size = 16) => { c.font = size + 'px "Daysail Text", sans-serif'; c.textAlign = align; c.fillStyle = col; c.fillText(text, x, y); };
   const dusk = (c, a = "#04060e", b = "#122038") => { c.fillStyle = shade(c, 0, 0, 0, 256, a, b); c.fillRect(0, 0, 512, 256); const r = dice(99); for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(190,215,255,${r() * .8})`; c.fillRect(r() * 512, r() * 256, 1, 1); } };
   const sun = (c, x, y, r, col) => { c.globalCompositeOperation = "lighter"; ball(c, x, y, r * 2.6, col, col + "50", col + "00"); c.globalCompositeOperation = "source-over"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = col; c.fill(); ball(c, x, y, r, "#ffffff", "#ffffffa0", "#ffffff00"); };
   const globe = (c, x, y, r, col, lx, ly) => { c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = col; c.fillRect(x - r, y - r, 2 * r, 2 * r); const l = Math.hypot(lx, ly); c.fillStyle = shade(c, x + lx / l * r * .5, y + ly / l * r * .5, x - lx / l * r * .7, y - ly / l * r * .7, "#0000", "#000000e8"); c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); };

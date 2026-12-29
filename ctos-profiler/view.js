@@ -1,4 +1,4 @@
-/* FANALER — the picture: WebGL2, one mesh for the square, capsules for the walkers, points for the jump, the wires and the
+/* LAMPLIGHTER — the picture: WebGL2, one mesh for the square, capsules for the walkers, points for the jump, the wires and the
    town of points. Everything is made here from SQUARE and TEXTS; there are no image files. */
 "use strict";
 function VIEW(canvas, SQUARE, TEXTS, FACES) {
@@ -120,7 +120,7 @@ function VIEW(canvas, SQUARE, TEXTS, FACES) {
   const tex = gl.createTexture(); let signText = null;
   function writeSign(text) {
     if (text === signText) return; signText = text;
-    g.fillStyle = "#0b0c0a"; g.fillRect(0, 896, 1024, 128); g.fillStyle = "#ffb43c"; g.font = "700 74px 'Fanaler Mono', monospace"; g.fillText(text, 512, 962, 980); g.fillStyle = "#0b0c0a"; for (let x = 0; x < 1024; x += 8) g.fillRect(x, 896, 1.5, 128); for (let y = 896; y < 1024; y += 8) g.fillRect(0, y, 1024, 1.5);
+    g.fillStyle = "#0b0c0a"; g.fillRect(0, 896, 1024, 128); g.fillStyle = "#ffb43c"; g.font = "700 74px 'Lamplighter Mono', monospace"; g.fillText(text, 512, 962, 980); g.fillStyle = "#0b0c0a"; for (let x = 0; x < 1024; x += 8) g.fillRect(x, 896, 1.5, 128); for (let y = 896; y < 1024; y += 8) g.fillRect(0, y, 1024, 1.5);
     gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   }
   const row = (y, h, x0 = 0, x1 = 1) => [[x0, (y + h) / 1024], [x1, (y + h) / 1024], [x1, y / 1024], [x0, y / 1024]];

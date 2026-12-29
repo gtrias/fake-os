@@ -1,4 +1,4 @@
-# CALAIX — homage to the system inside Superhot (2016)
+# DRAWER — homage to the system inside Superhot (2016)
 
 ## Intent
 
@@ -8,8 +8,7 @@ Places, bend, colours and times are measured on frames. The reference dossier is
 `memory/research/piOS-superhot.md`. The frames are in `refs/pios-superhot/`.
 
 It is a homage, not a copy. The name, the people, the story, the games, the pictures,
-the two giant words, the labels and the lettering are the tribute's own. *Calaix* is
-Catalan for “drawer”.
+the two giant words, the labels and the lettering are the tribute's own. Its drawers are the folders of the disk.
 
 ## Goals / Non-goals / Anti-goals
 

@@ -5,7 +5,7 @@
 const Core = (() => {
   const node = typeof module === "object", { M, V } = node ? require("./solid.js") : Solid, S = node ? require("./station.js") : Station;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), LINK = Object.fromEntries(S.LINKS.map((l) => [l.id, l]));
-  const PLACES = [["NUS-04", "NUS"], ["TAL-02", "TAL"], ["MOL-09", "MOL"], ["EXT", "OUT"]];
+  const PLACES = [["NOD-04", "NOD"], ["WKS-02", "WKS"], ["DCK-09", "DCK"], ["EXT", "OUT"]];
 
   /* times measured on the trailer, in seconds */
   const T = { signal: 33 / 30, dot: .8, tape: 17 };
@@ -18,22 +18,22 @@ const Core = (() => {
   const GOALS = [
     { id: "hatch1", text: "Nerea Pons does not answer. Find her.", hint: "HATCH 1 is shut. Connect to it." },
     { id: "laptop", text: "Nerea was in the workshop.", hint: "Her laptop is still on. Connect to it." },
-    { id: "probe", text: "The dock has no cameras. Something has to fly there.", hint: "Connect to BALDUFA, the free probe." },
-    { id: "hatch2", text: "Take BALDUFA to the dock.", hint: "HATCH 2 is in the way. Go near and connect." },
+    { id: "probe", text: "The dock has no cameras. Something has to fly there.", hint: "Connect to PEGTOP, the free probe." },
+    { id: "hatch2", text: "Take PEGTOP to the dock.", hint: "HATCH 2 is in the way. Go near and connect." },
     { id: "found", text: "Look for Nerea in the dock.", hint: "Fly through HATCH 2." },
     { id: "headset", text: "There she is. Her headset has lost its link.", hint: "Go near and connect to the HEADSET." },
     { id: "bus", text: "Give the dock its cameras back.", hint: "Connect to the CAMERA LINE on her desk." },
     { id: "clamp", text: "The ferry hangs on the clamp. Look at it from outside.", hint: "Find the far end of the station, and connect to the CLAMP." },
     { id: "free", text: "Open the eight hooks.", hint: "When a mark lights up, choose its hook and open it." },
-    { id: "end", text: "GAVINA is free, with Nerea on board.", hint: "The house is quiet. Look around, or start again." },
+    { id: "end", text: "GULL is free, with Nerea on board.", hint: "The house is quiet. Look around, or start again." },
   ];
-  const TAPE = [[1.2, "Is it on? The red light. Good."], [4.2, "MASOVER, if you see this, the links are down on the dock side."], [8, "I am going there to free the ferry by hand."], [11.4, "The probe in the workshop still flies. Send me BALDUFA."], [15, "I will be the one in orange."]];
+  const TAPE = [[1.2, "Is it on? The red light. Good."], [4.2, "CARETAKER, if you see this, the links are down on the dock side."], [8, "I am going there to free the ferry by hand."], [11.4, "The probe in the workshop still flies. Send me PEGTOP."], [15, "I will be the one in orange."]];
 
   function create({ calm = false } = {}) {
     const G = {
       calm, t: 0, scene: "cam", at: 0, out: 1, aim: S.CAMS.map((c, i) => ({ yaw: 0, pitch: i === 2 ? .16 : 0, zoom: i === 2 ? .06 : .25 })), outAim: S.OUT.map(() => ({ yaw: 0, pitch: 0, zoom: .1 })), cut: 1, glide: null,
       done: {}, hatch: { hatch1: 0, hatch2: 0 }, say: null, queue: [], events: [], signal: null, signals: 0, tape: 0, back: null, lamp: 1,
-      probe: { p: S.inRoom("TAL", [-.38, .3, .15]), v: [0, 0, 0], yaw: -.5, pitch: 0, roll: 0, spin: [0, 0, 0], auto: null }, push: [0, 0, 0], spin: [0, 0, 0],
+      probe: { p: S.inRoom("WKS", [-.38, .3, .15]), v: [0, 0, 0], yaw: -.5, pitch: 0, roll: 0, spin: [0, 0, 0], auto: null }, push: [0, 0, 0], spin: [0, 0, 0],
       her: { place: "desk", look: 0 }, hooks: null, ferry: 0, later: 0, black: 0,
     };
     const has = (k) => !!G.done[k], tell = (kind, more = {}) => G.events.push({ kind, ...more });
@@ -41,11 +41,11 @@ const Core = (() => {
     const goal = () => GOALS.find((g) => !has(g.id)) ?? GOALS.at(-1);
     const inside = () => G.scene === "cam" || G.scene === "out", list = () => G.scene === "out" ? S.OUT : S.CAMS;
     const cam = () => G.scene === "out" ? S.OUT[G.out] : S.CAMS[G.at], aim = () => G.scene === "out" ? G.outAim[G.out] : G.aim[G.at];
-    const live = (c) => c.id === "NUS-04" || (c.id === "TAL-02" ? has("hatch1") : c.id === "MOL-09" ? has("bus") : has("bus"));
-    const known = (place) => place === "NUS" || (place === "TAL" ? has("hatch1") : has("bus"));
+    const live = (c) => c.id === "NOD-04" || (c.id === "WKS-02" ? has("hatch1") : c.id === "DCK-09" ? has("bus") : has("bus"));
+    const known = (place) => place === "NOD" || (place === "WKS" ? has("hatch1") : has("bus"));
     const hasAngle = (k) => S.CAMS.some((c) => c.id === cam().id && c.letter === k && live(c)), roomName = () => PLACES.find((p) => p[1] === probeRoom())[0].split("-");
-    const place = () => G.scene === "out" ? "OUT" : G.scene === "probe" ? probeRoom() : { "NUS-04": "NUS", "TAL-02": "TAL", "MOL-09": "MOL" }[S.CAMS[G.at].id];
-    const probeRoom = () => { const z = G.probe.p[2]; return z > -S.STEP / 2 ? "NUS" : z > -1.5 * S.STEP ? "TAL" : "MOL"; };
+    const place = () => G.scene === "out" ? "OUT" : G.scene === "probe" ? probeRoom() : { "NOD-04": "NOD", "WKS-02": "WKS", "DCK-09": "DCK" }[S.CAMS[G.at].id];
+    const probeRoom = () => { const z = G.probe.p[2]; return z > -S.STEP / 2 ? "NOD" : z > -1.5 * S.STEP ? "WKS" : "DCK"; };
 
     /* the eye of this moment: a matrix and the width of its view */
     function eye() {
@@ -92,7 +92,7 @@ const Core = (() => {
       const l = focus(); if (l && (l.id === goal().id || G.mine)) return connect(l.id);
       G.mine = false;
       if (G.scene === "probe") { G.probe.auto = true; tell("seek"); return; }
-      const g = goal(), w = wanted(), home = { hatch1: "NUS", laptop: "TAL", probe: "TAL", clamp: "OUT" }[g.id];
+      const g = goal(), w = wanted(), home = { hatch1: "NOD", laptop: "WKS", probe: "WKS", clamp: "OUT" }[g.id];
       if (home && home !== place()) return go(home); if (g.id === "hatch2" || g.id === "found" || g.id === "headset" || g.id === "bus") return cut("probe");
       if (g.id === "free") return cut("clamp"); if (!w) { next(); return; }
       if (!sight(w)) { const i = list().findIndex((c, i) => (G.scene === "out" || c.id === cam().id) && live(c) && sight(w, i)); if (i >= 0) cut(G.scene, i); }
@@ -109,17 +109,17 @@ const Core = (() => {
     function reach(id) { if (has(id)) return false; G.done[id] = true; tell("goal", { id }); return true; }
     function connect(id) {
       tell("link", { id }); G.glide = null; G.mine = false; G.queue = []; G.probe.auto = null;
-      if (id === "hatch1" && reach(id)) { signal(); speak("MASOVER", "HATCH 1 opens. TAL-02 has two cameras."); G.after = { t: P.hatch + 1.3, run: () => go("TAL") }; }
-      if (id === "panel") { G.lamp = G.lamp > .5 ? .25 : 1; speak("MASOVER", G.lamp > .5 ? "Lamps of NUS-04 at full." : "Lamps of NUS-04 at a quarter. It saves 60 watts.", 2.6); }
+      if (id === "hatch1" && reach(id)) { signal(); speak("CARETAKER", "HATCH 1 opens. WKS-02 has two cameras."); G.after = { t: P.hatch + 1.3, run: () => go("WKS") }; }
+      if (id === "panel") { G.lamp = G.lamp > .5 ? .25 : 1; speak("CARETAKER", G.lamp > .5 ? "Lamps of NOD-04 at full." : "Lamps of NOD-04 at a quarter. It saves 60 watts.", 2.6); }
       if (id === "laptop") { reach(id); G.back = G.scene; cut("tape"); G.tape = 0; }
-      if (id === "probe") { if (!has("laptop")) speak("MASOVER", "There was a recording on the laptop. It can wait."); reach("laptop"); reach(id); cut("probe"); speak("MASOVER", "BALDUFA answers. Battery at 71 percent."); }
-      if (id === "hatch2" && reach(id)) speak("MASOVER", "HATCH 2 opens. It is dark on the other side.");
-      if (id === "headset" && reach(id)) { signal(); speak("NEREA", "MASOVER? At last. My suit kept calling and nobody was there."); speak("NEREA", "I am well. Only cold. Can you take the cameras? The line is here on my desk."); }
-      if (id === "bus" && reach(id)) { speak("NEREA", "Good, now you have eyes. The ferry hangs on eight hooks and I can not turn them from here."); speak("NEREA", "Look at the clamp from outside, and open them for me."); G.after = { t: 1.4, run: () => { cut("cam", S.CAMS.findIndex((c) => c.id === "MOL-09")); } }; }
+      if (id === "probe") { if (!has("laptop")) speak("CARETAKER", "There was a recording on the laptop. It can wait."); reach("laptop"); reach(id); cut("probe"); speak("CARETAKER", "PEGTOP answers. Battery at 71 percent."); }
+      if (id === "hatch2" && reach(id)) speak("CARETAKER", "HATCH 2 opens. It is dark on the other side.");
+      if (id === "headset" && reach(id)) { signal(); speak("NEREA", "CARETAKER? At last. My suit kept calling and nobody was there."); speak("NEREA", "I am well. Only cold. Can you take the cameras? The line is here on my desk."); }
+      if (id === "bus" && reach(id)) { speak("NEREA", "Good, now you have eyes. The ferry hangs on eight hooks and I can not turn them from here."); speak("NEREA", "Look at the clamp from outside, and open them for me."); G.after = { t: 1.4, run: () => { cut("cam", S.CAMS.findIndex((c) => c.id === "DCK-09")); } }; }
       if (id === "clamp") { reach(id); cut("clamp"); open(); }
     }
     function signal() { if (G.signals < 3) G.signals++; G.signal = 0; tell("signal"); }
-    function leave() { if (G.scene === "tape") { G.say = null; tell("hush"); cut("cam", G.back === "cam" || !G.back ? G.at : 2); if (G.back === "probe") G.scene = "probe"; speak("MASOVER", "She went to the dock. No camera answers there."); } else if (G.scene === "probe") cut("cam", 2); else if (G.scene === "clamp") cut("out", 1); }
+    function leave() { if (G.scene === "tape") { G.say = null; tell("hush"); cut("cam", G.back === "cam" || !G.back ? G.at : 2); if (G.back === "probe") G.scene = "probe"; speak("CARETAKER", "She went to the dock. No camera answers there."); } else if (G.scene === "probe") cut("cam", 2); else if (G.scene === "clamp") cut("out", 1); }
 
     /* ---- the clamp ---- */
     function open() { G.hooks = { left: P.clamp, open: Array(8).fill(false), swing: Array(8).fill(0), pick: 2, mark: null, markAt: 0, wait: 1.2, turn: 0, note: "", over: false }; }
@@ -139,13 +139,13 @@ const Core = (() => {
       if (Math.abs(x) < .34 && Math.abs(y) < .34 && z < ROOMS[0] + 2.4 && z > ROOMS[2] - 2.3) return solid(p);
       return ROOMS.some((c) => Math.abs(z - c) < S.L / 2 - .22) && Math.abs(x) < R[0] && Math.abs(y) < R[1] && Math.abs(x) + Math.abs(y) < 1.95 && solid(p);
     };
-    const BLOCKS = [[S.inRoom("MOL", [-1.2, -.7, -.85]), [.66, .82, 1.1]], [S.inRoom("MOL", [1.1, -.75, -.9]), [.45, .65, 1.1]], [S.inRoom("TAL", [1.02, -.3, -2.3]), [.6, .6, .5]], [S.inRoom("TAL", [.4, -1.1, .4]), [1.1, .4, 1.4]], [S.inRoom("NUS", [.55, -1, -2.1]), [.6, .35, .5]], [S.inRoom("NUS", [-1.25, 0, -1.5]), [.5, 1.3, .6]]];
+    const BLOCKS = [[S.inRoom("DCK", [-1.2, -.7, -.85]), [.66, .82, 1.1]], [S.inRoom("DCK", [1.1, -.75, -.9]), [.45, .65, 1.1]], [S.inRoom("WKS", [1.02, -.3, -2.3]), [.6, .6, .5]], [S.inRoom("WKS", [.4, -1.1, .4]), [1.1, .4, 1.4]], [S.inRoom("NOD", [.55, -1, -2.1]), [.6, .35, .5]], [S.inRoom("NOD", [-1.25, 0, -1.5]), [.5, 1.3, .6]]];
     const solid = (p) => !BLOCKS.some(([c, s]) => Math.abs(p[0] - c[0]) < s[0] && Math.abs(p[1] - c[1]) < s[1] && Math.abs(p[2] - c[2]) < s[2]) && (G.her.place !== "desk" || V.len(V.sub(p, HER)) > .8);
-    const HER = S.inRoom("MOL", [-.42, -.1, -.78]), WAY = [S.inRoom("TAL", [-.2, .3, -.6]), S.inRoom("TAL", [0, 0, -1.75]), S.inRoom("TAL", [0, 0, -2.6]), S.inRoom("MOL", [0, 0, 2.5]), S.inRoom("MOL", [.42, .28, 1.0])];
+    const HER = S.inRoom("DCK", [-.42, -.1, -.78]), WAY = [S.inRoom("WKS", [-.2, .3, -.6]), S.inRoom("WKS", [0, 0, -1.75]), S.inRoom("WKS", [0, 0, -2.6]), S.inRoom("DCK", [0, 0, 2.5]), S.inRoom("DCK", [.42, .28, 1.0])];
     function autopilot(dt) {
       const p = G.probe, g = goal().id; let to, look;
       if (g === "hatch2") { to = WAY[1]; look = LINK.hatch2.at; } else if (g === "found") { const i = WAY.findIndex((w, k) => k > 0 && w[2] < p.p[2] - .25); to = i < 0 ? WAY[4] : WAY[i]; look = i < 0 || i === 4 && p.p[2] < WAY[3][2] ? LINK.headset.at : V.add(to, [0, 0, -.8]); if (p.p[2] > WAY[1][2] + .5) to = WAY[0][2] < p.p[2] - .3 ? WAY[0] : WAY[1]; }
-      else if (g === "headset" || g === "bus") { to = g === "bus" ? S.inRoom("MOL", [.25, .55, -.1]) : S.inRoom("MOL", [.5, .4, .1]); look = LINK[g].at; } else { p.auto = null; return; }
+      else if (g === "headset" || g === "bus") { to = g === "bus" ? S.inRoom("DCK", [.25, .55, -.1]) : S.inRoom("DCK", [.5, .4, .1]); look = LINK[g].at; } else { p.auto = null; return; }
       const d = V.sub(to, p.p), l = V.len(d), [y, x] = M.aim(p.p, look), k = 1 - Math.exp(-dt * 2.4); p.yaw += near(y - p.yaw) * k; p.pitch += (x - p.pitch) * k; p.roll *= 1 - k;
       const speed = Math.min(1.1, l * 1.5); p.v = V.mix(p.v, l > .02 ? V.mul(d, speed / l) : [0, 0, 0], k * 1.3 > 1 ? 1 : k * 1.3); if (l < .16 && focus()?.id === g) p.auto = null;
     }
@@ -157,7 +157,7 @@ const Core = (() => {
       }
       for (let k = 0; k < 3; k++) { const q = [...p.p]; q[k] += p.v[k] * dt; if (free(q)) p.p = q; else { if (Math.abs(p.v[k]) > .35) tell("bump"); p.v[k] *= -.25; } }
       if (has("hatch2") && !has("arrive") && p.p[2] < ROOMS[1] - S.L / 2 - 1.1) { G.done.arrive = true; signal(); }
-      if (!has("found") && probeRoom() === "MOL") { const s1 = seen(LINK.headset.at); if (s1.far > 0 && s1.far < 3.4 && Math.abs(s1.x) < .75 && Math.abs(s1.y) < .4) { reach("found"); speak("MASOVER", "One person. Pulse 74. It is Nerea."); } }
+      if (!has("found") && probeRoom() === "DCK") { const s1 = seen(LINK.headset.at); if (s1.far > 0 && s1.far < 3.4 && Math.abs(s1.x) < .75 && Math.abs(s1.y) < .4) { reach("found"); speak("CARETAKER", "One person. Pulse 74. It is Nerea."); } }
     }
 
     function step(dt) {
@@ -166,7 +166,7 @@ const Core = (() => {
       if (!G.say || (G.say.time -= dt) <= 0) { const n = G.signal === null ? G.queue.shift() : null; if (n) { G.say = n; tell("say", n); } else if (G.say && G.say.time <= 0) { G.say = null; tell("hush"); } }
       for (const id of ["hatch1", "hatch2"]) if (has(id)) G.hatch[id] = Math.min(1, G.hatch[id] + dt / P.hatch);
       if (G.after && (G.after.t -= dt) <= 0) { const run = G.after.run; G.after = null; run(); }
-      if (G.black > 0) { G.black -= dt; if (G.black <= 0) { G.black = 0; cut("out", 1); aimAt(S.far([S.CLAMP + 3.4, -.3, 0]), .7); G.ferry = .01; reach("end"); speak("NEREA", "I can see the whole house from here. All its windows."); speak("NEREA", "Keep the lights on, MASOVER. I will be back in spring."); } }
+      if (G.black > 0) { G.black -= dt; if (G.black <= 0) { G.black = 0; cut("out", 1); aimAt(S.far([S.CLAMP + 3.4, -.3, 0]), .7); G.ferry = .01; reach("end"); speak("NEREA", "I can see the whole house from here. All its windows."); speak("NEREA", "Keep the lights on, CARETAKER. I will be back in spring."); } }
       if (G.ferry > 0) G.ferry = Math.min(40, G.ferry + dt * Math.min(.5, .05 + G.ferry * .12));
       if (G.glide) { const g = G.glide; g.t = G.calm ? 1 : Math.min(1, g.t + dt / P.look); const k = g.t * g.t * (3 - 2 * g.t), a = aim(); for (const q of ["yaw", "pitch", "zoom"]) a[q] = g.from[q] + (g.to[q] - g.from[q]) * k; if (g.t >= 1) { G.glide = null; tell("aimed"); } }
       if (G.scene === "probe") fly(dt); G.her.look = clamp(G.her.look + (has("found") ? dt : 0) / 1.1, 0, 1);
@@ -179,8 +179,8 @@ const Core = (() => {
     function jump(name) {
       const upTo = (id) => { for (const g of GOALS) { if (g.id === id) break; G.done[g.id] = true; } if (id !== "hatch1" && id !== "hatch2") G.done.arrive = !["laptop", "probe", "hatch2", "found"].includes(id); G.hatch.hatch1 = +has("hatch1"); G.hatch.hatch2 = +has("hatch2"); };
       G.queue = []; G.say = null; G.after = null; G.black = 0; G.signal = null; if (!has("end")) { G.done = {}; G.ferry = 0; G.her.place = "desk"; G.her.look = 0; }
-      if (name === "cam") { upTo("hatch1"); G.lamp = 1; go("NUS"); } if (name === "tape") { upTo("laptop"); G.at = 2; connect("laptop"); }
-      if (name === "probe") { upTo("hatch2"); Object.assign(G.probe, { p: S.inRoom("TAL", [-.38, .3, .15]), v: [0, 0, 0], yaw: -.35, pitch: -.05, roll: 0, auto: null }); cut("probe"); } if (name === "signal") { upTo("bus"); Object.assign(G.probe, { p: S.inRoom("MOL", [.5, .4, .1]), v: [0, 0, 0], yaw: .85, pitch: -.1, roll: 0, auto: null }); G.her.look = 1; cut("probe"); signal(); }
+      if (name === "cam") { upTo("hatch1"); G.lamp = 1; go("NOD"); } if (name === "tape") { upTo("laptop"); G.at = 2; connect("laptop"); }
+      if (name === "probe") { upTo("hatch2"); Object.assign(G.probe, { p: S.inRoom("WKS", [-.38, .3, .15]), v: [0, 0, 0], yaw: -.35, pitch: -.05, roll: 0, auto: null }); cut("probe"); } if (name === "signal") { upTo("bus"); Object.assign(G.probe, { p: S.inRoom("DCK", [.5, .4, .1]), v: [0, 0, 0], yaw: .85, pitch: -.1, roll: 0, auto: null }); G.her.look = 1; cut("probe"); signal(); }
       if (name === "out") { upTo("clamp"); cut("out", 0); } if (name === "clamp") { if (!has("end")) upTo("clamp"); G.done.clamp = true; cut("clamp"); open(); } tell("hush"); tell("goal", { id: name });
     }
     if (calm) P.cut = .01;

@@ -1,4 +1,4 @@
-/* PENYAL. The colours of the pictures are in art.js, next to their shapes; here, the page around them. */
+/* CRAG. The colours of the pictures are in art.js, next to their shapes; here, the page around them. */
 @font-face { font-family: "Station"; src: url("type.woff") format("woff"); font-weight: 700; font-display: block; } /* Liberation Sans Bold, capitals only: type-OFL.txt */
 :root {
   --glass: #ee9068;      /* text of the station (A-, s1_terminal_text) */

@@ -1,4 +1,4 @@
-# TORB — homage to the control rooms of GoldenEye (1995)
+# SNOWDRIFT — homage to the control rooms of GoldenEye (1995)
 
 ## Intent
 
@@ -8,7 +8,7 @@ helicopter. Who drew the screens of the film is not known. Reference dossier:
 `memory/research/goldeneye-severnaya.md`. Frames: `refs/goldeneye-severnaya/`.
 
 The dossier says that names, logos, characters and phrases are protected. This
-one is called **TORB** (a blizzard, in Catalan). It is the desk of the Long
+one is called **SNOWDRIFT** (a bank of snow piled by the wind). It is the desk of the Long
 Night Board, an invented office that lends daylight to dark harbours with a
 mirror in orbit. It has its own clerk, holiday figure, emblem, harbours,
 lettering and jokes. Composition, proportions and colours follow the film.
@@ -91,7 +91,7 @@ folder. Everything is drawn in the pixels of the 1920 × 832 stills.
 ```bash
 node goldeneye-severnaya/test.js
 python3 -m http.server 8741 &
-node goldeneye-severnaya/capture.js /tmp/torb                # all states
+node goldeneye-severnaya/capture.js /tmp/snowdrift                # all states
 node goldeneye-severnaya/capture.js --probe 360 /tmp/m.png   # 360 px wide
 ```
 
