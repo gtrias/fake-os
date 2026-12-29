@@ -231,6 +231,10 @@ Each system has a documentation post with the following structure:
 
 - [SARGIT](yorha-system-menu.md): Homage to the system menu, its chips and its hacking game, with its own name, machine, orchard, archive, shapes, and texts.
 
+### Starship Troopers (1997)
+
+- [ESTIMA](starship-troopers-nav.md): Homage to the navigation screens of the bridge, with real positions of the planets, own boat, ports, lettering, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
