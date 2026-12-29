@@ -418,6 +418,10 @@ Each system has a documentation post with the following structure:
 
 - [HEARSAY](spy-cia-basement.md): Homage to the guidance map of the film, with its own name, town, streets, people, errands, and texts: a red way, a green way, and a man with a tuba who hears about half of what he is told.
 
+### Outlast (2013)
+
+- [HUSHWING](outlast-camcorder.md): Homage to the viewfinder of the camcorder, with its own name, words and place: a water meadow at night, three batteries, five animals to film, and the answer to a knock that nobody could explain for eleven years.
+
 ### HighFleet (2021)
 
 - [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
