@@ -195,6 +195,14 @@ Each system has a documentation post with the following structure:
 
 - [PENYAL](colossus.md): Homage to the control room of the film, with its own name, texts, second machine and common language.
 
+### Half-Life (1998)
+
+- [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
+
+### Mass Effect (2007)
+
+- [SINGLADURA](mass-effect-galaxy-map.md): Homage to the galaxy map of the game, with its own ship, worlds and texts, fuel to count, and a lost probe to find.
+
 ## Methodology
 
 All tributes follow the same methodology:

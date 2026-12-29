@@ -6,7 +6,7 @@
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["room", "station", "map", "eye", "voice", "lamps"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const keys = matchMedia("(hover: hover) and (pointer: fine)");  /* a mouse, so probably a real keyboard */
+const touch = matchMedia("(pointer: coarse)");  /* a phone or a tablet: focus opens a keyboard over the page */
 const narrow = matchMedia("(max-width: 760px)");
 
 let mind = makeMind();
@@ -214,7 +214,7 @@ function paintDock() {
       });
       return b;
     }));
-    if (had) (keys.matches ? $("field") : $("moves").firstElementChild)?.focus({ preventScroll: true });
+    if (had) (touch.matches ? $("moves").firstElementChild : $("field"))?.focus({ preventScroll: true });
   }
   if (turn !== S.turn) { /* a new message: sign, dock, sound */
     turn = S.turn;
@@ -259,7 +259,7 @@ function restart() {
 
 /* ---------- the visitor ---------- */
 /* The field waits for the visitor. Not where the finger is the pointer: a keyboard would cover the page. */
-function ready() { if (keys.matches) $("field").focus({ preventScroll: true }); }
+function ready() { if (!touch.matches) $("field").focus({ preventScroll: true }); }
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
   const text = $("field").value; $("field").value = "";

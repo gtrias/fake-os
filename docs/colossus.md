@@ -42,7 +42,7 @@ colossus/
 - **Map:** the frames of the animation are joined by median, which removes the moving route. A homography is fitted to the rings and spokes (they agree within about 2 units of 1560), and coasts, missiles and tubes are traced on the corrected picture.
 - **Search:** the 18 states and their times come from the animation. A closed relay stops the roads that pass through it, and the machine keeps the first road that is left.
 - **Language:** a ◊ b = a × b + a + b. The order does not matter, 0 changes nothing, and 1 ◊ 1 = 3. Every line on the glass is computed, and the test checks them.
-- **Typing:** with a mouse, the field has the focus from load. With a finger it does not, so the phone keyboard stays closed. A letter typed anywhere on the page goes to the field.
+- **Typing:** the field has the focus from load, except where the finger is the pointer, so the phone keyboard stays closed. A letter typed anywhere on the page goes to the field.
 - **Understanding:** `subject()` in `talk.js` names what a phrase is about (the other machine, open, cut, meaning and so on), and the moment decides what it does. A question about the line, such as “should I cut it?”, never touches it. The test holds the phrases.
 - **Pace:** the open sum waits 26 seconds before the machines go on, and missing it closes no end. The count after a cut lasts about 34 seconds and stops while the page is hidden.
 - **`prefers-reduced-motion`:** the text does not run in, the circle jumps instead of gliding, the grille stays still, and the sums and lamps change more slowly.

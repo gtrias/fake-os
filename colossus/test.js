@@ -121,7 +121,7 @@ const ids = new Map(), win = new El("window"); let ticker, clock = 0;
 const doc = { hidden: false, activeElement: null, getElementById: (id) => (ids.has(id) || ids.set(id, new El(id)), ids.get(id)), createElement: (t) => new El(t), querySelector: () => null };
 doc.body = new El("body");
 const media = { matches: false, addEventListener() {} };
-const box = vm.createContext({ document: doc, window: win, matchMedia: (q) => (/fine/.test(q) ? { matches: true } : media), setInterval: (f) => (ticker = f), setTimeout: () => 0, performance: { now: () => clock }, console, Math, Date });
+const box = vm.createContext({ document: doc, window: win, matchMedia: () => media, setInterval: (f) => (ticker = f), setTimeout: () => 0, performance: { now: () => clock }, console, Math, Date });
 vm.runInContext(["map", "talk", "art", "app"].map((f) => fs.readFileSync(path.join(__dirname, `${f}.js`), "utf8").replace(/if \(typeof module.*$/m, "")).join("\n"), box);
 const $ = doc.getElementById, page = box.window.PENYAL;
 const pass = (seconds, until = () => false) => { for (let t = 0; t < seconds * 25 && !until(); t++) { clock += 40; ticker(); } };
