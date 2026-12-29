@@ -426,6 +426,10 @@ Each system has a documentation post with the following structure:
 
 - [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
 
+### Mission: Impossible – Rogue Nation (2015)
+
+- [LONGHAND](mi-rogue-nation-a400m.md): Homage to the aircraft tablet of the film, with its own name, aircraft, crew, cargo, rules and texts: a ramp stuck half open, a captain who has to say yes, and a ring that must stay cold.
+
 ## Methodology
 
 All tributes follow the same methodology:
