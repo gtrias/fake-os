@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATENT — the camera of Quay Row · fiction-os</title>
+<meta name="description" content="An old camera in an empty boarding house. It sees what the rooms still hold: turn until the light is in the ring, wait for the gold, and take the picture.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="LATENT">
+  <a href="../">← collection</a>
+  <strong>LATENT</strong>
+  <a href="../docs/fatal-frame-camera-obscura.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+
+<main>
+  <!-- The picture. Units: 1920 x 1080, as in the reference stills. -->
+  <div id="stage" role="img" aria-label="">
+    <div id="plane">
+      <canvas id="view" aria-hidden="true"></canvas>
+      <img id="body-a" src="frame-a.webp" alt="" hidden>
+      <img id="body-b" alt="" hidden>
+      <canvas id="hud" aria-hidden="true"></canvas>
+      <div id="flash" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <section id="desk" aria-label="What to do">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="say" aria-live="polite"></p>
+      <p id="read" aria-live="polite"></p>
+    </div>
+    <div id="acts">
+      <button type="button" id="act">Raise the camera</button>
+      <button type="button" id="lift"><span></span> <kbd>C</kbd></button>
+      <button type="button" id="hint">Hint <kbd>H</kbd></button>
+      <button type="button" id="swap" hidden><span></span> <kbd>X</kbd></button>
+    </div>
+    <div id="rooms" role="group" aria-label="Rooms"></div>
+    <ol id="album" aria-label="Photographs for Hester"></ol>
+    <p id="keys"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> turn, or drag the picture, or press where you want to look · <kbd>E</kbd> take the picture · <kbd>1</kbd>–<kbd>4</kbd> rooms</p>
+  </section>
+</main>
+
+<noscript><p>This camera needs JavaScript.</p></noscript>
+<script src="house.js"></script>
+<script src="lights.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

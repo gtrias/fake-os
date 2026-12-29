@@ -383,6 +383,10 @@ Each system has a documentation post with the following structure:
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
 
+### Fatal Frame (2001–)
+
+- [LATENT](fatal-frame-camera-obscura.md): Homage to the viewfinder of the old camera of the games, with its own name, ornament, signs, house, people and texts: a ring that fills while the light stays in it, eight photographs for somebody who has forgotten them, and a second camera in the window seat.
+
 ## Methodology
 
 All tributes follow the same methodology:
