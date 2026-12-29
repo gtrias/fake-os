@@ -387,6 +387,10 @@ Each system has a documentation post with the following structure:
 
 - [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
 
+### Electric Dreams: Impossible Planet (2017)
+
+- [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
+
 ## Methodology
 
 All tributes follow the same methodology:
