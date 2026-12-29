@@ -30,6 +30,20 @@ const CONTRAST = `(async () => {
   return low;
 })()`;
 
+// Loads every image, also one that a script adds meanwhile. Returns those with no picture after 15 seconds.
+// A Chrome that has just started sometimes cancels image requests by itself (ERR_ABORTED), so those are asked for again.
+const MISSING_IMAGES = `(async () => {
+  for (let start = Date.now(), again = start + 1000; ;) {
+    const missing = [...document.images].filter((i) => { i.loading = "eager"; return !i.naturalWidth; });
+    if (!missing.length || Date.now() > start + 15000) return missing.map((i) => i.currentSrc || i.outerHTML);
+    if (Date.now() > again) {
+      again += 1000;
+      for (const i of missing) if (i.complete) i.src = i.src;
+    }
+    await new Promise((r) => setTimeout(r, 50));
+  }
+})()`;
+
 let failed = 0;
 const ok = (pass, what, seen = "") => {
   console.log(`${pass ? "ok  " : "FAIL"} ${what}${pass || seen === "" ? "" : ` (${JSON.stringify(seen)})`}`);
@@ -60,15 +74,15 @@ await withChrome(async ({ send, run, open, problems }) => {
     for (const path of PAGES) {
       const before = problems.length;
       await open(path);
-      await run(`document.querySelectorAll("img").forEach((i) => { i.loading = "eager"; }); document.querySelectorAll("details").forEach((d) => { d.open = true; })`);
-      await run(`Promise.all([...document.images].map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; })))`);
+      await run(`document.querySelectorAll("details").forEach((d) => { d.open = true; })`);
+      const missing = await run(MISSING_IMAGES);
       const at = `${width} px ${path}: `;
       ok(problems.length === before, `${at}no console errors, no outside requests`, problems.slice(before));
       const over = await run("document.documentElement.scrollWidth - innerWidth");
       ok(over <= 0, `${at}no sideways scroll`, over);
       const [ratio, text] = await run(CONTRAST);
       ok(ratio >= 4.5, `${at}text contrast is at least 4.5:1, lowest ${ratio.toFixed(2)}`, text);
-      ok(await run(`[...document.images].every((i) => i.naturalWidth)`), `${at}every image loads`);
+      ok(!missing.length, `${at}every image loads`, missing);
       ok(await run(`!!document.querySelector('.head a.by[href^="https://genar.me"]')`), `${at}the author mark is in the header`);
     }
 
