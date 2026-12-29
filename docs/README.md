@@ -191,6 +191,10 @@ Each system has a documentation post with the following structure:
 
 - [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
 
+### Colossus: The Forbin Project (1970)
+
+- [PENYAL](colossus.md): Homage to the control room of the film, with its own name, texts, second machine and common language.
+
 ### Half-Life (1998)
 
 - [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
