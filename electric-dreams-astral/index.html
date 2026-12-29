@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANDERLARK — a cabin with a view · fiction-os</title>
+<meta name="description" content="The cabin panel of a cheap space tour sells you a view. The neighbour without a window asks what you see. Look for yourself, then choose what to tell him.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="WANDERLARK controls">
+  <a href="../">← collection</a>
+  <strong>WANDERLARK</strong>
+  <a href="../docs/electric-dreams-astral.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="panel" tabindex="-1" aria-label="The panel of cabin C14, on the tour ship Wanderlark. Enter does the next thing.">
+  <canvas id="ground" width="480" height="230" aria-hidden="true"></canvas>
+  <svg id="back" viewBox="40 30 1520 865" aria-hidden="true"></svg>
+  <section id="content" aria-label="Screen"></section>
+  <header id="head"></header>
+  <div id="ghost" aria-hidden="true"></div>
+  <div class="ribbon" id="ribbon"><i class="chev"></i><p class="run" aria-hidden="true"><span></span><span></span></p><p class="told" id="told" role="status"></p><i class="chev l"></i></div>
+  <footer id="strip" aria-label="The trip"></footer>
+  <aside id="note" aria-label="Your note"></aside>
+  <svg id="tube" viewBox="40 30 1520 865" aria-hidden="true"></svg>
+  <div id="mesh" aria-hidden="true"></div>
+</main>
+<noscript><p>This tribute needs JavaScript: the panel is drawn, and the calls are put through, by the browser.</p></noscript>
+<script src="story.js"></script>
+<script src="shapes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

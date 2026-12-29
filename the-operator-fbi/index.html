@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLUMBLINE — a desk that joins a question to its answer · fiction-os</title>
+<meta name="description" content="A night desk in 1991. An officer calls about an empty van, and the register of people says that its owner is dead. A homage with its own agency, seal, people, places and texts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000820'/%3E%3Cpath d='M6 5h20M16 5v11' stroke='%2302fefe' stroke-width='2.400'/%3E%3Cpath d='M14 15h4c4 2 4 7-2 13-6-6-6-11-2-13z' fill='%2302fefe'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="PLUMBLINE">
+  <a href="../">← collection</a>
+  <strong>PLUMBLINE</strong>
+  <a href="../docs/the-operator-fbi.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="desk" tabindex="-1" aria-label="The desk">
+  <h1 class="off-screen">PLUMBLINE</h1>
+  <div id="room" inert>
+    <header id="top">
+      <button type="button" id="programs" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M8 3h21M4 11h21M0 19h21"/></svg><span>Programs</span></button>
+      <button type="button" id="off" hidden>Shut down</button>
+      <button type="button" id="goal" hidden aria-pressed="false"></button>
+      <button type="button" id="hint" hidden aria-expanded="false" aria-controls="tip" aria-label="What now?">?</button>
+      <span id="calls" role="group" aria-label="Calls"></span>
+      <span id="user"></span>
+      <time id="clock"></time>
+    </header>
+    <div id="tip" role="status" hidden></div>
+    <div id="menu" hidden></div>
+    <div id="work">
+      <div id="crest"></div>
+      <div id="icons" role="group" aria-label="Desktop"></div>
+      <div id="wins"></div>
+    </div>
+    <aside id="talk" aria-label="Call" hidden>
+      <div id="agent"></div>
+      <div id="log" role="log" tabindex="-1" aria-label="Messages"></div>
+      <div id="choices"></div>
+    </aside>
+    <footer id="tasks" role="group" aria-label="Open windows"></footer>
+    <svg id="wire" aria-hidden="true"></svg>
+  </div>
+  <section id="gate" aria-label="Sign in"></section>
+  <div id="glass" aria-hidden="true"></div>
+  <p id="live" class="off-screen" role="status"></p>
+</main>
+<noscript><p class="none">This desk needs JavaScript. The <a href="../docs/the-operator-fbi.html">sheet</a> can be read without it.</p></noscript>
+<script src="story.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

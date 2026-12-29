@@ -399,13 +399,24 @@ Each system has a documentation post with the following structure:
 
 - [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
 
+### The Operator (2024)
+
+- [PLUMBLINE](the-operator-fbi.md): Homage to the desktop of the game, with its own agency, seal, people, case, and texts: a register that is wrong about a person, and a line that joins a question to its answer.
 ### Nauticrawl (2019)
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
 
+### Ghostbusters: Frozen Empire (2024)
+
+- [COAX](ghostbusters-frozen-empire.md): Homage to the monitor of the extraction machine, with its own name, shop, people, guests, and texts: somebody small lives in a toaster, a coffee pot, and a clock, and comes out only when the machine is gentle.
+
 ### Hardspace: Shipbreaker (2022)
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
+### Spy (2015)
+
+- [HEARSAY](spy-cia-basement.md): Homage to the guidance map of the film, with its own name, town, streets, people, errands, and texts: a red way, a green way, and a man with a tuba who hears about half of what he is told.
 
 ### HighFleet (2021)
 
@@ -414,6 +425,14 @@ Each system has a documentation post with the following structure:
 ### No Time to Die (2021)
 
 - [TAILORBIRD](no-time-to-die-lab.md): Homage to the microscope console of the laboratory, with its own name, menders, patients, code, and texts: 313 tiny needles sew a wing, a seed, a letter, and an egg, and one of them is out of step.
+
+### Electric Dreams: Impossible Planet (2017)
+
+- [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
+
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
 
 ## Methodology
 
