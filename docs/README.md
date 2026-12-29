@@ -339,6 +339,10 @@ Each system has a documentation post with the following structure:
 
 - [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
 
+### Pacific Rim: Uprising (2018)
+
+- [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
+
 ## Methodology
 
 All tributes follow the same methodology:
