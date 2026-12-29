@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLUMELINE — a launch wall, from the five desks to a voice from orbit · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fiction-os chrome, not part of the room. -->
+  <nav class="site-bar" aria-label="PLUMELINE screens">
+    <a href="../">← collection</a>
+    <strong>PLUMELINE</strong>
+    <a href="../docs/invasion-jasa.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-wall" aria-controls="screen">Wall <kbd>F1</kbd></button>
+        <button type="button" role="tab" id="tab-plot" aria-controls="screen">Plot <kbd>F2</kbd></button>
+        <button type="button" role="tab" id="tab-track" aria-controls="screen">Track <kbd>F3</kbd></button>
+        <button type="button" role="tab" id="tab-link" aria-controls="screen">Link <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="room" class="below">
+    <h1 class="sr-only">PLUMELINE: the launch wall of Tansy Head</h1>
+    <canvas id="screen" tabindex="0" role="application" aria-label="The wall" aria-describedby="now"></canvas>
+    <section id="desk" aria-label="Your desk">
+      <div id="count" role="img" aria-label="Count">
+        <b>GO-5</b><small>GOLDCREST</small>
+        <p><i id="count-what">TO LIFT-OFF</i> <span>TANSY HEAD, PAD 2</span></p>
+        <strong id="count-time">−00:00:10</strong>
+        <ul><li>DESKS <em id="count-go">0/5</em></li><li>CALLS <em id="count-calls">0/2</em></li><li>BURNS <em id="count-burns">0/2</em></li></ul>
+      </div>
+      <div id="say">
+        <p id="now" role="status"></p>
+        <dl id="reading" hidden><dt></dt><dd></dd><dd></dd><div><i></i></div></dl>
+      </div>
+      <div id="act">
+        <div id="keys"></div>
+        <div id="desks" role="group" aria-label="The five desks"></div>
+        <button type="button" id="closer" aria-pressed="false">Step closer <kbd>Z</kbd></button>
+      </div>
+    </section>
+  </main>
+  <noscript><p>This page draws its wall with JavaScript.</p></noscript>
+  <script src="texts.js"></script>
+  <script src="flight.js"></script>
+  <script src="land.js"></script>
+  <script src="pen.js"></script>
+  <script src="film.js"></script>
+  <script src="wall.js"></script>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

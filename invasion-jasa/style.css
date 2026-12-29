@@ -1,0 +1,61 @@
+/* The dark room around the wall. The screens are drawn in film.js, wall.js and screens.js. */
+* { box-sizing: border-box; }
+html { height: 100%; background: #0a1114; color-scheme: dark; }
+body { min-height: 100%; margin: 0; display: flex; flex-direction: column; background: linear-gradient(#0c1518, #10191c 55%, #090e10); color: #d3ddd8; font: 500 16px/1.4 "Plume Sans", "Jost", sans-serif; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+#room { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 12px; }
+#room.below { justify-content: flex-start; padding-top: min(5vh, 44px); }
+#room.side { flex-direction: row; gap: 24px; }
+#screen { flex: none; display: block; background: #041b20; outline: 1px solid #1a272c; box-shadow: 0 0 60px rgba(70, 120, 125, .12); touch-action: manipulation; }
+#screen:focus-visible { outline: 2px solid #7fc6bf; outline-offset: 2px; }
+#screen.can { cursor: pointer; }
+
+/* The desk: count, sentence, orders. */
+#desk { width: 100%; max-width: 1260px; display: grid; grid-template-columns: 262px minmax(0, 1fr) minmax(280px, 380px); gap: 14px 28px; align-items: start; }
+.side #desk { width: 330px; flex: none; grid-template-columns: minmax(0, 1fr); }
+#now { margin: 0; font-size: 19px; line-height: 1.36; text-wrap: pretty; min-height: 4.1em; }
+.side #now { font-size: 17px; }
+
+/* Blue count, on the walls of the room in the wide shot. */
+#count { padding: 8px 14px 10px; background: linear-gradient(100deg, #0c2a52, #071b45 40%, #081a4a); border: 1px solid #0a1426; color: #bcd3e6; text-align: center; line-height: 1.1; }
+#count b { display: block; font-size: 17px; font-weight: 500; letter-spacing: .04em; } #count small { font-size: 9px; color: #8fc0cf; letter-spacing: .08em; }
+#count p { margin: 6px 0 2px; display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px; color: #8fc0cf; white-space: nowrap; } #count i { font-style: normal; font-weight: 700; color: #e4eef6; }
+#count strong { display: block; font-size: 42px; font-weight: 400; line-height: 1.15; color: #d5e3f0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#count ul { margin: 2px 0 0; padding: 0; display: flex; justify-content: space-between; list-style: none; font-size: 10.5px; color: #7fb3bf; } #count em { font-style: normal; font-weight: 700; color: #d5e3f0; }
+
+/* What the desk of the moment reads. */
+#reading { margin: 12px 0 0; padding: 8px 12px 10px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 14px; max-width: 470px; background: #06242a; border-left: 3px solid #5fa898; }
+#reading.bad { border-color: #e07a72; }
+#reading dt { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #a3b1af; }
+#reading dd { margin: 0; grid-column: 1; font-size: 14px; color: #a3b1af; } #reading dd:nth-of-type(1) { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 30px; line-height: 1; color: #8fd8c4; font-variant-numeric: tabular-nums; } #reading.bad dd:nth-of-type(1) { color: #ffa79c; }
+#reading div { grid-column: 1 / -1; position: relative; height: 14px; margin-top: 8px; background: linear-gradient(90deg, #a3b1af 46.5%, transparent 0 53.5%, #a3b1af 0) center / 100% 2px no-repeat; } #reading div::after { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: #a3b1af; }
+#reading i { position: absolute; top: 0; width: 12px; height: 14px; margin-left: -6px; background: #ff9a7c; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+#keys { display: flex; flex-direction: column; gap: 3px; }
+#keys button, #desks button, #closer { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 4px 12px; border: 0; border-left: 3px solid #2b5a60; background: #0a2e34; color: #c4d2cd; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+#keys button:hover, #desks button:hover, #closer:hover { background: #12414a; }
+#keys button:first-child:not([aria-disabled]), #keys.list button[aria-current="true"] { border-color: #e8f0ec; background: #1f5a62; color: #f2f7f4; font-weight: 700; }
+#keys.list button:not([aria-current="true"]) { border-color: #2b5a60; background: #0a2e34; color: #c4d2cd; font-weight: 500; }
+#keys button[aria-disabled] { color: #7e9290; cursor: default; }
+#keys button[hidden] { display: none; }
+kbd { font: 500 12px/1 "Plume Sans", sans-serif; color: #8fb6b4; }
+#desks { display: flex; gap: 3px; margin-top: 10px; }
+#desks button { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 0; min-height: 40px; min-width: 0; padding: 3px 1px; border-left: 0; border-top: 3px solid #e07a72; background: #08242a; font-size: 10.5px; line-height: 1.15; text-align: center; }
+#desks b { font-size: 12px; color: #ffa79c; } #desks .go { border-color: #5fa898; } #desks .go b { color: #8fd8c4; } #desks [aria-pressed="true"] { background: #1f5a62; }
+#closer { min-height: 32px; margin-top: 10px; background: none; border: 0; padding: 4px 0; color: #8fb6b4; font-size: 14px; gap: 8px; justify-content: flex-start; }
+#closer:hover { background: none; color: #d3ddd8; }
+#desk :focus-visible { outline: 2px solid #7fc6bf; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  body { min-height: 0; }
+  #room, #room.side { flex-direction: column; justify-content: flex-start; padding: 0; gap: 0; }
+  #desk, .side #desk { order: -1; position: sticky; top: 0; z-index: 2; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px 10px 10px; background: #0b1518; border-bottom: 1px solid #22353a; }
+  #count { padding: 3px 10px; display: flex; align-items: center; justify-content: space-between; } #count > :not(strong, ul) { display: none; } #count strong { font-size: 22px; } #count ul { gap: 10px; margin: 0; }
+  #now, .side #now { font-size: 15.5px; min-height: 0; }
+  #reading { margin-top: 6px; padding: 4px 10px 6px; } #reading dd:nth-of-type(1) { font-size: 24px; } #reading dt { font-size: 12px; }
+  #keys button { min-height: 40px; } #keys:not(.list) { flex-direction: row; flex-wrap: wrap; } #keys:not(.list) button { flex: 1 1 40%; }
+  #closer, #keys kbd { display: none; }
+  #desks { margin-top: 6px; }
+}

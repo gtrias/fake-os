@@ -367,6 +367,10 @@ Each system has a documentation post with the following structure:
 
 - [SIXBAY](ktane-bomb.md): Homage to the case with six bays of the game, with its own name, modules, rules, signs and texts: a training charge that throws paper, and a binder with one line that a former pupil changed.
 
+### Dispatch (2025)
+
+- [CALLBOARD](dispatch-sdn.md): Homage to the dispatch desk of the game, with its own name, town, people, calls and texts: an evening at the telephone of a harbour town, where the chance is true only for who has listened.
+
 ### Avenue 5 (2020)
 
 - [LUSTRE DECK](avenue5-bridge.md): Homage to the two bridges of the series, with its own name, ship, lettering and texts: seven golden screens that do nothing useful, and a small damp deck with the course, a red warning and a hull scan.
@@ -379,9 +383,60 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### Invasion (2021 series)
+
+- [PLUMELINE](invasion-jasa.md): Homage to the launch wall of the series, with its own name, launch place, rocket, crew, and texts: five desks to mend, a count, two calls, two burns, and a dish that hears the first words from orbit.
+
 ### Furious 7 (2015)
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
+
+### Descent (1995)
+
+- [SHAFTLINE](descent-pyrogx.md): Homage to the ship cockpit of the game, with its own name, ship, mine, people, tools, machine, lettering, and texts, a mine to fly through in every direction, and five people to bring out of it.
+
+### 2036 Origin Unknown (2018)
+
+- [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
+
+### The Operator (2024)
+
+- [PLUMBLINE](the-operator-fbi.md): Homage to the desktop of the game, with its own agency, seal, people, case, and texts: a register that is wrong about a person, and a line that joins a question to its answer.
+### Nauticrawl (2019)
+
+- [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
+
+### Ghostbusters: Frozen Empire (2024)
+
+- [COAX](ghostbusters-frozen-empire.md): Homage to the monitor of the extraction machine, with its own name, shop, people, guests, and texts: somebody small lives in a toaster, a coffee pot, and a clock, and comes out only when the machine is gentle.
+
+### Hardspace: Shipbreaker (2022)
+
+- [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
+### Spy (2015)
+
+- [HEARSAY](spy-cia-basement.md): Homage to the guidance map of the film, with its own name, town, streets, people, errands, and texts: a red way, a green way, and a man with a tuba who hears about half of what he is told.
+
+### Outlast (2013)
+
+- [HUSHWING](outlast-camcorder.md): Homage to the viewfinder of the camcorder, with its own name, words and place: a water meadow at night, three batteries, five animals to film, and the answer to a knock that nobody could explain for eleven years.
+
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
+
+### Electric Dreams: Impossible Planet (2017)
+
+- [WANDERLARK](electric-dreams-astral.md): Homage to the passenger panel of the tour ship, with its own ship, company, bird, wordmarks, people, and texts: a panel that sells a view which is not quite true, and a neighbour without a window who asks about it.
+
+### Starship Titanic (1998)
+
+- [BUTTONHOLE](starship-titanic-pet.md): Homage to the talking panel of the game, with its own name, liner, robots, room, drawings, and texts: a stubborn steward to talk to, pockets, levers and tubes, and a supper to get in to.
+
+### Mission: Impossible – Rogue Nation (2015)
+
+- [LONGHAND](mi-rogue-nation-a400m.md): Homage to the aircraft tablet of the film, with its own name, aircraft, crew, cargo, rules and texts: a ramp stuck half open, a captain who has to say yes, and a ring that must stay cold.
 
 ### Fatal Frame (2001–)
 
