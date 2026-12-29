@@ -3,7 +3,7 @@
 (function () {
   const $ = (id) => document.getElementById(id), view = $("view"), stage = $("stage"), guide = $("guide"), { Game, BAD, SITES, PEOPLE, clamp, toward, inside } = CORE;
   /* For tests: HOLD draws only when asked; PX, below 1, makes the pictures smaller and the grains few, for a machine without a graphics card. */
-  const HOLD = !!window.BALMA_HOLD, PX = window.BALMA_PX || 1, calmQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  const HOLD = !!window.GROTTO_HOLD, PX = window.GROTTO_PX || 1, calmQuery = matchMedia("(prefers-reduced-motion: reduce)");
   const gl = view.getContext("webgl2", { antialias: PX === 1, alpha: false, powerPreference: "high-performance" });
   if (!gl) { $("fail").hidden = false; guide.hidden = true; view.hidden = true; return; }
 
@@ -181,12 +181,12 @@
   /* ---------- start ---------- */
   const load = (name) => new Promise((r) => { const i = new Image(); i.onload = () => { if (PX === 1) return r(i); const c = document.createElement("canvas"); c.width = i.width / 4; c.height = i.height / 4; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); r(c); }; i.onerror = () => r(null); i.src = name + ".webp"; });
   const pics = {}, hang = (name, i) => { if (name === "bay") { if (wall) { wall.picture(i); ui.bay = true; } } else if (bed) bed.picture(name, i); };   // a picture goes to the graphics card when its screen is there
-  const ready = Promise.all([document.fonts ? document.fonts.load('600 20px "Balma"') : null, ...["bay", "bed-asleep", "bed-awake", "bed-up"].map((name) => load(name).then((i) => { if (i) hang(name, pics[name] = i); }))]).then(() => { ui.ready = true; if (HOLD || PX < 1) return; makeBed(); const forms = ["flat", "valley", ...SITES, "home"], idle = window.requestIdleCallback || ((f) => setTimeout(f, 400)); const next = () => { if (ui.screen !== "sand" && !sand) sand = start("sand"); else if (sand) while (forms.length && !sand.prepare(forms.shift())); if (forms.length) idle(next); }; setTimeout(() => idle(next), 1500); });
+  const ready = Promise.all([document.fonts ? document.fonts.load('600 20px "Grotto"') : null, ...["bay", "bed-asleep", "bed-awake", "bed-up"].map((name) => load(name).then((i) => { if (i) hang(name, pics[name] = i); }))]).then(() => { ui.ready = true; if (HOLD || PX < 1) return; makeBed(); const forms = ["flat", "valley", ...SITES, "home"], idle = window.requestIdleCallback || ((f) => setTimeout(f, 400)); const next = () => { if (ui.screen !== "sand" && !sand) sand = start("sand"); else if (sand) while (forms.length && !sand.prepare(forms.shift())); if (forms.length) idle(next); }; setTimeout(() => idle(next), 1500); });
   let was = 0, frozen = HOLD; function loop(now) { if (frozen) return; const dt = Math.min(.05, (now - was) / 1000 || 0); was = now; if (!document.hidden) { step(dt); spots(); draw(); pace(dt); } requestAnimationFrame(loop); }
   /* A slow machine gets fewer grains by itself. */
   function pace(dt) { if (ui.screen !== "sand" || ui.next || ui.light) { ui.fps.length = 0; return; } ui.fps.push(dt); if (ui.fps.length < 45) return; const m = ui.fps.slice(10).sort((a, b) => a - b)[17]; ui.fps.length = 0; const n = grainsFor(); if (m > .034 && n > 45000) ui.grains = Math.round(n * .55); }
   view.addEventListener("webglcontextlost", (e) => { e.preventDefault(); $("fail").textContent = "The graphics card stopped drawing. Load the page again to go on."; $("fail").hidden = false; });
   view.setAttribute("aria-label", LABEL.bay); step(0); view.focus({ preventScroll: true });
-  window.BALMA = { game, ui, ready, step, draw, open, freeze() { frozen = true; }, advance(s, show = true) { for (let t = 0; t < s - 1e-9; t += 1 / 30) step(1 / 30); spots(); if (show) draw(); }, settle() { ui.next && (ui.dim = 0, step(0)); ui.dim = 1; ui.power = 1; ui.rect = rectFor(game.phase); }, look(e) { eye = eyeFrom = e; ui.near = e; eyeT = 1; }, sandAt, frameAt, toStage: (p) => toStage(viewSand(ui.rect), p), boneAt: (i) => WALL.spine(i, game.raise, game.spread) };
+  window.GROTTO = { game, ui, ready, step, draw, open, freeze() { frozen = true; }, advance(s, show = true) { for (let t = 0; t < s - 1e-9; t += 1 / 30) step(1 / 30); spots(); if (show) draw(); }, settle() { ui.next && (ui.dim = 0, step(0)); ui.dim = 1; ui.power = 1; ui.rect = rectFor(game.phase); }, look(e) { eye = eyeFrom = e; ui.near = e; eyeT = 1; }, sandAt, frameAt, toStage: (p) => toStage(viewSand(ui.rect), p), boneAt: (i) => WALL.spine(i, game.raise, game.spread) };
   if (!HOLD) requestAnimationFrame(loop);
 })();

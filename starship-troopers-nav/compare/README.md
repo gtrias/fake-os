@@ -1,4 +1,4 @@
-# ESTIMA: comparisons against the reference frames
+# RECKONING: comparisons against the reference frames
 
 References are in `../../refs/starship-troopers-nav/`. They were fetched with an agent name that says what it is, one by one, after reading the robots.txt of each host.
 
@@ -7,7 +7,7 @@ References are in `../../refs/starship-troopers-nav/`. They were fetched with an
 - `sfi_*`: stills and frames of a clip, 853 × 480 and 545 × 354, from Sci-fi interfaces: [STARNAV](https://scifiinterfaces.com/2014/06/02/starnav/), [Plotting course](https://scifiinterfaces.com/2014/06/12/plotting-course/), [Course optimal](https://scifiinterfaces.com/2014/06/24/course-optimal/)
 - `fg_*`: stills of [Film Grab](https://film-grab.com/2016/11/23/starship-troopers/). Only read: `fg_007` for the lettering, `fg_028` for the bridge.
 
-Captures: `node starship-troopers-nav/capture.js <out-dir>`, headless Chrome, the screen alone. States are set with the `window.ESTIMA` hooks, which are not film UI. Date of all captures: 29 December 2026.
+Captures: `node starship-troopers-nav/capture.js <out-dir>`, headless Chrome, the screen alone. States are set with the `window.RECKONING` hooks, which are not film UI. Date of all captures: 29 December 2026.
 
 Each `compare_*.jpg`: frame on the left, build on the right, both on the same grid of 500 × 375. Frames filmed on the set have their perspective corrected. Black areas on the left are outside the frame.
 

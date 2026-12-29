@@ -19,12 +19,12 @@ const STATES = {   /* [width, height, script, whole page, reduced motion] */
 (async () => {
   const { withChrome, sleep } = await import("../tools/chrome.mjs"); fs.mkdirSync(outDir, { recursive: true });
   await withChrome(async ({ send, run, open, problems }) => {
-    await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.BALMA_HOLD = true;" });   // no loop: only the pictures that are asked for
+    await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.GROTTO_HOLD = true;" });   // no loop: only the pictures that are asked for
     const list = wanted.length ? wanted : Object.keys(STATES);
     for (const name of list) {
-      const [width, height, script, page] = STATES[name], phone = width < 640; await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: page ? +(process.env.DPR || 1) : 2, mobile: phone }); await open("/black-panther-wakanda/"); await run("BALMA.ready.then(() => 1)");
+      const [width, height, script, page] = STATES[name], phone = width < 640; await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: page ? +(process.env.DPR || 1) : 2, mobile: phone }); await open("/black-panther-wakanda/"); await run("GROTTO.ready.then(() => 1)");
       if (!page) await run("document.head.append(Object.assign(document.createElement('style'), { textContent: '.site-bar, .guide, .spots { display: none !important } main { min-height: 0 !important }' })), 1");
-      const ms = await run(`(() => { const q = performance.now(), G = window.BALMA, U = G.ui, g = G.game; G.settle(); g.clock = 31.4; ${script} g.events.length = 0; if (${!!page}) { G.step(0); G.settle(); G.step(0); U.rect = null; G.step(0); } G.advance(0); document.getElementById('view').getContext('webgl2').finish(); return Math.round(performance.now() - q); })()`); await sleep(500);
+      const ms = await run(`(() => { const q = performance.now(), G = window.GROTTO, U = G.ui, g = G.game; G.settle(); g.clock = 31.4; ${script} g.events.length = 0; if (${!!page}) { G.step(0); G.settle(); G.step(0); U.rect = null; G.step(0); } G.advance(0); document.getElementById('view').getContext('webgl2').finish(); return Math.round(performance.now() - q); })()`); await sleep(500);
       const tall = page ? await run("document.documentElement.scrollHeight") : height, over = await run("document.documentElement.scrollWidth - innerWidth"); if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.max(height, tall), scale: 1 } }); fs.writeFileSync(path.join(outDir, `cap_${name}.png`), Buffer.from(shot.data, "base64")); console.log(name, ms, "ms");
     }

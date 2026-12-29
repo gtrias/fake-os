@@ -5,8 +5,8 @@
    low bridge. Places of the scale, the map, the sign and the round mark:
    sfi_attack_006 and _008, corrected (A-). The canals are the tribute's own. */
 
-FILAT.screens.taxi = (() => {
-  const { $, deck, wake, beep } = FILAT;
+YARN.screens.taxi = (() => {
+  const { $, deck, wake, beep } = YARN;
   const OCHRE = "#e0a05a", DIRS = [[0, 1], [1, 0], [0, -1], [-1, 0]], WAYS = ["north", "east", "south", "west"];
   const NX = 6, NY = 5, P = 200, HALF = 24, SPEED = 40, BRIDGE = .6, START = [0, 0], PIER = [4, 3], FULL = 4;
   const edge = (i, j, d) => { const [a, b] = DIRS[d], x = i + a, y = j + b; return i + j <= x + y ? `${i},${j},${x},${y}` : `${x},${y},${i},${j}`; };
@@ -27,7 +27,7 @@ FILAT.screens.taxi = (() => {
     if (f) out.push(`${Math.abs(f)} ${f > 0 ? "ahead" : "behind"}`); if (r) out.push(`${Math.abs(r)} to the ${r > 0 ? "right" : "left"}`);
     return out.length ? out.join(" and ") : "here";
   }
-  function say(text) { S.said = text; S.heard = FILAT.calm ? text.length : 0; }
+  function say(text) { S.said = text; S.heard = YARN.calm ? text.length : 0; }
 
   /* ---- the picture ---- */
   let cam = null;
@@ -109,7 +109,7 @@ FILAT.screens.taxi = (() => {
   function scale(c) {   // metres to the pier
     const T = 95, Y = 586; ["#5a2f8c", "#93271f", "#2fa045", "#d59a52", "#d3cf43", "#d9d2ea"].forEach((f, k) => { c.fillStyle = f; c.fillRect(14, Y - T * (k + 1), 36, T); });
     c.strokeStyle = "#cfc8e2"; c.lineWidth = 2.5; c.strokeRect(14, Y - 6 * T, 36, 6 * T); c.beginPath(); for (let k = 1; k < 6; k++) { c.moveTo(14, Y - T * k); c.lineTo(54, Y - T * k); } c.stroke();
-    c.fillStyle = c.strokeStyle = "#cfc8e2"; c.font = "17px 'Filat Wide', sans-serif"; c.lineWidth = .8; for (let k = 1; k <= 6; k++) { c.fillText(k * 100, 54, Y - T * k + 7); c.strokeText(k * 100, 54, Y - T * k + 7); }
+    c.fillStyle = c.strokeStyle = "#cfc8e2"; c.font = "17px 'Yarn Wide', sans-serif"; c.lineWidth = .8; for (let k = 1; k <= 6; k++) { c.fillText(k * 100, 54, Y - T * k + 7); c.strokeText(k * 100, 54, Y - T * k + 7); }
     const y = Y - Math.min(600, far()) / 100 * T; c.fillStyle = "#fff"; c.strokeStyle = "#120d15"; c.lineWidth = 3; c.beginPath(); c.moveTo(20, y); c.lineTo(56, y - 13); c.lineTo(56, y + 13); c.closePath(); c.stroke(); c.fill();
   }
   function map(c) {   // turns with the boat, as in sfi_attack_004 and _006
@@ -131,13 +131,13 @@ FILAT.screens.taxi = (() => {
     c.restore();
   }
   function sign(c) {   // box and letters from sfi_attack_008
-    c.fillStyle = "rgba(142,20,58,.88)"; c.fillRect(95, 210, 835, 296); c.fillStyle = c.strokeStyle = "#a9c4c8"; c.lineWidth = 13; c.lineJoin = "round"; c.font = "126px 'Filat Wide', sans-serif"; c.textAlign = "center";
+    c.fillStyle = "rgba(142,20,58,.88)"; c.fillRect(95, 210, 835, 296); c.fillStyle = c.strokeStyle = "#a9c4c8"; c.lineWidth = 13; c.lineJoin = "round"; c.font = "126px 'Yarn Wide', sans-serif"; c.textAlign = "center";
     for (const [t, y, w] of [["BRIDGE", 326, 590], ["LOW AHEAD", 480, 790]]) { c.fillText(t, 512, y, w); c.strokeText(t, 512, y, w); } c.textAlign = "left";
   }
   function draw() {
     const c = sheet(); world(c); scale(c); map(c);
-    c.fillStyle = c.strokeStyle = "#c9c3dc"; c.lineWidth = 1.6; c.font = "31px 'Filat Wide', sans-serif"; [["Salt Basin", "Mill Basin", "Reed Basin"][Math.min(2, Math.floor((S.at[1] + 1) / 2))], "Nine Canals", S.state === "end" ? "Pier" : `Boat ${WAYS[S.dir]}`].forEach((t, i) => { c.fillText(t, 14, 648 + i * 44); c.strokeText(t, 14, 648 + i * 44); });
-    if (S.warned && !S.duck && (FILAT.calm || Math.floor(S.t * 3) % 2 === 0 || FILAT.still)) sign(c);
+    c.fillStyle = c.strokeStyle = "#c9c3dc"; c.lineWidth = 1.6; c.font = "31px 'Yarn Wide', sans-serif"; [["Salt Basin", "Mill Basin", "Reed Basin"][Math.min(2, Math.floor((S.at[1] + 1) / 2))], "Nine Canals", S.state === "end" ? "Pier" : `Boat ${WAYS[S.dir]}`].forEach((t, i) => { c.fillText(t, 14, 648 + i * 44); c.strokeText(t, 14, 648 + i * 44); });
+    if (S.warned && !S.duck && (YARN.calm || Math.floor(S.t * 3) % 2 === 0 || YARN.still)) sign(c);
     mark(c);
     if (S.hit > 0) { c.fillStyle = `rgba(190,40,60,${S.hit * .5})`; c.fillRect(0, 0, 1000, 750); }
     if (S.state === "licence") { c.fillStyle = "rgba(8,6,10,.62)"; c.fillRect(0, 0, 1000, 750); }
@@ -148,14 +148,14 @@ FILAT.screens.taxi = (() => {
 
   /* ---- what can be done ---- */
   function ask() {
-    if (S.state === "licence") deck("Take a water taxi home", "The taxi reads your licence by itself. Put it in the slot: you have four points, and each low bridge that you hit costs one.", [["card", "Put the licence in", card, "Enter"], ["patrol", "Back to the patrol", () => FILAT.open("scan")]]);
-    else if (S.state === "ready") deck("Ready", "Go to the yellow square on the small map. The red marks are low bridges: duck under them, or find another canal.", [["go", "Start the engine", start, "Enter"], ["patrol", "Back to the patrol", () => FILAT.open("scan")]]);
+    if (S.state === "licence") deck("Take a water taxi home", "The taxi reads your licence by itself. Put it in the slot: you have four points, and each low bridge that you hit costs one.", [["card", "Put the licence in", card, "Enter"], ["patrol", "Back to the patrol", () => YARN.open("scan")]]);
+    else if (S.state === "ready") deck("Ready", "Go to the yellow square on the small map. The red marks are low bridges: duck under them, or find another canal.", [["go", "Start the engine", start, "Enter"], ["patrol", "Back to the patrol", () => YARN.open("scan")]]);
     else if (S.state === "ride") {
       const wait = S.pos === 0 && !S.turning && S.turn === null;
       deck(S.warned && !S.duck ? "A low bridge: duck!" : wait ? "Which way?" : "On the way", `The pier is ${side()}. ${S.warned && !S.duck ? "Press ↓ or Duck before the bridge." : wait ? ways() : "Choose the next turn now, or at the crossing."}`,
         [["ahead", "▲ Ahead", () => steer("ahead"), "↑"], ["left", "◀ Left", () => steer("left"), "←"], ["right", "Right ▶", () => steer("right"), "→"], ["duck", "Duck", duck, "↓"]]);
-    } else if (S.state === "end") deck("You are home", `The licence comes back with ${S.points} of ${FULL} points${S.points === FULL ? ": not one scratch" : ""}.`, [["lab", "Look into the lab", () => FILAT.open("lab")], ["again", "Ride again", () => begin()]]);
-    else deck("No points left", "The taxi keeps the licence and lets you out. Tomorrow you get four new points.", [["again", "Try again", () => begin(), "Enter"], ["patrol", "Back to the patrol", () => FILAT.open("scan")]]);
+    } else if (S.state === "end") deck("You are home", `The licence comes back with ${S.points} of ${FULL} points${S.points === FULL ? ": not one scratch" : ""}.`, [["lab", "Look into the lab", () => YARN.open("lab")], ["again", "Ride again", () => begin()]]);
+    else deck("No points left", "The taxi keeps the licence and lets you out. Tomorrow you get four new points.", [["again", "Try again", () => begin(), "Enter"], ["patrol", "Back to the patrol", () => YARN.open("scan")]]);
   }
   const turned = (way) => (S.dir + { ahead: 0, left: 3, right: 1 }[way]) % 4;
   const ways = () => { const w = ["left", "ahead", "right"].filter((q) => free(turned(q))); return w.length > 1 ? `You can go ${w.slice(0, -1).join(", ")} or ${w.at(-1)}.` : w.length ? `You can only go ${w[0]}.` : "This is a corner."; };
@@ -168,7 +168,7 @@ FILAT.screens.taxi = (() => {
     if (wait && !free(turned(way))) { say("There is a wall there."); beep(160, .12); wake(); return; }
     S.turn = way; beep(500, .04); if (wait) leave(); ask(); wake();
   }
-  function leave() { const to = turned(S.turn); S.turn = null; S.from = S.angle; let d = (to - S.dir + 4) % 4; if (d === 3) d = -1; S.dir = to; S.goal = S.angle + d * Math.PI / 2; S.turning = d !== 0; if (FILAT.calm) { S.angle = S.goal; S.turning = false; } S.pos = .0001; }
+  function leave() { const to = turned(S.turn); S.turn = null; S.from = S.angle; let d = (to - S.dir + 4) % 4; if (d === 3) d = -1; S.dir = to; S.goal = S.angle + d * Math.PI / 2; S.turning = d !== 0; if (YARN.calm) { S.angle = S.goal; S.turning = false; } S.pos = .0001; }
   function duck() { if (S.state !== "ride" || S.pos === 0 || !low() || S.pos > BRIDGE) { say(S.state === "ride" ? "No bridge here." : S.said); wake(); return; } if (S.duck) return; S.duck = true; say("Heads down."); beep(300, .12, "triangle", .07, 200); ask(); wake(); }
   function pass() {   // under the bridge, or into it
     S.warned = false; if (S.duck) { say("Clear."); } else { S.points--; S.hit = 1; beep(80, .5, "sawtooth", .1, 40); say(S.points ? `That was the roof. You have ${S.points} ${S.points === 1 ? "point" : "points"} left.` : "That was the last point. Please get out."); if (!S.points) { S.state = "lost"; } } ask();
@@ -183,20 +183,20 @@ FILAT.screens.taxi = (() => {
   function step(dt) {
     let busy = false; S.t += dt;
     if (S.heard < S.said.length) { S.heard += dt * 26; busy = true; if (Math.floor(S.heard / 3) !== Math.floor((S.heard - dt * 26) / 3)) beep(230 + 40 * (S.said.charCodeAt(Math.floor(S.heard)) % 5 || 0), .05, "triangle", .04); }
-    if (S.hit > 0) { S.hit = FILAT.calm ? 0 : Math.max(0, S.hit - dt * 1.6); busy = true; }
-    const eye = S.duck && S.pos < BRIDGE + .1 ? 7 : 17; if (Math.abs(eye - S.eye) > .1) { S.eye = FILAT.calm ? eye : S.eye + (eye - S.eye) * Math.min(1, dt * 7); busy = true; } else S.eye = eye;
+    if (S.hit > 0) { S.hit = YARN.calm ? 0 : Math.max(0, S.hit - dt * 1.6); busy = true; }
+    const eye = S.duck && S.pos < BRIDGE + .1 ? 7 : 17; if (Math.abs(eye - S.eye) > .1) { S.eye = YARN.calm ? eye : S.eye + (eye - S.eye) * Math.min(1, dt * 7); busy = true; } else S.eye = eye;
     if (S.state !== "ride" || S.pos === 0) return busy;
     if (S.turning) { const d = Math.sign(S.goal - S.angle) * dt * 1.7; if (Math.abs(S.goal - S.angle) <= Math.abs(d)) { S.angle = S.goal; S.turning = false; } else S.angle += d; return true; }
-    const was = S.pos, bridge = low(); let to = FILAT.calm ? 1 : was + dt * SPEED / P;
+    const was = S.pos, bridge = low(); let to = YARN.calm ? 1 : was + dt * SPEED / P;
     if (bridge && !S.warned && was < .03) { S.warned = true; beep(900, .18, "square", .06, 600); say("Low bridge. Low bridge."); ask(); }
-    if (S.warned && FILAT.calm && !S.duck) { S.pos = .3; return busy; }                       // no clock with reduced motion: it waits for the key
+    if (S.warned && YARN.calm && !S.duck) { S.pos = .3; return busy; }                       // no clock with reduced motion: it waits for the key
     if (bridge && was < BRIDGE && to >= BRIDGE) { S.pos = to = Math.min(to, .999); pass(); if (S.state !== "ride") return true; }
     if (to >= 1) arrive(); else S.pos = to;
     if (S.warned && !S.duck && Math.floor(S.t * 3) !== Math.floor((S.t - dt) * 3)) beep(760, .1, "square", .05);
     return true;
   }
   function key(k) { const w = { ArrowUp: "ahead", ArrowLeft: "left", ArrowRight: "right" }[k]; if (S.state !== "ride") return false; if (w) { steer(w); return true; } if (k === "ArrowDown") { duck(); return true; } return false; }
-  function init() { sheet = FILAT.sheet("taxi", 1000, 750); $("card").addEventListener("click", card); say("Good evening. Please insert your licence."); }
+  function init() { sheet = YARN.sheet("taxi", 1000, 750); $("card").addEventListener("click", card); say("Good evening. Please insert your licence."); }
 
   return { S, init, enter: ask, step, draw, key, card, start, steer, duck, begin, low, LOW, edge, PIER };
 })();

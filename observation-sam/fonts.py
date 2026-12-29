@@ -1,4 +1,4 @@
-"""Draws the lettering of MASOVER: python3 observation-sam/fonts.py   (needs fontTools; only to change a letter)
+"""Draws the lettering of CARETAKER: python3 observation-sam/fonts.py   (needs fontTools; only to change a letter)
 
 A letter is a few strokes on a grid of 4 columns and 7 rows, 0,0 at the bottom left, lower case 5 rows high.
 "x,y" is a corner, "x,y~r" a round one, "z" closes the stroke. Every letter is as wide as the others.
@@ -116,9 +116,9 @@ def build(name, width, file):
     fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({g: (ADV, getattr(fb.font["glyf"][g], "xMin", 0)) for g in glyphs})
     fb.setupHorizontalHeader(ascent=900, descent=-300)
-    fb.setupNameTable({"familyName": "Masover", "styleName": name}); fb.setupOS2(sTypoAscender=900, sTypoDescender=-300, usWinAscent=900, usWinDescent=300, sCapHeight=700, sxHeight=520); fb.setupPost(isFixedPitch=1)
+    fb.setupNameTable({"familyName": "Caretaker", "styleName": name}); fb.setupOS2(sTypoAscender=900, sTypoDescender=-300, usWinAscent=900, usWinDescent=300, sCapHeight=700, sxHeight=520); fb.setupPost(isFixedPitch=1)
     fb.font.flavor = "woff"
     fb.save(Path(__file__).with_name(file))
 
-build("Regular", 82, "masover.woff")
-build("Bold", 112, "masover-bold.woff")
+build("Regular", 82, "caretaker.woff")
+build("Bold", 112, "caretaker-bold.woff")

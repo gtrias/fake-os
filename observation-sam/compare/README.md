@@ -1,11 +1,11 @@
-# MASOVER — comparisons against the reference frames
+# CARETAKER — comparisons against the reference frames
 
 References in `../../refs/observation-sam/`: stills of Steam (`ss_`) and frames of the launch trailer (`tl_`,
 with the second). Nothing comes from YouTube. Addresses and rules in
 [docs/observation-sam.md](../../docs/observation-sam.md).
 
 Captures made with `node observation-sam/capture.js <out-dir>`: headless Chrome, the picture at 1920 × 876,
-the time stopped through `window.MASOVER`. Above, the game, without its black bands; below, the tribute.
+the time stopped through `window.CARETAKER`. Above, the game, without its black bands; below, the tribute.
 
 | Montage | Frame | Note |
 |---|---|---|
