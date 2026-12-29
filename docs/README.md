@@ -291,6 +291,10 @@ Each system has a documentation post with the following structure:
 
 - [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
 
+### The Avengers (2012)
+
+- [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
+
 ## Methodology
 
 All tributes follow the same methodology:
