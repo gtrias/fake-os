@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLUERNA — the last letter of a lighthouse · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not from the game. -->
+  <nav class="views" aria-label="LLUERNA">
+    <a class="back" href="../">← collection</a>
+    <span class="sys">LLUERNA — the last letter of a lighthouse</span>
+    <a class="back" href="../docs/aperture-still-alive.html">about</a>
+  </nav>
+
+  <main>
+    <h1 class="unseen">LLUERNA, the last night of a lamp keeper</h1>
+    <!-- The screen of the game: a letter on the left, a list and a drawing on
+         the right. Lengths are pixels of the 1024 x 768 captures. -->
+    <div class="fit">
+      <div class="screen" id="screen">
+        <section class="panel letter" aria-label="Letter">
+          <svg class="frame" id="letterFrame" aria-hidden="true"></svg>
+          <pre><span id="letter"></span><span class="cursor" id="letterCursor" aria-hidden="true">_</span></pre>
+        </section>
+        <section class="panel credits" aria-label="Credits and orders">
+          <svg class="frame" id="creditsFrame" aria-hidden="true"></svg>
+          <pre><span id="credits"></span><span class="cursor" id="creditsCursor" aria-hidden="true">_</span></pre>
+        </section>
+        <pre class="drawing" id="drawing" role="img" aria-label="No drawing yet"></pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- Controls: fake-os chrome. In the game the sequence cannot be operated. -->
+  <div class="console">
+    <form id="orderForm" autocomplete="off">
+      <label for="order">&gt;</label>
+      <input id="order" type="text" maxlength="40" placeholder="type here: help" aria-label="Type at the terminal"
+        autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      <button type="submit"><kbd>Enter</kbd> Send</button>
+    </form>
+    <div class="keys" role="group" aria-label="Sequence">
+      <button type="button" id="play"><kbd>Space</kbd> <span id="playLabel">Play</span></button>
+      <button type="button" id="restart"><kbd>Home</kbd> Restart</button>
+      <span class="pages" role="group" aria-label="Page"><kbd>←</kbd>
+        <button type="button" id="page1" aria-label="Page 1" aria-pressed="false">1</button>
+        <button type="button" id="page2" aria-label="Page 2" aria-pressed="false">2</button>
+        <button type="button" id="page3" aria-label="Page 3" aria-pressed="false">3</button>
+        <button type="button" id="page4" aria-label="Page 4" aria-pressed="false">4</button>
+        <kbd>→</kbd></span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+      <span class="clock" id="clock">0:00</span>
+    </div>
+    <p class="unseen" id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

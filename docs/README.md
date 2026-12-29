@@ -99,6 +99,10 @@ Each system has a documentation post with the following structure:
 
 - [GALENA](mgs-codec.md): Tribute to the Codec radio with its own name, portraits, frequencies, and talks.
 
+### Portal (2007)
+
+- [LLUERNA](aperture-still-alive.md): Homage to the end credits terminal with its own name, letter, list, and drawings.
+
 ## Methodology
 
 All tributes follow the same methodology:
