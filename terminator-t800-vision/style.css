@@ -32,19 +32,12 @@
 body { margin: 0; background: #0b0606; color: #d9cfcf; font-family: ui-sans-serif, system-ui, sans-serif; }
 button { font: inherit; }
 
-/* ---- navigation chrome (not film UI) ---- */
-.views {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
-  padding: .45rem .9rem; background: #160c0c; border-bottom: 1px solid #351c1c; font-size: .85rem;
-}
-.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
-.views .sys { color: #b39d9d; }
-.views .tabs { margin-left: auto; display: flex; gap: .4rem; }
-.tab, .deck button {
+/* ---- controls (not film UI) ---- */
+.deck button {
   color: #d9cfcf; background: #221313; border: 1px solid #4b2a2a; padding: .35rem .7rem; cursor: pointer;
 }
-.tab[aria-selected="true"], .deck button[aria-pressed="true"] { color: #fff3e0; border-color: #d04a3a; background: #4a1210; }
-.views a:focus-visible, .tab:focus-visible, .deck button:focus-visible { outline: 2px solid #ffc293; outline-offset: 2px; }
+.deck button[aria-pressed="true"] { color: #fff3e0; border-color: #d04a3a; background: #4a1210; }
+.deck button:focus-visible { outline: 2px solid #ffc293; outline-offset: 2px; }
 
 /* ---- the point of view ---- */
 .pov {
@@ -184,10 +177,6 @@ button { font: inherit; }
 
 /* ---- narrow screens: the same blocks, stacked, on a 700-unit wide picture ---- */
 @media (max-width: 760px) {
-  .views { padding: .4rem .6rem; }
-  .views .sys { font-size: .75rem; }
-  .views .tabs { margin: 0; width: 100%; }
-  .tab { flex: 1; padding: .55rem .2rem; font-size: .8rem; }
   .deck { padding: .5rem .6rem; }
   .deck button { min-height: 40px; }
   .status { margin: 0; width: 100%; }

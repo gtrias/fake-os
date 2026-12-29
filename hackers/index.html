@@ -11,7 +11,9 @@
      provisional in style.css. The on-screen texts are the tribute's own;
      the «system command shell» sign, the «LAUNCHING» and the virus name
      «Da Vinci» are authorised by the dossier/commission. -->
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-s1">
   <!-- Navigation: fake-os chrome, NOT film UI. The
@@ -19,15 +21,18 @@
        only the keyboard responds (flight and files on S1, panel keys on
        S3). The mouse, outside this bar, is decorative: in the film
        no cursor is seen (A-). -->
-  <nav class="views" aria-label="Gibson views">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">GIBSON — Hackers (1995)</span>
-    <span class="tabs" role="tablist" aria-label="Views">
-      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 city <kbd>F1</kbd></button>
-      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 walls <kbd>F2</kbd></button>
-      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 virus <kbd>F3</kbd></button>
-    </span>
-    <button type="button" id="btn-attack" class="atk" aria-pressed="false">simulate attack</button>
+  <nav class="site-bar" aria-label="Gibson views">
+    <a href="../">← collection</a>
+    <strong>GIBSON</strong>
+    <a href="../docs/hackers.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Views">
+        <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 city <kbd>F1</kbd></button>
+        <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 walls <kbd>F2</kbd></button>
+        <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 virus <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="btn-attack" aria-pressed="false">simulate attack</button>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

@@ -20,14 +20,11 @@ if (!list.length) {
   process.exit(2);
 }
 
-// Bottom edge of the bar that holds the link back to the collection, if it is at the top.
+// Bottom edge of the site bar. The quiet one lies over the page, so it is hidden instead.
 const BAR = `(() => {
-  let bar = null;
-  for (let e = document.querySelector('a[href="../"]'); e && e !== document.body; e = e.parentElement) {
-    const r = e.getBoundingClientRect();
-    if (r.top < 8 && r.height < 90) bar = r;
-  }
-  return bar ? Math.ceil(bar.bottom) : 0;
+  const bar = document.querySelector(".site-bar");
+  if (bar.classList.contains("quiet")) bar.style.display = "none";
+  return Math.ceil(bar.getBoundingClientRect().bottom);
 })()`;
 
 mkdirSync(join(ROOT, "thumbs"), { recursive: true });

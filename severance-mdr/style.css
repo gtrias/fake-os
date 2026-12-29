@@ -18,7 +18,6 @@
   --rail: #e4ece6;        /* white rail of the partition (A-) */
   --partition: #132a22;   /* dark green partition, SC 0:04 (A-) */
   --cyan: #a8f8f8;        /* core of digits and lines (A-) */
-  --chrome: #0b1417;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -28,21 +27,13 @@ body {
   font: 16px/1.4 "MDR Names", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---- navigation chrome (not system UI) ---- */
-.views {
-  display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .9rem;
-  padding: .45rem .9rem; background: var(--chrome); font-size: .9rem;
-}
-.views a { color: var(--cyan); }
-.views .sys { margin-right: auto; }
-.tabs { display: flex; gap: .3rem; }
+/* ---- controls (not system UI) ---- */
 button {
   font: inherit; color: #d5e3df; background: #14252a; cursor: pointer;
   border: 1px solid #35525a; border-radius: 4px; padding: .3rem .7rem; min-height: 2rem;
 }
 button:hover { background: #1d363d; }
 button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
-kbd { font: inherit; font-size: .8em; opacity: .7; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 /* ---- the office and the monitor ---- */
@@ -81,11 +72,6 @@ kbd { font: inherit; font-size: .8em; opacity: .7; }
 /* Narrow screens: only the tube, taller, with a slim bezel. The screen
    keeps its parts; the grid shows fewer columns (layout NARROW in app.js). */
 @media (max-width: 620px) {
-  .views { padding: .4rem .6rem; font-size: .82rem; }
-  .views .sys { flex: 1; margin: 0; font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tabs { width: 100%; }
-  .tabs button { flex: 1; padding: .3rem .2rem; }
-  .tabs kbd { display: none; }
   .office { justify-content: flex-start; padding: .5rem .25rem 1rem; gap: .6rem; }
   .shell { display: none; }
   .monitor {

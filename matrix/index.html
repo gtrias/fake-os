@@ -10,23 +10,28 @@
      are the tribute's own: the film's known phrases are not copied. The
      structure of the S4 nmap is described by the dossier
      (A-/B, Reloaded 2003), not transcribed. -->
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-s1">
   <!-- Navigation: fake-os chrome, NOT film UI. The
        tabs (F1-F4) and the opening button are chrome; inside each
        view only the keyboard responds (commands on S4). The mouse is
        decorative: in the film no cursor is seen (A-). -->
-  <nav class="views" aria-label="Matrix views">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">MATRIX — The Matrix (1999) · Reloaded (2003)</span>
-    <span class="tabs" role="tablist" aria-label="Views">
-      <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 rain <kbd>F1</kbd></button>
-      <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 terminal <kbd>F2</kbd></button>
-      <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 ship <kbd>F3</kbd></button>
-      <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 nmap <kbd>F4</kbd></button>
-    </span>
-    <button type="button" id="btn-replay">opening</button>
+  <nav class="site-bar" aria-label="Matrix views">
+    <a href="../">← collection</a>
+    <strong>MATRIX</strong>
+    <a href="../docs/matrix.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Views">
+        <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 rain <kbd>F1</kbd></button>
+        <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 terminal <kbd>F2</kbd></button>
+        <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 ship <kbd>F3</kbd></button>
+        <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 nmap <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="btn-replay">opening</button>
+    </div>
   </nav>
 
   <main class="stage">

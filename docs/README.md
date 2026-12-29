@@ -147,6 +147,10 @@ Each system has a documentation post with the following structure:
 
 - [FURGA](hacknet-os.md): Homage to the hacker desktop, its ports, its memory and its trace, with its own name, machines, people, programs, and text.
 
+### Westworld, season 1 (2016)
+
+- [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
+
 ## Methodology
 
 All tributes follow the same methodology:

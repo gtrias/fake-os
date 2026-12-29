@@ -10,7 +10,6 @@
   --chrome: #12100b;
   --chrome-line: #2e2818;
   --chrome-text: #b9ae95;
-  --accent: #dea111;
   --mono: "Lluerna Mono", "Courier New", Courier, monospace;
 }
 * { box-sizing: border-box; }
@@ -67,16 +66,8 @@ main { flex: 1; min-height: 0; padding: .75rem; }
 @keyframes blink { 56.25% { opacity: 0; } }
 
 /* ---- fake-os chrome ---- */
-.views, .console { background: var(--chrome); }
-.views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem 1rem;
-  padding: .55rem .9rem;
-  border-bottom: 1px solid var(--chrome-line);
-}
-.views .back { color: var(--accent); text-decoration: none; }
 .console {
+  background: var(--chrome);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -127,9 +118,6 @@ kbd { font: inherit; color: #8d8264; }
   .screen .drawing { position: relative; left: calc(85 * var(--u)); top: 0; min-height: calc(306 * var(--u)); font-size: calc(14.2 * var(--u)); line-height: calc(15.3 * var(--u)); }
   .console { position: sticky; bottom: 0; gap: .45rem; padding: .45rem .5rem; }
   .console form { flex-basis: 100%; }
-  .views { flex-wrap: nowrap; padding: .45rem .5rem; }
-  .sys { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .views .back { flex: none; }
   .console kbd, .clock { display: none; }
   .keys { width: 100%; justify-content: space-between; }
   .keys, .pages { flex-wrap: nowrap; gap: .3rem; }

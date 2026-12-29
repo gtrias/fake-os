@@ -6,17 +6,21 @@
 <title>REBROT — a shield that grows back · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation, buttons and status line are fake-os chrome, not game UI. -->
-  <nav class="views" aria-label="REBROT screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">REBROT — a shield that grows back</span>
-    <span class="tabs">
-      <button type="button" id="tab-field" data-do="field" aria-pressed="true">Salt works <kbd>F1</kbd></button>
-      <button type="button" id="tab-wake" data-do="wake" aria-pressed="false">Waking <kbd>F2</kbd></button>
-      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
-    </span>
+  <nav class="site-bar" aria-label="REBROT screens">
+    <a href="../">← collection</a>
+    <strong>REBROT</strong>
+    <a href="../docs/halo-mjolnir-hud.html">sheet</a>
+    <div class="site-bar-tools">
+      <span>
+        <button type="button" id="tab-field" data-do="field" aria-pressed="true">Salt works <kbd>F1</kbd></button>
+        <button type="button" id="tab-wake" data-do="wake" aria-pressed="false">Waking <kbd>F2</kbd></button>
+        <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+      </span>
+    </div>
   </nav>
 
   <main>

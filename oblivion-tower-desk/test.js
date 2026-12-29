@@ -310,7 +310,7 @@ function open({ reduced = false, narrow = false } = {}) {
 {
   const p = open();
   p.key("Enter");
-  let page = read("index.html");
+  let page = read("index.html").replace("../docs/oblivion-tower-desk.html", ""); // the address of its sheet is no text
   for (const kind of ["sky", "ship", "map"]) { p.app.feed(kind); page += p.$("feedLayer").innerHTML; }
   for (const el of p.ids.values()) page += " " + el.innerHTML + " " + el.textContent;
   assert.ok(page.length > 100000);

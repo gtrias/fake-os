@@ -6,18 +6,22 @@
 <title>TALAIA — light table of a watchtower · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- fake-os chrome: navigation, message line and buttons are not film UI -->
-  <nav class="views" aria-label="TALAIA screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">TALAIA — light table of a watchtower</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" id="tab-table" class="tab" role="tab" aria-controls="view-table">F1 · Table</button>
-      <button type="button" id="tab-ship" class="tab" role="tab" aria-controls="view-ship">F2 · Ship</button>
-      <button type="button" id="tab-drone" class="tab" role="tab" aria-controls="view-drone">F3 · Drone</button>
-    </span>
-    <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+  <nav class="site-bar" aria-label="TALAIA screens">
+    <a href="../">← collection</a>
+    <strong>TALAIA</strong>
+    <a href="../docs/oblivion-tower-desk.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-table" role="tab" aria-controls="view-table">F1 · Table</button>
+        <button type="button" id="tab-ship" role="tab" aria-controls="view-ship">F2 · Ship</button>
+        <button type="button" id="tab-drone" role="tab" aria-controls="view-drone">F3 · Drone</button>
+      </span>
+      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+    </div>
   </nav>
 
   <main>

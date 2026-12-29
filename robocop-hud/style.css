@@ -6,7 +6,6 @@
   --chrome: #101418;
   --chrome-line: #232a30;
   --chrome-text: #a9b8bf;
-  --accent: #7fb069;
   --mint: #80eaa4;
   --ui: ui-sans-serif, system-ui, sans-serif;
   --station: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Cabin, "Trebuchet MS", "Open Sans", ui-sans-serif, sans-serif;
@@ -24,19 +23,7 @@ body {
   font-family: var(--ui);
 }
 
-/* ---- navigation chrome (not film UI) ---- */
-.views {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .4rem .75rem;
-  padding: .5rem .9rem;
-  background: var(--chrome);
-  border-bottom: 1px solid var(--chrome-line);
-  font-size: .85rem;
-}
-.views .back { color: var(--accent); text-decoration: none; }
-.tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin-left: auto; }
+/* ---- controls (not film UI) ---- */
 button {
   font: inherit;
   font-size: .85rem;
@@ -48,7 +35,7 @@ button {
   cursor: pointer;
 }
 button:hover { color: #fff; }
-.tab[aria-selected="true"], button[aria-pressed="true"] { color: #fff; border-color: #3f8f5c; background: #12291c; }
+button[aria-pressed="true"] { color: #fff; border-color: #3f8f5c; background: #12291c; }
 .main { border-color: #4a5a50; color: #dfeee4; }
 kbd { font: inherit; font-size: .75rem; color: var(--mint); margin-right: .15rem; }
 :is(button, a):focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
@@ -95,14 +82,10 @@ kbd { font: inherit; font-size: .75rem; color: var(--mint); margin-right: .15rem
 .hint { font-size: .8rem; color: #8797a0; min-height: 1.3em; }
 
 /* bare: only the screen, for the captures in compare/ */
-.bare .views, .bare .panel { display: none; }
+.bare .site-bar, .bare .panel { display: none; }
 
 @media (max-width: 700px) {
   body { height: auto; min-height: 100%; }
-  .views { padding: .4rem .6rem; }
-  .views .sys { font-size: .75rem; }
-  .tabs { margin-left: 0; }
-  .tab { padding: .45rem .55rem; font-size: .78rem; }
   .stage { flex: 0 0 auto; container-type: inline-size; }
   .frame { width: 100%; aspect-ratio: 1080 / 1180; }
   .cabinet { width: 100%; padding: 1% 2% 3%; border-radius: 0; }

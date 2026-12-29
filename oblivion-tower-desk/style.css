@@ -17,14 +17,10 @@ body { margin: 0; min-height: 100vh; background: #070809; color: #c3d6da; font: 
 [hidden] { display: none !important; }
 
 /* ---- fake-os chrome ---- */
-.views { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .5rem .9rem; border-bottom: 1px solid #22323a; }
-.back { color: var(--cyan); }
-.sys { color: #8ca2a9; }
-.tabs { display: flex; gap: .4rem; margin-left: auto; }
 button { font: inherit; color: #d5e6e9; background: #131c20; border: 1px solid #38505a; border-radius: 3px; padding: .3rem .7rem; min-height: 2.2rem; cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--cyan); }
 button:disabled { opacity: .45; cursor: default; }
-button[aria-selected="true"], button[aria-pressed="true"] { color: #0c0c0c; background: var(--cyan); border-color: var(--cyan); }
+button[aria-pressed="true"] { color: #0c0c0c; background: var(--cyan); border-color: var(--cyan); }
 :focus-visible { outline: 3px solid #f0f3cc; outline-offset: 2px; }
 svg { font-weight: 600; }
 svg :focus { outline: none; }
@@ -70,8 +66,6 @@ kbd { font: inherit; color: #d5e6e9; border: 1px solid #38505a; border-radius: 2
 
 @media (max-width: 46rem) {
   main { padding-inline: .5rem; }
-  .views { padding-inline: .5rem; }
-  .tabs { margin-left: 0; }
   .say { min-height: 2.9em; }
   .table { grid-template-columns: 246fr 128fr; }
   .table .map { grid-column: 1 / -1; order: -1; }
