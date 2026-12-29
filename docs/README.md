@@ -303,6 +303,10 @@ Each system has a documentation post with the following structure:
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
 
+### Tacoma (2017)
+
+- [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
+
 ## Methodology
 
 All tributes follow the same methodology:
