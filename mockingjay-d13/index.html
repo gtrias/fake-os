@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLDFAST — a mountain counts its people home</title>
+<meta name="description" content="A round amber scope hears footsteps and lamps in the tunnels under a mountain. Count who walks there, choose a door, open it and send the lift, until nobody is left outside in the storm.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="HOLDFAST screens">
+  <a href="../">← collection</a>
+  <strong>HOLDFAST</strong>
+  <a href="../docs/mockingjay-d13.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-scope" role="tab" aria-controls="stage" aria-selected="true">Scope <kbd>F1</kbd></button>
+      <button type="button" id="tab-desk" role="tab" aria-controls="stage" aria-selected="false">Desk <kbd>F2</kbd></button>
+      <button type="button" id="tab-plan" role="tab" aria-controls="stage" aria-selected="false">Plan <kbd>F3</kbd></button>
+      <button type="button" id="tab-fans" role="tab" aria-controls="stage" aria-selected="false">Fans <kbd>F4</kbd></button>
+    </span>
+    <button type="button" id="colours" aria-pressed="false">Cream chart</button>
+    <button type="button" id="still" aria-pressed="false">Still</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" tabindex="-1" aria-label="Screen">
+    <div id="view-scope" class="view"><canvas id="scope" role="img" aria-label="A round amber scope with the tunnels of a mountain, a ring of short marks, and a six-sided mark for each group of people who walk home. The button Read the scope says it in words."></canvas></div>
+    <div id="view-desk" class="view" hidden><canvas id="wheel" role="img" aria-label="A wheel of twelve shares, amber for air, blue for doors, lift and heaters."></canvas><canvas id="levels" role="img" aria-label="An old console: three locks above, three halls below, and the lift between them."></canvas></div>
+    <div id="view-plan" class="view" hidden><canvas id="plan" role="img" aria-label="The plan of the shelter from above, in red rings: three halls, and three doors in cyan."></canvas></div>
+    <div id="view-fans" class="view" hidden><canvas id="fans" role="img" aria-label="Twelve cuts of air fans on a dark grid, each with a round hub."></canvas><canvas id="ice" role="img" aria-label="A panel of one tunnel, red when ice shuts it."></canvas></div>
+  </section>
+  <section id="hand" aria-label="Your watch">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="note"></p>
+      <ol id="news" role="log" aria-label="What happens"></ol>
+    </div>
+    <div id="options" role="group" aria-label="What you can do now"></div>
+    <div id="side">
+      <h2 id="board-title">Tags on the board</h2>
+      <div id="board" role="group" aria-labelledby="board-title"></div>
+      <div id="tools">
+        <button type="button" id="read">Read the scope <kbd>R</kbd></button>
+        <button type="button" id="pause" aria-pressed="false">Pause <kbd>P</kbd></button>
+      </div>
+    </div>
+  </section>
+</main>
+<noscript><p>HOLDFAST needs JavaScript: the screens are drawn by a script.</p></noscript>
+<script src="chart.js"></script>
+<script src="type.js"></script>
+<script src="night.js"></script>
+<script src="story.js"></script>
+<script src="scope.js"></script>
+<script src="walls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
