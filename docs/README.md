@@ -79,6 +79,10 @@ Each system has a documentation post with the following structure:
 
 - [GUALDA](star-wars-targeting-computer.md): Tribute to the targeting computer with its own name, figures, pictograms, and target.
 
+### Metal Gear Solid (1998)
+
+- [GALENA](mgs-codec.md): Tribute to the Codec radio with its own name, portraits, frequencies, and talks.
+
 ## Methodology
 
 All tributes follow the same methodology:
