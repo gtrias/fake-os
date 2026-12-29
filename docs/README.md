@@ -367,6 +367,10 @@ Each system has a documentation post with the following structure:
 
 - [SIXBAY](ktane-bomb.md): Homage to the case with six bays of the game, with its own name, modules, rules, signs and texts: a training charge that throws paper, and a binder with one line that a former pupil changed.
 
+### Avenue 5 (2020)
+
+- [LUSTRE DECK](avenue5-bridge.md): Homage to the two bridges of the series, with its own name, ship, lettering and texts: seven golden screens that do nothing useful, and a small damp deck with the course, a red warning and a hull scan.
+
 ### Doctor Who (2005–2010)
 
 - [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
