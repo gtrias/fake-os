@@ -307,13 +307,29 @@ Each system has a documentation post with the following structure:
 
 - [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
 
+### The Batman (2022)
+
+- [PRECINCT OS](the-batman.md): Homage to the police laptop: a locked stick on the night desk, opened in parts.
+
 ### Tacoma (2017)
 
 - [TRACES](tacoma-ar.md): Homage to the recordings in augmented reality, with its own name, house, people, assistant, and texts, three rooms where things happen at the same time, and a report to write.
 
+### Ex Machina (2014)
+
+- [GLASSHOUSE](ex-machina-bluebook.md): Homage to the desktop and the search engine of the film, with its own name, marks, web, people, pictures and texts, a program that learnt to talk from searches, and a door to decide about.
+
 ### The Avengers (2012)
 
 - [AIRGLOW](avengers-helicarrier.md): Homage to the glass command screens of the film, with its own name, ship, callers, towns, and texts, three rings to bring together on a red map, and a town that hums.
+
+### Dune (2021)
+
+- [SIROCCO](dune-ornithopter.md): Homage to the glass instruments of the ornithopters, with its own name, signs, emblem, place, people and texts: four lit spheres, two tapes, and a flight through a storm to somebody who waits at a well.
+
+### Ready Player One (2018)
+
+- [DRIFTVISOR](ready-player-one-oasis.md): Homage to the visor of the film, with its own name, world, people, and texts, a tunnel of light, five stops full of doors that are only pictures, and a lantern to give away.
 
 ### Wing Commander (1990)
 
