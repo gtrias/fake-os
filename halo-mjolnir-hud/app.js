@@ -1,5 +1,5 @@
 "use strict";
-/* REBROT: the display on the glass, the people on the salt works, and the input.
+/* SPROUT: the display on the glass, the people on the salt works, and the input.
    Places and sizes of the display are pixels of a 1920 x 1080 frame. */
 (function () {
   const U = window.SUIT, V = window.SCENE, $ = (id) => document.getElementById(id), TAU = Math.PI * 2;
@@ -490,5 +490,5 @@
   let last = 0;
   function frame(now) { const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; if (!S.frozen) tick(dt); window.requestAnimationFrame(frame); }
   window.requestAnimationFrame(frame);
-  window.REBROT = { S, held, tick, act, press, display, track, paint, note, strike, openField, openWake, wave };
+  window.SPROUT = { S, held, tick, act, press, display, track, paint, note, strike, openField, openWake, wave };
 })();

@@ -47,7 +47,7 @@ function page() {
     window: win, document: { getElementById: byId, createElement: () => new El() },
     performance: { now: () => now }, setInterval: (fn) => { tick = fn; }, setTimeout: (fn) => fn(),
   }, { filename: "app.js" });
-  const V = win.VETLLA;
+  const V = win.VIGIL;
   const key = (k, extra = {}) => {
     const e = { key: k, prevented: false, preventDefault() { this.prevented = true; }, target: new El(), ...extra };
     win.listeners.keydown.forEach((fn) => fn(e));

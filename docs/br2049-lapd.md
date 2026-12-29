@@ -1,4 +1,4 @@
-# BESSONA — tribute to the police screens of Blade Runner 2049 (2017)
+# TWIN — tribute to the police screens of Blade Runner 2049 (2017)
 
 ## Intent
 
@@ -8,8 +8,8 @@ of the film are by Territory Studio, London (B). Reference dossier:
 `memory/research/br2049-lapd.md`. Frames: `refs/br2049-lapd/`.
 
 The dossier says that names, logos, characters, figures and phrases are
-protected. This one is called **BESSONA** (a twin, in Catalan). It has its own
-force (the Salobre Harbour Watch), case, records, strands, portrait, emblems
+protected. This one is called **TWIN**. It has its own
+force (the Saltern Harbour Watch), case, records, strands, portrait, emblems
 and lettering. Composition, proportions and colours follow the film.
 
 Our case: the index of the archive is burnt. A child was entered twice, once
@@ -92,7 +92,7 @@ capture can be laid over its frame.
 ```bash
 node br2049-lapd/test.js
 python3 -m http.server 8741 &
-node br2049-lapd/capture.js /tmp/bessona              # all states
+node br2049-lapd/capture.js /tmp/twin              # all states
 node br2049-lapd/capture.js --probe 360 /tmp/m.png    # 360 px wide
 ```
 
