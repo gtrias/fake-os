@@ -187,6 +187,10 @@ Each system has a documentation post with the following structure:
 
 - [ARNA](kaizen-terminal.md): Homage to the ship's terminal, its lock and its broken pictures, with its own name, ship, people, talk, figure, brand, and texts.
 
+### Orwell (2016)
+
+- [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
+
 ## Methodology
 
 All tributes follow the same methodology:
