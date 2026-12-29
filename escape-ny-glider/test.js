@@ -81,6 +81,18 @@ test("without help the same visitor can land too, with the brake", () => {
   assert.equal(p.E.flight.phase, "landed", JSON.stringify(p.E.flight.result));
 });
 
+test("over the roof the advice never says it is behind; past the roof it does", () => {
+  for (const roof of [0, 1]) for (const help of [true, false]) {
+    const p = page(); p.tap("f"); if (roof) p.tap("n"); if (!help) p.tap("h");
+    const listen = () => { assert.doesNotMatch(p.E.advice(), /behind you/, `roof ${roof}, help ${help}, ${p.E.flight.time.toFixed(1)} s`); return false; };
+    visitor(p, () => listen() || (!help && p.aim().flat < 330)); if (!help) { p.tap("b"); visitor(p, listen); }
+    assert.equal(p.E.flight.phase, "landed", JSON.stringify(p.E.flight.result));
+  }
+  const p = page(); p.tap("f"); p.tap("ArrowUp"); const r = p.E.flight.roof, at = { x: r.x, y: r.h + 1, yaw: 0, pitch: -4, bank: 0, speed: 29 };
+  p.E.place({ ...at, z: r.z + 8 }); assert.match(p.E.advice(), /right below you/);
+  p.E.place({ ...at, y: r.h + 60, z: r.z + r.d / 2 + 40 }); assert.match(p.E.advice(), /behind you/);
+});
+
 test("a flight nobody steers fails, says so, and R flies it again", () => {
   const p = page(); p.tap("f"); p.tap("ArrowDown"); p.E.step(90);
   assert.equal(p.E.flight.phase, "crashed"); assert.equal(p.E.labels().top, "NO SIGNAL");

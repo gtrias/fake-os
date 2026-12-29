@@ -125,7 +125,7 @@
     if (S.auto) return "The autopilot is flying. Steer, or press O, to take over.";
     if (f.warn && f.warn.seconds < 6) return a.rise > 0 ? "Something is ahead. Nose up ↑, or turn away." : "Something is ahead. Turn away.";
     if (f.stall) return "Too slow to fly: the nose drops to gain speed.";
-    if (Math.abs(a.side) > 90) return "The roof is behind you. Turn back, or press R to start again.";
+    if (Math.abs(a.side) > 90) return FLIGHT.over(f, f.roof, 3) ? "The roof is right below you. Keep the wings level." : "The roof is behind you. Turn back, or press R to start again.";
     if (Math.hypot(a.side, a.rise) < 5) return a.flat < 330 ? `Close now${f.brake ? ", brake out" : ": pull the brake with B"}. Keep the dot in the middle.` : S.help ? "Good. The glider now holds the dot on the cross." : "Good. Keep the dot on the cross.";
     const side = a.side < -2.5 ? "left ←" : a.side > 2.5 ? "right →" : "", rise = a.rise > 2.5 ? "nose up ↑" : a.rise < -2.5 ? "nose down ↓" : "";
     return "The roof is off the cross. Go " + [side, rise].filter(Boolean).join(" and ") + ".";
