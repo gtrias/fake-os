@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHTJAR — a silent airship over a drowned town</title>
+<meta name="description" content="Fly a slow round airship over a flooded town at night. Push the wheel and it goes; pull it and the wheel turns the lamp. Find twelve people on the roofs and bring them to the hill.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="NIGHTJAR screens">
+  <a href="../">← collection</a>
+  <strong>NIGHTJAR</strong>
+  <a href="../docs/watchmen-owlship.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-wheel" role="tab" aria-controls="stage" aria-selected="true">Wheel <kbd>1</kbd></button>
+      <button type="button" id="tab-window" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Window <kbd>2</kbd></button>
+      <button type="button" id="tab-chart" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Chart <kbd>3</kbd></button>
+      <button type="button" id="tab-loupe" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Heat <kbd>4</kbd></button>
+      <button type="button" id="tab-dials" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Dials <kbd>5</kbd></button>
+      <button type="button" id="tab-fans" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Fans <kbd>6</kbd></button>
+      <button type="button" id="tab-tools" role="tab" aria-controls="stage" aria-selected="false" tabindex="-1">Tools <kbd>7</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="ship" data-view="wheel">
+  <section id="stage" aria-label="Window and screens">
+    <div id="window">
+      <canvas id="glass" role="img" aria-label="The window: a drowned town at night, seen from above. The button Position says it in words."></canvas>
+      <canvas id="lines" aria-hidden="true"></canvas>
+    </div>
+    <div id="dash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="wheel">
+      <svg viewBox="-122 -76 1392 798" aria-hidden="true">
+        <defs>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3d40"/><stop offset=".12" stop-color="#1d1e20"/><stop offset=".8" stop-color="#141516"/><stop offset="1" stop-color="#090a0a"/></linearGradient>
+          <linearGradient id="grip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101112"/><stop offset=".35" stop-color="#34302d"/><stop offset=".6" stop-color="#211e1c"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+        </defs>
+        <path d="M10-64Q574-88 1138-64Q1222-56 1244 40Q1286 323 1244 606Q1222 702 1138 710Q574 734 10 710Q-74 702-96 606Q-138 323-96 40Q-74-56 10-64Z" fill="url(#rim)" stroke="#4a4b4e" stroke-width="2"/>
+        <path d="M22-34Q574-54 1126-34Q1186-26 1204 48Q1236 323 1204 598Q1186 672 1126 680Q574 700 22 680Q-38 672-56 598Q-88 323-56 48Q-38-26 22-34Z" fill="#0c0d0e" stroke="#000" stroke-width="3"/>
+        <path d="M-94 96Q-130 323-94 550L-52 540Q-82 323-52 106Z" fill="url(#grip)" stroke="#050505" stroke-width="2"/>
+        <path d="M1242 96Q1278 323 1242 550L1200 540Q1230 323 1200 106Z" fill="url(#grip)" stroke="#050505" stroke-width="2"/>
+        <path d="M-73 104Q-106 323-73 542M1221 104Q1254 323 1221 542" fill="none" stroke="#7d3a2c" stroke-width="2.4" stroke-dasharray="9 8"/>
+        <g fill="#26282a" stroke="#000" stroke-width="2"><circle cx="-34" cy="-8" r="9"/><circle cx="1182" cy="-8" r="9"/><circle cx="-34" cy="654" r="9"/><circle cx="1182" cy="654" r="9"/></g>
+        <rect x="-16" y="-16" width="1180" height="678" rx="10" fill="#000" stroke="#303234" stroke-width="3"/>
+      </svg>
+      <canvas id="screen" role="img" aria-label="The screen in the middle of the wheel. The words and buttons beside it say and do the same."></canvas>
+    </div>
+    <div id="monitor"><canvas id="tube" role="img" aria-label="Another screen of the cabin"></canvas></div>
+  </section>
+  <section id="words" aria-label="What to do">
+    <h1 id="goal"></h1>
+    <p id="note"></p>
+    <button type="button" id="go" autofocus></button>
+    <p id="news" role="status"></p>
+  </section>
+  <section id="hands" aria-label="Hands">
+    <div id="pad" role="group" aria-label="Wheel">
+      <button type="button" id="push"><span aria-hidden="true">↑</span> Push</button>
+      <button type="button" id="left"><span aria-hidden="true">←</span> Left</button>
+      <button type="button" id="right">Right <span aria-hidden="true">→</span></button>
+      <button type="button" id="pull"><span aria-hidden="true">↓</span> Pull</button>
+    </div>
+    <div id="keys" role="group" aria-label="Keys">
+      <button type="button" id="horn">Horn <kbd>H</kbd></button>
+      <button type="button" id="extra"><span id="extra-text">Lamp: wide</span> <kbd>X</kbd></button>
+      <button type="button" id="tell">Position <kbd>T</kbd></button>
+      <button type="button" id="pause" aria-pressed="false"><span id="pause-text">Pause</span> <kbd>P</kbd></button>
+    </div>
+    <div id="list">
+      <h2>Steer to <kbd>C</kbd></h2>
+      <ul id="calls"></ul>
+    </div>
+  </section>
+</main>
+<noscript><p>NIGHTJAR needs JavaScript: the screens are drawn by a script.</p></noscript>
+<script src="town.js"></script>
+<script src="flight.js"></script>
+<script src="story.js"></script>
+<script src="pen.js"></script>
+<script src="wheel.js"></script>
+<script src="dials.js"></script>
+<script src="monitors.js"></script>
+<script src="night.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

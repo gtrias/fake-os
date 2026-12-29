@@ -1,0 +1,15 @@
+"use strict";
+/* NIGHTJAR — own sounds, made here, off until somebody asks. The ship itself is silent: rain, water, a winch, a horn. */
+window.SOUND = (() => {
+  let ac = null, out = null, rain = null, lap = null, on = false;
+  const noise = (s) => { const b = ac.createBuffer(1, ac.sampleRate * s, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
+  const loop = (freq, q, type, vol) => { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise(3); s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol; s.connect(f).connect(g).connect(out); s.start(); return { f, g }; };
+  const start = () => { ac = new AudioContext(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); rain = loop(2600, .4, "bandpass", .05); lap = loop(240, .7, "lowpass", .12); };
+  const tone = (f, at, long, vol, type = "sine", to = f) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + long); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.06, long / 3)); g.gain.setValueAtTime(vol, t + long * .7); g.gain.linearRampToValueAtTime(0, t + long); o.connect(g).connect(out); o.start(t); o.stop(t + long + .02); };
+  const PLAY = {
+    hail: (e) => { tone(146, 0, 1.1, .16, "triangle"); tone(219, 0, 1.1, .10, "triangle"); tone(110, .1, 1.2, .12); if (e.id) { tone(1750, 1.6, .16, .05, "sine", 2300); tone(2100, 1.85, .3, .05, "sine", 1500); } },
+    scan: () => tone(660, 0, .09, .04, "square"), flight: () => tone(440, 0, .09, .04, "square"), seen: () => { tone(880, 0, .1, .05); tone(1175, .13, .16, .05); }, found: () => { tone(784, 0, .12, .06); tone(988, .14, .12, .06); tone(1175, .28, .2, .06); },
+    lower: () => { for (let i = 0; i < 14; i++) tone(95, i * .16, .05, .06, "sawtooth"); }, stop: () => tone(300, 0, .3, .05, "square", 220), aboard: () => { tone(523, 0, .14, .06); tone(659, .16, .24, .06); }, full: () => tone(330, 0, .25, .05), fan: () => { tone(180, 0, .8, .10, "sawtooth", 40); }, started: () => tone(50, 0, 1.2, .07, "sawtooth", 170), safe: () => [523, 659, 784].forEach((f, i) => tone(f, i * .18, .3, .06)), done: () => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, i * .22, .6, .06)), key: () => tone(1200, 0, .03, .03, "square"),
+  };
+  return { get on() { return on; }, toggle() { on = !on; if (on && !ac) start(); if (ac) { if (on) ac.resume(); out.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .1); if (!on) setTimeout(() => on || ac.suspend(), 600); } return on; }, event(e) { if (on && ac) PLAY[e.name]?.(e); }, weather(wind, wet) { if (!on || !ac) return; rain.g.gain.setTargetAtTime(wet * (.02 + wind * .0012), ac.currentTime, .3); lap.f.frequency.setTargetAtTime(160 + wind * 6, ac.currentTime, .5); }, rest(q) { if (ac && on) q ? ac.suspend() : ac.resume(); } };
+})();
