@@ -291,6 +291,10 @@ Each system has a documentation post with the following structure:
 
 - [AFALAC](nosedive-rating.md): Homage to the rating app of the episode, with its own name, street, people, portraits, texts, and rules, and a day that ends best with the phone down.
 
+### The Net (1995)
+
+- [PETJADA](the-net-praetorian.md): Homage to the echo program of the film, with its own name, mark, office, people and texts: a card with the wrong name on it, nine desks to read, and an echo that can be switched off.
+
 ## Methodology
 
 All tributes follow the same methodology:

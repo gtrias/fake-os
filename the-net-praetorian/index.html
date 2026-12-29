@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PETJADA — an echo of every key in the office · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not part of the screen. -->
+  <nav class="site-bar" aria-label="fiction-os">
+    <a href="../">← collection</a>
+    <strong>PETJADA</strong>
+    <a href="../docs/the-net-praetorian.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage">
+    <h1 class="sr-only">PETJADA, the key echo of the Ebbmarsh Town Register</h1>
+    <div id="tube"><div id="glass"><div id="desk">
+
+      <div id="panel" role="group" aria-label="Desktop">
+        <button type="button" class="lozenge" id="b-menu" aria-expanded="false" aria-controls="menu">MENU</button>
+        <button type="button" class="lozenge" data-go="plan">DESKS</button>
+        <button type="button" class="lozenge" data-go="search">SEARCH</button>
+        <form class="lozenge" id="command"><label for="cmd">COMMAND:</label><input id="cmd" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></form>
+      </div>
+
+      <section id="menu" aria-label="Menu" hidden>
+        <div class="strip" aria-hidden="true"></div>
+        <header><b>Ebbmarsh Register</b><span>Fourth Floor Menu</span></header>
+        <div id="items"></div>
+      </section>
+
+      <section class="win" id="plan" aria-label="Key echo, choose a desk">
+        <div class="strip" aria-hidden="true"><i></i></div>
+        <header class="head"><svg class="track" viewBox="0 0 86 44" aria-hidden="true"><use href="#tracks"/></svg>
+          <p class="title">PETJADA KEY ECHO</p><p class="sub">EVERY KEY OF THE HOUR&nbsp;&nbsp; v2.3</p><p class="third" id="third">For the house, not for the street</p></header>
+        <p class="ask" id="ask">CHOOSE A DESK: <output id="picked"></output></p>
+        <svg id="floor" viewBox="0 0 440 294" role="group" aria-label="Floor plan of nine desks. Arrows move, Enter opens."></svg>
+        <div class="hour"><label for="hour">HOUR</label><input type="range" id="hour" min="0" max="3610" step="10" value="3610" aria-describedby="who"><output id="who" for="hour"></output></div>
+      </section>
+
+      <section class="win" id="script" aria-label="Transcript" hidden>
+        <header class="head"><svg class="track" viewBox="0 0 86 44" aria-hidden="true"><use href="#tracks"/></svg>
+          <p class="title">PETJADA KEY ECHO</p><h2 class="sub" id="whose"></h2></header>
+        <div class="table"><p class="cols" aria-hidden="true"><span>MIN:SEC</span><span>KIND</span><span>WRITTEN</span></p><ol id="rows"></ol></div>
+        <p class="feet"><button type="button" id="prev"></button><button type="button" data-go="plan">ALL DESKS</button><button type="button" id="next"></button></p>
+      </section>
+
+      <section class="win" id="search" aria-label="Search" hidden>
+        <form id="find"><label for="q">Address, desk, name or card:</label><input id="q" maxlength="17" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button>Find</button></form>
+        <div class="left"><h2>SEARCHING</h2><p class="big" id="q1"></p><p class="big two" id="q2"></p><div id="lines"></div><p class="end" id="lend"></p></div>
+        <div class="right"><h2>FOUND<i>:</i></h2><p class="big" id="r1"></p><p class="big two" id="r2"></p><p class="mail" id="mail"></p><div id="hit"></div><p class="end" id="rend"></p></div>
+        <pre id="sheet" aria-hidden="true" hidden></pre>
+      </section>
+
+      <section class="win" id="shell" aria-label="Command window" hidden>
+        <div class="strip" aria-hidden="true"><i></i><b>Marsh Shell</b></div>
+        <p class="band"><span>Marsh Shell&nbsp;&nbsp; v0.9</span><span>Port 9&nbsp;&nbsp; Floor 4</span></p>
+        <div id="out" tabindex="0" role="log" aria-label="Answers"></div>
+        <form id="line"><label for="in">/&gt;</label><input id="in" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" enterkeyhint="go"></form>
+      </section>
+
+      <section class="page" id="door" aria-label="Card room" hidden>
+        <pre id="hex" aria-hidden="true"></pre>
+        <div class="front">
+          <div class="banner"><svg viewBox="0 0 170 176" aria-hidden="true"><path class="land" d="M18 64 30 38 58 30 70 14 92 20 104 12 128 26 134 50 152 58 148 82 156 104 136 118 128 142 104 148 92 164 74 156 66 138 44 140 38 118 20 112 28 90Z"/><path class="water" d="M66 138 74 112 62 98 72 84M128 142 116 122 122 108"/><g class="lamp"><circle cx="88" cy="78" r="6"/><circle cx="88" cy="78" r="17"/><circle cx="88" cy="78" r="29"/><path d="M88 42v14M88 100v14M52 78h14M110 78h14M62 52l10 10M104 94l10 10M114 52l-10 10M72 94l-10 10"/></g></svg>
+            <p class="come">Come in to</p><p class="town">EBBMARSH TOWN REGISTER</p><p class="come">Card Room, Floor Four</p></div>
+          <p class="small a">cards.ebbmarsh.example<br>192.0.2.10</p><p class="small b">Open from nine to five<br>Old paper at desk B406</p>
+          <form id="word"><label for="w">Today’s Word, Please:</label><input id="w" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button>Go in</button></form>
+          <p class="kept">Kept by <b>Petjada</b> of Ebbmarsh</p>
+        </div>
+        <form id="wrong" hidden><p role="alert">NOT THE WORD OF TODAY<br>IT IS ON THE NOTE. TRY AGAIN</p>
+          <div class="well"><label for="w2">TODAY’S WORD</label><div class="cell"><span id="dots" aria-hidden="true"></span><input id="w2" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div></div></form>
+      </section>
+
+      <section class="page" id="card" aria-label="Card 4417" hidden>
+        <header><h2>Card Room</h2><p><span>Signed in: night clerk</span><span>May read and mend</span></p></header>
+        <div id="sheet4417" tabindex="-1">
+          <div class="photo" id="photo"></div>
+          <div class="f name"><small>NAME</small><p id="name"><span id="letters"></span><i id="caret" hidden></i><input id="pen" aria-label="Write the name: any key writes the next letter, Enter keeps it" autocomplete="off" autocapitalize="off" spellcheck="false" hidden></p></div>
+          <div class="f lives"><small>LIVES AT</small><p>North Skerry Light<br>by boat, if calm</p></div>
+          <div class="f no"><small>CARD</small><p>4417</p></div><div class="f since"><small>SINCE</small><p>03/51</p></div><div class="f last"><small>LAST WRITTEN</small><p id="last"></p></div><div class="f by"><small>AT</small><p id="by"></p></div>
+          <div class="half l"><h3 id="ltitle"></h3><div id="today"></div></div>
+          <div class="half r"><h3>PERSON</h3><div id="person"></div></div>
+        </div>
+        <p class="acts"><button type="button" id="write">WRITE THE NAME</button><button type="button" id="forme" hidden>WRITE IT FOR ME</button><button type="button" id="keep" hidden>KEEP IT</button><button type="button" id="boat" hidden>HER BOAT</button></p>
+      </section>
+
+      <section class="page" id="list" aria-label="To do" hidden>
+        <div class="w31"><p class="bar31"><i class="sysbox"></i><span>To Do</span><i class="dn"></i><i class="up"></i></p><p class="sub31">Ebbmarsh, between three and four</p><div class="blue31"><ol id="todo"></ol><p>ERRANDS:<br>&nbsp;&nbsp;Soup</p></div><i class="roll31" aria-hidden="true"></i></div>
+      </section>
+
+      <section class="page" id="ferry" aria-label="Ferry seats" hidden>
+        <p class="top31">Ebbmarsh Ferry Passes</p><p class="where">boats.ebbmarsh.example</p>
+        <div class="side"><p class="firm"><span>EBBMARSH</span><b>FERRY</b><span>IF THE TIDE LETS US</span></p><p class="pick">Choose <br>a Seat</p>
+          <div class="legend"><p><i></i>Free</p><p><i class="t"></i>Taken</p><p class="in">Inside</p><p class="on">On Deck</p></div><p class="seat">Seat: <output id="seat"></output></p></div>
+        <div class="sea"><div class="chart"><svg viewBox="0 0 392 396" aria-hidden="true" preserveAspectRatio="none"><path class="pier" d="M0 306 104 258 122 262 100 396H0ZM392 306 290 258 272 262 294 396h98Z"/><path class="wake" d="M122 262 100 396h194L272 262Z"/><path class="hull" d="M196 4C150 24 120 62 112 104V396H280V104C272 62 242 24 196 4Z"/><path class="inside" d="M112 104H280V216H112Z"/><path class="deck" d="M112 216H280V396H112Z"/><path class="line" d="M176 40h40M196 26v28"/></svg><div id="seats" role="group" aria-label="Seats"></div></div></div>
+        <div id="crossing" role="dialog" aria-labelledby="ctitle" hidden><h2 id="ctitle">Her Crossing</h2><p id="ctext"></p><div><button type="button" id="yes">THIS ONE</button><button type="button" id="no">ANOTHER</button></div></div>
+      </section>
+
+      <section id="off" role="dialog" aria-labelledby="otitle" hidden><div>
+        <h2 id="otitle">PETJADA ECHO 2.3</h2><p class="lead">The Echo Is Still On</p>
+        <p id="owhat">Eight desks, one hour, every key.<br>And yours: read it at B409.</p><p class="job"><span id="j1"></span></p><p class="job"><span id="j2"></span></p>
+        <div class="pair"><button type="button" id="switch">Switch Off</button><button type="button" id="leave">Leave On</button></div></div></section>
+    </div></div></div>
+
+    <aside id="notes" aria-label="Notes">
+      <div class="note" id="task">
+        <p id="goal"></p>
+        <ul id="proof" hidden><li data-p="line"></li><li data-p="hand"></li><li data-p="name"></li></ul>
+        <p id="say" role="status"></p>
+        <p class="tabs"><button type="button" id="hint">Hint <kbd>?</kbd></button><button type="button" id="cta" hidden></button></p>
+        <p class="tabs nav"><button type="button" data-go="plan">Desks <kbd>D</kbd></button><button type="button" data-go="search">Search <kbd>S</kbd></button><button type="button" data-go="card">Card room <kbd>C</kbd></button><button type="button" data-go="list">List <kbd>L</kbd></button></p>
+      </div>
+      <p class="note" id="slip">Today’s word: <b>samphire</b><span>Greta, for the night clerk</span></p>
+    </aside>
+    <p id="live" class="sr-only" role="status"></p>
+  </main>
+
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <g id="foot"><path d="M0 12 0-22M0 12-17-10M0 12 17-10M0 12-5 24" fill="none" stroke-width="7" stroke-linecap="round"/><circle cy="11" r="6.5" stroke="none"/></g>
+    <g id="tracks"><use href="#foot" transform="translate(24 26) scale(.72)"/><use href="#foot" transform="translate(58 20) scale(.72)"/></g>
+    <g id="filters"></g>
+  </defs></svg>
+  <script src="story.js"></script>
+  <script src="spots.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
