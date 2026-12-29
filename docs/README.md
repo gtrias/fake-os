@@ -263,6 +263,10 @@ Each system has a documentation post with the following structure:
 
 - [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
 
+### Heart of Darkness (1998)
+
+- [NIU](heart-of-darkness-os.md): Homage to the computer of the tree house, with its own name, boy, goat, ship, things, files, and texts, a prompt that can be taught new words, and a flight to finish.
+
 ## Methodology
 
 All tributes follow the same methodology:
