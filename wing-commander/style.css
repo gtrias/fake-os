@@ -1,0 +1,47 @@
+/* TERNLINE: the page around the picture. The colours of the ship live in screen.js. */
+:root { --night: #04060a; --metal: #1b460e; --edge: #516c33; --light: #b4ce99; --lime: #97fb0e; --yellow: #fef600; }
+* { box-sizing: border-box; }
+html { background: var(--night); }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--night); color: #dfe8d2; font: 400 16px/1.4 "Courier New", Courier, "Liberation Mono", monospace; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+
+#stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 8px 10px; }
+/* 4:3, as tall as the window allows. The script gives the width in whole steps when it can. */
+#view { width: min(100%, var(--w, 960px)); aspect-ratio: 4 / 3; image-rendering: pixelated; display: block; touch-action: none; cursor: crosshair; outline: none; }
+#view:focus-visible { outline: 2px solid var(--edge); outline-offset: 2px; }
+#pair { display: none; }
+
+#desk { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#now, #heard { margin: 0; text-align: center; text-wrap: balance; }
+#now { min-height: 1.4em; color: var(--light); }
+#heard { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+#answers, #keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#answers:empty { display: none; }
+#desk button { min-height: 34px; padding: 4px 11px; font: inherit; font-size: 14px; color: #dfe8d2; background: #0f1f0a; border: 1px solid var(--edge); border-radius: 3px; cursor: pointer; touch-action: manipulation; }
+#desk button:hover { background: var(--metal); }
+#desk button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 1px; }
+#desk button[aria-pressed="true"] { background: var(--light); border-color: var(--light); color: #0a1406; }
+#desk #answers button { color: var(--lime); border-color: var(--lime); background: #071204; font-size: 15px; }
+#desk #answers button:hover { background: #123406; }
+#desk kbd { margin-left: 5px; font: inherit; font-size: 12px; color: var(--light); }
+#desk button[aria-pressed="true"] kbd { color: inherit; }
+
+@media (max-width: 700px) {
+  /* Picture, then the right display beside the words, then the buttons; the left display is last. */
+  #stage { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 6px; padding: 0 4px 12px; }
+  #view { grid-column: 1 / 3; width: calc(100% + 8px); margin: 0 -4px; }
+  #pair, #desk { display: contents; }
+  #pair canvas { width: 100%; aspect-ratio: 77 / 81.6; image-rendering: pixelated; border: 1px solid #8989ae; touch-action: manipulation; }
+  #left { order: 6; } #right { order: 1; } #words { order: 2; } #keys { order: 3; grid-column: 1 / 3; } #answers { order: 4; grid-column: 1 / 3; }
+  #words { align-self: center; display: flex; flex-direction: column; gap: 8px; padding: 0 4px; }
+  #heard { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; color: var(--yellow); font-size: 15px; line-height: 1.3; }
+  #now { min-height: 0; font-size: 14px; line-height: 1.3; }
+  #now, #heard { text-align: left; }
+  #heard:not(:empty) + #now { display: none; }
+  #stage[data-phase="chart"] #pair canvas { display: none; } #stage[data-phase="chart"] #words { grid-column: 1 / 3; }
+  #desk button { min-height: 42px; padding: 4px 8px; }
+  #desk kbd, #keys span { display: none; }
+  #keys [data-do="tug"] { text-transform: capitalize; }
+  #answers { flex-direction: column; }
+}

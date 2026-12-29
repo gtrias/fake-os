@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TANDEM VISOR — one machine, two halves · fiction-os</title>
+<meta name="description" content="You are the right half of a harbour machine seventy metres tall. Move together with the left half, raise a fallen lighthouse, and shut the harbour gate before high water.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="TANDEM VISOR screens">
+  <a href="../">← collection</a>
+  <strong>TANDEM VISOR</strong>
+  <a href="../docs/pacific-rim-uprising.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-visor" role="tab" aria-controls="stage" aria-selected="true">Visor <kbd>1</kbd></button>
+      <button type="button" id="tab-cabin" role="tab" aria-controls="stage" aria-selected="false">Cabin <kbd>2</kbd></button>
+      <button type="button" id="tab-crew" role="tab" aria-controls="stage" aria-selected="false">Crew <kbd>3</kbd></button>
+      <button type="button" id="tab-chart" role="tab" aria-controls="stage" aria-selected="false">Chart <kbd>4</kbd></button>
+      <button type="button" id="tab-office" role="tab" aria-controls="stage" aria-selected="false">Office <kbd>5</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="Picture">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="glass" role="img" aria-label="The visor of the machine: a round sight for each half, over a grey harbour. The line below the picture says it in words."></canvas>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="note"></p>
+      <p id="news" role="status"></p>
+      <p id="reading"></p>
+    </div>
+    <div id="hands">
+      <button type="button" id="go">Step in as the right half</button>
+      <button type="button" id="pair">Two people at this keyboard</button>
+      <div id="left-pad" class="pad" role="group" aria-label="Left half" hidden>
+        <span>Left half <kbd>W A S D</kbd></span>
+        <button type="button" id="L-up" aria-label="Left half, up">W</button>
+        <button type="button" id="L-left" aria-label="Left half, left">A</button>
+        <button type="button" id="L-down" aria-label="Left half, down">S</button>
+        <button type="button" id="L-right" aria-label="Left half, right">D</button>
+      </div>
+      <div id="right-pad" class="pad" role="group" aria-label="Right half" hidden>
+        <span>Right half: you</span>
+        <button type="button" id="R-up" aria-label="Up">↑</button>
+        <button type="button" id="R-left" aria-label="Left">←</button>
+        <button type="button" id="R-down" aria-label="Down">↓</button>
+        <button type="button" id="R-right" aria-label="Right">→</button>
+      </div>
+      <button type="button" id="pause" aria-pressed="false" hidden>Pause <kbd>P</kbd></button>
+    </div>
+  </section>
+</main>
+<noscript><p>TANDEM VISOR needs JavaScript: the visor is drawn and moved by a script.</p></noscript>
+<script src="kit.js"></script>
+<script src="crew.js"></script>
+<script src="story.js"></script>
+<script src="world.js"></script>
+<script src="visor.js"></script>
+<script src="cabin.js"></script>
+<script src="panels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
