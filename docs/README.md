@@ -263,6 +263,10 @@ Each system has a documentation post with the following structure:
 
 - [FILAT](fifth-element-screens.md): Homage to the police scanner, the taxi panel, the laboratory, and the ship, with its own name, city, people, drawn faces, lost things, and texts, and a shift to finish.
 
+### Signalis (2022)
+
+- [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
+
 ## Methodology
 
 All tributes follow the same methodology:
