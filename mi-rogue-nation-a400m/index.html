@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LONGHAND — a tablet that helps a cargo aircraft from the ground · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fiction-os chrome, not part of the tablet. -->
+  <nav class="site-bar" aria-label="LONGHAND screens">
+    <a href="../">← collection</a>
+    <strong>LONGHAND</strong>
+    <a href="../docs/mi-rogue-nation-a400m.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-craft" aria-controls="craft" aria-selected="true">Aircraft <kbd>F1</kbd></button>
+        <button type="button" role="tab" id="tab-ring" aria-controls="ring" aria-selected="false">Cold ring <kbd>F2</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="room" tabindex="-1" aria-labelledby="name">
+    <h1 id="name" class="sr-only">LONGHAND: help Haywain 62 from the ground</h1>
+
+    <div id="craft" class="tablet">
+      <p class="top" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M5 1 9 5 5 9 1 5ZM2 11H8"/></svg>OPEN LINE WITH HAYWAIN 62: BY INVITATION OF THE CREW</p>
+
+      <div id="tabs" role="tablist" aria-label="Systems of the aircraft"></div>
+      <section id="control" class="pane" role="tabpanel" aria-label="Control panel">
+        <h2 id="head"></h2>
+        <p id="title"></p>
+        <div id="keys"></div>
+        <p class="foot" aria-hidden="true"><span></span><span>GROUND DESK 4: <i>SALTERY POINT</i></span></p>
+      </section>
+
+      <section id="plane" class="pane" aria-label="The aircraft in lines">
+        <header aria-hidden="true"><small>LINK 7.40: SHARED BY THE CREW</small><b>HAYWAIN 62_</b><span>OPERATIONS//BAY.12//LINK 7.40.2</span></header>
+        <div id="view" tabindex="0" role="group" aria-label="The aircraft. Arrow keys or a drag turn it, 0 brings it back."><canvas id="large"></canvas></div>
+        <svg id="steps" viewBox="36 428 104 182" role="img"></svg>
+        <p id="word" hidden><span>LOCKED BY CREW</span></p>
+        <p class="foot" aria-hidden="true"><span>LINES: OWN DRAWING</span><span>HAYWAIN 62 SCAN, VIEW NO.: <i id="view-no"></i></span></p>
+      </section>
+      <svg id="fan" viewBox="0 0 1200 675" aria-hidden="true"></svg>
+      <div id="marks"></div>
+
+      <section id="win1" class="win"><h3></h3><p class="dash" aria-hidden="true">ASKED FOR BY THE CREW, WATCHED BY THE CREW</p><div class="body"></div></section>
+      <section id="win2" class="win"><h3>HAYWAIN 62:<b>WHAT WE DID</b>...LOG</h3><p class="dash" aria-hidden="true">EVERY STEP IS WRITTEN DOWN FOR THE CREW</p><ol id="log"></ol><canvas id="sums" aria-hidden="true"></canvas></section>
+      <section id="win3" class="win"><h3></h3><p class="dash" aria-hidden="true">DRAWN FROM THE HANDBOOK OF THE AIRCRAFT</p><canvas id="detail" role="img"></canvas></section>
+
+      <section id="front" class="pane" aria-label="The aircraft from the front">
+        <header aria-hidden="true"><small>LINK 7.40: FROM THE FRONT</small><b>HAYWAIN 62_</b><span>OPERATIONS//BAY.12//LINK 7.40.2</span></header>
+        <canvas id="ahead" role="img" aria-label="The aircraft seen from the front, with four propellers and its wheels down"></canvas>
+        <svg id="dials" viewBox="727 30 457 282" aria-hidden="true"></svg>
+        <p class="foot" aria-hidden="true"><span><em>R.4</em><em>B.12</em></span><span>OPERATIONS NO.: <i>62_(7.40)</i></span></p>
+      </section>
+      <p class="end" aria-hidden="true">ACTIVE HELP - DESK NO.: <span>SALTERY_POINT_(04)</span></p>
+    </div>
+
+    <div id="ring" class="tablet" hidden>
+      <canvas id="hoop" role="img"></canvas>
+      <div id="gates" role="group" aria-label="The six valves of the ring"></div>
+      <button type="button" id="turn" class="key"><span>SEE IT FROM ABOVE</span> <kbd>V</kbd></button>
+      <button type="button" id="clear" class="key" data-act="clear" hidden>CLEAR TO LAND</button>
+      <ol id="rates" aria-label="Flow by valve"></ol>
+    </div>
+
+    <section id="voice" aria-label="The line with the crew">
+      <div id="time"><small>TO LANDING</small><b id="clock">12:00</b><span id="rounds"></span></div>
+      <div role="status"><p id="said"><b></b> <q></q></p><p id="now"></p></div>
+    </section>
+  </main>
+  <noscript><p>This page draws its aircraft with JavaScript.</p></noscript>
+  <script src="mission.js"></script>
+  <script src="plane.js"></script>
+  <script src="xray.js"></script>
+  <script src="scene.js"></script>
+  <script src="ring.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

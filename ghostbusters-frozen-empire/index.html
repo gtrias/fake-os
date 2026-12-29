@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COAX — somebody small in the toaster · fiction-os</title>
+<meta name="description" content="A green screen on a repair bench. Somebody small and shy lives in a toaster, a coffee pot and a clock. Find them, knock slowly, and coax them out with little power.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="COAX controls">
+  <a href="../">← collection</a>
+  <strong>COAX</strong>
+  <a href="../docs/ghostbusters-frozen-empire.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="stage" tabindex="0" aria-label="COAX, on the bench of Tansy Row Repairs. Enter does the next thing, the arrow keys move the frame or the power, H gives a hint.">
+  <div id="set">
+    <div class="case">
+      <div class="well"><canvas id="view" role="img" aria-label="A green screen"></canvas><i class="glass"></i></div>
+      <div class="strip" aria-hidden="true"><i class="led"></i><i class="knob"></i><i class="knob half"></i><i class="knob sun"></i></div>
+    </div>
+  </div>
+  <section id="desk" aria-label="The desk">
+    <div id="tag"><p id="count"></p><h1 id="thing"></h1><p id="told"></p><p id="from"></p></div>
+    <p id="say" role="status"></p>
+    <div id="homes" role="group" aria-label="Where will it live?" hidden></div>
+    <div id="keys">
+      <button type="button" id="act"></button>
+      <button type="button" id="hint">Hint <kbd>H</kbd></button>
+    </div>
+    <div id="lever"><label for="power">Power</label><span id="figures" aria-hidden="true"></span><input type="range" id="power" min="0" max="100" step="1" value="0"></div>
+    <ol id="log" aria-label="Tonight" hidden></ol>
+  </section>
+</main>
+<noscript><p>This tribute needs JavaScript: the screen is drawn by the browser.</p></noscript>
+<script src="type.js"></script>
+<script src="things.js"></script>
+<script src="works.js"></script>
+<script src="words.js"></script>
+<script src="screen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
