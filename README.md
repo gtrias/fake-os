@@ -37,6 +37,7 @@ static HTML/CSS/JS, served as-is.
 | CALITJA | Tribute to the recording editor and the code matrix of *Cyberpunk 2077* (2020) | `cyberpunk-braindance/` — available |
 | MINVA | Homage to the laptop countdown of *Independence Day* (1996) | `id4-virus-upload/` — available |
 | BESSONA | Tribute to the police screens of *Blade Runner 2049* (2017) | `br2049-lapd/` — available |
+| TALAIA | Tribute to the light table of *Oblivion* (2013) | `oblivion-tower-desk/` — available |
 
 ## Archive / encyclopedia
 
@@ -274,6 +275,7 @@ python3 -m http.server 8000
 # http://localhost:8000/walle-axiom/  BALANDRA interface
 # http://localhost:8000/id4-virus-upload/  MINVA interface
 # http://localhost:8000/br2049-lapd/  BESSONA interface
+# http://localhost:8000/oblivion-tower-desk/  TALAIA interface
 # http://localhost:8000/catalog/  reference catalog
 ```
 
