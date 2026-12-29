@@ -37,11 +37,11 @@ const TEXTS = {
     { id: "nkemelu", name: "Nkemelu, Grace", age: 38, job: "Tram driver", pay: "33,000", fact: "Rides the tram on her days off", open: [], v: 0, face: 200,
       note: "Grace is waiting for tram 4. She likes the bend by the river.",
       look: { s: 4, h: "#18120e", style: "bun", coat: "#7a4a8a", legs: "#2a2a30", bag: "#c08a3a" }, route: [[-10.4, -20]] },
-    { id: "pim", name: "Halloran, Pim", age: 8, job: "Pupil", pay: "104", fact: "Owes the library one dinosaur", open: [], v: 1.05, at: 1,
-      note: "Pim is with his mother. The dinosaur is under his bed.",
-      look: { s: 0, h: "#c87a3a", style: "short", coat: "#d85a30", legs: "#3a5a80", small: .68, bag: "#3aa070" }, route: [[-3, -12], [12, -13], [27, -8, 2], [12, -13], [-3, -12], [-16, -13, 2]] },
+    { id: "dray", name: "Dray, Conrad", age: 46, job: "Night guard", pay: "23,900", fact: "Owes the library one dinosaur", open: [], v: 1.05, at: 7,
+      note: "Conrad is well. He is on page four hundred. It has not hatched yet.",
+      look: { s: 1, h: "#6a5a48", style: "short", coat: "#6a5a3a", legs: "#2e3238", glasses: 1, bag: "#3aa070", beard: 1 }, route: [[-18, 3], [-17.5, 13], [-6, 20, 3], [-17.5, 13]] },
     { id: "ruth", name: "Halloran, Ruth", age: 36, job: "Crane operator", pay: "41,700", fact: "Afraid of ladders, not of cranes", open: [], v: 1.05, at: 1.9,
-      note: "Ruth is well. She is counting to ten, because of a dinosaur.",
+      with: 1, note: "Ruth is well. From up there, she says, this square looks like a button.",
       look: { s: 0, h: "#b8743c", style: "long", coat: "#3c5a78", legs: "#2c2e34" }, route: [[-3, -11.2], [12, -12.2], [27, -7.2, 2], [12, -12.2], [-3, -11.2], [-16, -12.2, 2]] },
     { id: "dufresne", name: "Dufresne, Cyril", age: 58, job: "Piano tuner", pay: "26,800", fact: "Took the wrong umbrella in 2009, still sorry", open: [], v: .9, at: 14,
       note: "Cyril has carried that umbrella for years. Somebody here knows it.",
@@ -85,7 +85,7 @@ const TEXTS = {
     { id: "ivers", name: "Ivers, Tilda", age: 88, job: "Racing driver, retired", pay: "30,400", fact: "Eighty-eight, and late for dancing",
       open: ["To the band: “Start without me. Keep me the tall one.”"], v: 1.15, at: 15, note: "Tilda does not need help. Please get out of the way.",
       look: { s: 1, h: "#f0eee8", style: "curls", coat: "#7a3a7a", legs: "#c8b0c0", stick: 1 }, route: [[32, 5], [12, 7], [12, -4], [30, -11, 2], [12, -4], [12, 7]] },
-    { id: "okafor", name: "Okafor, Ben", age: 17, job: "Apprentice electrician", pay: "9,200", fact: "Did the lamps here, counts them each night", open: [], v: .95, at: 18,
+    { id: "okafor", name: "Okafor, Ben", age: 19, job: "Apprentice electrician", pay: "9,200", fact: "Did the lamps here, counts them each night", open: [], v: .95, at: 18,
       note: "Ben is well. Thirteen, all lit.",
       look: { s: 4, h: "#161210", style: "short", coat: "#d87a20", legs: "#38404a", bag: "#2c2c2c" }, route: [[-27, -19], [-29, 19.5, 2], [31.5, 19.5], [31.5, -19, 2], [31.5, 19.5], [-29, 19.5]] },
     { id: "strand", name: "Strand, Ingrid", age: 50, job: "Translator", pay: "29,900", fact: "Argues with herself in four languages", open: [], v: 0, face: 260, sits: 1,
@@ -97,6 +97,11 @@ const TEXTS = {
     { id: "fenn", name: "Fenn, Alba", age: 24, job: "Florist", pay: "18,300", fact: "Gives the last bunch to whoever looks tired", open: ["To the shop: “Sold out.” (It was not.)"], v: 0, face: 160,
       note: "Alba looks at you for a while. She keeps the bunch behind her back.",
       look: { s: 2, h: "#3a2418", style: "curls", coat: "#5a8a5a", legs: "#38302c", apron: 1 }, route: [[15.2, -13.9]] },
+  ],
+  /* Children are on the square like everybody else, but the machine does not see them: no name, no card, no phone, never chosen.
+     A grown-up who walks with one (`with`) cannot be followed. */
+  children: [
+    { id: "child", age: 8, v: 1.05, at: 1, look: { s: 0, h: "#c87a3a", style: "short", coat: "#d85a30", legs: "#3a5a80", small: .68 }, route: [[-3, -12], [12, -13], [27, -8, 2], [12, -13], [-3, -12], [-16, -13, 2]] },
   ],
   /* Things that listen. east: shut until the wires are open. */
   things: {

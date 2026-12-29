@@ -8,12 +8,12 @@ const FACES = (() => {
 
   /* Drawn on 116 × 116, light from the upper left. */
   function portrait(g, size, p) {
-    const L = p.look, rnd = seedOf(p.id), skin = SKIN[L.s], hair = L.h, k = size / 116, old = Math.max(0, (p.age - 38) / 50), child = p.age < 12;
-    const turn = (rnd() - .5) * 7, wide = child ? 25.5 : 23.5 + rnd() * 4, jaw = child ? 13 : 12 + rnd() * 6 + (L.beard ? 2 : 0), long = child ? 26 : 30 + rnd() * 4, lift = rnd() * 2, smile = (rnd() - .45) * 3;
+    const L = p.look, rnd = seedOf(p.id), skin = SKIN[L.s], hair = L.h, k = size / 116, old = Math.max(0, (p.age - 38) / 50);
+    const turn = (rnd() - .5) * 7, wide = 23.5 + rnd() * 4, jaw = 12 + rnd() * 6 + (L.beard ? 2 : 0), long = 30 + rnd() * 4, lift = rnd() * 2, smile = (rnd() - .45) * 3;
     g.save(); g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = g.lineJoin = "round";
     g.fillStyle = "#17191b"; g.fillRect(0, 0, 116, 116);
     for (let y = 0; y < 116; y += 6) for (let x = 0; x < 116; x += 4) { const v = rnd(); if (v > .55) { g.fillStyle = `rgba(150,160,165,${(v - .5) * .34})`; g.fillRect(x, y, 3, 5); } }
-    const cx = 57 + turn * .3, cy = child ? 62 : 55, fx = cx - turn, top = cy - long;      // middle of the head, middle of the face
+    const cx = 57 + turn * .3, cy = 55, fx = cx - turn, top = cy - long;      // middle of the head, middle of the face
     const path = (f, fill) => { g.beginPath(); f(); g.fillStyle = fill; g.fill(); };
     const line = (c, w, f) => { g.beginPath(); f(); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
     const oval = (c, x, y, rx, ry, a = 0) => path(() => g.ellipse(x, y, rx, ry, a, 0, 7), c);
@@ -45,7 +45,7 @@ const FACES = (() => {
     });
     const iris = L.s > 1 ? "#2a1a12" : ["#5a7080", "#4a3a28", "#5c6a4a"][Math.floor(rnd() * 3)];
     for (const s of [-1, 1]) {
-      const x = fx + s * eyeX, w = child ? 5.6 : 5.3, open = child ? 3.2 : 2.6 - old * .7;
+      const x = fx + s * eyeX, w = 5.3, open = 2.6 - old * .7;
       path(() => { g.moveTo(x - w, eyeY + .6); g.quadraticCurveTo(x, eyeY - open * 1.7, x + w, eyeY + .3); g.quadraticCurveTo(x, eyeY + open * 1.35, x - w, eyeY + .6); }, s < 0 ? "#dcd8d0" : "#a8a49e");
       oval(iris, x, eyeY - .1, 2.35, 2.35); oval("#0a0808", x, eyeY - .1, 1.15, 1.15); oval("rgba(255,255,255,.9)", x - .9, eyeY - 1, .62, .62);
       line(tone(skin, .25), 1.25, () => { g.moveTo(x - w - .4, eyeY + .8); g.quadraticCurveTo(x, eyeY - open * 1.9, x + w + .6, eyeY + .2); });
@@ -55,7 +55,7 @@ const FACES = (() => {
     line(tone(skin, .5, .8), 1.1, () => { g.moveTo(fx + 2.6, eyeY + 1); g.quadraticCurveTo(fx + 3.4, cy + 7, fx + 5.4, cy + 10.6); g.quadraticCurveTo(fx + 5.4, cy + 13, fx + 2.6, cy + 12.8); });
     oval(tone(skin, 1.38, .5), fx - .8, cy + 9.4, 2.3, 2);
     for (const s of [-1, 1]) oval(tone(skin, .25, .85), fx + s * 2.7, cy + 12.6, 1.5, .8, s * -.3);
-    const my = cy + 19.6, mw = child ? 6 : 8;
+    const my = cy + 19.6, mw = 8;
     path(() => { g.moveTo(fx - mw, my); g.quadraticCurveTo(fx - 3, my - 2.9, fx, my - 1.7); g.quadraticCurveTo(fx + 3, my - 2.9, fx + mw, my); g.quadraticCurveTo(fx, my + 4.8, fx - mw, my); }, tone(["#b8685c", "#a45848", "#8c4a3c", "#6e3830", "#5a2c28"][L.s], L.beard ? .8 : 1));
     line(tone(skin, .2, .9), 1, () => { g.moveTo(fx - mw, my - smile * .3); g.quadraticCurveTo(fx, my + 1.2 + smile * .4, fx + mw, my - smile * .3); });
     /* Years. */
@@ -64,7 +64,6 @@ const FACES = (() => {
       for (const s of [-1, 1]) { line(c, 1, () => { g.moveTo(fx + s * 6, cy + 11.5); g.quadraticCurveTo(fx + s * 11, cy + 15, fx + s * 11, cy + 20.5); }); for (let i = 0; i < old * 4; i++) line(c, .7, () => { g.moveTo(fx + s * 17, eyeY + 1 + i * 1.6); g.lineTo(fx + s * 21, eyeY - 2 + i * 2.8); }); }
       for (let i = 0; i < old * 4.4; i++) line(c, .8, () => { g.moveTo(fx - 12, top + 9 + i * 4.2); g.quadraticCurveTo(fx, top + 7.4 + i * 4.2, fx + 12, top + 9.4 + i * 4.2); });
     }
-    if (p.id === "pim") for (let i = 0; i < 14; i++) oval(tone(skin, .6, .8), fx - 11 + rnd() * 22, cy + 4 + rnd() * 8, .7, .7);
     if (p.id === "carrow") line("rgba(230,240,255,.8)", 1.5, () => { g.moveTo(fx - eyeX, eyeY + 4); g.quadraticCurveTo(fx - eyeX - 2, cy + 9, fx - eyeX - 1, cy + 15); });
     g.restore();
     /* Hair in front, hat, glasses, scarf. */

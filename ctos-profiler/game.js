@@ -1,7 +1,7 @@
 /* FANALER — the evening: what the visitor has done, who goes where because of it, and what the city writes down. No DOM. */
 "use strict";
 function GAME(SQUARE, TEXTS) {
-  const byId = Object.fromEntries(TEXTS.people.map((p) => [p.id, p])), walks = new Map(TEXTS.people.map((p) => [p, SQUARE.walk(p)]));
+  const byId = Object.fromEntries(TEXTS.people.map((p) => [p.id, p])), walks = new Map([...TEXTS.people, ...TEXTS.children].map((p) => [p, SQUARE.walk(p)]));
   const G = {
     t: 0, seen: new Set(), read: {}, asked: new Set(), used: {}, cams: new Set(), jumps: 0, hints: 0, turns: SQUARE.NET.pieces.map((p) => p.turn || 0), quarter: 0,
     open: false, trips: {}, met: false,
@@ -57,17 +57,17 @@ function GAME(SQUARE, TEXTS) {
     if (w && e) return { id: "wait", text: there("wray") && there("edda") ? "There they are." : "They are on their way. Watch.", hints: ["Camera 5 looks at the telephone."] };
     if (w) return { id: "light", text: there("wray") ? "He is on the line. Now bring Edda to him." : "It rings, and he hears it. Now bring Edda there.", hints: ["Read her phone twice: what did he teach her?", "If you are lost, wait under a light. There is a lamp beside the telephone.", "Camera 5, Street lamp 9, Blink."] };
     if (e) return { id: "ring", text: "Edda waits under the lamp. Bring her father.", hints: ["What was his work?", "He never lets a telephone ring.", "Camera 5, Public telephone, Call."] };
-    if (G.open) return { id: "bring", text: "The east side is open. Bring the two together.", hints: ["He was a telephone operator. She looks for a light.", "There is a telephone in the east, and a lamp beside it.", "Camera 5: Call the telephone, then blink the lamp."] };
-    if (knows && G.seen.has("wray")) return { id: "wires", text: "Anselm is lost, and Edda is looking for him. Bring them together.", hints: ["He was a telephone operator. The telephone is on the east side.", "The east side is shut. Its wires end in the grey cabinet.", "Camera 6 or the street: Grey cabinet, Follow."] };
-    if (knows) return { id: "father", text: "Edda is looking for her father. He has a blue scarf on.", hints: ["Two people wear a blue scarf. One is going home from a game.", "He walks in circles.", "Look beside the fountain."] };
-    if (G.seen.has("wray")) return { id: "who", text: "Somebody here needs help tonight. Find out who.", hints: ["Some facts are funny. One is not.", "Eleven times round the fountain. Who is looking for him?", "West side: a woman in a red coat who runs. Read her phone."] };
-    return { id: "who", text: "Somebody here needs help tonight. Find out who.", hints: ["Point at people. A small fact says a lot.", "Who runs? Who walks in circles?", "West side: a woman in a red coat. Read her phone."] };
+    if (G.open) return { id: "bring", text: "The east side is open. Bring the two together.", hints: ["He was a telephone operator. She looks for a light.", "There is a telephone in the east, and a lamp beside it.", "Camera 5: choose the telephone and Call, then the lamp beside it and Blink."] };
+    if (knows && G.seen.has("wray")) return { id: "wires", text: "Anselm is lost, and Edda is looking for him. Bring them together. The east side would help, but it is shut.", hints: ["He was a telephone operator, and the telephone is on the east side.", "The wires of the east side end in a grey cabinet, beside the tram stop.", "Camera 6: choose the grey cabinet, then Follow. The map shows it too."] };
+    if (knows) return { id: "father", text: "Edda is looking for her father. He has a blue scarf on.", hints: ["Two people wear a blue scarf. One is going home from a game.", "He walks in circles.", "Camera 1: look beside the fountain."] };
+    if (G.seen.has("wray")) return { id: "who", text: "Somebody here needs help tonight. Find out who.", hints: ["Some facts are funny. One is not: eleven times round the fountain.", "Who is looking for him? Somebody who runs.", "West side, camera 2: a woman in a red coat. Read her phone."] };
+    return { id: "who", text: "Somebody here needs help tonight. Find out who.", hints: ["Look at everybody: point at them, or use the arrow keys. Cameras 1 to 6 see other corners.", "Who runs? Who walks in circles?", "West side, camera 2: a woman in a red coat. Read her phone."] };
   }
 
   /* The card about the visitor: counts of this visit and one fact that follows from them. */
   function card() {
     const seen = G.seen.size, read = Object.keys(G.read).length, asked = G.asked.size, m = Math.max(1, Math.round(G.t / 60));
-    const fact = asked >= 6 ? "Offers help to whoever stands still" : asked === 0 && read <= 1 ? "Helped two people, disturbed nobody" : things.letters ? "Could not leave two letters dark" : read >= 8 ? "Read eight phones to be of use to two people" : !things.fountain ? "Told a fountain to hold its breath" : things.sign ? "Moved a tram stop to say something kind" : asked ? "Asked first, helped later" : `Looked at ${seen} ${seen === 1 ? "person" : "people"} to find two`;
+    const fact = asked >= 6 ? "Offers help to whoever stands still" : asked === 0 && read <= 1 ? "Helped two people, disturbed nobody" : things.letters ? "Could not leave two letters dark" : read >= 8 ? `Read ${read} phones to be of use to two people` : !things.fountain ? "Told a fountain to hold its breath" : things.sign ? "Moved a tram stop to say something kind" : asked ? "Asked first, helped later" : `Looked at ${seen} ${seen === 1 ? "person" : "people"} to find two`;
     return { name: "Passer-by, One", fact, lines: [`Looked at: ${seen} of ${TEXTS.people.length}`, `Phones read: ${read}   Asked: ${asked}`, `Cameras: ${G.cams.size}   Jumps: ${G.jumps}`, `Seen by: ${asked || "nobody"}   Stayed: ${m} min`] };
   }
   return { G, things, byId, where, there, look, read, ask, act, shut, small, turn, unlock, task, card };

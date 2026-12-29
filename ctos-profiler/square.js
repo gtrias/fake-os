@@ -108,12 +108,17 @@ const SQUARE = (() => {
     }
     return { lit, wires, open: lit.has(NET.pieces.length - 1) };
   }
+  /* For the hint: the first ring, along the shortest way to the lock, that must still turn, and how many quarters. */
+  function next(turns) {
+    const way = (i, done) => { let best = null; const p = NET.pieces[i]; for (let q = 0; q < (p.turn == null ? 1 : 4); q++) { const s = sides(p, (turns[i] || 0) + q); if (done.length && !s.includes(done.at(-1).to)) continue; const out = p.kind === "lock" ? null : s.find((x) => !done.length || x !== done.at(-1).to); if (out == null) { best = []; break; } const j = at(p.c + STEP[out][0], p.r + STEP[out][1]); if (j < 0 || done.some((d) => d.i === j)) continue; const rest = way(j, [...done, { i, to: (out + 2) % 4 }]); if (rest && (!best || q + rest.reduce((n, r) => n + r.q, 0) < best.reduce((n, r) => n + r.q, 0))) best = [{ i, q }, ...rest]; } return best; };
+    return way(0, []).find((r) => r.q) || null;
+  }
   /* Where a piece hangs in the world: over the grey cabinet, seen from the square. */
   const hang = (c, r, tall) => [CABINET[0] + 7.4 - c * 3.7, CABINET[1] - 2.6 + c * .9, 4.8 + (r - 1) * (tall ? 4.8 : 2.5)];
   const NETVIEW = { x: .6, y: -7.4, z: 4.2, yaw: 188 * RAD, pitch: 1.5 * RAD, fov: 46 * RAD };
   /* In a tall window the lens is wider, so that every piece fits. */
   const netView = (w, h) => ({ ...NETVIEW, fov: Math.max(NETVIEW.fov, 2 * Math.atan(Math.tan(33 * RAD) * h / w)) });
 
-  return { RAD, near, smooth, mix, LAMPS, TREES, FOUNTAIN, KIOSK, PHONE, STOP, CABINET, STALL, CAFE, BENCHES, HOUSES, TOWER, FAR, VIEWS, THINGS, walk, place, tram, basis, project, towards, start, hidden, NET, WIRES, sides, flow, hang, netView };
+  return { RAD, near, smooth, mix, LAMPS, TREES, FOUNTAIN, KIOSK, PHONE, STOP, CABINET, STALL, CAFE, BENCHES, HOUSES, TOWER, FAR, VIEWS, THINGS, walk, place, tram, basis, project, towards, start, hidden, NET, WIRES, sides, flow, next, hang, netView };
 })();
 if (typeof module !== "undefined") module.exports = SQUARE;

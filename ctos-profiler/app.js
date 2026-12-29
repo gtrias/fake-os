@@ -11,7 +11,7 @@
   $("view").addEventListener("webglcontextrestored", () => { view = VIEW($("view"), Q, T, FACES); $("view").style.visibility = ""; size(); });
 
   /* mode: look, jump, net, film (the opening), end. cam: 0 is the street. */
-  const S = { mode: "look", cam: 0, v: Q.start(0), sel: null, follow: false, keys: false, paused: false, frozen: false, jump: null, film: null, shown: null, note: null, call: null, talk: null, pointer: null, drag: null, clock: 0, hint: -1, hintFor: "" };
+  const S = { mode: "look", cam: 0, v: Q.start(0), sel: null, follow: false, keys: false, paused: false, frozen: false, jump: null, film: null, shown: null, note: null, call: null, talk: null, pointer: null, drag: null, clock: 0, hint: -1, hintFor: "", quiet: 0 };
   const JUNK = "%*/$xX_", calm = () => still.matches;
   const thingIds = Object.keys(T.things), isThing = (id) => id in T.things;
 
@@ -49,7 +49,7 @@
       const small = id === "cabinet" && game.G.open ? "The east side is open" : game.small(id); return { kind: "", name: t.name, fact: t.fact, lines: [small], acts: id === "cabinet" && game.G.open ? [] : [["act", t.act]], code: "***-**" };
     }
     const p = game.byId[id], open = p.open.length > 0;
-    return { kind: open ? "listens" : "", name: open && S.shown?.cyan ? "Open phone" : p.name, cyan: open && S.shown?.cyan, fact: p.fact, lines: [`Age: ${p.age}`, `Occupation: ${p.job}`, `Income: $${p.pay}`], acts: [...(open ? [["read", "Read"]] : [["follow", S.follow ? "Let go" : "Follow"]]), ["ask", "Ask"]], code: "***-**-****" };
+    return { kind: open ? "listens" : "", name: open && S.shown?.cyan ? "Open phone" : p.name, cyan: open && S.shown?.cyan, fact: p.fact, lines: [`Age: ${p.age}`, `Occupation: ${p.job}`, `Income: $${p.pay}`], acts: [...(open ? [["read", p.open.length > 1 && game.G.read[id] ? "Read on" : "Read"]] : p.with ? [] : [["follow", S.follow ? "Let go" : "Follow"]]), ["ask", "Ask"]], code: "***-**-****" };
   }
   let rows = [];
   function fillCard(box, c, note) {
@@ -68,7 +68,7 @@
     const focused = document.activeElement?.dataset?.act; $("acts").replaceChildren(...c.acts.map(([act, name], i) => { const b = document.createElement("button"), key = document.createElement("kbd"); b.type = "button"; b.dataset.act = act; key.textContent = act === "ask" ? "H" : i ? "F" : "↵"; b.append(key, " " + name); b.addEventListener("click", () => { deed(act); }); return b; }));
     if (focused) ($("acts").querySelector(`[data-act="${focused}"]`) || stage).focus();
     card.style.setProperty("--under", `${30 * k + $("lines").offsetHeight + 8}px`);
-    const [a, b] = card.querySelectorAll(".tag span"); a.textContent = T.app[0]; b.textContent = T.app[1]; $("live").textContent = [c.name, c.fact, ...c.lines, S.note || ""].filter(Boolean).join(". ") + "."; decode();
+    const [a, b] = card.querySelectorAll(".tag span"); a.textContent = T.app[0]; b.textContent = T.app[1]; $("live").textContent = [c.name, c.fact, ...c.lines, S.note || ""].filter(Boolean).map((s) => /[.!?][”)]?$/.test(s) ? s : s + ".").join(" "); decode();
   }
   /* Half a second, all lines at once, one to three wrong signs at the end of each. */
   function decode() {
@@ -91,7 +91,11 @@
     show(id, { again: true }); refreshTask();
   }
 
-  function refreshTask() { const t = game.task(); if (t.id + t.text !== S.hintFor) { S.hintFor = t.id + t.text; S.hint = -1; $("hinted").textContent = ""; $("goal").textContent = t.text; } $("hint").hidden = !t.hints.length; }
+  function refreshTask() { const t = game.task(); if (t.id + t.text !== S.hintFor) { S.hintFor = t.id + t.text; S.hint = -1; S.quiet = 0; $("hinted").textContent = ""; $("goal").textContent = t.text; } $("hint").hidden = !t.hints.length; }
+  /* A hint comes when asked for, and by itself after a while without news. */
+  const WAIT = 45;
+  function help() { S.quiet = 0; if (S.mode === "net") netHint(); else hint(); }
+  function waiting(dt) { if (S.paused || S.talk || S.won || !$("map").hidden || (S.mode !== "look" && S.mode !== "net")) return; if ((S.quiet += dt) > WAIT) help(); }
   function hint() { const h = game.task().hints; if (!h.length) return; S.hint = Math.min(S.hint + 1, h.length - 1); game.G.hints++; $("hinted").textContent = h[S.hint]; }
 
   /* ---- jumps ---- */
@@ -103,7 +107,7 @@
     S.jump = { from: { ...S.v }, to, t: 0, len: calm() ? 0 : i === 0 && !net ? 1.07 : 1, net, then, was: S.mode === "net" ? 1 : 0 }; rush(S.jump.len); setMode("jump");
   }
   function landed() { const j = S.jump; S.jump = null; S.v = { ...j.to }; if (j.net) { setMode("net"); openNet(); } else { setMode("look"); seenNow = spots(); aimFirst(); } j.then?.(); }
-  function aimFirst() { const c = seenNow.filter((s) => s.x > W * .2 && s.x < W * .8 && !s.thing && s.id !== "wray").sort((a, b) => a.z - b.z)[0]; if (c) choose(c.id, S.keys); }
+  function aimFirst() { const c = seenNow.filter((s) => s.x > W * .2 && s.x < W * .8 && !s.thing && s.id !== "wray" && !game.byId[s.id].with).sort((a, b) => a.z - b.z)[0]; if (c) choose(c.id, S.keys); }
 
   /* ---- the wires ---- */
   const LOCK = '<rect x="24" y="30" width="16" height="12" fill="currentColor" stroke="none"/><path d="M27 30v-5a5 5 0 0 1 10 0v5" stroke-width="3"/>';
@@ -111,10 +115,11 @@
   const nodes = Q.NET.pieces.map((p, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true">${shape(p)}</svg>`; b.className = p.kind; if (p.turn == null) b.disabled = true; b.addEventListener("click", () => turnNode(i)); $("nodes").append(b); return b; });
   const spun = Q.NET.pieces.map((p) => p.turn || 0);
   function enterNet() { S.home = S.cam; jump(S.cam, { net: true }); }
-  function openNet() { $("net").hidden = false; paintNet(); placeNodes(); nodes[1].focus({ preventScroll: true }); }
+  function netHint() { if (S.won) return; const n = Q.next(game.G.turns); nodes.forEach((b, i) => b.classList.toggle("next", i === n.i)); nodes[n.i].focus({ preventScroll: true }); $("nethint").textContent = `Turn the marked ring ${["once", "twice", "three times"][n.q - 1]}.`; }
+  function openNet() { S.quiet = 0; $("nethint").textContent = "Turn the rings until the blue line reaches the lock."; $("net").hidden = false; paintNet(); placeNodes(); nodes[1].focus({ preventScroll: true }); }
   function paintNet() { const f = Q.flow(game.G.turns); nodes.forEach((b, i) => { const p = Q.NET.pieces[i], lit = f.lit.has(i); b.classList.toggle("on", lit); const s = b.querySelector(".in"); if (s) s.style.transform = `rotate(${spun[i] * 90}deg)`; b.style.color = lit ? "#30c0f0" : "#e8f0f0"; b.setAttribute("aria-label", p.kind === "in" ? "Start of the line" : p.kind === "lock" ? `Lock, ${lit ? "open" : "shut"}` : `Ring, column ${p.c}, row ${3 - p.r}: opens ${Q.sides(p, game.G.turns[i]).map((x) => ["up", "right", "down", "left"][x]).join(" and ")}, ${lit ? "lit" : "dark"}`); }); return f; }
   function placeNodes() { nodes.forEach((b, i) => { const p = Q.NET.pieces[i], [x, y] = Q.project(S.v, W, H, Q.hang(p.c, p.r, W <= 700)); b.style.transform = `translate(${x}px, ${y}px)`; }); }
-  function turnNode(i) { if (S.mode !== "net" || S.won || !game.turn(i)) return; spun[i]++; beep(520 + 60 * game.G.turns[i], 0, .06); const f = paintNet(); if (f.open) { S.won = true; beep(880, .1, .2, .05, "sine"); beep(1320, .25, .3, .05, "sine"); S.wonAt = S.clock; } }
+  function turnNode(i) { if (S.mode !== "net" || S.won || !game.turn(i)) return; spun[i]++; S.quiet = 0; if (Q.next(game.G.turns)?.i !== i) nodes[i].classList.remove("next"); beep(520 + 60 * game.G.turns[i], 0, .06); const f = paintNet(); if (f.open) { S.won = true; beep(880, .1, .2, .05, "sine"); beep(1320, .25, .3, .05, "sine"); S.wonAt = S.clock; } }
   function moveNode(dx, dy) { const i = nodes.indexOf(document.activeElement), a = Q.NET.pieces[i < 0 ? 1 : i]; let best = null, d = 1e9; Q.NET.pieces.forEach((p, j) => { if (p.turn == null || j === i) return; const x = (p.c - a.c) * dx + (p.r - a.r) * dy, y = Math.abs((p.c - a.c) * dy) + Math.abs((p.r - a.r) * dx); if (x > 0 && x + y * 2 < d) { d = x + y * 2; best = j; } }); if (best != null) nodes[best].focus({ preventScroll: true }); }
   const wires = () => { const f = Q.flow(game.G.turns); return Q.WIRES.map((w, i) => ({ a: Q.hang(Q.NET.pieces[w.a].c, Q.NET.pieces[w.a].r, W <= 700), b: Q.hang(Q.NET.pieces[w.b].c, Q.NET.pieces[w.b].r, W <= 700), on: f.wires.has(i) })); };
 
@@ -206,16 +211,16 @@
     if (key === "Escape") leave(); else if (S.mode === "film") { if (key === "Enter" || key === " ") { if (!button) endFilm(); else used = false; } else used = false; }
     else if (!$("map").hidden) { if (key === "m") closeMap(); else if (/^[0-6]$/.test(key)) { closeMap(); jump(+key); } else if (key === "Tab") trap(e, $("map"), "button, .pin"); else used = false; if (key === "Tab") return; }
     else if (S.mode === "end") { if (key === "Tab") return trap(e, $("end"), "button"); used = false; }
-    else if (S.mode === "net") { const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[key]; if (d) moveNode(...d); else used = false; }
+    else if (S.mode === "net") { const d = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[key]; if (d) moveNode(...d); else if (key === "?" || key === "/") help(); else used = false; }
     else if (key === "ArrowRight") step(1); else if (key === "ArrowLeft") step(-1); else if (key === "Enter" && !button) { const c = S.sel && content(S.sel).acts[0]; if (c) deed(c[0]); }
-    else if (key === "h" && S.sel && !isThing(S.sel)) deed("ask"); else if (key === "m") openMap(); else if (key === "?" || key === "/") hint(); else if (key === "c") jump(S.cam % 6 + 1); else if (key === "p") pause(); else if (/^[0-6]$/.test(key)) jump(+key);
+    else if (key === "h" && S.sel && !isThing(S.sel)) deed("ask"); else if (key === "m") openMap(); else if (key === "?" || key === "/") help(); else if (key === "c") jump(S.cam % 6 + 1); else if (key === "p") pause(); else if (/^[0-6]$/.test(key)) jump(+key);
     else if ("wasd".includes(key) || key === "ArrowUp" || key === "ArrowDown" || key === "+" || key === "=" || key === "-") held.add(key); else used = false;
     if (used) e.preventDefault();
   });
   document.addEventListener("keyup", (e) => held.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)); addEventListener("blur", () => held.clear());
   function trap(e, box, what) { const l = [...box.querySelectorAll(what)].filter((x) => x.checkVisibility()), a = document.activeElement; if (e.shiftKey ? a === l[0] : a === l.at(-1)) { e.preventDefault(); (e.shiftKey ? l.at(-1) : l[0]).focus(); } }
   const pause = () => { S.paused = !S.paused; $("pause").setAttribute("aria-pressed", S.paused); };
-  $("pause").addEventListener("click", pause); $("hint").addEventListener("click", hint); $("closer").addEventListener("click", () => zoom(.8)); $("wider").addEventListener("click", () => zoom(1.25)); $("cameras").addEventListener("click", () => jump(S.cam % 6 + 1)); $("exit").addEventListener("click", leave); $("tomap").addEventListener("click", () => openMap()); $("unmap").addEventListener("click", closeMap); $("hang").addEventListener("click", hangUp); $("skip").addEventListener("click", endFilm);
+  $("pause").addEventListener("click", pause); $("hint").addEventListener("click", help); $("nethelp").addEventListener("click", help); $("closer").addEventListener("click", () => zoom(.8)); $("wider").addEventListener("click", () => zoom(1.25)); $("cameras").addEventListener("click", () => jump(S.cam % 6 + 1)); $("exit").addEventListener("click", leave); $("tomap").addEventListener("click", () => openMap()); $("unmap").addEventListener("click", closeMap); $("hang").addEventListener("click", hangUp); $("skip").addEventListener("click", endFilm);
 
   /* ---- each frame ---- */
   function size() { const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); k = W <= 700 ? Math.min(.8, W / 480) : Math.max(.74, Math.min(1.25, Math.min(H / 1080, W / 1500))); document.documentElement.style.setProperty("--k", k); view?.resize(W, H); if (S.mode === "net") { S.v = Q.netView(W, H); placeNodes(); } if (S.shown) paintCard("keep"); }
@@ -230,11 +235,11 @@
     if (S.jump) { const j = S.jump; j.t += dt; const u = j.len ? Math.min(1, j.t / j.len) : 1, e = Q.smooth(u), m = Q.mix; Object.assign(v, { x: m(j.from.x, j.to.x, e), y: m(j.from.y, j.to.y, e), z: m(j.from.z, j.to.z, e) + Math.sin(e * Math.PI) * 1.4, yaw: j.from.yaw + Q.near(j.to.yaw - j.from.yaw) * e, pitch: m(j.from.pitch, j.to.pitch, e), fov: m(j.from.fov, j.to.fov, e) }); cloud = Math.min(1, j.was ? 1 : u / .14, j.net ? 1 : (1 - u) / .12); fly = Math.sin(u * Math.PI); if (u >= 1) landed(); }
     if (S.mode === "net" || S.jump?.net) { cloud = S.mode === "net" ? 1 : cloud; net = { wires: wires() }; if (S.won && S.clock - S.wonAt > (calm() ? .3 : 1)) openEast(); }
     if (S.mode === "film") { film(dt); if (S.film && S.film.t < TOWN) city = S.film.t / TOWN; else if (S.film) { cloud = .8; } }
-    call(dt); meeting(dt); music(dt); decode();
+    call(dt); meeting(dt); waiting(dt); music(dt); decode();
     if (S.mode === "look") { placeCard(dt); placeMarks(); } if (S.cam === 0) $("mini").style.setProperty("--turn", v.yaw);
     if (view && !document.hidden && !S.blind) {
       const t = calm() ? Math.floor(game.G.t / 2) * 2 : game.G.t, b = S.blink != null ? S.clock - S.blink : 99, lamps = Q.LAMPS.map((_, i) => i === 8 && b < 3.2 && !calm() ? (Math.floor(b * 2.5) % 2 ? .12 : 2) : i === 8 && game.G.trips.edda ? 1.6 : 1);
-      const people = T.people.map((p) => ({ p, q: game.where(p), hold: p.open.length > 0 || (p.id === "wray" && game.there("wray")) }));
+      const people = [...T.people, ...T.children].map((p) => ({ p, q: game.where(p), hold: p.open?.length > 0 || (p.id === "wray" && game.there("wray")) }));
       if (S.cam === 0 && W > 700 && (S.mode === "look" || S.jump || S.mode === "end")) { const s = Q.VIEWS[0], yaw = s.yaw * Q.RAD; people.push({ p: me, q: { x: s.x + Math.sin(yaw) * 2.35 - Math.cos(yaw) * .98, y: s.y + Math.cos(yaw) * 2.35 + Math.sin(yaw) * .98, yaw: v.yaw * .5 + yaw * .5, go: 0 } }); }
       water += ((game.things.fountain ? 1 : 0) - water) * Math.min(1, dt * 2); view.draw({ view: v, t, lamps, people, tram: Q.tram(game.G.t), letters: game.things.letters ? 5 : 3, sign: T.signs[game.things.sign], water: calm() ? game.things.fountain : water, cloud, fly, net, city, calm: calm() });
     }

@@ -22,6 +22,7 @@ The dossier asks for a homage. The places, colours and times of the card and of 
 - No name, person, place, phrase, logo or sign of the game in the interface.
 - Nothing about the real visitor: no camera, no place, no guess about the machine, nothing stored or sent. The test looks for it in the code.
 - No bad life made into a joke. The facts are kind.
+- No child in the machine. A child walks on the square like everybody else, but has no name, card or phone, cannot be chosen, and whoever walks with one cannot be followed. Everybody with a card is an adult.
 
 ## The evening
 
@@ -30,6 +31,8 @@ The dossier asks for a homage. The places, colours and times of the card and of 
 3. **Open the wires.** The east side is shut. Its wires end in a grey cabinet: turn the rings until the blue line reaches the lock.
 4. **Call and blink.** He never lets a telephone ring; she waits under a light. In any order.
 5. **The card about you.** What was looked at, read and asked in this visit, and one fact that follows from it.
+
+A hint comes when asked for, and by itself after 45 s without news. The last hint of each step names the camera and the button; in the wires, it marks the next ring.
 
 A few people are tied to each other: the baker and the student, the judge and the piano tuner. Nothing says so, but the facts do.
 
@@ -61,7 +64,8 @@ ctos-profiler/
 ├── view.js       # The picture: WebGL2
 ├── app.js        # Card, jumps, keys, pointer, time, sound
 ├── test.js       # The rules, then whole evenings in headless Chrome
-├── capture.js    # States in headless Chrome
+├── capture.js    # States in headless Chrome, and an evening played by keys alone
+├── nogl.js       # Stand-in for WebGL2, for test.js and capture.js; not used by the page
 └── compare/      # Frames beside captures
 ```
 
@@ -74,9 +78,11 @@ Colours, times and places: see the [sheet](ctos-profiler.html).
 
 ## Test
 
-`node ctos-profiler/test.js` (needs Chrome; `--rules` for the part without it). It checks that nobody walks through things, that every person passes before some camera, that the wires have an answer, that the two meet whenever they are called, that the last card only counts, that the names of the game stay out, that the first `Tab` and `Enter` of a fresh visit act inside the tribute, the half second of the card, the times of the jump, and whole evenings by keyboard, by pointer and at 360 px with reduced motion.
+`node ctos-profiler/test.js` (needs Chrome; `--rules` for the part without it). It checks that everybody with a card is an adult, that nobody walks through things, that every person passes before some camera, that the wires have an answer, that the two meet whenever they are called, that the last card only counts, that the names of the game stay out, that the first `Tab` and `Enter` of a fresh visit act inside the tribute, the half second of the card, the times of the jump, and whole evenings by keyboard, by pointer and at 360 px with reduced motion.
 
-Captures: `node ctos-profiler/capture.js <out-dir> [state …]`.
+The drawing is replaced by a stand-in there, which keeps the test at some 11 s of CPU; the state `dropped` of `capture.js` checks the real one.
+
+Captures: `node ctos-profiler/capture.js <out-dir> [state …]`. With `--play`, it plays one evening from a fresh visit with real keys, without the hooks, and prints the time of each step.
 
 ## What still differs from the game
 
