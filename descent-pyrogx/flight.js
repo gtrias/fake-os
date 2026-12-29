@@ -4,11 +4,11 @@
 const { skarn, V } = root.MINE ?? require("./mine.js"), { add, sub, mul, dot, cross, len, unit, lerp } = V;
 const HULL = 2, TOP = 22, FULL = 200, TINT = { red: { add: [121, 0, 0], long: 1.65 }, violet: { add: [66, 0, 58], long: 1.1 }, yellow: { add: [59, 59, 27], long: 1.35 } };   // the tints and their times are measured
 const PEOPLE = [
-  { id: "odile", name: "ODILE MARSH", short: "ODILE", work: "PUMP FITTER", at: "niche1", pass: "blue", line: "ODILE: GOOD TO SEE A LAMP. TAKE MY BLUE PASS." },
-  { id: "tam", name: "TAM BIRKETT", short: "TAM", work: "DRILLER", at: "niche2", line: "TAM: I KNOCKED IN THREES, AS THEY TAUGHT US." },
+  { id: "maren", name: "MAREN TULL", short: "MAREN", work: "PUMP FITTER", at: "niche1", pass: "blue", line: "MAREN: GOOD TO SEE A LAMP. TAKE MY BLUE PASS." },
+  { id: "corin", name: "CORIN BIRKETT", short: "CORIN", work: "DRILLER", at: "niche2", line: "CORIN: I KNOCKED IN THREES, AS THEY TAUGHT US." },
   { id: "ruta", name: "RUTA VOSS", short: "RUTA", work: "SURVEYOR", at: "niche3", pass: "yellow", line: "RUTA: HERE IS THE YELLOW PASS. MIND THE HAULERS." },
-  { id: "wen", name: "WEN HALLORAN", short: "WEN", work: "WINCH HAND", at: "winch", pass: "red", line: "WEN: THE RED PASS OPENS THE WAY UP." },
-  { id: "joss", name: "JOSS AMORY", short: "JOSS", work: "COOK", at: "niche5", line: "JOSS: THE SOUP IS STILL WARM. MIND THE LID." },
+  { id: "ewan", name: "EWAN TOLLER", short: "EWAN", work: "WINCH HAND", at: "winch", pass: "red", line: "EWAN: THE RED PASS OPENS THE WAY UP." },
+  { id: "perrin", name: "PERRIN AMORY", short: "PERRIN", work: "COOK", at: "niche5", line: "PERRIN: THE SOUP IS STILL WARM. MIND THE LID." },
 ];
 const TELL = { rock: "ROCK ACROSS THE GALLERY. THE CUTTER OPENS IT.", steam: "STEAM AHEAD. FOAM STOPS IT, OR PASS IN A PAUSE.", hauler: "A LOST HAULER. TWO TONES OF THE HORN AND IT SITS." }, ACT = { rock: "Cut the rock", steam: "Foam the pipe", hauler: "Hush the hauler" };
 const clamp = (x, a = -1, b = 1) => Math.max(a, Math.min(b, x));

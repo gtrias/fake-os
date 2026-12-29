@@ -383,6 +383,10 @@ Each system has a documentation post with the following structure:
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
 
+### Descent (1995)
+
+- [SHAFTLINE](descent-pyrogx.md): Homage to the ship cockpit of the game, with its own name, ship, mine, people, tools, machine, lettering, and texts, a mine to fly through in every direction, and five people to bring out of it.
+
 ## Methodology
 
 All tributes follow the same methodology:

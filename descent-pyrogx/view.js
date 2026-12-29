@@ -5,7 +5,7 @@ const need = (k, f) => root[k] ?? require(f), { W, H, Pic, col, mix, grain, wrap
 const SOFT = col("#009000"), PER = 31;   // letters in a second on the machine sheet, measured on the trailer
 const time = (s) => `${s / 60 | 0} MIN ${String(Math.floor(s % 60)).padStart(2, "0")} S`;
 const CALL = [["HOLLOWROCK MINE RESCUE  CALL 0417"], ["TO:", "PIT WREN, ON WATCH"], ["FROM:", "THE OFFICE, LOW TOWN"], ["", "THE ROOF SETTLED IN SKARN DEEP AT TEN PAST FOUR. FIVE OF THE NIGHT SHIFT ARE BEHIND IT, UNHURT, KNOCKING ON THE PIPES. A WHITE LINE RUNS THROUGH THE MINE. FOLLOW IT, FETCH THEM, AND BRING THEM OUT BY THE LOCK."]];
-const report = (F) => [["HOLLOWROCK MINE RESCUE  REPORT 0417"], ["TO:", "THE OFFICE, LOW TOWN"], ["FROM:", "PIT WREN, IN THE LOCK"], ["", `ALL FIVE ARE OUT AFTER ${time(F.took)}: ${F.people.map((p) => p.name).join(", ")}. ${F.lost ? "THE LINE HAD TO PULL US BACK ONCE OR MORE." : "THE SHIP CAME BACK ON ITS OWN FIELD."} JOSS HAS SOUP FOR EVERYBODY.`]];
+const report = (F) => [["HOLLOWROCK MINE RESCUE  REPORT 0417"], ["TO:", "THE OFFICE, LOW TOWN"], ["FROM:", "PIT WREN, IN THE LOCK"], ["", `ALL FIVE ARE OUT AFTER ${time(F.took)}: ${F.people.map((p) => p.name).join(", ")}. ${F.lost ? "THE LINE HAD TO PULL US BACK ONCE OR MORE." : "THE SHIP CAME BACK ON ITS OWN FIELD."} PERRIN HAS SOUP FOR EVERYBODY.`]];
 const SHEET = [["HAULER, OLD PATTERN"], ["CARRIES ORE FROM THE FACE TO THE WINCH."], ["SIZE:", "4 METRES"], ["CARRIES:", "2 TONNES"], ["TEMPER:", "PATIENT, CLUMSY"], null, ["THE ROOF CAME DOWN ON THE"], ["ORDER ROOM. SINCE THEN IT"], ["TAKES WHATEVER MOVES FOR"], ["A LOAD OF ORE."], ["TWO TONES OF THE HUSH HORN"], ["AND IT SITS DOWN."]];
 
 /* ---- the call and the report: a planet, some rock, green letters ---- */
