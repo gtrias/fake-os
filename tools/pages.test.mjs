@@ -68,6 +68,21 @@ await withChrome(async ({ send, run, open, problems }) => {
   const names = () => run(`[...document.querySelectorAll("#items .nm")].map((n) => n.textContent)`);
   const search = () => run("location.search");
   const selected = () => run(`document.querySelector("#items .sel")?.dataset.slug ?? null`);
+  // A check after a navigation: asks until the value is right, as long as open() does, and then fails with what it saw last.
+  // The page may be between two documents, so an error is only the answer of that moment.
+  const comes = async (expression, right, what) => {
+    let seen;
+    for (let i = 0; i < 150; i++) {
+      try {
+        const now = await run(expression);
+        if (right(now)) { ok(true, what); return true; }
+        seen = JSON.stringify(now);
+      } catch (e) { seen = e.message.split("\n")[0]; }
+      await sleep(50);
+    }
+    ok(false, what, `never came, last seen: ${seen}`);
+    return false;
+  };
 
   for (const width of [1440, 360]) {
     await size(width);
@@ -141,10 +156,12 @@ await withChrome(async ({ send, run, open, problems }) => {
       ok(await selected() === order[2] && await run("location.pathname") === "/", `${at}a click selects`);
     } else await run(`document.activeElement.blur()`);
     await click(`[data-slug="${order[2]}"] img`);
-    await sleep(500);
-    const sheet = systems.find((s) => s.slug === order[2]).sheet;
-    ok(await run("location.pathname") === `/docs/${sheet}.html`, `${at}${width === 1440 ? "a second click" : "a tap"} opens the sheet`, await run("location.pathname"));
-    ok((await run(`document.querySelector("a.home").search`)).startsWith("?view=grid"), `${at}the sheet links back to the collection as it was`);
+    const sheet = `/docs/${systems.find((s) => s.slug === order[2]).sheet}.html`;
+    const opened = await comes("location.pathname", (path) => path === sheet, `${at}${width === 1440 ? "a second click" : "a tap"} opens the sheet`);
+    // The address changes before the page is there, and the script of the page sets the link.
+    const linked = await comes(`document.readyState === "complete" ? document.querySelector("a.home").search : "page is " + document.readyState`,
+      (query) => query.startsWith("?view=grid"), `${at}the sheet links back to the collection as it was`);
+    if (!opened || !linked) await open(sheet); // so that the next checks still have their page
 
     /* sheet */
     await click(".legend button");
@@ -162,8 +179,8 @@ await withChrome(async ({ send, run, open, problems }) => {
     ok((await names()).length === 40, `${cat}40 entries a page`);
     await click('.pages [rel="next"]');
     ok(await search() === "?page=2" && (await value(".pages .count")).startsWith("41–80"), `${cat}the next page`, await search());
-    await run("history.back()"); await sleep(200);
-    ok(await search() === "" && (await value(".pages .count")).startsWith("1–40"), `${cat}Back returns to the first page`);
+    await run("history.back()");
+    if (!await comes(`[location.search, document.querySelector(".pages .count").textContent]`, ([query, count]) => query === "" && count.startsWith("1–40"), `${cat}Back returns to the first page`)) await open("/catalog/");
     await run(`document.querySelector("#q").focus()`);
     await type("zzqxw");
     ok(await run(`document.querySelector(".none").checkVisibility()`), `${cat}a search with no result says so`);
