@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HINDSIGHT — a visor for small repairs in the past · fiction-os</title>
+<meta name="description" content="Look through a silver visor, step over to three evenings of the past, put one small thing back in each of them, and let nobody see you. A lost song depends on it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="HINDSIGHT">
+  <a href="../">← collection</a>
+  <strong>HINDSIGHT</strong>
+  <a href="../docs/journeyman-biochip.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="visor" aria-label="The visor">
+    <div id="upper">
+      <canvas id="metal" aria-hidden="true"></canvas>
+      <canvas id="dials" role="img" aria-label="Year, compass and charge"></canvas>
+      <button type="button" id="left" aria-label="Turn to the left"></button>
+      <button type="button" id="right" aria-label="Turn to the right"></button>
+      <div id="window">
+        <canvas id="view" role="img" aria-label="What you see through the visor"></canvas>
+        <div id="spots"></div>
+        <div id="rack" role="group" aria-label="Rack of chips" hidden><canvas id="rack-art" aria-hidden="true"></canvas><div id="rack-keys"></div></div>
+      </div>
+    </div>
+    <div id="lower">
+      <div id="item" role="img"><canvas id="item-art" width="160" height="160" aria-hidden="true"></canvas><span id="item-name"></span></div>
+      <div id="display" role="group" aria-label="Display of the chip">
+        <h2 id="chip-name"></h2>
+        <div id="pane-jump" class="pane">
+          <dl><dt>WHEN</dt><dd id="when"></dd><dt>WHERE</dt><dd id="where"></dd><dt>HEIGHT</dt><dd id="height"></dd></dl>
+          <div class="tear"><span>TEAR STATE</span><b id="tear"></b></div>
+          <button type="button" id="return">RETURN</button>
+        </div>
+        <div id="pane-map" class="pane" hidden><canvas id="plan" role="img"></canvas></div>
+        <div id="pane-guard" class="pane" hidden><i id="gauge"></i><strong id="guard-state"></strong><span id="guard-text"></span><em>CHARGE<br>SPENT</em><output id="guard-spent"></output></div>
+        <div id="pane-scan" class="pane" hidden><p id="scan-text"></p><canvas id="scope" aria-hidden="true"></canvas></div>
+        <div id="pane-guide" class="pane" hidden><button type="button" id="errand">THE<br>ERRAND</button><button type="button" id="about">LOOK<br>ABOUT</button><div class="hints"><b>HINTS:</b><button type="button" id="hint0" aria-label="Hint 1">1</button><button type="button" id="hint1" aria-label="Hint 2">2</button><button type="button" id="hint2" aria-label="Hint 3">3</button></div></div>
+      </div>
+      <button type="button" id="card" aria-expanded="false" aria-controls="rack"><canvas id="card-art" aria-hidden="true"></canvas></button>
+      <button type="button" id="emblem" aria-label="Call the Office: what now?" title="Call the Office">
+        <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="17.4" fill="#0c0908" stroke="#8a2a1a" stroke-width="1.6"/><path d="M-9-11H9L1.6 0 9 11H-9L-1.6 0Z" fill="none" stroke="#a3301c" stroke-width="5" stroke-linejoin="round"/><path d="M-9-11H9L1.6 0 9 11H-9L-1.6 0Z" fill="#e0a018" stroke="#e0a018" stroke-width="2" stroke-linejoin="round"/><path d="M-5-8.6H5L0-1.6ZM0 3 5 8.6H-5Z" fill="#1a120a"/><path d="M-15 3C-8-3 8 5 15-3" fill="none" stroke="#f2c84a" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="keys">
+      <button type="button" id="do"></button>
+      <span id="rest">
+        <button type="button" id="prev" aria-label="Previous thing"><span aria-hidden="true">←</span></button>
+        <button type="button" id="next" aria-label="Next thing"><span aria-hidden="true">→</span></button>
+        <button type="button" id="chips" aria-expanded="false" aria-controls="rack">Chips <kbd>C</kbd></button>
+        <button type="button" id="home">Return <kbd>R</kbd></button>
+        <button type="button" id="ask">What now? <kbd>H</kbd></button>
+      </span>
+    </div>
+    <div id="words"><h1 id="goal"></h1><p id="note" role="status"></p></div>
+    <ol id="song" aria-label="The song"></ol>
+  </section>
+  <canvas id="way" aria-hidden="true" hidden></canvas>
+</main>
+<noscript><p>HINDSIGHT needs JavaScript: the visor is drawn by a script.</p></noscript>
+<script src="rules.js"></script>
+<script src="scenes/scenes.js"></script>
+<script src="visor.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
