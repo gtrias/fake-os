@@ -1,0 +1,103 @@
+<h1>CORDILL — tribute to the messenger of Emily Is Away</h1>
+<p class="subtitle">You choose what to say, and then you still have to write it</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Emily Is Away</td></tr>
+      <tr><th>Year</th><td>2015</td></tr>
+      <tr><th>Created by</th><td>Kyle Seeley, who also published it (B: Steam)</td></tr>
+      <tr><th>System</th><td>An instant messenger on a desktop of the early 2000s: sign in, list of contacts, chat and contact card (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours and pauses are measured on official stills and on the trailer (A-); story, people, texts, emblem, icons, lettering and desktop are our own.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#003dd6" title="frame of the windows (A-)"></span><span class="swatch" style="background:#0078fa" title="top of the title bar (A-)"></span><span class="swatch" style="background:#ece8d4" title="body of the windows (A-)"></span><span class="swatch" style="background:#a8a4a0" title="sunken edge (A-)"></span><span class="swatch" style="background:#0000f0" title="name of the friend (A-)"></span><span class="swatch" style="background:#f00000" title="name of the visitor (A-)"></span><span class="swatch" style="background:#fc9800" title="envelope, ready to send (A-)"></span></span>
+        #003dd6, #0078fa, #ece8d4, #a8a4a0, #0000f0, #f00000, #fc9800, sampled on the stills (A-).</td></tr>
+      <tr><th>Typography</th><td>Not identified: square letters with strokes of one width. The tribute draws its own, with the proportions of the game: four strokes of x-height, five of capitals, one between letters.</td></tr>
+      <tr><th>Behavior</th><td>Choose one of three answers, write it with any key, send it, and wait while the friend writes. Works by keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>emily-is-away-im/</code> · <a href="../emily-is-away-im/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>Emily Is Away is told in one chat window. The player picks one of three numbered answers and then types it, and the sentence that comes out is often longer than the answer that was picked. The other person takes a moment to write back. The game covers five chapters in five years.</p>
+  <p>CORDILL (<em>string</em>, in Catalan) keeps that window and changes everything in it. Its emblem is a telephone of two tins and a string. You talk to Berta, a friend with whom you built a kite from a bedsheet. She is about to move nine hours away. There are five evenings, from June 2001 to December 2005, and then the messenger closes for good.</p>
+  <h3>How the interactive version works</h3>
+  <p>Give a nickname and a name, or let the page choose them, and pick a picture. Choose an answer with a click or with <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>. Any key then writes the message, one to three letters each time; on a touch screen, tap the box. When it is complete the envelope turns orange: press it, or <kbd>Enter</kbd>. <kbd>Esc</kbd> goes back to the three answers. “Write for me”, in the bar at the top, writes each message at once.</p>
+  <p>Berta remembers what you said, sometimes years later. There are four ends, and the last evening can be played again. The page keeps your place, evening by evening. The hooks <code>window.CORDILL.*</code> are for tests and captures, not interface of the game.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Five stills (<code>e1</code>) and frames of the trailer (<code>t1</code>, with the second) of the <a href="https://store.steampowered.com/app/417860/">Steam page</a>. The trailer shows one play without cuts from 3 to 110 s.</p>
+  <ul class="frames">
+    <li>e1-1: the sign-in window with two empty fields and a grey envelope.</li>
+    <li>e1-2: the chat with one message and three numbered answers.</li>
+    <li>e1-3: the chat with green letters on black, in the answers and in the player’s own line.</li>
+    <li>e1-4: the card of a contact, with a black box and lines of three colours.</li>
+    <li>e1-5: a complete answer in the box and the orange envelope.</li>
+    <li>t1 7.5: the sign-in window, filled in, with a green envelope.</li>
+    <li>t1 9.5, 11.5: twelve icons under a tab with the year; a blue edge under the pointer, an orange one on the chosen icon.</li>
+    <li>t1 13.5: the list of contacts, with three states.</li>
+    <li>t1 17, 24: the sign that somebody is typing, and the message with the next answers.</li>
+    <li>t1 41.8: the card opened over the chat.</li>
+    <li>t1 48.8, 50.5, 51.5, 53.5: the button beside the letter A, a palette of sixteen colours, the box in black, the answers in green. A grey note under the box fades.</li>
+    <li>t1 101, 109.5: another note, and the last line of the chat.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame or an official still · <span class="lbl lb">B</span> production material or words of the author · <span class="lbl lc">C</span> press, guides or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Chat window: two pictures, log, strip with two buttons, box with three numbered answers, card and envelope</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on e1-2, e1-3 and e1-5, on a grid of 256 × 144 dots</td></tr>
+<tr><td>The written message says more than the answer that was chosen</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer, 18.8–20.4 s and 44–47.3 s</td></tr>
+<tr><td>Letters appear one to three at a time</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer, 45.4–47.3 s, measured by the dossier</td></tr>
+<tr><td>One second from sending to the sign “is typing”; the sign lasts from 1 to 2 seconds; the message and the answers appear together</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer, measured by the dossier at 10 and 30 frames a second</td></tr>
+<tr><td>Grey note under the box, about three seconds</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer, 48–51 s; own texts</td></tr>
+<tr><td>Colour of the letters and of the band behind them, sixteen colours</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>e1-3; trailer, 48.8–53.5 s</td></tr>
+<tr><td>Sign in, icons, list with three states, card with coloured lines</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>e1-1, e1-4; trailer, 7–13.5 s; own words and drawings</td></tr>
+<tr><td>Taskbar with a button for each window and a clock, no start button</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>all the stills</td></tr>
+<tr><td>Five chapters in five years</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the Steam page</td></tr>
+<tr><td>The sign “is typing” was added for the story; the real client of the time had none</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the author, in an interview that the dossier could only read as a summary</td></tr>
+<tr><td>Any key writes</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>the trailer shows the letters, not the keyboard</td></tr>
+<tr><td>A longer message has a longer sign</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>fits the measured times; the rule is ours</td></tr>
+<tr><td>Keys 1 to 3, Enter to send, Backspace and Esc to go back</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the trailer only shows the pointer</td></tr>
+<tr><td>Name CORDILL, tins and string, Berta, the other nicknames, the story, the notes, the cards, the four ends</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Lettering, thirteen window signs, seventeen pictures and the village on the desktop</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>drawn for the tribute; the desktop of the game is another one</td></tr>
+<tr><td>Date card between evenings, end window, “Write for me”</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; no permitted frame shows how the game goes from one year to the next</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; only the length, and that receiving is higher than sending, follow the trailer</td></tr>
+<tr><td>Text of an away message</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: no permitted frame of the first game shows one</td></tr>
+<tr><td>The one-window layout of the sequel, with contacts at the side</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: it belongs to Emily Is Away Too (2017), where two conversations share a window</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>How many letters a key writes: the trailer shows steps of one to three, not the keys. Here the steps are 2, 1, 3, 2, 2.</li>
+<li>Pauses: measured on one play by one player. A second message in a row comes after a shorter pause, which is ours.</li>
+<li>List of contacts: in the trailer the chat opens one or two seconds after the list. Whether a click opens it is not known; here both work.</li>
+<li>Closing a window: the story needs them, so the cross only puts them away and the taskbar brings them back.</li>
+<li>Clock: it advances in the trailer, but it is not known if in real time. Here it does, from the hour of each evening.</li>
+<li>Desktop: it changes with the evening. The game was only seen with one.</li>
+<li>Narrow screens: each window fills the page and the chat becomes one column. No frame shows this.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/emily-is-away-im.md</code></li>
+<li>Stills and trailer: <a href="https://store.steampowered.com/app/417860/">Steam, Emily is Away</a></li>
+<li>On the sequel: <a href="https://store.steampowered.com/app/523780/">Steam, Emily is Away Too</a> and <a href="http://emilyisaway.com/too/presskit/">its press kit</a></li>
+<li>On the sign and the typing: <a href="https://wegotthiscovered.com/gaming/interview-kyle-seeley-emily-is-away/">We Got This Covered, interview with Kyle Seeley</a> (read only as a summary)</li>
+<li>Documentation post: <a href="emily-is-away-im.md">emily-is-away-im.md</a></li>
+  </ul>
+</section>
