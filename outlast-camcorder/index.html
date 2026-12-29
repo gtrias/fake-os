@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSHWING — a night in the meadow through a camcorder · fiction-os</title>
+<meta name="description" content="One night, one camera, three batteries. Film who lives in a water meadow in the dark, and find out what has been knocking at the old punt for eleven years.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="HUSHWING screens">
+  <a href="../">← collection</a>
+  <strong>HUSHWING</strong>
+  <a href="../docs/outlast-camcorder.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-camera" role="tab" aria-controls="stage" aria-selected="true">Camera <kbd>F1</kbd></button>
+      <button type="button" id="tab-finder" role="tab" aria-controls="stage" aria-selected="false">Viewfinder <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="The camera">
+    <!-- the camera from outside; its outline is traced over the frame, in px of 1280 × 720 -->
+    <svg id="body" viewBox="0 0 1280 720" aria-hidden="true">
+      <defs>
+        <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67634c"/><stop offset=".45" stop-color="#6c6850"/><stop offset=".8" stop-color="#6a634d"/><stop offset="1" stop-color="#786f58"/></linearGradient>
+        <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d3627"/><stop offset=".35" stop-color="#756b53"/><stop offset="1" stop-color="#4c4532"/></linearGradient>
+        <linearGradient id="well" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080702"/><stop offset=".5" stop-color="#12110a"/><stop offset="1" stop-color="#2b2a20"/></linearGradient>
+      </defs>
+      <path class="hull" d="M1186 58 L1300 34 V704 L1230 720 L1172 640 Z"/>
+      <path class="grip" d="M1190 92 L1300 62 M1192 208 H1300 M1184 486 H1300"/>
+      <path class="strap" d="M1168 596 Q1206 580 1214 628 Q1222 690 1204 704 Q1178 690 1168 640 Z"/>
+      <path fill="url(#arm)" d="M1180 213 L1242 215 L1235 474 L1175 478 Z"/>
+      <path class="flip" fill="url(#cream)" d="M165.5 38 L1186 35 L1165.6 647 L187 647 Q51 343 165.5 38 Z"/>
+      <path class="edge" d="M165.5 38 L1186 35"/>
+      <path fill="url(#well)" d="M183.5 75 L1095.6 73 L1081 607 L199 602.5 Z"/>
+      <text x="674" y="637" text-anchor="middle">HUSHWING</text>
+    </svg>
+    <div id="picture">
+      <canvas id="view" role="img" aria-label="Viewfinder of a camcorder."></canvas>
+      <!-- the writing in the viewfinder, in px of a capture of 1728 × 1080 -->
+      <svg id="hud" aria-hidden="true">
+        <g id="hud-left">
+          <g class="red"><circle cx="87.5" cy="81.5" r="10.5"/><text id="rec" x="102" y="88.7" font-size="25.6" textLength="50" lengthAdjust="spacingAndGlyphs">REC</text><text id="time" x="187" y="85.9" font-size="19.3" textLength="97" lengthAdjust="spacingAndGlyphs">00:00:00:00</text></g>
+          <text id="standby" class="grey" x="77" y="88.7" font-size="25.6" textLength="75" lengthAdjust="spacingAndGlyphs">PAUSE</text>
+        </g>
+        <g id="hud-zoom" class="grey">
+          <text class="thin" x="747.6" y="83.5" font-size="23.5" textLength="21.5" lengthAdjust="spacingAndGlyphs">W</text><text class="thin" x="950" y="83.5" font-size="23.5" textLength="14.4" lengthAdjust="spacingAndGlyphs">T</text>
+          <rect class="slot" x="781" y="67.5" width="160.5" height="15.5"/><path class="mark" d="M884.2 68.5 V82"/><rect id="thumb" x="784.8" y="69.4" width="7" height="11.6"/>
+        </g>
+        <g id="hud-power">
+          <text id="spare" class="grey" x="1473" y="81.2" font-size="15.6" textLength="29" lengthAdjust="spacingAndGlyphs">2 / 3</text>
+          <path class="cell" d="M1529 65 H1622 Q1623.5 65 1623.5 66.5 V86.5 Q1623.5 88 1622 88 H1529 Q1527.5 88 1527.5 86.5 V82.5 H1525 Q1523.5 82.5 1523.5 81 V72 Q1523.5 70.5 1525 70.5 H1527.5 V66.5 Q1527.5 65 1529 65 Z"/>
+          <rect id="charge" class="fill" x="1532" y="69" width="87" height="15"/>
+          <g id="lit" class="pale">
+            <rect class="tile" x="1560.5" y="96.5" width="30" height="22" rx="1.5"/><path class="solid" d="M1565 107.5 Q1575.5 97 1586 107.5 Q1575.5 118 1565 107.5 Z"/><circle class="pupil" cx="1575.5" cy="107.5" r="3.6"/>
+            <rect class="tile" x="1594.5" y="96.5" width="30" height="22" rx="1.5"/><circle class="ring" cx="1604.5" cy="107.5" r="3.7"/><path class="ring" d="M1611 107.5 H1619 M1610 103.5 L1616.5 100.5 M1610 111.5 L1616.5 114.5"/>
+          </g>
+        </g>
+        <g id="hud-mode">
+          <rect class="fill" x="94" y="924" width="62" height="31" rx="3"/><g class="hole"><circle cx="103.5" cy="939.5" r="5.2"/><circle cx="146.5" cy="939.5" r="5.2"/></g><g class="fill"><circle cx="103.5" cy="939.5" r="1.9"/><circle cx="146.5" cy="939.5" r="1.9"/></g><text class="hole" x="111.5" y="947.5" font-size="22.4" textLength="27" lengthAdjust="spacingAndGlyphs">DV</text>
+          <rect class="fill" x="95" y="966" width="78" height="30" rx="3"/><text id="steady" class="hole" x="134" y="989" font-size="22.4" text-anchor="middle">STILL</text>
+          <text class="grey" x="95.5" y="1026.7" font-size="27.2" textLength="52" lengthAdjust="spacingAndGlyphs">F1.8</text>
+        </g>
+        <path id="brackets"/>
+        <text id="heard"></text>
+      </svg>
+    </div>
+    <article id="tape" aria-labelledby="tape-title" hidden>
+      <h2 id="tape-title" tabindex="-1">Seven in the morning, at Wren’s kitchen table</h2>
+      <ol id="reel"></ol>
+      <p id="tape-text"></p>
+      <button type="button" id="again">Another night</button>
+    </article>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="words"><h1 id="goal"></h1><p id="note" role="status"></p></div>
+    <div id="keys">
+      <button type="button" id="do"></button>
+      <button type="button" id="hear">Listen <kbd>H</kbd></button>
+      <button type="button" id="wide" aria-label="Zoom out">W <kbd>−</kbd></button>
+      <button type="button" id="tele" aria-label="Zoom in">T <kbd>+</kbd></button>
+      <button type="button" id="swap">New battery <kbd>B</kbd></button>
+      <button type="button" id="put">Camera down <kbd>C</kbd></button>
+      <p id="how">Look around: <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>, drag, or press a place in the picture.</p>
+    </div>
+  </section>
+  <section id="book" aria-labelledby="book-title">
+    <h2 id="book-title">Wren’s book</h2>
+    <ol id="lines"></ol>
+  </section>
+</main>
+<noscript><p>HUSHWING needs JavaScript: the camera and the meadow are drawn by a script.</p></noscript>
+<script src="night.js"></script>
+<script src="finder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

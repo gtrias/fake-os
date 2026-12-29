@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEARSAY — a map in a basement, and a man who half listens · fiction-os</title>
+<meta name="description" content="You sit in a basement with a map of the town. Wilf is on the street with a tuba. All you have is your voice, and he does not always listen. A homage with its own name, town, people and texts.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fiction-os chrome, not part of the screen. -->
+  <nav class="site-bar" aria-label="HEARSAY screens">
+    <a href="../">← collection</a>
+    <strong>HEARSAY</strong>
+    <a href="../docs/spy-cia-basement.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-map" aria-controls="screen" aria-selected="true">Map <kbd>F1</kbd></button>
+        <button type="button" role="tab" id="tab-find" aria-controls="screen" aria-selected="false">Find <kbd>F2</kbd></button>
+        <button type="button" role="tab" id="tab-review" aria-controls="screen" aria-selected="false">Review <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+  <main id="room">
+    <h1 class="sr-only">HEARSAY: the guiding map of the Lost Property Office of Ottermouth</h1>
+    <canvas id="screen" tabindex="0" role="img" aria-label="The map" aria-describedby="now"></canvas>
+    <section id="desk" aria-label="Your desk">
+      <div id="wilf">
+        <h2 id="who">WILF, ON THE STREET</h2>
+        <p id="said" role="status"></p>
+        <p id="heard"></p>
+      </div>
+      <div id="act">
+        <p id="now"></p>
+        <div id="keys"></div>
+      </div>
+      <div id="facts">
+        <dl><div><dt id="due-what">NEEDED IN</dt><dd id="due"></dd></div><div><dt>NEXT CORNER</dt><dd id="next"></dd></div></dl>
+        <button type="button" id="close" aria-pressed="false">Turn the map with him <kbd>V</kbd></button>
+        <button type="button" id="patient" aria-pressed="false">He asks at every corner <kbd>P</kbd></button>
+      </div>
+    </section>
+  </main>
+  <noscript><p>This page draws its map with JavaScript.</p></noscript>
+  <script src="city.js"></script>
+  <script src="texts.js"></script>
+  <script src="walk.js"></script>
+  <script src="map.js"></script>
+  <script src="screens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
