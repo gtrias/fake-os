@@ -279,6 +279,10 @@ Each system has a documentation post with the following structure:
 
 - [FANALER](ctos-profiler.md): Homage to the profiler of the game, with its own name, square, thirty people, faces, facts, wires, and texts, and an evening on which two of them can be helped.
 
+### Titanfall 2 (2016)
+
+- [BASTAIX](titanfall2-bt-cockpit.md): Homage to the cockpit of the walking machine, with its own name, people, valley, habits and texts, and somebody to bring out of a storm.
+
 ## Methodology
 
 All tributes follow the same methodology:
