@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BALMA — a shelter that heals, a table that remembers · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="BALMA screens">
+    <a href="../">← collection</a>
+    <strong>BALMA</strong>
+    <a href="../docs/black-panther-wakanda.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-bay" role="tab" aria-controls="stage" aria-selected="true">Wall <kbd>F1</kbd></button>
+        <button type="button" id="tab-bed" role="tab" aria-controls="stage" aria-selected="false">Bed <kbd>F2</kbd></button>
+        <button type="button" id="tab-sand" role="tab" aria-controls="stage" aria-selected="false">Sand <kbd>F3</kbd></button>
+        <button type="button" id="tab-hall" role="tab" aria-controls="stage" aria-selected="false">Glass <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="read" aria-pressed="false" title="Turn the signs on the walls into our letters">Read signs</button>
+      <button type="button" id="light" aria-pressed="false" title="Fewer grains of sand, for slow machines">Light sand</button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <h1 class="sr-only">BALMA, a shelter in the rock with a wall that heals and a table of sand</h1>
+  <main id="main" data-screen="bay">
+    <div class="stage" id="stage" role="tabpanel" aria-labelledby="tab-bay">
+      <!-- Everything of the film's screens is drawn here. The keys work on it from the start. -->
+      <canvas id="view" tabindex="0" role="application" aria-label="The bay" aria-describedby="text"></canvas>
+      <div class="spots" id="spots" aria-hidden="true"></div>
+      <p class="fail" id="fail" hidden>This page draws a wall, a patient and a table of sand in three dimensions. It needs WebGL 2, which this browser does not offer.</p>
+    </div>
+
+    <!-- Guide: its words are fake-os chrome; the film's panels have signs only. -->
+    <section class="guide" id="guide" aria-label="What to do">
+      <div class="words">
+        <h2 id="title"></h2>
+        <p id="text" role="status"></p>
+      </div>
+      <div class="tune" id="tune" hidden>
+        <div><label for="length">Length</label> <button type="button" id="shorter" aria-label="Shorter wave">−</button> <input type="range" id="length" min="0" max="100" step="1"> <button type="button" id="longer" aria-label="Longer wave">+</button></div>
+        <div><label for="height">Height</label> <button type="button" id="lower" aria-label="Lower wave">−</button> <input type="range" id="height" min="0" max="100" step="1"> <button type="button" id="higher" aria-label="Higher wave">+</button></div>
+        <p class="closed">Closed <i role="progressbar" id="closed" aria-label="How far the bone is closed" aria-valuemin="0" aria-valuemax="100"><b></b></i></p>
+      </div>
+      <form class="name" id="name" hidden autocomplete="off">
+        <label for="you">Your name</label>
+        <input id="you" maxlength="14" spellcheck="false">
+      </form>
+      <ul class="people" id="people" aria-label="Found" hidden></ul>
+      <div class="acts" id="acts"></div>
+    </section>
+  </main>
+
+  <script src="gl.js"></script>
+  <script src="glyphs.js"></script>
+  <script src="core.js"></script>
+  <script src="wall.js"></script>
+  <script src="bed.js"></script>
+  <script src="hall.js"></script>
+  <script src="sand.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
