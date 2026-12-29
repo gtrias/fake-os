@@ -10,8 +10,8 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; }
 
 #screen { position: relative; flex: none; overflow: hidden; width: min(100%, (100vh - 45px - 176px) * 1920 / 876); width: min(100%, (100dvh - 45px - 176px) * 1920 / 876); min-width: min(100%, 700px); aspect-ratio: 1920 / 876; background: #000; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; outline: none; }
 #screen:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--cream); pointer-events: none; }
-#glass { position: absolute; inset: 0; width: 100%; height: 100%; }
-#boot { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--grey); text-align: center; padding: 20px; }
+#glass, #lines { position: absolute; inset: 0; width: 100%; height: 100%; } #lines { pointer-events: none; }
+#boot { position: absolute; inset: 0; z-index: 1; background: #000; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--grey); text-align: center; padding: 20px; }
 #boot b { font-size: 34px; letter-spacing: .3em; margin-right: -.3em; color: var(--cream); }
 #boot i { width: 220px; height: 3px; background: linear-gradient(var(--cream) 0 0) 0 0 / var(--part, 4%) 100% no-repeat #333; }
 #boot[hidden] { display: none; }

@@ -76,6 +76,7 @@ const Pictures = (() => {
         at("tape", () => { const G = a.createLinearGradient(0, 0, 0, 512); G.addColorStop(0, "#fff2f8"); G.addColorStop(.56, "#ffd9ee"); G.addColorStop(.6, "#f184dc"); G.addColorStop(1, "#ef8be0"); fill(a, G, 0, 0, 512, 512); for (let i = 0; i < 60; i++) fill(a, "rgba(255,255,255,.12)", 0, r() * 512, 512, 3); });
         at("radio", () => { fill(a, "#0b1a1a", 0, 0, 512, 512); a.fillStyle = "#e08a5a"; for (let i = 0; i < 34; i++) a.fillRect(24 + i * 14, 360, 9, -30 - Math.abs(Math.sin(i * .7)) * 170 * r()); a.font = "700 60px Masover"; a.textAlign = "left"; a.fillText("NO LINK", 40, 90); });
       }
+      a.getImageData(0, 0, 1, 1); await wait?.(n); b.getImageData(0, 0, 1, 1); await wait?.(n); // the browser really draws when it is asked for a dot: one picture at a time, so that the page can answer in between
       const p = a.getImageData(0, 0, S, S).data, h = b.getImageData(0, 0, S, S).data, o = S * S * 4 * n; for (let i = 0; i < p.length; i += 4) { out[o + i] = p[i]; out[o + i + 1] = p[i + 1]; out[o + i + 2] = p[i + 2]; out[o + i + 3] = h[i]; }
       await wait?.(n);
     }

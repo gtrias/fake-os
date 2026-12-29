@@ -75,7 +75,8 @@ observation-sam/
 ├── view.js       what each moment shows: lights, poses, kind of tape
 ├── hud.js        the lines and letters over the picture
 ├── engine.js     WebGL 2: lights, shadows, soft light, colours that slip, grain, bend
-├── flat.js       the same without WebGL 2: flat triangles on a plain canvas
+├── flat.js       the same without a graphics card, in a worker: textures and lights, without shadows and shine
+├── pace.js       how large the next picture is, from the time the last ones took
 ├── sound.js      sounds, made here
 ├── app.js        time, keys, pointer, buttons
 ├── test.js       solids, rules, the whole story, the page on a stand-in for the browser
@@ -88,10 +89,17 @@ station is about 105,000 triangles, made when the page opens.
 
 ```bash
 node observation-sam/test.js
-node observation-sam/capture.js <out-dir> [state ... | keys | phone | calm | flat | flash]
+node observation-sam/capture.js <out-dir> [state ... | start | keys | phone | calm | flat | flash]
 ```
 
-A computer that needs more than 45 ms for a picture gets a smaller one.
+The picture starts at 18 % of its width and grows while the pictures are quick; on a normal card it is at full size
+before the start screen goes away. One picture of more than 400 ms makes it small again. Nothing is asked of the card
+before it has finished the last picture, so the keys and buttons never wait for it.
+
+Without WebGL 2, when the driver says that the processor does the drawing (SwiftShader, llvmpipe), or when the smallest
+picture still takes more than 400 ms, `flat.js` draws in a worker: small while something moves, and once more with all
+its dots when it stands still. The letters stay sharp, over the picture. `capture.js` always uses the whole engine at
+full size, except in `flat` and `start`.
 
 ## Measurements
 

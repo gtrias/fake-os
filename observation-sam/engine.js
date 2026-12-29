@@ -125,28 +125,39 @@ const Engine = (() => {
     c = c * (1. - h.a) + h.rgb; c += (rnd(gl_FragCoord.xy + frame) - .5) * .018; o = vec4(c, 1);
   }`;
 
-  function make(canvas) {
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false }); if (!gl) return null;
+  const SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i; // drivers that draw with the processor
+  /* null without WebGL 2, or when it is drawn by the processor, unless `any` */
+  function make(canvas, any = false) {
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: !any }); if (!gl) return null;
+    if (!any && SOFT.test(gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))) { gl.getExtension("WEBGL_lose_context")?.loseContext(); return null; }
     const half = gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"); gl.getExtension("OES_texture_float_linear"); const soft = gl.getExtension("EXT_texture_filter_anisotropic");
     const OUT = half ? 1 : .22, [IN, TYPE] = half ? [gl.RGBA16F, gl.HALF_FLOAT] : [gl.RGBA8, gl.UNSIGNED_BYTE];
+    const quiet = gl.getExtension("KHR_parallel_shader_compile"), programs = [];
     const program = (vs, fs) => {
-      const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
-      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p) + gl.getAttachedShaders(p).map((h) => gl.getShaderInfoLog(h)).join("\n"));
-      const at = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; at[n.replace("[0]", "")] = gl.getUniformLocation(p, n); } return { p, at };
+      const p = gl.createProgram(), made = { p, at: {} }; for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); }
+      gl.linkProgram(p); programs.push(made); return made;
     };
+    /* the shaders are made beside the page: false while they are not ready. It has to say true before the first picture */
+    function compiled(wait = false) {
+      if (!wait && quiet && !gl.isContextLost() && programs.some(({ p }) => !gl.getProgramParameter(p, quiet.COMPLETION_STATUS_KHR))) return false;
+      for (const { p, at } of programs.splice(0)) {
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p) + gl.getAttachedShaders(p).map((h) => gl.getShaderInfoLog(h)).join("\n"));
+        for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; at[n.replace("[0]", "")] = gl.getUniformLocation(p, n); }
+      } return true;
+    }
     const solid = program(SOLID_V, SOLID_F), dark = program(SOLID_V, DARK_F), sky = program(FULL, SKY_F), hollow = program(FULL, HOLLOW_F), light = program(FULL, LIGHT_F), tape = program(FULL, TAPE_F);
     const none = gl.createVertexArray(), sets = {}; let size = [0, 0], T = null;
     const texture = (w, h, inside, format, type, filter, mips) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, mips ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1, inside, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
     const frame = (colour, deep) => { const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); if (colour) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colour, 0); else { gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); } if (deep) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, deep, 0); return f; };
     const shades = [0, 1].map(() => { const t = texture(1024, 1024, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); return { t, f: frame(null, t) }; });
     const hudT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, hudT); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
-    let pics = null;
+    let pics = null, samples = null;
 
     function resize(w, h) {
       if (size[0] === w && size[1] === h) return; size = [w, h]; canvas.width = w; canvas.height = h;
       if (T) { for (const k of ["scene", "deep", "hollowT", "lightT"]) gl.deleteTexture(T[k]); for (const k of ["f", "many", "hollowF", "lightF"]) gl.deleteFramebuffer(T[k]); gl.deleteRenderbuffer(T.rc); gl.deleteRenderbuffer(T.rd); }
       T = {}; T.scene = texture(w, h, IN, gl.RGBA, TYPE, gl.LINEAR); T.deep = texture(w, h, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.NEAREST); T.f = frame(T.scene, T.deep);
-      const n = Math.min(4, gl.getInternalformatParameter(gl.RENDERBUFFER, IN, gl.SAMPLES)[0] ?? 0); T.many = null;
+      const n = samples ??= Math.min(4, gl.getInternalformatParameter(gl.RENDERBUFFER, IN, gl.SAMPLES)?.[0] ?? 0); T.many = null;
       if (n > 1) { T.many = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, T.many); for (const [k, i, a] of [["rc", IN, gl.COLOR_ATTACHMENT0], ["rd", gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { T[k] = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, T[k]); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, i, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, T[k]); } if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { gl.deleteFramebuffer(T.many); T.many = null; } }
       T.hs = [Math.ceil(w / 2), Math.ceil(h / 2)]; T.hollowT = texture(...T.hs, gl.R8, gl.RED, gl.UNSIGNED_BYTE, gl.LINEAR); T.hollowF = frame(T.hollowT); T.ls = [Math.ceil(w / 4), Math.ceil(h / 4)]; T.lightT = texture(...T.ls, IN, gl.RGBA, TYPE, gl.LINEAR, true); T.lightF = frame(T.lightT);
     }
@@ -197,7 +208,12 @@ const Engine = (() => {
       const P = { time: 0, slip: 2, grain: .05, edge: .5, lens: .03, net: 0, expo: 1, roll: 0, slant: 0, torn: 0, tube: 0, flat: 0, bend: 1, streak: .10, ...post }; for (const [k, u] of [["time", "uTime"], ["slip", "uSlip"], ["grain", "uGrain"], ["edge", "uEdge"], ["lens", "uLens"], ["net", "uNet"], ["expo", "uExpo"], ["roll", "uRoll"], ["slant", "uSlant"], ["torn", "uTorn"], ["tube", "uTube"], ["flat", "uFlat"], ["bend", "uBend"], ["streak", "uStreak"]]) if (a[u]) gl.uniform1f(a[u], P[k]);
       gl.uniform4fv(a.uRough, post.rough ?? [0, 0, 0, 0]); gl.uniform3fv(a.uTint, post.tint ?? [1, 1, 1]); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    return { gl, resize, add, pictures, draw, get size() { return size; } };
+    /* calls back when the card has finished what it was given; the page does not wait for it */
+    function after(done) {
+      const mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+      const ask = () => { if (!mark || gl.isContextLost()) return done(); if (gl.getSyncParameter(mark, gl.SYNC_STATUS) !== gl.SIGNALED) return setTimeout(ask, 2); gl.deleteSync(mark); done(); }; setTimeout(ask);
+    }
+    return { gl, resize, add, pictures, draw, compiled, after, get size() { return size; } };
   }
   return { make };
 })();
