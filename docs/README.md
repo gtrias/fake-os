@@ -191,6 +191,10 @@ Each system has a documentation post with the following structure:
 
 - [MIRALL](orwell-profiler.md): Homage to the surveillance desk of the game, with its own name, country, case, people, drawings, and conclusions.
 
+### Half-Life (1998)
+
+- [CLOSCA](half-life-hev.md): Homage to the suit display of the game, with its own name, works, crew, tools, icons, figures, voice, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:

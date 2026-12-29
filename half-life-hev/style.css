@@ -1,0 +1,49 @@
+/* CLOSCA. The display itself is drawn in hud.js; here is the room around it. */
+:root { --back: #0b0c0d; --line: #34383a; --text: #d9dcd6; --dim: #a3a9a4; --amber: #ffa000; }
+* { box-sizing: border-box; }
+html { background: var(--back); color: var(--text); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.stage { position: relative; flex: 1 0 auto; height: calc(100vh - 190px); height: calc(100dvh - 190px); min-height: 380px; overflow: hidden; background: #000; isolation: isolate; }
+.stage > canvas, #veil { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#veil { pointer-events: none; }
+/* Light over light: the display is added to the scene. */
+#hud { mix-blend-mode: plus-lighter; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+@supports not (mix-blend-mode: plus-lighter) { #hud { mix-blend-mode: screen; } }
+/* The display has no frame, so its focus shows on the line below. */
+#hud:focus { outline: none; }
+.stage:has(#hud:focus-visible) + .status { box-shadow: inset 4px 0 var(--amber); }
+#wait { position: absolute; inset: auto 0 24px; margin: 0; text-align: center; color: var(--dim); pointer-events: none; }
+#next { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); }
+@media (pointer: coarse) { [data-do="look"] { display: none; } }
+
+.status { min-height: 1.45em; margin: 0; padding: 10px 16px; font-size: 16px; }
+.deck { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: flex-start; padding: 0 16px 14px; }
+.pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; }
+.acts, .cols { display: flex; flex-wrap: wrap; gap: 6px; }
+main button { min-height: 40px; padding: 6px 12px; font: inherit; color: var(--text); background: #17191b; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.pad button { padding: 6px 4px; }
+.cols button { width: 44px; padding: 6px 0; }
+main button:hover { border-color: var(--dim); }
+main button:active, main button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #171005; }
+main button:active kbd { color: inherit; }
+main .go { border-color: var(--amber); }
+main button:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+main kbd { font: 12px/1 ui-monospace, "Liberation Mono", Consolas, monospace; color: var(--dim); }
+details { padding: 0 16px 18px; color: var(--dim); }
+summary { width: fit-content; min-height: 28px; cursor: pointer; color: var(--text); }
+details p { max-width: 72ch; margin: 8px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 1000px) { .pad { grid-template-columns: repeat(6, 58px); } }
+@media (max-width: 700px) {
+  .stage { flex: none; height: 52vh; height: 52svh; min-height: 340px; }
+  .status { min-height: 4.2em; padding: 8px 12px; font-size: 15px; }
+  .deck { gap: 8px 12px; padding: 0 12px 12px; }
+  .pad { grid-template-columns: repeat(3, 1fr); flex: 1 1 170px; }
+  .pad button { min-height: 48px; }
+  .acts { flex: 1 1 130px; }
+  .acts button { flex: 1 1 64px; min-height: 44px; padding: 6px 6px; }
+  .cols { flex: 1 1 100%; } .cols button { flex: 1; width: auto; min-height: 44px; }
+  main kbd { display: none; } details kbd { display: inline; }
+}
