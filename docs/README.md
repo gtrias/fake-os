@@ -271,6 +271,10 @@ Each system has a documentation post with the following structure:
 
 - [GEBRE](signalis-terminal.md): Homage to the machines inside the story, with its own name, place, texts and rules.
 
+### Elite Dangerous (2014)
+
+- [TIMONERA](elite-dangerous-cockpit.md): Homage to the holographic cockpit of the game, with its own ship, port, worlds, people, lettering, and texts, a scanner that shows where things really are, and two loads to deliver.
+
 ## Methodology
 
 All tributes follow the same methodology:
