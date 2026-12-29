@@ -211,6 +211,10 @@ Each system has a documentation post with the following structure:
 
 - [FRESSA](alien-isolation-terminals.md): Homage to the motion tracker, the green terminals and the rewiring console, with its own name, depot, people, plan, story, marks, and lettering.
 
+### System Shock (1994)
+
+- [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
