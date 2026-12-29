@@ -391,6 +391,10 @@ Each system has a documentation post with the following structure:
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
 
+### Hardspace: Shipbreaker (2022)
+
+- [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
 ## Methodology
 
 All tributes follow the same methodology:

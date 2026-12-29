@@ -1,0 +1,65 @@
+:root {
+  --ground: #04050a; --panel: #0b0d13; --rule: #2b2c30; --text: #dcdcd8; --soft: #a9aba6;
+  --gold: #d8b818; --cyan: #50c0d8; --live: #e88a80;
+  --face: ui-monospace, "DejaVu Sans Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: var(--ground); color: var(--text); font: 15px/1.45 var(--face); }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+
+/* The picture is a frame of 1920 × 1080: the yard below, the writing of the visor on the glass above. */
+#stage { flex: 1; min-height: 300px; display: grid; place-items: center; container-type: size; }
+#picture { position: relative; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; overflow: hidden; background: #020308; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+#picture.turning { cursor: grabbing; } #picture.over { cursor: pointer; }
+#picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#plain { position: absolute; left: 25%; right: 25%; top: 40%; margin: 0; text-align: center; color: var(--soft); }
+
+/* Buttons over the three names that the sounder writes. */
+#tabs { position: absolute; left: 28.7%; top: 6.2%; width: 42.6%; height: 5.4%; display: flex; gap: .8%; }
+#tabs button { flex: 1; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+#tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+#desk { flex: none; display: flex; align-items: center; gap: 10px 26px; min-height: 104px; padding: 10px 18px; background: var(--panel); border-top: 1px solid var(--rule); }
+#keys { flex: none; display: grid; grid-template-columns: 218px repeat(2, 46px) repeat(2, auto); gap: 6px; }
+#keys button, #find button { min-height: 40px; padding: 4px 12px; font: 600 14px/1.25 var(--face); color: var(--text); background: #16181f; border: 1px solid #565751; border-radius: 2px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#keys button:hover, #find button:hover { border-color: currentColor; }
+#keys button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+#keys button:focus-visible, #find button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+#keys kbd { font: 400 12px/1 var(--face); color: var(--soft); }
+#keys #do { grid-row: 1 / 3; font-size: 16px; background: var(--gold); border-color: var(--gold); color: #14120a; }
+#keys #do.live { background: #2a1210; border-color: var(--live); color: #ffd2cc; }
+#prev, #next { grid-row: 1 / 3; }
+#sounder { grid-column: 4; grid-row: 1; } #hint { grid-column: 5; grid-row: 1; }
+#back { grid-column: 4; grid-row: 2; } #lamp { grid-column: 5; grid-row: 2; } #flame { grid-column: 6; grid-row: 2; }
+#words { min-width: 0; max-width: 78ch; } #goal { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--gold); } #note { margin: 3px 0 0; font-size: 15px; height: 4.35em; overflow: auto; }
+noscript p { padding: 16px; }
+
+/* The board from the tin box, and the last message. */
+#find { grid-area: 1 / 1; z-index: 2; display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: 22px; align-items: start; width: min(94cqw, 840px); max-height: 96cqh; overflow: auto; padding: 20px; background: rgba(10, 11, 16, .97); border: 1px solid #8a6e1c; }
+#picture { grid-area: 1 / 1; }
+#board { width: 100%; height: auto; display: block; }
+#find h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; color: var(--gold); outline: 0; } #find p { margin: 0 0 10px; }
+#find-lid { padding-left: 12px; border-left: 2px solid var(--cyan); }
+#who { display: grid; gap: 6px; margin-bottom: 10px; } #who button { text-align: left; font-weight: 400; } #who b { font-weight: 700; } #who button.asked { color: var(--soft); border-style: dashed; }
+#find-say:empty { display: none; } #find-say { color: #f0dc8c; }
+
+@media (max-width: 1240px) { #keys { grid-template-columns: 178px 42px 42px auto auto; } #flame { grid-column: 4 / 6; grid-row: 3; } }
+
+/* Narrow: a picture that is nearly square, with its own places for the writing. */
+@media (max-width: 999px) {
+  html, body { height: auto; } body { min-height: 100%; }
+  #stage { flex: none; display: block; min-height: 0; container-type: inline-size; }
+  #picture { width: 100%; aspect-ratio: auto; height: clamp(372px, 116cqw, 62vh); min-height: 372px; }
+  #tabs { left: 12px; right: 12px; top: 27px; width: auto; height: 46px; gap: 4px; }
+  #desk { flex-direction: column-reverse; justify-content: flex-end; align-items: stretch; gap: 10px; padding: 10px 12px 16px; }
+  #words { max-width: none; } #note { height: 5.8em; }
+  #keys, #keys:has(*) { grid-template-columns: repeat(6, 1fr); } #keys button { min-height: 46px; padding: 4px; font-size: 14px; } #keys kbd { display: none; }
+  #keys #do { grid-column: 1 / 5; grid-row: 1; } #prev { grid-column: 5; grid-row: 1; } #next { grid-column: 6; grid-row: 1; }
+  #sounder { grid-column: 1 / 4; grid-row: 2; } #hint { grid-column: 4 / 7; grid-row: 2; }
+  #back { grid-column: 1 / 3; grid-row: 3; } #lamp { grid-column: 3 / 5; grid-row: 3; } #flame { grid-column: 5 / 7; grid-row: 3; }
+  #find { width: auto; max-height: none; grid-template-columns: 1fr; gap: 12px; padding: 12px; } #board { max-width: 240px; margin: 0 auto; } #find button { min-height: 46px; }
+  #stage:has(#find:not([hidden])) #picture { display: none; }
+}
