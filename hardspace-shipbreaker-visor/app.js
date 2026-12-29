@@ -144,6 +144,7 @@ const board = (moved) => {
 const show = (what) => {
   const asked = what === "board" && !g.owner; panel = what; board(what === "end"); $("find").hidden = false; $("who").hidden = !asked; $("find-again").hidden = what !== "end"; $("desk").inert = true; put($("find-say"), ""); g.cutting = null;
   if (what === "end") {
+    g.say = "The slip is quiet.";
     const lost = [...new Set(g.lost)], names = { power: "the cable", fuel: "the fuel", cool: "the cooling", air: "the air", core: "the core" };
     put($("find-title"), "A message for the finder"); put($("find-lid"), SHIP.LAST); put($("find-text"), `The Wendletrap is apart. Cold cuts: ${SHIP.JOINTS.length - g.live} of ${SHIP.JOINTS.length}. Skin left on your suit: ${g.skin} of ${SHIP.SKIN}. ${lost.length ? "Lost: " + lost.map((l) => names[l]).join(", ") + "." : "Nothing was lost."}`); put($("find-close"), "Back to the yard");
   } else {
