@@ -343,6 +343,10 @@ Each system has a documentation post with the following structure:
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
 
+### Not For Broadcast (2022)
+
+- [CUTAWAY](not-for-broadcast-desk.md): Homage to the vision desk of the game, with its own name, programme, people, goat, and texts, four cameras that go out two seconds later, and a surprise that one viewer must not see yet.
+
 ## Methodology
 
 All tributes follow the same methodology:
