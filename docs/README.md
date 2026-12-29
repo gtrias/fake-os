@@ -387,6 +387,10 @@ Each system has a documentation post with the following structure:
 
 - [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
 
+### The Operator (2024)
+
+- [PLUMBLINE](the-operator-fbi.md): Homage to the desktop of the game, with its own agency, seal, people, case, and texts: a register that is wrong about a person, and a line that joins a question to its answer.
+
 ## Methodology
 
 All tributes follow the same methodology:
