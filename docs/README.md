@@ -95,6 +95,10 @@ Each system has a documentation post with the following structure:
 
 - [GRANA](kitt-dash.md): Tribute to the dashboard and voice module of seasons 3–4 with its own name, labels, and replies.
 
+### Metal Gear Solid (1998)
+
+- [GALENA](mgs-codec.md): Tribute to the Codec radio with its own name, portraits, frequencies, and talks.
+
 ## Methodology
 
 All tributes follow the same methodology:

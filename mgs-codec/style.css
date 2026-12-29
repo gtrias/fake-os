@@ -1,0 +1,57 @@
+/* GALENA — tribute to the call radio of the 1998 PlayStation game.
+   The picture is painted by app.js; its colours are measured there (A-).
+   This sheet only places it and dresses the fake-os controls. */
+
+:root {
+  --ink: #c6d8ce;
+  --quiet: #8fa79b;
+  --edge: #284038;       /* unlit segments (A-) */
+  --lit: #a8f0e0;        /* lit figures (A-) */
+}
+
+* { box-sizing: border-box; }
+html { background: #000; color: var(--ink); font: 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body { margin: 0; min-height: 100dvh; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- navigation chrome (not game UI) ---- */
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+  padding: .45rem .9rem; background: #0a1110; border-bottom: 1px solid #1a2b26; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
+.views .sys { color: var(--quiet); }
+
+/* ---- the picture: 320 x 224, painted at four times that size ---- */
+.tube { width: min(100%, 1280px, calc((100dvh - 210px) * 320 / 224)); min-width: min(100%, 320px); margin: 0 auto; overflow: hidden; }
+#screen { display: block; width: 100%; aspect-ratio: 320 / 224; background: #000; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
+/* ---- controls (not game UI) ---- */
+.deck { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; padding: .6rem .9rem 1rem; max-width: 860px; margin: 0 auto; }
+.deck p { flex: 1 1 100%; margin: 0; text-align: center; }
+.status { min-height: 1.4em; }
+.pad { display: flex; gap: .4rem; }
+.deck button {
+  min-width: 48px; min-height: 44px; padding: .5rem .8rem; font: inherit; color: var(--ink);
+  background: #0f191a; border: 1px solid var(--edge); border-radius: 2px; cursor: pointer; touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+}
+.deck button:hover { border-color: #5cc48d; }
+.deck button:active { background: #1c302a; }
+.deck .main { min-width: 104px; color: #04120c; background: var(--lit); border-color: var(--lit); }
+.deck button[aria-disabled="true"] { color: #71887d; background: #0a1011; border-color: #1a2b26; cursor: default; }
+.deck button[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+.keys { font-size: .82rem; color: var(--quiet); }
+kbd { font: inherit; color: var(--ink); }
+.views a:focus-visible, .deck button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+
+/* Narrow screens: trim the empty margins of the picture, larger keys. */
+@media (max-width: 640px) {
+  .tube { width: 100%; }
+  #screen { width: calc(100% * 320 / 292); margin-left: calc(100% * -14 / 292); }
+  .pad { width: 100%; }
+  .deck button { flex: 1 1 0; min-width: 0; padding-inline: .2rem; white-space: nowrap; font-size: .92rem; }
+  #up, #down { flex-grow: 1.7; }
+  .status { min-height: 2.8em; }
+  .keys { display: none; }
+}

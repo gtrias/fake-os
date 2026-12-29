@@ -29,6 +29,7 @@ static HTML/CSS/JS, served as-is.
 | BRASSARD | Tribute to the Pip-Boy, *Fallout 3* (2008) and *Fallout 4* (2015) | `pip-boy/` — available |
 | TORNADA | Tribute to the time circuits, *Back to the Future* (1985) | `bttf-time-circuits/` — available |
 | GRANA | Tribute to the dashboard of *Knight Rider*, seasons 3–4 (1984–86) | `kitt-dash/` — available |
+| GALENA | Tribute to the Codec, *Metal Gear Solid* (1998) | `mgs-codec/` — available |
 
 ## Archive / encyclopedia
 
