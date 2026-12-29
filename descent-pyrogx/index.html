@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAFTLINE — fiction-os</title>
+<meta name="description" content="A small rescue ship in a mine that bends in all directions. Five people are knocking on the pipes: follow the lit line and bring them out.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="SHAFTLINE controls">
+  <a href="../">← collection</a>
+  <strong>SHAFTLINE</strong>
+  <a href="../docs/descent-pyrogx.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="stage" tabindex="0" aria-label="Cockpit of the PIT WREN. Enter does the next useful thing. Arrows turn, W goes ahead, Space uses the tool.">
+  <div class="keys" id="left">
+    <button type="button" id="go">Read the machine sheet</button>
+    <div role="group" aria-label="Tool"><p>Tool</p>
+      <button type="button" data-do="CUTTER" aria-pressed="true">Cutter <kbd>1</kbd></button><button type="button" data-do="HUSH" aria-pressed="false">Hush horn <kbd>2</kbd></button><button type="button" data-hold="fire">Use it <kbd>Space</kbd></button></div>
+    <div role="group" aria-label="Stores"><p>Stores</p>
+      <button type="button" data-do="FLARE" aria-pressed="true">Flares <kbd>3</kbd></button><button type="button" data-do="FOAM" aria-pressed="false">Foam <kbd>4</kbd></button><button type="button" data-do="drop">Throw one <kbd>X</kbd></button></div>
+  </div>
+  <div id="view">
+    <canvas id="screen" width="640" height="400" role="img" aria-label="Cockpit. A window between two bent posts. Below, two energy bars, the number of the cells, the number of the hull field, the ship in its field, a screen for the tool, a screen for the stores, three pass lamps and a plate that says KNOCK."></canvas>
+    <canvas id="close" width="480" height="136" aria-hidden="true"></canvas>
+    <p id="say" aria-live="polite"></p>
+    <p id="read"></p>
+  </div>
+  <div class="keys" id="right">
+    <div role="group" aria-label="Fly" class="pad"><p>Fly</p>
+      <button type="button" data-hold="ahead">Ahead <kbd>W</kbd></button><button type="button" data-hold="back">Back <kbd>S</kbd></button><button type="button" data-hold="left">Left <kbd>A</kbd></button><button type="button" data-hold="right">Right <kbd>D</kbd></button><button type="button" data-hold="up">Up <kbd>R</kbd></button><button type="button" data-hold="down">Down <kbd>F</kbd></button></div>
+    <div role="group" aria-label="Turn" class="turn"><p>Turn</p>
+      <button type="button" data-hold="rollLeft" aria-label="Roll to the left">↶ <kbd>Q</kbd></button><button type="button" data-hold="noseUp" aria-label="Nose up">▲</button><button type="button" data-hold="rollRight" aria-label="Roll to the right">↷ <kbd>E</kbd></button><button type="button" data-hold="turnLeft" aria-label="Turn left">◄</button><button type="button" data-hold="noseDown" aria-label="Nose down">▼</button><button type="button" data-hold="turnRight" aria-label="Turn right">►</button></div>
+    <div role="group" aria-label="More"><p>More</p>
+      <button type="button" data-do="pause" aria-pressed="false">Pause <kbd>P</kbd></button></div>
+  </div>
+</main>
+<noscript><p>This tribute needs JavaScript: the cockpit is drawn by the browser.</p></noscript>
+<script src="pic.js"></script>
+<script src="panel.js"></script>
+<script src="mine.js"></script>
+<script src="eye.js"></script>
+<script src="flight.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
