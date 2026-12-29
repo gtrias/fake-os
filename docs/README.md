@@ -215,6 +215,10 @@ Each system has a documentation post with the following structure:
 
 - [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
 
+### Doom (2016)
+
+- [RESCLOSA](uac-terminal.md): Homage to the wall relay and base terminals of the game, with its own name, station, people, accident, map, icons, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
