@@ -127,7 +127,7 @@
     const made = new Promise((ok) => { // in a worker; if that does not start, here
       const here = () => { Object.assign(solids, Body.solids()); ok(); }; try { const w = new Worker("body.js"); w.onerror = (e) => { e.preventDefault(); w.terminate(); here(); }; w.onmessage = ({ data }) => { if (data.done) { w.terminate(); ok(); } else solids[data.name] = data.m; }; } catch { here(); }
     });
-    await Promise.all([document.fonts.load("700 20px Masover"), document.fonts.load("20px Masover")]);
+    await Promise.allSettled([document.fonts.load("700 20px Masover"), document.fonts.load("20px Masover")]); // without them there is another font
     const paints = await Pictures.paint(S, async (n) => { part(10 + n * 7); await breathe(); }); await made; part(90); await breathe(); kit = { solids, paints, S };
     try { while (card && !card.compiled()) await breathe(20); } catch (e) { console.warn(e); card = null; } await breathe();
     if (card) useCard(card); else useFlat(); ready = true; born = last = performance.now(); desk(); if (wanted) go();
