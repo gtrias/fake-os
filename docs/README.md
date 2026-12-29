@@ -147,6 +147,10 @@ Each system has a documentation post with the following structure:
 
 - [ARGILA](westworld-delos.md): Homage to the folding tablet, the field tablet, and the control room, with its own name, land, people, and traits.
 
+### Escape from New York (1981)
+
+- [ESTEL](escape-ny-glider.md): Homage to the glider's navigation screen, the control room, and the opening map, with its own name, city, roofs, and words.
+
 ## Methodology
 
 All tributes follow the same methodology:

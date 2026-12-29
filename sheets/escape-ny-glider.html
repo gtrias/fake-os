@@ -1,0 +1,99 @@
+<h1>ESTEL — tribute to the glider screen of Escape from New York</h1>
+<p class="subtitle">A dark city in green lines, a blue cross, and a red dot on the roof to reach</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Escape from New York</td></tr>
+      <tr><th>Year</th><td>1981</td></tr>
+      <tr><th>Directed by</th><td>John Carpenter</td></tr>
+      <tr><th>System</th><td>The navigation screen of the glider that lands on a roof of the city. Also the control room that follows it, and the map of the prologue.</td></tr>
+      <tr><th>Glider screen by</th><td>John Wash, supervision; Mark Stetson, model (B)</td></tr>
+      <tr><th>Status</th><td>Provisional: the look is measured on stills (A-); every timing, the order of the views and the behaviour of the control room are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#12180f" title="ground (A-)"></span><span class="swatch" style="background:#2f9a4e" title="lines (A-)"></span><span class="swatch" style="background:#4db4ad" title="labels (A-)"></span><span class="swatch" style="background:#23808f" title="cross (A-)"></span><span class="swatch" style="background:#b5241a" title="target (A-)"></span></span>
+        #12180f, #2f9a4e, #4db4ad, #23808f, #b5241a, matched to the main still (A-).</td></tr>
+      <tr><th>Typography</th><td>Slanted capitals of fourteen segments, not identified. The tribute draws its own, and its own square capitals for the maps.</td></tr>
+      <tr><th>Behavior</th><td>The visitor flies a glider to a marked roof by keyboard, mouse or touch, with five views, a warning before a wall and a count of metres before the roof. A landing can fail and be flown again. The control room follows the flight. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>escape-ny-glider/</code> · <a href="../escape-ny-glider/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Escape from New York, a man flies a glider without engine into a city with no lights. A screen in the cockpit shows him the city as green lines on black, with the height, the speed and a cross. Close to the buildings it changes to views from the tail and the sides, warns of a collision, and looks straight down at the roof.</p>
+  <p>It looks like computer graphics, and it is not. John Wash, who supervised it, told <a href="https://beforesandafters.com/2021/07/12/escape-from-new-york-at-40-how-those-cg-glider-graphics-were-actually-achieved-with-physical-models/">befores &amp; afters</a> that it was a physical model: blocks of white plexiglass painted black, with the edges milled down to the white, lit flat and shot on high-contrast film. Larger models of an avenue and of the towers served for the close views. Colour and labels were added optically (B). A popular version, repeated by <a href="https://en.wikipedia.org/wiki/Escape_from_New_York">Wikipedia</a> and by blogs, speaks of reflective tape or paint under black light (C). The two disagree; this sheet follows Wash.</p>
+  <h3>How the interactive version works</h3>
+  <p>It repeats the model, not the drawing. About 1,360 black boxes (the film had “more than a thousand”, B) stand on an island of our own and hide what is behind them. Only their cut edges light up, and only when they face the camera, as a milled edge does. A small blur and a hard threshold stand for the film, and green is added at the end. The camera trembles a little, because the one of the film flew over a model.</p>
+  <p>The glider only comes down: a dive makes it faster, raising the nose makes it slower. With “Help me fly” the page holds the red dot on the cross once the visitor has brought it there, and slows the glider before the roof. The hooks <code>window.ESTEL.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Stills from <a href="https://beforesandafters.com/2021/07/12/escape-from-new-york-at-40-how-those-cg-glider-graphics-were-actually-achieved-with-physical-models/">befores &amp; afters</a>, <a href="https://wearethemutants.com/2017/02/14/the-glider-navigation-sequence-in-escape-from-new-york-1981/">We Are the Mutants</a> and <a href="https://film-grab.com/2025/07/25/escape-from-new-york/">FILMGRAB</a>. The minute of the film is not known.</p>
+  <ul class="frames">
+    <li>The whole city from the air, looking ahead: height 535, speed 70, the cross, the red dot on a pair of towers. This is the main reference.</li>
+    <li>Five views in a cross: tail, port, nose, starboard, down. Probably a montage made by a fan, not a shot of the film; used here only for what each view looks like.</li>
+    <li>A collision warning in front of a striped building: only a video thumbnail of 480 × 360.</li>
+    <li>A roof from straight above, four squares with diagonals: only a thumbnail.</li>
+    <li>The edge of a roof, with the words of the drop-off count and no figure: only a thumbnail.</li>
+    <li>The model on the stage: black blocks with white edges, and the camera on its rail. Three production photographs.</li>
+    <li>Control room: black panels with rows of white, amber and red lamps, and a round glass with coloured bars.</li>
+    <li>Control room: round radars in grey consoles, a green streak, red buttons.</li>
+    <li>Control room: a street map in neon tubes, near and far.</li>
+    <li>Prologue: an orange island inside a green line, blue coasts and circles, two labels.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without film time · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>City in green lines, hidden lines removed, size and number of the blocks, height and tilt of the camera</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on the main still after correcting its perspective</td></tr>
+<tr><td>Cross of dashes that shrink towards the middle, with steps up and down</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>main still, dash by dash</td></tr>
+<tr><td>Name of the view on top, height and speed below, red dot on the target</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>place, size and slant from the still; own words</td></tr>
+<tr><td>Five views; walls with squares, bars and stripes</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>from a montage that is probably fan-made</td></tr>
+<tr><td>Collision warning in seconds, with a distance; roof from above; drop-off count in metres</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>only small thumbnails of a video; that the figures count down is inferred (I)</td></tr>
+<tr><td>A filmed model with milled edges, coloured and labelled optically</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>John Wash</td></tr>
+<tr><td>Reflective tape or paint under black light</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>the popular version; Wash describes something else</td></tr>
+<tr><td>Lamp panels, round radars, neon map in one colour for each district</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>layout and colours from the stills</td></tr>
+<tr><td>Orange island, green line, blue circles, two labels with a rule</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>prologue still; own shapes and words</td></tr>
+<tr><td>How the glider flies, order of the views, when they change</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no moving image was available</td></tr>
+<tr><td>Rows of lamps as binary figures, what the radars show, the way of the glider on the neon map</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the film does not explain them</td></tr>
+<tr><td>Name ESTEL, city of Noctera, its plan, districts, roofs and story</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the film</td></tr>
+<tr><td>Wind, warning and landing sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not from the film</td></tr>
+<tr><td>The countdown watch</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: no image of it that we may use</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>All timings, the speed of the flight, the order of the views and the moment of each cut: only stills were seen.</li>
+<li>Views: the warning, the view of the roof and the drop-off count were seen only as video thumbnails of 480 × 360, and the video itself was not opened. One figure of the warning cannot be read with certainty, and the count shows none.</li>
+<li>The five close views come from a montage that is probably fan-made. It is not presented here as a shot of the film.</li>
+<li>Units: the film gives the height and the speed without units. The tribute reads them as metres and knots.</li>
+<li>Control room: how the lamps, the radars and the map change, and that they follow the glider.</li>
+<li>Colours: they change from copy to copy of the same image. The values here follow the sharpest one.</li>
+<li>Not built: the countdown watch worn by the main character. No image of it was found in a source that we may use.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/escape-ny-glider.md</code></li>
+<li>Technique, credits, main still and model: befores &amp; afters, <a href="https://beforesandafters.com/2021/07/12/escape-from-new-york-at-40-how-those-cg-glider-graphics-were-actually-achieved-with-physical-models/">“Escape From New York at 40: how those CG glider graphics were actually achieved with physical models”</a></li>
+<li>Five views, second copy of the main still, model on the stage: We Are the Mutants, <a href="https://wearethemutants.com/2017/02/14/the-glider-navigation-sequence-in-escape-from-new-york-1981/">“The Glider Navigation Sequence in Escape from New York (1981)”</a></li>
+<li>Control room and prologue: FILMGRAB, <a href="https://film-grab.com/2025/07/25/escape-from-new-york/">Escape from New York</a></li>
+<li>Thumbnails of the warning and the roof: <a href="https://www.youtube.com/watch?v=QTdxsEMFcwI">Scott Squires on the faux computer graphics</a>; of the drop-off count: <a href="https://www.youtube.com/watch?v=dG9IUft6xzk">the landing</a>. Only the thumbnails were used.</li>
+<li>The version with black light, and data of the film: <a href="https://en.wikipedia.org/wiki/Escape_from_New_York">Wikipedia</a></li>
+<li>Documentation post: <a href="escape-ny-glider.md">escape-ny-glider.md</a></li>
+  </ul>
+</section>
