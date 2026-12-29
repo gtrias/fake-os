@@ -215,6 +215,10 @@ Each system has a documentation post with the following structure:
 
 - [CARLINGA](system-shock-mfd.md): Homage to the cockpit display of the game, with its own name, station, people, intelligence, face, icons, lettering, and texts.
 
+### The Dark Knight (2008)
+
+- [SOTAVEU](dark-knight-sonar.md): Homage to the wall of sonar screens, with its own name, town, people, voices, errand, and choice at the end.
+
 ## Methodology
 
 All tributes follow the same methodology:
