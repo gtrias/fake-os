@@ -207,6 +207,10 @@ Each system has a documentation post with the following structure:
 
 - [LLINDAR](avatar-ops-holotable.md): Homage to the link room and the operations table, with its own name, sleeper, head, isle, texts, and errand.
 
+### Alien: Isolation (2014)
+
+- [FRESSA](alien-isolation-terminals.md): Homage to the motion tracker, the green terminals and the rewiring console, with its own name, depot, people, plan, story, marks, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
