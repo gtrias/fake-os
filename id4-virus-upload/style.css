@@ -11,12 +11,8 @@ p { margin: 0; }
 :focus-visible { outline: 3px solid #ffb648; outline-offset: 2px; }
 
 /* ---- chrome (not film UI) ---- */
-.views { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: .45rem .9rem; background: #0f0d0c; border-bottom: 1px solid #332b26; font-size: .85rem; }
-.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
-.views .sys { color: #a89f97; }
-.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-left: auto; }
-.views button, .deck button { min-height: 40px; padding: .35rem .75rem; border: 1px solid #51463e; border-radius: 6px; background: #241d19; color: #ece7e0; cursor: pointer; touch-action: manipulation; }
-.views button:hover, .deck button:hover { background: #352b25; }
+.deck button { min-height: 40px; padding: .35rem .75rem; border: 1px solid #51463e; border-radius: 6px; background: #241d19; color: #ece7e0; cursor: pointer; touch-action: manipulation; }
+.deck button:hover { background: #352b25; }
 button[aria-pressed="true"] { background: #1d4c6a; border-color: #58b8e8; }
 .deck .go { border-color: #43a878; background: #173a2a; }
 .deck [aria-disabled="true"] { opacity: .55; }
@@ -74,10 +70,8 @@ svg text { font-family: Verdana, "DejaVu Sans", Geneva, sans-serif; }
   .slit, .hinge, .base { display: none; }
   .tube { padding: 2.5% 2.5% 5%; border-radius: 6px; }
   .deck { padding: 0 10px; }
-  .tabs { margin-left: 0; }
-  .views .sys { flex: 1; }
   .deck .keys button { flex: 1 1 auto; min-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .views button, .deck button { transition: background .12s; }
+  .deck button { transition: background .12s; }
 }

@@ -6,17 +6,21 @@
 <title>TIN STAR 7 — homage to the machine vision of RoboCop (1987) · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-vision">
   <!-- Navigation bar: fake-os chrome, NOT film UI. Also F1-F3. -->
-  <nav class="views" aria-label="TIN STAR 7 screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">TIN STAR 7 — after RoboCop (1987)</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" class="tab" id="tab-vision" role="tab" aria-selected="true">S1 · Vision</button>
-      <button type="button" class="tab" id="tab-boot" role="tab" aria-selected="false">S2 · Waking up</button>
-      <button type="button" class="tab" id="tab-station" role="tab" aria-selected="false">S3 · Station terminal</button>
-    </span>
+  <nav class="site-bar" aria-label="TIN STAR 7 screens">
+    <a href="../">← collection</a>
+    <strong>TIN STAR 7</strong>
+    <a href="../docs/robocop-hud.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-vision" role="tab" aria-selected="true">S1 · Vision</button>
+        <button type="button" id="tab-boot" role="tab" aria-selected="false">S2 · Waking up</button>
+        <button type="button" id="tab-station" role="tab" aria-selected="false">S3 · Station terminal</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

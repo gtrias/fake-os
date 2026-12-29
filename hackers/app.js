@@ -393,7 +393,9 @@ window.addEventListener("keydown", (e) => {
       case "x": case "X": cam.zoom = Math.max(0.6, +(cam.zoom - 0.2).toFixed(2)); break;
       case "ArrowUp": e.preventDefault(); navMove(-1); return;
       case "ArrowDown": e.preventDefault(); navMove(1); return;
-      case "Enter": e.preventDefault(); navEnter(); return;
+      case "Enter":
+        if (e.target?.closest?.(".site-bar")) return; // Enter follows the links of the bar
+        e.preventDefault(); navEnter(); return;
       case "Backspace": e.preventDefault(); navBack(); return;
       default: return;
     }

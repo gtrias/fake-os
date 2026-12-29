@@ -6,23 +6,27 @@
 <title>BRASSARD — homage to the wrist computer of Fallout 3 (2008) and Fallout 4 (2015) · fake-os</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation bar: fake-os chrome, NOT game UI. -->
-  <nav class="views" aria-label="Brassard models">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">BRASSARD — after the wrist computer of Fallout 3 and Fallout 4</span>
-    <span class="tabs" role="group" aria-label="Model">
-      <button type="button" id="model-A" data-act="model:A" aria-pressed="false">Brassard 7 · after Fallout 3</button>
-      <button type="button" id="model-B" data-act="model:B" aria-pressed="true">Brassard 15 · after Fallout 4</button>
-    </span>
-    <span class="tabs" role="group" aria-label="Screen colour">
-      <button type="button" class="dot" id="theme-green" data-act="theme:green" aria-label="Green screen" aria-pressed="true"></button>
-      <button type="button" class="dot" id="theme-amber" data-act="theme:amber" aria-label="Amber screen" aria-pressed="false"></button>
-      <button type="button" class="dot" id="theme-blue" data-act="theme:blue" aria-label="Blue screen" aria-pressed="false"></button>
-      <button type="button" class="dot" id="theme-white" data-act="theme:white" aria-label="White screen" aria-pressed="false"></button>
-      <button type="button" id="sound" data-act="sound" aria-pressed="false">Sound: off</button>
-    </span>
+  <nav class="site-bar" aria-label="Brassard models">
+    <a href="../">← collection</a>
+    <strong>BRASSARD</strong>
+    <a href="../docs/pip-boy.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="group" aria-label="Model">
+        <button type="button" id="model-A" data-act="model:A" aria-pressed="false">Brassard 7 · after Fallout 3</button>
+        <button type="button" id="model-B" data-act="model:B" aria-pressed="true">Brassard 15 · after Fallout 4</button>
+      </span>
+      <span role="group" aria-label="Screen colour">
+        <button type="button" class="dot" id="theme-green" data-act="theme:green" aria-label="Green screen" aria-pressed="true"></button>
+        <button type="button" class="dot" id="theme-amber" data-act="theme:amber" aria-label="Amber screen" aria-pressed="false"></button>
+        <button type="button" class="dot" id="theme-blue" data-act="theme:blue" aria-label="Blue screen" aria-pressed="false"></button>
+        <button type="button" class="dot" id="theme-white" data-act="theme:white" aria-label="White screen" aria-pressed="false"></button>
+        <button type="button" id="sound" data-act="sound" aria-pressed="false">Sound: off</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

@@ -27,19 +27,7 @@ body {
 }
 [hidden] { display: none !important; }
 
-/* ---- fake-os chrome: navigation and console ---- */
-.views {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem .75rem;
-  padding: .5rem .9rem;
-  background: #0a111d;
-  border-bottom: 1px solid #1c2b44;
-}
-.back { color: #7fd0ff; text-decoration: none; }
-.sys { color: #93a7be; }
-.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-left: auto; }
+/* ---- fake-os chrome: console ---- */
 button {
   font: inherit;
   color: #dbe6f2;
@@ -52,7 +40,7 @@ button {
 }
 button:hover:not(:disabled) { border-color: var(--key); }
 button:disabled { opacity: .45; cursor: default; }
-button[aria-selected="true"], button[aria-pressed="true"] {
+button[aria-pressed="true"] {
   color: #04121f;
   background: #7fd0ff;
   border-color: #7fd0ff;
@@ -91,8 +79,6 @@ main { padding: .9rem; }
 
 @media (max-width: 46rem) {
   main { padding: .6rem; }
-  .tabs { margin-left: 0; }
-  .tab { padding: .3rem .5rem; }
   .pair .screen { flex-basis: 100%; }
   .scroller { overflow-x: auto; }
   .screen.wide { width: 54rem; min-width: 54rem; }

@@ -7,18 +7,22 @@
 <!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body>
   <!-- Navigation bar and console: fake-os chrome, not from the film. -->
-  <nav class="views" aria-label="TORB screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">TORB — homage to the control rooms of a 1995 film</span>
-    <button type="button" id="sound" aria-pressed="false">Sound off</button>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" role="tab" id="tab-desk" aria-controls="view-desk">F1 Orbit desk</button>
-      <button type="button" role="tab" id="tab-room" aria-controls="view-room">F2 Control room</button>
-      <button type="button" role="tab" id="tab-visor" aria-controls="view-visor">F3 Visor</button>
-    </span>
+  <nav class="site-bar" aria-label="TORB screens">
+    <a href="../">← collection</a>
+    <strong>TORB</strong>
+    <a href="../docs/goldeneye-severnaya.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-desk" aria-controls="view-desk">F1 Orbit desk</button>
+        <button type="button" role="tab" id="tab-room" aria-controls="view-room">F2 Control room</button>
+        <button type="button" role="tab" id="tab-visor" aria-controls="view-visor">F3 Visor</button>
+      </span>
+    </div>
   </nav>
 
   <main>
