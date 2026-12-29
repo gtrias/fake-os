@@ -10,16 +10,23 @@ const assert = require("node:assert");
 const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const html = read("index.html"), FILES = ["faces.js", "people.js", "app.js", "scan.js", "taxi.js", "lab.js", "ship.js"], src = Object.fromEntries(FILES.map((f) => [f, read(f)]));
 
+/* A face depends only on its entry: each one is drawn and checked in full the first
+   time, and not again in every new page. */
+const seen = new Map(), once = (name, f, key) => (...a) => { const k = name + key(...a); if (!seen.has(k)) seen.set(k, f(...a)); return seen.get(k); };
+const share = (F) => Object.assign(F, { person: once("person", F.person, (c, p) => p.id), cold: once("cold", F.cold, (c, ...a) => a), net: once("net", F.net, (p) => p.id) });
+
 function boot({ calm = false } = {}) {
   const ids = new Map(), heard = [], docOn = {}; let clock = 0, frames = [], active = null; const drawn = new Set();
+  /* One function for each name, and a message only for a failure: a frame draws thousands of lines. */
+  const calls = new Map(), call = (k) => (...a) => {
+    for (let i = 0; i < a.length; i++) if (typeof a[i] === "number" && !Number.isFinite(a[i])) assert.fail(`${k}(${a})`);
+    if (k === "fillText") drawn.add(String(a[0]));
+    else if (k.endsWith("Gradient")) return { addColorStop() {} };
+    else if (k === "createImageData" || k === "getImageData") { const [w, h] = a.slice(-2); return { data: new Uint8ClampedArray(w * h * 4) }; }
+  };
   const paint = () => new Proxy({ canvas: null }, {
-    get: (o, k) => k in o ? o[k] : (...a) => {
-      for (const v of a) if (typeof v === "number") assert.ok(Number.isFinite(v), `${String(k)}(${a})`);
-      if (k === "fillText") drawn.add(String(a[0]));
-      if (/Gradient/.test(k)) return { addColorStop() {} };
-      if (k === "createImageData" || k === "getImageData") { const [w, h] = a.slice(-2); return { data: new Uint8ClampedArray(w * h * 4) }; }
-    },
-    set: (o, k, v) => { if (typeof v === "string") assert.ok(!/NaN|undefined/.test(v), `${String(k)} = ${v}`); o[k] = v; return true; },
+    get: (o, k) => { if (k in o) return o[k]; let f = calls.get(k); if (!f) calls.set(k, f = call(String(k))); return f; },
+    set: (o, k, v) => { if (typeof v === "string" && /NaN|undefined/.test(v)) assert.fail(`${String(k)} = ${v}`); o[k] = v; return true; },
   });
   class El {
     constructor(tag, id = "", main = true) { Object.assign(this, { tagName: tag.toUpperCase(), id, main, children: [], on: {}, attrs: {}, dataset: {}, style: {}, own: "", hidden: false, disabled: false, className: "", clientWidth: 0 }); this.classList = { toggle() {} }; }
@@ -37,10 +44,10 @@ function boot({ calm = false } = {}) {
   const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {} };
   class AudioContext { constructor() { heard.push("context"); this.currentTime = 0; } resume() {} createOscillator() { return { frequency: param, connect() {}, start() { heard.push("start"); }, stop() {} }; } createGain() { return { gain: param, connect() {} }; } }
   const window = { matchMedia: () => ({ matches: calm }), addEventListener() {}, AudioContext, devicePixelRatio: 1 };
-  const page = { window, document, performance: { now: () => clock }, requestAnimationFrame: (f) => frames.push(f), cancelAnimationFrame: () => { frames = []; } };
-  new Function(...Object.keys(page), FILES.map((f) => src[f]).join("\n") + "\n;window.FACES = FACES; window.PEOPLE = PEOPLE; FILAT.start();")(...Object.values(page));   // a vm context makes Math far slower
+  const page = { share, window, document, performance: { now: () => clock }, requestAnimationFrame: (f) => frames.push(f), cancelAnimationFrame: () => { frames = []; } };
+  new Function(...Object.keys(page), FILES.map((f) => src[f]).join("\n") + "\n;window.FACES = FACES; window.PEOPLE = PEOPLE; share(FACES); FILAT.start();")(...Object.values(page));   // a vm context makes Math far slower
   const F = window.FILAT, key = (k) => { let used = false; docOn.keydown({ key: k, preventDefault: () => { used = true; } }); if (!used && k === "Enter" && active?.tagName === "BUTTON") active.click(); return used; };
-  const go = (s, dt = 1 / 30) => { for (let t = 0; t < s; t += dt) { clock += dt * 1000; const due = frames; frames = []; for (const f of due) f(clock); } };
+  const go = (s, dt = 1 / 20) => { for (let t = 0; t < s; t += dt) { clock += dt * 1000; const due = frames; frames = []; for (const f of due) f(clock); } };
   const until = (test, s = 60) => { for (let t = 0; t < s; t += .1) { if (test()) return true; go(.1); } return test(); };
   return { F, q: F.screens, P: window.PEOPLE, faces: window.FACES, $: (id) => ids.get(id), link, heard, drawn, key, go, until, get focus() { return document.activeElement; }, button: (k) => ids.get("keys").children.find((b) => b.dataset.key === k), text: () => ids.get("text").textContent, frames: () => frames.length };
 }

@@ -62,6 +62,10 @@ const FACES = (() => {
     c.bezierCurveTo(g.cx + w * .62, g.hairY, g.cx + w * .94, g.hairY + 16, g.cx + w, y);
   };
 
+  /* The face below the hair, closed well under the edge of the clip: closed at the
+     temples, half a row of hair showed across the forehead. */
+  const face = (g, c) => { const y = g.eyeY + 40, w = g.half(g.eyeY - 28) + 2; hairline(g, c); c.lineTo(g.cx + w, y); c.lineTo(g.cx - w, y); c.closePath(); };
+
   function skin(g, p, c) {
     const S = 2, x0 = Math.floor(g.cx - g.W - 4), w = Math.ceil((2 * g.W + 8) / S), h = Math.ceil((g.chinY - g.topY) / S) + 1;
     const pic = document.createElement("canvas"); pic.width = w; pic.height = h;
@@ -147,7 +151,7 @@ const FACES = (() => {
 
   function hat(g, p, c) {   // knitted: its edge is the line that counts
     const t = rgb(p.hatC);
-    c.save(); c.beginPath(); c.rect(-200, -400, 1100, g.eyeY - 28 + 400); c.clip(); outline(g, c, 20); hairline(g, c); c.clip("evenodd");
+    c.save(); c.beginPath(); c.rect(-200, -400, 1100, g.eyeY - 28 + 400); c.clip(); outline(g, c, 20); face(g, c); c.clip("evenodd");
     c.fillStyle = css(t, .8); c.fillRect(-200, -400, 1100, 1200);
     for (let x = -g.W - 30; x < g.W + 30; x += 13) for (const [d, k, w] of [[0, .5, 4], [5, 1.15, 3]]) { c.strokeStyle = css(t, k, .85); c.lineWidth = w; c.beginPath(); c.moveTo(g.cx + x * .35 + d, g.topY - 40); c.quadraticCurveTo(g.cx + x * 1.05 + d, g.topY + 30, g.cx + x + d, g.eyeY); c.stroke(); }
     c.restore();
@@ -158,7 +162,7 @@ const FACES = (() => {
     if (p.style === "hat") { hat(g, p, c); return; }
     const tone = rgb(p.hairC), crop = p.style === "crop", lift = crop ? 7 : 17;
     c.save(); c.beginPath(); c.rect(-200, -400, 1100, g.eyeY - 28 + 400); c.clip();
-    outline(g, c, lift); hairline(g, c); c.fillStyle = css(tone, .62); c.fill("evenodd"); c.restore();
+    outline(g, c, lift); face(g, c); c.fillStyle = css(tone, .62); c.fill("evenodd"); c.restore();
     if (p.style === "curls") { curls(g, p, c, r, 640, false); return; }
     const part = g.cx + (p.part ?? -.3) * g.W, yEnd = g.eyeY - 30, w = g.half(yEnd);
     strands(c, r, tone, crop ? 520 : 380, (t, q) => {
