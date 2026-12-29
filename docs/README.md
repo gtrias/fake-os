@@ -115,6 +115,10 @@ Each system has a documentation post with the following structure:
 
 - [GUAITA](ghost-in-the-shell-1995.md): Tribute to the security console, the tracking map, the brain scan, and the keyboard, with its own name, texts, and people.
 
+### Cyberpunk 2077 (2020)
+
+- [CALITJA](cyberpunk-braindance.md): Tribute to the recording editor and the code matrix with its own name, scene, story, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:

@@ -34,6 +34,7 @@ static HTML/CSS/JS, served as-is.
 | BALANDRA | Tribute to the ship computer of *WALL·E* (2008) | `walle-axiom/` — available |
 | VETLLA | Tribute to the terminal of the Swan station, *Lost* (2004–2010) | `lost-swan/` — available |
 | GUAITA | Tribute to the computer screens of *Ghost in the Shell* (1995) | `ghost-in-the-shell-1995/` — available |
+| CALITJA | Tribute to the recording editor and the code matrix of *Cyberpunk 2077* (2020) | `cyberpunk-braindance/` — available |
 
 ## Archive / encyclopedia
 
