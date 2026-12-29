@@ -387,6 +387,10 @@ Each system has a documentation post with the following structure:
 
 - [TRIVET](2036-origin-unknown-arti.md): Homage to the assistant of the film, with its own name, mount, place, people, and texts: a tunnel of light in a white ball, and a machine that explains itself only when it is asked well.
 
+### Nauticrawl (2019)
+
+- [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
+
 ## Methodology
 
 All tributes follow the same methodology:
