@@ -407,6 +407,10 @@ Each system has a documentation post with the following structure:
 
 - [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
 
+### Black Mirror: Hated in the Nation (2016)
+
+- [SKEP](black-mirror-granular.md): Homage to the control desk of the robot bees, with its own name, bee, valley and texts: two hundred small machine bees, a late spring, and six evenings on which one group does not come home.
+
 ## Methodology
 
 All tributes follow the same methodology:

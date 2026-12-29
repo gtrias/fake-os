@@ -1,0 +1,93 @@
+<h1>SKEP — tribute to the bee control desk of Black Mirror</h1>
+<p class="subtitle">Two hundred small machine bees, a late spring, and one group that does not come home</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Black Mirror, season 3, episode 6: “Hated in the Nation”</td></tr>
+      <tr><th>Year</th><td>21 October 2016 (C)</td></tr>
+      <tr><th>Created by</th><td>Written by Charlie Brooker, directed by James Hawes (C). Production design by Painting Practice; screens by Simon Russell, with Erica McEwan as graphic art director (B).</td></tr>
+      <tr><th>System</th><td>The desk of the company that makes and watches robot bees: a dark screen of windows with curves, a running table and one bee in wire (A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions and colours were measured on four flat stills published by the makers (A-). Nothing could be seen in motion. The bee, the valley, the names, the texts and the evening are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#161616" title="windows (A-)"></span><span class="swatch" style="background:#16505e" title="marked line (A-)"></span><span class="swatch" style="background:#4fa0a4" title="peaks (A-)"></span><span class="swatch" style="background:#8a52b8" title="stems (A-)"></span><span class="swatch" style="background:#aefcff" title="legs of the bee (A-)"></span><span class="swatch" style="background:#e2cd2e" title="map marks (A-)"></span><span class="swatch" style="background:#c01722" title="map in red (A-)"></span></span>
+        #161616, #16505e, #4fa0a4, #8a52b8, #aefcff, #e2cd2e, #c01722, sampled on the stills (A-); the violet is a little brighter than in the compressed picture (I).</td></tr>
+      <tr><th>Typography</th><td>A thin monospace with a slashed zero, a terminal face in the table and the map, a geometric sans in the menu; not identified in any source. The tribute uses Share Tech Mono, VT323 and Montserrat, three open faces that look close to us (I).</td></tr>
+      <tr><th>Behavior</th><td>The visitor listens to eight groups, finds the one that is missing, reads the parts of one of its bees, finds the place on a map and says why they stay. By keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>black-mirror-granular/</code> · <a href="../black-mirror-granular/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In the episode, robot bees have taken over the work of the real ones, and a company watches them from a control room. Simon Russell made its screens as eight or ten videos that ran on real monitors during the shoot (B). The desk shows a window of code, a pile of dotted waves, a large graph with thin peaks, a soft hill of white lines and two-coloured stems, and a column of numbers. In another state one bee fills the desk, drawn in wire, with cyan legs and circles around it. A map shows where the bees are.</p>
+  <h3>How the interactive version works</h3>
+  <p>SKEP keeps the desk and leaves the story behind. A skep is an old straw beehive. This one belongs to a valley of our own, where two hundred small machine bees help the real ones through a late spring. Every stem of the large graph is a bee: violet is how far it went, grey is the way it has come back. At dusk the grey reaches the violet in seven groups. In one it does not.</p>
+  <p>The visitor then looks at one bee of that group. Six parts can be read, and the dial at the right shows how far a reading is from the usual. The line through the big circle is its last dance, read as real bees do it: up is the way to the sun, the angle is the way they went, and the length in seconds is the distance. On the map the visitor looks for the place that agrees with the dance, sees what the evening is like there, and says why they stay. There are six evenings with six reasons. One of them is an hour on a clock, which the sun turns into 15 degrees.</p>
+  <p>Nobody is hurt, and there is no hurry: a wrong answer costs twenty minutes and gives a hint. The hooks <code>window.SKEP.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Flat design stills, not frames of the episode: from the interview with Simon Russell on Pushing Pixels (<code>px</code>, 720 × 405) and from the site of Painting Practice (<code>pp</code>).</p>
+  <ul class="frames">
+    <li><code>px_console_waves</code>: the desk with code, dotted waves, the large graph and the table. The source of the first screen.</li>
+    <li><code>pp_console_bee</code>, 1440 × 810: the desk with the bee in wire, tools, circles, a scale and 25 small charts. The source of the second screen.</li>
+    <li><code>px_console_bee</code>: the same picture, smaller.</li>
+    <li><code>pp_map_yellow</code>, 2558 × 1440: a dark aerial view at a slant, with small yellow flags, yellow hexagons, nine buttons and two rulers.</li>
+    <li><code>px_map_red</code>: the same map from straight above, with white clouds around red cores.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a still without episode time · <span class="lbl lb">B</span> production material · <span class="lbl lc">C</span> third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Places and sizes of the windows, the menu, the title bars with two squares and two tiny lamps</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>px_console_waves, pp_console_bee; the menu is 9 px higher here, so that it can be pressed</td></tr>
+<tr><td>Outline of the white hill, the two rows of dots under it, the thin peaks, the dashed curve, the dotted waves</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>px_console_waves; the hill and the dots were read from its pixels by a script</td></tr>
+<tr><td>Table of nine columns that runs upwards</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the same rows stand four lines higher in the still of the bee; speed not known, own numbers</td></tr>
+<tr><td>Circles, dial, rulers and grid around the bee, 24 tools, 25 small charts</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>pp_console_bee; the icons and what they do are ours</td></tr>
+<tr><td>Grey wire body, cyan legs with bright joints, spread over the same area</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the bee itself was built again from nothing, with a face, fur, veined wings and baskets</td></tr>
+<tr><td>Point of view of the map: 36.8° down</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>solved from the size and the flattening of the hexagons in pp_map_yellow</td></tr>
+<tr><td>Yellow flags in three shapes with a number, hexagons, nine buttons, small table, search line, ring in pieces</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>pp_map_yellow; every building, road and place is our own</td></tr>
+<tr><td>White clouds with red cores, red buttons</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>px_map_red</td></tr>
+<tr><td>Eight to ten videos on real screens, some in a loop, some started by a button; the code was dressing</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>interview with Simon Russell</td></tr>
+<tr><td>Violet numbers as groups, stems as bees, circle as dance floor, scale as a reading</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the work does not say what they mean; this is our reading</td></tr>
+<tr><td>Dance of bees: angle from the sun, seconds as distance</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>real bees do this; that one second is a hundred metres is ours</td></tr>
+<tr><td>Name SKEP, the valley, the log, the six evenings, all names and texts</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the episode</td></tr>
+<tr><td>Hum of the groups, ring that calls them home</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the sounds of the episode are not known</td></tr>
+<tr><td>Question to switch the system off, bar that fills, map in green light over the ground</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>All movement. Only still pictures were allowed, so the slow swell of the hill, the speed of the table, the turn of the bee and the glide of the map are the tribute’s.</li>
+<li>How one screen changes into another. No source says it; here it is a cut.</li>
+<li>What the curves, numbers and circles mean. In the work they are dressing.</li>
+<li>That the yellow and the red map are two states of one screen. They could also be two versions.</li>
+<li>The three typefaces.</li>
+<li>The line at the bottom with the next step, and the cards over the desk, are additions of the tribute.</li>
+<li>Not built: the two states in which the system is switched off. They can be seen only in a video of a television on YouTube, and nothing is taken from there.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/black-mirror-granular.md</code></li>
+<li>Stills <code>px</code>: Pushing Pixels, <a href="https://www.pushing-pixels.org/2018/03/19/the-screens-of-black-mirror-interview-with-simon-russell.html">“The screens of Black Mirror”, interview with Simon Russell</a>, 19 March 2018</li>
+<li>Stills <code>pp</code>: Painting Practice, <a href="https://paintingpractice.com/portfolio/black-mirror/">Black Mirror</a></li>
+<li>Credits and date, as read by the dossier: <a href="https://en.wikipedia.org/wiki/Hated_in_the_Nation">Wikipedia, “Hated in the Nation”</a></li>
+<li>On the dance: <a href="https://en.wikipedia.org/wiki/Waggle_dance">Wikipedia, Waggle dance</a></li>
+<li>Typefaces: <a href="https://fonts.google.com/specimen/Share+Tech+Mono">Share Tech Mono</a>, <a href="https://fonts.google.com/specimen/VT323">VT323</a>, <a href="https://fonts.google.com/specimen/Montserrat">Montserrat</a>, SIL Open Font License 1.1</li>
+<li>Documentation post: <a href="black-mirror-granular.md">black-mirror-granular.md</a></li>
+  </ul>
+</section>
