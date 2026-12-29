@@ -155,9 +155,10 @@
     $("used").innerHTML = `<i style="width:${Math.min(100, used / TOTAL * 100)}%"></i><span>USED RAM: ${used}mb / ${TOTAL}mb</span><b>${live}</b>`;
     mb = narrow.matches ? .9 : $("blocks").clientHeight / (TOTAL - 15);
     for (const [pid, c] of cards) if (!S.procs.some((p) => p.pid === pid)) { c.el.remove(); cards.delete(pid); }
+    let fresh = false;
     for (const p of S.procs) {
       let c = cards.get(p.pid);
-      if (!c) { cards.set(p.pid, c = makeCard(p)); c.el.scrollIntoView?.({ block: "nearest" }); }
+      if (!c) { cards.set(p.pid, c = makeCard(p)); fresh = true; }
       c.el.classList.toggle("closing", p.state === "closing");
       c.el.style.height = `${Math.max(p.mem * mb, p.app === "shell" ? 38 : 0) * p.size}px`; c.el.style.setProperty("--keep", p.size);
       const text = p.app === "guide" ? S.step : p.app === "notes" ? S.notes.length + "n" : "";
@@ -166,6 +167,7 @@
         c.seen = text;
       }
     }
+    if (fresh) $("blocks").scrollTop = 1e6; // only the column moves, never the page
     $("no-room").hidden = !(S.noRoom > 0);
   }
   let look = { hi: "#00b0f0", tint: "16, 60, 80" };
@@ -227,7 +229,7 @@
     if (S.mode === "alarm") { alarm.innerHTML = `<svg></svg>Ask the provider for a new address<br>Provider:&nbsp;&nbsp;&nbsp; ${S.alarm.ip}<br>The attic:&nbsp;&nbsp; ${S.home}<br><span id="alarm-left"></span>`; FURGA_ART.sign(alarm.firstChild, "THEY FOUND THE ATTIC"); say(`They found the attic. Connect to the provider, ${S.alarm.ip}, get in and ask for a new address.`); }
     if (S.mode === "over") { dark.hidden = false; dark.innerHTML = `The line went quiet at the end.\n\nSomeone knocked. The attic was empty by then.\nWhat you had done up to your last finished job is still on the disk.\n\n${button("restart", "Start the machine again")}`; dark.querySelector("button").focus(); say("The time is over. Start the machine again."); }
     else if (!booting) { dark.hidden = S.mode !== "dark"; dark.textContent = S.mode === "dark" ? "line held from the other side\nmachine stopped\n\nstarting again..." : ""; }
-    if (!dark.hidden && narrow.matches) desk.scrollIntoView();
+    if ((S.mode === "dark" || S.mode === "over") && narrow.matches) desk.scrollIntoView(); // the black screen starts at the top
   }
 
   /* ---- start: own lines, about three seconds, any key passes ---- */
