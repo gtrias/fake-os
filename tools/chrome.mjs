@@ -44,8 +44,10 @@ export async function withChrome(work) {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}`;
   const profile = mkdtempSync(join(tmpdir(), PREFIX));
+  // A new profile gets the default extensions of Chrome some seconds after the start, and their installation cancels every
+  // request that is open at that moment (ERR_ABORTED): the page is then complete, but without its scripts, styles or pictures.
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars",
-    "--no-first-run", `--user-data-dir=${profile}`, "about:blank"], {
+    "--no-first-run", "--disable-extensions", `--user-data-dir=${profile}`, "about:blank"], {
     // Chrome leaves temporary files behind, so they go into the profile too. Relative: a socket path has 108 bytes at most.
     cwd: profile, env: { ...process.env, TMPDIR: "." }, stdio: ["ignore", "ignore", "pipe"],
   });
@@ -76,22 +78,41 @@ export async function withChrome(work) {
     });
     const target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
     const ws = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise((r) => { ws.onopen = r; });
     const waiting = new Map();
+    // No answer comes from a Chrome or a tab that has died: whoever waits, or asks later, gets the reason instead.
+    let dead = null;
+    const die = (why) => {
+      if (dead || closing) return;
+      dead = new Error(why);
+      for (const [, reject] of waiting.values()) reject(dead);
+      waiting.clear();
+    };
+    await new Promise((resolve, reject) => {
+      ws.onopen = resolve;
+      ws.onclose = async () => {
+        await Promise.race([gone, sleep(1000)]);
+        const end = chrome.signalCode ?? chrome.exitCode;
+        die(end === null ? "Chrome closed the connection" : `Chrome died during the work (${end})`);
+        reject(dead);
+      };
+    });
     const problems = []; // console errors, exceptions and requests to other hosts
     let id = 0;
     ws.onmessage = ({ data }) => {
       const m = JSON.parse(data);
       if (m.id) {
+        if (!waiting.has(m.id)) return; // the tab died, and this one was told
         const [resolve, reject] = waiting.get(m.id);
         waiting.delete(m.id);
         if (m.error) reject(new Error(m.error.message)); else resolve(m.result);
-      } else if (m.method === "Runtime.exceptionThrown") problems.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+      } else if (m.method === "Inspector.targetCrashed") die("The tab of Chrome crashed during the work");
+      else if (m.method === "Runtime.exceptionThrown") problems.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
       else if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") problems.push(JSON.stringify(m.params.args));
       else if (m.method === "Log.entryAdded" && m.params.entry.level === "error") problems.push(`${m.params.entry.text} ${m.params.entry.url ?? ""}`);
       else if (m.method === "Network.requestWillBeSent" && !/^(data|about|blob):/.test(m.params.request.url) && !m.params.request.url.startsWith(origin)) problems.push(`request to ${m.params.request.url}`);
     };
     const send = (method, params = {}) => new Promise((resolve, reject) => {
+      if (dead) { reject(dead); return; }
       waiting.set(++id, [resolve, reject]);
       ws.send(JSON.stringify({ id, method, params }));
     });
@@ -105,10 +126,11 @@ export async function withChrome(work) {
       for (let i = 0; i < 150; i++) {
         await sleep(50);
         if (await run(`document.readyState === "complete" && location.href !== "about:blank"`).catch(() => false)) return;
+        if (dead) throw dead;
       }
       throw new Error(`${path} did not load`);
     };
-    for (const domain of ["Page", "Runtime", "Log", "Network"]) await send(`${domain}.enable`);
+    for (const domain of ["Inspector", "Page", "Runtime", "Log", "Network"]) await send(`${domain}.enable`);
     return await work({ send, run, open, problems, origin });
   } finally {
     await close();
