@@ -151,6 +151,10 @@ Each system has a documentation post with the following structure:
 
 - [BECAINA](hypnospace-hypnos.md): Homage to the desktop and the browser of the game, with its own name, company, zones, pages, helper, pictures, and lettering.
 
+### Her Story (2015)
+
+- [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
+
 ## Methodology
 
 All tributes follow the same methodology:
