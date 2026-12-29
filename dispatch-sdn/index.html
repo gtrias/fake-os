@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALLBOARD — the evening desk · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and the list of keys are fiction-os chrome, not part of the screen. -->
+  <nav class="site-bar" aria-label="CALLBOARD">
+    <a href="../">← collection</a>
+    <strong>CALLBOARD</strong>
+    <a href="../docs/dispatch-sdn.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="help" aria-pressed="false" aria-controls="keys">Keys <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+    </div>
+  </nav>
+
+  <main id="desk">
+    <div id="screen">
+      <svg id="glass" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="top"></div>
+
+      <section id="map" aria-label="Halcyon Bay">
+        <div id="town">
+          <canvas id="city" aria-hidden="true"></canvas>
+          <canvas id="lit" aria-hidden="true"></canvas>
+          <div id="clouds" aria-hidden="true"></div>
+          <canvas id="dusk" width="384" height="216" aria-hidden="true"></canvas>
+          <svg id="ways" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+          <div id="pins"></div>
+        </div>
+      </section>
+      <svg id="edge" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="weather"></div>
+      <p id="said" role="status"><span></span></p>
+
+      <!-- An open call: three panels, and the crew between them in the order of the keyboard. -->
+      <section id="tape" class="panel" aria-label="Caller tape" hidden></section>
+      <section id="needs" class="panel" aria-label="What is needed" hidden></section>
+      <section id="crew" aria-label="Neighbours on the desk"></section>
+      <section id="call" class="panel" aria-label="Call" hidden></section>
+      <div id="send" class="panel" role="status" hidden></div>
+      <section id="fault" aria-label="Surge on the line" hidden></section>
+      <section id="sheet" class="panel" hidden></section>
+
+      <div id="side">
+        <button type="button" id="log" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM7 8h10v1.8H7zM7 12h10v1.8H7zM7 16h6v1.8H7z" fill-rule="evenodd"/></svg><kbd>L</kbd><span>Night log</span></button>
+        <button type="button" id="fast" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"/></svg><kbd>F</kbd><span>Faster</span></button>
+      </div>
+      <div id="foot"></div>
+      <div id="lines" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <section id="keys" aria-label="Keys" hidden>
+    <h2>Keys</h2>
+    <dl>
+      <dt><kbd>Tab</kbd> <kbd>Enter</kbd></dt><dd>next control, use it</dd>
+      <dt><kbd>C</kbd></dt><dd>answer the next call, or read the next report</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>caller tape: earlier, later; on the crew: next neighbour</dd>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>what is needed; between the map and the crew</dd>
+      <dt><kbd>1</kbd> … <kbd>8</kbd></dt><dd>put a neighbour on the call, or take them off</dd>
+      <dt><kbd>X</kbd></dt><dd>take everybody off</dd>
+      <dt><kbd>S</kbd></dt><dd>send them</dd>
+      <dt><kbd>N</kbd></dt><dd>show the skills as numbers</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>on the red screen: along the wire, and the arrows of a gate</dd>
+      <dt><kbd>L</kbd></dt><dd>night log</dd>
+      <dt><kbd>F</kbd></dt><dd>let the evening run faster</dd>
+      <dt><kbd>Esc</kbd></dt><dd>close</dd>
+    </dl>
+  </section>
+
+  <script src="city.js"></script>
+  <script src="people.js"></script>
+  <script src="calls.js"></script>
+  <script src="desk.js"></script>
+  <script src="line.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
