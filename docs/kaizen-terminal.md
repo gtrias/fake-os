@@ -94,7 +94,7 @@ node kaizen-terminal/capture.js <out-dir> [state ...]
 
 ## What the frames add to the dossier
 
-- **The machine's type is not italic.** On the corrected frames the letters of both voices stand upright. In the images as filmed both lean at the left and straighten towards the right: that is the camera and the curve of the glass. The tribute keeps a slant of 4° for the machine, as asked, in one variable, `--slant` in `style.css`; `0deg` removes it.
+- **The machine's type is upright, not italic.** On the corrected frames the letters of both voices stand straight. In the pictures as filmed both lean at the left and straighten towards the right: that lean is the angle of the camera and the curve of the glass. The tribute draws both upright.
 - **The typeface coincides with Ubuntu Mono Bold**, letter by letter and in its spacing.
 - **How the grid moves.** Orange letters are not read yet. The reading starts at the upper left and spreads; letters are green for a moment, then white, or red if they belong to a word. The words can be read while they are still orange. Our rule comes from that.
 - **The bars of 57.5 s are text**: 47 columns of `|`, with holes and signs, 21 lines high.
