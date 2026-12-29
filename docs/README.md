@@ -143,6 +143,10 @@ Each system has a documentation post with the following structure:
 
 - [RONDA](bsg-dradis.md): Homage to the contact radar, the jump, and the damage board, with its own name, ship, words, and figures.
 
+### Hacknet (2015)
+
+- [FURGA](hacknet-os.md): Homage to the hacker desktop, its ports, its memory and its trace, with its own name, machines, people, programs, and text.
+
 ## Methodology
 
 All tributes follow the same methodology:
