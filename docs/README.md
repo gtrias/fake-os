@@ -347,6 +347,10 @@ Each system has a documentation post with the following structure:
 
 - [TERNLINE](wing-commander.md): Homage to the green cockpit of the DOS game, with its own name, ship, people, places, and texts, faces that call at the wrong moment, and a hurt companion to bring home.
 
+### The Hunger Games: Mockingjay – Part 1 (2014)
+
+- [HOLDFAST](mockingjay-d13.md): Homage to the command screens of the film, with its own name, mountain, people, and texts, a round amber scope that hears footsteps, and a door that closes on whoever was counted wrong until it opens again.
+
 ### Pacific Rim: Uprising (2018)
 
 - [TANDEM VISOR](pacific-rim-uprising.md): Homage to the pilots' visor of the film, with its own name, machine, harbour, people, and texts: two halves that must move together, a lighthouse to raise, and a gate to shut before high water.
@@ -358,6 +362,7 @@ Each system has a documentation post with the following structure:
 ### Keep Talking and Nobody Explodes (2015)
 
 - [SIXBAY](ktane-bomb.md): Homage to the case with six bays of the game, with its own name, modules, rules, signs and texts: a training charge that throws paper, and a binder with one line that a former pupil changed.
+
 ### Doctor Who (2005–2010)
 
 - [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
