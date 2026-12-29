@@ -1,0 +1,41 @@
+/* OBAGA. The picture is a canvas; its controls are real buttons that lie over it, and the same actions are below. */
+:root { --night: #0d0b0d; --panel: #2f2a30; --line: #6b6570; --text: #efe9ee; --soft: #c4bcc6; --green: #1ac834; --ink: #07120a; --lamp: #e0621f; --sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+* { box-sizing: border-box; }
+html { background: var(--night); color-scheme: dark; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--night); color: var(--text); font: 16px/1.45 var(--sans); }
+main { flex: 1; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.stage { position: relative; flex: 1 1 auto; height: calc(100svh - 45px - 214px); min-height: 280px; overflow: hidden; background: #000; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#spots button { position: absolute; margin: 0; padding: 0; min-height: 0; border: 0; border-radius: 6px; background: none; color: transparent; font-size: 0; cursor: pointer; touch-action: manipulation; }
+#spots button:hover { background: rgba(255, 255, 255, .09); }
+#spots button[aria-disabled="true"] { cursor: default; background: none; }
+#spots button.wide:hover { background: none; }
+#spots button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 6px rgba(0, 0, 0, .75); }
+#spots button.wide:focus-visible { outline-offset: -6px; box-shadow: none; }
+
+.deck { min-height: 150px; padding: 12px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+#say { margin: 0 0 10px; max-width: 86ch; min-height: 1.45em; }
+#say:empty { visibility: hidden; }
+#acts { display: flex; flex-wrap: wrap; gap: 8px; }
+#acts button { min-height: 40px; padding: 7px 14px; background: #423b45; border: 1px solid var(--line); border-radius: 6px; color: inherit; font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+#acts button:hover { background: #544c58; border-color: var(--soft); }
+#acts button.main { background: var(--green); border-color: var(--green); color: var(--ink); }
+#acts button.main:hover { background: #3fe058; }
+#acts button.asked { color: var(--soft); font-weight: 400; }
+#know { margin: 10px 0 0; color: var(--soft); font-size: 14px; }
+#know b { color: var(--text); font-weight: 600; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+details { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--soft); }
+summary { cursor: pointer; min-height: 28px; }
+details p { max-width: 78ch; margin: 8px 0; }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: .9em; }
+
+@media (max-width: 700px) {
+  .stage { flex: none; height: clamp(250px, 46svh, 420px); }
+  .deck { flex: 1; }
+  #acts button { min-height: 44px; }
+}
