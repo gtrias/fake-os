@@ -1,10 +1,10 @@
 "use strict";
 /* Captures in headless Chrome, and whole visits by keyboard, by finger and with reduced motion.
    States are set through window.ESTOA, which is not part of the machine.
-   Usage: node stories-untold/capture.js <out-dir> [state ... | story | phone | calm | flash] */
+   Usage: node stories-untold/capture.js <out-dir> [state ... | story | phone | calm | flash | flat] */
 const fs = require("node:fs"), path = require("node:path");
 const [, , outDir, ...wanted] = process.argv;
-if (!outDir) { console.error("usage: node stories-untold/capture.js <out-dir> [state ... | story | phone | calm | flash]"); process.exit(2); }
+if (!outDir) { console.error("usage: node stories-untold/capture.js <out-dir> [state ... | story | phone | calm | flash | flat]"); process.exit(2); }
 
 const play = (...lines) => lines.map((l) => `E.enter(${JSON.stringify(l)});`).join(" ") + " E.settle(); E.begin();";
 const DARK = play("go in", "search coat", "light lamp", "look") + " G.mix = 0;";
@@ -92,7 +92,14 @@ async function main() {
       await page(1366, 768); const seen = await run(`(async () => { const E = ESTOA, c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d", { willReadFrequently: true }), out = [], take = (s) => { for (let i = 0; i < s * 20; i++) { E.step(.05); E.paint(); g.drawImage(document.getElementById("glass"), 0, 0, 16, 16); const d = g.getImageData(0, 0, 16, 16).data; let v = 0; for (let j = 0; j < d.length; j += 4) v += .2126 * (d[j] / 255) ** 2.2 + .7152 * (d[j + 1] / 255) ** 2.2 + .0722 * (d[j + 2] / 255) ** 2.2; out.push(v / 256); } }; E.hold(); E.boot(); take(9); E.begin(); for (const l of ["go in", "search coat", "light lamp"]) E.enter(l); E.G.say.at = 9; E.EVENTS.lampout(); take(5); E.EVENTS.tvoff(); take(10); return out; })()`);
       let most = 0; for (let i = 0; i + 20 <= seen.length; i++) { let n = 0, low = seen[i], high = seen[i], way = 0; for (const v of seen.slice(i, i + 20)) { low = Math.min(low, v); high = Math.max(high, v); if (way <= 0 && v - low > .1) { n++; way = 1; high = v; low = v; } else if (way >= 0 && high - v > .1) { n++; way = -1; low = v; high = v; } } most = Math.max(most, n); } ok(most <= 6, `flash: at most ${most} changes of light in one second (three flashes are six)`);
     }
+    if (all || rest.includes("flat")) { // a browser without WebGL 2
+      await send("Page.addScriptToEvaluateOnNewDocument", { source: `{ const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return kind === "webgl2" ? null : get.call(this, kind, ...more); }; }` });
+      await page(1366, 768); ok(await run("document.createElement('canvas').getContext('webgl2') === null"), "flat: there is no WebGL 2"); await key("x"); await sleep(100); await type("go in"); ok(await until("S.room !== 'landing'", 4000), "flat: the game answers"); await sleep(3000); await shot("flat"); await run("ESTOA.go('bench')"); await sleep(500); await shot("flat_bench");
+    }
     console.log(problems.length ? `PROBLEMS:\n${problems.join("\n")}` : "console: no errors, no outside requests"); if (problems.length) process.exitCode = 1;
+    finished = true;
   });
 }
+let finished = false;
+process.on("exit", () => { if (!finished) { console.error("FAIL the browser went away before the end"); process.exitCode = 1; } }); // else a closed socket ends node with 0
 main().catch((e) => { console.error(e); process.exit(1); });
