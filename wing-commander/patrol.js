@@ -152,7 +152,7 @@ const PATROL = (() => {
         s.heat = clamp(s.heat + (s.speed > 185 ? (s.speed - 175) * .055 : -1.5 + (s.speed > 160 ? .8 : 0)) * dt, 0, 100);
         if (s.heat >= 100 && !s.stopped) { s.stopped = true; event("lost"); say("stop"); } if (s.stopped && s.heat < 62) { s.stopped = false; say("again"); }
         if (s.stopped) s.heat -= 1.6 * dt; if (s.heat > 78 && quiet() && !s.stopped) once("hot"); if (s.air < 60 && quiet()) once("thin");
-        if (G.phase === "deck" && G.first) { if (G.guide >= 3) { to = PLACES.MANTELPIECE.p; cap = 170; if (dist(s.p, to) < 110) { s.landed = true; say("down"); return; } } else cap = Math.min(cap, 110); }
+        if (G.phase === "deck" && G.first) { if (G.guide >= 3) { to = PLACES.MANTELPIECE.p; cap = 170; s.lit = G.t; s.sees = true; if (dist(s.p, to) < 110) { s.landed = true; say("down"); return; } } else cap = Math.min(cap, 110); }
       }
       const v = sub(to, s.p), l = len(v) || 1, want = Math.min(cap, G.phase === "deck" && G.first ? cap : l < 700 ? m.speed * Math.min(1, .6 + l / 200) + l * .55 : 1e3); s.speed += clamp(want - s.speed, -130 * dt, 110 * dt); if (s.speed < 1) s.speed = Math.max(0, s.speed);
       const go = Math.min(l, s.speed * dt); for (let i = 0; i < 3; i++) s.p[i] += v[i] / l * go;
@@ -239,8 +239,8 @@ const PATROL = (() => {
       if (G.phase === "home" || (G.phase === "deck" && !said.has("deck"))) {
         if (s.stopped) return `His engine is off for a moment. Wait near him${k(" (S)")}.`; if (s.order === "hold") return `Siskin holds. Call him to your light${k(" (C, 1, 1)")}.`;
         if (!s.sees) return `He has lost your light. Slow down${k(" (S)")}, get him in the window and flash${k(" (F)")}.`;
-        if (G.target === "PIANO") return `Oake's piano drifts on the right. Put it in the sight and flash your lamp at it${k(" (F)")}, or leave it.`;
-        const n = Math.max(0, Math.ceil(sight() - (G.t - s.lit))); return `Lead Siskin home. He sees only your lamp: flash it${k(" (F)")} within ${n} s.${turn || (m.command > 190 ? " Over 190 his engine gets hot." : "")}`;
+        const n = Math.max(0, Math.ceil(sight() - (G.t - s.lit)));
+        if (G.target === "PIANO") return `Siskin needs your lamp${k(" (F)")} within ${n} s. Oake's piano is on the right: put it in the sight and flash, or leave it.`; return `Lead Siskin home. He sees only your lamp: flash it${k(" (F)")} within ${n} s.${turn || (m.command > 190 ? " Over 190 his engine gets hot." : "")}`;
       }
       if (G.first && !s.landed) return G.guide >= 3 ? "He is going in along your light. Hold still." : m.speed > 24 ? `Stop${k(" (S)")} with the door in the sight.` : `Flash along his way to the door${k(" (F)")}: ${G.guide} of 3.${turn}`;
       return `Fly in through the lit door, at 140 or less${m.command > 140 ? k(" (S)") : ""}.${turn}${s.landed ? "" : s.sees ? "" : ` He has lost your light: flash${k(" (F)")}.`}`;
@@ -253,7 +253,7 @@ const PATROL = (() => {
       if (s.hurt) r.push([G.told ? "His mother heard it from you. The deck was ready." : a.engines === 1 ? "His mother has a wire on her desk, with your name on it." : "His mother knew anyway. She counts engines."]);
       if (a.piano !== undefined) r.push([G.found ? "The piano is back on the Slow Margaret. It needs tuning." : G.look ? "The piano is still out there, somewhere behind you." : G.lamp ? "Oake burned his big lamp for you all the way." : "Somebody lost a piano. Nobody answered him."]);
       if (a.kettle !== undefined) r.push([a.kettle === 0 ? "The kettle was on. You had said it was off." : a.kettle === 1 ? "The kettle was on. It was his job, and he says so." : "The kettle was on. You never answered him about it."]);
-      r.push([d ? s.trust > 2 ? "\"Same time tomorrow, Fulmar? I will bring the soup.\"" : s.trust < 0 ? "\"You could say more, you know. It is dark out there.\"" : "\"Thank you for the light, Fulmar.\"" : "\"Next time, slower. But thank you.\"", "yellow"]); return r;
+      r.push([d ? s.trust > 2 ? "\"Same time tomorrow, Fulmar? I will bring the soup.\"" : s.lost > 2 ? "\"You kept going out, Fulmar. But you always came back.\"" : s.trust < 0 ? "\"You could say more, you know. It is dark out there.\"" : "\"Thank you for the light, Fulmar.\"" : "\"Next time, slower. But thank you.\"", "yellow"]); return r;
     };
     say("start");
     return { G, step, launch, answer, link, flash, speed, mendNext, aim, targets, choose, tug, hint, report, goal, goalName, place, off, most, sight, quiet, thick, take: () => G.events.splice(0), PLACES };
