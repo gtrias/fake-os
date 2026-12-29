@@ -367,6 +367,10 @@ Each system has a documentation post with the following structure:
 
 - [SIXBAY](ktane-bomb.md): Homage to the case with six bays of the game, with its own name, modules, rules, signs and texts: a training charge that throws paper, and a binder with one line that a former pupil changed.
 
+### Dispatch (2025)
+
+- [CALLBOARD](dispatch-sdn.md): Homage to the dispatch desk of the game, with its own name, town, people, calls and texts: an evening at the telephone of a harbour town, where the chance is true only for who has listened.
+
 ### Avenue 5 (2020)
 
 - [LUSTRE DECK](avenue5-bridge.md): Homage to the two bridges of the series, with its own name, ship, lettering and texts: seven golden screens that do nothing useful, and a small damp deck with the course, a red warning and a hull scan.
@@ -379,9 +383,17 @@ Each system has a documentation post with the following structure:
 
 - [MARGINALIA](silo-legacy.md): Homage to the archive tablet of the series, with its own name, reading room, books, covers, and texts: a shelf, a sheet, a count, and a ring, and a line that somebody left in the one book that was never lent.
 
+### Invasion (2021 series)
+
+- [PLUMELINE](invasion-jasa.md): Homage to the launch wall of the series, with its own name, launch place, rocket, crew, and texts: five desks to mend, a count, two calls, two burns, and a dish that hears the first words from orbit.
+
 ### Furious 7 (2015)
 
 - [SKYGLASS](furious7-gods-eye.md): Homage to the search machine of the film, with its own name, town, people, computed faces, lettering, and texts, a percentage that lies, and a friend to find after sixty years.
+
+### Descent (1995)
+
+- [SHAFTLINE](descent-pyrogx.md): Homage to the ship cockpit of the game, with its own name, ship, mine, people, tools, machine, lettering, and texts, a mine to fly through in every direction, and five people to bring out of it.
 
 ### 2036 Origin Unknown (2018)
 
@@ -394,6 +406,14 @@ Each system has a documentation post with the following structure:
 ### Ghostbusters: Frozen Empire (2024)
 
 - [COAX](ghostbusters-frozen-empire.md): Homage to the monitor of the extraction machine, with its own name, shop, people, guests, and texts: somebody small lives in a toaster, a coffee pot, and a clock, and comes out only when the machine is gentle.
+
+### Hardspace: Shipbreaker (2022)
+
+- [SLACKWATER](hardspace-shipbreaker-visor.md): Homage to the work visor and the scanner of the game, with its own name, ship, dock, lettering, people and texts: five lines to empty in the right order, five joints to cut cold, and a chess board that has been waiting for its owner.
+
+### HighFleet (2021)
+
+- [DUNEGLASS](highfleet-nav.md): Homage to the navigation console of the game, with its own name, badge, ship, map, people, and texts: a radio, a ruler, two bearings, and somebody to find where the lines cross.
 
 ## Methodology
 

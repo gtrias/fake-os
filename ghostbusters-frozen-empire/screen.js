@@ -8,10 +8,10 @@ const RULER = { top: 230, bottom: 724, left: 573, right: 629 }, RAMP = (p) => (p
 const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
 class Screen {
-  constructor(make) { this.make = make; this.still = make(1, 1); this.low = make(1, 1); this.lower = make(1, 1); this.tint = make(1, 1); this.key = ""; }
+  constructor(make) { this.make = make; this.still = make(1, 1); this.low = make(1, 1); this.lower = make(1, 1); this.key = ""; }
   fit(w, h, narrow) {
     if (w === this.w && h === this.h && narrow === this.a?.narrow) return; const a = this.a = narrow ? NARROW : FULL, [x, y, bw, bh] = a.box; this.w = w; this.h = h; this.k = Math.min(w / bw, h / bh); this.ox = (w - bw * this.k) / 2 - x * this.k; this.oy = (h - bh * this.k) / 2 - y * this.k; this.cx = x + bw / 2; this.cy = y + bh / 2; this.rx = bw / 2; this.ry = bh / 2; this.key = "";
-    for (const [c, d] of [[this.still, 1], [this.tint, 1], [this.low, 7], [this.lower, 26]]) { c.width = Math.max(1, Math.ceil(w / d)); c.height = Math.max(1, Math.ceil(h / d)); }
+    for (const [c, d] of [[this.still, 1], [this.low, 7], [this.lower, 26]]) { c.width = Math.max(1, Math.ceil(w / d)); c.height = Math.max(1, Math.ceil(h / d)); }
   }
   /* From units to the canvas, with the curve of the glass. */
   at(x, y) { const u = (x - this.cx) / this.rx, v = (y - this.cy) / this.ry; return [this.ox + (this.cx + (x - this.cx) * (1 - .013 * v * v)) * this.k, this.oy + (this.cy + (y - this.cy) * (1 - .021 * u * u)) * this.k]; }
@@ -92,8 +92,10 @@ class Screen {
   }
   /* The colours do not meet at the edges of the glass: red a little larger, blue a little smaller. */
   split(c) {
-    const { still, tint, w, h } = this, t = tint.getContext("2d"), parts = [["#f00", .0016], ["#0f0", 0], ["#00f", -.0016]].map(([color, s]) => { t.globalCompositeOperation = "source-over"; t.drawImage(still, 0, 0); t.globalCompositeOperation = "multiply"; t.fillStyle = color; t.fillRect(0, 0, w, h); const p = this.make(w, h); p.getContext("2d").drawImage(tint, -s * w - (s && Math.sign(s)) * .5, -s * h, w * (1 + 2 * s), h * (1 + 2 * s)); return p; });
-    c.fillStyle = "#000"; c.fillRect(0, 0, w, h); c.globalCompositeOperation = "lighter"; for (const p of parts) c.drawImage(p, 0, 0); c.globalCompositeOperation = "source-over";
+    const { w, h } = this, img = c.getImageData(0, 0, w, h), d = img.data, line = new Uint8ClampedArray(w * 4), last = w - 1, from = [], part = [];
+    for (let x = 0; x < w; x++) { const off = (x - w / 2) * .0032 - .5, r = Math.max(0, Math.min(last, x - off)), b = Math.max(0, Math.min(last, x + off)); from.push(Math.floor(r) * 4, Math.floor(b) * 4 + 2); part.push(r % 1, b % 1); }
+    for (let y = 0, o = 0; y < h; y++, o += w * 4) { line.set(d.subarray(o, o + w * 4)); for (let x = 0; x < w; x++) for (let k = 0; k < 2; k++) { const i = from[x * 2 + k], f = part[x * 2 + k], v = line[i]; d[o + x * 4 + k * 2] = f ? v + (line[i + 4] - v) * f : v; } }
+    c.putImageData(img, 0, 0);
   }
 
   /* ---- what moves ---- */
