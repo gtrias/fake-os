@@ -183,6 +183,10 @@ Each system has a documentation post with the following structure:
 
 - [ARNA](kaizen-terminal.md): Homage to the ship's terminal, its lock and its broken pictures, with its own name, ship, people, talk, figure, brand, and texts.
 
+### Alien: Isolation (2014)
+
+- [FRESSA](alien-isolation-terminals.md): Homage to the motion tracker, the green terminals and the rewiring console, with its own name, depot, people, plan, story, marks, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
