@@ -231,6 +231,10 @@ Each system has a documentation post with the following structure:
 
 - [SARGIT](yorha-system-menu.md): Homage to the system menu, its chips and its hacking game, with its own name, machine, orchard, archive, shapes, and texts.
 
+### Doom (2016)
+
+- [RESCLOSA](uac-terminal.md): Homage to the wall relay and base terminals of the game, with its own name, station, people, accident, map, icons, and texts.
+
 ## Methodology
 
 All tributes follow the same methodology:
