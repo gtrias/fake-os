@@ -243,6 +243,10 @@ Each system has a documentation post with the following structure:
 
 - [CORRIOL](cuff-links.md): Homage to the wrist map of the game, with its own name, computed relief, houses, people, things, signs, lettering, and texts, and three errands to walk.
 
+### Westworld (1973)
+
+- [CALIU](westworld-gunslinger-pov.md): Homage to the block vision of the robot, with its own name, park, people, machines, animals, and texts, two kinds of sight, and five lost visitors to find before the gate closes.
+
 ## Methodology
 
 All tributes follow the same methodology:
