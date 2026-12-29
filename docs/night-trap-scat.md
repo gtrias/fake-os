@@ -38,6 +38,7 @@ Four minutes and twelve seconds, with one moment every twenty seconds. Ten times
 | Action | Key | Pointer |
 |---|---|---|
 | Begin, continue | `Enter` | the words on the glass |
+| Begin in a room | `1` to `8`, or `Enter` on it | its small picture |
 | Open a room | `1` to `8`, arrows | its small picture |
 | Keep the picture | `Space` | the button, or the glass |
 | Next filter | `C` | the button, or the bar |
@@ -66,7 +67,9 @@ night-trap-scat/
 
 - **Measured, not guessed.** The screenshots are flat captures of 1280 × 720, so there is no perspective to correct. All places in `desk.js` are in those points. The recordings show the monitor 5 % larger; the comparison takes that into account.
 - **A second is a second.** Each figure has a list of times, places and poses. Room and second give the picture, so the small pictures, the large one and the album need no memory.
-- **Walls once.** Walls and furniture are painted once for each size. People, lamps and things are drawn on top, up to 24 times a second; the small pictures take turns.
+- **Paint only what moves.** The desk stands still on one canvas; the glass and the strip have small canvases of their own over it. Each room is kept twice, bare and with its light, and only the strips with somebody in them are painted again, up to 24 times a second. An empty room costs nothing. The small pictures take turns, and those without news are left out.
+- **A key goes first.** The picture after a key paints the glass and the strip; the desk and the small pictures follow in the next one. Walls that nobody has seen yet are made ready while nothing else happens.
+- **No silent button.** A button that would do nothing is off, and Tab leaves it out. Before the party, a room begins it there. A sentence said twice is told again to a screen reader and lights up.
 - **1992.** The picture is drawn with 168 × 104 points and six steps for each colour, with an ordered pattern.
 - **Weak graphics.** No WebGL. When a picture takes long, there are fewer pictures, then fewer points; above 400 ms it goes down at once. On hold, at the start and in the album nothing is drawn.
 - **`prefers-reduced-motion`:** one still picture a second, no flash, still snow, and a bar that fills slowly instead of running.

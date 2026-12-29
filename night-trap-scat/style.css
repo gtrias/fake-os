@@ -9,7 +9,12 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
 #stage { position: relative; flex: none; margin: 0 auto; }
-#stage.loose #screen { mask-image: linear-gradient(to right, #0000, #000 5%, #000 95%, #0000); }
+/* a wide window: the cellar fades into the page */
+#stage.loose::before, #stage.loose::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 5%; background: linear-gradient(to right, #000, #0000); pointer-events: none; }
+#stage.loose::after { left: auto; right: 0; transform: scaleX(-1); }
+#tube, #strip { position: absolute; pointer-events: none; }
+.plate #screen { image-rendering: pixelated; }
+.plate :is(#tube, #strip) { display: none; }
 #screen { display: block; width: 100%; height: 100%; }
 #stage button { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
 #menu button { color: transparent; font-size: 1px; }
@@ -22,9 +27,13 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 #where { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pale); }
 #say { margin: 0; max-width: 62ch; text-wrap: pretty; }
 #say.now { color: #fff; font-weight: 700; }
+#say.again { animation: again .7s; }
+@keyframes again { 30% { color: var(--green); } }
 #tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 #tools button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: 4px; background: #151716; text-align: left; white-space: nowrap; }
-#tools button:hover { background: #222524; border-color: #6b706b; }
+#tools button:disabled { opacity: .45; cursor: default; }
+#rooms button:disabled { cursor: default; }
+#tools button:enabled:hover { background: #222524; border-color: #6b706b; }
 #tools kbd { float: right; margin-left: 12px; font: 12px/22px ui-monospace, monospace; color: var(--soft); }
 #tools #shoot { border-color: #1a7a38; background: #0b2413; }
 #tools #shoot.now { background: var(--green); border-color: var(--green); color: #04160a; font-weight: 700; }

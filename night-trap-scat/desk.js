@@ -74,36 +74,43 @@
 
   /* The picture of one room, on any place. */
   function view(g, G, V, room, x, y, w, h, k) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); g.scale(w / I.W, h / I.H); const party = lounge(G, room), t = party ? P.ASK + (G.phase === "end" ? 6 : V.clock) : second(G, room); I.paint(g, room, V.calm ? Math.floor(t) : t, { k, calm: V.calm, party }); g.restore(); }
-  let glass = null; const lines = () => { if (!glass) { glass = document.createElement("canvas"); glass.width = 4; glass.height = 417; const q = glass.getContext("2d"); for (let i = 0; i < 417; i += 2) box(q, 0, i, 4, 1, "#00000018"); } return glass; };
+  /* Small pictures that are made once: the lines of the glass, words with a dark edge. */
+  const made = new Map(), once = (id, w, h, f) => { let c = made.get(id); if (!c) { if (made.size > 5) made.clear(); c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); f(c.getContext("2d")); made.set(id, c); } return c; };
+  const lines = (w, h) => once("lines" + w + "/" + h, w, h, (q) => { q.scale(1, h / 417); for (let i = 0; i < 417; i += 2) box(q, 0, i, w, 1, "#00000018"); });
   const dead = (G) => G.hold || G.phase === "wait";
 
+  /* The glass. The canvas is exactly as large as the tube; nothing is painted when nothing on it has changed. */
   function tube(g, G, V, L, k) {
+    const still = !dead(G) && !P.snow(G) && !lounge(G, G.room) && I.still(G.room, second(G, G.room)), now = dead(G) ? ["off", G.hold, V.menu].join() : P.snow(G) ? "snow" + (V.calm ? 0 : V.tick) : still ? [still, G.phase, P.lost(G), G.flash < .3 && G.flash].join() : ""; if (now && now === V.glass) return; V.glass = now;
+    const s = g.canvas.width / L.tube[2]; g.setTransform(s, 0, 0, s, -L.tube[0] * s, -L.tube[1] * s);
     const [x, y, w, h] = L.tube, [size, ...at] = L.menu;
     const u = h / 417; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
     if (dead(G)) { const c = g.createRadialGradient(x + w * .5, y + h * .47, 0, x + w * .5, y + h * .47, w * .62); c.addColorStop(0, "#353735"); c.addColorStop(.5, "#262726"); c.addColorStop(1, "#181818"); g.fillStyle = c; g.fillRect(x, y, w, h);
       const rows = G.hold ? ["FEED ON HOLD", "CONTINUE", "NEW PARTY"] : ["WALLFLOWER", "BEGIN"], R = x + w * .96, z = size * u; rows.forEach((s, i) => { text(g, s, R, y + h * at[i], z, LETTER, 1, 3); if (i - 1 === V.menu) text(g, ">", R - width(s, z) - z * .7, y + h * at[i], z, LETTER, 1, 3); });
     } else if (P.snow(G)) I.snow(g, x, y, w, h, V.calm ? 0 : V.tick);
     else {
-      view(g, G, V, G.room, x, y, w, h, k); const say = (s, c) => { for (let i = 0; i < 3; i++) text(g, s, x + w * .974, y + 16 * u, 16.5 * u, "#1a0508", 1, 9 * u * V.k); text(g, s, x + w * .974, y + 16 * u, 16.5 * u, c, 1); }; if (P.lost(G)) say("LINK LOST", RED); if (G.phase === "ask") say("WHERE IS THE CAKE?", PALE);
+      view(g, G, V, G.room, x, y, w, h, k); const say = (words, c) => { const tag = once(words + s, w * s, 50 * u * s, (q) => { q.scale(s, s); for (let i = 0; i < 3; i++) text(q, words, w * .974, 16 * u, 16.5 * u, "#1a0508", 1, 9 * u * s); text(q, words, w * .974, 16 * u, 16.5 * u, c, 1); }); g.drawImage(tag, x, y, tag.width / s, tag.height / s); }; if (P.lost(G)) say("LINK LOST", RED); if (G.phase === "ask") say("WHERE IS THE CAKE?", PALE);
       const f = G.flash; if (f < .3 && !V.calm) { g.globalAlpha = 1 - f / .3; box(g, x, y, w, h, "#fff"); g.globalAlpha = 1; }
     }
-    /* the lines of the glass */ g.drawImage(lines(), x, y, w, h); g.restore();
+    g.drawImage(lines(g.canvas.width, g.canvas.height), x, y, w, g.canvas.height / s); g.restore();
   }
 
-  function strip(g, G, V, L, k) {
-    const off = dead(G), noise = off || P.lost(G), marked = V.over ?? (V.marked ? G.room : null);
-    L.rooms.forEach(([x, y, w, h], i) => { if (noise) { I.snow(g, x, y, w, h, i * 3 + (V.calm || off ? 0 : V.tick)); return; } const c = V.small[i]; if (c) g.drawImage(c, x, y, w, h); box(g, x, y, w, h, "#00000030"); if (marked === i || (V.over == null && G.room === i)) { g.globalAlpha = .55; box(g, x, y, w, h, "#f4f0f4"); g.globalAlpha = 1; } });
-    const [ma, mb] = L.count, cy = L.count[2], ch = L.count[3]; text(g, "MOMENTS", ma[0], cy, ch, PALE); text(g, two(P.begun(G)), ma[1], cy, ch, GREEN, 1); text(g, "KEPT", mb[0], cy, ch, PALE); text(g, two(G.kept.size), mb[1], cy, ch, GREEN, 1); if (off) return;
-    text(g, time(G.t), L.clock[0], L.clock[1], L.clock[2], GREEN, 0, 2, true);
-    const [px, py, pw, ph] = L.pill, w = Math.max(9, pw * G.charge), c = G.charge < 1 && G.charge > .92 ? "#c8b808" : "#10c808"; g.save(); g.shadowColor = c; g.shadowBlur = 7; round(g, c, px - w / 2, py - ph / 2 + 1, w, ph - 3, 5); g.restore();
-    const [bx, by, bw, bh] = L.bar, col = P.LAMPS[G.filter][1]; P.bar(G, V.calm).forEach((v, i) => { if (v < .02) return; g.globalAlpha = Math.min(1, v); box(g, bx + i * bw, by, bw, bh, col); g.globalAlpha = 1; box(g, bx + i * bw + bw - 1.6, by, 1.6, bh, "#0008"); });
+  /* The strip. Each part is painted again only when it has changed; a new canvas forgets them all. */
+  function strip(g, G, V, L) {
+    const off = dead(G), lost = P.lost(G), mode = [L.name, off, lost].join(); if (V.mode !== mode) { V.mode = mode; V.parts = {}; const [x, y, w, h] = L.black; box(g, x - 2, y - 2, w + 4, h + 4, BLACK); }
+    const part = (id, now, x, y, w, h, f) => { if (V.parts[id] === now) return; V.parts[id] = now; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); box(g, x, y, w, h, BLACK); f(); g.restore(); };
+    L.rooms.forEach(([x, y, w, h], i) => { if (off || lost) return part("room" + i, V.calm || off ? 0 : V.tick, x, y, w, h, () => I.snow(g, x, y, w, h, i * 3 + (V.calm || off ? 0 : V.tick))); const c = V.small[i], lit = (V.over ?? G.room) === i; part("room" + i, [c?.version, lit].join(), x, y, w, h, () => { if (c) g.drawImage(c, x, y, w, h); box(g, x, y, w, h, "#00000030"); if (lit) { g.globalAlpha = .55; box(g, x, y, w, h, "#f4f0f4"); g.globalAlpha = 1; } }); });
+    const [ma, mb, cy, ch] = L.count, begun = P.begun(G); part("count", begun + "/" + G.kept.size, ma[0] - 3, cy - 3, mb[1] - ma[0] + 6, ch + 6, () => { text(g, "MOMENTS", ma[0], cy, ch, PALE); text(g, two(begun), ma[1], cy, ch, GREEN, 1); text(g, "KEPT", mb[0], cy, ch, PALE); text(g, two(G.kept.size), mb[1], cy, ch, GREEN, 1); }); if (off) return;
+    const [tx, ty, th] = L.clock; part("clock", time(G.t), tx - 5, ty - 5, th * 3.46 + 10, th + 9, () => text(g, time(G.t), tx, ty, th, GREEN, 0, 2, true));
+    const [px, py, pw, ph] = L.pill, w = Math.round(Math.max(9, pw * G.charge) * 2) / 2, c = G.charge < 1 && G.charge > .92 ? "#c8b808" : "#10c808"; part("pill", w + c, px - pw / 2 - 14, py - ph / 2 - 8, pw + 28, ph + 15, () => { g.shadowColor = c; g.shadowBlur = 7; round(g, c, px - w / 2, py - ph / 2 + 1, w, ph - 3, 5); });
+    const [bx, by, bw, bh] = L.bar, col = P.LAMPS[G.filter][1], bar = P.bar(G, V.calm).map((v) => Math.round(Math.min(1, v) * 100) / 100); part("bar", bar + col, bx, by, bw * 9, bh, () => bar.forEach((v, i) => { if (v < .02) return; g.globalAlpha = v; box(g, bx + i * bw, by, bw, bh, col); g.globalAlpha = 1; box(g, bx + i * bw + bw - 1.6, by, 1.6, bh, "#0008"); }));
   }
 
-  /* The desk and the plan are painted again only when something on them changes; the glass and the strip each time. */
-  function draw(g, G, V, L, k) {
-    const at = G.phase === "last" || G.phase === "end" ? 3 : dead(G) ? -1 : G.room, green = G.flash < 1 && !V.calm, now = [L.name, k, at, G.hold, green && G.flash].join(); if (now !== V.desk) { V.desk = now; g.drawImage(still(L, k), 0, 0, L.W, L.H); if (L.paper) { if (G.hold) { I.snow(g, 1003, 291, 128, 88, 2); g.fillStyle = "#0006"; g.fillRect(1003, 291, 128, 88); } else plan(g, at, 1009, 302, 1, 3.4); } if (L.paper && green) flare(g, G); } else { const [x, y, w, h] = L.black; box(g, x, y + 1, w, h - 2, BLACK); }
-    tube(g, G, V, L, k); strip(g, G, V, L, k);
+  /* The desk and the small plan: painted when the room changes, and in eight steps while the flash fades. */
+  function desk(g, G, V, L, k) {
+    const at = G.phase === "last" || G.phase === "end" ? 3 : dead(G) ? -1 : G.room, fade = V.calm ? 1 : Math.min(1, Math.floor(G.flash * 8) / 8), now = [L.name, k, at, G.hold, L.paper && fade].join(); if (now === V.desk) return; V.desk = now;
+    g.drawImage(still(L, k), 0, 0, L.W, L.H); if (!L.paper) return; if (G.hold) { I.snow(g, 1003, 291, 128, 88, 2); g.fillStyle = "#0006"; g.fillRect(1003, 291, 128, 88); } else plan(g, at, 1009, 302, 1, 3.4); if (fade < 1) flare(g, fade);
   }
-  function flare(g, G) { g.save(); g.globalAlpha = .5 * (1 - G.flash); g.globalCompositeOperation = "screen"; const s = g.createRadialGradient(640, 690, 20, 640, 690, 620); s.addColorStop(0, "#60ff50"); s.addColorStop(1, "#00200000"); g.fillStyle = s; g.beginPath(); g.rect(0, 656, 1280, 64); g.rect(0, 0, 326, 656); g.rect(971, 0, 309, 656); g.fill(); g.restore(); }
-  root.DESK = { WIDE, TALL, draw, view, text, width, time, two, GREEN, PALE, plan };
+  function flare(g, fade) { g.save(); g.globalAlpha = .5 * (1 - fade); g.globalCompositeOperation = "screen"; const s = g.createRadialGradient(640, 690, 20, 640, 690, 620); s.addColorStop(0, "#60ff50"); s.addColorStop(1, "#00200000"); g.fillStyle = s; g.beginPath(); g.rect(0, 656, 1280, 64); g.rect(0, 0, 326, 656); g.rect(971, 0, 309, 656); g.fill(); g.restore(); }
+  root.DESK = { WIDE, TALL, desk, tube, strip, shell: still, view, text, width, time, two, GREEN, PALE, plan };
 })(globalThis);

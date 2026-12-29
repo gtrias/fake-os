@@ -218,16 +218,43 @@
   };
   const table = (g) => { const y = 334; poly(g, "#d8cdb4", 270, y - 12, 432, y - 12, 452, y + 6, 250, y + 6); box(g, 250, y + 6, 202, 7, "#8c8068"); };
 
-  /* ---- walls once, then the people of that second ---- */
-  const kept = new Map(), layer = (room, k) => { const id = room + "/" + k.toFixed(3); let c = kept.get(id); if (!c) { c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const g = c.getContext("2d"); g.scale(k, k); BACK[room](g); kept.set(id, c); if (kept.size > 26) kept.delete(kept.keys().next().value); } return c; };
+  /* ---- what stands still is kept, also with its light; only the strips with something that moves are painted again ---- */
+  const sheet = (k) => { const c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const g = c.getContext("2d", { alpha: false }); g.scale(k, k); return [c, g]; };
+  const keep = (map, id, most, make) => { let v = map.get(id); if (v) { map.delete(id); } else { v = make(); if (map.size >= most) map.delete(map.keys().next().value); } map.set(id, v); return v; };
+  const walls = new Map(), scenes = new Map(), shades = new Map(), lay = (g, c, k) => g.drawImage(c, 0, 0, c.width / k, c.height / k);
+  const wall = (room, k) => keep(walls, room + "/" + k, 26, () => { const [c, g] = sheet(k); BACK[room](g); return c; });
+  const corners = (dark, k) => keep(shades, dark + "/" + k, 6, () => { const c = document.createElement("canvas"); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k); const g = c.getContext("2d"); g.scale(k, k); const v = g.createRadialGradient(285, 210, 150, 285, 210, 380); v.addColorStop(0, "#0000"); v.addColorStop(1, dark ? "#05070fdd" : "#0a0508a6"); box(g, 0, 0, W + 1, H + 1, v); return c; });
+  /* The state of the furniture at a second, behind and before the people; null while it moves. */
+  const BEHIND = { 0: (t) => t < 11.6 ? 0 : t < 17 ? null : t < 217.6 ? 1 : t < 500 ? 2 : 3, 3: (t) => +(t >= 213 && t < 226), 4: (t) => t > 55 && t < 206 ? null : t < 51.6 ? 0 : t < 91 ? 1 : 2, 5: (t) => t >= 152 ? 2 : +(t > 108 && t < 112.6) };
+  const BEFORE = { 1: (t) => [t < 30.9, t < 131, t > 40 && t < 132, t > 221, clamp(Math.floor((t - 235.4) * 4), 0, 9)].join(), 3: (t) => t >= 36 ? 2 : t >= 31.8 && t < 33.4 ? null : +(t < 31.8 && t > 21), 4: (t) => t < 190.5 ? 0 : null, 7: (t) => t >= 186 ? null : [t >= 170, t >= 171.7 && t < 173.6, t < 164].join() };
+  const ALL = [0, 0, W, H], MACHINE = [292, 150, 196, 216];
+  const reach = (who, f) => { if (who === "dog") return [f.x - 110, 210, 220, 207]; const wide = f.hold === "torch" ? 300 : f.hold === "lamp" ? 240 : 165, top = f.way || f.hold === "umbrella" || f.hold === "lamp" || f.hold === "torch" ? 0 : 45; return [f.x - wide, top, wide * 2, H - top]; };
+  function scene(room, t, party) {
+    const behind = BEHIND[room] ? BEHIND[room](t) : 0, before = party || !BEFORE[room] ? 0 : BEFORE[room](t), moves = [];
+    if (party || before === null || (behind === null && room !== 4)) moves.push(ALL); else { if (behind === null) moves.push(MACHINE); for (const w of P.TRACKS) if (w.room === room) { const f = find(w, t); if (f && f.name !== "buried") moves.push(reach(w.who, f)); } }
+    return { behind, before, moves };
+  }
+  /* A name for a picture in which nothing moves, or "" */
+  const still = (room, t, party = false) => { const s = scene(room, t, party); return s.moves.length ? "" : [room, P.lampAt(t), room === 7 && t < 72, s.behind, s.before].join("/"); };
+
+  function people(g, room, t, calm, party) {
+    if (party) { g.save(); GROUPS(g, t); g.restore(); return; }
+    const who = P.TRACKS.filter((w) => w.room === room); if (room === 7) table(g);
+    if (room === 2) { for (const w of who) { const f = find(w, t); if (f?.way) figure(g, w, t, calm); } FRONT[2](g, t); for (const w of who) { const f = find(w, t); if (f && !f.way) figure(g, w, t, calm); } return; }
+    if (room === 3 && t >= P.CONGA[0] && t < P.CONGA[1]) conga(g, t, who); else who.forEach((w) => figure(g, w, t, calm)); FRONT[room]?.(g, t, calm);
+  }
   function paint(g, room, t, { k = 1, calm = false, party = false, colour = P.LAMPS[party ? 0 : P.lampAt(t)][1] } = {}) {
-    g.save(); g.drawImage(layer(room, k), 0, 0, W, H); const dark = room === 7 && t < 72 && !party; MID[room]?.(g, t);
-    lamps(g, room, colour, !dark); const who = [];
-    if (party) { g.save(); GROUPS(g, t); g.restore(); } else {
-      for (const track of P.TRACKS) if (track.room === room) who.push(track); if (room === 7) table(g); if (room === 2) { for (const w of who) { const f = find(w, t); if (f?.way) figure(g, w, t, calm); } FRONT[2](g, t); for (const w of who) { const f = find(w, t); if (f && !f.way) figure(g, w, t, calm); } } else {
-        if (room === 3 && t >= P.CONGA[0] && t < P.CONGA[1]) conga(g, t, who); else who.forEach((w) => figure(g, w, t, calm)); FRONT[room]?.(g, t, calm); } }
+    const dark = room === 7 && t < 72 && !party, { behind, before, moves } = scene(room, t, party), key = [colour, dark, behind, before, party].join(), id = room + "/" + k;
+    let s = keep(scenes, id, 14, () => ({})); if (s.key !== key) { s.key = key; s.lit = false; s.c ??= sheet(k); s.d ??= sheet(k); const q = s.c[1]; lay(q, wall(room, k), k); if (behind !== null) MID[room]?.(q, t); if (behind !== null || room === 4) lamps(q, room, colour, !dark); }
     /* the light of the paper lamps lies over everything */
-    g.globalCompositeOperation = "soft-light"; g.globalAlpha = dark ? 0 : room === 7 ? .3 : .34; box(g, 0, 0, W, H, colour); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; const v = g.createRadialGradient(285, 210, 150, 285, 210, 380); v.addColorStop(0, "#0000"); v.addColorStop(1, dark ? "#05070fdd" : "#0a0508a6"); box(g, 0, 0, W, H, v); g.restore();
+    const light = (q) => { if (!dark) { q.globalCompositeOperation = "soft-light"; q.globalAlpha = room === 7 ? .3 : .34; box(q, 0, 0, W, H, colour); q.globalCompositeOperation = "source-over"; q.globalAlpha = 1; } lay(q, corners(dark, k), k); };
+    const whole = moves.includes(ALL) || moves.reduce((a, m) => a + m[2] * m[3], 0) > W * H * 1.6; g.save();
+    if (!whole) {
+      if (!s.lit) { s.lit = true; const q = s.d[1]; q.save(); lay(q, s.c[0], k); if (room === 7) table(q); FRONT[room]?.(q, t, calm); light(q); q.restore(); }
+      lay(g, s.d[0], k); if (!moves.length) return g.restore();
+      const m = g.getTransform(), X = (x) => (Math.round(x * m.a + m.e) - m.e) / m.a, Y = (y) => (Math.round(y * m.d + m.f) - m.f) / m.d; g.beginPath(); for (const [x, y, w, h] of moves) { const a = X(x), b = Y(y); g.rect(a, b, X(x + w) - a, Y(y + h) - b); } g.clip();
+    }
+    lay(g, s.c[0], k); if (behind === null) { MID[room](g, t); if (room !== 4) lamps(g, room, colour, !dark); } people(g, room, t, calm, party); light(g); g.restore();
   }
   function conga(g, t, who) {
     const line = P.LINE.map((w, i) => { const a = -(t - P.CONGA[0]) * .62 - Math.PI * .7 + i * .5, x = 285 + Math.cos(a) * 205, far = Math.sin(a); return { w, x, y: 372 + far * 24, s: far, dir: Math.sin(a) > 0 ? -1 : 1 }; }); const rest = who.filter((w) => !P.LINE.includes(w.who)); for (const o of line.sort((a, b) => a.s - b.s)) { if (o.s > 0 && rest.length) { rest.splice(0).forEach((w) => figure(g, w, t)); } const w = Math.sin(t * 7); person(g, o.w, o.x, o.y, o.dir, { ...pose("walk", t * .9, 0), a: [92, 6], b: [84, 8], l: [26 * w, w > 0 ? -20 : 0], up: 5 * Math.abs(w), mouth: "o" }, "", t); } rest.forEach((w) => figure(g, w, t));
@@ -236,5 +263,5 @@
 
   /* Snow on a tube. */
   let flakes = null; const snow = (g, x, y, w, h, n = 0) => { if (!flakes) { flakes = document.createElement("canvas"); flakes.width = flakes.height = 256; const q = flakes.getContext("2d"), d = q.createImageData(256, 256); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s % 256 < 120 ? s % 70 : 60 + s % 170; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } q.putImageData(d, 0, 0); } g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.imageSmoothingEnabled = false; const ox = Math.floor(rnd(n) * 200), oy = Math.floor(rnd(n + 9) * 200); for (let a = -ox; a < w; a += 256) for (let b = -oy; b < h; b += 256) g.drawImage(flakes, x + a, y + b); g.restore(); };
-  root.PICTURES = { W, H, paint, snow, box, poly, oval, line, round, down, across, glow, rnd, clamp, mix, person, pose, dog };
+  root.PICTURES = { W, H, paint, still, wall, snow, box, poly, oval, line, round, down, across, glow, rnd, clamp, mix, person, pose, dog };
 })(globalThis);

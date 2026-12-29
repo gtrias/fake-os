@@ -114,7 +114,7 @@
     return past ? past.after : "";
   }
 
-  function begin(G) { if (G.phase !== "wait") return; G.phase = "run"; return say(G, "begin", "The first guests are at the door. Watch the small pictures."); }
+  function begin(G, room = BOOT) { if (G.phase !== "wait") return; G.phase = "run"; G.room = room; return say(G, "begin", (room === BOOT ? "" : `You begin in the ${ROOMS[room].toLowerCase()}. `) + "The first guests are at the door. Watch the small pictures."); }
 
   function step(G, dt) {
     if (G.hold) return;
@@ -139,7 +139,7 @@
       if (room !== BOOT) { G.tries++; return say(G, "wrong", WRONG[room] + " Try another room."); }
       G.phase = "last"; G.room = LOUNGE; G.t = ASK; return say(G, "found", "Under the coats, in a yellow hat box! Biscuit lets you pass. The lamps go back to honey, and everybody runs to the lounge. One last picture.");
     }
-    if (same) return;
+    if (same) return say(G, "same", overheard(G) || `You are looking at the ${ROOMS[room].toLowerCase()} already.`);
     return say(G, "room", overheard(G));
   }
 

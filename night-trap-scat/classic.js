@@ -34,14 +34,13 @@
     g.drawImage(film, x, y);
   }
   function draw(out, G, V, L, k) {
-    if (!plate || plate.height !== L.H) { plate = document.createElement("canvas"); plate.width = L.W; plate.height = L.H; } const g = plate.getContext("2d"); box(g, 0, 0, L.W, L.H, "#303030"); groove(g, 20); groove(g, 146); groove(g, L.H - 18); for (const x of [11, 18, 234, 241]) for (const y of [15, 152, L.zoom > 1 ? 208 : 201, L.H - 12]) screw(g, x, y);
+    if (!plate || plate.height !== L.H) { plate = document.createElement("canvas"); plate.width = L.W; plate.height = L.H; const p = plate.getContext("2d"); box(p, 0, 0, L.W, L.H, "#303030"); groove(p, 20); groove(p, 146); groove(p, L.H - 18); for (const x of [11, 18, 234, 241]) for (const y of [15, 152, L.zoom > 1 ? 208 : 201, L.H - 12]) screw(p, x, y); } const g = out; g.drawImage(plate, 0, 0);
     picture(g, G, V, L.tube); box(g, 148, 146, 4, 5, "#303030"); box(g, 217, 146, 4, 5, "#303030"); pill(g, 39, 143, 42, 10); pill(g, 92, 143, 45, 10); pill(g, 152, 145, 64, 7); const off = G.hold || G.phase === "wait";
     const s = D.time(G.t).replace(/^0/, ""); word(g, s, 46, 145, "#787898", { step: 7, bold: 1 }); const [name, c] = P.LAMPS[G.filter], tone = ["#d0c000", "#b060f8", "#38c840", "#f04848", "#5858f8"][G.filter]; word(g, name.toUpperCase(), 115 - name.length * 3.5 | 0, 145, tone, { step: 7, bold: 1 });
     box(g, 159, 149, 49, 1, "#585858"); if (!off) { const b = P.bar(G, V.calm), top = b.indexOf(Math.max(...b)), full = P.on(G) || G.phase === "last"; box(g, 159, 147, Math.round((full ? 1 : (top + .5) / 9) * 49 * (Math.max(...b) < .2 && !full ? .4 : 1)), 3, full ? "#a0f860" : "#30c030"); } for (let i = 0; i < 7; i++) box(g, 159 + i * 8, 146, 1, 5, "#a0a078");
     word(g, P.ROOMS[G.room], 40, 160, "#10c090", { tall: true, shade: K }); word(g, "MOMENTS", 40, 176, "#f8f8a8", { tall: true, shade: K }); word(g, "KEPT", 40, 192, "#f8f8a8", { tall: true, shade: K });
     [[P.begun(G), 175], [G.kept.size, 191]].forEach(([n, y]) => { box(g, 87, y + 1, 20, 11, "#585858"); box(g, 86, y, 20, 10, "#101010"); word(g, String(n).padStart(2, " "), 89, y + 1, "#787898", { step: 7, bold: 1 }); });
     L.rooms.forEach(([x, y, w, h], i) => { const here = i === G.room, over = V.over === i; box(g, x + 1, y + 1, w, h + 1, K); g.save(); g.translate(x, y); g.scale(w / 23, h / 19); g.beginPath(); g.rect(0, 0, 23, 19); g.clip(); if (P.lost(G)) I.snow(g, 0, 0, 23, 19, i + (V.calm ? 0 : V.tick)); else ICON[i](g); g.restore(); box(g, x, y, w, 1, PALE); box(g, x, y, 1, h, PALE); if (here || over) { box(g, x - 2, y - 2, w + 4, 2, W0); box(g, x - 2, y, 2, h + 1, W0); if (over) { box(g, x + w, y, 2, h + 1, "#989898"); box(g, x, y + h, w + 2, 2, "#989898"); } } if (here) for (let r = 0; r < 6; r++) box(g, x + (w >> 1) - r + (r ? 0 : 0), y + h - 5 + r, r * 2 + 1, 1, "#f8f8a8"); });
-    out.imageSmoothingEnabled = false; out.drawImage(plate, 0, 0, L.W, L.H); out.imageSmoothingEnabled = true;
   }
   root.CLASSIC = { BIG, LONG, draw };
 })(globalThis);
