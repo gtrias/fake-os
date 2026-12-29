@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CALAIX — a chest of drawers that waits for somebody · fake-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- This bar, the row of keys and the text at the end are fake-os chrome, not part of the machine. -->
+  <nav class="site-bar" aria-label="CALAIX">
+    <a href="../">← collection</a>
+    <strong>CALAIX</strong>
+    <a href="../docs/pios-superhot.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="again">Start again</button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">CALAIX</h1>
+    <div class="machine">
+      <div class="glass" id="glass">
+        <canvas id="screen" tabindex="0" role="application" aria-label="CALAIX, a chest of drawers" aria-describedby="keys"></canvas>
+        <input id="word" type="text" aria-label="Name of the boat" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" hidden>
+      </div>
+      <div class="pad" id="pad" role="group" aria-label="Keys">
+        <button type="button" data-key="ArrowLeft" aria-label="Left">◀</button>
+        <button type="button" data-key="ArrowUp" aria-label="Up">▲</button>
+        <button type="button" data-key="ArrowDown" aria-label="Down">▼</button>
+        <button type="button" data-key="ArrowRight" aria-label="Right">▶</button>
+        <button type="button" data-key=" " aria-label="Wait one beat">WAIT</button>
+        <button type="button" data-key="Enter">ENTER</button>
+        <button type="button" data-key="Escape">ESC</button>
+      </div>
+    </div>
+    <p id="keys" class="sr-only">Arrows choose, Enter opens, Escape goes back.</p>
+    <div id="read" class="sr-only" aria-live="polite"></div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>This is an old computer that keeps papers, pictures and games in drawers. A friend, Berta, is on the line: answer her. She has left a game for you. Somebody else will not like it. One drawer is shut, and its word is written down somewhere on the disk.</p>
+      <p>Keys: arrows choose, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> goes back. On the line, press any key and your answer writes itself; <kbd>Enter</kbd> sends it. In the spider game each arrow is one step and <kbd>Space</kbd> waits one beat; between steps nothing moves. With a mouse or a finger, press a line to choose it and press it again to open it.</p>
+      <p>Your place in the story stays in this browser. <b>Start again</b> forgets it.</p>
+    </details>
+  </main>
+  <script src="font.js"></script>
+  <script src="core.js"></script>
+  <script src="pictures.js"></script>
+  <script src="screen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

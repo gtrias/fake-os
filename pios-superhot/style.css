@@ -1,0 +1,26 @@
+/* CALAIX. The screen itself is drawn in screen.js; here is only its place on the page. */
+:root { --black: #000; --text: #afc0c6; --bright: #fbffff; --halo: #4aa8bc; --red: #b0103a; --bar: 45px; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--black); color: var(--text); }
+body { font: 15px/1.55 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.machine { display: flex; flex-direction: column; height: calc(100svh - var(--bar) - 34px); min-height: 300px; }
+.glass { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#screen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: default; touch-action: manipulation; }
+#screen.press { cursor: pointer; }
+#screen:focus-visible { box-shadow: inset 0 0 0 1px #14414b; }
+/* A real field over the drawn one, for the keyboard of a phone. The drawing shows what it holds. */
+#word { position: absolute; padding: 0; border: 0; background: none; color: transparent; caret-color: transparent; opacity: .01; font: 16px/1 monospace; }
+
+.pad { display: none; gap: 6px; padding: 6px; }
+.pad button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 1px solid #2b4d56; border-radius: 3px; background: #03090b; color: var(--bright); font: inherit; font-size: 13px; touch-action: manipulation; }
+.pad button:nth-child(n + 5) { flex-grow: 1.35; }
+.pad button:active { background: var(--red); border-color: var(--red); }
+@media (max-width: 700px), (pointer: coarse) { .pad { display: flex; } }
+
+details { max-width: 72ch; margin: 0 auto; padding: 0 16px 24px; }
+summary { width: max-content; line-height: 34px; cursor: pointer; }
+summary:focus-visible, .pad button:focus-visible { outline: 2px solid var(--halo); outline-offset: 2px; }
+details p { margin: 0 0 12px; }
+kbd { padding: 0 5px; border: 1px solid #2b4d56; border-radius: 3px; font: inherit; }
