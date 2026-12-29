@@ -109,9 +109,11 @@
   /* ---- knobs: drag round, wheel, or arrow keys ---- */
   const KNOBS = { tune: { by: (d) => W.tune(d * .1), round: .045 }, loop: { by: (d) => W.loop(d), round: 1 }, turn: { by: (d) => { G.radar.brg = Math.round((G.radar.brg + d + 360) % 360); }, round: 1 }, lever: { by: (d) => W.lever(G.lever + Math.sign(d)) } };
   for (const [id, k] of Object.entries(KNOBS)) {
-    const el = controls[id]; let from = 0, rest = 0; el.addEventListener("wheel", (e) => { e.preventDefault(); k.by((e.deltaY < 0 ? 1 : -1) * (id === "tune" ? 2 : 1)); after(); }, { passive: false });
-    const angle = (e) => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientX - r.x - r.width / 2, r.y + r.height / 2 - e.clientY) * 57.2958; }, slide = (e) => { const r = el.getBoundingClientRect(), y = 534 + (e.clientY - r.y) / r.height * 230; W.lever(y > 693 ? 0 : y > 598 ? 1 : 2); after(); };
-    el.addEventListener("pointerdown", (e) => { if (e.button) return; el.setPointerCapture(e.pointerId); el.focus({ preventScroll: true }); from = angle(e); rest = 0; if (id === "lever") slide(e); });
+    const el = controls[id]; let from = 0, rest = 0, mid = [0, 0]; el.addEventListener("wheel", (e) => { e.preventDefault(); k.by((e.deltaY < 0 ? 1 : -1) * (id === "tune" ? 2 : 1)); after(); }, { passive: false });
+    // The middle is taken once, at the press, where the panel comes to rest: a panel that still slides must not turn the knob.
+    const middle = () => { const r = el.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(el.closest(".panel")).transform); return [r.x + r.width / 2 - m.e, r.y + r.height / 2 - m.f]; };
+    const angle = (e) => Math.atan2(e.clientX - mid[0], mid[1] - e.clientY) * 57.2958, slide = (e) => { const r = el.getBoundingClientRect(), y = 534 + (e.clientY - r.y) / r.height * 230; W.lever(y > 693 ? 0 : y > 598 ? 1 : 2); after(); };
+    el.addEventListener("pointerdown", (e) => { if (e.button) return; el.setPointerCapture(e.pointerId); el.focus({ preventScroll: true }); mid = middle(); from = angle(e); rest = 0; if (id === "lever") slide(e); });
     el.addEventListener("pointermove", (e) => { if (!el.hasPointerCapture(e.pointerId)) return; if (id === "lever") return slide(e); const a = angle(e), d = S.off(a, from); from = a; rest += d * (id === "tune" ? k.round * 10 : 1); const n = Math.trunc(rest); if (n) { rest -= n; k.by(n); after(); } });
     el.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); k.by(d * (e.shiftKey ? 10 : 1)); after(); } else if (e.key === "Enter" && (id === "tune" || id === "loop")) { e.stopPropagation(); if (W.step() === "loop" && id === "loop") act("keep"); else controls.loop.focus(); } });
   }

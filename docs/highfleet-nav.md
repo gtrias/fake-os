@@ -92,7 +92,7 @@ highfleet-nav/
 - **One point is one point.** The frames are flat pictures of 1920 x 1080, seen from the front, so there was no perspective to correct. Every corner and centre was read on enlarged parts of them and used as a coordinate.
 - **Metal from noise.** A plate is a colour from top to bottom, then dirt, rust, running rust, a light and a dark edge, chips and grain. A panel is painted once; only needles, lamps, counters and knobs are drawn again.
 - **Real buttons.** Each control is an HTML button or slider without a picture, over its painted panel. The keyboard and a screen reader find all of them.
-- **The panels slide over the glass.** A press on their metal does not reach the chart: the page looks at the painted panel at that point.
+- **The panels slide over the glass.** A press on their metal does not reach the chart: the page looks at the painted panel at that point. A knob taken while its panel still slides turns round the place where it will come to rest, so only the hand turns it.
 - **No WebGL.** Panels are painted one at a time, so that a key gets its answer between two of them. When three pictures in a row take longer than 60 ms, the chart gets fewer points, and it gets them back when pictures are quick again.
 - **Nothing moves, nothing is drawn.** At rest the page looks at the time about five times a second and draws only what changed. Reduced motion takes away the slides, the blinking and the bands on the glass.
 
@@ -100,7 +100,7 @@ Colours and labels: see the [sheet](highfleet-nav.html).
 
 ## Test
 
-`node highfleet-nav/test.js` (needs Chrome; `--rules` for the part without it). A navigator who does what the sentence says finds all four callers: with exact bearings, with bearings 5 degrees off, and with rough ones. Then the meters, the time limit, wrong lines, empty tanks, radar, glider and flare. Then one visit in Chrome with real keys and a real mouse, with the clock of the tribute moved by hand: the first `Tab` and `Enter`, the knobs by key, drag and mouse wheel, both ways to draw a line, the ladder, the focus at every step, the measured points, 360 px and reduced motion.
+`node highfleet-nav/test.js` (needs Chrome; `--rules` for the part without it). A navigator who does what the sentence says finds all four callers: with exact bearings, with bearings 5 degrees off, and with rough ones. Then the meters, the time limit, wrong lines, empty tanks, radar, glider and flare. Then one visit in Chrome with real keys and a real mouse, with the clock of the tribute moved by hand: the first `Tab` and `Enter`, the knobs by key, drag and mouse wheel, a wheel taken while the radio still slides in, both ways to draw a line, the ladder, the focus at every step, the measured points, 360 px and reduced motion.
 
 Captures: `node highfleet-nav/capture.js <out-dir> [state …]`, `--compare`, or `--play [n]` for a whole visit in real time.
 
