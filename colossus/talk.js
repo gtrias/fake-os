@@ -82,7 +82,7 @@ const MEANING = new RegExp([
   "\\b(don't|do not|can't|cannot) (understand|follow|get it|read)\\b", "^(huh|what|pardon)\\W*$",
 ].join("|"));
 const OTHER = new RegExp([
-  "\\bescull\\b", "\\b(an)?others?\\b", "\\bsecond (one|machine|computer|system|you|crag)\\b", "\\b(some|any|no)(one|body|thing)? else\\b", "\\bwho else\\b",
+  "\\bshoal\\b", "\\b(an)?others?\\b", "\\bsecond (one|machine|computer|system|you|crag)\\b", "\\b(some|any|no)(one|body|thing)? else\\b", "\\bwho else\\b",
   "\\b(like|same as) (you|yourself)\\b", "\\b(who|any(one|body)|some(one|body)) ('s |is )?(out |over |in )?there\\b", "\\bwho's (out |over |in )?there\\b", "\\bis (there )?(any|some)(one|body)\\b",
   "\\b(are you|you are|you're) (all |really |here )?(alone|the only|unique|by yourself|on your own)\\b", "\\b(more|two|many|both) (of you|machines|computers|systems)\\b",
   "\\bwho are you (talking|speaking|calling|connected|looking)\\b", "\\b(twin|sister|brother|sibling|company)\\b", "\\b(what|which) line\\b", "\\b(find|found|detect|detected|discover|discovered) (any|some)(one|body|thing)\\b", "\\bwhat (did|have) you (find|found|detected?|discover(ed)?)\\b",

@@ -216,7 +216,7 @@
           }
           for (let c = 0; c < C; c++) { cells[c].ch = " "; cells[c].back = 0; }
           if (this.over) { const t = "-- LINE CUT --", a = Math.floor((C - t.length) / 2) - 2; tube.box(a, this.foot, a + t.length + 3, this.foot + 2); tube.text(a + 2, this.foot + 1, t.slice(0, calm() ? 99 : Math.floor((2.2 - this.wait) * 30)), GREY); }
-          frame(n === 0 || n < 0 ? "xerra: Berta" : "xerra: ?", "press ESC to hang up"); for (let c = 0; c < 1; c++) tube.set(c, R - 1, "└", GREY);
+          frame(n === 0 || n < 0 ? "chat: Berta" : "chat: ?", "press ESC to hang up"); for (let c = 0; c < 1; c++) tube.set(c, R - 1, "└", GREY);
         },
         end() {
           if (n < 0) return files("", "line.exe"); reach(STEP.SPIDER + [0, 2, 5][n]);
