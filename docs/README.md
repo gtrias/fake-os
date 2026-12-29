@@ -391,6 +391,10 @@ Each system has a documentation post with the following structure:
 
 - [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
 
+### Night Trap (1992)
+
+- [WALLFLOWER](night-trap-scat.md): Homage to the surveillance console, with its own name, house, guests, rules, and texts: a birthday party in eight rooms, always two moments at once, an album to fill, and a cake that keeps moving.
+
 ## Methodology
 
 All tributes follow the same methodology:

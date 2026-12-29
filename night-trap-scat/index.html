@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WALLFLOWER — one party, eight rooms, one pair of eyes · fiction-os</title>
+<meta name="description" content="Otis is seventy tonight, and you keep the album: eight cameras in the house, one screen, and always two things at the same time. Be in the right room at the right second, and do not lose the cake.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="WALLFLOWER screens">
+  <a href="../">← collection</a>
+  <strong>WALLFLOWER</strong>
+  <a href="../docs/night-trap-scat.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Look of the console">
+      <button type="button" id="tab-console" role="tab" aria-controls="stage" aria-selected="true">Console <kbd>F1</kbd></button>
+      <button type="button" id="tab-plate" role="tab" aria-controls="stage" aria-selected="false">1992 <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="slow" aria-pressed="false">Slow</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="The console">
+    <canvas id="screen" role="img" aria-label="An old grey monitor on a desk in a dark cellar. Under the glass, a strip with eight small pictures of rooms, a green clock, a bar of light and two counters."></canvas>
+    <button type="button" id="glass" tabindex="-1" aria-hidden="true"></button>
+    <button type="button" id="lens" tabindex="-1" aria-hidden="true"></button>
+    <div id="menu" role="group" aria-label="On the screen">
+      <button type="button" id="go">Begin</button>
+      <button type="button" id="new" hidden>New party</button>
+    </div>
+    <div id="rooms" role="group" aria-label="Rooms"></div>
+  </section>
+  <section id="under" aria-label="What you see and what you can do">
+    <div id="said">
+      <h1 id="where">Otis is seventy tonight</h1>
+      <p id="say" role="status">You keep the album. There are eight cameras in the house and one screen, and there are always two things happening at the same time. Open a room, wait until the whole bar lights up, and keep the picture. And do not lose the cake.</p>
+    </div>
+    <div id="tools" role="group" aria-label="Controls">
+      <button type="button" id="shoot">Keep the picture <kbd>Space</kbd></button>
+      <button type="button" id="turn"><i></i><span>Filter: honey</span> <kbd>C</kbd></button>
+      <button type="button" id="pause">Hold <kbd>P</kbd></button>
+      <button type="button" id="hint">Hint <kbd>H</kbd></button>
+    </div>
+    <aside id="list" aria-label="Bea’s list">
+      <h2>Bea’s list</h2>
+      <ol></ol>
+      <p>Sign on the door: cameras on, for the album. All said yes.</p>
+    </aside>
+  </section>
+  <section id="album" aria-labelledby="pages" hidden>
+    <header>
+      <h1 id="pages"></h1>
+      <p id="verdict"></p>
+      <button type="button" id="again">Another evening</button>
+    </header>
+    <div id="cards"></div>
+    <h2 id="missing">What you did not keep</h2>
+    <ul id="missed"></ul>
+  </section>
+</main>
+<noscript><p>WALLFLOWER needs JavaScript: the console is drawn by a script.</p></noscript>
+<script src="party.js"></script>
+<script src="pictures.js"></script>
+<script src="desk.js"></script>
+<script src="classic.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
