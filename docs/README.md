@@ -367,6 +367,10 @@ Each system has a documentation post with the following structure:
 
 - [VOLVELLE](doctor-who-tardis.md): Homage to the scanner monitor of the console, with its own name, signs, people, places and texts: a language of circles that can be learnt, eighteen places painted out of a nebula, and a pear cutting to take across fifty years.
 
+### Nauticrawl (2019)
+
+- [MUDLARK](nauticrawl-panel.md): Homage to the control panel of the walking machine, with its own name, lake, people, rules, and texts: a panel without a single label, a scope that shows the lake bed pace by pace, and three lamps to tune before the ferry comes.
+
 ## Methodology
 
 All tributes follow the same methodology:
