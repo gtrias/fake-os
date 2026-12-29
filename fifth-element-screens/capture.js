@@ -52,7 +52,9 @@ async function main() {
     const page = async (width, reduce = false) => {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 700 ? 740 : 900, deviceScaleFactor: width < 700 ? 2 : 1, mobile: width < 700 });
-      await open("/fifth-element-screens/"); await run("document.fonts.ready.then(() => 0)"); await sleep(150);
+      await run("window.gone = true"); await open("/fifth-element-screens/");
+      while (!await run("!window.gone && document.readyState === 'complete' && !!window.FILAT?.now && !!document.querySelector('#keys button')").catch(() => false)) await sleep(50);   // open() can still see the page before
+      await run("document.fonts.ready.then(() => 0)"); await sleep(150);
     };
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [part, script, width = 1440] = STATES[name];
