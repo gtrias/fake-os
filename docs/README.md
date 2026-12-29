@@ -171,6 +171,10 @@ Each system has a documentation post with the following structure:
 
 - [ESCOLTA](her-story-database.md): Homage to the interview database of the game, with its own name, island, witnesses, drawn clips, and mystery.
 
+### Duskers (2016)
+
+- [GARFI](duskers-terminal.md): Homage to the drone terminal of the game, with its own name, wrecks, drones, plans, signs, and lettering.
+
 ## Methodology
 
 All tributes follow the same methodology:
