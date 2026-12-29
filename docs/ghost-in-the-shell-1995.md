@@ -1,10 +1,10 @@
-# GUAITA — tribute to the computer screens of Ghost in the Shell (1995)
+# LOOKOUT — tribute to the computer screens of Ghost in the Shell (1995)
 
 ## Intent
 
 Reproduce four groups of screens of Ghost in the Shell (1995, Mamoru Oshii): the security console, the tracking map, the brain scan and the keyboard for split fingers. The reference dossier is `memory/research/ghost-in-the-shell-1995.md`. The reference frames are in `refs/ghost-in-the-shell-1995/`.
 
-The dossier asks for a homage with its own name, texts and drawings. Layout, proportions, colours and the shapes of maps and diagrams are measured on the frames. The name (GUAITA), the words, the numbers, the code and the people are the tribute's. *Guaita* is Catalan for the person who keeps watch.
+The dossier asks for a homage with its own name, texts and drawings. Layout, proportions, colours and the shapes of maps and diagrams are measured on the frames. The name (LOOKOUT), the words, the numbers, the code and the people are the tribute's. A *lookout* is a person who keeps watch.
 
 ## Goals / Non-goals / Anti-goals
 

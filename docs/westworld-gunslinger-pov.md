@@ -1,10 +1,10 @@
-# CALIU — tribute to the machine vision of Westworld (1973)
+# EMBER — tribute to the machine vision of Westworld (1973)
 
 ## Intent
 
-A homage to the shots of *Westworld* (Michael Crichton, 1973) that show the world as a robot sees it: flat blocks of colour, by day and in infrared. *Caliu* is Catalan for the warmth that embers keep.
+A homage to the shots of *Westworld* (Michael Crichton, 1973) that show the world as a robot sees it: flat blocks of colour, by day and in infrared. An *ember* keeps its warmth long after the fire, and so does everything the robot sees in the dark.
 
-The dossier asks for a homage. Blocks, lines and colours are measured on stills. The name, Saltamartí Park, its people, animals, machines and every text are the tribute's.
+The dossier asks for a homage. Blocks, lines and colours are measured on stills. The name, Grasshopper Park, its people, animals, machines and every text are the tribute's.
 
 ## Goals / Non-goals / Anti-goals
 

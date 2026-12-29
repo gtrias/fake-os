@@ -14,7 +14,7 @@ const path = require("node:path");
 
 const K = "const k = (...a) => a.forEach((key) => window.dispatchEvent(new KeyboardEvent('keydown', { key })));";
 /* The room is stopped at a moment instead of waiting for it. */
-const HOLD_AT = (phase, leg) => `Object.assign(TORB.R, { phase: '${phase}', leg: ${leg}, t: -1e9 })`;
+const HOLD_AT = (phase, leg) => `Object.assign(SNOWDRIFT.R, { phase: '${phase}', leg: ${leg}, t: -1e9 })`;
 /* name: [view, code run before the shot] */
 const STATES = {
   lock: ["desk", ""],
@@ -26,18 +26,18 @@ const STATES = {
   idle: ["room", ""],
   uplink: ["desk", "k('Enter')"],
   aimed: ["desk", "k('ArrowRight', 'ArrowRight', 'ArrowDown')"],
-  moving: ["room", "TORB.open('desk'); k('Enter'); " + HOLD_AT("hold", 1)],
+  moving: ["room", "SNOWDRIFT.open('desk'); k('Enter'); " + HOLD_AT("hold", 1)],
   ready: ["room", HOLD_AT("ready", 2)],
   position: ["room", "k('3')"],
   lamp: ["room", "k('4')"],
   dish: ["room", "k('5')"],
-  opening: ["room", "k('0'); TORB.R.phase = 'opening'; TORB.R.t = 2000"],
-  fault: ["room", "k('0'); " + HOLD_AT("fault", 2) + "; TORB.S.ring = false"],
+  opening: ["room", "k('0'); SNOWDRIFT.R.phase = 'opening'; SNOWDRIFT.R.t = 2000"],
+  fault: ["room", "k('0'); " + HOLD_AT("fault", 2) + "; SNOWDRIFT.S.ring = false"],
   notice: ["room", "k('1')"],
   caught: ["room", "k('5')"],
   after: ["desk", ""],
   visor: ["visor", ""],
-  found: ["visor", "TORB.V.x = 66; TORB.V.y = 44; TORB.V.zoom = 4"],
+  found: ["visor", "SNOWDRIFT.V.x = 66; SNOWDRIFT.V.y = 44; SNOWDRIFT.V.zoom = 4"],
   printed: ["visor", "k('p')"],
 };
 
@@ -50,7 +50,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-torb-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-snowdrift-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -95,7 +95,7 @@ async function main() {
     ? { width: probe.width, height: 740, deviceScaleFactor: 2, mobile: true }
     : { width: 2000, height: 1600, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: origin + "goldeneye-severnaya/" });
-  for (let i = 0; i < 60 && !(await run("!!window.TORB")); i++) await sleep(100);
+  for (let i = 0; i < 60 && !(await run("!!window.SNOWDRIFT")); i++) await sleep(100);
 
   if (!probe) fs.mkdirSync(outDir, { recursive: true });
   const shoot = async (file, clip) => {
@@ -105,7 +105,7 @@ async function main() {
   if (problems.length) throw new Error(problems.join("\n"));
   const shots = [];
   for (const [name, [view, code]] of Object.entries(STATES)) {
-    await run(`TORB.open('${view}'); (() => { ${K} ${code} })(); TORB.open('${view}')`);
+    await run(`SNOWDRIFT.open('${view}'); (() => { ${K} ${code} })(); SNOWDRIFT.open('${view}')`);
     if (!probe) await run(`(() => { const n = document.getElementById('${view}Screen'); const w = '${view}' === 'desk' ? 1296 : 1920; n.style.cssText += ';width:' + w + 'px;min-width:' + w + 'px;max-width:none'; })()`);
     await sleep(200);
     if (probe) {

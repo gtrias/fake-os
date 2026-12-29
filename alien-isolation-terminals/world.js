@@ -1,7 +1,7 @@
 "use strict";
 /* The rules: the plan of the deck, the visitor, the thing that moves, and what the tracker reads.
    No DOM here, so that test.js can walk the whole visit. Lengths are in squares of the plan. */
-const FressaWorld = (() => {
+const RustleWorld = (() => {
   /* # wall, X crate, . floor. Things in a wall: 1 2 desks, R breaker board, L lift. Doors: D switch room, G lobby. */
   const PLAN = [
     "############L############",
@@ -236,4 +236,4 @@ const FressaWorld = (() => {
   }
   return { PLAN, W, H, START, SPOTS, LAMPS, SYSTEMS, COST, FEED, LOAD, CONE, RANGE, SCALE, create, cell, solid, flood, route, sight, goal, bearing, read, reach, use, stand, step, toggle, used, lamp, away, turnTo };
 })();
-if (typeof module !== "undefined") module.exports = FressaWorld;
+if (typeof module !== "undefined") module.exports = RustleWorld;

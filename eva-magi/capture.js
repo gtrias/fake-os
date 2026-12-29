@@ -13,26 +13,26 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const STATES = {
-  council_green: "TRIA.freeze({}, null); TRIA.setCamera('wide')",
-  council_split: "TRIA.freeze({1:'red'}, ['talk','on']); TRIA.setCamera('wide')",
-  council_rejected: "TRIA.freeze({1:'red',2:'blue',3:'blue'}, ['no','']); TRIA.setCamera('wide')",
-  council_flat: "TRIA.freeze({1:'red',2:'blue',3:'blue'}, ['no','']); TRIA.setCamera('flat')",
-  breach_1: "TRIA.freeze({1:'red',2:'red',3:'blue'}, null, {stage:1}); TRIA.setCamera('close')",
-  breach_2: "TRIA.freeze({1:'red',2:'red',3:'blue'}, null, {stage:2}); TRIA.setCamera('close')",
-  breach_3: "TRIA.freeze({1:'red',2:'red',3:'blue'}, null, {stage:3}); TRIA.setCamera('close')",
-  recovery: "TRIA.freezeRecovery(0.45); TRIA.setCamera('wide')",
-  check_two: "TRIA.setView('s2')",
-  check_one: "TRIA.setView('s2'); [1,2,3].forEach(n => document.getElementById('s2Unit'+n).click())",
-  card_emergency: "TRIA.setView('s3'); TRIA.showCard('emergency')",
-  card_alert: "TRIA.setView('s3'); TRIA.showCard('alert')",
-  card_refused: "TRIA.setView('s3'); TRIA.showCard('refused')",
-  card_password: "TRIA.setView('s3'); TRIA.showCard('password')",
-  card_error: "TRIA.setView('s3'); TRIA.showCard('error')",
-  card_lost: "TRIA.setView('s3'); TRIA.showCard('lost')",
-  card_breach: "TRIA.setView('s3'); TRIA.showCard('breach')",
-  card_trace: "TRIA.setView('s3'); TRIA.showCard('trace')",
-  sync: "TRIA.setView('s4'); TRIA.setPhase(20)",
-  sync_locked: "TRIA.setView('s4'); TRIA.setPhase(0)",
+  council_green: "TRIAD.freeze({}, null); TRIAD.setCamera('wide')",
+  council_split: "TRIAD.freeze({1:'red'}, ['talk','on']); TRIAD.setCamera('wide')",
+  council_rejected: "TRIAD.freeze({1:'red',2:'blue',3:'blue'}, ['no','']); TRIAD.setCamera('wide')",
+  council_flat: "TRIAD.freeze({1:'red',2:'blue',3:'blue'}, ['no','']); TRIAD.setCamera('flat')",
+  breach_1: "TRIAD.freeze({1:'red',2:'red',3:'blue'}, null, {stage:1}); TRIAD.setCamera('close')",
+  breach_2: "TRIAD.freeze({1:'red',2:'red',3:'blue'}, null, {stage:2}); TRIAD.setCamera('close')",
+  breach_3: "TRIAD.freeze({1:'red',2:'red',3:'blue'}, null, {stage:3}); TRIAD.setCamera('close')",
+  recovery: "TRIAD.freezeRecovery(0.45); TRIAD.setCamera('wide')",
+  check_two: "TRIAD.setView('s2')",
+  check_one: "TRIAD.setView('s2'); [1,2,3].forEach(n => document.getElementById('s2Unit'+n).click())",
+  card_emergency: "TRIAD.setView('s3'); TRIAD.showCard('emergency')",
+  card_alert: "TRIAD.setView('s3'); TRIAD.showCard('alert')",
+  card_refused: "TRIAD.setView('s3'); TRIAD.showCard('refused')",
+  card_password: "TRIAD.setView('s3'); TRIAD.showCard('password')",
+  card_error: "TRIAD.setView('s3'); TRIAD.showCard('error')",
+  card_lost: "TRIAD.setView('s3'); TRIAD.showCard('lost')",
+  card_breach: "TRIAD.setView('s3'); TRIAD.showCard('breach')",
+  card_trace: "TRIAD.setView('s3'); TRIAD.showCard('trace')",
+  sync: "TRIAD.setView('s4'); TRIAD.setPhase(20)",
+  sync_locked: "TRIAD.setView('s4'); TRIAD.setPhase(0)",
 };
 
 const args = process.argv.slice(2);
@@ -44,7 +44,7 @@ if (!outDir) { console.error("usage: capture.js <out-dir> [port]"); process.exit
 const PORT = 9222 + Math.floor(Math.random() * 400);
 const chrome = spawn("google-chrome-stable", [
   "--headless=new", `--remote-debugging-port=${PORT}`, "--hide-scrollbars", "--disable-gpu",
-  "--no-first-run", "--user-data-dir=/tmp/capture-tria-" + PORT, "about:blank",
+  "--no-first-run", "--user-data-dir=/tmp/capture-triad-" + PORT, "about:blank",
 ], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -98,8 +98,8 @@ async function main() {
   if (probe) {
     const views = [];
     for (const v of ["s1", "s2", "s3", "s4"]) {
-      await run(`TRIA.setView('${v}')`);
-      views.push(await run("({view: TRIA.view, scrollWidth: document.documentElement.scrollWidth, inner: innerWidth, height: document.documentElement.scrollHeight})"));
+      await run(`TRIAD.setView('${v}')`);
+      views.push(await run("({view: TRIAD.view, scrollWidth: document.documentElement.scrollWidth, inner: innerWidth, height: document.documentElement.scrollHeight})"));
       await sleep(150);
       await shoot(probe.out.replace(/\.png$/, `_${v}.png`));
     }
@@ -108,7 +108,7 @@ async function main() {
     fs.mkdirSync(outDir, { recursive: true });
     await run("document.querySelectorAll('.screen').forEach(n => { n.style.width = '1440px'; }); dispatchEvent(new Event('resize'))");
     for (const [name, code] of Object.entries(STATES)) {
-      await run(`TRIA.setView('s1'); ${code}`);
+      await run(`TRIAD.setView('s1'); ${code}`);
       await sleep(180);
       const clip = await run("(() => { const r = [...document.querySelectorAll('.screen')].find(n => n.offsetParent).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; })()");
       await shoot(path.join(outDir, name + ".png"), clip);

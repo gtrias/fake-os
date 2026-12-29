@@ -73,7 +73,7 @@
  <rect x="380" y="292" width="16" height="36" rx="3" fill="#574636"/><rect x="383" y="294" width="9" height="17" rx="3" fill="#ffa01c"/>
  ${[[326, 627], [383, 627], [438, 627], [317, 671], [372, 671], [427, 671]].map(([x, y]) => led(x, y)).join("")}
  ${slider(716)}${slider(750)}<g fill="#0b0c0b">${holes()}</g>
- <rect x="330" y="992" width="304" height="46" rx="10" fill="none" stroke="#3f342a" stroke-width="4"/><text x="348" y="1027" font-size="32" fill="#3b3027" stroke="#9a836c" stroke-width=".8" letter-spacing="3">CANDELA</text><text x="500" y="1026" font-size="24" fill="#3b3027">Desk Set 7</text>
+ <rect x="330" y="992" width="304" height="46" rx="10" fill="none" stroke="#3f342a" stroke-width="4"/><text x="348" y="1027" font-size="32" fill="#3b3027" stroke="#9a836c" stroke-width=".8" letter-spacing="3">LANTERN</text><text x="500" y="1026" font-size="24" fill="#3b3027">Desk Set 7</text>
  <path d="M352 1050H612L588 1160H297Z" fill="#0c100f"/><path d="M372 1064H578L570 1112H354Z" fill="#273030"/><g fill="#b9b09c"><path d="M322 1138l14 7l-14 7z"/><path d="M368 1138l10 7l-10 7zm10 0l10 7l-10 7z"/><path d="M430 1138l-10 7l10 7zm-10 0l-10 7l10 7z"/><rect x="462" y="1139" width="12" height="12"/><path d="M508 1138h4v14h-4zm8 0h4v14h-4z"/><circle cx="562" cy="1145" r="8"/></g>
  <path d="M684 984H1268L1295 1124H658Z" fill="#050808"/>${keys()}
  <g transform="rotate(-7 1340 1050)"><rect x="1308" y="1018" width="22" height="64" rx="10" fill="#0a0b0a"/><rect x="1346" y="1018" width="22" height="64" rx="10" fill="#0a0b0a"/><rect x="1311" y="1036" width="16" height="26" rx="3" fill="#8b7a66"/><rect x="1349" y="1036" width="16" height="26" rx="3" fill="#8b7a66"/></g>
@@ -96,5 +96,5 @@
    <path fill="#060d0f" d="M42 60C28 62 14 78 8 118H50M64 60C78 62 94 78 100 118H56"/><path d="M53 74V120M20 96C28 88 38 88 46 96M60 96C68 88 80 88 88 96"/><circle cx="33" cy="98" r="4.5"/><circle cx="74" cy="98" r="4.5"/>
    <path fill="#060d0f" d="M34 66l5 7l6-5l5 7l5-7l6 6l5-7l5 4C72 62 68 58 64 57H42C38 58 34 62 34 66Z"/>
    <path fill="#060d0f" d="M53 34C40 34 34 42 35 50C36 58 44 63 53 63C62 63 70 58 71 50C72 42 66 34 53 34Z"/><circle cx="44" cy="48" r="5.5" fill="currentColor" stroke="none"/><circle cx="62" cy="48" r="5.5" fill="currentColor" stroke="none"/><path stroke-width="2" d="M50 57q3 2 6 0"/></g></svg>`;
-  root.ARNA_CASE = { draw, moth };
+  root.MOTH_CASE = { draw, moth };
 })(typeof window === "undefined" ? globalThis : window);

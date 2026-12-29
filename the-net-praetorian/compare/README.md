@@ -1,4 +1,4 @@
-# PETJADA — comparisons against the reference frames
+# FOOTPRINT — comparisons against the reference frames
 
 References, in `../../refs/the-net-praetorian/`, fetched one by one with an agent name that says what it is, after reading the robots.txt of each host:
 

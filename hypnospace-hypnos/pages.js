@@ -1,5 +1,5 @@
 "use strict";
-/* BECAINA: the small web. Every zone, sleeper, page, letter, rule, tune and
+/* CATNAP: the small web. Every zone, sleeper, page, letter, rule, tune and
    price is the tribute's own. A page is a list of blocks; app.js lays them out
    for the width there is. Any block with "bad" breaks a rule:
    bad: [number of the rule, name of the find]. */

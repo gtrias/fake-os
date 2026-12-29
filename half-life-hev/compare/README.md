@@ -1,4 +1,4 @@
-# CLOSCA — comparisons against the reference frames
+# CARAPACE — comparisons against the reference frames
 
 References in `../../refs/half-life-hev/`: store images (`steam-`) and frames of a
 recording that its author uploaded to archive.org (`g-`, with the second).
@@ -6,7 +6,7 @@ Nothing comes from YouTube. Addresses and rules in
 [docs/half-life-hev.md](../../docs/half-life-hev.md).
 
 Captures made with `node half-life-hev/capture.js <out-dir>`: headless Chrome, the
-clock stopped through `window.CLOSCA`, a stage of the size of each frame. Left: the
+clock stopped through `window.CARAPACE`, a stage of the size of each frame. Left: the
 game. Right: the tribute. No frame is filmed at an angle, so none needed its
 perspective corrected. The small crops are the same pixels on both sides.
 

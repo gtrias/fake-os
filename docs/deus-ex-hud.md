@@ -1,10 +1,10 @@
-# NERVI — homage to the augmented vision display of Deus Ex (2000)
+# SINEW — homage to the augmented vision display of Deus Ex (2000)
 
 ## Intent
 
 Rebuild the interface of Deus Ex as it looks in play, in its default grey, with the menus and terminals behind it, and give the visitor a small errand that uses all of it. The dossier is `memory/research/deus-ex-hud.md`; the frames are in `refs/deus-ex-hud/`.
 
-The dossier asks for a homage. Places, proportions, colours and the time of the hack are measured. The name, the depot, its people, the implants, the objects, the icons, the figures, the typefaces and every text are the tribute's. *Nervi* is Catalan for nerve.
+The dossier asks for a homage. Places, proportions, colours and the time of the hack are measured. The name, the depot, its people, the implants, the objects, the icons, the figures, the typefaces and every text are the tribute's. A sinew is the tough cord that joins muscle to bone.
 
 ## Goals / Non-goals / Anti-goals
 

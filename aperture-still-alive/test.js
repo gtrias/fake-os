@@ -68,7 +68,7 @@ function load({ calm = false, narrow = false } = {}) {
   const type = (text) => { $("order").value = text; $("order").listeners.input({}); };
   const order = (text) => { type(text); $("orderForm").listeners.submit({ preventDefault() {} }); };
   const list = () => $("credits").textContent.split("\n");
-  return { L: window.LLUERNA, $, run, key, click, type, order, list, made, media, tail: (n) => list().slice(-n) };
+  return { L: window.GLOWWORM, $, run, key, click, type, order, list, made, media, tail: (n) => list().slice(-n) };
 }
 
 /* ---- content: fits the grid and the clock ---- */

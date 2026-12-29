@@ -1,4 +1,4 @@
-# LLUERNA — comparisons against the game screenshots
+# GLOWWORM — comparisons against the game screenshots
 
 Game on the left, final build on the right, both at the size of the game
 screenshot. The game draws its screen flat, so nothing had to be straightened.

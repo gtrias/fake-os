@@ -630,7 +630,7 @@ Run every command from the root of the repo.
    run the command again:
 
    - `run`: page script that brings the tribute to a good state, for example
-     `"run":"TORB.open('room')"`;
+     `"run":"SNOWDRIFT.open('room')"`;
    - `wait`: ms between that script and the capture, 2500 if not given;
    - `crop`: `[x, y, width]` in px of a page 1280 wide, measured below the
      top bar. The height is always 3/5 of the width.
@@ -932,7 +932,7 @@ Provisional in LYRA:
 - screen texts: specific to the tribute; no screen text of
   the series is transcribed.
 
-## ONA — Tribute to Her (2013)
+## WAVE — Tribute to Her (2013)
 
 Base: Researcher's dossier `her-2013.md` (labels A-/B/C/I,
 revised 2027-01-26). The dossier's recommendation is a tribute with
@@ -970,7 +970,7 @@ Captures: `node her/capture.js <out.png> <state>` (headless Chrome
 via CDP; states `v1`, `v2`, `v3`, `v3-q`, `v3-cut`, `v3-circle`,
 `v3-done`, `collection`).
 
-Provisional in ONA:
+Provisional in WAVE:
 
 - palette: own warm family (`:root` in `her/style.css`); the values
   measured on the frames of the dossier are not copied (I);
@@ -983,7 +983,7 @@ Provisional in ONA:
   toggle in the chrome;
 - sequence rhythms and keyboard speed: provisional (I).
 
-## VIDRE — Tribute to Minority Report (2002)
+## PANE — Tribute to Minority Report (2002)
 
 Base: Researcher's dossier `minority-report-2002.md` (labels
 A/A-/B/C/I, revised 2027-01-26). The dossier's recommendation is a
@@ -1015,7 +1015,7 @@ clicks are chrome):
   coordinate ruler below (A-; the data is specific to the tribute).
 
 Interaction: only gestures inside the glass and chrome tabs; the
-undocumented entries get no response. `window.VIDRE.*` are
+undocumented entries get no response. `window.PANE.*` are
 fake-os inspection hooks.
 
 Test: `node minority-report/test.js` (DOM stub: navigation, drift by
@@ -1024,7 +1024,7 @@ wrist turn and data panel).
 Captures: `node minority-report/capture.js <out.png> <state>` (headless
 Chrome via CDP; states `v1`, `v2`, `v2-drag`, `v3`, `collection`).
 
-Provisional in VIDRE:
+Provisional in PANE:
 
 - palette: the background extremes (#000–#181818), images
   (#909090–#c0c0c0) and lights (#78a0c0–#d8f0f0) are samples from
@@ -1043,7 +1043,7 @@ Provisional in VIDRE:
 - not built: the precogs in the pool, the wooden ball with the
   name, the sound; the cursor is not there by design (A-).
 
-## TRIA — Tribute to Neon Genesis Evangelion (1995)
+## TRIAD — Tribute to Neon Genesis Evangelion (1995)
 
 Base: Researcher's dossier `evangelion-nerv-magi.md` (labels A/A-/B/C/I,
 revised 2027-01-28). The dossier recommends a homage with **own name, logo

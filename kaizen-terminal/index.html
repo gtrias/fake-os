@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARNA — a ship that answers when you type · fake-os</title>
+<title>MOTH — a ship that answers when you type · fiction-os</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="type.woff" as="font" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -11,9 +11,9 @@
 </head>
 <body>
   <!-- The bar, the line and the buttons under the picture are fiction-os chrome, not game interface. -->
-  <nav class="site-bar" aria-label="ARNA screens">
+  <nav class="site-bar" aria-label="MOTH screens">
     <a href="../">← collection</a>
-    <strong>ARNA</strong>
+    <strong>MOTH</strong>
     <a href="../docs/kaizen-terminal.html">sheet</a>
     <div class="site-bar-tools">
       <button type="button" id="camera" aria-pressed="false">Whole terminal <kbd>F2</kbd></button>
@@ -22,20 +22,20 @@
   </nav>
 
   <main>
-    <h1 class="sr-only">ARNA</h1>
+    <h1 class="sr-only">MOTH</h1>
     <div class="stage" id="stage" data-cam="wide" data-fit="case" data-power="off" data-door="shut" data-room="dark">
       <div class="set" id="set">
         <div id="case"></div>
         <button type="button" id="whole" aria-label="Sit down at the terminal"></button>
-        <button type="button" id="blue" aria-label="Blue button: wakes ARNA"></button>
+        <button type="button" id="blue" aria-label="Blue button: wakes MOTH"></button>
         <div class="screen" id="screen" data-view="talk">
           <div class="shine" aria-hidden="true"></div>
 
-          <section class="view" id="talk" aria-label="Talk with ARNA">
+          <section class="view" id="talk" aria-label="Talk with MOTH">
             <div class="log" id="log" tabindex="0" role="log" aria-live="off" aria-label="What was said"></div>
             <form class="box" id="box" autocomplete="off">
-              <label class="sr-only" for="line">Say something to ARNA</label>
-              <input id="line" type="text" maxlength="160" placeholder="Type here. ARNA reads it." autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+              <label class="sr-only" for="line">Say something to MOTH</label>
+              <input id="line" type="text" maxlength="160" placeholder="Type here. MOTH reads it." autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
               <span class="caret" id="caret" aria-hidden="true">_</span>
             </form>
             <div class="figure" id="figure" aria-hidden="true"></div>
@@ -77,8 +77,8 @@
 
     <details>
       <summary>How it works</summary>
-      <p>The mail ship Filomena is adrift and dark. A tug is looking for it. Behind one door there is a signal lamp that the tug would see, and only ARNA, who runs the ship, can open that door. She does not want to. Find out why.</p>
-      <p>Type whatever you like and press <kbd>Enter</kbd>. ARNA knows some subjects, remembers your name and what you said, and has a temper: rudeness closes doors, and an apology opens them again. When she does not understand, she says so. The buttons under the screen are lines you can send instead of typing.</p>
+      <p>The mail ship Marigold is adrift and dark. A tug is looking for it. Behind one door there is a signal lamp that the tug would see, and only MOTH, who runs the ship, can open that door. She does not want to. Find out why.</p>
+      <p>Type whatever you like and press <kbd>Enter</kbd>. MOTH knows some subjects, remembers your name and what you said, and has a temper: rudeness closes doors, and an apology opens them again. When she does not understand, she says so. The buttons under the screen are lines you can send instead of typing.</p>
       <p>At the lock, type four figures; <kbd>X</kbd> goes back. In the motor, five words are hidden among the letters. Type them or pick them before the reading reaches them; <kbd>Esc</kbd> goes back. Press <kbd>Enter</kbd> on an empty line, or click the screen, to see a whole answer at once.</p>
       <p>There is no server and no language model behind her, only a list of subjects. Nothing you type leaves this page.</p>
     </details>

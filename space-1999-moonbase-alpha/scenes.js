@@ -1,9 +1,9 @@
 "use strict";
-/* OBAGA: the big screen and the wall of panels. All places are px of the corrected frames (1440 x 1080);
+/* NORTHSLOPE: the big screen and the wall of panels. All places are px of the corrected frames (1440 x 1080);
    compare/README.md says how each frame was corrected. A scene has parts (what a visit looks at),
    `still` (painted once for each view) and `live` (painted again when something moves). */
-OBAGA.scenes = {};
-OBAGA.ink = (() => {
+NORTHSLOPE.scenes = {};
+NORTHSLOPE.ink = (() => {
   const TAU = Math.PI * 2;
   function round(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
   const box = (g, x, y, w, h, color, r = 0) => { g.fillStyle = color; if (r) { round(g, x, y, w, h, r); g.fill(); } else g.fillRect(x, y, w, h); };
@@ -22,8 +22,8 @@ OBAGA.ink = (() => {
 })();
 
 /* ---------- The big screen (frames spb3137, spb3169, spb2560) ---------- */
-OBAGA.scenes.wall = (() => {
-  const { TAU, box, edge, disc, fade, glow, text, round, dice } = OBAGA.ink, { letters } = OBAGA;
+NORTHSLOPE.scenes.wall = (() => {
+  const { TAU, box, edge, disc, fade, glow, text, round, dice } = NORTHSLOPE.ink, { letters } = NORTHSLOPE;
   const GLASS = { x: 247, y: 188, w: 949, h: 697, r: 42 };
   const GREEN = "#1ac834", CAP = 32, STEP = 87, MIDDLE = 735;
   // The squares around the screen: two columns of nine at each side, two rows of fifteen below.
@@ -178,8 +178,8 @@ OBAGA.scenes.wall = (() => {
 })();
 
 /* ---------- The panel with the keys and the printer (spmolad2439, spbs1390, spratm2735) ---------- */
-OBAGA.scenes.panels = (() => {
-  const { box, edge, disc, fade, round, dice, text } = OBAGA.ink;
+NORTHSLOPE.scenes.panels = (() => {
+  const { box, edge, disc, fade, round, dice, text } = NORTHSLOPE.ink;
   const KEY = { x: 1052, y: 213, step: 57, size: 54 }; // centre of the first key
   const TONES = { red: ["#ab271b", "#6a140d", "#bd3425", "rgba(255,190,175,.55)"], white: ["#a59b9c", "#6d6365", "#bcb4b4", "rgba(255,255,255,.6)"], black: ["#1f1616", "#0a0606", "#302625", "rgba(190,178,176,.45)"] };
   const DOTS = ["pp", "pp", "gg", "gg", "oo", "oo", "pg", "gg", "go", "oo"], DOT = { p: "#efced2", g: "#4fab92", o: "#dc7440" };
@@ -233,22 +233,22 @@ OBAGA.scenes.panels = (() => {
 
   // A strip of paper with rows of characters, at any size. The wall prints it, and a visitor reads it.
   function paper(g, x, y, w, slip, rows, { shade = true, bold = false } = {}) {
-    const line = (w / OBAGA.story.WIDE) * 1.62, h = rows * line;
+    const line = (w / NORTHSLOPE.story.WIDE) * 1.62, h = rows * line;
     g.save(); g.beginPath(); g.rect(x - w, y, w * 3, h); g.clip();
     box(g, x, y, w, h, shade ? fade(g, x, y, x + w, y, "#a89e9b", "#d3cac6", "#b9afab") : fade(g, x, y, x + w, y, "#e6e0d8", "#f3eee7", "#e2dbd2"));
-    const size = (w * .93) / OBAGA.story.WIDE / .602;
+    const size = (w * .93) / NORTHSLOPE.story.WIDE / .602;
     slip.lines.forEach(({ text: s, mark }, i) => {
       const ty = y + h - (slip.lines.length - i) * line;
       if (ty + line < y) return;
       if (mark) box(g, x + w * .02, ty + line * .04, w * .96, line * .92, "rgba(214,42,40,.36)");
-      text(g, mark && bold ? s.padStart(s.length + Math.floor((OBAGA.story.WIDE - s.length) / 2)) : s, x + w * .035, ty + line * .76, size, mark ? "#1a1012" : bold ? "rgba(60,52,56,.62)" : "#453c40", { face: "mono", weight: mark ? 700 : 500 });
+      text(g, mark && bold ? s.padStart(s.length + Math.floor((NORTHSLOPE.story.WIDE - s.length) / 2)) : s, x + w * .035, ty + line * .76, size, mark ? "#1a1012" : bold ? "rgba(60,52,56,.62)" : "#453c40", { face: "mono", weight: mark ? 700 : 500 });
     });
     g.restore();
     return h;
   }
 
   function live(g, V, G) {
-    const { COLUMNS } = OBAGA.story, p = G.panels;
+    const { COLUMNS } = NORTHSLOPE.story, p = G.panels;
     for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) key(g, c, r, COLUMNS[c].tone, p.down === c * 9 + r);
     // The six plates keep the last six slips: a plate that holds one is lit.
     PLATES.forEach(({ x, y, w, h }, i) => {
@@ -265,7 +265,7 @@ OBAGA.scenes.panels = (() => {
       }
     });
     if (p.slip && p.fed > 0) { // the paper comes down from its slot and bends away from the panel
-      const rows = p.fed * OBAGA.story.LONG;
+      const rows = p.fed * NORTHSLOPE.story.LONG;
       g.save(); g.translate(SLOT.x + 4, SLOT.y + 1); g.transform(1, 0, -.07 * p.fed, 1, 0, 0);
       box(g, 8, 6, SLOT.w - 8, rows * 12.6 + 8, "rgba(10,6,10,.4)", 3);
       const long = paper(g, 0, 0, SLOT.w - 8, p.slip, rows); box(g, 0, 0, SLOT.w - 8, long, fade(g, 0, 0, 0, long, "rgba(20,12,16,.5)", "rgba(20,12,16,0)", "rgba(20,12,16,0)", "rgba(20,12,16,.3)")); g.restore();
@@ -276,15 +276,15 @@ OBAGA.scenes.panels = (() => {
     narrow: { keys: { x: 985, y: 145, w: 596, h: 590 }, printer: { x: 1870, y: 170, w: 760, h: 760 } },
     still, live, paper, PLATES,
     spots: (G) => [
-      ...OBAGA.story.COLUMNS.flatMap((c, col) => Array.from({ length: 9 }, (_, row) => { const [x, y] = keyAt(col, row); return { id: `key-${col}-${row}`, rect: [x - 28, y - 28, 56, 56], label: `${c.say}, row ${row + 1}`, act: "key", arg: [col, row], group: "keys", part: "keys" }; })),
-      ...PLATES.map(({ x, y, w, h }, i) => ({ id: `plate-${i}`, rect: [x, y, w, h], label: G.slips[i] ? `Read again: ${OBAGA.story.COLUMNS[G.slips[i][0]].name}, shift ${G.slips[i][1] + 1}` : `Plate ${i + 1}, holds no slip yet`, act: "plate", arg: i, part: "printer", off: !G.slips[i] })),
+      ...NORTHSLOPE.story.COLUMNS.flatMap((c, col) => Array.from({ length: 9 }, (_, row) => { const [x, y] = keyAt(col, row); return { id: `key-${col}-${row}`, rect: [x - 28, y - 28, 56, 56], label: `${c.say}, row ${row + 1}`, act: "key", arg: [col, row], group: "keys", part: "keys" }; })),
+      ...PLATES.map(({ x, y, w, h }, i) => ({ id: `plate-${i}`, rect: [x, y, w, h], label: G.slips[i] ? `Read again: ${NORTHSLOPE.story.COLUMNS[G.slips[i][0]].name}, shift ${G.slips[i][1] + 1}` : `Plate ${i + 1}, holds no slip yet`, act: "plate", arg: i, part: "printer", off: !G.slips[i] })),
     ],
   };
 })();
 
 /* ---------- The whole wall of panels (spbs3035) ---------- */
-OBAGA.scenes.far = (() => {
-  const { box, edge, disc, fade, glow, dice, text } = OBAGA.ink, { letters } = OBAGA;
+NORTHSLOPE.scenes.far = (() => {
+  const { box, edge, disc, fade, glow, dice, text } = NORTHSLOPE.ink, { letters } = NORTHSLOPE;
   const W = 220, H = 110, TOP = 60;
   // Rows 3 to 5 of the wall, from top to bottom, for the two panels of each of the eight banks. The frame shows most of six.
   const KINDS = ["hbs", "ghs", "ghs", "hrg", "chb", "gbo", "chs", "gbs", "chk", "gcb", "chk", "gbk", "chk", "gbk", "gbg", "cho"].map((k) => [...k]);
@@ -329,7 +329,7 @@ OBAGA.scenes.far = (() => {
     for (let i = -4; i < 24; i++) {
       const x = i * W; if (x > V.x + V.w || x + W < V.x) continue;
       box(g, x, TOP, W, 880, fade(g, x, 0, x + W, 0, "#171210", "#1c1715"));
-      box(g, x + 20 + (i % 2 ? 6 : 0), TOP + 80, 78, 11, "#5c5150"); letters.draw(g, "OBAGA", x + 25 + (i % 2 ? 6 : 0), TOP + 82.5, 6, "#1b1615");
+      box(g, x + 20 + (i % 2 ? 6 : 0), TOP + 80, 78, 11, "#5c5150"); letters.draw(g, "NORTHSLOPE", x + 25 + (i % 2 ? 6 : 0), TOP + 83.1, 4.7, "#1b1615");
       if (i % 3) box(g, x + 74, TOP + 134, 84, 62, "#1a2027");
       box(g, x + 8 + (i % 2 ? 6 : 0), TOP + 566, 5, 72, "#8b8482", 2); box(g, x + 196, TOP + 566, 5, 72, "#8b8482", 2);
       box(g, x + 42, TOP + 680, 102, 28, "#1a2129");

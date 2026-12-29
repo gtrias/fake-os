@@ -1,4 +1,4 @@
-/* TERANYINA. The picture is drawn in city.js and rooms.js; here is the page around it. */
+/* COBWEB. The picture is drawn in city.js and rooms.js; here is the page around it. */
 :root { --back: #07080d; --line: #2b3044; --text: #d6dbe6; --dim: #9aa3b8; --violet: #a7a4ff; }
 * { box-sizing: border-box; }
 html { background: var(--back); color: var(--text); color-scheme: dark; }

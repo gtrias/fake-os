@@ -1,10 +1,10 @@
-# GUALDA — tribute to the targeting computer of Star Wars (1977)
+# SAFFRON — tribute to the targeting computer of Star Wars (1977)
 
 ## Intent
 
 Reproduce the targeting computer seen in the cockpit during the last battle of Star Wars (1977): a trench in yellow lines, two red bars that close on the centre, and a red six-digit counter that falls to zero. The reference dossier is `memory/research/star-wars-1977-targeting.md`. The reference frames are in `refs/star-wars-targeting-computer/`.
 
-The dossier asks for a homage with its own name, shapes and texts. The layout, proportions, colours and rhythm are measured on the frames. The name (GUALDA), the figures, the pictograms, the target and the mark are the tribute's. *Gualda* is the Spanish name of weld, a plant that gives a yellow dye.
+The dossier asks for a homage with its own name, shapes and texts. The layout, proportions, colours and rhythm are measured on the frames. The name (SAFFRON), the figures, the pictograms, the target and the mark are the tribute's. *Saffron* is a spice from a crocus flower; it dyes things a deep yellow, like the lines of the display.
 
 ## Goals / Non-goals / Anti-goals
 

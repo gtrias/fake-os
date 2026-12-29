@@ -3,7 +3,7 @@
    Plain data: boxes and tubes for the shells, where people stand, where the ear of each screen is.
    x goes along the street (the next screen), -z goes uphill (the row above), y goes up. All of it is our own. */
 (function () {
-  const CORE = typeof module !== "undefined" ? require("./core.js") : window.SOTAVEU_CORE;
+  const CORE = typeof module !== "undefined" ? require("./core.js") : window.UNDERTONE_CORE;
   const { ROWS, COLS, N, PLACE: { L, D, RISE }, hash, rc, ground, talkers } = CORE;
   const HOUSE = 9.5, BACK = -17, FRONT = -7, FLOAT = 16;            // the house, the alley with the stairs beside it, numbers per piece
   const KINDS = ["kitchen", "cafe", "shop", "work", "bed", "school", "laundry", "garage", "music", "store", "kitchen", "bed"];
@@ -99,5 +99,5 @@
     return { boxes: new Float32Array(boxes), tubes: new Float32Array(tubes), boxAt, tubeAt, room: O };
   }
   const TOWN = { FLOAT, HOUSE, kind, crowd, walkers, ear, build, spots };
-  if (typeof module !== "undefined") module.exports = TOWN; else window.SOTAVEU_TOWN = TOWN;
+  if (typeof module !== "undefined") module.exports = TOWN; else window.UNDERTONE_TOWN = TOWN;
 })();

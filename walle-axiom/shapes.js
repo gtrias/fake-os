@@ -1,5 +1,5 @@
 "use strict";
-/* BALANDRA — measured shapes and the lettering.
+/* SLOOP — measured shapes and the lettering.
    LIFEBOAT and GLOBE were traced over the reference frames once their
    perspective was corrected (docs/walle-axiom.md, "Measuring"). Units: the
    corrected console is 3000 wide; the globe is in frame pixels from its centre. */

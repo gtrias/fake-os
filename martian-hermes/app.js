@@ -3,7 +3,7 @@
 (() => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const quiet = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 700px)");
-  const FONT = { ship: "Rovell Ship", base: "Rovell Ship", diary: "Rovell Diary", habitat: "Rovell Den", rover: "Rovell Rover" };
+  const FONT = { ship: "Yolk Ship", base: "Yolk Ship", diary: "Yolk Diary", habitat: "Yolk Den", rover: "Yolk Rover" };
   const SCREENS = { ...SHIP, ...FIELD };
   const TABS = ["ship", "receiver", "diary", "habitat", "rover", "base"];
   const clean = () => ({
@@ -182,7 +182,7 @@
   let wait = 0; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(() => { if (tab === "receiver") { sizePhoto(); paint(true); } }, 150); });
 
   start(); build(); requestAnimationFrame(tick);
-  document.fonts?.load('20px "Rovell Hand"').then(() => document.fonts.load('20px "Rovell Log"')).then(() => { GROUND.clear(); if (tab === "receiver") paint(true); });
+  document.fonts?.load('20px "Yolk Hand"').then(() => document.fonts.load('20px "Yolk Log"')).then(() => { GROUND.clear(); if (tab === "receiver") paint(true); });
   /* For tests and captures, not part of the film's interface */
-  window.ROVELL = { get S() { return S; }, get game() { return game; }, open, act, step, paint, deck, hold: (v = true) => { held = v; }, get view() { return tab === "receiver" ? (photos ? "photos" : "receiver") : name(); } };
+  window.YOLK = { get S() { return S; }, get game() { return game; }, open, act, step, paint, deck, hold: (v = true) => { held = v; }, get view() { return tab === "receiver" ? (photos ? "photos" : "receiver") : name(); } };
 })();

@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
 
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const origin = `http://127.0.0.1:${server.address().port}`, profile = fs.mkdtempSync("/tmp/capture-minva-");
+  const origin = `http://127.0.0.1:${server.address().port}`, profile = fs.mkdtempSync("/tmp/capture-wane-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu", "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
     const debug = await new Promise((resolve, reject) => {
@@ -60,14 +60,14 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : 950, deviceScaleFactor: 2, mobile: width < 640 });
       await send("Page.navigate", { url: `${origin}/id4-virus-upload/` });
-      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.MINVA", returnByValue: true })).result.value; i++) await sleep(100);
+      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.WANE", returnByValue: true })).result.value; i++) await sleep(100);
       await sleep(150);
     };
     for (const d of ["Page", "Runtime", "Log", "Network"]) await send(d + ".enable");
     fs.mkdirSync(outDir, { recursive: true });
     for (const [name, [panel, script, width]] of Object.entries(SHOTS)) {
       await open(width);
-      await run(`{ const G = window.MINVA; ${script} }`);
+      await run(`{ const G = window.WANE; ${script} }`);
       await sleep(100);
       const { over, ...rect } = await run(`(() => { const e = document.documentElement, r = ${panel ? `document.querySelector('${panel}').getBoundingClientRect()` : "{ x: 0, y: 0, width: innerWidth, height: e.scrollHeight }"}; return { x: r.x, y: r.y, width: r.width, height: r.height, over: e.scrollWidth - innerWidth }; })()`);
       if (over > 0) problems.push(`${name}: ${over} px of sideways scroll`);
@@ -83,7 +83,7 @@ async function main() {
     const mouse = (type, p) => send("Input.dispatchMouseEvent", { type, button: "left", buttons: 1, clickCount: 1, ...p });
     const spot = (sel, fx = .5, fy = .5) => run(`(() => { const e = document.querySelector('${sel}'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width * ${fx}, y: r.y + r.height * ${fy} }; })()`);
     const click = async (sel, fx, fy) => { const p = await spot(sel, fx, fy); await mouse("mousePressed", p); await mouse("mouseReleased", p); };
-    const state = () => run("JSON.parse(JSON.stringify(MINVA.S))");
+    const state = () => run("JSON.parse(JSON.stringify(WANE.S))");
     const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) problems.push(what); };
 
     await open(1100);

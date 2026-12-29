@@ -1,6 +1,6 @@
 "use strict";
 /* Captures with headless Chrome via CDP, one browser for all states, plus real
-   runs by keyboard and by pointer. States come from window.GRANA.* (not film
+   runs by keyboard and by pointer. States come from window.GARNET.* (not film
    UI). A picture is the page's own panel, at two device pixels each.
    Usage: node capture.js <out-dir> [state ...]   (default: every state) */
 
@@ -53,7 +53,7 @@ const server = http.createServer((req, res) => {
 async function main() {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const profile = fs.mkdtempSync("/tmp/capture-grana-");
+  const profile = fs.mkdtempSync("/tmp/capture-garnet-");
   const chrome = spawn("google-chrome-stable", ["--headless=new", "--remote-debugging-port=0", "--hide-scrollbars", "--disable-gpu",
     "--no-first-run", "--user-data-dir=" + profile, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
@@ -85,7 +85,7 @@ async function main() {
       await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reduce ? "reduce" : "no-preference" }] });
       await send("Emulation.setDeviceMetricsOverride", { width, height: width < 640 ? 740 : 900, deviceScaleFactor: 2, mobile: width < 640 });
       await send("Page.navigate", { url: `${origin}/kitt-dash/` });
-      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.GRANA", returnByValue: true })).result.value; i++) await sleep(100);
+      for (let i = 0; i < 50 && !(await send("Runtime.evaluate", { expression: "document.readyState === 'complete' && !!window.GARNET", returnByValue: true })).result.value; i++) await sleep(100);
       await sleep(150);
     };
     for (const d of ["Page", "Runtime", "Log", "Network"]) await send(d + ".enable");
@@ -93,7 +93,7 @@ async function main() {
     for (const name of wanted.length ? wanted : Object.keys(STATES)) {
       const [panel, script, width = 1500] = STATES[name];
       await open(width);
-      await run(`{ const G = window.GRANA, S = G.S; ${script}; }`);
+      await run(`{ const G = window.GARNET, S = G.S; ${script}; }`);
       await sleep(200);
       const box = await run(`(() => { const e = document.documentElement, r = ${panel ? `document.querySelector('${panel}').getBoundingClientRect()` : "{ x: 0, y: 0, width: innerWidth, height: e.scrollHeight }"};
         return { x: r.x, y: r.y, width: r.width, height: r.height, over: e.scrollWidth - innerWidth }; })()`);
@@ -118,7 +118,7 @@ async function main() {
         for (const t of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type: t, button: "left", clickCount: 1, ...p });
         await sleep(120);
       };
-      const lit = "document.querySelectorAll('.bar.on').length", now = "({ mode: GRANA.S.mode, speed: GRANA.S.speed, screen: GRANA.S.screen, reply: document.getElementById('reply').textContent })";
+      const lit = "document.querySelectorAll('.bar.on').length", now = "({ mode: GARNET.S.mode, speed: GARNET.S.speed, screen: GARNET.S.screen, reply: document.getElementById('reply').textContent })";
       const want = (ok, what) => { console.log((ok ? "ok   " : "FAIL ") + what); if (!ok) problems.push(what); };
       for (const [width, reduce] of [[1440, false], [360, true]]) {
         const tag = `${width} px${reduce ? ", reduced motion" : ""}: `;
@@ -138,7 +138,7 @@ async function main() {
         await click(".aux [data-do=brake]"); await sleep(500);
         want((await run(now)).speed === 0, tag + "the brake key stops the car");
         await click("#sound");
-        want(await run("GRANA.S.sound") === true, tag + "sound turns on");
+        want(await run("GARNET.S.sound") === true, tag + "sound turns on");
         await click("#power");
         want(await run(lit) === 0 && !(await run("document.querySelector('.scr.on')")), tag + "power turns the panel dark");
       }

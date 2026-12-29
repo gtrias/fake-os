@@ -54,7 +54,7 @@
       const e = .62; if (k.lit) { const [x, y, s] = at(k.x, k.z), gl = c.createRadialGradient(x, y, 0, x, y, s * 1.7); gl.addColorStop(0, "rgba(255,255,248,1)"); gl.addColorStop(.35, "rgba(255,255,248,.75)"); gl.addColorStop(1, "rgba(255,255,248,0)"); c.fillStyle = gl; c.fillRect(x - s * 2, y - s * 2, s * 4, s * 4); }
       const p = [[k.x - e, k.z - e], [k.x + e, k.z - e], [k.x + e, k.z + e], [k.x - e, k.z + e]].map((q) => at(...q)); c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = k.lit ? "#fffef6" : "rgba(210,208,192,.4)"; c.fill(); c.strokeStyle = "#f4f2e4"; c.lineWidth = 4; c.stroke();
       if (!k.lit) { c.save(); c.clip(); c.lineWidth = 2; c.strokeStyle = "rgba(244,242,228,.6)"; const [x, y] = at(k.x, k.z); for (let i = -90; i < 90; i += 11) { c.beginPath(); c.moveTo(x + i - 60, y + 60); c.lineTo(x + i + 60, y - 60); c.stroke(); } c.restore(); }
-      const [x, y] = at(k.x, k.z + 2.4); c.fillStyle = "#f2f0e2"; c.font = "500 26px Sargit, sans-serif"; c.textAlign = "center"; c.fillText(k.lit ? "Sight: found" : "Sight", x, y);
+      const [x, y] = at(k.x, k.z + 2.4); c.fillStyle = "#f2f0e2"; c.font = "500 26px Twill, sans-serif"; c.textAlign = "center"; c.fillText(k.lit ? "Sight: found" : "Sight", x, y);
     }
     c.restore();
     if (!dark) {
@@ -68,7 +68,7 @@
       c.lineCap = "round"; for (const s of G.shots) { const p = at(s.x, s.z, .3), q = at(s.x - Math.cos(s.a) * .62, s.z - Math.sin(s.a) * .62, .3), w = p[2] * (.1 + s.w * .05); c.strokeStyle = "rgba(255,226,140,.45)"; c.lineWidth = w * 2.1; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); c.strokeStyle = "#fffdf2"; c.lineWidth = w; c.stroke(); }
     } else { needle(c, G); }
     for (const p of G.sparks) { const [x, y, s] = at(p.x, p.z, Math.max(0, p.h)), k = s * .09; c.globalAlpha = Math.min(1, p.life * 2); c.fillStyle = p.warm ? "#e8694a" : "#35322a"; c.fillRect(x - k / 2, y - k / 2, k, k); } c.globalAlpha = 1;
-    if (!dark && G.phase !== "lost" && G.phase !== "won") { const [x, y] = at(G.ship.x, G.ship.z), s = Math.max(0, G.clock); c.font = `500 ${o.near ? 46 : 27}px Sargit, sans-serif`; c.textAlign = "left"; const text = G.timed ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}:${String(Math.floor(s * 100 % 100)).padStart(2, "0")}` : "no clock"; c.fillStyle = "rgba(60,56,44,.55)"; c.fillText(text, x + 62, y + 12); c.fillStyle = "#fbf8e8"; c.fillText(text, x + 60, y + 10); }
+    if (!dark && G.phase !== "lost" && G.phase !== "won") { const [x, y] = at(G.ship.x, G.ship.z), s = Math.max(0, G.clock); c.font = `500 ${o.near ? 46 : 27}px Twill, sans-serif`; c.textAlign = "left"; const text = G.timed ? `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}:${String(Math.floor(s * 100 % 100)).padStart(2, "0")}` : "no clock"; c.fillStyle = "rgba(60,56,44,.55)"; c.fillText(text, x + 62, y + 12); c.fillStyle = "#fbf8e8"; c.fillText(text, x + 60, y + 10); }
     const v = c.createRadialGradient(960, 540, 480, 960, 540, 1180); v.addColorStop(0, "rgba(20,18,12,0)"); v.addColorStop(1, "rgba(20,18,12,.34)"); c.fillStyle = v; c.fillRect(-960, -540, 3840, 2160);
   }
   root.KNOTVIEW = { draw, at, back };

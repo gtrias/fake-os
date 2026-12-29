@@ -131,7 +131,7 @@
     }
   }
   function keep() { if (!game.save()) return false; kept.unshift(`Entry ${7 + kept.length}. ${S.safe ? "Lay down" : "Fell"} at ${S.body.h} m, ${CORE.markWords(S.body)}. ${POD.clock(S.link).slice(3, 8)} there.`); logView = "old"; return true; }
-  function again() { game = CORE.create(Date.now()); S = window.LLINDAR.S = game.S; seenPhase = ""; cloudKey = deskKey = faceKey = farKey = ""; Object.assign(turnTo, { yaw: 0, pitch: .20 }); logView = "cam"; show("glass"); return true; }
+  function again() { game = CORE.create(Date.now()); S = window.THRESHOLD.S = game.S; seenPhase = ""; cloudKey = deskKey = faceKey = farKey = ""; Object.assign(turnTo, { yaw: 0, pitch: .20 }); logView = "cam"; show("glass"); return true; }
   function turn(d) { turnTo.yaw += d * Math.PI / 8; return true; }
   let actKey = "";
   function act(a) { if (!a || a.off || !a.f) return; const ok = a.f(); tone(ok === false ? 160 : 660, .12, .04, ok === false ? "square" : "sine"); draw(0); }
@@ -195,6 +195,6 @@
   for (const p of parts) Object.assign(p.cv.style, narrow.matches ? {} : { left: p.b[0] / 15.68 + "%", top: (p.b[1] + 36) / 8.82 + "%", width: p.b[2] / 15.68 + "%", height: p.b[3] / 8.82 + "%" });
   narrow.addEventListener("change", () => location.reload()); paintArt();
   /* Hooks for tests and captures, not film interface. */
-  window.LLINDAR = { S, get game() { return game; }, show, layers, look, turnTo, view(k, x, y) { aim = { k, x, y }; }, hold(v = true) { held = v; if (v) draw(0); }, wide(v) { wide = v; draw.big = true; }, advance(t) { for (let i = 0; i < t * 20; i++) { now += .05; game.step(.05); onPhase(); } draw(.05); }, draw: () => draw(0), cam: () => cam };
+  window.THRESHOLD = { S, get game() { return game; }, show, layers, look, turnTo, view(k, x, y) { aim = { k, x, y }; }, hold(v = true) { held = v; if (v) draw(0); }, wide(v) { wide = v; draw.big = true; }, advance(t) { for (let i = 0; i < t * 20; i++) { now += .05; game.step(.05); onPhase(); } draw(.05); }, draw: () => draw(0), cam: () => cam };
   document.fonts.ready.then(() => { draw(0); requestAnimationFrame(frame); setTimeout(G.build, 400); });
 })();

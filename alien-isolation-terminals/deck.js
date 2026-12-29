@@ -1,6 +1,6 @@
 "use strict";
 /* The dark deck, drawn a column at a time on a small canvas. It has no drawing of the thing that moves: only its shadow on the lamps. */
-const FressaDeck = (() => {
+const RustleDeck = (() => {
   const T = 64, SUB = 4; /* texture side, light samples a square */
   const noise = (seed) => { let n = seed; return () => (n = n * 16807 % 2147483647) / 2147483647; };
   /* A texture is colour that takes light and colour that gives it. */
@@ -80,4 +80,4 @@ const FressaDeck = (() => {
   }
   return { make };
 })();
-if (typeof module !== "undefined") module.exports = FressaDeck;
+if (typeof module !== "undefined") module.exports = RustleDeck;

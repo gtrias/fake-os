@@ -1,9 +1,9 @@
 "use strict";
-/* FURGA: rules and little world, without the page. app.js draws what is here.
+/* BURROW: rules and little world, without the page. app.js draws what is here.
    Everything moves with tick(seconds), so test.js can run hours in a moment.
    Machines, people, programs and texts are the tribute's own. The addresses
    belong to the ranges reserved for documentation (RFC 5737). */
-const FURGA_CORE = (() => {
+const BURROW_CORE = (() => {
   const TOTAL = 761; // MB, in every frame
 
   /* Memory: the height in px of each block in the 1080-line stills is its cost in MB, and
@@ -81,15 +81,15 @@ const FURGA_CORE = (() => {
       }),
       [FREIGHT]: node("Levain Freight", 57, 30, 3, [22, 25, 80], [PRINT, VAULT], {
         home: {
-          "waybill-311.txt": `Jar and notebook, for Crosta Holding.\nThe jar went to the canteen. The notebook went into the vault (${VAULT}).\nReceipt printed at their print room (${PRINT}).\nThe clerk there lets us in: user clerk, password semolina.`,
+          "waybill-311.txt": `Jar and notebook, for Crust Holding.\nThe jar went to the canteen. The notebook went into the vault (${VAULT}).\nReceipt printed at their print room (${PRINT}).\nThe clerk there lets us in: user clerk, password semolina.`,
           "routes.txt": "Never by the coast road.",
         },
         bin: { "cellar.exe": exe("cellar"), "sandglass.exe": exe("sandglass") },
       }, { firewall: { key: "", pass: 0, solved: false }, trace: 120 }),
-      [PRINT]: node("Crosta Print Room", 71, 72, 5, [22, 80], [VAULT], {
+      [PRINT]: node("Crust Print Room", 71, 72, 5, [22, 80], [VAULT], {
         home: { "queue.txt": "1  labels, 'Grandmother's Own'\n2  labels, 'Since 1931'\n3  receipt for a notebook" },
       }, { user: "clerk", pass: "semolina" }),
-      [VAULT]: node("Crosta Vault", 82, 34, 4, [22, 80, 104, 1433], [PRINT], {
+      [VAULT]: node("Crust Vault", 82, 34, 4, [22, 80, 104, 1433], [PRINT], {
         home: {
           "remei.txt": "REMEI, notebook, page one.\n\nFeed her at six, before the coffee.\nA spoon of rye when it rains.\nIf she smells of apples, she is happy.\nNever let anyone tell you she is an asset.",
           "plan.txt": "Step 1. Own the starter.\nStep 2. Print 'Since 1931' on everything.",
@@ -102,10 +102,10 @@ const FURGA_CORE = (() => {
   }
 
   const MAIL = [
-    { from: "Nadal", subject: "The bench", text: `So you found the machine in the attic. It runs FURGA. It was made to look into other machines, and it still can.\n\nStart with the bench, ${BENCH}. Follow the guide at the side: get in, delete old-list.txt, wipe the log, leave.\n\nWipe the log every time. That is the whole trade.` },
+    { from: "Nadal", subject: "The bench", text: `So you found the machine in the attic. It runs BURROW. It was made to look into other machines, and it still can.\n\nStart with the bench, ${BENCH}. Follow the guide at the side: get in, delete old-list.txt, wipe the log, leave.\n\nWipe the log every time. That is the whole trade.` },
     { from: "Nadal", subject: "A jar has gone", text: `You have clean hands. Good.\n\nQuintana Bakery (${BAKERY}) had a sourdough starter called Remei. She is ninety-three. On Wednesday her jar and the notebook were gone.\n\nTwo ports will do. You need turnstile from the bench: connect, cd bin, scp turnstile.exe. Then find out who took the jar.` },
     { from: "Nadal", subject: "Levain Freight", text: `They took it. ${FREIGHT}, and they keep watch: from your first move a clock runs, and at zero they know where the attic is.\n\nTake ripple and pigeonhole from the bakery first.\n\nThe firewall: analyze, several times. In each row one letter is a capital. Read them from top to bottom and solve with that.` },
-    { from: "Nadal", subject: "The notebook", text: `Crosta Vault, ${VAULT}. A proxy stands in front. You do not open it, you flood it: leave a shell on every machine that is yours, then connect to the vault and overload.\n\nThe print room (${PRINT}) opens with the clerk's name. That is one more shell. From the freight company take cellar and sandglass.\n\nClose the shells when the proxy is down. You will want the memory.\n\nCopy remei.txt home, delete theirs, wipe the log, leave.` },
+    { from: "Nadal", subject: "The notebook", text: `Crust Vault, ${VAULT}. A proxy stands in front. You do not open it, you flood it: leave a shell on every machine that is yours, then connect to the vault and overload.\n\nThe print room (${PRINT}) opens with the clerk's name. That is one more shell. From the freight company take cellar and sandglass.\n\nClose the shells when the proxy is down. You will want the memory.\n\nCopy remei.txt home, delete theirs, wipe the log, leave.` },
     { from: "Aina Quintana", subject: "Remei", text: "Someone left a notebook on my screen this morning. Page one says: before the coffee.\n\nThe canteen sent the jar back. They said it had started to climb out.\n\nThere is a loaf for you on Saturdays." },
   ];
 
@@ -588,4 +588,4 @@ const FURGA_CORE = (() => {
 
   return { create, PROGRAMS, OTHER, SERVICES, THEMES, HELP, TOTAL, PROXY, IP: { HOME, BENCH, BAKERY, FREIGHT, PRINT, VAULT, PROVIDER } };
 })();
-if (typeof module !== "undefined") module.exports = FURGA_CORE;
+if (typeof module !== "undefined") module.exports = BURROW_CORE;

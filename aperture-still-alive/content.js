@@ -177,7 +177,7 @@ Alma Zephyrine
 
 
 'Handover of the Lamp' by:
-LLUERNA
+GLOWWORM
 
 
 
@@ -264,7 +264,7 @@ Two hundred and eleven
 
 
 Stairs counted by:
-LLUERNA
+GLOWWORM
 The cat (disputed)
 
 

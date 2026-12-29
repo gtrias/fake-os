@@ -1,5 +1,5 @@
 "use strict";
-/* ESTIMA: the screens, the controls, the clock and the sounds. The sky is in sky.js, the voyage in voyage.js,
+/* RECKONING: the screens, the controls, the clock and the sounds. The sky is in sky.js, the voyage in voyage.js,
    the drawings in paint.js. Every state is a loop that waits for a key, as the studio did it on the set. */
 
 (() => {
@@ -17,7 +17,7 @@
     plot: { phase: "sweep", t: 0, shown: "mercury" }, weigh: { phase: "find", t: 0 }, rock: { phase: "off", t: 0 }, land: { phase: "off", t: 0 },
     courses: null, ask: null, pick: null, voyage: null, news: null, page: 0, lesson: null, ink: 0,
     grid: true, waves: true, room: true, trail: false, clock: true, lines: true, spin: true, tags: true, served: [] };
-  try { S.served = JSON.parse(localStorage.getItem("estima.ports") || "[]").filter((id) => IDS.includes(id)); } catch { /* private window: the ports are only kept for this visit */ }
+  try { S.served = JSON.parse(localStorage.getItem("reckoning.ports") || "[]").filter((id) => IDS.includes(id)); } catch { /* private window: the ports are only kept for this visit */ }
 
   const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const day = (ms) => { const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2, "0")} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
@@ -257,7 +257,7 @@
     const l = S.land, v = S.voyage; if (l.phase !== "site") return;
     v.flat = l.ground.flat(l.i, l.j); S.news = { ...VOYAGE.settle(v), id: v.id };
     if (!S.served.includes(v.id)) S.served.push(v.id);
-    try { localStorage.setItem("estima.ports", JSON.stringify(S.served)); } catch { /* see above */ }
+    try { localStorage.setItem("reckoning.ports", JSON.stringify(S.served)); } catch { /* see above */ }
     Object.assign(l, { phase: "fall", t: 0, done: false });
     $("boxes").innerHTML = PORTS[v.id].parcels.map((n) => `<li><div><span>AWAY</span><span>SINKS</span><span>DOWN</span></div><p>${n}</p></li>`).join("");
     screens(); focus("k-news");
@@ -295,7 +295,7 @@
   const newsWords = () => say(S.served.length === IDS.length ? "All seven ports have had post. The sparrow may rest." : `${S.served.length} of ${IDS.length} ports have had post.`, kbd("Enter") + (S.news ? " another voyage" : " to the bridge"));
 
   /* ---------- S6: the school desk, worked with a pen ---------- */
-  const PAGES = [["What a navigator does", "You take six parcels from the Earth to another planet. First you choose the port, then the way there, then you keep the boat in one piece until it lands.\n\nThe word estima is Catalan. It is how sailors call dead reckoning: finding your place from speed, time and heading. It also means fondness, which a post boat needs too."],
+  const PAGES = [["What a navigator does", "You take six parcels from the Earth to another planet. First you choose the port, then the way there, then you keep the boat in one piece until it lands.\n\nThe name comes from dead reckoning, which is how sailors find their place from speed, time and heading. A post boat needs little more."],
     ["Three ways to go", "A course straight there is quick and thirsty. A slow one waits for the planet to come round and costs little. A third way stops at another planet and fills the tank again.\n\nThe red label marks the best average of four bars. An average does not know who is waiting, or why."],
     ["One burn", "A rock is on the line. You may turn once. Every second you wait, the same turn moves you less.\n\nLook which side it already leans to, and turn away from that side. Six degrees is the most the line can bear."],
     ["Putting things down", "Parcels do not mind a hard landing. They mind a slope.\n\nMove the mark over the dots until the ground is level at eighty per cent or more. Then let go, and read in the news how you did."]];
@@ -417,9 +417,9 @@
   function tick(now) { const dt = last === null ? 0 : Math.min(.1, (now - last) / 1000); last = now; if (!held && !document.hidden) frame(dt); requestAnimationFrame(tick); }
   calm.addEventListener("change", () => { if (calm.matches && S.plot.phase === "sweep") sweep(); });
   /* the three faces, before the screen that first uses them */
-  for (const f of ['400 16px "Estima"', '700 16px "Estima"', '400 16px "Estima Plain"']) document.fonts?.load(f).then(() => frame(0), () => {});   // without them the page shows a common sans serif
+  for (const f of ['400 16px "Reckoning"', '700 16px "Reckoning"', '400 16px "Reckoning Plain"']) document.fonts?.load(f).then(() => frame(0), () => {});   // without them the page shows a common sans serif
   sweep(); screens(); desk(); frame(0); focus("k-plot"); requestAnimationFrame(tick);
 
   /* for tests and captures; nothing in the page needs it */
-  window.ESTIMA = { S, go, act, choose, draw, scales, steer, move, camera, hold(v = true) { held = v; }, advance(s, n = 1 / 60) { held = true; for (let t = 0; t < s - 1e-9; t += n) frame(n); } };
+  window.RECKONING = { S, go, act, choose, draw, scales, steer, move, camera, hold(v = true) { held = v; }, advance(s, n = 1 / 60) { held = true; for (let t = 0; t < s - 1e-9; t += n) frame(n); } };
 })();

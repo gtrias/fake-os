@@ -1,5 +1,5 @@
 "use strict";
-/* BECAINA: own lettering. Two pixel alphabets drawn by hand and one alphabet
+/* CATNAP: own lettering. Two pixel alphabets drawn by hand and one alphabet
    of strokes for the headlines of the pages. The faces of the game are not
    identified (dossier: Empty); only their sizes were measured: capitals 5 px,
    lines 8 px apart, on a grid of 480 × 270. */

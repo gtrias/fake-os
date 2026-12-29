@@ -1,12 +1,12 @@
 "use strict";
-/* FURGA: the page. Every button runs a line of the terminal, so pointer and
+/* BURROW: the page. Every button runs a line of the terminal, so pointer and
    keyboard do the same. The rules are in core.js, the drawings in art.js. */
 (() => {
   const $ = (id) => document.getElementById(id), desk = $("desk");
-  const { PROGRAMS, SERVICES, THEMES, HELP, TOTAL, PROXY } = FURGA_CORE;
+  const { PROGRAMS, SERVICES, THEMES, HELP, TOTAL, PROXY } = BURROW_CORE;
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 900px)");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const STORE = "fake-os.furga";
+  const STORE = "fake-os.burrow";
 
   /* ---- sound: made here, off by default ---- */
   let audio = null;
@@ -23,7 +23,7 @@
   }
 
   let os = null;
-  os = FURGA_CORE.create({ sound: play });
+  os = BURROW_CORE.create({ sound: play });
   const S = os.S;
   const say = (text) => { $("said").textContent = text; };
 
@@ -83,7 +83,7 @@
     wait: (v) => `<div class="none"><h3 class="title">Looking for</h3><p class="sub">${esc(v.ip)}</p></div>`,
     node(v, n) {
       const off = n.admin ? "" : " off", shell = S.procs.some((p) => p.app === "shell" && p.ip === S.conn && p.state === "run");
-      return `<div class="who">${FURGA_ART.MACHINE}<div><h3 class="title">Connected to<br>${esc(n.name)}</h3><p class="at">@ ${S.conn}</p></div></div>
+      return `<div class="who">${BURROW_ART.MACHINE}<div><h3 class="title">Connected to<br>${esc(n.name)}</h3><p class="at">@ ${S.conn}</p></div></div>
         ${n.admin ? '<p class="yours">This machine answers to you</p>' : ""}
         <div class="bars">${button("login", "Login", n.admin ? "bar off" : "bar")}${button("probe", "Probe System")}${button("ls", "View Files", "bar" + off)}${button("cd /log", "View Logs", "bar" + off)}${button("scan", "Scan Network", "bar" + off)}${n.admin && !shell ? button("shell", "Leave a Shell") : ""}</div>
         <div class="end">${button("dc", "Disconnect", "bar out")}</div>`;
@@ -96,7 +96,7 @@
         ${n.proxy ? guard(n.proxy.down, n.proxy.down ? "Proxy flooded" : 'Proxy standing <b id="load"></b>', n.proxy.down ? "" : `${button("overload", `Overload, ${shells} ${shells === 1 ? "shell" : "shells"}`, "")}<i id="flood"></i>`) : ""}
         ${n.firewall ? guard(n.firewall.solved, n.firewall.solved ? "Firewall answered" : "Firewall standing", n.firewall.solved ? "" : button("analyze", "Analyze", "")) : ""}
         <div class="split"><ul class="ports">${Object.entries(n.ports).map(([port, up]) => {
-          const app = Object.keys(PROGRAMS).find((a) => PROGRAMS[a].port === +port), name = `Port: ${port}<small>- ${SERVICES[port]}</small>${FURGA_ART.LOCK(up)}`;
+          const app = Object.keys(PROGRAMS).find((a) => PROGRAMS[a].port === +port), name = `Port: ${port}<small>- ${SERVICES[port]}</small>${BURROW_ART.LOCK(up)}`;
           return `<li>${up ? `<div class="port open">${name}<span class="sr-only">, open</span></div>` : button(`${app} ${port}`, `${name}<span class="sr-only">, closed. Run ${app}</span>`, "port", `title="${app} ${port}${have[app + ".exe"] ? "" : " (you do not have it yet)"}"`)}</li>`;
         }).join("")}</ul>${n.firewall && !n.firewall.solved && S.grid ? `<div class="pick"><p>One capital in each row:</p>${S.grid.map((row, r) => `<div class="row">${[...row].map((c, i) => `<button type="button" data-pick="${r},${i}" aria-pressed="${picks[r] === i}">${c}</button>`).join("")}</div>`).join("")}<p class="answer">${S.grid.map((row, r) => row[picks[r]] ?? "_").join("")}</p><button type="button" class="act" data-answer>Answer</button></div>` : ""}</div>
         ${n.admin ? "" : `<div class="short">${button("skeleton", "Get in: skeleton", ready ? "bar" : "bar off")}</div>`}</div>`;
@@ -179,7 +179,7 @@
   }
   function drawPictures() {
     for (const p of S.procs) {
-      const c = cards.get(p.pid), paint = FURGA_ART.PICTURES[p.app];
+      const c = cards.get(p.pid), paint = BURROW_ART.PICTURES[p.app];
       if (!c?.canvas || !paint || p.state === "closing") continue; // what closes only folds
       const [g, w, h] = context(c.canvas), time = PROGRAMS[p.app]?.time;
       if (w && h > 4) paint(g, w, h, Math.min(w / 250, h / (p.mem - 16)), { seed: p.seed, t: p.state === "done" ? time : p.t, q: p.state === "done" ? 1 : time ? Math.min(.999, p.t / time) : 0, still: calm.matches }, look);
@@ -195,7 +195,7 @@
     for (const [ip, n] of known) for (const l of n.links) if (S.nodes[l]?.known && (n.admin || S.nodes[l].admin) && !(S.nodes[l].links.includes(ip) && l < ip)) { const [a, b] = at(n), [c, d] = at(S.nodes[l]); html += `<line class="link" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }
     for (const [ip, n] of known) {
       const here = S.conn === ip, kind = here ? (n.admin && ip !== S.home ? "won" : ip === S.home ? "home" : "here") : ip === S.home ? "home" : S.alarm ? "alarm" : n.admin ? "mine" : "known", [x, y] = at(n);
-      html += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="spot${here ? " here" : ""}" role="button" tabindex="0" data-run="connect ${ip}" aria-label="${esc(n.name)}, ${ip}${here ? ", connected" : ""}${n.admin ? ", yours" : ""}">${FURGA_ART.spot(kind, u, esc(narrow.matches ? n.name.split(" ").slice(1).join(" ") || n.name : n.name), narrow.matches ? 0 : n.x > 60 ? -1 : 1)}</g></g>`;
+      html += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="spot${here ? " here" : ""}" role="button" tabindex="0" data-run="connect ${ip}" aria-label="${esc(n.name)}, ${ip}${here ? ", connected" : ""}${n.admin ? ", yours" : ""}">${BURROW_ART.spot(kind, u, esc(narrow.matches ? n.name.split(" ").slice(1).join(" ") || n.name : n.name), narrow.matches ? 0 : n.x > 60 ? -1 : 1)}</g></g>`;
     }
     map.innerHTML = html;
     if (held) map.querySelector(`[data-run="${held}"]`)?.focus({ preventScroll: true });
@@ -211,13 +211,13 @@
   function drawTheme() {
     desk.dataset.theme = S.theme;
     const css = getComputedStyle(desk); look = { hi: css.getPropertyValue("--hi").trim(), tint: css.getPropertyValue("--tint").trim() };
-    const [g, w, h] = context($("wall")); FURGA_ART.WALLS[S.theme](g, w, h); stripAt = -9;
+    const [g, w, h] = context($("wall")); BURROW_ART.WALLS[S.theme](g, w, h); stripAt = -9;
   }
   let warned = 0;
   function drawTrace() {
     const t = S.trace; $("trace").hidden = !t;
     if (!t) { warned = 0; return; }
-    FURGA_ART.sign($("trace-left"), Math.max(0, t.left).toFixed(2));
+    BURROW_ART.sign($("trace-left"), Math.max(0, t.left).toFixed(2));
     const level = t.left < 10 ? 3 : t.left < 30 ? 2 : 1;
     if (level > warned) { warned = level; say(`Trace: ${Math.ceil(t.left)} seconds left`); }
     const beat = Math.floor(t.left / (t.left < 10 ? .5 : t.left < 30 ? 1 : 5)); if (beat !== drawTrace.beat) { drawTrace.beat = beat; play("beep"); }
@@ -226,14 +226,14 @@
     const dark = $("dark"), alarm = $("alarm");
     desk.dataset.mode = S.mode; drawTheme();
     $("ash").hidden = $("red").hidden = alarm.hidden = S.mode !== "alarm";
-    if (S.mode === "alarm") { alarm.innerHTML = `<svg></svg>Ask the provider for a new address<br>Provider:&nbsp;&nbsp;&nbsp; ${S.alarm.ip}<br>The attic:&nbsp;&nbsp; ${S.home}<br><span id="alarm-left"></span>`; FURGA_ART.sign(alarm.firstChild, "THEY FOUND THE ATTIC"); say(`They found the attic. Connect to the provider, ${S.alarm.ip}, get in and ask for a new address.`); }
+    if (S.mode === "alarm") { alarm.innerHTML = `<svg></svg>Ask the provider for a new address<br>Provider:&nbsp;&nbsp;&nbsp; ${S.alarm.ip}<br>The attic:&nbsp;&nbsp; ${S.home}<br><span id="alarm-left"></span>`; BURROW_ART.sign(alarm.firstChild, "THEY FOUND THE ATTIC"); say(`They found the attic. Connect to the provider, ${S.alarm.ip}, get in and ask for a new address.`); }
     if (S.mode === "over") { dark.hidden = false; dark.innerHTML = `The line went quiet at the end.\n\nSomeone knocked. The attic was empty by then.\nWhat you had done up to your last finished job is still on the disk.\n\n${button("restart", "Start the machine again")}`; dark.querySelector("button").focus(); say("The time is over. Start the machine again."); }
     else if (!booting) { dark.hidden = S.mode !== "dark"; dark.textContent = S.mode === "dark" ? "line held from the other side\nmachine stopped\n\nstarting again..." : ""; }
     if ((S.mode === "dark" || S.mode === "over") && narrow.matches) desk.scrollIntoView(); // the black screen starts at the top
   }
 
   /* ---- start: own lines, about three seconds, any key passes ---- */
-  const BOOT = "attic board, 761 MB\nmemory ............ all of it\ndisk .............. turning\nnetwork card ...... one cable, plugged in\nclock ............. a little late\n\nloading  panels.sys    four of them\nloading  threads.sys   network\nloading  colours.sys   6 themes\n\nFURGA is awake\n\nplacing the panels .......".split("\n");
+  const BOOT = "attic board, 761 MB\nmemory ............ all of it\ndisk .............. turning\nnetwork card ...... one cable, plugged in\nclock ............. a little late\n\nloading  panels.sys    four of them\nloading  threads.sys   network\nloading  colours.sys   6 themes\n\nBURROW is awake\n\nplacing the panels .......".split("\n");
   let booting = 0;
   function boot() {
     if (calm.matches) return endBoot();
@@ -241,7 +241,7 @@
   }
   function endBoot() {
     booting = 0; desk.classList.remove("boot"); $("dark").hidden = true;
-    if (!S.lines.length) { os.out("FURGA"); os.out("Follow the guide in the RAM column, or type: help"); os.out(); }
+    if (!S.lines.length) { os.out("BURROW"); os.out("Follow the guide in the RAM column, or type: help"); os.out(); }
     if (!narrow.matches && document.activeElement === document.body) input.focus({ preventScroll: true });
   }
   const skip = () => { if (booting) endBoot(); };
@@ -269,7 +269,7 @@
     const proxy = os.node()?.proxy, flood = $("flood");
     if (proxy && flood) { const q = proxy.load / (PROXY * proxy.factor) * 100; flood.style.width = q + "%"; $("load").textContent = Math.floor(q) + "%"; }
     if (S.alarm) { desk.style.setProperty("--gone", `${(1 - S.alarm.left / S.alarm.total) * 100}%`); $("alarm-left").textContent = `Time left:   ${Math.max(0, Math.ceil(S.alarm.left))}`; }
-    if (!narrow.matches && (stripAt < 0 || (!calm.matches && S.clock - stripAt > .1))) { stripAt = S.clock; const [g, w, h] = context($("strip")); FURGA_ART.strip(g, w, h, calm.matches ? 0 : S.clock, look.tint); }
+    if (!narrow.matches && (stripAt < 0 || (!calm.matches && S.clock - stripAt > .1))) { stripAt = S.clock; const [g, w, h] = context($("strip")); BURROW_ART.strip(g, w, h, calm.matches ? 0 : S.clock, look.tint); }
   }
   function loop(now) {
     const dt = Math.min(.25, (now - last) / 1000); last = now; count++;
@@ -307,7 +307,7 @@
   $("big").addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); desk.style.setProperty("--zoom", on ? 1.3 : ""); if (!on) desk.style.removeProperty("--zoom"); os.mark("ram", "net", "theme"); });
   new ResizeObserver(() => { os.mark("ram", "net", "theme"); lines.scrollTop = lines.scrollHeight; }).observe(desk);
 
-  FURGA_ART.sign($("trace-word"), "TRACE :");
+  BURROW_ART.sign($("trace-word"), "TRACE :");
   let kept = null;
   try { kept = JSON.parse(localStorage.getItem(STORE)); } catch { /* nothing kept */ }
   if (kept?.check) { S.theme = Object.hasOwn(THEMES, kept.theme) ? kept.theme : "rust"; os.unpack(kept.check); }
@@ -315,5 +315,5 @@
   requestAnimationFrame((now) => { last = since = now; frame(0); loop(now); });
 
   // For captures and tests; not part of the desktop.
-  window.FURGA = { os, S, run, frame, skip, freeze(on = true) { frozen = on; }, step(s) { for (let t = 0; t < s - 1e-9; t += .05) os.tick(.05); frame(0); } };
+  window.BURROW = { os, S, run, frame, skip, freeze(on = true) { frozen = on; }, step(s) { for (let t = 0; t < s - 1e-9; t += .05) os.tick(.05); frame(0); } };
 })();

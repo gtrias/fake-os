@@ -19,7 +19,7 @@ function story(g, s) {
     g.save(); g.globalAlpha = s.figure; const body = lin(g, 0, 150, 0, 1000, "rgba(120,150,150,.30)", "rgba(80,110,112,.2)", "rgba(60,80,84,0)"); g.shadowColor = "rgba(120,150,150,.35)"; g.shadowBlur = 40;
     path(g, "M930 240 Q930 150 1010 150 Q1090 150 1090 240 Q1090 330 1050 372 Q1060 410 1130 440 Q1230 480 1250 640 L1270 1100 L750 1100 L770 640 Q790 480 890 440 Q960 410 970 372 Q930 330 930 240 Z", body); g.restore();
   }
-  rect(g, X(0), Y(-1.45), 1339, 48, INK.bar); g.strokeStyle = INK.onBar; write(g, "SLACK WATER   by  ESTOA", X(22.3 - 23 * .4), Y(-1.24), { dot: 4, weight: .95 });
+  rect(g, X(0), Y(-1.45), 1339, 48, INK.bar); g.strokeStyle = INK.onBar; write(g, "SLACK WATER   by  EBBTIDE", X(22.3 - 23 * .4), Y(-1.24), { dot: 4, weight: .95 });
   wrap(s.place).slice(0, 11).forEach((l, i) => {
     const wave = s.shake && i < 3 ? Math.sin(i * 9.1 + s.shake * 40) * s.shake : 0;
     if (wave) { rect(g, X(0), Y(i) + 8, 1339, 30, `rgba(170,40,20,${Math.abs(wave) * .28})`); print(g, l, wave * .5, i, "rgba(246,239,160,.6)"); }

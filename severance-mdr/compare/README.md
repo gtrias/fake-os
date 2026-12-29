@@ -1,7 +1,7 @@
-# GARBELL — comparisons against the reference frames
+# SIEVE — comparisons against the reference frames
 
 References: frames extracted with ffmpeg from the dossier clips
-(`severance-mdr.md`, «Clips vistos» table), downloaded with yt-dlp at
+(`severance-mdr.md`, «Clips viewed» table), downloaded with yt-dlp at
 1080p: `Gnffe374Upw` (SC), `U6EUG22elbs` (HC), `-xeW1-bSXBk` (CO) and
 `h2kCUiftdF8` (CH). The frames live in `refs/severance-mdr/` (prefix =
 clip; the time is within the clip). The `rect_*` files are the same
@@ -9,7 +9,7 @@ frames with the perspective corrected to a plane of 1600x1240 units.
 
 Captures made with `capture.js` (headless Chrome via CDP, viewport
 1280x960, and 360x740 for the narrow layout). The page clock is frozen
-and moved with the `window.GARBELL.*` hooks (fake-os chrome, not the
+and moved with the `window.SIEVE.*` hooks (fake-os chrome, not the
 system's).
 
 `compare_*.jpg` montages: reference on the left, build on the right.

@@ -1,4 +1,4 @@
-"""Makes the bitmap-like lettering of PETJADA and writes fonts.css. Not used by the page.
+"""Makes the bitmap-like lettering of FOOTPRINT and writes fonts.css. Not used by the page.
 
   python3 the-net-praetorian/lettering.py <dir>     needs fonttools and Pillow
 
@@ -85,13 +85,13 @@ def face(name, folder):
     up, low = base * PX, (h - base) * PX
     mid = (cap + 4) * PX                        # so that capitals stand in the middle of any line-height
     fb.setupHorizontalHeader(ascent=mid, descent=-4 * PX)
-    fb.setupNameTable({"familyName": "Petjada " + name, "styleName": "Regular", "licenseDescription": "SIL Open Font License 1.1", "licenseInfoURL": "https://openfontlicense.org"})
+    fb.setupNameTable({"familyName": "Footprint " + name, "styleName": "Regular", "licenseDescription": "SIL Open Font License 1.1", "licenseInfoURL": "https://openfontlicense.org"})
     fb.setupOS2(version=4, sTypoAscender=mid, sTypoDescender=-4 * PX, sTypoLineGap=0, fsSelection=0xC0, usWinAscent=up, usWinDescent=low, sCapHeight=cap * PX); fb.setupPost(keepGlyphNames=False)
     out = io.BytesIO(); fb.font.flavor = "woff"; fb.font.save(out)
     return out.getvalue()
 
 
-total, css = 0, """/* Lettering of PETJADA, made by lettering.py: open faces redrawn as bitmaps of the size of a 640 x 480 screen.
+total, css = 0, """/* Lettering of FOOTPRINT, made by lettering.py: open faces redrawn as bitmaps of the size of a 640 x 480 screen.
    Modified versions under the SIL Open Font License 1.1 (https://openfontlicense.org), and still under it. Made from:
    Russo One (c) 2011-2012 Jovanny Lemonad; Aldrich (c) 2011 Matthew Desmond; Architects Daughter (c) 2010 Kimberly Geswein;
    Arimo (c) 2020 The Arimo Project Authors; Inconsolata (c) 2006 The Inconsolata Project Authors;
@@ -108,7 +108,7 @@ font = TTFont(os.path.join(sys.argv[1], "ArchitectsDaughter-Regular.ttf"))
 paper.populate(text=ASCII + MORE); paper.subset(font); font.flavor = "woff"
 for r in font["name"].names:
     if r.nameID in (1, 3, 4, 6):
-        r.string = "PetjadaPaper"
+        r.string = "FootprintPaper"
 out = io.BytesIO(); font.save(out); total += len(out.getvalue())
 css += f'@font-face {{ font-family: "P paper"; font-display: block; src: url(data:font/woff;base64,{base64.b64encode(out.getvalue()).decode()}) format("woff"); }}\n'
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts.css"), "w") as f:

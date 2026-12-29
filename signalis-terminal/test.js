@@ -1,7 +1,7 @@
 /* node signalis-terminal/test.js — the page with a small stand-in for the browser: rules, a whole night by keyboard and by buttons. */
 const assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const read = (f) => fs.readFileSync(path.join(__dirname, f), "utf8"), html = read("index.html"), FILES = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]), code = FILES.map(read).join("\n;\n");
-const script = new vm.Script(`${code}\n;({ KIT, RULES, BOARD, BOOT, CARDS, STORE, LOCK, CAB, GEBRE });`);
+const script = new vm.Script(`${code}\n;({ KIT, RULES, BOARD, BOOT, CARDS, STORE, LOCK, CAB, HOARFROST });`);
 
 function boot({ reduced = false, narrow = false } = {}) {
   const on = {}, listen = (map) => (type, f) => { (map[type] ??= []).push(f); };
@@ -21,7 +21,7 @@ function boot({ reduced = false, narrow = false } = {}) {
   const media = (q) => ({ matches: q.includes("reduced") ? reduced : narrow, addEventListener() {} });
   const p = { document, ids, ...script.runInNewContext({ document, matchMedia: media, addEventListener() {}, requestAnimationFrame() {}, devicePixelRatio: 1, console, setTimeout, Math }) };
   const tree = (e = body) => [e, ...e.kids.flatMap(tree)], stops = () => tree().filter((e) => ["a", "button"].includes(e.tag) && !e.hidden && !e.disabled);
-  p.G = p.GEBRE; p.at = () => document.activeElement.dataset.id ?? document.activeElement.id; p.run = (s) => { for (let t = 0; t < s; t += .1) p.G.tick(.1); }; p.spot = (id) => tree().find((e) => e.dataset.id === id);
+  p.G = p.HOARFROST; p.at = () => document.activeElement.dataset.id ?? document.activeElement.id; p.run = (s) => { for (let t = 0; t < s; t += .1) p.G.tick(.1); }; p.spot = (id) => tree().find((e) => e.dataset.id === id);
   p.key = (key) => { let stopped = false; for (const f of on.keydown) f({ key, preventDefault() { stopped = true; } }); if (stopped) return; if (key === "Enter") document.activeElement.click(); if (key === "Tab") { const l = stops(); l[(l.indexOf(document.activeElement) + 1) % l.length].focus(); } };
   p.said = () => ids.say.textContent; return p;
 }

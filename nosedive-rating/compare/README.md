@@ -1,4 +1,4 @@
-# AFALAC — comparisons against the reference frames
+# FLATTERY — comparisons against the reference frames
 
 References, in `../../refs/nosedive-rating/`, fetched on 2026-12-29 one by one, 10 s apart, with an agent name that says what it is, after reading the robots.txt of both hosts (neither closes these paths):
 

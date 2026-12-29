@@ -1,8 +1,8 @@
-/* ARNA. All measures inside the picture are units of the corrected frame, as calc(N * var(--u));
+/* MOTH. All measures inside the picture are units of the corrected frame, as calc(N * var(--u));
    the bezel of the screen is 530,170 to 1419,870 and the glass 585,246 to 1344,822.
    Colours: A- = sampled on a frame, see the sheet. Typeface: Ubuntu Mono Bold, cut to Latin (type-UFL.txt). */
-@font-face { font-family: "Arna Mono"; font-weight: 400 700; font-display: block; src: url(type.woff) format("woff"); }
-@font-face { font-family: "Arna Figures"; font-display: block; src: url(figures.woff) format("woff"); } /* the regular weight, 0 to 9 */
+@font-face { font-family: "Moth Mono"; font-weight: 400 700; font-display: block; src: url(type.woff) format("woff"); }
+@font-face { font-family: "Moth Figures"; font-display: block; src: url(figures.woff) format("woff"); } /* the regular weight, 0 to 9 */
 
 :root {
   --glass: #070d10;      /* A- ss_1beac9 */
@@ -19,7 +19,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #0b0c0c; color: #ddd8cd; font: 400 16px/1.45 "Arna Mono", ui-monospace, monospace; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: #0b0c0c; color: #ddd8cd; font: 400 16px/1.45 "Moth Mono", ui-monospace, monospace; }
 main { flex: 1; display: flex; flex-direction: column; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .set { position: absolute; left: 0; top: 0; width: calc(1700 * var(--u)); height: calc(2240 * var(--u)); transform-origin: 0 0; }
 .ready .set { transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
 .moving .set { will-change: transform; } /* only while it moves: a kept layer would stay blurred */
-.case { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; font-family: "Arna Mono", monospace; }
+.case { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; font-family: "Moth Mono", monospace; }
 .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 52% 45%, transparent 55%, #0008 100%); }
 #whole { position: absolute; z-index: 3; left: calc(140 * var(--u)); top: calc(30 * var(--u)); width: calc(1420 * var(--u)); height: calc(2170 * var(--u)); padding: 0; border: 0; background: none; border-radius: calc(90 * var(--u)); }
 #blue { position: absolute; z-index: 4; left: calc(1331 * var(--u)); top: calc(900 * var(--u)); width: calc(53 * var(--u)); height: calc(39 * var(--u)); padding: 0; border: 0; border-radius: calc(6 * var(--u)); background: linear-gradient(#35cdf6, #18b4e2); box-shadow: 0 0 calc(24 * var(--u)) #2a5cff88, inset 0 0 0 calc(2 * var(--u)) #7fe3ff55; }
@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 @keyframes call { 50% { box-shadow: 0 0 calc(70 * var(--u)) calc(12 * var(--u)) #3f8dffcc; } }
 :focus-visible { outline: 3px solid #ffd76a; outline-offset: 3px; }
 
-.screen { position: absolute; left: calc(585 * var(--u)); top: calc(246 * var(--u)); width: calc(759 * var(--u)); height: calc(576 * var(--u)); overflow: hidden; background: var(--glass); color: var(--you); font: 700 calc(23.4 * var(--u))/calc(23.7 * var(--u)) "Arna Mono", ui-monospace, monospace;
+.screen { position: absolute; left: calc(585 * var(--u)); top: calc(246 * var(--u)); width: calc(759 * var(--u)); height: calc(576 * var(--u)); overflow: hidden; background: var(--glass); color: var(--you); font: 700 calc(23.4 * var(--u))/calc(23.7 * var(--u)) "Moth Mono", ui-monospace, monospace;
   clip-path: url(#k-glass); }
 .shine { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse calc(112 * var(--u)) calc(74 * var(--u)) at 42% 27.5%, #b08f7a75, #6a564a3d 45%, transparent 100%), radial-gradient(ellipse at 45% 18%, #10203055, transparent 60%); }
 .screen:is([data-view="lock"], [data-view="console"]) { background: #100e13; }
@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .lock-name { top: calc(26 * var(--u)); text-transform: uppercase; }
 .lock-ask { top: calc(107 * var(--u)); }
 .digits { position: absolute; left: calc(103 * var(--u)); top: calc(168 * var(--u)); width: calc(524 * var(--u)); height: calc(240 * var(--u)); display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(18 * var(--u)); }
-.digits b { position: relative; background: var(--lime); color: #16151a; font-size: calc(166 * var(--u)); line-height: calc(236 * var(--u)); font-weight: 400; font-family: "Arna Figures", "Arna Mono", monospace; }
+.digits b { position: relative; background: var(--lime); color: #16151a; font-size: calc(166 * var(--u)); line-height: calc(236 * var(--u)); font-weight: 400; font-family: "Moth Figures", "Moth Mono", monospace; }
 .digits[data-tone="red"] b { background: var(--wrong); }
 .digits .next::after { content: ""; position: absolute; left: 14%; right: 18%; bottom: 13%; height: calc(9 * var(--u)); background: #16151a; animation: blink 1.04s steps(1) infinite; }
 .lock-exit { top: calc(472 * var(--u)); width: max-content; margin: auto; padding: calc(8 * var(--u)) calc(16 * var(--u)); border: 0; background: none; color: inherit; font: inherit; }

@@ -1,5 +1,5 @@
 "use strict";
-/* CLOSCA — the rules: body, suit, tools, dangers, voice. No screen and no sound, so the test can play them.
+/* CARAPACE — the rules: body, suit, tools, dangers, voice. No screen and no sound, so the test can play them.
    Numbers marked (code) are those of the published client and server code; see docs/half-life-hev.md.
    One metre is 40 units of that code. */
 (() => {

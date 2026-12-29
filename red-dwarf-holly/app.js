@@ -1,5 +1,5 @@
 "use strict";
-/* CAPARRUT: the page. It performs the lines of story.js with the face, the voice and the ship.
+/* MULE: the page. It performs the lines of story.js with the face, the voice and the ship.
    All times are the tribute's: no video could be measured. */
 (() => {
   const $ = (id) => document.getElementById(id), { REST, LOOKS } = FACE;
@@ -165,7 +165,7 @@
   document.fonts?.ready.then(() => { dirty = true; });
 
   /* for the test and the captures, not part of the fiction */
-  window.CAPARRUT = { get mind() { return mind; }, get view() { return view; }, get done() { return done; }, get bars() { return bars; }, get pose() { return pose; }, get picture() { return picture; }, get tier() { return tier; }, open, next, send, press, ask, finish, step, perform,
+  window.MULE = { get mind() { return mind; }, get view() { return view; }, get done() { return done; }, get bars() { return bars; }, get pose() { return pose; }, get picture() { return picture; }, get tier() { return tier; }, open, next, send, press, ask, finish, step, perform,
     freeze(t = 0, seed = 5) { frozen = true; let n = seed; random = () => (n = (n * 16807) % 2147483647) / 2147483647; clock = t; blink = 9; dart = [0, 0, 99]; tier = 0; },
     pose_(p, l = picture) { finish(); if (l !== picture) next(l); Object.assign(pose, REST, p); paint(); } };
 })();

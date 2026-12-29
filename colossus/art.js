@@ -201,7 +201,7 @@ function drawStation(id, name) {
 }
 
 /* ---------- S2. Wall map ---------- */
-const PLACES = { A: ["PENYAL", 742, 778, -112, 6], B: ["R1", 1040, 658, 14, 30], H: ["R2", 397, 583, -46, 8], I: ["R3", 975, 386, 16, -12], Z: ["R4", 1443, 533, 12, 28], X: ["ESCULL", 973, 178, -112, 6], L: ["ESCULL W", 641, 227, -60, -16] };
+const PLACES = { A: ["CRAG", 742, 778, -112, 6], B: ["R1", 1040, 658, 14, 30], H: ["R2", 397, 583, -46, 8], I: ["R3", 975, 386, 16, -12], Z: ["R4", 1443, 533, 12, 28], X: ["SHOAL", 973, 178, -112, 6], L: ["SHOAL W", 641, 227, -60, -16] };
 const ROCK = [1235, 584];
 function drawMap() {
   const grid = MAP.rings.map((r) => `<circle cx="780" cy="400" r="${r}"/>`).join("") + Array.from({ length: 24 }, (_, k) => {
@@ -239,7 +239,7 @@ function drawMap() {
 const CHEQUE = {
   0: "M1,1H8V14H1ZM6,9h1.4v5H6z", 1: "M2,1H5V14M1,14H9M4,8h1.4v6H4z", 2: "M1,1H8V7H1V14H8M0,8h1.4v6H0z", 4: "M1,1V8H8M6,1V14M5,8h1.4v6H5z", 9: "M8,8H1V1H8V14M6,8h1.4v6H6z",
   C: "M8,1H1V14H8M0,7h1.4v7H0z", E: "M8,1H1V14H8M1,7H6M0,7h1.4v7H0z", K: "M1,1V14M8,1L2,7L8,14M0,1h1.4v6H0z", L: "M1,1V14H8M0,8h1.4v6H0z", M: "M1,14V1H8V14M4.500,1V9M0,1h1.4v6H0z", N: "M1,14V1H8V14M6,7h1.4v7H6z",
-  O: "M1,1H8V14H1ZM0,7h1.4v7H0z", P: "M1,14V1H8V7H1M6,1h1.4v6H6z", S: "M8,1H1V7H8V14H1M6,8h1.4v6H6z", U: "M1,1V14H8V1M6,1h1.4v7H6z", V: "M1,1V10L4.500,14L8,10V1M0,1h1.4v7H0z",
+  O: "M1,1H8V14H1ZM0,7h1.4v7H0z", Y: "M1,1L4.500,8L8,1M4.500,8V14M0,1h1.4v5H0z", P: "M1,14V1H8V7H1M6,1h1.4v6H6z", S: "M8,1H1V7H8V14H1M6,8h1.4v6H6z", U: "M1,1V14H8V1M6,1h1.4v7H6z", V: "M1,1V10L4.500,14L8,10V1M0,1h1.4v7H0z",
   a: "M1,5H8V14H1V9H8", c: "M8,5H1V14H8", i: "M4,5V14M4,1V2", l: "M3,1V14H6", n: "M1,14V5H8V14", o: "M1,5H8V14H1Z", r: "M1,14V5H7", s: "M8,5H1V9H8V14H1", t: "M3,1V14H8M0,5H7", x: "M1,5L8,14M8,5L1,14",
   "(": "M6,0Q1,7 6,16", ")": "M2,0Q7,7 2,16", "[": "M7,0H2V16H7", "]": "M1,0H6V16H1", ":": "M3,5h2v2H3zM3,11h2v2H3z", " ": "",
 };
@@ -285,7 +285,7 @@ function drawEye() {
     <path d="M73,0V62M97,0V100M120,0V133" stroke-width="3.400"/><path d="M73,6H120M73,16H120M0,105H28M0,173H26M0,341H28M1007,62H1021M970,369H1021M962,216H1010" stroke-width="2.800"/><path d="M0,209H115M960,211H1021" stroke-width="4.200"/><path d="M104,197V221M110,199V219" stroke-width="2.600"/>
     <path d="M231,0V32M783,368V434" stroke-width="4"/><path d="M230,381V434" stroke-width="6"/><path d="M200,434V399L222,434V399" stroke-width="5"/><path d="M36,399V434M43,399V434M88,399V434M97,399V434M112,399V434" stroke-width="3"/><path d="M48,399V434M105,399V434M162,399V434" stroke-width="5"/><path d="M0,396H18V434M1021,2H1015V24M0,24H12V2" stroke-width="4"/></g>
     <circle cx="231" cy="34" r="4.500" stroke="none"/><circle cx="783" cy="366" r="5" stroke="none"/>
-    <g fill="none" stroke-width="2.600">${cheque("PNL:4", 141, 1)}${cheque("U:09", 246, 1)}${cheque("costa", 537, -4)}${cheque("[ULL]004", 811, 3)}<g transform="translate(101 64) rotate(-90)">${cheque("xo", 0, 0, 1)}</g>${cheque("(nit)", 30, 96, 1)}${cheque("SEC :1010", 33, 371, 1.13)}${cheque("VEU:OK:", 926, 407)}${cheque("a", 2, 412, .9)}</g>`;
+    <g fill="none" stroke-width="2.600">${cheque("PNL:4", 141, 1)}${cheque("U:09", 246, 1)}${cheque("coast", 537, -4)}${cheque("[EYE]004", 811, 3)}<g transform="translate(101 64) rotate(-90)">${cheque("xo", 0, 0, 1)}</g>${cheque("(rain)", 30, 96, 1)}${cheque("SEC :1010", 33, 371, 1.13)}${cheque("SPK:OK:", 926, 407)}${cheque("a", 2, 412, .9)}</g>`;
   const spots = Object.entries(SPOTS).map(([k, [x, y, r]]) => `<circle id="spot-${k}" class="spot" cx="${x}" cy="${y}" r="${Math.min(r, 70)}" role="button" tabindex="0" aria-label="Look at: ${THINGS[k].name}"/>`).join("");
   return `<svg id="eye-svg" viewBox="0 0 1021 434" role="group" aria-label="The room through the machine's camera: white marks over the picture, and a blue veil with one clear circle">
   <defs><mask id="m-veil"><rect width="1021" height="434" fill="#fff"/><ellipse id="eye-hole" cx="515" cy="217" rx="214" ry="192" fill="#000"/></mask>
@@ -320,7 +320,7 @@ function drawVoice() {
     ${[[898, 246, 38], [916, 272, 30], [930, 296, 24], [940, 314, 20]].map(([x, y, w]) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="9" fill="#ffe9cf"/>`).join("")}<rect x="900" y="330" width="121" height="84" fill="#b4c0e6"/><path d="M944,330v84M986,330v84M900,372h121" stroke="#4a4358" stroke-width="5"/>
     <rect y="352" width="720" height="82" fill="#191b28"/><rect x="528" y="376" width="180" height="58" fill="#77695d"/>${Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 71) % 330 + 200}" cy="${372 + (i * 29) % 56}" r="4" fill="#d9a066" opacity=".55"/>`).join("")}<circle cx="1006" cy="256" r="5" fill="#e0301c"/>
   </g>
-  <g><path d="M84,352L348,376V434H80Z" fill="#0b0909" stroke="#4d453d" stroke-width="3"/><path id="plate" fill="#a89a88" transform="translate(108 372) rotate(5) scale(1 1.150)" d="${lampPath("PENYAL", 0, 0, 6)}"/></g>
+  <g><path d="M84,352L348,376V434H80Z" fill="#0b0909" stroke="#4d453d" stroke-width="3"/><path id="plate" fill="#a89a88" transform="translate(108 372) rotate(5) scale(1 1.150)" d="${lampPath("CRAG", 0, 0, 6)}"/></g>
   <rect x="377" y="352" width="41" height="82" fill="url(#g-post)"/><path d="M380,352q18,10 38,0v8q-20,8 -40,0z" fill="#c9bfca"/>
   <ellipse cx="401" cy="232" rx="126" ry="125" fill="url(#g-ball)"/><ellipse cx="341" cy="172" rx="52" ry="36" fill="url(#g-hi)"/><ellipse cx="466" cy="178" rx="36" ry="34" fill="url(#g-hi2)"/><ellipse cx="456" cy="212" rx="30" ry="36" fill="url(#g-hi2)" opacity=".7"/>
   <path d="M438,230Q440,270 424,304T392,352Q420,362 450,346Q472,300 470,232Z" fill="url(#g-band)"/>
@@ -347,7 +347,7 @@ function drawLamps() {
   <defs><linearGradient id="g-metal" x2="1" y2="1"><stop stop-color="#b8a597"/><stop offset="1" stop-color="#a89584"/></linearGradient><filter id="f-cap" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
   <rect width="440" height="250" fill="url(#g-metal)"/><path d="M0,0H16L14,190L6,250H0Z" fill="#6f645e"/><path d="M230,0V67" stroke="#8d7c6f" stroke-width="1.500"/><path d="M14,67H440M14,143H440" stroke="#8a796c" stroke-width="1.600"/><path d="M15,68V221H440" fill="none" stroke="#4e4139" stroke-width="2.400"/>
   <path d="M440,8L336,82H440ZM336,82L262,138L160,228L96,250H440V82Z" fill="#6a5745" opacity=".42"/>
-  <rect x="77" y="21" width="59" height="14" fill="#191614"/><path fill="#e8e0d6" d="${lampPath("PENYAL LINE", 81, 25, .78)}"/>
+  <rect x="77" y="21" width="59" height="14" fill="#191614"/><path fill="#e8e0d6" d="${lampPath("CRAG LINE", 81, 25, .78)}"/>
   <g filter="url(#f-cap)" opacity=".5"><rect id="cap-glow-0" x="180" y="88" width="226" height="13" fill="#ffb060"/><rect id="cap-glow-1" x="180" y="164" width="226" height="13" fill="#ffb060"/></g>
   ${row(0, 67)}${row(1, 143.500)}
   <circle cx="20" cy="72" r="3" fill="#cfc2b6" stroke="#5a4d44"/><circle cx="19" cy="216" r="3" fill="#cfc2b6" stroke="#5a4d44"/>

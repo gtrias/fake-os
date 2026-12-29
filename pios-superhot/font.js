@@ -1,5 +1,5 @@
 "use strict";
-/* CALAIX: the alphabet, dot by dot, in cells of 8 × 16. Drawn for this tribute: heavy stems of
+/* DRAWER: the alphabet, dot by dot, in cells of 8 × 16. Drawn for this tribute: heavy stems of
    two dots and square feet, in the manner of old text screens. Each glyph: first row, then rows.
    Signs of our own: @ is the spider, ^ a moth, and the box and block characters. */
 const FONT = (() => {

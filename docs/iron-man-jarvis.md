@@ -1,10 +1,10 @@
-# GREGAL — tribute to the helmet HUD and the workshop of Iron Man (2008)
+# GALE — tribute to the helmet HUD and the workshop of Iron Man (2008)
 
 ## Intent
 
 Reproduce the two helmet displays of Iron Man (2008) and the workshop computer: light table with hologram, glass keyboard and drawing board. The reference dossier is `memory/research/iron-man-2008-jarvis.md`. The reference frames are in `refs/iron-man-jarvis/`.
 
-The dossier asks for a homage with its own name, logo and texts. Layout, proportions and colours are measured on the frames. The name (GREGAL, the north-east wind), the places, texts and objects are the tribute's.
+The dossier asks for a homage with its own name, logo and texts. Layout, proportions and colours are measured on the frames. The name (GALE, a strong wind), the places, texts and objects are the tribute's.
 
 ## Goals / Non-goals / Anti-goals
 

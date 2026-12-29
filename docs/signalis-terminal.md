@@ -1,10 +1,10 @@
-# GEBRE — tribute to the machines of Signalis (2022)
+# HOARFROST — tribute to the machines of Signalis (2022)
 
 ## Intent
 
 Rebuild the machines that the heroine of Signalis works with her hands: the fuse board, the card printer, the terminal of a store, the reader of lock pins and the cockpit, plus the start-up of a system. The reference dossier is `memory/research/signalis-terminal.md`. The reference frames are in `refs/signalis-terminal/`.
 
-It is a homage. Layout, proportions and colours are measured on the frames. The name, the place, the people, the labels, the marks and the rules are the tribute's. *Gebre* is the Catalan word for hoarfrost.
+It is a homage. Layout, proportions and colours are measured on the frames. The name, the place, the people, the labels, the marks and the rules are the tribute's. *Hoarfrost* is the white ice that grows on everything in a still, cold night: here, on the wires and on the glass.
 
 ## Goals / Non-goals / Anti-goals
 

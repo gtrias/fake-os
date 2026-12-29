@@ -1,5 +1,5 @@
 "use strict";
-/* MIRALL — the desk. Texts and rules are in case.js, drawings in art.js.
+/* MIRROR — the desk. Texts and rules are in case.js, drawings in art.js.
    Every part of the page is made by a function that gives a string, and is only replaced when the string changes.
    Buttons say what they do in data-do and data-arg; one listener hears them all. */
 (() => {
@@ -168,7 +168,7 @@
     const text = S.held ? `<q>${FRAGMENTS[S.held].text}</q>` : "";
     if (S.phase === "sending") return `${ring(`<g fill="#fff">${Array.from({ length: 8 }, (_, i) => `<circle cx="${50 + 21 * Math.cos(i * 0.7854)}" cy="${50 + 21 * Math.sin(i * 0.7854)}" r="${3 + i * 0.5}" opacity="${0.45 + i * 0.075}"/>`).join("")}</g>`)}<small>One moment</small><strong>Uploading</strong>${text}`;
     if (S.phase === "done") return `${ring('<path fill="#fff" d="M29 47l14 13 27-29 8 8-35 38-22-22z"/>')}<small>It is in the file</small><strong>Upload complete</strong>${text}`;
-    return `${ring('<path fill="#fff" d="M50 21l28 28H64v25H36V49H22z"/>')}<small>${S.dragging ? "Let go here to" : "Press here to"}</small><strong>Send to MIRALL</strong><em>${icon("warn")}You cannot take it back</em>${text}`;
+    return `${ring('<path fill="#fff" d="M50 21l28 28H64v25H36V49H22z"/>')}<small>${S.dragging ? "Let go here to" : "Press here to"}</small><strong>Send to MIRROR</strong><em>${icon("warn")}You cannot take it back</em>${text}`;
   }
 
   /* ---- drawing ---- */
@@ -231,11 +231,11 @@
   }
   function finish() {
     if (closed() || S.phase) return; clearTimeout(timer); S.stop = Date.now(); S.end = C.conclude(S.sent, S.opened); S.at.end = true; S.talk = null; S.conflict = ""; S.last = "";
-    const seen = endings(); if (!seen.includes(S.end.end)) try { localStorage.setItem("mirall", JSON.stringify([...seen, S.end.end])); } catch { /* private window: nothing is kept */ }
+    const seen = endings(); if (!seen.includes(S.end.end)) try { localStorage.setItem("mirror", JSON.stringify([...seen, S.end.end])); } catch { /* private window: nothing is kept */ }
     if (S.end.end === "observer") { S.who = "observer"; S.lower = "profile"; S.cat = "activity"; } else if (S.end.end === "friend") { S.who = "jory"; S.lower = "relations"; } else { S.who = "tamsin"; S.lower = "relations"; }
     tone("end"); draw(true); $("end-title").focus({ preventScroll: true }); if (!wide()) $("right").scrollIntoView({ block: "start" });
   }
-  function endings() { try { const v = JSON.parse(localStorage.getItem("mirall")); return Array.isArray(v) ? v.filter((x) => x in C.ENDINGS) : []; } catch { return []; } }
+  function endings() { try { const v = JSON.parse(localStorage.getItem("mirror")); return Array.isArray(v) ? v.filter((x) => x in C.ENDINGS) : []; } catch { return []; } }
   function again() { run++; clearTimeout(timer); S = fresh(); S.talk = { text: HELLO }; const b = $("two"); if (b) b.remove(); draw(true); if (!wide()) window.scrollTo(0, 0); focusOn("#renn .x"); }
 
   const DO = {
@@ -286,5 +286,5 @@
   $("sound").addEventListener("click", () => { sound = !sound; if (sound && !audio) audio = new window.AudioContext(); $("sound").setAttribute("aria-pressed", String(sound)); tone("done"); });
 
   A.mosaic($("desk")); again();
-  window.MIRALL = { get S() { return S; }, DO, draw, hold, send, add, state, here, of, observer, viewHTML, headHTML, graphHTML, profileHTML, cardHTML, conflictHTML, dropHTML, toolsHTML, lineHTML, dateHTML };
+  window.MIRROR = { get S() { return S; }, DO, draw, hold, send, add, state, here, of, observer, viewHTML, headHTML, graphHTML, profileHTML, cardHTML, conflictHTML, dropHTML, toolsHTML, lineHTML, dateHTML };
 })();

@@ -1,4 +1,4 @@
-/* CORRIOL — a homage to the wrist map of a 2019 game: its screens, the map under the sight, keys, pointer, sound.
+/* FOOTPATH — a homage to the wrist map of a 2019 game: its screens, the map under the sight, keys, pointer, sound.
    Positions are in style.css, measured on frames of 1920 × 1080. Time moves only through step(). */
 "use strict";
 
@@ -408,7 +408,7 @@
     const k = Math.max(.72, box.k * (narrow.matches ? 1.2 : 1)), at = (p, z) => R.project(S.relief, v, p[0], p[1], z);
     const path = (pts) => { ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(...at(p)) : ctx.moveTo(...at(p)))); };
     const stroke = (colour, width, dash = []) => { ctx.strokeStyle = colour; ctx.lineWidth = width * k; ctx.setLineDash(dash.map((d) => d * k)); ctx.stroke(); ctx.setLineDash([]); };
-    const text = (s, x, y, size = 19, align = "center") => { ctx.font = `${size * k}px "Corriol Text", sans-serif`; ctx.textAlign = align; ctx.shadowColor = "#1070c0"; ctx.shadowBlur = 14 * k; ctx.fillStyle = "#c8f8f8"; ctx.fillText(s, x, y); ctx.fillText(s, x, y); ctx.shadowBlur = 0; };
+    const text = (s, x, y, size = 19, align = "center") => { ctx.font = `${size * k}px "Footpath Text", sans-serif`; ctx.textAlign = align; ctx.shadowColor = "#1070c0"; ctx.shadowBlur = 14 * k; ctx.fillStyle = "#c8f8f8"; ctx.fillText(s, x, y); ctx.fillText(s, x, y); ctx.shadowBlur = 0; };
     const report = S.screen === "report"; ctx.globalAlpha = report ? .35 : S.screen === "menu" ? .45 : 1;
     ctx.lineJoin = "round";
     for (const t of S.relief.trails) { path(t.line); stroke("rgba(96,190,224,.62)", 2); }
@@ -609,5 +609,5 @@
   window.addEventListener("resize", fit); narrow.addEventListener?.("change", fit); media.addEventListener?.("change", () => { S.calm = media.matches; });
   render(true); fit();
   setTimeout(() => { survey(); render(); dirty = true; fit(); document.fonts?.ready?.then?.(() => { dirty = true; wake(); }); }, 30);
-  window.CORRIOL = { S, go, step, take, point, follow, undo, setOff, choose, handOver, home, map, render, paint, fit, sight, glide, survey, pan: map.pan };
+  window.FOOTPATH = { S, go, step, take, point, follow, undo, setOff, choose, handOver, home, map, render, paint, fit, sight, glide, survey, pan: map.pan };
 })();

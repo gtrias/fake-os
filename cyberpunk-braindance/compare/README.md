@@ -1,4 +1,4 @@
-# CALITJA — comparisons against the reference frames
+# HAZE — comparisons against the reference frames
 
 References: single frames, 1920x1080, in `../../refs/cyberpunk-braindance/`,
 taken with `ffmpeg -ss <second>` and an agent name that says what it is, after
@@ -30,7 +30,7 @@ are for review and are not shown on the site.
 
 Captures made with `node cyberpunk-braindance/capture.js <out-dir>`: headless
 Chrome, 1920 px wide, so one pixel is one pixel of the frames. States set with
-the `window.CALITJA.*` hooks (not game UI).
+the `window.HAZE.*` hooks (not game UI).
 
 Each `compare_*.jpg`: frame on the left, build on the right, same scale. The
 frames are direct screen recordings: no perspective to correct. The green FPS

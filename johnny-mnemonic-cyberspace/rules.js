@@ -5,9 +5,9 @@
   const S = window.SHAPES, F = 1 / 24;
   const STAGES = ["fly", "cross", "map", "lock", "plan", "desk", "ledger", "address", "road", "net", "shop", "machine", "times", "page", "device", "lift", "home"];
   const FACES = ["SLIP", "SIGNS", "WORLD", "START"];
-  const SLIP = { number: "417", from: "NUNA", to: "BRU", room: 312, hotel: "MIL PLOMES", town: "SERRALT", code: "583", date: "03.11.31", time: "21:40" };
+  const SLIP = { number: "417", from: "NUNA", to: "BRU", room: 312, hotel: "TEN PLUMES", town: "HIGHTOR", code: "583", date: "03.11.31", time: "21:40" };
   const SPOT = [648, 290], REACH = 46;                                       /* the hotel on the map */
-  const ADDRESS = ["PAPERINA COPIES", "28 EEL LANE", "PORT BALDANA 0417"];
+  const ADDRESS = ["FOOLSCAP COPIES", "28 EEL LANE", "PORT BURDOCK 0417"];
   const ROOMS = [[101, 103, 104, 107, 108, 110, 113, 116], [202, 203, 205, 208, 211, 214, 215, 218], [301, 304, 306, 309, 312, 315, 317, 320], [402, 405, 406, 408, 411, 413, 416, 419], [501, 503, 507, 508, 510, 514, 516, 517], [604, 606, 607, 609, 612, 613, 618, 621]].flat();
   const TIMES = (() => {
     const list = []; let m = 18 * 60 + 5, seed = 7;
@@ -136,7 +136,7 @@
       case "home": return reset();
     }
   }
-  const slipText = () => `Fax ${SLIP.number}, from Nuna to Bru. Sent from room ${SLIP.room} of the hotel Mil Plomes in Serralt, area code ${SLIP.code}, at ${SLIP.time}. It never arrived.`;
+  const slipText = () => `Fax ${SLIP.number}, from Nuna to Bru. Sent from room ${SLIP.room} of the hotel Ten Plumes in Hightor, area code ${SLIP.code}, at ${SLIP.time}. It never arrived.`;
 
   function step(dt) {
     G.clock += dt; G.t += dt;
@@ -157,7 +157,7 @@
       case "map": if (G.box && G.box.ok && G.clock - G.box.t > 1.1) enter("lock"); break;
       case "lock": if (G.shut && G.shock > 0 && G.clock - G.shock > 0.9) burst(); if (G.open > 0 && G.clock - G.open > 1.3) enter("plan"); break;
       case "plan": if (G.t > 98 * F) { enter("desk"); say("The night desk. The ledger is behind it."); } break;
-      case "ledger": if (G.card && G.clock - G.card.t > (G.card.ok ? 1.3 : 1.6)) { if (G.card.ok) { enter("address"); say("Paperina Copies, 28 Eel Lane, Port Baldana."); } else G.card = null; } break;
+      case "ledger": if (G.card && G.clock - G.card.t > (G.card.ok ? 1.3 : 1.6)) { if (G.card.ok) { enter("address"); say("Foolscap Copies, 28 Eel Lane, Port Burdock."); } else G.card = null; } break;
       case "times": if (G.card && G.clock - G.card.t > (G.card.ok ? 1 : 1.4)) { if (G.card.ok) enter("page"); else G.card = null; } break;
       case "shop": if (G.found >= 0 && G.clock - G.found > 28 * F) enter("machine"); break;
       case "page": if (G.flung && G.clock - G.flung.t > 15 * F) { if (G.flung.i !== RIGHT) G.page = (G.page + 1) % PAGES.length; G.flung = null; } if (G.kept >= 0 && G.clock - G.kept > 1.2) { enter("device"); say("The box counts what is left to bring. Press its button."); } break;
@@ -169,14 +169,14 @@
   function goal() {
     switch (G.stage) {
       case "fly": return G.z < 0.02 && !G.go ? "A fax for you left a hotel and never arrived. Follow it. Press the picture or Enter to point ahead and fly." : G.go ? "Flying. Press again to raise your hands and stop." : "Stopped. Press the picture or Enter to fly on; drag to look around.";
-      case "cross": return G.pull > 0 ? "Pull the globe apart until the map is flat." : faceName() === "WORLD" ? "Take the globe and pull it apart, or press Enter." : faceName() === "START" ? "Enter takes you back to the start. Flick again for the slip." : `The dark block shows the slip: hotel Mil Plomes, room ${SLIP.room}, area code ${SLIP.code}. Flick the violet selector, or press ← →, until the world comes.`;
+      case "cross": return G.pull > 0 ? "Pull the globe apart until the map is flat." : faceName() === "WORLD" ? "Take the globe and pull it apart, or press Enter." : faceName() === "START" ? "Enter takes you back to the start. Flick again for the slip." : `The dark block shows the slip: hotel Ten Plumes, room ${SLIP.room}, area code ${SLIP.code}. Flick the violet selector, or press ← →, until the world comes.`;
       case "map": return G.box && G.box.ok ? "Going there." : G.line ? "The line is open. Touch the light on the coast, or press Enter." : `Area code of the hotel, from the slip: ${SLIP.code}. Use the pad or the number keys.${G.code ? " So far: " + G.code : ""}`;
       case "lock": return G.open > 0 ? "Open." : G.shut ? "The door of the hotel is a pyramid. Touch it." : `Put the blocks back. Drag one to its gap; a tap turns it. ${loose().length} left. Keys: N next, T turn, Enter put in.`;
       case "plan": return "The floor plan of the hotel.";
       case "desk": return pullable() ? "The room ledger. Take it with both hands and pull it open, or press Enter." : "Looking for the room ledger.";
       case "ledger": return `Which room sent it? The slip says ${SLIP.room}. Touch its card, or use the arrows and Enter.`;
-      case "address": return G.t > 2.6 ? "It went to Paperina Copies, Port Baldana. Press the picture or Enter to go there." : "Reading the address.";
-      case "road": return G.go ? "Flying. Press again to stop." : "Port Baldana is down this street. Press the picture or Enter to fly.";
+      case "address": return G.t > 2.6 ? "It went to Foolscap Copies, Port Burdock. Press the picture or Enter to go there." : "Reading the address.";
+      case "road": return G.go ? "Flying. Press again to stop." : "Port Burdock is down this street. Press the picture or Enter to fly.";
       case "net": return "The blue net is the copy house, folded. Pull it open, or press Enter.";
       case "shop": return G.found >= 0 ? "Found." : "Where would a lost fax be? Touch the machine that keeps faxes, or use the arrows and Enter.";
       case "machine": return "The memory of the machine is the dark panel. Pull it out, or press Enter.";

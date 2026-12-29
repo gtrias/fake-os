@@ -138,7 +138,7 @@ function micro(g, v, lit) {
   label(g, "SLACK WATER", 1710, 755, 6, v("#4a3f3a", "#141114"), { align: "center", turn: .05 });
   ["#d8532c", "#e0b23c", "#3f9a5e", "#38b6c0"].forEach((t, i) => path(g, `M1588 ${774 + i * 2.4} q30 -4 60 3 t60 3 t60 3 t62 3`, null, v(t, "#27383d"), 2.6));
   for (let i = 0; i < 6; i++) { const a = .69 + i * .041; quad(a, a + .037, .86, .95, v("#252021", "#15101a"), v("rgba(150,150,145,.25)", "rgba(70,100,110,.2)")); } const [rx, ry] = top(.708, .905); disc(g, rx, ry, 2.6, v("#c23c26", "#3a1a1a"));
-  label(g, "ESTOA", 1122, 708.5, 13, v("#b83a22", "#2a1316"), { turn: .03, slant: -.35, squeeze: 1.35, align: "center" }); label(g, "TIDE 4", 1512, 720, 12, v("#b83a22", "#2a1316"), { turn: .03, slant: -.35, squeeze: 1.2, align: "center" }); label(g, "PERSONAL COMPUTER", 1690, 729, 7, v("#b5b1a8", "#24262b"), { turn: .03, squeeze: 1.4, align: "center" });
+  label(g, "EBBTIDE", 1122, 708.5, 13, v("#b83a22", "#2a1316"), { turn: .03, slant: -.35, squeeze: 1.35, align: "center" }); label(g, "TIDE 4", 1512, 720, 12, v("#b83a22", "#2a1316"), { turn: .03, slant: -.35, squeeze: 1.2, align: "center" }); label(g, "PERSONAL COMPUTER", 1690, 729, 7, v("#b5b1a8", "#24262b"), { turn: .03, squeeze: 1.4, align: "center" });
   if (!lit) { path(g, "M1780 757 L1830 760 L1826 778 L1786 774 Z", "#4f8a90"); path(g, "M1800 760 l22 2 -3 10 -16 -2 Z", "#b8f2ee"); path(g, "M972 776 L1887 823", null, "rgba(80,130,140,.35)", 1.6); }
   grime(g, 500, 21, [1000, 780, 880, 70], ["rgba(0,0,0,.18)", v("rgba(255,220,200,.05)", "rgba(120,190,200,.05)")], 2.4);
 }

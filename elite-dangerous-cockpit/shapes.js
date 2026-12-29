@@ -1,7 +1,7 @@
 "use strict";
 /* Bodies made of flat faces, and the two ways to draw them: lit, for the window, and as a
    wire hologram with a bright outline, for the dashboard. Every shape is the tribute's own:
-   the port Candela is a wheel of lanterns with a deck of berths in front, the ship Puput
+   the port Tallow is a wheel of lanterns with a deck of berths in front, the ship Hoopoe
    has the crest of a hoopoe. Metres; x right, y up, z ahead. */
 (function () {
   const TAU = Math.PI * 2, add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -38,7 +38,7 @@
     return [lines("#c89a30", 1.4, sq(45)), lines("#a8a49a", .8, circle(cx, up, cz, 22), circle(cx, up, cz, 9), [[cx - 34, up, cz], [cx - 14, up, cz]], [[cx + 14, up, cz], [cx + 34, up, cz]], [[cx, up, cz + 14], [cx, up, cz + 40]]), lines("#e8b83a", 1.6, FIGURES[n].map(([x, z]) => [cx + 30 + x, up, cz - 28 + z]))];
   }
 
-  function candela(deck) {
+  function tallow(deck) {
     const parts = [], grey = [150, 146, 142], dark = [92, 88, 88], warm = [118, 98, 84], v = (a, r, z) => [r * Math.cos(a), r * Math.sin(a), z];
     parts.push(wheel(900, 62, 34, 36, grey, { spin: true, windows: 5 }), wheel(760, 12, 8, 36, dark, { spin: true }));
     for (let i = 0; i < 6; i++) {
@@ -62,7 +62,7 @@
     return parts;
   }
   /* The ship. Seen from behind it is wide and low, with two round engines and a fan of three blades on top. */
-  function puput() {
+  function hoopoe() {
     const red = [150, 90, 70], hull = (w, h, y) => [[w, y], [w * .82, y + h * .55], [w * .34, y + h], [-w * .34, y + h], [-w * .82, y + h * .55], [-w, y], [-w * .7, y - h * .5], [w * .7, y - h * .5]];
     const parts = [loft([[hull(12, 5.4, 0), -15], [hull(13, 6.4, 0), -6], [hull(10, 5.4, .2), 6], [hull(5.6, 3.6, .4), 15], [hull(1.4, 1.2, .5), 23]], red)];
     for (const s of [-1, 1]) {
@@ -77,7 +77,7 @@
   const skiff = () => [loft([[gon(6, 7, 0, 1.5, .7), -14], [gon(6, 8, 0, 1.5, .7), 0], [gon(6, 3, 0, 1.5, .7), 15]], [140, 140, 146]), box([0, 5, -6], [4, 5, 9], [110, 104, 100])];
   const lamp = () => [box([0, 0, 0], [3, 22, 3], [130, 126, 120]), part([[0, 18, 0], [6, 10, 0], [0, 10, 6], [-6, 10, 0], [0, 10, -6]], [[0, 2, 1], [0, 3, 2], [0, 4, 3], [0, 1, 4], [1, 2, 3, 4]], [255, 214, 120], { glow: true }), box([0, -12, 0], [10, 4, 10], [100, 96, 96])];
   function dome(c, r, long, color) { const s = [], n = 9, arch = (q) => Array.from({ length: n }, (_, i) => { const a = i / (n - 1) * Math.PI; return [c[0] + q * Math.cos(a), c[1] + q * Math.sin(a)]; }); for (const [k, z] of [[.55, -long / 2 - r * .5], [1, -long / 2], [1, 0], [1, long / 2], [.55, long / 2 + r * .5]]) s.push([arch(r * k), c[2] + z]); return loft(s, color, { ribs: true }); }
-  function hort() {
+  function garden() {
     const glass = [96, 150, 120], parts = [dome([-105, 0, 60], 24, 90, glass), dome([-165, 0, 60], 24, 90, glass), dome([110, 0, 90], 30, 70, glass)];
     parts.push(box([0, .2, 0], [104, .8, 104], [96, 88, 82], { on: { 3: berth(0, .8, 0, 1) }, lamps: [[-50, 2, -50], [50, 2, -50], [-50, 2, 50], [50, 2, 50]] }), box([70, 9, 10], [22, 18, 16], [170, 120, 80], { windows: 2 }), box([84, 5, -22], [10, 10, 10], [150, 110, 70]), box([72, 4, -30], [8, 8, 8], [160, 120, 80]), box([-60, 14, 30], [3, 28, 3], [120, 116, 110]));
     return parts;
@@ -136,5 +136,5 @@
       for (const [once, color, w] of [[false, inner, wide * .6], [true, edge, wide]]) { pen.strokeStyle = color; pen.lineWidth = w; pen.beginPath(); for (const [key, n] of seen) if ((n === 1) === once) { const p = pts[Math.floor(key / 1000)], q = pts[key % 1000]; pen.moveTo(p[0], p[1]); pen.lineTo(q[0], q[1]); } pen.stroke(); }
     }
   }
-  window.SHAPES = { candela, puput, skiff, lamp, hort, see, flat, lit, wire, trace, spark, NEAR };
+  window.SHAPES = { tallow, hoopoe, skiff, lamp, garden, see, flat, lit, wire, trace, spark, NEAR };
 })();

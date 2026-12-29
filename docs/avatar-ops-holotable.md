@@ -1,8 +1,8 @@
-# LLINDAR — tribute to the link room and the operations table of Avatar (2009)
+# THRESHOLD — tribute to the link room and the operations table of Avatar (2009)
 
 ## Intent
 
-LLINDAR (Catalan for "threshold") rebuilds four screens of the human base of *Avatar*: the glass pane with the transparent head, the monitor of a pod, the holographic table and the layer of the video log. It is a homage: the layout, the proportions and the colours come from stills; the name, the people, the place, the head, the ground and the texts are its own.
+THRESHOLD (the sill of a door, and the line to cross) rebuilds four screens of the human base of *Avatar*: the glass pane with the transparent head, the monitor of a pod, the holographic table and the layer of the video log. It is a homage: the layout, the proportions and the colours come from stills; the name, the people, the place, the head, the ground and the texts are its own.
 
 ## Goals
 
