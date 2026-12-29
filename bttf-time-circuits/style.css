@@ -1,0 +1,168 @@
+/* TORNADA — tribute to the time circuits of Back to the Future (1985).
+   Labels as in the dossier: A- = measured on a frame, I = inference.
+   Rows are drawn in units of the corrected frame, 1662 x 363 for each box. */
+
+:root {
+  --metal: #434042;      /* grey metal (A-) */
+  --tape: #46060c;       /* field tapes (A-) */
+  --ink: #a59d9e;        /* lettering on the tapes (A-) */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #08070a; color: #cfcbcd; font-family: ui-sans-serif, system-ui, sans-serif; }
+button { font: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- navigation chrome (not film UI) ---- */
+.views {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem;
+  padding: .45rem .9rem; background: #121114; border-bottom: 1px solid #2b282c; font-size: .85rem;
+}
+.views .back { color: #7fb069; text-decoration: none; padding: .3rem 0; }
+.views .sys { color: #a09a9d; }
+
+.car {
+  display: grid; gap: 12px; width: min(100%, 1500px, calc((100dvh - 60px) * 1.95)); margin: 0 auto; padding: 12px;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); grid-template-areas: "stack dash" "stack pad" "deck pad"; grid-template-rows: auto auto 1fr;
+}
+.stack { grid-area: stack; }
+.dash { grid-area: dash; }
+.pad { grid-area: pad; }
+.deck { grid-area: deck; }
+
+/* ---- S1: three boxes with a rail on the right ---- */
+.stack {
+  align-self: start; container-type: inline-size; padding-right: 6.4%; position: relative;
+  background: linear-gradient(90deg, #0000 94%, #6d676c 94.2%, #3a3538 95.2%, #1c1512 95.6%, #4a3a31 97%, #33271f);
+}
+.stack::after {          /* screws of the rail (A-) */
+  content: ""; position: absolute; inset: 0 .4% 0 auto; width: 2.6%;
+  background: radial-gradient(circle closest-side, #cfccd6 0 14%, #858189 42%, #2a2526 88%, #0000 96%) 0 50% / 100% 16.6%;
+}
+.box { position: relative; background: var(--metal); aspect-ratio: 1662 / 363; isolation: isolate; }
+.box::before {           /* hammered metal, computed: no picture of the film */
+  content: ""; position: absolute; inset: 0; z-index: -1; background-size: 100% 100%;
+  background-image:
+    linear-gradient(#0000 91.6%, #141014 92%, #2a2326 94%, #6a6266 95.6%, #2d2629 96.4%, #4a4447 100%),
+    linear-gradient(90deg, #0a070a8c, #0000 34%, #0000 90%, #ffffff10),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1662' height='363'%3E%3Cfilter id='m' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.042 .028' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting surfaceScale='2.8' diffuseConstant='1' lighting-color='%23625c60'%3E%3CfeDistantLight azimuth='215' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='1662' height='363' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+.box:nth-child(2)::before { background-size: 100% 100%, 100% 100%, 135% 135%; background-position: 0 0, 0 0, 100% 100%; }
+.box:nth-child(3)::before { background-size: 100% 100%, 100% 100%, 120% 160%; background-position: 0 0, 0 0, 30% 60%; }
+.row { display: block; width: 100%; height: auto; }
+
+.window { fill: #050205; }
+.lip { fill: none; stroke: #6f676b; stroke-width: 3; }
+.tape path { fill: none; stroke: var(--ink); stroke-width: 6.4; stroke-linecap: square; stroke-linejoin: round; }
+.tape.field rect { fill: var(--tape); }
+.tape.name rect { fill: #060305; }
+.row > .tape.name path { stroke-width: 7.4; }
+
+/* Colours of the rows (A-): figures, month, unlit segments, lamps */
+.next { --on: #fb4a22; --moon: #ff7c30; --moon2: #ffa548; --off: #3a0506; --lamp: #fdfd46; }
+.now { --on: #5cfb35; --moon: #97fd78; --moon2: #b6ff9a; --off: #08260c; --lamp: #d9fe4e; }
+.left { --on: #f6cf3c; --moon: #f9ae3c; --moon2: #ffd052; --off: #44270f; --lamp: #fbe338; }
+/* the red looks washed out in the light of the jump (A-) */
+.speed { --on: color-mix(in srgb, #ef5a3c, #b1505c calc(var(--shine) * 75%)); --off: #1a0c0a; --lamp: #fbe338; }
+
+.seg { fill: var(--off); stroke: none; }
+.month .seg { fill: none; }                    /* no unlit strokes in the month window (A-) */
+/* a thin halo, as wide as in the frame */
+.seg.on { stroke-width: 5; stroke-opacity: .28; paint-order: stroke; }
+.digits .seg.on, .speed .seg.on { fill: var(--on); stroke: var(--on); }
+.month .seg.on { fill: var(--moon); stroke: var(--moon); }
+.month .seg.on:nth-child(3n) { fill: var(--moon2); }
+[data-digits="0"] .digits .seg { fill: color-mix(in srgb, var(--off) 62%, #0a0508); stroke: none; }
+[data-digits="1"] .digits .seg.on { fill: color-mix(in srgb, var(--on) 45%, var(--off)); stroke: none; }
+[data-month="0"] .month { display: none; }
+[data-month="1"] .month { --moon: color-mix(in srgb, var(--on) 45%, #100505); --moon2: var(--moon); }
+
+.socket { fill: #17100f; stroke: #5d5556; stroke-width: 1.5; }
+.led { fill: #33211b; }                         /* unlit lamp (A-) */
+.now .led { fill: #0d1410; }
+.left .led { fill: #1d0d08; }
+.led.on, .led.colon { fill: var(--lamp); filter: drop-shadow(0 0 4px var(--lamp)); }
+/* The dots of the hour: 22 film frames, half on and half off, the three rows in
+   step (A-). The animation runs all the time, so the rows stay in step. */
+.led.colon { animation: colon 917.6ms step-end infinite; }
+@keyframes colon { 0% { opacity: 1; } 50% { opacity: 0; } }
+.row[data-digits="0"] .led { fill: #221816; filter: none; }
+.row[data-digits="1"] .led.on, .row[data-digits="1"] .led.colon { fill: color-mix(in srgb, var(--lamp) 45%, #221816); filter: none; }
+
+/* ---- S2: the speed box on the dashboard ---- */
+.dash { position: relative; aspect-ratio: 1080 / 560; overflow: hidden; background: #020203; }
+.dash canvas, .dash > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dash > svg { --shine: 0; --night: 0; }
+.dash-base { fill: #0b0c10; }
+.slab { fill: color-mix(in srgb, #08080b, #26303f calc(var(--shine) * 60%)); }
+.knob { stroke: #3d434d; stroke-width: 3; }
+.wheel { fill: color-mix(in srgb, #0c0d12, #37404f calc(var(--shine) * 60%)); }
+.edge { fill: none; stroke: #59606d; stroke-width: 3; }
+.edge.thin { stroke: #41464f; stroke-width: 2; }
+.case { --body: color-mix(in srgb, #67637a, #33322c calc(var(--night) * 85%)); fill: color-mix(in srgb, var(--body), #c9cdf2 calc(var(--shine) * 80%)); }
+.cap { fill: color-mix(in srgb, #7f8ac4, #dfe6ff calc(var(--shine) * 80%)); }
+.gap, .hole { fill: #06050a; }
+.module { fill: color-mix(in srgb, #1d181e, #57566a calc(var(--shine) * 90%)); }
+.glint { stroke: #8f8ea3; stroke-width: 3; }
+.dash .tape path { stroke: #d6cfd4; stroke-width: 5; }
+.dash .tape.field rect { fill: color-mix(in srgb, #96130f, #4a100c calc(var(--night) * 100%)); }
+
+/* ---- keypad, from a frame of part II: layout provisional ---- */
+.pad {
+  container-type: inline-size; justify-self: center; width: min(100%, 370px); aspect-ratio: 410 / 447; position: relative; align-self: start;
+  --u: calc(100cqw / 410);
+  background: linear-gradient(100deg, #20262a, #161b1e 30%, #12171a); border-radius: 8px 9px 6px 6px; box-shadow: inset 0 2px 1px #69748055, inset 0 -6px 14px #0008;
+}
+.plate {
+  position: absolute; left: calc(121 * var(--u)); top: calc(92 * var(--u)); width: calc(242 * var(--u)); height: calc(312 * var(--u));
+  background: linear-gradient(170deg, #55535a, #48464d); border: calc(5 * var(--u)) solid #0d1012; outline: 1px solid #5d6670;
+}
+.light { position: absolute; left: calc(22 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); background: var(--dull); border-radius: 2px; }
+.light.red { top: calc(55 * var(--u)); --dull: #34100d; --lit: #ff7a55, #e2391f 45%, #a81509; }
+.light.amber { top: calc(124 * var(--u)); --dull: #3a210c; --lit: #ffe58c, #f8ab3a 45%, #d4601a; }
+.light.green { top: calc(194 * var(--u)); --dull: #0b1d12; --lit: #b4f7ae, #3f9b51 48%, #0a120d 66%; }
+.light.white { top: calc(264 * var(--u)); --dull: #3b332c; --lit: #fffdf0, #ffdca0 40%, #c98639; }
+.live .light:not(.white), .light.white.on {
+  background: repeating-radial-gradient(circle, #0000 0 6%, #0002 7% 9%), radial-gradient(circle, var(--lit)); box-shadow: 0 0 10px #0006;
+}
+.light.white.on { box-shadow: 0 0 16px #ffd890a0; }
+.key {
+  position: absolute; left: calc((139 + 70.5 * var(--c)) * var(--u)); top: calc((114 + 70.5 * var(--r)) * var(--u));
+  width: calc(54 * var(--u)); height: calc(54 * var(--u)); padding: 0; cursor: pointer; touch-action: manipulation;
+  font: 400 calc(29 * var(--u)) / 1 "Century Gothic", "Avenir Next", Futura, "URW Gothic", ui-sans-serif, sans-serif; color: #0b0a10;
+  background: linear-gradient(#a3a2ab, #85848d); border: calc(4 * var(--u)) solid #55535a; border-radius: 4px;
+  box-shadow: inset 0 1px 0 #d9d8e2, 0 calc(4 * var(--u)) 0 #28262b;
+}
+.key.enter { left: calc(18 * var(--u)); top: calc(328 * var(--u)); background: linear-gradient(#d3cfca, #aaa6a2); }
+.key:active { background: #75747c; box-shadow: inset 0 2px 3px #0008; translate: 0 calc(2 * var(--u)); }
+:is(.key, .deck button, .views a):focus-visible { outline: 3px solid #9ad0ff; outline-offset: 2px; }
+
+/* ---- controls (not film UI) ---- */
+.deck { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 8px 18px; font-size: .9rem; }
+.typed { margin: 0; font: 1.15rem ui-monospace, monospace; letter-spacing: .06em; white-space: nowrap; }
+.typed-label { font: .8rem ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; color: #a09a9d; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.deck button { min-height: 40px; padding: .3rem .75rem; color: #dcd8da; background: #1c1a1e; border: 1px solid #454047; border-radius: 4px; cursor: pointer; touch-action: manipulation; }
+.deck button:hover { background: #29262b; }
+.deck button[aria-pressed="true"] { border-color: #6fae58; }
+.deck .go { background: #451a10; border-color: #a8432a; }
+.deck .go[aria-pressed="true"] { background: #7a2a17; border-color: #ff8b66; }
+.deck kbd { font: .75rem ui-monospace, monospace; color: #a79fa3; }
+.status { flex-basis: 100%; margin: 0; min-height: 2.6em; line-height: 1.3; color: #e3dfe1; }
+
+/* ---- narrow: speed, rows, controls, keypad ---- */
+@media (max-width: 860px) {
+  .car { width: min(100%, 640px); padding: 8px; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "dash" "stack" "typed" "status" "drive" "pad" "edit"; grid-template-rows: none; }
+  .deck { display: contents; }         /* the rows stay in view while you type */
+  .typed { grid-area: typed; } .status { grid-area: status; } .drive { grid-area: drive; } .edit { grid-area: edit; justify-content: center; }
+  .dash { aspect-ratio: 1080 / 400; }
+  .dash canvas, .dash > svg { height: auto; aspect-ratio: 1080 / 560; bottom: auto; top: -12%; }
+  .stack { padding-right: 0; background: none; }
+  .stack::after { display: none; }
+  .pad { width: min(100%, 300px); }
+  .deck kbd { display: none; }
+  .deck button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .led.colon { animation: none; }
+}
