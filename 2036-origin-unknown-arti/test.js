@@ -96,6 +96,19 @@ test("nothing of the film in the interface, no request to another place, sound o
     /* nothing moves: nothing is drawn */
     await go(40); await run("TRIVET.release()"); await until("(async () => { const n = TRIVET.pictures; await new Promise((r) => setTimeout(r, 600)); return TRIVET.pictures === n; })()"); await run("TRIVET.hold()"); done("half a minute after the last touch no picture is drawn");
 
+    /* the ground: the drawing once had a box behind the head, from 19 to 76 % of the width and from 20 % of the height down.
+       Four strips across each old edge, below the lamps; what counts is the step in the middle, without the slope of the soft lights. */
+    const steps = [];
+    for (const [width, height] of [[1366, 850], [1440, 900], [1920, 1080], [360, 740]]) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width === 360 }); await run("document.getElementById('again').click(); TRIVET.advance(3); TRIVET.draw()");
+      const [left, right, top] = await run(`(() => { const v = document.getElementById("view"), c = v.getContext("2d"), w = v.width, h = v.height;
+        const mean = (x, y, a, b) => { const d = c.getImageData(Math.round(x), Math.round(y), Math.round(a), Math.round(b)).data; let n = 0; for (let i = 0; i < d.length; i += 4) n += d[i] + d[i + 1] + d[i + 2]; return n / d.length * 4 / 3; };
+        const step = (f) => { const [a, b, d, e] = [-11, -6, 2, 7].map(f); return d - b - ((b - a) + (e - d)) / 2; };
+        return [step((o) => mean(w * .19 + o, h * .5, 4, h * .45)), step((o) => mean(w * .76 + o, h * .5, 4, h * .45)), step((o) => mean(w * .2, h * .2 + o, w * .05, 4))]; })()`);
+      steps.push(`${width}: ${[left, right, top].map((n) => n.toFixed(2)).join(" ")}`); if ([left, right, top].some((n) => Math.abs(n) > .9)) problems.push("a box behind the head, " + steps.at(-1));
+    }
+    assert.deepEqual(problems, []); done(`the ground is one surface, no step where the box was, of 255 (${steps.join(", ")})`);
+
     /* 360 px, fingers, less motion */
     await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }); await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 1, mobile: true }); await send("Emulation.setTouchEmulationEnabled", { enabled: true }); await open("/2036-origin-unknown-arti/"); await run("TRIVET.hold()");
     const small = () => run("[...document.querySelectorAll('main button, main label')].filter((e) => e.checkVisibility()).filter((e) => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || r.height < 44 || e.scrollWidth > e.clientWidth + 1; }).map((e) => e.textContent)");

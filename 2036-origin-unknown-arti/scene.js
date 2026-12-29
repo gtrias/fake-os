@@ -79,12 +79,10 @@ class Scene {
   room(c, s) {
     const { w, h, dawn, lamps, plain } = s, key = [w, h, dawn.toFixed(2), lamps, plain].join();
     if (key !== this.key) {
-      this.key = key; const b = this.back = this.make(w, h), x = b.getContext("2d"), u = Math.max(w, h) / 1600;
+      this.key = key; const b = this.back = this.make(w, h), x = b.getContext("2d");
       if (plain) { x.fillStyle = ramp(x.createRadialGradient(w * .5, h * .45, 0, w * .5, h * .45, w * .6), [[0, plain[0]], [1, plain[1]]]); x.fillRect(0, 0, w, h); }
       else {
         x.fillStyle = ramp(x.createLinearGradient(0, 0, 0, h), [[0, "#121215"], [.5, "#0d0d10"], [1, "#08080a"]]); x.fillRect(0, 0, w, h);
-        x.fillStyle = ramp(x.createLinearGradient(0, 0, 0, h), [[0, "rgba(3,3,5,.75)"], [1, "rgba(3,3,5,.45)"]]); x.fillRect(w * .19, h * .2, w * .57, h); // a tall cupboard behind the head
-        x.fillStyle = "rgba(150,150,170,.05)"; for (const a of [.19, .475, .76]) x.fillRect(w * a, h * .2, 1.5 * u, h); x.fillRect(w * .19, h * .2, w * .57, 1.5 * u);
         x.fillStyle = ramp(x.createRadialGradient(w * 1.02, 0, 0, w * 1.02, 0, w * .8), [[0, `rgba(108,132,176,${(.05 + dawn * .3).toFixed(3)})`], [1, "rgba(108,132,176,0)"]]); x.fillRect(0, 0, w, h); // morning, from the right
       }
       if (lamps) this.lamps(x, lamps);
