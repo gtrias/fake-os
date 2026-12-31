@@ -458,6 +458,10 @@ Each system has a documentation post with the following structure:
 
 - [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
 
+### Predator (1987)
+
+- [WARMER](predator-thermal.md): Homage to the thermal vision and the wrist device of the film, with its own name, forest, people, signs and texts: a guest who sees only warmth, a count that goes out mark by mark, and four friends who play hide-and-seek, one of them covered in mud.
+
 ## Methodology
 
 All tributes follow the same methodology:
