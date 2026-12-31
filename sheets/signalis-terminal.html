@@ -1,0 +1,106 @@
+<h1>HOARFROST — tribute to the machines of Signalis</h1>
+<p class="subtitle">One night in a snowed-in relay post: a fuse board, a card desk, a store, a lock and the cab of a tractor</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Signalis</td></tr>
+      <tr><th>Year</th><td>2022</td></tr>
+      <tr><th>Developer</th><td>rose-engine, a studio of two people: Yuri Stern and Barbara Wittmann (C)</td></tr>
+      <tr><th>System</th><td>The machines that exist inside the story, seen from close by: a fuse board, two terminals, a reader of lock pins, a cockpit, and the start-up of a system (A-). The menus of the player are not here.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout and colours are measured on official stills and trailers (A-). The rules, the texts and the story are the tribute’s.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#5cf800" title="readers (A-)"></span><span class="swatch" style="background:#00f088" title="lamp of a switch (A-)"></span><span class="swatch" style="background:#6a3004" title="printed numbers (A-)"></span><span class="swatch" style="background:#40f8f8" title="stripes of the resistors (A-)"></span><span class="swatch" style="background:#e01800" title="main lever (A-)"></span><span class="swatch" style="background:#f87820" title="card terminal (A-)"></span><span class="swatch" style="background:#50e040" title="store terminal (A-)"></span><span class="swatch" style="background:#0848f0" title="light on the key (A-)"></span><span class="swatch" style="background:#b8c8e0" title="frost (A-)"></span></span>
+        #5cf800, #00f088, #6a3004, #40f8f8, #e01800, #f87820, #50e040, #0848f0, #b8c8e0, after samples of the stills (A-).</td></tr>
+      <tr><th>Typography</th><td>Drawn dot by dot: tall narrow figures, small engraved capitals, a dot-printer alphabet and seven segments. The typefaces of the game are not identified.</td></tr>
+      <tr><th>Behavior</th><td>Five machines and one start-up, to be worked by keyboard, mouse or touch. Each gives what the next one needs. New numbers each night. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>signalis-terminal/</code> · <a href="../signalis-terminal/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>Signalis is seen from above, but it changes to a first-person picture when its heroine works a machine. The press kit calls these pictures “highly detailed first-person event &amp; puzzle screens” and the style “Eurasian cold-war retro-tech”. Heavy switches, green tubes and small printed labels, all in coarse pixels.</p>
+  <h3>How the interactive version works</h3>
+  <p>The relay post at White Lea is under the snow and only its battery is alive. You have a torch and the notes of Elna, the night keeper.</p>
+  <ol>
+    <li><strong>Fuse board.</strong> Switches put columns to work, from left to right: coils add volts, resistors halve them, round contacts make the two rails change places. Bring both rails to the wanted value and pull the red lever.</li>
+    <li><strong>Start-up.</strong> The station’s computer wakes up and gives the number of a card.</li>
+    <li><strong>Card desk.</strong> Write that number with dots worth 4, 2 and 1, and print the card. It names a shelf and a box.</li>
+    <li><strong>Store.</strong> Steer the yellow carriage around the parcels to that box. A key without teeth lies in it.</li>
+    <li><strong>Lock.</strong> Move four pins and listen to them by ultrasound, until every joint lies on the line.</li>
+    <li><strong>Cab.</strong> The cut key starts the snow tractor. Bring its wave into step with the wave of the line, and join them.</li>
+  </ol>
+  <p>The board has exactly one answer, which can be found by thinking backwards from the wanted values. “Help me” first gives a thought and then the next step. The hooks <code>window.HOARFROST.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Stills of the <a href="https://rose-engine.org/press/Presskit_SIGNALIS.html">press kit</a> and of the <a href="https://store.steampowered.com/app/1262350/">Steam page</a>, and frames of the four trailers on that page, 1920 × 1080, downloaded on 29 December 2026. Seconds are those of the trailers, which are edited.</p>
+  <ul class="frames">
+    <li>Fuse board, press kit: three switches on, readers at 870 and 200.</li>
+    <li>Fuse board, Gameplay Overview, 21.0 to 23.0 s: from all off to three switches on.</li>
+    <li>Card printer, Release Date trailer, about 28.5 to 30.0 s: a message in an orange box, then a card with dots.</li>
+    <li>Store with a carriage, Release Date trailer, about 30.25 to 31.25 s, and Launch Trailer, 42.0 to 42.5 s.</li>
+    <li>Pin reader, press kit, and Gameplay Overview, 19.5 to 20.75 s: the picture is bright and then dims.</li>
+    <li>Cockpit with frozen windows, Steam page, and Release Date trailer, about 42.5 to 44.25 s, in the dark.</li>
+    <li>Start-up of a system, Press Showcase trailer, 0 to 7.25 s.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without the time in the full game · <span class="lbl lb">B</span> production material, or words of the makers · <span class="lbl lc">C</span> third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Pictures of 640 × 360 pixels, shown three times larger</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured: in both press stills every colour change falls on that grid</td></tr>
+<tr><td>Board: seven columns with two sockets each, switches with a round lamp, two readers with a wanted and a real value, red main lever</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places read on the press still, pixel by pixel</td></tr>
+<tr><td>Coils, striped resistors and round contacts as the three kinds of part</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>same still</td></tr>
+<tr><td>The readers change at once with each click; the last volt or two take up to half a second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Gameplay Overview, readings a quarter of a second apart: 120, 765, 839, 840 on one rail and 120, 335, 360, 360 on the other. Both rails are always equally far on their way</td></tr>
+<tr><td>A drift of one volt now and then without a click</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the dossier reads it in the trailer; it may be only the end of the movement above</td></tr>
+<tr><td>In the game a coil multiplies, a resistor takes away and a round contact adds</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>our reading of the trailer: 120 × 7 = 840, − 50 = 790, + 20 = 810. It fits every settled value, and the press still. The tribute does not use it</td></tr>
+<tr><td>Coils add, resistors halve, contacts change the rails, in order from the left</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own rule and numbers</td></tr>
+<tr><td>What the main lever does</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not seen in any permitted source; the result here is the tribute’s</td></tr>
+<tr><td>Card terminal: orange text on green, message box, card with five by three dots, two words to choose from, printer with one blue and two red lamps</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Release Date trailer</td></tr>
+<tr><td>Dots worth 4, 2 and 1, and a card number</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own</td></tr>
+<tr><td>Store terminal: green text, cross of arrows, warning triangle, keys with arrows, yellow carriage on two rails</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Launch Trailer and Release Date trailer</td></tr>
+<tr><td>A cross appears at each side that is blocked</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>it changes between 42.0 and 42.5 s of the Launch Trailer. The dossier says that this screen does not change</td></tr>
+<tr><td>Pin reader: probe, yellow key in blue light, four rockers, small screen with four pins, one large key</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>press still</td></tr>
+<tr><td>The picture dims in half a second</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Gameplay Overview, 19.5 to 20.25 s</td></tr>
+<tr><td>The large key takes a new picture, and joints must reach a line</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>a trailer shows the pointer on that key while the picture changes; the line is how real pin locks work</td></tr>
+<tr><td>Cockpit: panes of frost, three green tubes, rows of red, green, yellow and white keys, orange monitor on an arm</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places and colours read on the Steam still</td></tr>
+<tr><td>Waves on the tubes, names of the knobs, JOIN, the plan on the orange monitor, the view after the frost</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own. A generator must be in step with the line before it is joined: that is true of real ones</td></tr>
+<tr><td>Start-up: grey text on black, one red word, whole lines at 2.25, 2.5, 3, 4, 4.25 and 5.5 s, torn picture at 7 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>Press Showcase trailer, read four times a second</td></tr>
+<tr><td>Torn colours for a quarter of a second between two pictures</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the trailers use them; whether the game does is not known</td></tr>
+<tr><td>Name HOARFROST, White Lea, Elna, OWLET, PINFINDER and all texts</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the game’s sound was not studied</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>All timing: only edited trailers were available, not a full recording of the game.</li>
+<li>Colours of the two terminals and of the start-up come from compressed video, those of the board and the pin reader from lossless stills.</li>
+<li>The printed numbers and the columns of the board are a little lighter than in the still, so that they can be read.</li>
+<li>Labels are in English. In the game they are in German.</li>
+<li>The order of the machines and the way they depend on each other are the tribute’s.</li>
+<li>Not built: the menus of the player (inventory, radio, map), a status picture with a face and a red box on a wall. The first are not machines of the story, the use of the second is not known, and the third has no permitted still.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/signalis-terminal.md</code></li>
+<li>rose-engine, <a href="https://rose-engine.org/press/Presskit_SIGNALIS.html">press kit of Signalis</a>: stills of the board and the pin reader, and the two phrases quoted above</li>
+<li>Steam, <a href="https://store.steampowered.com/app/1262350/">page of Signalis</a>: still of the cockpit; trailers Launch Trailer, Gameplay Overview, Release Date Trailer and Spring 2022 Press Showcase</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Signalis">“Signalis”</a>: the makers, as read by the dossier</li>
+<li>Documentation post: <a href="signalis-terminal.md">signalis-terminal.md</a></li>
+  </ul>
+</section>

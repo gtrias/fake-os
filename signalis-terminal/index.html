@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOARFROST — the machines of a snowed-in relay post · fiction-os</title>
+<meta name="description" content="Bring back the power of a snowed-in relay post, from machine to machine: a fuse board, a card desk, a store, a lock and the cab of a snow tractor.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="HOARFROST screens">
+  <a href="../">← collection</a>
+  <strong>HOARFROST</strong>
+  <a href="../docs/signalis-terminal.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Machines">
+      <button type="button" id="tab-board" role="tab" aria-controls="stage" aria-selected="true">Board</button>
+      <button type="button" id="tab-boot" role="tab" aria-controls="stage" aria-selected="false" disabled>Start</button>
+      <button type="button" id="tab-cards" role="tab" aria-controls="stage" aria-selected="false" disabled>Cards</button>
+      <button type="button" id="tab-store" role="tab" aria-controls="stage" aria-selected="false" disabled>Store</button>
+      <button type="button" id="tab-lock" role="tab" aria-controls="stage" aria-selected="false" disabled>Lock</button>
+      <button type="button" id="tab-cab" role="tab" aria-controls="stage" aria-selected="false" disabled>Cab</button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-labelledby="name"></section>
+  <section id="panel">
+    <div id="words">
+      <h1 id="name"></h1>
+      <p id="goal"></p>
+      <p id="note"></p>
+      <p id="bag"></p>
+    </div>
+    <div id="state">
+      <p id="say" role="status"></p>
+      <div id="keys">
+        <button type="button" id="next" hidden></button>
+        <button type="button" id="help">Help me</button>
+      </div>
+    </div>
+  </section>
+</main>
+<noscript><p>HOARFROST needs JavaScript: every machine is drawn and worked by a script.</p></noscript>
+<script src="kit.js"></script>
+<script src="rules.js"></script>
+<script src="board.js"></script>
+<script src="desks.js"></script>
+<script src="lock.js"></script>
+<script src="cab.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

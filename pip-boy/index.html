@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRASSARD — homage to the wrist computer of Fallout 3 (2008) and Fallout 4 (2015) · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT game UI. -->
+  <nav class="site-bar" aria-label="Brassard models">
+    <a href="../">← collection</a>
+    <strong>BRASSARD</strong>
+    <a href="../docs/pip-boy.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="group" aria-label="Model">
+        <button type="button" id="model-A" data-act="model:A" aria-pressed="false">Brassard 7 · after Fallout 3</button>
+        <button type="button" id="model-B" data-act="model:B" aria-pressed="true">Brassard 15 · after Fallout 4</button>
+      </span>
+      <span role="group" aria-label="Screen colour">
+        <button type="button" class="dot" id="theme-green" data-act="theme:green" aria-label="Green screen" aria-pressed="true"></button>
+        <button type="button" class="dot" id="theme-amber" data-act="theme:amber" aria-label="Amber screen" aria-pressed="false"></button>
+        <button type="button" class="dot" id="theme-blue" data-act="theme:blue" aria-label="Blue screen" aria-pressed="false"></button>
+        <button type="button" class="dot" id="theme-white" data-act="theme:white" aria-label="White screen" aria-pressed="false"></button>
+        <button type="button" id="sound" data-act="sound" aria-pressed="false">Sound: off</button>
+      </span>
+    </div>
+  </nav>
+
+  <main class="stage" id="stage">
+    <!-- #dev is drawn in the pixels of a 1280×720 game frame; #scr in the
+         pixels of the straightened screen. app.js only scales them. -->
+    <div class="dev" id="dev">
+      <svg class="case" id="case" viewBox="0 0 1280 720" aria-hidden="true"></svg>
+      <div class="glass" id="glass">
+        <div class="scr" id="scr">
+          <div id="head"></div>
+          <div id="subs"><div id="subrow"></div></div>
+          <div id="body"></div>
+          <div id="foot"></div>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+        <div class="shine" aria-hidden="true"></div>
+      </div>
+      <!-- Buttons, wheels and knobs of the case. -->
+      <div class="ctl" id="ctl" role="group" aria-label="Controls on the case"></div>
+    </div>
+  </main>
+
+  <footer class="help">
+    <p id="note" role="status" aria-live="polite"></p>
+    <p id="hint"></p>
+  </footer>
+
+  <noscript>This screen needs JavaScript.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

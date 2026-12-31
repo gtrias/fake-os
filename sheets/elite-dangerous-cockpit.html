@@ -1,0 +1,104 @@
+<h1>WHEELHOUSE — tribute to the cockpit of Elite Dangerous</h1>
+<p class="subtitle">Orange instruments round a small freighter, a scanner that tells the truth, and two loads to set down on the mark</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Elite Dangerous</td></tr>
+      <tr><th>Year</th><td>2014 on PC (C). On Steam since 2 April 2015 (B). The frames of interfaceingame.com are from a later version: its map says 3307, that is, 2021 (A-).</td></tr>
+      <tr><th>Created by</th><td>Frontier Developments</td></tr>
+      <tr><th>System</th><td>The holographic panels of a ship’s cockpit: scanner, target, shields, energy, side panels, landing display, ground disc, jump and map (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, colours and the times of the panels and the jump are measured on frames and clips of the game (A-). The flight, the orders, every name, text, ship and place are our own.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#f2a406" title="rim of the scanner (A-)"></span><span class="swatch" style="background:#d88b07" title="lines (A-)"></span><span class="swatch" style="background:#8c4500" title="faint lines (A-)"></span><span class="swatch" style="background:#97dddd" title="shields (A-)"></span><span class="swatch" style="background:#b8f8f8" title="central sign (A-)"></span><span class="swatch" style="background:#380000" title="side panels (A-)"></span><span class="swatch" style="background:#f0b008" title="full blocks (A-)"></span><span class="swatch" style="background:#520000" title="ground disc (A-)"></span></span>
+        #f2a406, #d88b07, #8c4500, #97dddd, #b8f8f8, #380000, #f0b008, #520000, sampled on the frames (A-).</td></tr>
+      <tr><th>Typography</th><td>Not identified: a wide sans of square shapes, and figures of one width with a slashed zero (A-). The tribute draws its own two typefaces from one skeleton.</td></tr>
+      <tr><th>Behavior</th><td>Fly with the arrows, or drag the window. Enter does the next step. Q and E turn the head to the side panels, M opens the chart, J jumps. The visit has an end. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>elite-dangerous-cockpit/</code> · <a href="../elite-dangerous-cockpit/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Elite Dangerous nothing of the display is glued to the glass of the player’s monitor. The pilot sits in a cockpit, and the instruments are holograms that stand in it: a flat round scanner in the middle, the target at the left, the ship and its shields at the right. To read a list, the pilot turns the head. Near a berth, the scanner turns into a small landing platform; near a planet, into a red disc.</p>
+  <p>WHEELHOUSE, named after the small house on a deck where a ship is steered, keeps those instruments and changes what they are for. You fly the Hoopoe, a freighter with the crest of a hoopoe. There are no weapons and no enemies. There are twelve crates of lemons for a kitchen in a port of lanterns, and then eight crates of fig saplings for a greenhouse on a dry world, one jump away.</p>
+  <h3>How the interactive version works</h3>
+  <p>Ask for a berth, turn to it, go faster, and let the ship slow down. Over the berth the scanner shows the platform: put the legs out, slide the ship over the red rings, and go down. The line under the window always says what comes next, and Enter does it when a button can.</p>
+  <p>The scanner is a real instrument. Ahead of the ship is up on the disc, right is right, and a pole goes up to what is higher and down to what is lower, for the ship as it is turned at that moment. The two lines that open from the middle are the sides of the window. The compass, the hologram of the target, the landing platform and the ground disc are worked out from the same positions.</p>
+  <p>Twelve parts of energy are shared by four columns: speed, turning, the skin of the ship and the reach of the scanner. A bump costs skin; without skin, a crate cracks. You cannot lose the ship, and the tank never runs dry. The hooks <code>window.WHEELHOUSE.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note"><code>steam</code> are two official stills of the <a href="https://store.steampowered.com/app/359320/">Steam page</a>; <code>iig</code>, stills of <a href="https://interfaceingame.com/games/elite-dangerous/">interfaceingame.com</a>; <code>clip</code>, frames of the clips of the same site, with the second. All are 1920 × 1080.</p>
+  <ul class="frames">
+    <li>steam_ss7: the whole dashboard in front of a station, with the sign of the landing permit. Every position of the main screen was read here.</li>
+    <li>steam_ss2: the same dashboard in a fight, with the scanner cut by the edge.</li>
+    <li>iig_cockpit-before-jump: the panel of the destination, the bar while it charges, and the orbits in white.</li>
+    <li>clip_landing-hud 3.0: the platform with its target, the wire ship and three coordinates.</li>
+    <li>clip_navigation-menu 0.6–2.6: the head turns, triangles fill the place of the panel, then the tabs, then the list.</li>
+    <li>iig_ship-screen-communications-and-navigation, iig_ship-screen-status: the left and the right panel, whole.</li>
+    <li>iig_landed-on-planet, clip_lift-off 3.9 and 5.3: the red cylinder on the ground, and flat after the take-off.</li>
+    <li>clip_hyperdrive-jump 1.1, 3.0 and 5.6: red figures that count down, the blue sky, and the burst.</li>
+    <li>clip_arriving-near-sun 3.0: a sun in front, and a blue sign.</li>
+    <li>iig_galaxy-map, iig_solar-system: the map, with a column of data and a card.</li>
+    <li>iig_hangar: a short menu where the scanner was.</li>
+    <li>iig_near-a-planet, iig_atmospheric-flight, iig_chasing-players, clip_changing-hud 6.0: the same dashboard in other moments.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame or an official still · <span class="lbl lb">B</span> production material or words of the authors · <span class="lbl lc">C</span> press, guides or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Place, size and slant of every block of the dashboard</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>read on steam_ss7, in pixels of the frame</td></tr>
+<tr><td>Flat disc with ten rings, the rim among them, and two lines that open 31.5° to each side</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured after laying the disc flat; the dossier speaks of four rings</td></tr>
+<tr><td>The rings are tenths of the range, true near the ship and closed up far from it</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>a rule that fits the ten radii within .026 of the rim</td></tr>
+<tr><td>Poles up for what is higher, down for what is lower</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the frames show both; the sense is the dossier’s reading</td></tr>
+<tr><td>The ruler under the disc sets the range</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the frames show it with a yellow mark, and do not say what it does</td></tr>
+<tr><td>Ship inside rings of light, a gauge round its foot, a bar of fuel, three lamps</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>steam_ss7; own ship and own words</td></tr>
+<tr><td>Side panels: head .2 s, triangles .4 s, tabs, cold contents, whole at about 1.2 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on the clip at 15 frames a second</td></tr>
+<tr><td>The scanner turns into the platform in one frame</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip_landing-hud, 1.33 s</td></tr>
+<tr><td>Red cylinder that gets flat as the ship goes up, with a cyan ship on a pole</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_landed-on-planet, clip_lift-off; the heights are ours</td></tr>
+<tr><td>Jump: bar, red figures from five, blue sky, burst, dark, sun ahead</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>clip_hyperdrive-jump, clip_arriving-near-sun</td></tr>
+<tr><td>Map: suns on poles over a grid, orange course, cyan ring, black card with a red button</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_galaxy-map; how it moves was not measured</td></tr>
+<tr><td>Cockpit and side panels designed by the head of interface, a programmer; interface art by Louise McLennan</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>an interview of 2015, according to the dossier</td></tr>
+<tr><td>Four columns of energy, with other names and no reset</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>our own, different on purpose: the three columns of the game are its mark</td></tr>
+<tr><td>Name, ship, port, worlds, people, orders, texts, icons, lettering, cockpit frame</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Hum, clicks and tones</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the game was not listened to</td></tr>
+<tr><td>Fight display, big menu of the station, map of one system, faces in the messages</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>The flight: speeds, turns, the help near the berth, the hover and the twelve metres of the mark are ours. The frames show one speed, not how the ship answers.</li>
+<li>Closing a side panel: no clip shows it. Here the head turns back in the time it took to turn.</li>
+<li>The map: only stills were seen, so the way it opens, turns and comes nearer is ours. Time stands still while it is open.</li>
+<li>The dark after the burst lasts 2.6 seconds here. In the game it lasts while the next place loads.</li>
+<li>The time to land, four minutes. The frames show a count under ten minutes.</li>
+<li>The lettering and the names of things: the typeface of the game is not identified.</li>
+<li>The orange changes a little between the official stills and the later version. The tribute follows steam_ss7.</li>
+<li>The recording of a player on archive.org was measured by the dossier and was not needed again.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/elite-dangerous-cockpit.md</code></li>
+<li>Steam, <a href="https://store.steampowered.com/app/359320/">Elite Dangerous</a>: official stills <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359320/ss_4e5dd596e31a5342497f873068d4d0bd48349548.1920x1080.jpg">ss7</a> and <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359320/ss_ae44ddd3966a26c5f5f431472eff949eaef329cd.1920x1080.jpg">ss2</a></li>
+<li>Interface In Game, <a href="https://interfaceingame.com/games/elite-dangerous/">Elite: Dangerous</a> and <a href="https://interfaceingame.com/games/elite-dangerous/page/2/">page 2</a>: stills and clips</li>
+<li>archive.org, <a href="https://archive.org/details/elite-dangerous--2023-xbox">a player’s own recording</a>, measured by the dossier</li>
+<li>UXmatters, <a href="https://www.uxmatters.com/mt/archives/2015/09/an-interview-with-louise-mclennan-designer-of-elite-dangerous.php">an interview with Louise McLennan</a> (2015)</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Elite_Dangerous">Elite Dangerous</a></li>
+<li>Documentation post: <a href="elite-dangerous-cockpit.md">elite-dangerous-cockpit.md</a></li>
+  </ul>
+</section>

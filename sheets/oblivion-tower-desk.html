@@ -1,0 +1,99 @@
+<h1>WATCHTOWER — tribute to the light table of the tower</h1>
+<p class="subtitle">A dark glass table, a coast under a grid, and a red drone to carry to the ship</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Oblivion</td></tr>
+      <tr><th>Year</th><td>2013</td></tr>
+      <tr><th>Director</th><td>Joseph Kosinski</td></tr>
+      <tr><th>Graphics</th><td>Crater Lake Productions, with Bradley G. Munkowitz (GMUNK) as design director (B). Lead design of the table: GMUNK and Jake Sargeant (B).</td></tr>
+      <tr><th>System</th><td>The light table of the tower, the display on the glass of the ship, and the view of the drones (A-, B)</td></tr>
+      <tr><th>Status</th><td><span class="badge provisional">Provisional</span> — layout, proportions and colours are measured on the designer’s renders (B) and on film frames (A-). Rhythms come from published GIFs. Names, map, pictograms and texts are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#0c0c0c" title="table — render sample (B)"></span><span class="swatch" style="background:#8fd6e2" title="active text — from the render (B)"></span><span class="swatch" style="background:#f0f3cc" title="figures — from the render (B)"></span><span class="swatch" style="background:#fe6b4b" title="alerts and active buttons — render sample (B)"></span><span class="swatch" style="background:#354449" title="boxes — render sample (B)"></span><span class="swatch" style="background:#d04d07" title="drone’s view — film frame sample (A-)"></span></span>
+        #0c0c0c, #8fd6e2, #f0f3cc, #fe6b4b, #354449; #d04d07 in the drone’s view</td></tr>
+      <tr><th>Typography</th><td>Blender, a commercial typeface, according to an animator of the team (C). The tribute uses Rajdhani, a free one, and draws the thin display words itself.</td></tr>
+      <tr><th>Behavior</th><td>Touch the glass to switch it on. Move over the grid. When a drone falls and blinks red, hold it until a ring appears and drag it to the ship. Everything works by keyboard, mouse and touch. Sound is synthesised and off by default.</td></tr>
+      <tr><th>Folder</th><td><code>oblivion-tower-desk/</code> · <a href="../oblivion-tower-desk/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked below.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Oblivion, one person stays in a tower above the clouds and guides another one on the ground. She works on a table of black glass. It was not added later: the set had real screens and the camera filmed them (B). The middle one is a map under a numbered grid, with a red border where nobody may fly. When a drone falls, its icon blinks. She holds a finger on it, a ring appears, and she drags its coordinates to the ship. In the cockpit, a mark appears on the glass.</p>
+  <h3>How the interactive version works</h3>
+  <p>The three screens share one small world. The coordinates you drag are those the ship receives, and its compass turns to the real direction. Fly there, wake the drone, and see yourself through its eye. Fly into the red border and the glass warns you. The coast is drawn by a script from noise and erosion. The hooks <code>window.WATCHTOWER.*</code> are for tests and captures, not film interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Renders and frames published by the designer, <a href="https://gmunk.com/Oblivion-GFX">GMUNK</a>; stills from <a href="https://film-grab.com/2014/01/24/oblivion/">film-grab</a>; stills and GIFs from <a href="https://scifiinterfaces.com/category/oblivion-2013/">scifiinterfaces</a>. The film time is not known.</p>
+  <ul class="frames">
+    <li>The table, clean render: status, portrait, mission and legend on the left; the map in the middle; cameras and the turning control on the right (GMUNK).</li>
+    <li>The table with a camera instead of the map, with its timeline and playback keys (GMUNK).</li>
+    <li>The whole table on the set, from above, with a cup of tea between two screens (GMUNK, film-grab).</li>
+    <li>The table with a floating window, an unknown signal; not built (GMUNK).</li>
+    <li>The table lights up, first the sides and then the map (scifiinterfaces, GIF).</li>
+    <li>A red drone blinks on the map, next to the ship and the tower (scifiinterfaces, GIF).</li>
+    <li>A finger holds a drone; a ring with a card appears and follows it. Then a white mark in the cockpit, which turns orange (scifiinterfaces, GIF).</li>
+    <li>The glass of the ship, clean renders: level flight, coordinates received, radiation zone, emergency return (GMUNK).</li>
+    <li>The same display in the film, over the clouds (GMUNK, scifiinterfaces).</li>
+    <li>The drone’s view in the film: all orange, with a verdict over a person (GMUNK, film-grab).</li>
+    <li>The drone’s view, clean renders in cyan: analysis and a red verdict (GMUNK).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A-</span> seen in a frame or a GIF · <span class="lbl lb">B</span> production material · <span class="lbl lc">C</span> third parties · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Table: position, size and colour of every panel, line, box and scale</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>clean render, 1280 × 720</td></tr>
+      <tr><td>Grid of 13 columns and seven rows, nodes, striped border in steps</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the measures are the render’s, the outlines are the tribute’s</td></tr>
+      <tr><td>Drones with numbers, the ship, the tower and barges on the map</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>set frame and GIF; own pictograms</td></tr>
+      <tr><td>Touch to switch on; half a second for the sides, then the map</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GIF time</td></tr>
+      <tr><td>Red drone, 1.2 s a cycle</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GIF time</td></tr>
+      <tr><td>Hold 0.24 s, ring with a card, drag to the ship</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GIF time; a hand hides half of the ring</td></tr>
+      <tr><td>0.7 s later the mark is in the ship, white and then orange</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>GIF time</td></tr>
+      <tr><td>Quarter turn of the deck in 3 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier, a deleted scene; not checked here</td></tr>
+      <tr><td>Ship: four states of the display, arcs, scales and texts in place</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>clean renders</td></tr>
+      <tr><td>Drone’s view: frame, ring, verdict box, voice panel, orange</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>film frame; details from the renders (B)</td></tr>
+      <tr><td>Blender as the typeface of the film</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>ProVideo Coalition</td></tr>
+      <tr><td>Name WATCHTOWER, station 31, emblem, coast, closed zone, ship, drones, barges, people, goat, texts, sound</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the tribute’s own, as the dossier asks</td></tr>
+      <tr><td>Storms instead of radiation; <code>REFUSED</code></td><td class="lbl-cell"><span class="lbl li">I</span></td><td>own danger and own word</td></tr>
+      <tr><td>Steering, auto-pilot, speeds, distances, what each small button does</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame shows them in use</td></tr>
+      <tr><td>Screens of drones, rigs, weather and orbit; signal and trail windows; gesture with two fingers</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>frames exist</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+    <li>Times: they are those of the GIFs, which may not run at the speed of the film.</li>
+    <li>The renders are production material. What was filmed can differ from them: on the set the table looks bluer and brighter.</li>
+    <li>Table: how the cursor moves, which drone falls and when, the circle around the ship, the channels, the camera views and switching off.</li>
+    <li>Ship: everything about flying it, and the meaning of the small figures.</li>
+    <li>Drone: how the ring moves, how long the analysis takes, and both figures in the scene.</li>
+    <li>The smallest texts of the frames cannot be read; theirs are invented.</li>
+    <li>Sound: the film’s was not heard.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+    <li>Dossier: <code>memory/research/oblivion-tower-desk.md</code></li>
+    <li>Renders, frames and credits: <a href="https://gmunk.com/Oblivion-GFX">GMUNK, «Oblivion GFX»</a></li>
+    <li>Stills: <a href="https://film-grab.com/2014/01/24/oblivion/">film-grab, «Oblivion»</a></li>
+    <li>Stills, GIFs and analysis: <a href="https://scifiinterfaces.com/category/oblivion-2013/">scifiinterfaces, «Oblivion»</a></li>
+    <li>Typeface: <a href="https://www.provideocoalition.com/hud-and-gui-graphics-in-oblivion/">ProVideo Coalition, «HUD and GUI graphics in Oblivion»</a></li>
+    <li>Free typeface used here: <a href="https://github.com/google/fonts/tree/main/ofl/rajdhani">Rajdhani, Indian Type Foundry</a>, SIL Open Font License</li>
+    <li>Documentation post (English): <a href="oblivion-tower-desk.md">oblivion-tower-desk.md</a></li>
+  </ul>
+</section>

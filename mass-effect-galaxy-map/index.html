@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAYSAIL — a star map with fuel to count · fiction-os</title>
+<!-- Both typefaces are drawn by fonts.py; everything that glows is drawn by sky.js. No requests to other hosts. -->
+<link rel="icon" href="data:,">
+<link rel="preload" href="daysail-text.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar is fake-os chrome, not from the game. -->
+  <nav class="site-bar" aria-label="DAYSAIL screens">
+    <a href="../">← collection</a>
+    <strong>DAYSAIL</strong>
+    <a href="../docs/mass-effect-galaxy-map.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-map" role="tab" aria-selected="false">Map <kbd>F1</kbd></button>
+        <button type="button" id="tab-talk" role="tab" aria-selected="false">Pilot <kbd>F2</kbd></button>
+        <button type="button" id="tab-codex" role="tab" aria-selected="false">Codex <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1">
+    <h1 class="sr-only">DAYSAIL, a star map</h1>
+    <div id="scene" aria-hidden="true"><canvas id="sky"></canvas><canvas id="lines"></canvas><canvas id="front"></canvas></div>
+
+    <header id="head">
+      <h2 id="title"></h2>
+      <p id="fuel"><span>Fuel</span><i id="cells" aria-hidden="true"></i><b id="count"></b></p>
+      <p id="under"></p>
+    </header>
+
+    <div id="places" role="group" aria-label="Places on the map"></div>
+
+    <section id="panel" aria-label="About this place" hidden>
+      <svg class="frame" viewBox="0 0 560 580" preserveAspectRatio="none" aria-hidden="true">
+        <g class="back"><path d="M20.500 20.500H557.500V557H28.500L20.500 548Z"/></g>
+        <g class="top"><path d="M29.500 1.500H537.500V16.500H34L17 32.500V60L18.500 126L.5 106.500V28.500Z"/><path class="thin" d="M557.500 40V20.500H26L8 33V60L20.500 69V126"/><rect x="541.500" y="1.500" width="13" height="15"/></g>
+        <g class="foot"><path d="M29.500 577.500H537.500V561.500H34L8 546V524L18.500 512V454L.5 471.500V551.500Z"/><path class="thin" d="M557.500 540V557.500H26"/><rect x="541.500" y="561.500" width="13" height="16"/></g>
+      </svg>
+      <div class="picture"><canvas id="view" width="512" height="256" role="img"></canvas></div>
+      <div id="text" tabindex="0" role="region" aria-label="Text about this place"></div>
+      <div id="slide" aria-hidden="true"><svg viewBox="0 0 10 20"><path d="M0 6L5 0L10 6V10L5 4L0 10ZM0 13L5 7L10 13V17L5 11L0 17Z"/></svg><i></i></div>
+    </section>
+
+    <div id="tag" hidden><b>Star Map</b><button type="button" id="open"><i>A</i>Open</button></div>
+    <p id="subs" role="status"></p>
+    <div id="wheel" role="group" aria-label="What do you say?" hidden></div>
+
+    <section id="codex" aria-label="Codex" hidden>
+      <i id="mark" aria-hidden="true"></i>
+      <div class="list">
+        <svg viewBox="0 0 608 413" preserveAspectRatio="none" aria-hidden="true"><path class="well" d="M70 8H600V405H70L7 340V75Z"/><path d="M68 0H595V16H78L13 82V331L78 397H595V413H68L0 344V69ZM598 0H608V16H598ZM598 397H608V413H598Z"/></svg>
+        <p class="tab">Primary</p>
+        <div id="entries"></div>
+      </div>
+      <article>
+        <div class="art"><canvas id="art" width="512" height="256" role="img"></canvas></div>
+        <div id="entry" tabindex="0" role="region" aria-label="Entry"></div>
+      </article>
+    </section>
+
+    <section id="end" aria-label="The end of the trip" hidden>
+      <canvas id="shore" width="1024" height="512" role="img" aria-label="A shallow sea under a still red sun and a far yellow one. The probe stands on the shore with one wing out."></canvas>
+      <div id="closing"></div>
+      <p class="row"><button type="button" id="again"><i>A</i>New trip</button><button type="button" id="roam"><i>B</i>Keep looking around</button></p>
+    </section>
+
+    <div id="bar" role="group" aria-label="Buttons">
+      <button type="button" id="b-x"><span></span><i>X</i></button>
+      <button type="button" id="b-a"><span></span><i>A</i></button>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.300"/><path d="M11.500 2.500H22.500Q22.500 9 25.500 9Q31.500 9 31.500 11.500V22.500Q31.500 25 25.500 25Q22.500 25 22.500 31.500H11.500Q11.500 25 8.500 25Q2.500 25 2.500 22.500V11.500Q2.500 9 8.500 9Q11.500 9 11.500 2.500Z"/></svg>
+      <button type="button" id="b-y"><i>Y</i><span></span></button>
+      <button type="button" id="b-b"><i>B</i><span></span></button>
+    </div>
+    <div id="veil" aria-hidden="true"></div>
+    <p id="help"></p>
+  </main>
+  <noscript><p>This map needs JavaScript.</p></noscript>
+
+  <script src="trip.js"></script>
+  <script src="texts.js"></script>
+  <script src="sky.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

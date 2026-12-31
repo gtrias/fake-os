@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANE — the signal that gets shorter · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation, consoles and status lines are fake-os chrome, not film UI. -->
+  <nav class="site-bar" aria-label="WANE screens">
+    <a href="../">← collection</a>
+    <strong>WANE</strong>
+    <a href="../docs/id4-virus-upload.html">sheet</a>
+    <div class="site-bar-tools">
+      <span>
+        <button type="button" id="tab1" data-do="view1" aria-pressed="true">Laptop <kbd>F1</kbd></button>
+        <button type="button" id="tab2" data-do="view2" aria-pressed="false">Feed table <kbd>F2</kbd></button>
+        <button type="button" id="tab3" data-do="view3" aria-pressed="false">Eight lines <kbd>F3</kbd></button>
+        <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound</button>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">WANE</h1>
+
+    <section id="view1" aria-label="Laptop: find the repeating signal and start the clock">
+      <div class="laptop">
+        <div class="lid">
+          <div class="screen">
+            <svg id="desk" viewBox="0 0 1280 960" aria-hidden="true"></svg>
+            <canvas id="raw" width="154" height="369" aria-hidden="true"></canvas>
+            <canvas id="fold" width="176" height="379" aria-hidden="true"></canvas>
+            <svg id="over" viewBox="0 0 1280 960" aria-hidden="true"></svg>
+            <div id="hits"></div>
+            <input type="range" id="slide" min="60" max="120" step="1" value="108" aria-label="Length of the fold, on the screen">
+          </div>
+          <i class="slit one"></i><i class="slit two"></i>
+        </div>
+        <div class="hinge" aria-hidden="true"><span class="plate">WANE 27</span><span class="vents"></span><span class="tag"></span></div>
+        <div class="base" aria-hidden="true"></div>
+      </div>
+      <div class="deck">
+        <p class="status" id="status1" role="status"></p>
+        <label class="len">Length <input type="range" id="length" min="60" max="120" step="1" value="108"> <output id="lengthOut">108</output></label>
+        <div class="keys" role="group" aria-label="Tools of the palette">
+          <button type="button" data-do="clean">Clean <kbd>C</kbd></button>
+          <button type="button" data-do="shorter">Shorter <kbd>←</kbd></button>
+          <button type="button" data-do="longer">Longer <kbd>→</kbd></button>
+          <button type="button" data-do="mark">Mark <kbd>M</kbd></button>
+          <button type="button" data-do="undo">Undo mark <kbd>U</kbd></button>
+          <button type="button" id="wave" data-do="wave" aria-pressed="false">Profile <kbd>W</kbd></button>
+          <button type="button" id="ruler" data-do="ruler" aria-pressed="false">Rulers <kbd>R</kbd></button>
+          <button type="button" id="start" class="go" data-do="start" aria-disabled="true">Start clock <kbd>S</kbd></button>
+          <button type="button" data-do="reset">Start over <kbd>X</kbd></button>
+        </div>
+        <div class="keys" role="group" aria-label="Clock window">
+          <button type="button" id="shade" data-do="shade" aria-pressed="false">Roll up the clock <kbd>K</kbd></button>
+          <button type="button" id="last" data-do="last" aria-disabled="true">Last ten seconds <kbd>L</kbd></button>
+        </div>
+        <details>
+          <summary>How it works</summary>
+          <p>Something repeats inside the noise. The right half of the picture stacks the recording in rows of one length. When the length is right, the stripes stand up. Clean the picture, change the length until the upper stripes stand, and mark it. The lower stripes are the next pass: they lean, because the signal has become shorter. After three marks the clock can start.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="view2" aria-label="Feed table: find the cell that repeats" hidden>
+      <div class="tube beige"><svg id="table" viewBox="0 0 1280 960" aria-hidden="true"></svg></div>
+      <div class="deck">
+        <p class="status" id="status2" role="status"></p>
+        <div class="keys" role="group" aria-label="Feed table">
+          <button type="button" data-do="up">Row up <kbd>↑</kbd></button>
+          <button type="button" data-do="down">Row down <kbd>↓</kbd></button>
+          <button type="button" data-do="left">Column left <kbd>←</kbd></button>
+          <button type="button" data-do="right">Column right <kbd>→</kbd></button>
+          <button type="button" class="go" data-do="open">Open cell <kbd>Enter</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view3" aria-label="Eight lines: bring the dots to one level" hidden>
+      <div class="tube dark"><svg id="lines" viewBox="0 0 1280 960" aria-hidden="true"></svg></div>
+      <div class="deck">
+        <p class="status" id="status3" role="status"></p>
+        <div class="keys" role="group" aria-label="Eight lines">
+          <button type="button" data-do="left">Line left <kbd>←</kbd></button>
+          <button type="button" data-do="right">Line right <kbd>→</kbd></button>
+          <button type="button" data-do="up">Dot up <kbd>↑</kbd></button>
+          <button type="button" data-do="down">Dot down <kbd>↓</kbd></button>
+          <button type="button" class="go" data-do="open">Level this line <kbd>Enter</kbd></button>
+          <button type="button" data-do="reset">Start over <kbd>X</kbd></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* GALE — tribute to the flight visor and the workshop of Iron Man (2008).
+   Labels as in the dossier: A- = measured on a frame, I = inference.
+   Lengths inside the picture are pixels of the 1920 x 800 frame and live in
+   app.js; this file holds the palette, the lettering and the page around it. */
+
+/* Michroma (SIL Open Font License, see wide-OFL.txt), cut to ASCII and narrowed
+   to 77 % to match the width of the film's lettering. The film's typeface is
+   not identified (I). */
+@font-face { font-family: "Gale Wide"; src: url("wide.woff2") format("woff2"); }
+
+:root {
+  --cyan: #6fd0e8;    /* lines and rings (A-, one step more saturated, I) */
+  --cyan-dim: #2f86a0;
+  --teal: #20d0dc;    /* map card (A-) */
+  --green: #35d06a;   /* altitude (A-) */
+  --mint: #2fbf7f;    /* tower panel (A-) */
+  --red: #ee3a50;     /* attitude and alarms (A-) */
+  --white: #f0ecec;   /* field visor (A-) */
+  --mark: #e0303c;    /* field visor, targets (A-) */
+  --holo: #58dc8c;    /* hologram (A-) */
+  --key: #58b8f0;     /* glass keys (A-) */
+  --cad: #2fa8bc;     /* drawing board (A-) */
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #06080b; color: #cbd8de; font-family: ui-sans-serif, system-ui, sans-serif; }
+button { font: inherit; }
+
+/* ---- page chrome (not film UI) ---- */
+.deck button { color: #cbd8de; background: #101b23; border: 1px solid #29414e; padding: .35rem .7rem; cursor: pointer; }
+.deck button[aria-pressed="true"] { color: #eafaff; border-color: #6fd0e8; background: #143542; }
+.deck button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 2px; }
+
+.deck {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; padding: .6rem .9rem; font-size: .85rem;
+  width: min(100vw, calc((100dvh - 170px) * 2.4)); min-width: min(100vw, 60rem); margin: 0 auto;
+}
+.keys { display: flex; flex-wrap: wrap; gap: .4rem; }
+.deck p { margin: 0; }
+.status { flex: 1 1 18rem; min-height: 1.3em; color: #aee4f2; }
+.hint { flex-basis: 100%; color: #8496a0; }
+
+/* ---- the picture ---- */
+.pov { width: min(100vw, calc((100dvh - 170px) * 2.4)); min-width: min(100vw, 60rem); margin: 0 auto; background: #000; overflow: hidden; outline: none; }
+#stage { display: block; width: 100%; aspect-ratio: 1920 / 800; user-select: none; -webkit-user-select: none; font-family: "Gale Wide", "Eurostile", "Arial", sans-serif; }
+#stage text { white-space: pre; letter-spacing: .02em; }
+#stage [tabindex] { cursor: pointer; outline: none; }
+#stage [tabindex]:focus-visible .focus { stroke: #ffd27a; stroke-width: 3; }
+.focus { fill: transparent; stroke: none; }
+.glow { filter: drop-shadow(0 0 3px var(--halo, #2f9fc0)); }
+.ln { fill: none; stroke: currentColor; }
+
+/* the five gauges grow when looked at (B: they are opened by looking down) */
+.gauge > g { transition: transform .22s ease-out; transform-box: view-box; }
+.gauge:hover > g, .gauge:focus > g { transform: translate(0, -58px) scale(1.55); }
+.field .gauge:hover > g, .field .gauge:focus > g { transform: translate(0, -14px) scale(1.4); }
+
+.key path { fill: transparent; }
+.key { color: var(--key); }
+.key:hover path, .key:focus-visible path, .key.down path { fill: rgb(88 184 240 / .35); }
+.keys-dark .key { opacity: .07; }
+.keys-dark .key.near, .keys-dark .key.down, .keys-dark .key:focus-visible { opacity: 1; }
+.key { transition: opacity .18s; }
+.piece { cursor: grab !important; touch-action: none; }
+.piece:focus-visible .wire { color: #ffd27a; stroke: #ffd27a; }
+.lens { touch-action: none; }
+.dark { opacity: 0; }
+
+@media (max-width: 700px) {
+  .pov { width: 100vw; overflow-x: auto; overscroll-behavior-x: contain; }
+  #stage { width: 1104px; height: 460px; }
+  .deck, .pov { min-width: 0; }
+  .deck { width: 100vw; }
+  .deck button { padding: .55rem .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

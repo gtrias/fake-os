@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBBTIDE — a text adventure that leaks into the room · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT part of the game. -->
+  <nav class="site-bar" aria-label="EBBTIDE screens">
+    <a href="../">← collection</a>
+    <strong>EBBTIDE</strong>
+    <a href="../docs/stories-untold.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-tv" role="tab" aria-selected="true">Television <kbd>F1</kbd></button>
+        <button type="button" id="tab-manual" role="tab" aria-selected="false">Manual <kbd>F2</kbd></button>
+        <button type="button" id="tab-bench" role="tab" aria-selected="false">Bench <kbd>F3</kbd></button>
+        <button type="button" id="tab-radio" role="tab" aria-selected="false">Radio <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">EBBTIDE, a text adventure on an old television, a bench and a radio</h1>
+    <div class="stage" id="stage"><canvas id="glass" role="img" aria-label="A dark room with an old television"></canvas></div>
+
+    <section class="deck" id="deck-tv" aria-label="Television">
+      <form id="ask" autocomplete="off">
+        <label for="line">What do you do?</label>
+        <input id="line" name="line" type="text" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" id="go">Enter</button>
+      </form>
+      <div class="keys" id="words" role="group" aria-label="Useful words">
+        <button type="button" data-line="look">Look</button>
+        <button type="button" data-line="inventory">Inventory</button>
+        <button type="button" data-line="hint">Hint</button>
+        <button type="button" data-line="undo">Undo</button>
+        <button type="button" data-line="help">Help</button>
+        <button type="button" id="lean" aria-pressed="true">Lean in</button>
+        <button type="button" id="phone" class="call" hidden>Pick up the telephone</button>
+      </div>
+    </section>
+
+    <section class="deck" id="deck-manual" aria-label="Manual" hidden>
+      <div class="keys" role="group" aria-label="Pages">
+        <button type="button" data-page="0" aria-pressed="true">List</button>
+        <button type="button" data-page="1" aria-pressed="false">Test 1</button>
+        <button type="button" data-page="2" aria-pressed="false">Test 2</button>
+        <button type="button" data-page="3" aria-pressed="false">Test 3</button>
+        <button type="button" class="next" id="to-bench">Turn to the bench</button>
+      </div>
+    </section>
+
+    <section class="deck" id="deck-bench" aria-label="Bench" hidden>
+      <p class="say" id="bench-say"></p>
+      <div class="devices">
+        <fieldset data-part="monitor"><legend>Camera and monitor</legend>
+          <button type="button" id="camera" aria-pressed="false">Camera</button>
+          <span class="row" role="group" aria-label="View"><button type="button" data-view="0" aria-pressed="true">E1</button><button type="button" data-view="1" aria-pressed="false">E2</button><button type="button" data-view="2" aria-pressed="false">E3</button></span>
+        </fieldset>
+        <fieldset data-part="generator"><legend>Signal generator</legend>
+          <button type="button" id="gen" aria-pressed="false">On</button>
+          <span class="row" role="group" aria-label="Wave"><button type="button" data-wave="0" aria-pressed="true">Square</button><button type="button" data-wave="1" aria-pressed="false">Sine</button><button type="button" data-wave="2" aria-pressed="false">Triangle</button></span>
+          <label for="freq">Frequency <output id="freq-out" for="freq">31 Hz</output></label><input id="freq" type="range" min="30" max="60" step="1" value="31">
+        </fieldset>
+        <fieldset data-part="amplifier"><legend>Amplifier</legend>
+          <button type="button" id="amp" aria-pressed="false">On</button>
+          <label for="level">Level <output id="level-out" for="level">0</output></label><input id="level" type="range" min="0" max="10" step="1" value="0">
+        </fieldset>
+        <fieldset data-part="laser"><legend>Laser</legend>
+          <button type="button" id="laser" aria-pressed="false">On</button>
+          <label for="nm">Colour, nm</label><input id="nm" type="text" inputmode="numeric" maxlength="3" size="4" autocomplete="off">
+        </fieldset>
+        <fieldset data-part="charger"><legend>Lamp unit</legend>
+          <button type="button" id="charge">Charge</button> <output id="charge-out">empty</output>
+        </fieldset>
+        <div class="run"><button type="button" id="run">Green button</button><button type="button" id="to-manual">Look at the manual</button><button type="button" id="to-radio" class="call" hidden>To the radio</button></div>
+      </div>
+    </section>
+
+    <section class="deck" id="deck-radio" aria-label="Radio" hidden>
+      <p class="say" id="radio-say"></p>
+      <form id="send" autocomplete="off">
+        <label for="word" id="word-name">Code</label>
+        <input id="word" name="word" type="text" maxlength="40" spellcheck="false" enterkeyhint="send">
+        <button type="submit" id="word-go">Enter</button>
+      </form>
+      <div class="devices">
+        <fieldset data-part="radio"><legend>Mode</legend><span class="row" id="modes"></span></fieldset>
+        <fieldset data-part="radio"><legend>Tuner <output id="khz-out" for="khz">1604 kHz</output></legend>
+          <span class="row" role="group" aria-label="Fine tune"><button type="button" data-tune="-10" aria-label="Down 10">- - -</button><button type="button" data-tune="-1" aria-label="Down 1">-</button><button type="button" data-tune="1" aria-label="Up 1">+</button><button type="button" data-tune="10" aria-label="Up 10">+++</button></span>
+          <input id="khz" type="range" min="1600" max="1700" step="1" value="1604" aria-label="Frequency, kHz">
+        </fieldset>
+      </div>
+    </section>
+
+    <div id="said" class="sr-only" role="log" aria-live="polite"></div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>An old television runs a text adventure, <i>Slack Water</i>. Type what you want to do and press <kbd>Enter</kbd>: <kbd>read notice</kbd>, <kbd>go in</kbd>, <kbd>take the coat</kbd>. It knows many verbs, their first letters, <kbd>it</kbd>, <kbd>then</kbd> and <kbd>undo</kbd>. What happens in the story also happens in the room of the television. When the telephone on the wall rings, it is for you.</p>
+      <p>After that there is a bench with instruments and a green computer with their manual, and a radio. <kbd>F1</kbd> to <kbd>F4</kbd> go to each screen at any time. The instruments work in the picture, with a mouse or a finger, and with the controls under it. Your place is kept in this browser; <kbd>restart</kbd> forgets it.</p>
+      <p>It is a quiet story: uneasy, with no blood. A few times the screen goes white for a moment; with reduced motion it does not.</p>
+    </details>
+  </main>
+  <script src="font.js"></script>
+  <script src="core.js"></script>
+  <script src="lab.js"></script>
+  <script src="view.js"></script>
+  <script src="rooms.js"></script>
+  <script src="screens.js"></script>
+  <script src="benches.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LYRA — a Star Trek TNG tribute (1987–94) · fake-os</title>
+<title>LYRA — a Star Trek TNG tribute (1987–94) · fiction-os</title>
 <!-- Tribute, not copy: the series' screen design is
      protected by CBS, so the system carries its own name (LYRA),
      own palette, frame shapes redrawn and own texts.
@@ -15,22 +15,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-v1">
   <!-- Navigation: fake-os chrome, NOT system UI. The
        F1-F4 tabs and the sound toggle are chrome; the touch surface
        responds to taps/clicks, not to keys (A-). -->
-  <nav class="views" aria-label="LYRA views">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">LYRA — a Star Trek TNG tribute (1987–94)</span>
-    <span class="tabs" role="tablist" aria-label="Views">
-      <button type="button" id="tab-v1" role="tab" aria-selected="true">console <kbd>F1</kbd></button>
-      <button type="button" id="tab-v2" role="tab" aria-selected="false">wall <kbd>F2</kbd></button>
-      <button type="button" id="tab-v3" role="tab" aria-selected="false">diagram <kbd>F3</kbd></button>
-      <button type="button" id="tab-v4" role="tab" aria-selected="false">table <kbd>F4</kbd></button>
-    </span>
-    <label class="sound"><input type="checkbox" id="soundToggle" checked> beeps (provisional)</label>
+  <nav class="site-bar" aria-label="LYRA views">
+    <a href="../">← collection</a>
+    <strong>LYRA</strong>
+    <a href="../docs/star-trek.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Views">
+        <button type="button" id="tab-v1" role="tab" aria-selected="true">console <kbd>F1</kbd></button>
+        <button type="button" id="tab-v2" role="tab" aria-selected="false">wall <kbd>F2</kbd></button>
+        <button type="button" id="tab-v3" role="tab" aria-selected="false">diagram <kbd>F3</kbd></button>
+        <button type="button" id="tab-v4" role="tab" aria-selected="false">table <kbd>F4</kbd></button>
+      </span>
+      <label><input type="checkbox" id="soundToggle" checked> beeps (provisional)</label>
+    </div>
   </nav>
 
   <main class="stage">

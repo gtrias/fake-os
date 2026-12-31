@@ -3,28 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOPR — WarGames (1983) · fake-os</title>
+<title>WOPR — WarGames (1983) · fiction-os</title>
 <!-- VT323: the fans' choice for retro terminals (dossier tag C).
      The film's real font is not identified (dossier «Open points»).
      Monospace fallback if there is no network. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-s1">
   <!-- Navigation bar: fake-os chrome, NOT film UI.
        Inside each screen the mouse does nothing (dossier S1: «Mouse: none
        at all», A-). The tabs are collection navigation and also
        open with F1/F2/F3. -->
-  <nav class="views" aria-label="WOPR screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">WOPR — WarGames (1983)</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · David's house</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · NORAD green terminal</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · NORAD big screens</button>
-    </span>
+  <nav class="site-bar" aria-label="WOPR screens">
+    <a href="../">← collection</a>
+    <strong>WOPR</strong>
+    <a href="../docs/wopr.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 · David's house</button>
+        <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 · NORAD green terminal</button>
+        <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 · NORAD big screens</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

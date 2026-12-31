@@ -1,0 +1,77 @@
+/* WANE — homage to the laptop countdown of Independence Day (1996).
+   A- = sampled on a still, I = inference. Lengths inside the laptop screen are
+   pixels of the squared still (1280 x 960), as calc(N * var(--u)). */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #17120f; color: #dcd8d2; font-family: ui-sans-serif, system-ui, sans-serif; }
+button, input { font: inherit; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid #ffb648; outline-offset: 2px; }
+
+/* ---- chrome (not film UI) ---- */
+.deck button { min-height: 40px; padding: .35rem .75rem; border: 1px solid #51463e; border-radius: 6px; background: #241d19; color: #ece7e0; cursor: pointer; touch-action: manipulation; }
+.deck button:hover { background: #352b25; }
+button[aria-pressed="true"] { background: #1d4c6a; border-color: #58b8e8; }
+.deck .go { border-color: #43a878; background: #173a2a; }
+.deck [aria-disabled="true"] { opacity: .55; }
+kbd { margin-left: .3em; padding: 0 .35em; border: 1px solid #6a5d53; border-radius: 3px; font: .78em ui-monospace, monospace; color: #cbbfb4; }
+main { padding: 14px 10px 40px; }
+.deck { max-width: 860px; margin: 14px auto 0; display: grid; gap: 10px; }
+.keys { display: flex; flex-wrap: wrap; gap: .4rem; }
+.status { min-height: 3em; padding: .6rem .8rem; background: #0f0d0c; border-left: 3px solid #43a878; line-height: 1.4; }
+.len { display: flex; align-items: center; gap: .7rem; }
+.len input { flex: 1; min-width: 0; height: 32px; accent-color: #43b8e8; }
+.len output { min-width: 2.5ch; font-variant-numeric: tabular-nums; }
+details { line-height: 1.5; color: #c2b9b0; }
+summary { cursor: pointer; padding: .3rem 0; }
+
+/* ---- laptop. Bezel in the proportion of the still (A-): 17 % of the width of
+   the screen on each side, 9 % above, 11 % below. Own plate, no maker's mark. ---- */
+.laptop { max-width: 1010px; margin: 0 auto; }
+.lid { position: relative; padding: 6.2% 13.2% 7% 12.6%; background: linear-gradient(#33363b, #282b30 30%, #25282c); border: 1px solid #4a4d52; border-radius: 12px 12px 4px 4px; }
+.slit { position: absolute; right: 6%; width: 2%; height: 14%; border: 2px solid #0a0b0d; background: #22252a; }
+.slit.one { top: 56%; } .slit.two { top: 75%; }
+.hinge { width: 54%; margin: 0 auto; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; background: #1d1f23; }
+.plate { padding: 3px 12px; border: 1px solid #44474d; background: #2b2e34; color: #a3a6ad; font: 600 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; }
+.vents { width: 44px; height: 28px; background: repeating-linear-gradient(90deg, #08090a 0 4px, transparent 4px 13px); }
+.tag { width: 90px; height: 20px; background: #b8b3c2; border: 2px solid #ddd9e2; }
+.base { height: 34px; margin: 0 -1% ; background: linear-gradient(#393c42, #1d1f23 60%); clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%); }
+
+.screen { position: relative; aspect-ratio: 4 / 3; container-type: inline-size; overflow: hidden; background: #2ea0f8; }
+.screen > * { --u: calc(100cqw / 1280); position: absolute; }
+.screen svg { inset: 0; width: 100%; height: 100%; }
+#raw { left: calc(32 * var(--u)); top: calc(140 * var(--u)); width: calc(308 * var(--u)); height: calc(738 * var(--u)); }
+#fold { left: calc(352 * var(--u)); top: calc(130 * var(--u)); width: calc(352 * var(--u)); height: calc(758 * var(--u)); }
+#hits { inset: 0; }
+#hits button { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+#hits button:hover { background: rgb(255 255 255 / .28); }
+#hits button:active { background: rgb(8 30 90 / .28); }
+#slide { left: calc(745 * var(--u)); top: calc(880 * var(--u)); width: calc(375 * var(--u)); height: calc(46 * var(--u)); margin: 0; appearance: none; background: none; cursor: pointer; }
+#slide::-webkit-slider-thumb { appearance: none; width: calc(16 * var(--u)); height: calc(30 * var(--u)); background: #1766b8; border: 0; }
+#slide::-moz-range-thumb { width: calc(16 * var(--u)); height: calc(30 * var(--u)); background: #1766b8; border: 0; border-radius: 0; }
+
+svg text { font-family: Verdana, "DejaVu Sans", Geneva, sans-serif; }
+.seg { fill: none; stroke-linejoin: round; visibility: hidden; }     /* unlit parts are not seen on the still */
+.seg.on { visibility: inherit; }
+.seg path { stroke: #145c38; } .seg path + path { stroke: #46b47c; }   /* A- */
+.colon { fill: #3a8479; }                             /* A- */
+
+/* ---- the two monitors ---- */
+.tube { max-width: 900px; margin: 0 auto; padding: 3.6% 5% 7%; border-radius: 16px; }
+.tube svg { display: block; width: 100%; height: auto; touch-action: none; cursor: pointer; }
+.beige { background: linear-gradient(100deg, #b4b49f, #a5a591 60%, #8d8d7c); }
+.dark { background: linear-gradient(100deg, #57483f, #453833 60%, #362b28); }
+
+@media (max-width: 640px) {
+  main { padding: 6px 0 30px; }
+  .lid { padding: 3% 2.5% 3.5%; border-radius: 6px 6px 2px 2px; }
+  .slit, .hinge, .base { display: none; }
+  .tube { padding: 2.5% 2.5% 5%; border-radius: 6px; }
+  .deck { padding: 0 10px; }
+  .deck .keys button { flex: 1 1 auto; min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck button { transition: background .12s; }
+}

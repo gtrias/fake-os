@@ -1,5 +1,5 @@
 "use strict";
-/* CUSTOS — tribute to the real-world computers of Tron (1982).
+/* TURNKEY — tribute to the real-world computers of Tron (1982).
    S1 glass desk: type the request on the keyboard in the glass, then talk.
    S2 company terminal: typed requests; the machine may take the screen.
    S3 laser screen: scan, lock, activate, and run it back.
@@ -7,7 +7,7 @@
    letters and cameras are in shapes.js, each with its frame. Frame names as
    there; (I) = own, not seen. What is provisional: docs/tron-mcp.md. */
 (function () {
-  const S = window.CUSTOS_SHAPES;
+  const S = window.TURNKEY_SHAPES;
   const $ = (id) => document.getElementById(id);
   const SVG = "http://www.w3.org/2000/svg";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -86,27 +86,36 @@
     }
     return lines;
   }
-  /* the desk face: proportional, wide dots, 11 rows per line */
+  /* The desk face: proportional, wide dots, 11 rows per line. A text that
+     grows letter by letter is drawn many times, so its letters are kept. */
+  const inked = new Map();
   function dotLines(H, lines, at, count = Infinity) {
-    let d = "", left = count;
+    const key = [H[2], at.x, at.y, at.dx, at.dy, at.line, at.fat, ...lines].join("|");
+    let letters = inked.get(key);
+    if (!letters) {
+      if (inked.size > 40) inked.clear();
+      inked.set(key, letters = inkLines(H, lines, at));
+    }
+    return (count < letters.length ? letters.slice(0, Math.max(0, count)) : letters).join("");
+  }
+  function inkLines(H, lines, at) {
+    const letters = [], u = at.dx, v = at.dy * (at.fat || 1);
     lines.forEach((line, k) => {
       let x = at.x;
       for (const c of line) {
-        if (left-- <= 0) return;
+        let d = "";
         const g = GLYPH[c];
-        if (g) {
-          for (const [cx, cy] of g.dots) {
-            const px = x + (cx - g.first) * at.dx, py = at.y + k * at.line + cy * at.dy;
-            const u = at.dx, v = at.dy * (at.fat || 1);
-            d += poly(H, [[px - 0.04 * u, py + v / 2], [px + 0.18 * u, py], [px + 0.82 * u, py],
-              [px + 1.04 * u, py + v / 2], [px + 0.82 * u, py + v], [px + 0.18 * u, py + v]]);
-          }
+        if (g) for (const [cx, cy] of g.dots) {
+          const px = x + (cx - g.first) * at.dx, py = at.y + k * at.line + cy * at.dy;
+          d += poly(H, [[px - 0.04 * u, py + v / 2], [px + 0.18 * u, py], [px + 0.82 * u, py],
+            [px + 1.04 * u, py + v / 2], [px + 0.82 * u, py + v], [px + 0.18 * u, py + v]]);
         }
+        letters.push(d);
         x += advance(c) * at.dx;
       }
-      left--; /* the break counts as one beat */
+      letters.push(""); /* the break counts as one beat */
     });
-    return d;
+    return letters;
   }
 
   /* segment face; anchor "end" sets the right edge */
@@ -130,10 +139,8 @@
     return d;
   }
 
-  function screen(id, label) {
+  function screen(id) {
     const svg = document.createElementNS(SVG, "svg");
-    svg.setAttribute("role", "group");
-    svg.setAttribute("aria-label", label);
     svg.setAttribute("preserveAspectRatio", "none");
     const layers = {};
     for (const name of ["base", "live"]) {
@@ -150,11 +157,28 @@
     };
   }
   const WIDE = [0, 0, 1920, 864];
+  /* The focus never falls to the page: when the element that holds it is
+     drawn again or goes away, its successor or the screen takes it. */
+  const rest = (node) => node.focus({ preventScroll: true });
+  function repaint(layer, id, html) {
+    const held = document.activeElement, inside = held && layer.contains(held);
+    layer.innerHTML = html;
+    if (!inside) return;
+    const [name, value] = Object.entries(held.dataset)[0];
+    rest(layer.querySelector(`[data-${name}="${value}"][tabindex]`) || $(id));
+  }
+  function keepFocus(id, change) {
+    const held = document.activeElement;
+    change();
+    if (held && (held.disabled || held.hidden)) rest($(id));
+  }
+  /* on a touch screen a field in focus would open its keyboard over the screen */
+  const touch = window.matchMedia("(pointer: coarse)").matches;
 
   /* ================= S1. The glass desk ================= */
-  const s1Art = screen("s1Screen", "Glass desk");
+  const s1Art = screen("s1Screen");
   const PASSWORD = "KEYSTONE";
-  const OPENING = "A DIRECT LINE TO CUSTOS, CHAIR CODE 04-ARDEN.";
+  const OPENING = "A DIRECT LINE TO TURNKEY, CHAIR CODE 04-ARDEN.";
   const s1 = {
     view: "desk",    /* desk | keys | door | voice */
     stage: "rest",   /* rest | request | password | open */
@@ -186,7 +210,7 @@
     ["beam", /beam|laser|pear|lab\b/],
     ["firms", /compan|firm|eleven|books/],
     ["door", /door|corridor|outside|visitor|who is there/],
-    ["who", /who are you|what are you|name|begin|began|custos/],
+    ["who", /who are you|what are you|name|begin|began|turnkey/],
     ["want", /want|plan|harbour|payroll|what next|why/],
     ["manners", /\b(hello|hi|good (morning|evening)|thank|please|sorry)\b/],
   ];
@@ -206,7 +230,7 @@
     if (s1.stage === "open") { tell("The session is open. The keyboard has gone dark: talk."); return; }
     if (s1.stage === "rest") Object.assign(s1, { stage: "request", request: "", typed: "", glass: null });
     show("keys");
-    tell(s1.stage === "password" ? "Password. The one on Arden's card is KEYSTONE." : "Type a request on the glass and ask for CUSTOS, then Enter.");
+    tell(s1.stage === "password" ? "Password. The one on Arden's card is KEYSTONE." : "Type a request on the glass and ask for TURNKEY, then Enter.");
   }
   function glassLines() {
     const at = narrow() ? 128 : S.GLASS_TEXT.wrap;
@@ -225,12 +249,12 @@
   }
   function submitGlass() {
     if (s1.stage === "request") {
-      if (s1.typed.includes("CUSTOS")) {
+      if (s1.typed.includes("TURNKEY")) {
         Object.assign(s1, { request: s1.typed.trim(), typed: "", stage: "password" });
         tell("Password. The one on Arden's card is KEYSTONE.");
       } else {
         s1.typed = "";
-        tell("The desk does nothing. Ask for CUSTOS by name.");
+        tell("The desk does nothing. Ask for TURNKEY by name.");
       }
     } else if (s1.typed.trim() === PASSWORD) {
       openSession();
@@ -248,8 +272,8 @@
     drawBase1(); /* the keyboard goes dark (I) */
     const total = s1.glass.length + 4;
     steps("s1", total, 70, (k) => { s1.count = k; drawLive1(); }, () => {
-      tell("CUSTOS: " + s1.glass);
-      $("s1Input").focus();
+      tell("TURNKEY: " + s1.glass);
+      if (!touch && view === "s1") rest($("s1Input"));
     });
   }
   /* types the whole request for whoever has no keyboard at hand */
@@ -284,7 +308,7 @@
       else if (k % 5 === 1) v.grown++;
       drawLive1();
     }, () => {
-      tell("CUSTOS: " + reply.text);
+      tell("TURNKEY: " + reply.text);
       if (after) later("s1", 1500, after);
     });
   }
@@ -312,7 +336,7 @@
     Object.assign(s1, { voice: null, glass: null, typed: "", request: "", door: "empty", walk: 0 });
     if (s1.stage === "request" || s1.stage === "password") s1.stage = "rest";
     show("desk");
-    tell(s1.stage === "open" ? "The glass is clear. CUSTOS is still listening." : "The desk is at rest. Press the tall yellow key, or start typing.");
+    tell(s1.stage === "open" ? "The glass is clear. TURNKEY is still listening." : "The desk is at rest. Press the tall yellow key, or start typing.");
   }
 
   function openDoor() {
@@ -538,7 +562,7 @@
     if (s1.view === "desk") out = table() + panel(H) + (typing ? keyboard(H, 2, true) : "");
     else if (s1.view === "keys" && typing) out = keyboard(n ? S.CAM.flatKeys : H, n ? 2 : 1.6, true);
     else if (s1.view === "door" && !n) out = keyboard(H, 1.6, true) + indexList(H);
-    s1Art.base.innerHTML = out;
+    repaint(s1Art.base, "s1Screen", out);
   }
   function voiceText(H, at, count) {
     return path(dotLines(H, s1.voice.lines, at, count), 'class="glow" fill="var(--desk-text)"');
@@ -565,7 +589,7 @@
       if (v.pic) out += path(poly(H, rounded(rect(px, py, pw, ph), 0.3)), `fill="${{ squares: "#8c1216", key: "#8c1216", harbour: "#3c7fae", paper: "#9a9ac8" }[v.pic] || "#33507c"}" fill-opacity=".8"`);
       out += "</g>";
     }
-    s1Art.live.innerHTML = out;
+    repaint(s1Art.live, "s1Screen", out);
   }
   function show(view) {
     s1.view = view;
@@ -574,9 +598,11 @@
   }
   function controls1() {
     const open = s1.stage === "open";
-    $("s1Input").disabled = $("s1Say").disabled = !open;
-    s1Topics.forEach((b) => { b.hidden = !open; });
-    s1Auto.hidden = open;
+    keepFocus("s1Screen", () => {
+      $("s1Input").disabled = $("s1Say").disabled = !open;
+      s1Topics.forEach((b) => { b.hidden = !open; });
+      s1Auto.hidden = open;
+    });
   }
   function makeButton(parent, html, onClick) {
     const b = document.createElement("button");
@@ -597,6 +623,7 @@
     if (s1.glass) s1.count = Infinity;
     if (s1.view === "door") Object.assign(s1, { door: "empty", walk: 0 });
     show("desk");
+    rest($("s1Screen"));
     tell("The whole desk. The small panel works: keys 1 to 6.");
   }
   function press1(e) {
@@ -622,6 +649,8 @@
   });
   function keys1(e) {
     if (e.key === "Escape") { leaveClose(); return; }
+    if (e.key === "Enter" && s1.stage === "open") { rest($("s1Input")); return; }
+    if (e.key === "Enter" && s1.view !== "keys") { openKeys(); return; }
     const letter = e.key.length === 1;
     if (s1.view === "keys" && s1.stage !== "open") {
       const special = { Enter: "enter", Backspace: "back", Delete: "clear" }[e.key];
@@ -636,9 +665,11 @@
   }
 
   /* ================= S2. The company terminal ================= */
-  const s2Art = screen("s2Screen", "Company terminal");
+  const s2Art = screen("s2Screen");
+  const T2 = S.TERMINAL;
   const s2 = { rows: [], lines: [], mode: "ask", code: false, cursor: null };
-  /* mode: ask | reply (next key clears) | busy | shut (access withdrawn) */
+  /* mode: ask | sent, reply (a letter starts a new request) | shut (access
+     withdrawn) | taken (the machine writes). cursor: [row, column] or null */
   const input2 = $("s2Input");
   const REQUESTS = ["HELP", "FIND LANTERN", "RELEASE LANTERN", "STATUS", "ACCESS CODE 9", "PASSWORD HERON", "BEAM SEQUENCE"];
   const MONTHS = ["JAN", "FEB", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUG", "SEPT", "OCT", "NOV", "DEC"];
@@ -647,129 +678,139 @@
     return [`${MONTHS[now.getMonth()]} ${now.getDate()},`, `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())} ${now.getHours() < 12 ? "AM" : "PM"}`];
   }
   const tell2 = (text) => { $("s2Status").textContent = text; };
-  /* what the terminal shows, as text: used by tests and screen readers */
+  const wait2 = (ms, fn) => { if (reduced) fn(); else later("s2", ms, fn); };
+  /* what the terminal shows, as text: used by the tests */
   const text2 = () => rows2().map((r) => r.text).filter(Boolean).join("\n");
   function rows2() {
     if (s2.mode !== "ask") return s2.rows;
-    const lines = [...s2.lines, input2.value.toUpperCase()].slice(-10);
-    return [{ y: 0, col: 0, text: "REQUEST:" }, ...lines.map((text, k) => ({ y: 1 + k, col: S.TERMINAL.indent, text }))];
+    return [{ row: 0, col: 0, text: "REQUEST:" },
+      ...[...s2.lines, drawable(input2.value)].map((text, k) => ({ row: 1 + k, col: T2.indent, text }))];
+  }
+  function cursor2(rows) {
+    if (s2.mode !== "ask") return s2.cursor;
+    const last = rows[rows.length - 1];
+    return rows.length === 2 && !last.text ? [0, 8] : [last.row, last.col + last.text.length];
+  }
+  /* a dot of the terminal's grid on the stage */
+  function spot(u, v) {
+    const a = u / 100, b = v / 100, on = (c) => r1(c[0] + c[1] * a + c[2] * b + c[3] * a * a + c[4] * a * b + c[5] * b * b);
+    return `${on(T2.x)} ${on(T2.y)}`;
   }
   function draw2() {
-    const T = S.TERMINAL, n = narrow(), rows = rows2(), dots = [];
-    for (const row of rows) {
-      [...row.text].forEach((c, k) => {
-        const g = GLYPH[c];
-        if (!g) return;
-        for (const [x, y] of g.dots) dots.push(`M${r1(T.x + (row.col + k) * T.cell + (x + 0.5) * T.dot[0])} ${r1(T.y + row.y * T.line + (y + 0.5) * T.dot[1])}h.1`);
-      });
+    const rows = rows2(), at = cursor2(rows);
+    let dots = "", block = "";
+    for (const { row, col, text } of rows) [...text].forEach((c, k) => {
+      if (GLYPH[c]) for (const [x, y] of GLYPH[c].dots) dots += `M${spot((col + k) * T2.cell + x, row * T2.line + y)}h.1`;
+    });
+    if (at) {
+      const u = at[1] * T2.cell - 0.5, v = at[0] * T2.line - 1, w = T2.cell, h = T2.line;
+      block = path(`M${spot(u, v)}L${spot(u + w, v)}L${spot(u + w, v + h)}L${spot(u, v + h)}Z`, 'class="cursor blink"');
     }
-    let out = path(dots.join(""), 'class="term"');
-    const last = rows[rows.length - 1];
-    if (s2.mode !== "shut" && s2.cursor !== false) {
-      const at = s2.mode === "reply" ? { col: 0, y: last.y + 1 } : last ? { col: last.col + last.text.length, y: last.y } : { col: 0, y: 0 };
-      out += `<rect class="cursor blink" x="${r1(T.x + at.col * T.cell)}" y="${r1(T.y + at.y * T.line)}" width="20" height="33"/>`;
-    }
-    s2Art.live.innerHTML = out;
-    s2Art.frame(n ? [370, 190, 950, 850] : WIDE);
+    s2Art.live.innerHTML = path(dots, 'class="term"') + block;
   }
   function drawBase2() {
-    /* no permitted frame of this monitor: beige case and plate at the bottom
-       right as the dossier says, everything else own (I) */
-    const n = narrow(), [x, y, w, h] = n ? [1108, 960, 190, 54] : S.TERMINAL.plate;
-    const plate = path(`M${x + 14} ${y + 2}H${x + w}V${y + h - 14}L${x + w - 14} ${y + h}H${x}V${y + 16}Z`, 'fill="none" stroke="var(--term-plate)" stroke-width="4"') +
-      path(dotLines(FLAT, ["NORVANE"], { x: x + 24, y: y + 15, dx: 3.5, dy: 3.7, line: 1 }), 'fill="var(--term-plate)"');
-    const glass = "M150 74Q960 50 1770 74Q1806 78 1810 112Q1826 432 1810 756Q1806 788 1770 792Q960 812 150 792Q114 788 110 756Q94 432 110 112Q114 78 150 74Z";
-    s2Art.base.innerHTML = `<defs><linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b8473"/><stop offset=".5" stop-color="#6f695b"/><stop offset="1" stop-color="#4b473e"/></linearGradient></defs>` +
-      (n ? `<path d="M0 0H1920V1400H0Z" fill="#010106"/>` : `<path d="M0 0H1920V864H0Z" fill="url(#case)"/><path d="${glass}" fill="#010106" stroke="#2c2a24" stroke-width="10"/>`) + plate;
+    const n = narrow(), k = T2.frame[2] / 852, px = (points) => "M" + points.map(([x, y]) => `${r1(x * k)} ${r1((y - 11) * k)}`).join("L");
+    const [x, y, w, h, slope] = T2.plate, W = w * k, D = h * k;
+    /* own plate: cut corners and the tribute's company; on narrow screens it moves in (I) */
+    const H = [1, 0, n ? 1090 : x * k, slope, 1, n ? 700 : (y - 11) * k, 0, 0, 1];
+    s2Art.frame(n ? T2.near : T2.frame);
+    s2Art.base.innerHTML = `<defs><radialGradient id="mirror"><stop offset="0" stop-color="#101318"/><stop offset="1" stop-color="#010205"/></radialGradient></defs>` +
+      `<path d="M0 0H1920V1043H0Z" fill="#010205"/><ellipse cx="960" cy="390" rx="420" ry="520" fill="url(#mirror)"/>` +
+      path(px([[0, 415], [47, 415], [80, 436], [44, 475], [0, 475]]), 'fill="#0c1015"') +
+      path(px(T2.band) + "Z", 'fill="#393a45"') + path(px(T2.base) + "Z", 'fill="#4c4b58"') + path(px(T2.post) + "Z", 'fill="#45474f"') +
+      path(px(T2.lip), 'fill="none" stroke="#54536a" stroke-width="7"') +
+      path(poly(H, [[14, 0], [W, 0], [W, D - 14], [W - 14, D], [0, D], [0, 14]]), 'fill="none" stroke="var(--term-plate)" stroke-width="4"') +
+      path(dotLines(H, ["NORVANE"], { x: 17, y: 17, dx: 3.6, dy: 3.8, line: 1 }), 'fill="var(--term-plate)" stroke="var(--term-plate)" stroke-width="1.6"');
   }
-  /* types rows at the given pace; the cursor follows (dossier) */
-  function type2(rows, then) {
+  function put2(state) { Object.assign(s2, state); input2.value = ""; draw2(); }
+  /* Enter: the text stays, the cursor drops two lines and waits */
+  function send2(then) {
     stop("s2");
-    Object.assign(s2, { mode: "busy", rows: [], cursor: true });
-    input2.value = "";
-    draw2();
-    const total = rows.reduce((sum, r) => sum + r.text.length, 0);
-    const begin = () => steps("s2", total, 70, (k) => {
-      let left = k;
-      s2.rows = [];
-      for (const r of rows) { if (left <= 0) break; s2.rows.push({ ...r, text: r.text.slice(0, left) }); left -= r.text.length; }
-      draw2();
-    }, then);
-    if (reduced) begin(); else later("s2", 450, begin);
+    const rows = [{ row: 0, col: 0, text: "REQUEST:" }, ...s2.lines.map((text, k) => ({ row: 1 + k, col: T2.indent, text }))];
+    put2({ mode: "sent", rows, lines: [], code: false, cursor: [rows.length + 1, T2.indent] });
+    tell2("Sent.");
+    wait2(T2.pace.sent, then);
+  }
+  /* the machine never types: the glass goes dark, the first line comes whole, then the rest at once */
+  function answer2(mode, first, rest, cursor, status) {
+    const P = T2.pace;
+    put2({ mode, rows: [], cursor: [first[0].row, 0] });
+    wait2(P.home, () => {
+      put2({ rows: first, cursor: null });
+      wait2(rest.length ? P.next : 0, () => {
+        put2({ rows: [...first, ...rest] });
+        wait2(P.rest, () => { put2({ cursor }); tell2(status); });
+      });
+    });
   }
   function reply2(...lines) {
-    Object.assign(s2, { mode: "reply", lines: [], cursor: null, rows: lines.map((text, y) => ({ y, col: 0, text })) });
-    input2.value = "";
-    draw2();
-    tell2(lines.join(" · "));
+    const rows = lines.map((text, k) => ({ row: T2.reply + k, col: 0, text }));
+    send2(() => answer2("reply", rows.slice(0, 1), rows.slice(1), [T2.reply + rows.length + 1, 0], lines.join(" · ")));
   }
   function withdraw() {
-    const [day, time] = stamp(new Date()), col = S.TERMINAL.indent;
-    const body = ["YOUR ACCESS IS WITHDRAWN", "SEE MR ARDEN BEFORE NOON", "BRING YOUR BADGE", "BY ORDER OF: CUSTOS"];
-    stop("s2");
-    Object.assign(s2, { mode: "shut", lines: [], rows: [{ y: 0, col: 0, text: day }, { y: 0, col: Math.max(col, day.length + 1), text: time },
-      ...body.map((text, k) => ({ y: 2.3 + k, col, text })), { y: 9, col, text: "NOTHING FOLLOWS" }] });
-    input2.value = "";
-    draw2();
-    tell2("Access withdrawn. Enter starts a new session.");
+    const [day, time] = stamp(new Date()), { row, col, end, cursor } = T2.withdrawn;
+    const body = ["YOUR ACCESS IS WITHDRAWN", "SEE MR ARDEN BEFORE NOON", "BRING YOUR BADGE", "BY ORDER OF: TURNKEY"];
+    send2(() => answer2("shut", [{ row, col: 0, text: day }, { row, col: Math.max(col, day.length + 2), text: time }],
+      [...body.map((text, k) => ({ row: row + 2 + k, col, text })), { row: row + end, col, text: "NOTHING FOLLOWS" }],
+      [row + cursor, 0], "Access withdrawn. Enter starts a new session."));
   }
   function intruder() {
-    const at = (text, col = 0) => [{ y: 0, col, text }], wait = (ms, fn) => reduced ? fn() : later("s2", ms, fn);
-    tell2("CUSTOS has taken the terminal.");
-    type2(at("THAT PASSWORD IS SIX YEARS OLD"), () => wait(1300, () =>
-      type2(at("I KNOW ONLY ONE MAN WHO USED IT"), () => wait(1300, () =>
-        type2(at("BEAM SERIES 12... ACTIVATE"), () => {
-          tell2("The beam behind the chair is waking up.");
-          wait(1200, () => { reset2(); setView("s3"); });
-        })))));
+    const lines = ["THAT PASSWORD IS SIX YEARS OLD", "I KNOW ONLY ONE MAN WHO USED IT", "BEAM SERIES 12... ACTIVATE"], row = T2.takeover, P = T2.pace;
+    const next = (k) => {
+      put2({ mode: "taken", rows: [], cursor: null });
+      if (k === 0) tell2("TURNKEY has taken the terminal.");
+      if (k === 2) tell2("The beam behind the chair is waking up.");
+      wait2(P.dark, () => {
+        put2({ rows: [{ row, col: 0, text: lines[k] }], cursor: [row + 2, 0] });
+        wait2(P.read, () => { if (k < 2) next(k + 1); else { reset2(); setView("s3"); } });
+      });
+    };
+    send2(() => next(0));
   }
   function reset2() {
     stop("s2");
-    Object.assign(s2, { rows: [], lines: [], mode: "ask", code: false, cursor: null });
-    input2.value = "";
-    draw2();
+    put2({ rows: [], lines: [], mode: "ask", code: false, cursor: null });
     tell2("Type a request and press Enter. HELP lists what the machine admits to.");
   }
+  const deaf2 = () => tell2(s2.mode === "taken" ? "The keys do nothing. TURNKEY has the terminal." : "The keys do nothing. Enter starts a new session.");
   function submit2() {
-    if (s2.mode === "shut" || s2.mode === "reply") { reset2(); return; }
-    if (s2.mode === "busy") return;
-    const line = drawable(input2.value).trim();
-    if (!line) return;
+    if (s2.mode === "taken") return deaf2();
+    if (s2.mode !== "ask") return reset2();
+    const line = drawable(input2.value).trim(), code = s2.code;
+    if (!line) return tell2("Nothing typed yet. Try HELP and Enter.");
+    s2.lines.push(line);
     if (/^RELEASE/.test(line)) return withdraw();
     if (/LANTERN/.test(line)) return reply2("ADDRESS HAS NO TENANT...", "LANTERN IS NOT AVAILABLE");
-    if (/^HELP/.test(line)) return reply2("FIND / RELEASE  A PROGRAM", "STATUS", "ACCESS CODE  THEN PASSWORD", "BEAM SEQUENCE", "ALL ELSE IS KEPT BY CUSTOS");
-    if (/^STATUS/.test(line)) return reply2("LIFTS     KEPT BY CUSTOS", "PAYROLL   KEPT BY CUSTOS", "TEA URN   MANUAL");
+    if (/^HELP/.test(line)) return reply2("FIND / RELEASE  A PROGRAM", "STATUS", "ACCESS CODE  THEN PASSWORD", "BEAM SEQUENCE", "ALL ELSE IS KEPT BY TURNKEY");
+    if (/^STATUS/.test(line)) return reply2("LIFTS     KEPT BY TURNKEY", "PAYROLL   KEPT BY TURNKEY", "TEA URN   MANUAL");
     if (/^BEAM/.test(line)) { reset2(); setView("s3"); return; }
-    if (/^PASSWORD/.test(line)) {
-      if (!s2.code) return reply2("NO ACCESS CODE GIVEN");
-      if (/HERON/.test(line)) return intruder();
-      s2.code = false;
-      return reply2("PASSWORD NOT KNOWN");
-    }
-    s2.lines.push(line);
-    input2.value = "";
-    if (/^ACCESS CODE \d+$/.test(line)) { s2.code = true; tell2("Code taken. Now the password: Reeve's was HERON."); draw2(); return; }
+    if (/^PASSWORD/.test(line)) return !code ? reply2("NO ACCESS CODE GIVEN") : /HERON/.test(line) ? intruder() : reply2("PASSWORD NOT KNOWN");
+    if (/^ACCESS CODE \d+$/.test(line)) { put2({ lines: [line], code: true }); tell2("Code taken. Now the password: Reeve's was HERON."); return; }
     reply2("REQUEST NOT UNDERSTOOD");
   }
   input2.addEventListener("input", () => {
-    if (s2.mode === "reply") { const kept = input2.value; reset2(); input2.value = kept; }
-    else if (s2.mode !== "ask") input2.value = "";
+    if (s2.mode === "ask") stop("s2"); /* the visitor takes over from a button */
+    if (s2.mode === "ask") { draw2(); return; }
+    const kept = input2.value;
+    if (s2.mode === "taken" || s2.mode === "shut") { input2.value = ""; deaf2(); return; }
+    reset2();
+    input2.value = kept;
     draw2();
   });
   input2.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submit2(); } });
   /* buttons type for whoever has no keyboard */
   function request2(text) {
-    if (s2.mode === "busy") return;
+    if (s2.mode === "taken") return deaf2();
     if (s2.mode !== "ask") reset2();
     stop("s2");
-    steps("s2", text.length, 55, (k) => { input2.value = text.slice(0, k); draw2(); }, () => { if (reduced) submit2(); else later("s2", 350, submit2); });
+    steps("s2", text.length, T2.pace.letter, (k) => { input2.value = text.slice(0, k); draw2(); }, () => wait2(T2.pace.letter, submit2));
   }
   REQUESTS.forEach((t) => makeButton("s2Requests", t, () => request2(t)));
 
   /* ================= S3. The laser screen ================= */
-  const s3Art = screen("s3Screen", "Laser aiming screen");
+  const s3Art = screen("s3Screen");
   const LISTS = {
-    left: ["CUSTOS LNK", "ACTIVE FEED", "SERVO TRIM", "GRID PLOT", "LOG TAPE", "GUIDE BEAM", "STORE CLR"],
+    left: ["KEY LINK", "ACTIVE FEED", "SERVO TRIM", "GRID PLOT", "LOG TAPE", "GUIDE BEAM", "STORE CLR"],
     right: ["RANGING", "SERVO VOLT", "PWR BRIDGE", "LOGIC GATE", "FRAME MTR", "KLYSTRON", "THERMO PLOT"],
   };
   /* both lists grow a line at a time, from three to seven rows (dossier) */
@@ -783,7 +824,7 @@
     Object.assign(s3, { mode: "scan", rows: FIRST, lock: 0, cut: 0, aim: -0.1 });
     controls3();
     draw3();
-    tell3("Scanning. Arrow keys or drag aim the camera, L locks.");
+    tell3("Scanning. Arrow keys or drag aim the camera, L or Enter locks.");
     steps("s3", ROWS - FIRST, 420, (k) => { s3.rows = FIRST + k; draw3(); });
   }
   function lock() {
@@ -796,7 +837,7 @@
       s3.lock = 3;
       controls3();
       draw3();
-      tell3("Target locked. A, or ACTIVATE on the screen, fires.");
+      tell3("Target locked. A, Enter or ACTIVATE on the screen fires.");
     });
   }
   function fire() {
@@ -808,7 +849,7 @@
       s3.mode = "gone";
       controls3();
       draw3();
-      tell3("The chair is empty. CUSTOS kept the measurements. R brings them back.");
+      tell3("The chair is empty. TURNKEY kept the measurements. R or Enter brings them back.");
     });
   }
   /* the way back is the tribute's own (I) */
@@ -822,9 +863,11 @@
     });
   }
   function controls3() {
-    $("s3Lock").disabled = s3.mode !== "scan";
-    $("s3Fire").disabled = s3.mode !== "lock" || s3.lock < 3;
-    $("s3Run").disabled = s3.mode !== "gone";
+    keepFocus("s3Screen", () => {
+      $("s3Lock").disabled = s3.mode !== "scan";
+      $("s3Fire").disabled = s3.mode !== "lock" || s3.lock < 3;
+      $("s3Run").disabled = s3.mode !== "gone";
+    });
   }
 
   /* heat picture of the chair: own figure; false colours and the clutter on
@@ -841,6 +884,7 @@
   const slab = (x, y, cx, cy, rx, ry) => 1.25 - Math.max(Math.abs(x - cx) / rx, Math.abs(y - cy) / ry);
   /* someone in a high-backed chair, arms on the rests */
   function body(x, y) {
+    if (x < 0.33 || x > 0.67) return -1; /* beside the chair */
     const half = 0.055 + 0.075 * Math.min(1, Math.max(0, (y - 0.3) / 0.16)) - 0.055 * Math.max(0, (y - 0.56) / 0.2);
     return Math.max(bump(x, y, 0.5, 0.215, 0.04, 0.074), slab(x, y, 0.5, 0.52, Math.max(0.05, half) * 1.05, 0.21),
       bump(x, y, 0.5, 0.41, 0.1, 0.1), bump(x, y, 0.372, 0.63, 0.03, 0.13), bump(x, y, 0.628, 0.63, 0.03, 0.13),
@@ -914,8 +958,8 @@
     const dx = n ? -500 : 0, dy = n ? -130 : 0;
     /* black mask around the tube, over the canvas */
     const mask = `<path fill="#000" fill-rule="evenodd" d="M${wx - 60} ${wy - 60}h${ww + 120}v${wh + 120}h-${ww + 120}Z${L.ring}"/>`;
-    s3Art.live.innerHTML = `<g transform="translate(${dx} ${dy})">${mask}<path class="ring" d="${L.ring}"/></g>` +
-      `<g transform="translate(${n ? -110 : 0} ${n ? 520 : 0})">${left.join("")}</g><g transform="translate(${n ? -902 : 0} ${n ? 520 : 0})">${right.join("")}</g>`;
+    repaint(s3Art.live, "s3Screen", `<g transform="translate(${dx} ${dy})">${mask}<path class="ring" d="${L.ring}"/></g>` +
+      `<g transform="translate(${n ? -110 : 0} ${n ? 520 : 0})">${left.join("")}</g><g transform="translate(${n ? -902 : 0} ${n ? 520 : 0})">${right.join("")}</g>`);
     s3Art.frame(frame);
     const c = $("s3Heat"), pct = (v, of) => `${v / of * 100}%`;
     c.style.left = pct(wx + dx, frame[2]); c.style.top = pct(wy + dy, frame[3]);
@@ -950,8 +994,10 @@
       $("view-" + v).hidden = v !== next;
       $("tab-" + v).setAttribute("aria-selected", String(v === next));
     }
-    if (next === "s2") { draw2(); input2.focus(); }
+    if (next === "s2") draw2();
     if (next === "s3") { if (s3.mode === "scan") scan(); else draw3(); }
+    const field = { s1: $("s1Input"), s2: input2 }[next];
+    rest(touch || !field || field.disabled ? $(next + "Screen") : field);
   }
   for (const v of ["s1", "s2", "s3"]) $("tab-" + v).addEventListener("click", () => setView(v));
   window.addEventListener("keydown", (e) => {
@@ -969,6 +1015,7 @@
     } else {
       const act = COMMANDS3[e.key.toLowerCase()];
       if (act) act();
+      else if (e.key === "Enter" && tag !== "BUTTON") ({ scan: lock, lock: fire, gone: run, back: scan }[s3.mode] || (() => {}))();
       else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); aim(e.key === "ArrowLeft" ? -0.02 : 0.02); }
     }
   });
@@ -976,13 +1023,14 @@
   /* the heat picture is costly: the laser is only drawn while it shows */
   function redraw() { drawBase1(); drawLive1(); drawBase2(); draw2(); if (view === "s3") draw3(); }
 
+  rest($("s1Screen"));
   controls1();
   controls3();
   redraw();
-  tell("The desk is at rest. Press the tall yellow key, or start typing.");
+  tell("The desk is at rest. Press Enter or the tall yellow key, or start typing.");
   tell2("Type a request and press Enter. HELP lists what the machine admits to.");
 
-  window.CUSTOS = {
+  window.TURNKEY = {
     s1, s2, s3, setView, get view() { return view; }, text2, glassLines, typeKey, speak, say, show, openKeys, openDoor, scan, lock,
     /* one moment of the beam, for the captures */
     setCut(cut) { stop("s3"); s3.cut = cut; draw3(); }, redraw,

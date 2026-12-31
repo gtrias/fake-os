@@ -1,4 +1,7 @@
-# fake-os
+# fiction-os
+
+The repository is called `fake-os`; the site is fiction-os,
+https://fiction-os.genar.me.
 
 Web collection **client-side only** (Cloudflare Pages) of fictional
 operating systems from movies. No backend, no build step:
@@ -6,42 +9,39 @@ static HTML/CSS/JS, served as-is.
 
 ## Collection
 
-| Code | System | Status |
-|---|---|---|
-| S2 | SGI Terminal / IRIX — *Jurassic Park* (1993) | `s2/` — available |
-| S1 | NEDRYLAND — *Jurassic Park* (1993) | `s1/` — available |
-| WOPR | WOPR — *WarGames* (1983) | `wopr/` — available |
-| ALIEN | MU/TH/UR 6000 «Mother» — *Alien* (1979) | `alien/` — available |
-| TRON | ENCOM OS — *Tron: Legacy* (2010) | `tron/` — available |
-| ESPER | ESPER — *Blade Runner* (1982) | `blade-runner/` — available |
-| GIBSON | Gibson — *Hackers* (1995) | `hackers/` — available |
-| MATRIX | The Matrix (1999) · *Reloaded* (2003) | `matrix/` — available |
-| LYRA | Tribute to Star Trek TNG (1987–94) | `star-trek/` — available |
-| ONA | Tribute to Her (2013) | `her/` — available |
-| VIDRE | Tribute to Minority Report (2002) | `minority-report/` — available |
-| ARGUS | Tribute to HAL 9000, *2001: A Space Odyssey* (1968) | `2001-hal-9000/` — available |
-| GARBELL | Tribute to Severance (2022–), the MDR terminal | `severance-mdr/` — available |
-| CARMINE | Tribute to the T-800's vision, *The Terminator* (1984) | `terminator-t800-vision/` — available |
-| TRIA | Tribute to Neon Genesis Evangelion (1995) | `eva-magi/` — available |
-| CUSTOS | Tribute to the master computer of *Tron* (1982) | `tron-mcp/` — available |
+`systems.jsonl` holds the collection, one system per line. The home page,
+the data sheets and the links from the catalog are rendered from it.
 
-## Archive / encyclopedia
+## Pages
 
-The repo root is a reference archive of these systems, not just
-a collection page:
+The site is static. A script without dependencies renders the pages from
+the data, and the result is committed, because the deploy has no build step:
 
-- `index.html` — index with search (name, movie, year, director) and
-  filters (movie, year, verified/provisional status); cards with
-  name, movie, year, palette, status and links.
-- `docs/<name>.html` — reference page per system: full fact sheet
-  (title, subtitle, year, direction, status, palette, typography,
-  behavior), annotated reference screenshots, real vs
-  invented table with A/A-/B/C/I labels, what is provisional and why,
-  link to the interactive version and sources.
-- `encyclopedia.css` — shared stylesheet for the index and the
-  reference pages.
+```sh
+node tools/build.mjs           # writes the pages
+node tools/build.mjs --check   # fails if a committed page differs from the data
+node tools/pages.test.mjs      # uses the pages in headless Chrome, 1440 and 360 px
+node tools/bar.test.mjs        # uses the bar of every tribute, 1440 and 360 px
+```
 
-All static and client-side only: no build step, no backend.
+| Source | Page |
+|---|---|
+| `systems.jsonl` | `index.html` |
+| `sheets/<sheet>.html` + the data line | `docs/<sheet>.html` |
+| `catalog/entries/*.jsonl` + `catalog/verified.json` | `catalog/index.html`, `catalog/data.json` |
+
+Never edit a generated page by hand. After a merge conflict in one of them,
+resolve the sources and run the script again.
+
+- `site/site.css` — the styles; `site/list.js` — search, facets, sort, grid
+  and pages; `site/sheet.js` — the evidence filter. Without JavaScript the
+  lists, the sheets and the links still work.
+- `site/bar.css` — the bar at the top of every tribute; see "Adding a new
+  system".
+- `site/tokens.css` — an exact copy of `dist/tokens.css` of genar-brand.
+  To update it, copy the file again. `site/tokens.local.css` has the two
+  values that genar-brand does not have yet.
+- `thumbs/` — captures of the tributes, never film frames.
 
 ## Reference catalog
 
@@ -51,40 +51,37 @@ kind, work, franchise, year, medium, description, source, quote,
 optional `year_source`). `catalog/verified.json` records the entries
 whose quote and work title were confirmed against their source.
 
-The browsable page is `catalog/index.html` (published at `/catalog/`).
-It is generated from the data: never hand-edit the page or its data
-file.
+The browsable page is `catalog/index.html` (published at `/catalog/`),
+with every entry in the HTML. It is generated: never edit the page or
+`catalog/data.json` by hand.
 
 - `node catalog/verify.mjs` fetches each pending source and updates
   `verified.json`.
 - `node catalog/check.mjs` prints the offline counts of valid, unique,
   verified entries (`METRIC references=…`).
-- `node catalog/build.mjs` regenerates `catalog/data.json`, the data
-  file the page fetches, from the valid, unique, verified entries, and
-  updates the count on the home page. The output is deterministic
-  (stable order, no timestamps); it fails on invalid entries.
+- `node tools/build.mjs` renders the page, `catalog/data.json` and the count
+  on the home page from the valid, unique, verified entries. It stops on an
+  invalid entry.
 
 The page builds its attribution from the source hosts present in the
-data. When a new wiki appears in the entries, read the licence on that
-wiki's own copyright page and add it to `WIKI_LICENSES` in
-`catalog/catalog.js`; do not assume the licence.
+entries. When a new wiki appears, read the licence on that wiki's own
+copyright page and add it to `WIKIS` in `tools/catalog.mjs`; do not assume
+the licence.
 
-After adding or verifying entries, run `node catalog/build.mjs` and
-commit `catalog/data.json` and `index.html` together with the entries:
-the site has no build step, so the generated file must be committed.
-Only the page files (`catalog/index.html`, `catalog.js`,
-`catalog.css`, `catalog/data.json`) are deployed; `.assetsignore`
-keeps the entries and the tooling out.
+After adding or verifying entries, run `node tools/build.mjs` and commit the
+generated files together with the entries.
 
 ## Structure
 
 ```
-index.html      Archive: index with search and filters (movie, year, status)
-                + cards per system (name, movie, year, palette,
-                status, links)
-encyclopedia.css Shared stylesheet for the index and reference pages
-docs/           Reference pages per system (<name>.html) and
-                documentation posts (.md, English)
+systems.jsonl   The collection, one system per line
+sheets/         Source of each data sheet
+tools/          Scripts: pages, captures and their checks (not deployed)
+site/           Tokens, styles and scripts of the pages
+thumbs/         Captures of the tributes, 480 and 1280 px wide
+index.html      Generated: the collection
+docs/           Generated sheets (<name>.html) and documentation posts
+                (.md, English)
 s2/
   index.html    4Dwm desktop (gray noise background, icons, gr_osview) + terminal
   style.css     Palette and typography in CSS variables (`:root`); blue
@@ -234,44 +231,17 @@ eva-magi/
   capture.js    Captures with headless Chrome via CDP; fails on console
                 errors and on requests to other origins
   compare/      Montages against the reference frames
-tron-mcp/
-  index.html    Three separable views (S1 glass desk, S2 company terminal,
-                S3 laser screen) and their consoles
-  style.css     Sampled colors in CSS variables (`:root`); 360 px layout;
-                no motion with prefers-reduced-motion
-  shapes.js     Measured data, each number with its frame: dot and segment
-                faces, cameras, keyboard, panels, flow chart
-  app.js        Glass keyboard, conversation, small panel, door, terminal
-                requests, laser
-  test.js       DOM stub test (node tron-mcp/test.js)
-  capture.js    Captures with headless Chrome via CDP; fails on console
-                errors and on requests to other origins
-  compare/      Montages against the reference frames
 catalog/       Reference catalog: entries (*.jsonl), verification
-                (verify.mjs, verified.json), page generator
-                (build.mjs → data.json) and the browsable page
-                (index.html, catalog.js, catalog.css)
+                (verify.mjs, verified.json) and the generated page
+                (index.html, data.json)
 ```
 
 ## Run locally
 
 ```sh
 python3 -m http.server 8000
-# http://localhost:8000/        collection
-# http://localhost:8000/s2/     SGI terminal
-# http://localhost:8000/s1/     NEDRYLAND interface
-# http://localhost:8000/wopr/   WOPR interface
-# http://localhost:8000/alien/  Mother interface
-# http://localhost:8000/tron/  ENCOM OS interface
-# http://localhost:8000/blade-runner/  Esper interface
-# http://localhost:8000/hackers/  Gibson interface
-# http://localhost:8000/matrix/  Matrix interface
-# http://localhost:8000/star-trek/  LYRA interface
-# http://localhost:8000/her/  ONA interface
-# http://localhost:8000/minority-report/  VIDRE interface
-# http://localhost:8000/severance-mdr/  GARBELL interface
-# http://localhost:8000/eva-magi/  TRIA interface
-# http://localhost:8000/tron-mcp/  CUSTOS interface
+# http://localhost:8000/          the collection
+# http://localhost:8000/<slug>/   one tribute
 # http://localhost:8000/catalog/  reference catalog
 ```
 
@@ -537,7 +507,7 @@ Provisional in TRON:
 npx wrangler pages deploy . --project-name fake-os
 
 # Option B: Cloudflare Pages dashboard → Create → Pages → Upload assets,
-# upload the repo root folder (index.html, styles.css, s2/).
+# upload the repo root folder.
 ```
 
 No build command, no special output directory (repo root).
@@ -546,12 +516,147 @@ publishes it automatically; no backend configuration.
 
 ## Adding a new system
 
-1. Create `s1/index.html`, `s1/style.css`, `s1/app.js` (copy the pattern
-   of `s2/`; do not share code between systems until it repeats).
-2. Add the card to `index.html` and the row to the table of this README.
-3. Test locally with `python3 -m http.server 8000` and check the main
-   flows (boot, `help`, history, autocomplete, `exit`).
-4. Publish with `npx wrangler pages deploy . --project-name fake-os`.
+A tribute adds these files and lines, and nothing else:
+
+| File | What you do |
+|---|---|
+| `<slug>/` | the tribute: `index.html`, `style.css`, `app.js`, `test.js` |
+| `sheets/<slug>.html` | write the data sheet |
+| `docs/<slug>.md` | write the documentation post |
+| `docs/README.md` | add its entry to the list of posts |
+| `systems.jsonl` | add one line |
+| `thumbs/<slug>.webp`, `thumbs/<slug>-full.webp` | made by `tools/thumbs.mjs` |
+| `index.html`, `docs/*.html`, `catalog/index.html`, `catalog/data.json` | made by `tools/build.mjs`; never edit them |
+
+Do not add a card to `index.html`, a page `docs/<slug>.html` or a row to this
+README. `tributes/manifest.jsonl` gets its line only after the review.
+
+Run every command from the root of the repo.
+
+1. Build the tribute in `<slug>/` (lower case, digits and hyphens). Do not share
+   code between systems until it repeats. Every page has the same bar at the top,
+   from `site/bar.css`; do not write another one. The `<title>` ends with
+   ` · fiction-os`; the build stops if it does not. Load the bar after the page's
+   own styles:
+
+   ```html
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="../site/bar.css">
+   ```
+
+   and make it the first element of `<body>`:
+
+   ```html
+   <nav class="site-bar" aria-label="NAME screens">
+     <a href="../">← collection</a>
+     <strong>NAME</strong>
+     <a href="../docs/<sheet>.html">sheet</a>
+     <div class="site-bar-tools">
+       <span role="tablist" aria-label="Screens">
+         <button type="button" id="tab-one" role="tab" aria-selected="true">One <kbd>F1</kbd></button>
+       </span>
+       <button type="button" id="sound" aria-pressed="false">Sound</button>
+     </div>
+   </nav>
+   ```
+
+   - `site-bar-tools` holds the page's own controls (screens, sound). Leave it
+     out if there are none. `bar.css` styles `button`, `kbd`, `b` (a badge) and
+     `label` with a checkbox; the state comes from `aria-selected` or
+     `aria-pressed`. The styles of the page do not reach the bar.
+   - The bar is 45 px high in a wide window and has more lines in a narrow one.
+     To fill the rest of the window, make `<body>` a flex column and give the
+     stage `flex: 1; min-height: 0`.
+   - A tribute that fills the window, such as `s1/`, uses the quiet version: a
+     small button in the corner that opens the links over the page, without a
+     script. Its controls stay in the page.
+
+     ```html
+     <nav class="site-bar quiet" aria-label="fiction-os">
+       <button type="button" popovertarget="site-links" aria-label="Collection and sheet" title="Collection and sheet">≡</button>
+       <div id="site-links" popover>
+         <a href="../">← collection</a>
+         <strong>NAME</strong>
+         <a href="../docs/<sheet>.html">sheet</a>
+       </div>
+     </nav>
+     ```
+
+     A text field in such a page must let Shift+Tab go, so that the keyboard
+     reaches the button.
+   - If `test.js` looks for protected names in the page, leave the address of
+     the sheet out of that text: it can hold the title of the work.
+   - Check it with `node tools/bar.test.mjs <slug>` (needs Chrome).
+2. Write the sheet. Start from a copy:
+   `cp sheets/br2049-lapd.html sheets/<slug>.html`. The file has no `<html>`,
+   `<head>`, navigation or footer; the script adds them. Keep these parts:
+
+   - `<h1>NAME — tribute to …</h1>` and `<p class="subtitle">…</p>`;
+   - one `<section>` each, with these exact `<h2>` titles: `Sheet`,
+     `What it is and what it shows`, `Real vs invented`,
+     `What is provisional and why`, `Sources and references`. Others, such as
+     `What the reference frames show`, are optional.
+
+   The script stops and names the part if one is missing. In `Real vs
+   invented`, labels A, A- and B are shown as sourced, I as inferred, C as
+   provisional, and — as not graded. Leave out what you do not know. Link the
+   sources; never link or show a file from `refs/` or `compare/`. Paths are
+   relative to `docs/`: `../<slug>/`, `<slug>.md`.
+3. Add one line to `systems.jsonl`, anywhere in the file. In the file it is a
+   single line; this is an example to copy:
+
+   ```json
+   {"slug":"my-system","system":"Name in the work","homage":"NAME","work":"Title","year":1995,"years":"1995","creator":"Director or studio","medium":"Film","kind":"Interface","status":"provisional","sheet":"my-system","thumbnail":{"alt":"What the capture shows, in one sentence."},"description":"What the visitor sees and does."}
+   ```
+
+   | Field | Value |
+   |---|---|
+   | `slug` | folder of the tribute |
+   | `system` | name of the system in the work |
+   | `homage` | name of the tribute |
+   | `work`, `creator` | title and author of the work |
+   | `year`, `years` | number to sort by, and the text to show |
+   | `medium` | `Film`, `Series` or `Game` |
+   | `kind` | `AI`, `Computer`, `Interface` or `OS` |
+   | `status` | `verified` or `provisional` |
+   | `sheet` | name of the file in `sheets/`, without `.html` |
+   | `description` | text of the preview |
+   | `thumbnail` | `alt`, and if needed `run`, `wait` and `crop` (next step) |
+   | `catalog` | optional, `name\|work` of its entry in `catalog/entries/` |
+   | `keywords` | optional, more words for the search |
+
+4. Take the capture with `node tools/thumbs.mjs <slug>` (needs Chrome) and
+   look at the two files in `thumbs/`. It must show the screen of the tribute,
+   not an empty start or our buttons. If it does not, add to `thumbnail` and
+   run the command again:
+
+   - `run`: page script that brings the tribute to a good state, for example
+     `"run":"SNOWDRIFT.open('room')"`;
+   - `wait`: ms between that script and the capture, 2500 if not given;
+   - `crop`: `[x, y, width]` in px of a page 1280 wide, measured below the
+     top bar. The height is always 3/5 of the width.
+
+   Then write `alt` from what the capture shows.
+5. Render and check. All must pass:
+
+   ```sh
+   node tools/build.mjs
+   node tools/build.mjs --check
+   node tools/pages.test.mjs
+   node <slug>/test.js
+   ```
+
+6. Commit the sources, the two captures and the generated pages together.
+
+If a merge conflicts in a generated page, resolve `systems.jsonl` first (keep
+the lines of both sides), take either side of the page, and run
+`node tools/build.mjs` again.
+
+A branch in the old format (a card in `index.html` and a full page in
+`docs/<slug>.html`): move the contents of `<main>` to `sheets/<slug>.html`
+without the navigation, the header links and the "Back to the archive" links,
+turn `<footer class="ref-foot">` into a `<section>`, discard its changes to
+`index.html` and to the tables of this README, and go on from step 3.
 
 ## Sources and provisional points
 
@@ -828,7 +933,7 @@ Provisional in LYRA:
 - screen texts: specific to the tribute; no screen text of
   the series is transcribed.
 
-## ONA — Tribute to Her (2013)
+## WAVE — Tribute to Her (2013)
 
 Base: Researcher's dossier `her-2013.md` (labels A-/B/C/I,
 revised 2027-01-26). The dossier's recommendation is a tribute with
@@ -866,7 +971,7 @@ Captures: `node her/capture.js <out.png> <state>` (headless Chrome
 via CDP; states `v1`, `v2`, `v3`, `v3-q`, `v3-cut`, `v3-circle`,
 `v3-done`, `collection`).
 
-Provisional in ONA:
+Provisional in WAVE:
 
 - palette: own warm family (`:root` in `her/style.css`); the values
   measured on the frames of the dossier are not copied (I);
@@ -879,7 +984,7 @@ Provisional in ONA:
   toggle in the chrome;
 - sequence rhythms and keyboard speed: provisional (I).
 
-## VIDRE — Tribute to Minority Report (2002)
+## PANE — Tribute to Minority Report (2002)
 
 Base: Researcher's dossier `minority-report-2002.md` (labels
 A/A-/B/C/I, revised 2027-01-26). The dossier's recommendation is a
@@ -911,7 +1016,7 @@ clicks are chrome):
   coordinate ruler below (A-; the data is specific to the tribute).
 
 Interaction: only gestures inside the glass and chrome tabs; the
-undocumented entries get no response. `window.VIDRE.*` are
+undocumented entries get no response. `window.PANE.*` are
 fake-os inspection hooks.
 
 Test: `node minority-report/test.js` (DOM stub: navigation, drift by
@@ -920,7 +1025,7 @@ wrist turn and data panel).
 Captures: `node minority-report/capture.js <out.png> <state>` (headless
 Chrome via CDP; states `v1`, `v2`, `v2-drag`, `v3`, `collection`).
 
-Provisional in VIDRE:
+Provisional in PANE:
 
 - palette: the background extremes (#000–#181818), images
   (#909090–#c0c0c0) and lights (#78a0c0–#d8f0f0) are samples from
@@ -939,7 +1044,7 @@ Provisional in VIDRE:
 - not built: the precogs in the pool, the wooden ball with the
   name, the sound; the cursor is not there by design (A-).
 
-## TRIA — Tribute to Neon Genesis Evangelion (1995)
+## TRIAD — Tribute to Neon Genesis Evangelion (1995)
 
 Base: Researcher's dossier `evangelion-nerv-magi.md` (labels A/A-/B/C/I,
 revised 2027-01-28). The dossier recommends a homage with **own name, logo
@@ -950,20 +1055,4 @@ not built: [docs/eva-magi.md](docs/eva-magi.md).
 
 Test: `node eva-magi/test.js`.
 Captures: `node eva-magi/capture.js <out-dir>` (all states) or
-`--probe 360 <out.png>` (narrow screen), with the repo served on port 8741.
-
-## CUSTOS — Tribute to the master computer of Tron (1982)
-
-Base: Researcher's dossier `tron-1982.md` (labels A-/B/C/I). The dossier
-recommends a homage with **own name, logo and texts**: the program, the
-company, the people and the closing phrase are the tribute's. The desk and
-the laser are measured on published frames, which correct the dossier in two
-points: the desk has a keyboard, and the red squares are a picture, not keys.
-**The company terminal has no permitted frame yet**, so the tribute waits.
-Commands, measurements, what is provisional and what is not built:
-[docs/tron-mcp.md](docs/tron-mcp.md). It is not `tron/`, which is
-*Tron: Legacy*.
-
-Test: `node tron-mcp/test.js`.
-Captures: `node tron-mcp/capture.js <out-dir>` (all states) or
 `--probe 360 <out.png>` (narrow screen), with the repo served on port 8741.

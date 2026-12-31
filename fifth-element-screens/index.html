@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YARN — a patrol that gives lost things back · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar and tabs: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="YARN screens">
+    <a href="../">← collection</a>
+    <strong>YARN</strong>
+    <a href="../docs/fifth-element-screens.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-scan" role="tab" aria-controls="view-scan" aria-selected="true">Patrol <kbd>F1</kbd></button>
+        <button type="button" id="tab-taxi" role="tab" aria-controls="view-taxi" aria-selected="false">Taxi <kbd>F2</kbd></button>
+        <button type="button" id="tab-lab" role="tab" aria-controls="view-lab" aria-selected="false">Lab <kbd>F3</kbd></button>
+        <button type="button" id="tab-ship" role="tab" aria-controls="view-ship" aria-selected="false">Ship <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1">
+    <h1 class="sr-only">YARN, four screens of a city on canals</h1>
+
+    <!-- S1: the scanner. Positions in pixels of the corrected frame, 1280 x 536 (style.css). -->
+    <section class="view" id="view-scan" role="tabpanel" aria-labelledby="tab-scan">
+      <div class="scan" id="scan" data-state="camera">
+        <canvas id="camera" role="img" aria-label="Camera"></canvas>
+        <div class="photo"><canvas id="photo" role="img" aria-label="Picture"></canvas></div>
+        <div class="column">
+          <p class="lines" id="head"></p>
+          <p class="title" id="title"></p>
+          <p class="lines second" id="body"></p>
+          <div class="cats" id="cats" role="group" aria-label="What to look up">
+            <button type="button" id="cat-face">FACE</button>
+            <button type="button" id="cat-house">HOUSE</button>
+            <button type="button" id="cat-boat">BOAT</button>
+          </div>
+          <p class="small-verdict" id="small" aria-hidden="true"></p>
+          <p class="remaining" id="remaining" aria-hidden="true"><span>REMAINING:</span><span id="count"></span></p>
+        </div>
+        <p class="verdict" id="verdict" aria-hidden="true"></p>
+      </div>
+    </section>
+
+    <!-- S2: the panel of the water taxi. -->
+    <section class="view" id="view-taxi" role="tabpanel" aria-labelledby="tab-taxi" hidden>
+      <div class="taxi">
+        <div class="case"><canvas id="taxi" role="img" aria-label="Map screen of the taxi"></canvas></div>
+        <div class="roof">
+          <div class="slot" id="slot"><span class="mouth"></span><button type="button" class="card" id="card" aria-label="Put the licence in the slot"><i></i><b>WATER TAXI</b><small>Licence 88 · Teo Mar</small></button></div>
+          <p class="points" id="points"></p>
+          <p class="voice" id="voice"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: the laboratory. -->
+    <section class="view" id="view-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+      <div class="lab"><canvas id="lab" role="img" aria-label="Laboratory screen"></canvas></div>
+    </section>
+
+    <!-- S4: the ship. -->
+    <section class="view" id="view-ship" role="tabpanel" aria-labelledby="tab-ship" hidden>
+      <div class="ship"><canvas id="ship" role="img" aria-label="Ship screen"></canvas></div>
+    </section>
+
+    <!-- What to do now, and the keys: ours, NOT film UI. -->
+    <section class="deck" id="deck" aria-label="What to do">
+      <h2 id="task"></h2>
+      <p id="text" role="status"></p>
+      <div class="keys" id="keys"></div>
+    </section>
+  </main>
+
+  <script src="faces.js"></script>
+  <script src="people.js"></script>
+  <script src="app.js"></script>
+  <script src="scan.js"></script>
+  <script src="taxi.js"></script>
+  <script src="lab.js"></script>
+  <script src="ship.js"></script>
+  <script>YARN.start();</script>
+</body>
+</html>

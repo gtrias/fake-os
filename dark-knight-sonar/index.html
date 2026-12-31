@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNDERTONE — one voice, 384 screens · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="UNDERTONE">
+    <a href="../">← collection</a>
+    <strong>UNDERTONE</strong>
+    <a href="../docs/dark-knight-sonar.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <h1 class="sr-only">UNDERTONE, an observatory that hears a town</h1>
+  <main id="main" data-phase="search">
+    <div class="stage" id="stage">
+      <!-- The wall, and the pictures of its screens. The arrow keys, Enter and the space bar work here from the start. -->
+      <canvas id="view" tabindex="0" role="application" aria-label="Wall of 384 screens. Arrow keys choose a screen, Enter sends an echo from it, the space bar looks inside."></canvas>
+      <div class="veil" id="veil" aria-hidden="true"></div>
+      <div class="mark" id="mark" aria-hidden="true"></div>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <p class="fail" id="fail" hidden>This page draws a town in three dimensions and needs WebGL 2, which this browser does not offer.</p>
+    </div>
+
+    <!-- Guide: a pane like those of the wall. Its words are fake-os chrome; the film's wall has none. -->
+    <section class="guide" id="guide" aria-label="What to do">
+      <div class="words">
+        <h2 id="title"></h2>
+        <p id="text" role="status"></p>
+        <p id="here" class="here"></p>
+        <ol class="voices" id="voices" hidden></ol>
+      </div>
+      <div class="side">
+        <div class="acts" id="acts"></div>
+        <div class="tide" id="tide"><p><span id="tide-label">Water reaches her in</span> <b id="clock">7:00</b></p><button type="button" id="hold" aria-pressed="false">Hold the tide</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="town.js"></script>
+  <script src="bodies.js"></script>
+  <script src="scene.js"></script>
+  <script src="echo.js"></script>
+  <script src="room.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

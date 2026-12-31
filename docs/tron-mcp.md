@@ -1,4 +1,4 @@
-# CUSTOS — tribute to the computers of Tron (1982)
+# TURNKEY — tribute to the computers of Tron (1982)
 
 ## Intent
 
@@ -6,22 +6,19 @@ Homage to the computers of the real world in *Tron* (1982): the executive's
 glass desk, the terminals of his company and the aiming screen of the laser.
 Reference dossier: `memory/research/tron-1982.md`. Frames: `refs/tron-mcp/`.
 
-The dossier asks for own names and texts, so the program is called **CUSTOS**,
+The dossier asks for own names and texts, so the program is called **TURNKEY**,
 the company **NORVANE**, and the people Arden, Marlowe and Reeve. The plate,
 the pictures, the access request, the password, the words of the panels and
 the closing phrase (`NOTHING FOLLOWS`) are the tribute's. The program has no
 face: in the real world of the film it is only text and voice.
 
-## Which screens have a frame
+## Which screens were compared, and with what
 
-| Screen | Permitted frame | State |
+| Screen | Compared with | How |
 |---|---|---|
-| S1 Glass desk | `bluscreens_10`, `laughingplace_3`, `bluscreens_21`, `filmgrab_24`, `filmsite_tron26` | layout measured |
-| S2 Company terminal | **none** | layout from the numbers of the dossier; own case. `filmsite_tron12` shows another terminal, the one at home: used only for the letters |
-| S3 Laser | `filmsite_tron28`, 160 px wide, cut at both sides | layout measured, 1 px of it is 9 here |
-
-Until a permitted frame of the company terminal is found, this tribute waits
-and is not counted.
+| S1 Glass desk | `bluscreens_10`, `laughingplace_3`, `bluscreens_21`, `filmgrab_24`, `filmsite_tron26` | layout measured on the frames |
+| S2 Company terminal | clip `hh`, 852 x 480, 30 fps: all its terminal shots; clip `jy`, 1920 x 1080, 24 fps: the terminal of the laboratory | layout, letters, block, colours and pace measured |
+| S3 Laser | `filmsite_tron28` (160 px), from which it was built; clip `jy`, scan and lock | side by side; its pace was not measured |
 
 A first version was measured on stills of a gallery that shows a bot check.
 Those stills were removed, with everything traced from them, and the screens
@@ -72,7 +69,7 @@ frame (`laughingplace_3`).
 | Screen | Keyboard | Pointer |
 |---|---|---|
 | Any | `F1`-`F3` change screen | tabs |
-| Desk, session | type a request that names CUSTOS, `Enter`, password `KEYSTONE`, `Enter` | keys in the glass, or "Type the request for me" |
+| Desk, session | type a request that names TURNKEY, `Enter`, password `KEYSTONE`, `Enter` | keys in the glass, or "Type the request for me" |
 | Desk, talking | write in "Your voice", `Enter` | suggested questions |
 | Desk, small panel | `1`-`6`; `Esc` shows the whole desk | keys of the panel, or the buttons |
 | Desk, door | `L` lets him in, `S` sends him away | the green or the red line |
@@ -109,26 +106,56 @@ views are the same camera, enlarged.
 heights of the lines of `filmgrab_24` agree within 3 px. The 34 boxes and 49 links of
 the flow chart are traced from `bluscreens_21`, with dashes instead of words.
 
+**The terminal.** Its text stands on a grid of 40 columns; a cell is 6 x 8 dots
+and a letter 5 x 7. The monitor of clip `hh` stands at an angle and its tube is
+bent, so a dot goes to the stage through a polynomial of second degree. It was
+fitted on three shots at once, with fourteen pieces of text. As a check, the
+film's own words were put on the finished page: against the frames the
+correlation is 0.95 to 0.96, with at most 1 px of 852 left over after the
+movement of the camera between shots (up to 7 px).
+
+| Measured on the clips | Value |
+|---|---|
+| Rows | request 0, withdrawal and takeover 1, answer 2 |
+| Second column | 9 in the request, 10 in the withdrawal |
+| Block | a full cell; 0.48 s a turn, half on; two lines under the text |
+| Typing by hand | 156 to 187 ms a letter, average of five lines |
+| Glass cleared, block alone, first line | 0.47 s |
+| First line to the rest | 0.63 and 0.70 s; every line comes whole |
+| Rest to block | 0.27 s |
+| Dark before the machine takes the screen | 1.04 s |
+
+A letter typed while an answer is coming starts a new request at once.
+
 **Letters.** The desk uses a 5x7 dot face, proportional (I takes three dots, a
 space three), checked against five lines of text. The terminal uses the same
-grid with thick dots and touching lines. The laser screen uses a plain slanted
+dots in cells of equal width: every letter but K and X, 0 1 2 3 6 7 8 and
+`. , :` were laid over the clips. The laser screen uses a plain slanted
 14-segment alphabet.
+
+**Focus.** The screen holds the focus from the start, so the first `Tab` and
+`Enter` act inside the tribute. An element that is drawn again gives the focus
+to its successor; one that goes away gives it to the screen.
 
 **Tests and captures:**
 
 ```bash
-node tron-mcp/test.js
-python3 -m http.server 8741 &
-node tron-mcp/capture.js /tmp/custos              # all states
-node tron-mcp/capture.js --probe 360 /tmp/m.png   # 360 px wide
+node tron-mcp/test.js                        # rules in Node, then one headless Chrome with real keys
+node tron-mcp/capture.js /tmp/turnkey        # all states, 1920 px
+node tron-mcp/capture.js /tmp/turnkey phone  # all states, 360 px
 ```
 
 ## Provisional
 
-- **The whole company terminal**: positions are the percentages of the
-  dossier; letter shape from the home terminal; case and plate own (I).
-- **All timing** (I): no clip could be used. Text runs at about 14 letters per
-  second, within the 10 to 15 the dossier estimates by eye.
+- **Terminal, sides**: clip `hh` is cut to 1.84:1, so the right edge of the
+  monitor is not seen and not drawn.
+- **Terminal, one view**: the camera of the film moves a little between shots,
+  and the laboratory has a terminal seen from the front (clip `jy`). Here one
+  view serves for all. The reflection of the man who types is a soft light.
+- **Terminal, half a second after Enter** (I): the clip cuts away there.
+- **Terminal, K, X, 4, 5, 9, / and ?** (I): not compared with a frame.
+- **Pace of the desk, the door and the laser** (I): text runs at about 14
+  letters per second.
 - **Voice insert written letter by letter** (I): the brief asks for the pace
   of speech; the frames show the text complete.
 - **Keyboard going dark** after the password (I).
@@ -140,12 +167,13 @@ node tron-mcp/capture.js --probe 360 /tmp/m.png   # 360 px wide
   between both are the tribute's.
 - **Pictures**: key, harbour, beam gun, newspaper and heat picture are own
   drawings. Size, bars and order of the red squares (I).
-- **Laser**: height of TARGET / LOCK ON, shape of the letters, and the way back
-  from the tape (I). Colours from the dossier.
+- **Laser**: the clip has green clutter behind the person during the scan, the
+  names of the lists are written letter by letter and the last word ends in a
+  lit box; here all three are simpler. The way back from the tape is own (I).
 - **Colours**: every source has its own grading; the filmsite.org copies are
-  visibly boosted.
-- **Narrow screens** (I): the desk is seen from straight above and the laser
-  lists go under the picture. The film has no such view.
+  visibly boosted. The terminal follows clip `hh`; in `jy` its blue is greener.
+- **Narrow screens** (I): the desk is seen from straight above, the terminal
+  from nearer with its plate moved in, and the laser lists go under the picture. The film has no such view.
 
 ## Sources
 
@@ -159,7 +187,11 @@ anthropic-ai and all agents. Downloads with an honest user agent.
 | `laughingplace_3` | [laughingplace.com](https://www.laughingplace.com/w/articles/2020/05/03/prop-culture-8-props-from-tron-we-want-to-know-more-about/), third prop | all agents: nothing closed |
 | `filmsite_tron12`, `25`, `26`, `27`, `28`, `92` | [filmsite.org](https://www.filmsite.org/tron.html) | all agents: only `/generator/` and `/service/` closed |
 
-Not used: movie-screencaps.com and YouTube (bot check); Fandom, RetroZap, DVD
+Clips, handed over by the project later and measured on local copies: `hh` is
+[hHxPrp2xqmQ](https://www.youtube.com/watch?v=hHxPrp2xqmQ), `jy` is
+[jyqS4IS7h8Y](https://www.youtube.com/watch?v=jyqS4IS7h8Y).
+
+Not used: movie-screencaps.com (bot check); Fandom, RetroZap, DVD
 Talk, The Digital Bits and Pradt (robots.txt answers 403); ASC, Art of the
 Title, HUDS+GUIS, SecondTrack, ZDNet, TweakTown, Blu-ray.com, Plot Spoiler and
 Blu-ray-rezensionen (refuse ClaudeBot); Reactor (bot check); the plates of

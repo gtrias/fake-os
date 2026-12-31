@@ -1,0 +1,108 @@
+<h1>WEIR — tribute to the wall relay and the base terminals of Doom</h1>
+<p class="subtitle">A black screen with teal rings that finds out, line by line, what went wrong in a dark station</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Doom</td></tr>
+      <tr><th>Year</th><td>2016</td></tr>
+      <tr><th>Studio</th><td>id Software; published by Bethesda Softworks (C)</td></tr>
+      <tr><th>System</th><td>The relay of the security system, seen in the first minutes of the game, and the terminals, signs, visor and suit menus of the same base (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours and the times of the relay are measured (A-). The station, its people, its accident, the texts and the task are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#070b0c" title="relay background (A-)"></span><span class="swatch" style="background:#70d8c8" title="bright teal (A-)"></span><span class="swatch" style="background:#f86424" title="alert (A-)"></span><span class="swatch" style="background:#f85454" title="error (A-)"></span><span class="swatch" style="background:#f8ac5c" title="terminal bars (A-)"></span><span class="swatch" style="background:#f8e820" title="suit menu discs (A-)"></span></span>
+        #070b0c, #70d8c8, #f86424, #f85454, #f8ac5c, #f8e820, from the frames (A-).</td></tr>
+      <tr><th>Typography</th><td>A wide geometric face for titles and a narrower one for lists, neither identified. The tribute uses Michroma and Saira, both with an open licence (I).</td></tr>
+      <tr><th>Behavior</th><td>The visitor touches the relay, looks for the system that failed, starts the power, shares out energy cells and opens the last door. Keyboard, mouse and touch all work. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>uac-terminal/</code> · <a href="../uac-terminal/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>Near the start of Doom, the player puts a hand on a wide screen on the wall. The screen surveys the base, finds that nothing answers, draws a map, closes in on one dead point and shows it through two outside cameras. Then a call comes in. It takes about 42 seconds, and it tells the player where to go.</p>
+  <p>WEIR keeps the screen and changes the story. A <em>weir</em> is a low dam that holds water back and lets some of it pass. Tarn Station is a small ice works. The ice moved, one system leaked current, and the main bus cut itself off. Thirty-one people wait, safe and cold, behind Sluice Nine.</p>
+  <h3>How the interactive version works</h3>
+  <p>The relay runs by itself after the touch; Skip ahead goes to its next moment. In the corridor there are six things to use. The wall terminal plays five records: one system leaked before the bus tripped, and that is the one to cut off. It changes with every visit. The power board trips again if the leak is still there. The drone gives one of two racks of cells. There are never enough cells for everything at once, so the pumps come first and the sluice later. The hooks <code>window.WEIR.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Two different play sessions: stills and short clips from <a href="https://interfaceingame.com/games/doom/">Interface In Game</a>, and an original recording by <a href="https://archive.org/details/PC_Longplay_DOOM_2016v2">World of Longplays</a>. The frame counter in some of them belongs to the capture tool, not to the game.</p>
+  <ul class="frames">
+    <li>The relay in its alert state, from the front: orange title between two brackets, one large button and two small ones.</li>
+    <li>The touch: the large button turns red.</li>
+    <li>The survey: one band across the screen, with jumping bars at both ends.</li>
+    <li>The list of four lines, and below it the red line with its fading bar.</li>
+    <li>The map in blue contour lines, with a cross of two white lines and three nodes.</li>
+    <li>The orange box over the enlarged map, then the outside camera, then two cameras side by side.</li>
+    <li>The last page of the report: a line drawing, a red box, three gauges and two cameras.</li>
+    <li>The call: a cyan band with a name and an orange voice wave.</li>
+    <li>The wall terminal: a cream case, a cyan screen with cut corners, two orange bars, a list and a red ring.</li>
+    <li>The hologram of a person that stands in front of it.</li>
+    <li>The visor: a red circle, a large sight, and two short words when it ends.</li>
+    <li>The display of the suit in play, with low health, and with an objective.</li>
+    <li>The four menus: suit, map, weapons and reading entries.</li>
+    <li>The large screen of a hall and the lit sign of a corridor (Steam trailer).</li>
+    <li>The power terminal, the panel of the drone, and a small screen that has lost its picture.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame, or measured on it · <span class="lbl lb">B</span> production material · <span class="lbl lc">C</span> press or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Relay: heading, side marks, rings, grid, blurred lamp, brackets, places of every text and button</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>iig_security-system-relay, corrected to 1200 × 620</td></tr>
+<tr><td>Order and times of the report, from the touch to the first camera</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on two clips, ±0.25 s</td></tr>
+<tr><td>Times of the two cameras, the last page and the call; about 42 s in all</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier on the recording, ±2 s</td></tr>
+<tr><td>Each value of the list is red first, then white</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier, clip “Status report”</td></tr>
+<tr><td>Red lamp of the room, every 2 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>sc_3.75; it can be put out here</td></tr>
+<tr><td>Wall terminal: case, shape of the screen, bars, list, ring, keypad</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>traced on wl_114_crop</td></tr>
+<tr><td>Touching the round icon starts a projection in front of the terminal</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>tt_0.75, tt_3; the game shows a person, the tribute a machine</td></tr>
+<tr><td>Visor: gauge, red circle, sight, last words, and their times</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>cal_2.25 to cal_4.25, wl_158</td></tr>
+<tr><td>Display: places of the bars, objective, notices and compass; warning when low</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>wl_206, iig_in-game, iig_low-health; here it counts warmth, not health</td></tr>
+<tr><td>Menus: headings, round tabs, cards, row of cells, boxes, legend</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>four stills; own icons, figure, plan and entries</td></tr>
+<tr><td>Hall screen, corridor sign, power terminal, drone panel, lost picture</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>td_10.5, wl_1020, wl_660, wl_4980</td></tr>
+<tr><td>The interface is a layer of its own, mixed with the picture at the end</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>graphics study by Adrian Courrèges</td></tr>
+<tr><td>Michroma and Saira in place of the unknown faces</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>chosen by eye against the stills</td></tr>
+<tr><td>What the list of the terminal, the tabs and the power switches do</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame shows it</td></tr>
+<tr><td>Name, mark, station, people, accident, texts, map, plan, machines, suit, drone, camera pictures</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>The leak, the racks, the pumps, the sluice and their numbers</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own task</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Sound: the dossier did not listen to the game. The beeps are the tribute’s.</li>
+<li>Typefaces: none is identified. The titles of the game have wider spaces between words.</li>
+<li>The red drawing over the first camera: described by the dossier, but not visible in the frame kept here.</li>
+<li>Menus: only stills were available, so there is no known movement. Here a page changes at once.</li>
+<li>Corridor: the game has a full 3D place. Here one flat wall holds everything, so the terminals are closer together than in any frame.</li>
+<li>Particles on the hall screen: they stand still, because no source says if they move.</li>
+<li>Skip ahead, the line of advice under the screen and the list of places on a phone are ours.</li>
+<li>Not built, because no permitted frame shows it: a screen of the intelligence that runs the base, and the wall screens of its energy tower.</li>
+<li>Not built, by choice: the fourth round tab of the menus, the hologram of the speaker, weapons, enemies and anything of hell.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/uac-terminal.md</code></li>
+<li>Frames <code>iig</code>, and clips <code>sr</code>, <code>sc</code>, <code>tt</code>, <code>cal</code>: <a href="https://interfaceingame.com/games/doom/">Interface In Game, Doom</a></li>
+<li>Frames <code>wl</code>: <a href="https://archive.org/details/PC_Longplay_DOOM_2016v2?start=160">World of Longplays, “PC Longplay DOOM (2016)”</a>, played by Spazbo4, on archive.org</li>
+<li>Frame <code>td</code>: a trailer on <a href="https://store.steampowered.com/app/379720/">Steam, DOOM</a></li>
+<li>Graphics: Adrian Courrèges, <a href="https://www.adriancourreges.com/blog/2016/09/09/doom-2016-graphics-study/">“DOOM (2016) – Graphics Study”</a></li>
+<li>On the game: <a href="https://en.wikipedia.org/wiki/Doom_(2016_video_game)">Wikipedia, Doom (2016 video game)</a></li>
+<li>Typefaces: <a href="https://github.com/googlefonts/Michroma-font">Michroma</a> and <a href="https://github.com/Omnibus-Type/Saira">Saira</a>, SIL Open Font License</li>
+<li>Documentation post: <a href="uac-terminal.md">uac-terminal.md</a></li>
+  </ul>
+</section>

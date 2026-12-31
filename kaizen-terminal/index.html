@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOTH — a ship that answers when you type · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="type.woff" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar, the line and the buttons under the picture are fiction-os chrome, not game interface. -->
+  <nav class="site-bar" aria-label="MOTH screens">
+    <a href="../">← collection</a>
+    <strong>MOTH</strong>
+    <a href="../docs/kaizen-terminal.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="camera" aria-pressed="false">Whole terminal <kbd>F2</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">MOTH</h1>
+    <div class="stage" id="stage" data-cam="wide" data-fit="case" data-power="off" data-door="shut" data-room="dark">
+      <div class="set" id="set">
+        <div id="case"></div>
+        <button type="button" id="whole" aria-label="Sit down at the terminal"></button>
+        <button type="button" id="blue" aria-label="Blue button: wakes MOTH"></button>
+        <div class="screen" id="screen" data-view="talk">
+          <div class="shine" aria-hidden="true"></div>
+
+          <section class="view" id="talk" aria-label="Talk with MOTH">
+            <div class="log" id="log" tabindex="0" role="log" aria-live="off" aria-label="What was said"></div>
+            <form class="box" id="box" autocomplete="off">
+              <label class="sr-only" for="line">Say something to MOTH</label>
+              <input id="line" type="text" maxlength="160" placeholder="Type here. MOTH reads it." autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+              <span class="caret" id="caret" aria-hidden="true">_</span>
+            </form>
+            <div class="figure" id="figure" aria-hidden="true"></div>
+          </section>
+
+          <section class="view" id="lock" aria-label="Lock of the lamp room" tabindex="-1" hidden>
+            <p class="lock-name">Lamp room</p>
+            <p class="lock-ask">Four figures for the bolt</p>
+            <div class="digits" id="digits" data-tone="lime"><b></b><b></b><b></b><b></b></div>
+            <button type="button" class="lock-exit" id="lock-exit">&lt;X&gt; back to talking</button>
+          </section>
+
+          <section class="view" id="broken" aria-hidden="true" hidden>
+            <canvas id="art" width="756" height="577"></canvas>
+            <pre id="torn"></pre>
+          </section>
+
+          <section class="view" id="console" aria-hidden="true" hidden><pre id="orders"></pre></section>
+
+          <section class="view" id="grid" aria-label="Letters inside the bolt motor" tabindex="-1" hidden>
+            <div class="letters" id="letters"></div>
+            <p class="echo" id="echo"></p>
+            <p class="count" id="count"></p>
+          </section>
+
+          <div class="line" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="sweep" aria-hidden="true"></div>
+    </div>
+
+    <div class="under">
+      <p class="goal" id="goal"></p>
+      <p class="notes" id="notes"></p>
+      <div class="chips" id="chips" role="group" aria-label="Things you can do"></div>
+      <div class="keypad" id="keypad" role="group" aria-label="Keypad" hidden></div>
+    </div>
+    <p class="sr-only" id="live" role="status"></p>
+
+    <details>
+      <summary>How it works</summary>
+      <p>The mail ship Marigold is adrift and dark. A tug is looking for it. Behind one door there is a signal lamp that the tug would see, and only MOTH, who runs the ship, can open that door. She does not want to. Find out why.</p>
+      <p>Type whatever you like and press <kbd>Enter</kbd>. MOTH knows some subjects, remembers your name and what you said, and has a temper: rudeness closes doors, and an apology opens them again. When she does not understand, she says so. The buttons under the screen are lines you can send instead of typing.</p>
+      <p>At the lock, type four figures; <kbd>X</kbd> goes back. In the motor, five words are hidden among the letters. Type them or pick them before the reading reaches them; <kbd>Esc</kbd> goes back. Press <kbd>Enter</kbd> on an empty line, or click the screen, to see a whole answer at once.</p>
+      <p>There is no server and no language model behind her, only a list of subjects. Nothing you type leaves this page.</p>
+    </details>
+  </main>
+  <script src="talk.js"></script>
+  <script src="works.js"></script>
+  <script src="case.js"></script>
+  <script src="broken.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

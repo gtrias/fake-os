@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEIR — the wall relay of a dark station · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and the line under the screen are fiction-os chrome, not game interface. -->
+  <nav class="site-bar" aria-label="WEIR">
+    <a href="../">← collection</a>
+    <strong>WEIR</strong>
+    <a href="../docs/uac-terminal.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>N</kbd></button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <h1 class="sr-only">WEIR</h1>
+    <div id="stage"></div>
+    <div id="line">
+      <p id="next" role="status"></p>
+      <button type="button" id="skip" hidden>Skip ahead</button>
+      <button type="button" id="back" hidden>Step back <kbd>Esc</kbd></button>
+      <button type="button" id="menu" hidden>Suit menus <kbd>M</kbd></button>
+    </div>
+  </main>
+  <noscript><p>WEIR needs JavaScript.</p></noscript>
+
+  <script src="rules.js"></script>
+  <script src="art.js"></script>
+  <script src="texts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

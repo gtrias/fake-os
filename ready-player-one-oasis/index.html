@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIFTVISOR — a visor that tells what is really there · fiction-os</title>
+<meta name="description" content="Put on a visor, fall through a tunnel of light into Lumenfield, and look for a lantern among doors that are only pictures. A homage with its own name, world, people and texts.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="DRIFTVISOR screens">
+  <a href="../">← collection</a>
+  <strong>DRIFTVISOR</strong>
+  <a href="../docs/ready-player-one-oasis.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-start" role="tab" aria-selected="true">Start <kbd>F1</kbd></button>
+      <button type="button" id="tab-visor" role="tab" aria-selected="false">Visor <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="stage" tabindex="-1" aria-label="The visor">
+  <!-- The guide comes first, so that the first Tab lands on the next action. It is drawn below the lens. -->
+  <section id="guide" aria-labelledby="title">
+    <div class="say">
+      <h1 id="title"></h1>
+      <p id="text" aria-live="polite"></p>
+      <p id="reading" aria-live="polite"></p>
+    </div>
+    <div class="do">
+      <div id="acts"></div>
+      <div id="tools">
+        <div id="pad" role="group" aria-label="Turn the view" hidden>
+          <button type="button" data-turn="-1,0" aria-label="Look left">←</button><button type="button" data-turn="1,0" aria-label="Look right">→</button><button type="button" data-turn="0,1" aria-label="Look up">↑</button><button type="button" data-turn="0,-1" aria-label="Look down">↓</button>
+        </div>
+        <div id="dress" role="group" aria-label="Colours of the visor">
+          <button type="button" data-dress="cyan" aria-pressed="true"><i></i>Cyan</button><button type="button" data-dress="red" aria-pressed="false"><i></i>Red</button><button type="button" data-dress="menu" aria-pressed="false"><i></i>Menus</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="view"><canvas id="lens" tabindex="0" role="img" aria-label="The view through the visor"></canvas></div>
+</main>
+<noscript><p class="none">This page needs JavaScript.</p></noscript>
+<script src="core.js"></script>
+<script src="hud.js"></script>
+<script src="world.js"></script>
+<script src="tunnel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

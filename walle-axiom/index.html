@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOOP — tribute to the ship computer of WALL·E (2008) · fiction-os</title>
+<!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not from the film. -->
+  <nav class="site-bar" aria-label="SLOOP screens">
+    <a href="../">← collection</a>
+    <strong>SLOOP</strong>
+    <a href="../docs/walle-axiom.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <span role="tablist" aria-label="Screens" id="tabs"></span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view" id="view-bridge" role="tabpanel" aria-labelledby="tab-bridge">
+      <div class="pair">
+        <div class="screen" id="bridgeStatus" style="--w: 1000; --h: 589; --half: 1"></div>
+        <div class="screen" id="bridgeProbes" style="--w: 1000; --h: 572; --half: 1"></div>
+      </div>
+      <div class="console">
+        <p class="readout" id="bridgeSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="bridgePrev">← Previous</button>
+          <button type="button" id="bridgeNext">Next system →</button>
+          <button type="button" id="bridgeCall">C Call in a probe</button>
+          <button type="button" id="bridgeReset">R Start the shift again</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-helm" role="tabpanel" aria-labelledby="tab-helm" hidden>
+      <div class="screen" id="helmScreen" style="--w: 1120; --h: 760"></div>
+      <div class="console">
+        <p class="readout" id="helmSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="helmManual">↑ Manual</button>
+          <button type="button" id="helmAuto">↓ Auto</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-boat" role="tabpanel" aria-labelledby="tab-boat" hidden>
+      <div class="scroller" tabindex="0" aria-label="Lifeboat board, scrolls sideways on narrow screens">
+        <div class="screen wide" id="boatScreen" style="--w: 3040; --h: 1360"></div>
+      </div>
+      <div class="console">
+        <p class="readout" id="boatSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="boatArm">S Scuttle the boat</button>
+          <button type="button" id="boatPush">Space Red button</button>
+          <button type="button" id="boatRandom">T Press tiles at random</button>
+          <button type="button" id="boatLock">L Auto helm</button>
+          <button type="button" id="boatReset">R Reset the board</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-chair" role="tabpanel" aria-labelledby="tab-chair" hidden>
+      <div class="screen" id="chairScreen" style="--w: 1240; --h: 700"></div>
+      <div class="console">
+        <p class="readout" id="chairSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="chairPower">Space Screen off</button>
+          <button type="button" id="chairCall">1–4 Call a friend</button>
+          <button type="button" id="chairHang">H Hang up</button>
+          <button type="button" id="chairColour">O Order the new colour</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-jump" role="tabpanel" aria-labelledby="tab-jump" hidden>
+      <div class="screen" id="jumpScreen" style="--w: 1100; --h: 460"></div>
+      <div class="console">
+        <p class="readout" id="jumpSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="jumpGo">Space Start</button>
+          <button type="button" id="jumpReset">R Reset</button>
+          <span class="hint">Arrows or a click on the globe move the landing mark</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-visor" role="tabpanel" aria-labelledby="tab-visor" hidden>
+      <div class="screen" id="visorScreen" style="--w: 2732; --h: 1138"></div>
+      <div class="console">
+        <p class="readout" id="visorSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="visorCollect">1 Collect</button>
+          <button type="button" id="visorRest">2 Rest</button>
+          <button type="button" id="visorCharge">3 Charge</button>
+          <button type="button" id="visorLeft">← Turn</button>
+          <button type="button" id="visorRight">Turn →</button>
+          <button type="button" id="visorIn">+ Closer</button>
+          <button type="button" id="visorOut">− Wider</button>
+          <button type="button" id="visorAlert" aria-pressed="false">A Alert</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-probe" role="tabpanel" aria-labelledby="tab-probe" hidden>
+      <div class="screen" id="probeScreen" style="--w: 1100; --h: 460"></div>
+      <div class="console">
+        <p class="readout" id="probeSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="probeScan">Enter Scan</button>
+          <button type="button" id="probeReset">R Look again</button>
+          <span class="hint">Aim with the pointer or the arrows</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-gauge" role="tabpanel" aria-labelledby="tab-gauge" hidden>
+      <div class="screen" id="gaugeScreen" style="--w: 760; --h: 740"></div>
+      <div class="console">
+        <p class="readout" id="gaugeSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="gaugeCharge">Space Open the panels</button>
+          <button type="button" id="gaugeDrain">D Work until dark</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

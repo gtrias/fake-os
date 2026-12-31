@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MU/TH/UR 6000 «Mother» — Alien (1979) · fake-os</title>
+<title>MU/TH/UR 6000 «Mother» — Alien (1979) · fiction-os</title>
 <!-- Typography: «Eurostile Extended» is an INFERENCE from the dossier (no
      production font confirms it). Michroma is the web substitute:
      wide and square, the closest freely available. Monospace
@@ -11,22 +11,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-s1">
   <!-- Navigation bar: fake-os chrome, NOT film UI.
        Inside the screens the mouse does nothing (the dossier does not
        mention any use). The tabs are collection navigation and also
        open with F1/F2/F3/F4. -->
-  <nav class="views" aria-label="Mother screens">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">MU/TH/UR 6000 — Alien (1979)</span>
-    <span class="tabs" role="tablist" aria-label="Screens">
-      <button type="button" id="tab-s1" class="tab" role="tab" aria-selected="true">S1 · Mother room</button>
-      <button type="button" id="tab-s2" class="tab" role="tab" aria-selected="false">S2 · ship boot</button>
-      <button type="button" id="tab-s3" class="tab" role="tab" aria-selected="false">S3 · bridge</button>
-      <button type="button" id="tab-s4" class="tab" role="tab" aria-selected="false">S4 · self-destruction</button>
-    </span>
+  <nav class="site-bar" aria-label="Mother screens">
+    <a href="../">← collection</a>
+    <strong>MU/TH/UR 6000</strong>
+    <a href="../docs/alien.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-s1" role="tab" aria-selected="true">S1 · Mother room</button>
+        <button type="button" id="tab-s2" role="tab" aria-selected="false">S2 · ship boot</button>
+        <button type="button" id="tab-s3" role="tab" aria-selected="false">S3 · bridge</button>
+        <button type="button" id="tab-s4" role="tab" aria-selected="false">S4 · self-destruction</button>
+      </span>
+    </div>
   </nav>
 
   <main class="stage" id="stage">

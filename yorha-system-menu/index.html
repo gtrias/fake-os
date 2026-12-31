@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWILL — upkeep of a machine that mends nets · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT game interface. -->
+  <nav class="site-bar" aria-label="TWILL screens">
+    <a href="../">← collection</a>
+    <strong>TWILL</strong>
+    <a href="../docs/yorha-system-menu.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="to-boot" role="tab" aria-selected="true">Start-up <kbd>F1</kbd></button>
+        <button type="button" id="to-menu" role="tab" aria-selected="false">Menu <kbd>F2</kbd></button>
+        <button type="button" id="to-out" role="tab" aria-selected="false">Outside <kbd>F3</kbd></button>
+        <button type="button" id="to-knot" role="tab" aria-selected="false">Knot <kbd>F4</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <h1 class="sr-only">TWILL, the upkeep of a machine</h1>
+  <main class="stage" id="stage" data-mode="boot">
+    <!-- Outside and the knots share one canvas; their display is text over it. -->
+    <section class="screen world" id="world" aria-label="Display" tabindex="-1" hidden>
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div class="hud" id="hud"></div>
+      <div class="letterbox" id="sign" hidden><p id="sign-big"></p><i></i><p id="sign-small"></p></div>
+      <div class="warning" id="warning" hidden><b class="rail"></b><div><p id="warn-big"></p><i></i><p id="warn-small"></p></div><b class="rail"></b></div>
+      <div class="acts" id="acts" role="group" aria-label="Outside"></div>
+      <div class="holes" id="holes" role="group" aria-label="Holes of the net"></div>
+      <button type="button" class="speech" id="speech" hidden><span id="who"></span><span id="said"></span></button>
+      <p class="caption" id="caption"></p>
+    </section>
+
+    <section class="screen menu" id="menu" aria-label="Menu" hidden>
+      <svg class="drawn" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#a49f80" stroke-width="2" opacity=".55"><path d="M0 92 820 912M78 0 933 855M150 88 1030 968M864 18 1836 990M905 148 1670 913M1076 146 1900 970M1500 760 1834 1080"/><path d="M595 0A585 585 0 0 1 0 597M580 0A575 575 0 0 1 0 584M1328 1080A620 620 0 0 1 1920 484M1344 1080A610 610 0 0 1 1920 500"/></g></svg>
+      <i class="rail top" aria-hidden="true"></i><i class="rail low" aria-hidden="true"></i>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div>
+      <h2 class="title"><span class="sr-only" id="title-read"></span><span id="big" aria-hidden="true"></span><span id="sub" aria-hidden="true"></span></h2>
+      <div class="note" id="note"></div>
+      <div class="cols" id="cols" role="tabpanel"></div>
+      <footer class="help"><p id="help" aria-live="polite"></p><div class="keys" id="keys"></div></footer>
+      <div class="popup" id="popup" role="menu" hidden></div>
+    </section>
+
+    <section class="screen boot" id="boot" aria-label="Start-up" tabindex="-1">
+      <p class="load"><span>WAKING</span> <span id="boot-sub">- GOING OVER THE MACHINE.</span></p>
+      <svg class="turn" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="24" cy="24" r="22" stroke-width="2"/><circle cx="24" cy="24" r="14" stroke-width="5" stroke-dasharray="12 3"/><circle cx="24" cy="24" r="6" stroke-width="3"/></g></svg>
+      <ol id="lines" aria-live="off"></ol>
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 220 220"><g stroke="currentColor" stroke-width="9" fill="none"><path d="M42 30v160M72 22v176M102 18v184M132 18v184M162 22v176M192 30v160"/><path d="M20 58h12M52 58h30M112 58h30M172 58h30M22 88h40M82 88h30M142 88h30M18 118h14M52 118h30M112 118h30M172 118h30M22 148h40M82 148h30M142 148h30M20 178h12M52 178h30M112 178h30M172 178h26"/></g></svg><p>TWILL<small>Mended is better than new</small></p></div>
+      <button type="button" id="skip">Skip <kbd>Enter</kbd></button>
+    </section>
+
+    <section class="screen stop" id="stop" aria-label="The end" tabindex="-1" hidden>
+      <p id="stop-text" role="status"></p>
+      <button type="button" id="again" hidden>Put the thread back <kbd>Enter</kbd></button>
+    </section>
+
+    <div class="veil" id="veil" hidden></div>
+    <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="ask-head" aria-describedby="ask-text" hidden>
+      <p class="head" id="ask-head"></p>
+      <div class="text" id="ask-text"></div>
+      <div class="answers" id="answers"></div>
+    </div>
+    <p class="sr-only" id="live" role="status"></p>
+  </main>
+
+  <!-- Colours that come apart towards the edges, as in the broken menu. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true"><filter id="torn" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage id="split" preserveAspectRatio="none" result="map"/>
+    <feFlood flood-color="#dcdcda" result="ground"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="17" xChannelSelector="R" yChannelSelector="G" result="p0"/><feMerge result="p"><feMergeNode in="ground"/><feMergeNode in="p0"/></feMerge>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="-17" xChannelSelector="R" yChannelSelector="G" result="q0"/><feMerge result="q"><feMergeNode in="ground"/><feMergeNode in="q0"/></feMerge>
+    <feColorMatrix in="p" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feColorMatrix in="q" values="0 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0" result="c"/><feBlend in="r" in2="c" mode="screen"/>
+  </filter></svg>
+
+  <script src="core.js"></script>
+  <script src="knots.js"></script>
+  <script src="scene.js"></script>
+  <script src="knotview.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

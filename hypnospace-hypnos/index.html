@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATNAP — a small web to look after while you sleep · fiction-os</title>
+<!-- No webfonts and no network requests: letters and pictures are drawn by letters.js and pictures.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and the line at the bottom: fake-os chrome, not from the game. -->
+  <nav class="site-bar" id="bar" aria-label="CATNAP">
+    <a href="../">← collection</a>
+    <strong>CATNAP</strong>
+    <a href="../docs/hypnospace-hypnos.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <button type="button" id="again">Start again</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">CATNAP, a desktop and a small web of 1999</h1>
+    <!-- One picture of 480 × 270 dots. Every button on it is a real button of
+         the page, laid over the drawing by app.js: Tab and Enter work. -->
+    <div id="stage" tabindex="-1">
+      <canvas id="screen" width="480" height="270" aria-hidden="true"></canvas>
+      <div id="hits"></div>
+      <input id="word" type="text" maxlength="18" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="Word to search for" hidden>
+    </div>
+    <p id="say" role="status" aria-live="polite"></p>
+    <article id="reader" class="sr-only" aria-label="Text on the screen"></article>
+  </main>
+
+  <script src="letters.js"></script>
+  <script src="pictures.js"></script>
+  <script src="pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

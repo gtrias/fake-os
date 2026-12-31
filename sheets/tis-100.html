@@ -1,0 +1,101 @@
+<h1>LOOM — tribute to the parallel debugger of TIS-100</h1>
+<p class="subtitle">Twelve small computers that work in step, wait for each other, and pass numbers by hand</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>TIS-100</td></tr>
+      <tr><th>Year</th><td>2015</td></tr>
+      <tr><th>Created by</th><td>Zachtronics</td></tr>
+      <tr><th>System</th><td>The debugger of an old computer made of nodes in parallel, invented for the game (B): the grid, the list of puzzles and the start (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours and the times of the start are measured on official stills and on the official trailer (A-). Step by step and normal speed are not shown in them. The name, the language, the cards, the notes, the lettering and all texts are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#d0d0d0" title="lines, code and values (A-)"></span><span class="swatch" style="background:#fafafa" title="line at work (A-)"></span><span class="swatch" style="background:#9a9a9a" title="line that waits (A-)"></span><span class="swatch" style="background:#8d8d8d" title="names of the registers (A-)"></span><span class="swatch" style="background:#525252" title="closed cards (A-)"></span><span class="swatch" style="background:#bf0d0d" title="broken nodes and warnings (A-)"></span><span class="swatch" style="background:#000000" title="background (A-)"></span></span>
+        #d0d0d0, #fafafa, #9a9a9a, #8d8d8d, #525252, #bf0d0d, #000000, sampled on the stills, away from the edges (A-). Red is only for faults and warnings.</td></tr>
+      <tr><th>Typography</th><td>One bitmap alphabet of capitals in cells of 8 × 12 dots (A-), not identified. The tribute has its own, drawn dot by dot in the same cell.</td></tr>
+      <tr><th>Behavior</th><td>The visitor writes a few lines in each node and runs them: one step, playing or fast. A card is mended when all that comes out is right. Works by keyboard, mouse and touch, from 360 px wide. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>tis-100/</code> · <a href="../tis-100/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In TIS-100 the player repairs a strange computer from an earlier time. Its screen is a grid of twelve nodes. Each one has room for a few lines of a small assembly language, and two numbers. A node can only talk to its neighbours: one offers a number, the other takes it, and whoever comes first waits. The lines of all the nodes run at once. A white line works, a grey line waits, and arrows between the nodes show the numbers that pass.</p>
+  <h3>How the interactive version works</h3>
+  <p>LOOM is a loom. It has fourteen cards to mend, from one line of code to a program that divides, and a free bench with keys and a cloth to draw on. The first card teaches the language: two of its three nodes have their line already. A handbook of one page explains the thirteen words. When a card comes out right, the loom tries it with two more lists of numbers. The charts count the visitor’s own results, kept in the browser, and are empty until there is one. Some nodes are broken, and a mender of the night shift left notes in them. The hooks <code>window.LOOM.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Four stills of the game’s page on Steam, and the official trailer on the same page, with the second. Wikipedia has the first still, smaller.</p>
+  <ul class="frames">
+    <li>Still: the grid while writing. The task, one list of numbers to read and two to write, seven nodes with code, and a broken one in red.</li>
+    <li>Still: the grid running, with a picture and number keys at the left, two stack nodes, grey lines, and full arrows with 28, 24 and a question mark.</li>
+    <li>Still: the grid dimmed under a red window with a text and one button.</li>
+    <li>Still: the list of puzzles, 25 places. One is open; the others hide under random letters. Three charts at the left.</li>
+    <li>Trailer, 1 to 8.8 s: the start, with a count of nodes and a line that announces the debugger.</li>
+    <li>Trailer, 9 to 30 s: code is written node by node; a red label over a node with a fault.</li>
+    <li>Trailer, 30.5 to 35 s: the program runs fast and fills the picture.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame or measured on a recording · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Twelve nodes in four columns and three rows, code at the left and four registers at the right</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured in px on the stills</td></tr>
+<tr><td>Task, lists of numbers and four square buttons at the left</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places and sizes; the two white lines of help are ours</td></tr>
+<tr><td>Double lines, hard shadows, a thick edge on the button in use</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dot by dot on the stills</td></tr>
+<tr><td>The screen is darker near its edges</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>.71 at the edge, whole from 120 px in</td></tr>
+<tr><td>White line: works; grey line: waits</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the meaning is an inference that fits every frame seen (I)</td></tr>
+<tr><td>Full arrow with a number or a question mark</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>that it is a number offered, or a node that waits for one, is an inference (I)</td></tr>
+<tr><td>While it runs, empty arrows stay where the code of a node writes</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>true in every frame seen</td></tr>
+<tr><td>Stack nodes: two white bars and an empty column</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the count, and the values in the column, are ours</td></tr>
+<tr><td>Numbers from -999 to 999, a mark that stops before a line, Ctrl and an arrow to change node</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual</td></tr>
+<tr><td>Picture: X, Y, colours, a negative number; 30 × 18 dots, or 36 × 22; five colours</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official manual; the large one and its colours also in a still (A-)</td></tr>
+<tr><td>Picture cards with the order above and the cloth below</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no permitted frame shows this panel</td></tr>
+<tr><td>Fault: red label over the node and a line under the word</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer; not on the line being written</td></tr>
+<tr><td>Red window over a dimmed screen</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>still; that a broken node opens it is an inference (I)</td></tr>
+<tr><td>List of puzzles with three charts</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>still of 2015; here the charts have only the visitor’s results</td></tr>
+<tr><td>Start: heading at 1 s, count from 3 to 5 s, last line at 7 s, cut at 8.8 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>trailer, which may be edited; own words and number</td></tr>
+<tr><td>1600 steps a second in FAST</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>worked out from the time the picture takes in the trailer</td></tr>
+<tr><td>12 steps a second in PLAY; the look of STEP and pause</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no permitted frame shows them</td></tr>
+<tr><td>Name LOOM, language, cards, handbook, people, notes, lettering, woven title</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Notice of a mended card</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>our own design; the window of the game is not built</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>End of a puzzle: the window of the game is only on YouTube, and this collection takes no frames from there. It is left out. The notice here is ours.</li>
+<li>List of puzzles: a later version of the game has another one, also only on YouTube. This is the one of the stills.</li>
+<li>Step by step, playing and pause: no permitted frame. The button in use looks as it does in FAST.</li>
+<li>Time inside a step: the rules of who takes what, and when, are ours. They give what the frames show.</li>
+<li>Wrong numbers: how the game marks them is not known. Here they turn red and the loom stops once.</li>
+<li>Stack nodes: no permitted frame shows one with numbers in it.</li>
+<li>Lettering: not identified. Cell, height and weight are measured; the shapes are ours.</li>
+<li>Cursor: whether it blinks is not known. Here it does not.</li>
+<li>After the start: the trailer cuts to the grid. Here the first visit goes to the first card, and later ones to the list.</li>
+<li>Narrow screens: the map and the large node are ours.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/tis-100.md</code></li>
+<li>Stills and trailer: <a href="https://store.steampowered.com/app/370360/">TIS-100 on Steam</a></li>
+<li>Description: <a href="https://www.zachtronics.com/tis-100/">Zachtronics, TIS-100</a></li>
+<li>Limits of the numbers, stack, picture and keys: <a href="https://www.zachtronics.com/images/TIS-100P%20Reference%20Manual.pdf">official reference manual</a> (PDF)</li>
+<li>Smaller copy of a still: <a href="https://en.wikipedia.org/wiki/File:Tis-100-screenshot.png">Wikipedia, Tis-100-screenshot.png</a></li>
+<li>Documentation post: <a href="tis-100.md">tis-100.md</a></li>
+  </ul>
+</section>

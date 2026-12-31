@@ -1,0 +1,82 @@
+/* NIGHTJAR — the cabin round the screens. Colours: warm white and dark red measured on the design (B); black red metal from the stills (A-). */
+:root { --white: #ece8dc; --soft: #b9b5a8; --dim: #8f8c82; --red: #a01e1e; --hot: #ff6a5a; --metal: #14100f; --metal-2: #1d1715; --line: #3a322e; --deck: "Deck", "Saira", "DIN Alternate", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100dvh; background: #0a0808; color: var(--white); font: 400 15px/1.42 var(--deck); -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; }
+kbd { font: 600 11px/1 var(--deck); color: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 2px 5px; margin-left: 5px; }
+canvas { display: block; }
+#ship { position: relative; flex: 1; min-height: 520px; overflow: hidden; }
+#stage { position: absolute; inset: 0; }
+
+#window { position: absolute; left: 0; top: 0; right: 0; height: var(--win); overflow: hidden; background: #04060a; touch-action: none; cursor: crosshair; }
+#window canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#lines { pointer-events: none; }
+#window::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: 9px solid #0b0908; border-bottom: 0; border-radius: 34px 34px 0 0; box-shadow: 0 0 0 40px #0b0908, inset 0 0 0 1px #35302c, inset 0 6px 26px rgba(0, 0, 0, .5); }
+[data-view="window"] #window::after { border-bottom: 9px solid #0b0908; border-radius: 34px; }
+
+/* The panel under the window: dark metal with a red reflex, plates and screws. */
+#dash { position: absolute; left: 0; right: 0; top: var(--win); bottom: 0; background: radial-gradient(60% 90% at 50% 0, #35130d 0, transparent 70%), linear-gradient(#2a1a16 0, #17100e 8%, #0d0a09 70%); border-top: 2px solid #4a3a33; box-shadow: 0 -14px 24px rgba(0, 0, 0, .55); }
+#dash::before { content: ""; position: absolute; inset: 14px; border: 1px solid #000; border-radius: 16px; box-shadow: inset 0 1px 0 #3b2c27, 0 1px 0 #2d211d; }
+#dash i { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #66544c, #1a1412 70%); box-shadow: 0 0 0 2px #0b0807; }
+#dash i:nth-child(1) { left: 25px; top: 25px; } #dash i:nth-child(2) { right: 25px; top: 25px; } #dash i:nth-child(3) { left: 25px; bottom: 25px; } #dash i:nth-child(4) { right: 25px; bottom: 25px; }
+[data-view="window"] #dash, [data-view="window"] #wheel, [data-view="window"] #monitor, [data-view="wheel"] #monitor { display: none; }
+#ship:not([data-view="wheel"]):not([data-view="window"]) :is(#dash, #wheel) { display: none; }
+#ship:not([data-view="wheel"]):not([data-view="window"]) #window canvas { opacity: .5; }
+
+/* The wheel turns with the hand; the screen sits in its middle. */
+#wheel { position: absolute; left: 50%; bottom: var(--under); width: var(--sw); height: var(--sh); margin-left: calc(var(--sw) / -2); touch-action: none; cursor: grab; transform-origin: 50% 54%; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .75)); will-change: transform; }
+#wheel.held { cursor: grabbing; }
+#wheel.key { cursor: pointer; }
+#wheel svg { position: absolute; left: -10.627%; top: -11.765%; width: 121.254%; height: 123.529%; pointer-events: none; }
+#screen { position: absolute; inset: 0; width: 100%; height: 100%; }
+#monitor { position: absolute; left: 50%; bottom: 18px; width: var(--mw); height: var(--mh); margin-left: calc(var(--mw) / -2); padding: 12px; background: linear-gradient(#292322, #100c0b); border: 1px solid #473a34; border-radius: 26px / 30px; box-shadow: 0 20px 50px #000, inset 0 0 0 5px #0a0807; }
+#tube { width: 100%; height: 100%; border-radius: 16px / 20px; }
+
+#words, #hands { position: absolute; bottom: 24px; width: var(--side); padding: 14px 16px; background: rgba(12, 9, 8, .93); border: 1px solid var(--line); border-radius: 10px; }
+#words { left: 24px; } #hands { right: 24px; }
+h1 { margin: 0 0 6px; font-weight: 600; font-size: 22px; line-height: 1.16; text-wrap: balance; }
+#note { margin: 0 0 12px; min-height: 5.7em; }
+#go { display: block; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 4px; background: var(--white); color: #15110f; font-weight: 600; font-size: 17px; cursor: pointer; }
+#go:hover { background: #fff; }
+#go[aria-disabled="true"] { background: #6b675f; color: #fff; cursor: default; }
+#news { margin: 12px 0 0; min-height: 5.7em; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); }
+#hands button { min-height: 40px; padding: 4px 8px; background: var(--metal-2); border: 1px solid #5d554e; border-radius: 4px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#hands button:hover { border-color: var(--white); }
+#hands button:is(:active, .down) { background: #4b1512; }
+#pad { display: grid; grid-template: "a u b" 44px "l d r" 44px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; touch-action: none; }
+#hands #pad button { white-space: nowrap; padding: 2px; font-size: 14px; }
+#push { grid-area: u; } #left { grid-area: l; } #right { grid-area: r; } #pull { grid-area: d; }
+#hands #pad button { touch-action: none; }
+#keys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin-top: 8px; font-size: 13px; white-space: nowrap; }
+#pause[aria-pressed="true"] { background: var(--white); color: #15110f; } #pause[aria-pressed="true"] kbd { color: #15110f; }
+h2 { margin: 12px 0 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
+#hands #keys button { padding: 2px; } #keys kbd { margin-left: 2px; padding: 2px 4px; }
+#calls { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+#hands #calls button { display: flex; gap: 8px; width: 100%; min-height: 28px; padding: 2px 8px; text-align: left; font-size: 14px; background: none; border-color: transparent; align-items: center; }
+#hands #calls button:hover { border-color: #5d554e; }
+#hands #calls button[aria-pressed="true"] { border-color: #c03a30; }
+#calls b { font-weight: 600; white-space: nowrap; } #calls span { margin-left: auto; color: var(--soft); }
+#calls .home :is(b, span) { color: var(--dim); }
+:focus-visible { outline: 2px solid #7fd0e0; outline-offset: 2px; }
+.site-bar + main :focus-visible { position: relative; z-index: 1; }
+#words .trips { margin: 0; }
+
+@media (min-width: 760px) and (max-width: 1420px) { #keys { font-size: 12px; } #keys kbd { font-size: 10px; padding: 2px 3px; } }
+@media (max-width: 1180px) { h1 { font-size: 19px; } body { font-size: 14px; } #words, #hands { padding: 10px 12px; } #words { left: 12px; bottom: 12px; } #hands { right: 12px; bottom: 12px; } #hands button { padding: 3px 5px; } #keys kbd { display: none; } }
+@media (max-height: 800px) and (min-width: 760px) { #note, #news { min-height: 4.3em; } #news { margin-top: 8px; padding-top: 6px; } }
+
+/* A narrow window: one thing under the other, all controls where two thumbs reach. */
+@media (max-width: 759px) {
+  #ship { overflow: visible; min-height: 0; }
+  #stage { position: relative; inset: auto; height: var(--stage); flex: none; overflow: hidden; }
+  #window::after { border-width: 4px; border-radius: 18px 18px 0 0; } #dash::before, #dash i { display: none; }
+  #monitor { bottom: 4px; padding: 5px; border-radius: 14px; }
+  #ship { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--metal); } #words, #hands { display: contents; }
+  #stage { order: 0; } #goal { order: 1; } #note { order: 2; } #go { order: 3; } #pad { order: 4; } #news { order: 5; } #keys { order: 6; } #list { order: 7; } #ship > section > :not(canvas) { margin-inline: 12px; } #stage > * { margin-inline: 0 !important; } #stage > :is(#wheel, #monitor) { margin-left: calc(var(--w) / -2) !important; } #wheel { --w: var(--sw); } #monitor { --w: var(--mw); }
+  h1 { font-size: 17px; margin: 7px 0 1px; } #note { min-height: 5.3em; margin-bottom: 6px; font-size: 13.5px; line-height: 1.32; } #go { width: auto; min-height: 44px; margin-bottom: 8px; }
+  #pad { grid-template: "l u d r" 48px / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); } #news { min-height: 4.4em; margin-top: 8px; padding-top: 6px; } #keys { font-size: 14px; } #list { padding-bottom: 18px; }
+  #hands #calls button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { #wheel { filter: none; } }
+noscript p { padding: 20px; }

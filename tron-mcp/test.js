@@ -4,7 +4,7 @@
    the session on the glass keyboard by pointer and by keyboard, talk, the
    small panel, the door, the terminal with its withdrawal and its
    intruder, the laser, navigation, the narrow layout
-   and prefers-reduced-motion.
+   and prefers-reduced-motion. Then one headless Chrome with real keys.
    Run: node tron-mcp/test.js */
 
 const fs = require("node:fs");
@@ -51,7 +51,7 @@ function open({ reduced = false, narrow = false } = {}) {
   });
   for (const file of ["shapes.js", "app.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, file), "utf8"), context, { filename: file });
   const page = {
-    app: window.CUSTOS, $,
+    app: window.TURNKEY, $,
     press(key, target = new El("body")) { window.listeners.keydown.forEach((fn) => fn({ key, target, preventDefault() {} })); },
     type(text) { for (const c of text) page.press(c); },
     /* pointer on a shape of a screen; the shape must be drawn */
@@ -84,7 +84,7 @@ function open({ reduced = false, narrow = false } = {}) {
 }
 const status = (p) => p.$(p.app.view + "Status").textContent;
 function session(p) {
-  p.type("custos"); p.press("Enter"); p.type("keystone"); p.press("Enter"); p.pass(10000);
+  p.type("turnkey"); p.press("Enter"); p.type("keystone"); p.press("Enter"); p.pass(10000);
   assert.strictEqual(p.app.s1.stage, "open");
 }
 
@@ -97,10 +97,10 @@ function session(p) {
   assert.strictEqual(p.app.s1.view, "keys");
   p.tap("s1Screen", "key", "enter");
   assert.strictEqual(p.app.s1.stage, "request", "an empty request opens nothing");
-  for (const c of "CUSTOX") p.tap("s1Screen", "key", c);
+  for (const c of "TURNKEX") p.tap("s1Screen", "key", c);
   p.tap("s1Screen", "key", "back");
-  p.tap("s1Screen", "key", "S");
-  assert.strictEqual(p.app.glassLines().join("|"), "REQUEST: CUSTOS");
+  p.tap("s1Screen", "key", "Y");
+  assert.strictEqual(p.app.glassLines().join("|"), "REQUEST: TURNKEY");
   p.tap("s1Screen", "key", "enter");
   assert.strictEqual(p.app.s1.stage, "password");
   for (const c of "KEYSTONE") p.tap("s1Screen", "key", c);
@@ -109,7 +109,7 @@ function session(p) {
   assert.ok(!p.art("s1Screen").includes("data-key"), "the keyboard goes dark");
   assert.ok(!p.$("s1Input").disabled, "the voice field wakes up");
   p.pass(10000);
-  assert.match(status(p), /^CUSTOS: GOOD EVENING/);
+  assert.match(status(p), /^TURNKEY: GOOD EVENING/);
   assert.strictEqual(p.pending(), 0);
 }
 
@@ -119,10 +119,10 @@ function session(p) {
   p.type("hello"); p.press("Enter");
   assert.strictEqual(p.app.s1.stage, "request");
   assert.strictEqual(p.app.s1.typed, "", "a wrong request is wiped");
-  p.type("x".repeat(200));
+  p.type("x".repeat(80));
   assert.ok(p.app.s1.typed.length <= 60, "the request has a limit");
   p.press("Delete");
-  p.type("custos"); p.press("Enter");
+  p.type("turnkey"); p.press("Enter");
   p.type("wrong"); p.press("Enter");
   assert.strictEqual(p.app.s1.stage, "password");
   assert.match(status(p), /Not that word/);
@@ -198,32 +198,60 @@ for (const [key, tap, end] of [["l", null, "inside"], [null, "no", "sent"]]) {
   if (key) p.press(key); else p.tap("s1Screen", "door", tap);
   assert.strictEqual(p.app.s1.door, end);
   p.pass(2500);
-  assert.strictEqual(p.app.s1.voice.id, end, "CUSTOS comments on it");
+  assert.strictEqual(p.app.s1.voice.id, end, "TURNKEY comments on it");
 }
 
 /* ---- S2: requests ---- */
 {
-  const p = open();
+  const p = open(), field = p.$("s2Input"), text = () => p.app.text2();
   p.press("F2");
   assert.strictEqual(p.app.view, "s2");
   p.request("");
-  assert.strictEqual(p.app.text2(), "REQUEST:");
+  assert.strictEqual(text(), "REQUEST:");
+  assert.match(status(p), /Nothing typed/, "an empty Enter is answered too");
   p.request("find lantern");
-  assert.match(p.app.text2(), /LANTERN IS NOT AVAILABLE/);
-  p.request("nonsense");
-  assert.match(p.app.text2(), /NOT UNDERSTOOD/, "typing over a reply starts a new request");
-  p.request("password heron");
-  assert.match(p.app.text2(), /NO ACCESS CODE/);
-  p.button("s2Requests", "HELP");
+  assert.strictEqual(text(), "REQUEST:\nFIND LANTERN", "the request stays for a moment");
+  assert.deepStrictEqual([...p.app.s2.cursor], [3, 9], "the block drops two lines, as in the clip");
+  p.pass(500);
+  assert.strictEqual(text(), "", "then the glass is dark");
+  p.pass(500);
+  assert.strictEqual(text(), "ADDRESS HAS NO TENANT...", "the first line comes whole");
+  p.pass(1000);
+  assert.match(text(), /LANTERN IS NOT AVAILABLE/);
+  p.request("nonsense"); p.pass(3000);
+  assert.match(text(), /NOT UNDERSTOOD/, "typing over a reply starts a new request");
+  p.request("password heron"); p.pass(3000);
+  assert.match(text(), /NO ACCESS CODE/);
+  p.request("status"); p.pass(600);
+  field.value = "h"; field.fire("input");
   p.pass(3000);
-  assert.match(p.app.text2(), /KEPT BY CUSTOS/);
-  p.request("release lantern");
-  assert.match(p.app.text2(), /^[A-Z]+ \d+,\n\d\d:\d\d:\d\d [AP]M\nYOUR ACCESS IS WITHDRAWN[^]*\nNOTHING FOLLOWS$/);
-  const shut = p.app.text2();
-  p.$("s2Input").value = "x"; p.$("s2Input").fire("input");
-  assert.strictEqual(p.app.text2(), shut, "a withdrawn terminal does not take letters");
-  p.$("s2Input").fire("keydown", { key: "Enter" });
-  assert.strictEqual(p.app.text2().trim(), "REQUEST:");
+  assert.strictEqual(text(), "REQUEST:\nH", "a letter during the answer starts a new request");
+  p.button("s2Requests", "HELP");
+  p.pass(400);
+  field.value = "HX"; field.fire("input");
+  p.pass(5000);
+  assert.strictEqual(text(), "REQUEST:\nHX", "the visitor takes over from a button");
+  p.button("s2Requests", "HELP");
+  p.pass(5000);
+  assert.match(text(), /KEPT BY TURNKEY/);
+  p.request("release lantern"); p.pass(5000);
+  assert.match(text(), /^[A-Z]+ \d+,\n\d\d:\d\d:\d\d [AP]M\nYOUR ACCESS IS WITHDRAWN[^]*\nNOTHING FOLLOWS$/);
+  const shut = text();
+  field.value = "x"; field.fire("input");
+  assert.strictEqual(text(), shut, "a withdrawn terminal does not take letters");
+  assert.match(status(p), /Enter starts a new session/);
+  field.fire("keydown", { key: "Enter" });
+  assert.strictEqual(text().trim(), "REQUEST:");
+}
+
+/* ---- S2: every line fits on the forty columns of the grid ---- */
+{
+  const p = open({ reduced: true });
+  p.press("F2");
+  for (const line of ["help", "status", "find lantern", "release lantern", "nonsense", "password x"]) {
+    p.request(line);
+    for (const r of p.app.s2.rows) assert.ok(r.col + r.text.length <= 40, r.text);
+  }
 }
 
 /* ---- S2: the old password wakes the laser ---- */
@@ -231,14 +259,16 @@ for (const [key, tap, end] of [["l", null, "inside"], [null, "no", "sent"]]) {
   const p = open();
   p.press("F2");
   p.request("access code 9");
-  p.request("password wren");
+  assert.strictEqual(p.app.text2().trim(), "REQUEST:\nACCESS CODE 9");
+  p.request("password wren"); p.pass(3000);
   assert.match(p.app.text2(), /PASSWORD NOT KNOWN/);
   p.request("access code 9");
   p.request("password heron");
-  p.pass(1500);
-  assert.strictEqual(p.app.s2.mode, "busy");
+  p.pass(1800);
+  assert.strictEqual(p.app.text2(), "THAT PASSWORD IS SIX YEARS OLD");
   p.request("help");
-  assert.strictEqual(p.app.s2.mode, "busy", "CUSTOS keeps the terminal");
+  assert.strictEqual(p.app.s2.mode, "taken", "TURNKEY keeps the terminal");
+  assert.match(status(p), /keys do nothing/);
   p.pass(15000);
   assert.strictEqual(p.app.view, "s3");
 }
@@ -311,4 +341,73 @@ for (const [key, tap, end] of [["l", null, "inside"], [null, "no", "sent"]]) {
   assert.strictEqual(sources.match(/\bMCP\b|ENCOM|END OF LINE|MASTER CONTROL|DILLINGER|FLYNN/i), null);
 }
 
-console.log("tron-mcp/test.js: all assertions passed");
+/* ---- a real browser: focus, narrow window, console, time to answer a key ---- */
+async function browser() {
+  const { withChrome, sleep } = await import("../tools/chrome.mjs");
+  const CODES = { Enter: 13, Tab: 9, Escape: 27, F1: 112, F2: 113, F3: 114, ArrowRight: 39 };
+  await withChrome(async ({ send, run, open, problems }) => {
+    let slowest = 0;
+    const key = async (k) => {
+      const event = { key: k, code: k, windowsVirtualKeyCode: CODES[k] ?? k.toUpperCase().charCodeAt(0) }, t = Date.now();
+      await send("Input.dispatchKeyEvent", { type: "keyDown", ...event, text: k === "Enter" ? "\r" : CODES[k] ? undefined : k });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", ...event });
+      await run("new Promise((r) => requestAnimationFrame(() => r(1)))");
+      slowest = Math.max(slowest, Date.now() - t);
+      assert.ok(await run("document.activeElement !== document.body"), `focus after ${k}`);
+    };
+    const type = async (text) => { for (const c of text) await key(c); };
+    const until = async (condition, what) => {
+      for (let i = 0; i < 200; i++) {
+        assert.ok(await run("document.activeElement !== document.body"), `focus while waiting: ${what}`);
+        if (await run(condition)) return;
+        await sleep(50);
+      }
+      assert.fail(what);
+    };
+    const load = async (width) => {
+      await send("Emulation.setDeviceMetricsOverride", { width, height: 740, deviceScaleFactor: 1, mobile: width === 360 });
+      await open("/tron-mcp/");
+    };
+    /* the wide window with reduced motion: large animations cost most of the time */
+    for (const width of [1100, 360]) {
+      await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: width === 360 ? "no-preference" : "reduce" }] });
+      const fits = async (what) => assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), `${what} fits in ${width} px`);
+      await load(width);
+      await key("Tab");
+      assert.ok(await run("document.querySelector('main').contains(document.activeElement)"), "the first Tab stays in the tribute");
+      await key("Enter");
+      assert.strictEqual(await run("TURNKEY.s1.stage"), "request", "and Enter acts there");
+      await type("turnkey"); await key("Enter"); await type("keystone"); await key("Enter");
+      assert.strictEqual(await run("TURNKEY.s1.stage"), "open");
+      await fits("the desk");
+      await key("Escape");
+      await until("document.activeElement.id === 's1Screen'", "back at the desk");
+      await key("3");
+      await until("TURNKEY.s1.door === 'waiting'", "a visitor");
+      await fits("the door");
+      await run("document.querySelector('[data-door=no]').focus()");
+      await key("Enter");
+      await key("F2");
+      await type("find lantern"); await key("Enter");
+      await until("/NOT AVAILABLE/.test(document.getElementById('s2Status').textContent)", "an answer");
+      await fits("the terminal");
+      await key("F3");
+      await key("ArrowRight");
+      await run("document.getElementById('s3Lock').focus()");
+      await key("Enter");
+      await until("TURNKEY.s3.lock === 3", "the lock");
+      await run("document.querySelector('[data-fire]').focus()");
+      await key("Enter");
+      if (width !== 360) await until("TURNKEY.s3.mode === 'gone'", "the empty chair"); /* the slow way costs too much time */
+      await fits("the laser");
+    }
+    await load(1100);
+    await key("Enter");
+    assert.strictEqual(await run("TURNKEY.s1.stage"), "request", "Enter alone starts it too");
+    assert.ok(slowest < 500, `slowest key: ${slowest} ms`);
+    assert.deepStrictEqual(problems, []);
+    console.log(`slowest key ${slowest} ms`);
+  });
+}
+
+browser().then(() => console.log("tron-mcp/test.js: all assertions passed"), (e) => { console.error(e); process.exitCode = 1; });

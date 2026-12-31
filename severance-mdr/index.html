@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GARBELL — a Severance tribute (2022–) · fake-os</title>
+<title>SIEVE — a Severance tribute (2022–) · fiction-os</title>
 <!-- Tribute, not copy: the series' company name, globe logo, file names,
-     founder figure and music are not used. GARBELL ("sieve" in Catalan),
-     its hexagonal mesh mark, the file names and the reward animation are
+     founder figure and music are not used. SIEVE, its hexagonal mesh mark, the file names and the reward animation are
      the tribute's own. Layout, proportions, line weights, colours and
      digit motion are measured on frames of the series rectified to a
      1600x1240 plane (refs/severance-mdr/rect_*.jpg, tag A-). What no
      frame shows is tagged (I) in app.js and in docs/severance-mdr.html. -->
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-index">
   <!-- Navigation: fake-os chrome, NOT system UI. -->
-  <nav class="views" aria-label="GARBELL views">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">GARBELL — a Severance tribute (2022–)</span>
-    <span class="tabs">
-      <button type="button" id="tab-index" aria-pressed="true">files <kbd>F1</kbd></button>
-      <button type="button" id="tab-refine" aria-pressed="false">refine <kbd>F2</kbd></button>
-      <button type="button" id="tab-done" aria-pressed="false">100% <kbd>F3</kbd></button>
-      <button type="button" id="tab-reward" aria-pressed="false">reward <kbd>F4</kbd></button>
-    </span>
+  <nav class="site-bar" aria-label="SIEVE views">
+    <a href="../">← collection</a>
+    <strong>SIEVE</strong>
+    <a href="../docs/severance-mdr.html">sheet</a>
+    <div class="site-bar-tools">
+      <span>
+        <button type="button" id="tab-index" aria-pressed="true">files <kbd>F1</kbd></button>
+        <button type="button" id="tab-refine" aria-pressed="false">refine <kbd>F2</kbd></button>
+        <button type="button" id="tab-done" aria-pressed="false">100% <kbd>F3</kbd></button>
+        <button type="button" id="tab-reward" aria-pressed="false">reward <kbd>F4</kbd></button>
+      </span>
+    </div>
   </nav>
 
   <main class="office">
@@ -59,7 +62,7 @@
       </svg>
       <div class="tube">
         <canvas id="screen" tabindex="0" role="application"
-          aria-label="GARBELL number refinement terminal" aria-describedby="help"></canvas>
+          aria-label="SIEVE number refinement terminal" aria-describedby="help"></canvas>
       </div>
     </div>
     <!-- fake-os chrome: the keys, and buttons for touch -->

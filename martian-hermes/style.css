@@ -1,0 +1,84 @@
+/* YOLK. The screens are drawn in px of the frames by ship.js, field.js and ground.js; here is what is around them. */
+:root {
+  --cyan: #58dcd0;   /* lines of the ship, between the samples of three design files (B) */
+  --ink: #e8f1f0; --soft: #9fb3b1; --edge: #35504d; --plate: #0b1615;
+}
+* { box-sizing: border-box; }
+html { background: #000; color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: var(--ink); font: 500 15px/1.4 "Yolk Ship", system-ui, sans-serif; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.task, .deck, .end { width: 100%; max-width: 1240px; padding: 0 16px; }
+.task { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; min-height: 56px; padding-block: 8px; }
+.task ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.task p { flex: 1 1 300px; margin: 0; }
+main button { min-height: 36px; padding: 5px 12px; border: 1px solid var(--edge); border-radius: 3px; background: var(--plate); color: var(--ink); font: inherit; cursor: pointer; touch-action: manipulation; }
+main button:hover { border-color: var(--cyan); }
+main button[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: #02201d; }
+main kbd { font: inherit; font-size: 12px; opacity: .75; margin-left: 4px; }
+.task li button { color: var(--soft); }
+.task li.now button { border-color: var(--cyan); color: #fff; }
+.task li.done button { color: #7dd687; border-color: #2c5a33; }
+.task li.done button::after { content: " ✓"; }
+#next, #again { background: var(--cyan); border-color: var(--cyan); color: #02201d; font-weight: 700; }
+:is(main) :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.stage { width: 100%; display: flex; flex-direction: column; align-items: center; }
+#svg { width: 100%; }
+svg.whole, #photo { display: block; margin: 0 auto; --ratio: 1.78; width: min(100%, calc((100vh - 190px) * var(--ratio)), 1600px); min-width: min(100%, 860px); aspect-ratio: var(--ratio); height: auto; }
+[data-screen="soil"], [data-screen="weather"] { background: #262626; }
+svg.source { position: absolute; }
+svg.crop { display: block; width: 100%; margin-bottom: 8px; background: #000; }
+#svg text { font-variant-numeric: tabular-nums; white-space: pre; user-select: none; -webkit-user-select: none; pointer-events: none; }
+.hit { fill: transparent; cursor: pointer; }
+.hit:hover { stroke: rgb(255 255 255 / .35); stroke-width: 1; }
+.hit:focus { outline: none; }
+.hit:focus-visible { stroke: #fff; stroke-width: 2; }
+[data-screen="wall"] .hit[data-do^="zoom"]:hover { stroke: #78a0c8; }
+[data-screen="diary"] .room { filter: brightness(.92); }
+
+.deck { padding-block: 12px; }
+.deck > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; }
+.note { margin: 0; color: var(--soft); max-width: 46ch; }
+.line { display: flex; gap: 6px; margin-top: 3px; }
+.deck input[type="text"] { min-width: 0; flex: 1; min-height: 40px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 3px; background: #050a0a; color: #fff; font: inherit; font-size: 16px; }
+#entry { flex: 1 1 380px; max-width: 620px; }
+#word { width: 10em; text-transform: uppercase; }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.range input { width: 220px; min-height: 32px; accent-color: var(--cyan); }
+.range output { min-width: 11em; color: var(--soft); }
+.entries { flex-basis: 100%; margin: 0; padding: 0; list-style: none; text-align: center; color: var(--soft); overflow-wrap: anywhere; }
+.end { text-align: center; margin: 0 0 14px; }
+
+#ring { width: 300px; max-width: 100%; }
+#ring text { font-family: "Yolk Hand", cursive; fill: #111; pointer-events: none; }
+.sign { cursor: pointer; }
+.sign rect { fill: #a9adac; stroke: #e6e6e6; stroke-width: 1; }
+.sign:hover rect, .sign.seen rect { fill: var(--cyan); }
+.sign:focus-visible { outline: none; }
+.sign:focus-visible rect { stroke: #fff; stroke-width: 4; }
+
+@media (min-width: 1000px) {
+  /* the receiver has its ring beside the picture */
+  main:has([data-screen="log"]) { display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-content: start; justify-items: center; }
+  main:has([data-screen="log"]) :is(.task, .end) { grid-column: 1 / -1; }
+  main:has([data-screen="log"]) #photo { width: min(100%, calc((100vh - 120px) * var(--ratio))); min-width: 0; }
+  main:has([data-screen="log"]) .deck > div { flex-direction: column; align-items: stretch; }
+  main:has([data-screen="log"]) .group { justify-content: center; }
+}
+@media (max-width: 700px) {
+  .task, .deck, .end { padding-inline: 12px; }
+  main button { min-height: 42px; }
+  main kbd { display: none; }
+  .task ol { gap: 4px; } .task li button { padding: 5px 7px; font-size: 13px; }
+  svg.whole, #photo { width: 100%; min-width: 0; }
+  .deck > div { flex-direction: column; align-items: stretch; }
+  .group { justify-content: center; }
+  /* the controls stay at hand while the panels scroll */
+  main:has([data-screen="scheme"], [data-screen="approach"]) .deck { position: sticky; bottom: 0; background: #000; border-top: 1px solid var(--edge); padding-block: 8px; }
+  main:has([data-screen="scheme"], [data-screen="approach"]) .deck > div { gap: 6px; }
+  #ring { align-self: center; }
+}

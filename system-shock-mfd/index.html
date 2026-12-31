@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEELSON — three displays and a dark garden · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar, the line above the screen, the pad and the list of keys are fiction-os chrome, not game interface. -->
+  <nav class="site-bar" aria-label="KEELSON">
+    <a href="../">← collection</a>
+    <strong>KEELSON</strong>
+    <a href="../docs/system-shock-mfd.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="help" aria-pressed="false" aria-controls="keys">Keys <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>N</kbd></button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <h1 class="sr-only">KEELSON</h1>
+    <p id="next"><b>Next</b> <span id="next-text"></span> <button type="button" id="again" hidden>Start again</button></p>
+
+    <!-- The screen is one picture of 320 x 200, drawn by app.js. In a wide window it is shown whole; in a narrow
+         one each part shows its own piece, larger. --x --y --w --h are always pixels of that picture. -->
+    <div id="stage">
+      <canvas id="screen" aria-hidden="true"></canvas>
+      <div class="part scene" data-part="scene">
+        <canvas aria-hidden="true"></canvas>
+        <div id="view" class="hit" tabindex="0" role="application" aria-label="The window. Arrows move, Enter reads or uses." aria-describedby="next-text"></div>
+        <div class="hits"></div>
+      </div>
+      <div class="icons" data-part="icons" role="group" aria-label="Hardware"></div>
+      <div class="pad" role="group" aria-label="Move">
+        <button type="button" data-hold="turn -1" aria-label="Turn left">↶</button>
+        <button type="button" data-hold="ahead 1" aria-label="Forward">↑</button>
+        <button type="button" data-hold="turn 1" aria-label="Turn right">↷</button>
+        <button type="button" data-tap="use">Use</button>
+        <button type="button" data-tap="strike">Tool</button>
+        <button type="button" data-hold="side -1" aria-label="Step left">⇤</button>
+        <button type="button" data-hold="ahead -1" aria-label="Back">↓</button>
+        <button type="button" data-hold="side 1" aria-label="Step right">⇥</button>
+        <button type="button" data-tap="crouch">Crouch</button>
+        <button type="button" data-tap="lamp">Lamp</button>
+      </div>
+      <div class="part mid" data-part="mid" role="group" aria-label="Middle display"><canvas aria-hidden="true"></canvas><div class="hits"></div></div>
+      <div class="part left" data-part="left" role="group" aria-label="Left display"><canvas aria-hidden="true"></canvas><div class="hits"></div></div>
+      <div class="fn fn-left" data-part="fnL" role="group" aria-label="Left display shows"></div>
+      <div class="part right" data-part="right" role="group" aria-label="Right display"><canvas aria-hidden="true"></canvas><div class="hits"></div></div>
+      <div class="fn fn-right" data-part="fnR" role="group" aria-label="Right display shows"></div>
+      <div class="part top" data-part="top" role="group" aria-label="Body and energy"><canvas aria-hidden="true"></canvas><div class="hits"></div></div>
+      <section id="keys" aria-label="Keys" hidden>
+        <h2>Keys</h2>
+        <dl>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd> <kbd>W</kbd> <kbd>S</kbd></dt><dd>walk; with <kbd>Shift</kbd>, run</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>turn; <kbd>A</kbd> <kbd>D</kbd> step aside</dd>
+          <dt><kbd>Enter</kbd> or <kbd>E</kbd></dt><dd>read, take, open, use what is in front</dd>
+          <dt><kbd>Space</kbd></dt><dd>use the tool; in the net, cut</dd>
+          <dt><kbd>C</kbd></dt><dd>crouch; <kbd>PgUp</kbd> <kbd>PgDn</kbd> look up and down</dd>
+          <dt><kbd>L</kbd> <kbd>V</kbd> <kbd>F</kbd></dt><dd>lamp, shield, wide view</dd>
+          <dt><kbd>M</kbd> <kbd>I</kbd></dt><dd>messages, next page of the middle display</dd>
+          <dt><kbd>1</kbd>–<kbd>5</kbd> <kbd>6</kbd>–<kbd>0</kbd></dt><dd>what the left and right displays show</dd>
+          <dt><kbd>G</kbd> <kbd>B</kbd></dt><dd>throw a flare, put a balm on</dd>
+          <dt><kbd>Esc</kbd></dt><dd>close, or leave the net</dd>
+        </dl>
+        <p>Pointer: click a thing to use it. Hold in the window to walk: up is forward, the sides turn. Every icon, button and word on the frame works.</p>
+        <button type="button" id="close-keys">Close</button>
+      </section>
+    </div>
+    <p id="hint">Arrows walk · <kbd>Enter</kbd> uses · <kbd>Space</kbd> tool · <kbd>C</kbd> crouch · <kbd>L</kbd> lamp · <kbd>M</kbd> messages · <kbd>H</kbd> all keys</p>
+    <p id="said" class="sr-only" role="status"></p>
+  </main>
+
+  <script src="texts.js"></script>
+  <script src="art.js"></script>
+  <script src="world.js"></script>
+  <script src="view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

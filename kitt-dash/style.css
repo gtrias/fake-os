@@ -1,0 +1,138 @@
+/* GARNET — tribute to the dashboard of Knight Rider, seasons 3-4.
+   Labels as in the dossier: A- = sampled on a frame, I = inference.
+   Lengths inside a picture are pixels of the corrected frame, as
+   calc(N * var(--u)). The drawings come from shapes.js. */
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #050506; color: #d7d5d2; font-family: ui-sans-serif, system-ui, sans-serif; }
+button, input { font: inherit; }
+p { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the dashboard ----
+   Instruments, voice module and monitor stand in the order of the film's wide
+   shot (A-, kd_02). The tachometer between the last two is not built. */
+.dash {
+  display: grid; gap: 10px; max-width: 1560px; margin: 0 auto; padding: 10px; align-items: start;
+  grid-template-columns: 1.3fr 1.12fr 1.16fr; grid-template-areas: "left voice monitor" "aux voice monitor" "aux voice deck"; grid-template-rows: auto auto 1fr;
+}
+.voice { grid-area: voice; --ox: 300; --oy: 40; --cw: 880; --ch: 1010; }
+.monitor { grid-area: monitor; --ox: 130; --oy: 10; --cw: 1230; --ch: 1000; }
+.left { grid-area: left; --ox: -620; --oy: 150; --cw: 1980; --ch: 830; --sx: -700; --sy: -60; --sw: 2150; }
+.aux { grid-area: aux; --ox: 230; --oy: 50; --cw: 1010; --ch: 950; width: 72%; justify-self: center; }
+.deck { grid-area: deck; }
+.pic { --sx: 0; --sy: 0; --sw: 1452; --u: calc(100cqw / var(--cw)); position: relative; overflow: hidden; background: #020202; border-radius: 10px; container-type: inline-size; }
+.pic.left { --sx: -700; --sy: -60; --sw: 2150; }
+/* The height comes from a spacer: a container cannot read its own cqw. */
+.pic::before { content: ""; display: block; padding-top: calc(var(--ch) / var(--cw) * 100%); }
+.pic svg {
+  --u: calc(100cqw / var(--cw)); position: absolute; display: block; height: auto; width: calc(var(--sw) * var(--u));
+  left: calc((var(--sx) - var(--ox)) * var(--u)); top: calc((var(--sy) - var(--oy)) * var(--u));
+}
+.hit {
+  --u: calc(100cqw / var(--cw)); position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; touch-action: manipulation;
+  left: calc((var(--x) - var(--ox)) * var(--u)); top: calc((var(--y) - var(--oy)) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+}
+.hit:hover { background: rgb(255 255 255 / .05); }
+.hit:active { background: rgb(255 255 255 / .16); }
+
+/* ---- drawings ---- */
+.ink { fill: none; stroke: #140404; stroke-linejoin: round; }
+.ink.grey { stroke: #96979d; }
+.ink.dark { stroke: #4a0206; }
+.rim, .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* voice module (A-: ok_s4_voice_*) */
+.bar { fill: #080102; }
+.bar.on { fill: #ee3b36; stroke: #a01713; stroke-width: 1.5; }
+.bar.on.end { fill: #ad2622; stroke: none; }
+.well { fill: #030304; stroke: #1c1f24; stroke-width: 2.5; }
+.key .face { stroke: rgb(0 0 0 / .5); stroke-width: 2; transition: fill .12s; }
+.key .sheen { fill: #fff; opacity: .07; }
+.key.amber .face { fill: #4a3714; } .key.amber.on .face { fill: #bcb957; }
+.key.red .face { fill: #4a0306; } .key.red.on .face { fill: #dc3327; }
+.lamp .face, .lamp .side { transition: fill .06s; }
+.lamp .side { fill: #40331c; } .lamp.on .side { fill: #c5da66; }
+.lamp.green .face { fill: #212b20; } .lamp.green.on .face { fill: #5ad054; }
+.lamp.amber .face { fill: #33260f; } .lamp.amber.on .face { fill: #d0da62; }
+.lamp.red .face { fill: #2f100e; } .lamp.red.on .face { fill: #d5474b; }
+.lamp .ink { stroke: #060302; }
+
+/* left instruments (A-: ok_s4_speed_289; off, ok_s4_speed_off) */
+.seg { fill: none; stroke: #2a0305; }
+.seg.on { stroke: #ff4436; }
+.strip.green { fill: #05170a; } .strip.green.on { fill: #60b344; }
+.strip.amber { fill: #29240c; } .strip.amber.on { fill: #84833f; }
+.strip.red { fill: #2c0608; } .strip.red.on { fill: #f1574c; }
+.window { fill: #291011; } .mph { fill: #f6564a; } .amb { fill: #f5e291; } .dull { fill: #7d7c83; }
+.tray { fill: #5a5e69; } .tick { fill: #4e525c; } .tick.on { fill: #f37a70; }
+.band.up { fill: #7f7e85; } .band.up.on { fill: #f8918d; }
+.band.down { fill: #707a7d; } .band.down.on { fill: #a3e385; }
+.arrow { fill: #6f6366; } .arrow.on { fill: #d0d26c; }
+.off .window { fill: #1c0a0a; } .off .mph { fill: #3b0a08; } .off .amb { fill: #7f787c; } .off .dull { fill: #7f787c; } .off .seg { stroke: #1f0506; } .off .ink.dark { stroke: #150302; }
+.off .band.up { fill: #7d757c; } .off .band.down { fill: #6b7c7b; } .off .tray { fill: #5a5d64; } .off .tick { fill: #6d686e; }
+
+/* auxiliary panel (A-: ok_s4_aux_on; off, ok_s4_aux_off) */
+.metal { fill: #7d8076; stroke: #a5a89d; stroke-width: 1.2; }
+.slot { fill: #6b6f66; stroke: #44473f; stroke-width: 3; }
+.led { fill: #838576; } .green .led { fill: #3f7a5b; }
+.green .led.on { fill: #bdeb58; } .red .led.on { fill: #ff837c; }
+.collar { fill: #0a0b0a; stroke: #29292a; stroke-width: 3; } .gem { fill: #050706; }
+.green .face { fill: #0a2c18; } .green .push { fill: #0a2420; } .green .gem { fill: #04140f; }
+.red .face { fill: #410d0f; } .red .push { fill: #95241a; } .red .gem { fill: #1c0305; }
+.unit .face, .unit .push { transition: fill .12s; }
+.unit.green.on .face { fill: #188d36; } .unit.green.on .push { fill: #55c077; }
+.unit.red.on .face { fill: #c02619; } .unit.red.on .push { fill: #dc4c28; } .unit.red.on .gem { fill: #5c0508; }
+.unit .ink { stroke: #06130c; } .unit.red .ink { stroke: #1c0404; }
+
+/* monitor (A-: ok_s4_monitor_*, ok_s3_monitor_car) */
+.tube { fill: #0c0b0b; stroke: #050506; stroke-width: 6; }
+.scr { visibility: hidden; } .scr.on { visibility: visible; }
+.line { stroke-width: 3; }
+.line.blue { stroke: #74b2df; } .line.green { stroke: #55c23c; stroke-width: 1.2; } .line.wireblue { stroke: #6677ea; stroke-width: 2.4; } .figure { fill: #f5333a; }
+.cyan .ink { stroke: #8fe0f5; } .sky .ink { stroke: #86bfe6; } .ember .ink { stroke: #f0563b; } .pale .ink { stroke: #d3e8e6; stroke-linejoin: miter; }
+.stack { opacity: 0; } .stack.on { opacity: 1; }
+.stack.red .edge { fill: #ff8a62; } .stack.red .core { fill: #f4603f; }
+.stack.amber .edge { fill: #ffffb4; } .stack.amber .core { fill: #f6ef78; }
+.stack.green .edge { fill: #f4ffb0; } .stack.green .core { fill: #b9f268; }
+.halo { fill: none; } .halo.h3 { fill: #3f9a15; } .halo.h2 { fill: none; }
+.map path { fill: none; stroke: #5d565a; stroke-linejoin: round; stroke-linecap: butt; }
+.map .field { stroke: #58795c; stroke-width: 1.5; stroke-linecap: round; }
+.map .double { stroke: #827b80; stroke-width: 3.4; stroke-dasharray: 5 1.6; } .map .gap { stroke: #a5a3a1; stroke-width: 1.5; }
+.map .street { stroke: #7f7c7c; stroke-width: 3.8; } .map .middle { stroke: #989695; stroke-width: 1.8; }
+.map .contour { stroke: #6f676a; stroke-width: .9; } .map .contour.dark { stroke: #54444a; stroke-width: 1.2; }
+.map .here { fill: #c3121b; stroke: #5e0509; stroke-width: 1.2; }
+
+/* ---- deck: fake-os chrome, not film UI ---- */
+.deck { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); padding: .2rem .3rem 1rem; }
+.deck label { display: block; margin-bottom: .3rem; color: #a9a6a8; font-size: .85rem; }
+.deck .line { display: flex; gap: .4rem; }
+.deck input { flex: 1; min-width: 0; min-height: 46px; padding: .5rem .8rem; color: #fff; background: #101013; border: 1px solid #55454a; border-radius: 6px; font-size: 1rem; }
+.deck button { min-height: 44px; padding: .45rem .75rem; color: #e4e0dd; background: #17171b; border: 1px solid #3b3b42; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+.deck button:hover { border-color: #77757c; }
+.deck button[type="submit"] { color: #fff; background: #8f0a12; border-color: #d3202b; }
+.deck button[aria-pressed="true"] { color: #fff; background: #4a0a0f; border-color: #e0343c; }
+.deck .log { min-height: 4.6em; padding-top: .2rem; }
+.deck .you { min-height: 1.4em; color: #a9a6a8; }
+.deck .you span:last-child:not(:empty)::before { content: "“"; } .deck .you span:last-child:not(:empty)::after { content: "”"; }
+.deck .reply { font-size: 1.15rem; line-height: 1.4; color: #ffd9d4; }
+.deck .keys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.deck .status { flex: 1 1 14rem; color: #a9a6a8; font-size: .85rem; line-height: 1.35; }
+.deck kbd { font: inherit; font-size: .78em; color: #a9a6a8; }
+.deck :focus-visible, .hit:focus-visible { outline: 3px solid #ffe07a; outline-offset: 1px; }
+
+@media (max-width: 960px) {
+  .dash { grid-template-rows: auto; grid-template-columns: 1fr 1fr; grid-template-areas: "voice monitor" "deck deck" "left left" "aux aux"; }
+  .aux { width: min(100%, 420px); }
+}
+/* Narrow screens: voice, controls, then the rest. The compass is left out of
+   the picture; “turn west” works by talking. */
+@media (max-width: 640px) {
+  .dash { grid-template-columns: minmax(0, 1fr); grid-template-areas: "voice" "deck" "monitor" "left" "aux"; padding: 6px; }
+  .voice { --oy: 200; --ch: 800; }
+  .left { --ox: 100; --cw: 1240; }
+  .way { display: none; }
+  .deck kbd { display: none; }
+  .deck .keys button { flex: 1 1 auto; padding-inline: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

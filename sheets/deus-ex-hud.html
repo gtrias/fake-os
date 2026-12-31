@@ -1,0 +1,102 @@
+<h1>SINEW — tribute to the augmented vision display</h1>
+<p class="subtitle">A body in the corner of the eye, ten numbered pockets, and terminals that give you twenty-five seconds</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Deus Ex</td></tr>
+      <tr><th>Year</th><td>2000 (PC)</td></tr>
+      <tr><th>Created by</th><td>Ion Storm (Austin)</td></tr>
+      <tr><th>System</th><td>The display in play, the menus behind it (inventory, health, implants, goals), the floating texts, the terminals and the timed hack.</td></tr>
+      <tr><th>Status</th><td>Provisional: places, proportions, colours and the time of the hack are measured on frames (A-); shapes, lettering, texts and the place are a homage; sounds and several behaviours are our own.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#00ff00" title="body and energy (A-)"></span><span class="swatch" style="background:#e8ff00" title="hurt or low (A-)"></span><span class="swatch" style="background:#494534" title="panel over a brown wall (A-)"></span><span class="swatch" style="background:#272727" title="menu panel (A-)"></span><span class="swatch" style="background:#c8c8c0" title="labels (A-)"></span><span class="swatch" style="background:#000058" title="title of a terminal (A-)"></span></span>
+        #00ff00, #e8ff00, #494534, #272727, #c8c8c0, #000058 (A-). Default is a neutral grey; three more colours as an option.</td></tr>
+      <tr><th>Typography</th><td>Bitmap faces of the game, not identified. The tribute draws four of its own: text, headings, even width, belt.</td></tr>
+      <tr><th>Behavior</th><td>The visitor walks a tram depot and has an errand to finish: a code on a slate, a camera to put to sleep, a keypad, a key. Keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>deus-ex-hud/</code> · <a href="../deus-ex-hud/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Deus Ex the player sees through altered eyes. Grey translucent panels lie over the scene: a body that changes colour part by part, an energy bar beside it, a compass, a column of implant icons and a belt of ten numbered things. Behind it are a bag where each object takes the room of its shape, a skeleton with places for implants, and grey computer windows with a blue title.</p>
+  <h3>How the interactive version works</h3>
+  <p>The visitor is in the depot of Marrow Lane at night. Tram nine needs its route key, which is locked away. White corners hold whatever is within reach. A slate gives the code; a watch panel, opened with a password or with the thaw, puts the camera to sleep; a keypad opens the door. There are other ways: a splicer, a suit of implants, or patience under the sparks. The display, menus and terminals are drawn in the pixels of a 640 × 480 frame. The hooks <code>window.SINEW.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Single frames of <a href="https://archive.org/details/PC_Longplay_215_Deus_Ex">a recording of the unmodified PC game</a> by World of Longplays (second in the file), and images of the <a href="https://store.steampowered.com/app/6910/">store page</a>.</p>
+  <ul class="frames">
+    <li>6270 s: the display at rest, grey, with two implants, one lit, and a message.</li>
+    <li>14460 s: four implants in the column.</li>
+    <li>13200 s: the torso and the energy bar in yellow.</li>
+    <li>150 and 330 s: a call arrives, then a portrait and its text, with a book open below.</li>
+    <li>3720, 3809 and 6721 s: white corners and a label around a door and a terminal.</li>
+    <li>1950, 2040 and 5850 s: the inventory, objects of one to eight cells.</li>
+    <li>5400 and 10620 s: implants, choosing one of two and the usual page.</li>
+    <li>16680 s: health, six parts with their bars.</li>
+    <li>9720 and 3833 s: a note and a newspaper that float over the scene.</li>
+    <li>4080, 4950 and 7740 s: goals and notes, mail, bulletins.</li>
+    <li>4938 and 5670 s: a login, with the box of the hack.</li>
+    <li>6724 to 6736 s: the hack from start to success, and three cameras.</li>
+    <li>10860 and 13680 s: a cash machine before and after the hack.</li>
+    <li>6240 and 21600 s: a keypad.</li>
+    <li>Store images: the same display in grey, teal, violet and cyan.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A-</span> seen in a frame · <span class="lbl lb">B</span> the game’s own published code, read by the dossier in two copies · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> the tribute’s own, or not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Places and sizes of body, bar, compass, column, belt, message and call</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 640 × 480</td></tr>
+<tr><td>Neutral grey panels that lighten the scene; other colours as an option</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording; store images</td></tr>
+<tr><td>Green that turns yellow as a part or the energy goes down</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>curve fitted to nine bars of the hack</td></tr>
+<tr><td>Inventory of 5 × 6 cells, objects of several cells, belt number in the corner</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>1950 and 5850 s</td></tr>
+<tr><td>Half and half figure with places for implants; muscle figure with six bars</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places from the frames, figures our own</td></tr>
+<tr><td>Texts float while the game goes on</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>330, 3833 and 9720 s</td></tr>
+<tr><td>Hack: 10 s to get in, about 25 s in all, one bar</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured by the dossier every half second; the code agrees</td></tr>
+<tr><td>Three cameras with switches; login with a crest; keypad of 3 × 4</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>6736, 4938 and 6240 s</td></tr>
+<tr><td>Messages of 3 s, white flash of 0.4 s on a hit, text that closes when one walks away</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>not timed on the recording</td></tr>
+<tr><td>Thrown out and hurt 3 s after the hack is noticed</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>never seen in a frame</td></tr>
+<tr><td>Red below four tenths of health or energy</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame goes that low</td></tr>
+<tr><td>Depot, story, people, passwords, implants, objects, icons, figures, typefaces, texts</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Tapping a thing to walk to it, moving the bag with the keyboard, the goal below the picture</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>help added by us</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default</td></tr>
+<tr><td>Weapons and ammunition, breath bar, skills, images, conversations with choices</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Breath bar: the dossier did not find it in a frame, so it is left out. Skills and images were seen only in passing.</li>
+<li>Talks and logs: the game has these pages, but no frame was used. Their layout is ours.</li>
+<li>Keypad: the time between the last figure and the answer was not measured. Here it is about one second.</li>
+<li>Calls: how fast the text appears, and how long it stays, was not measured.</li>
+<li>Camera, sparks, use of energy, strength of a hit, walking speed: own rules.</li>
+<li>Speed control of the cameras: replaced by a line that says whether the camera moves.</li>
+<li>Sounds: the dossier has no data on them.</li>
+<li>Second colours: sampled on small, compressed store images.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/deus-ex-hud.md</code></li>
+<li>Recording: <a href="https://archive.org/details/PC_Longplay_215_Deus_Ex">archive.org, PC Longplay 215, Deus Ex</a>, by Ironsharp for World of Longplays (2012)</li>
+<li>Images: <a href="https://store.steampowered.com/app/6910/">Steam, Deus Ex: Game of the Year Edition</a></li>
+<li>Code, read by the dossier: <a href="https://github.com/TheLonerD/shifterdx">Shifter</a> and <a href="https://github.com/TheMarkie/VanillaMatters">Vanilla Matters</a>, two mods that include it</li>
+<li>On the design: <a href="https://www.gamedeveloper.com/design/postmortem-ion-storm-s-i-deus-ex-i-">Warren Spector’s postmortem</a> (2000)</li>
+<li>Documentation post: <a href="deus-ex-hud.md">deus-ex-hud.md</a></li>
+  </ul>
+</section>

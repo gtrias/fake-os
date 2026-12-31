@@ -24,27 +24,9 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--term-green); font-family: var(--mono); overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--term-green); font-family: var(--mono); overflow: hidden; display: flex; flex-direction: column; }
 
-/* fake-os chrome (not film UI) */
-nav.views {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-  display: flex; gap: .75rem; align-items: center;
-  padding: .4rem .75rem;
-  background: rgba(0, 0, 0, .82); border-bottom: 1px solid #103020;
-  font-size: .8rem;
-}
-nav.views .back { color: var(--term-green-dim); text-decoration: none; }
-nav.views .sys { color: var(--term-green-hi); letter-spacing: .08em; }
-nav.views .tabs { display: flex; gap: .4rem; margin-left: auto; }
-nav.views button {
-  font-family: var(--mono); font-size: .75rem; cursor: pointer;
-  background: #04180c; color: var(--term-green); border: 1px solid #1c5c38;
-  padding: .2rem .55rem;
-}
-nav.views button[aria-selected="true"] { background: #0c3a20; color: var(--term-green-hi); }
-nav.views kbd { color: var(--term-green-dim); }
-.stage { position: fixed; inset: 2.4rem 0 0 0; }
+.stage { position: relative; flex: 1; min-height: 0; }
 .view { position: absolute; inset: 0; background: var(--bg); }
 .view[hidden] { display: none; }
 .note {

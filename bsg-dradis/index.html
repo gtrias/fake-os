@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PATROL — homage to Battlestar Galactica, the miniseries (2003) · fiction-os</title>
+<!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, not from the film. -->
+  <nav class="site-bar" aria-label="PATROL screens">
+    <a href="../">← collection</a>
+    <strong>PATROL</strong>
+    <a href="../docs/bsg-dradis.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="again">N New watch</button>
+      <button type="button" id="pause" aria-pressed="false">P Pause</button>
+      <button type="button" id="sound" aria-pressed="false">M Sound off</button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-radar" aria-controls="view-screen">1 Radar <b id="badge-radar"></b></button>
+        <button type="button" role="tab" id="tab-jump" aria-controls="view-screen">2 Jump <b id="badge-jump"></b></button>
+        <button type="button" role="tab" id="tab-damage" aria-controls="view-damage">3 Damage <b id="badge-damage"></b></button>
+        <button type="button" role="tab" id="tab-walls" aria-controls="view-walls">4 Walls <b id="badge-walls"></b></button>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view" id="view-screen" role="tabpanel" aria-label="Radar and jump">
+      <div class="monitor" id="monitor"><div class="glass" id="radarScreen"></div></div>
+      <div class="monitor" id="plotter" hidden><div class="glass" id="plotScreen"></div></div>
+      <div class="post" id="keyPost" hidden></div>
+    </section>
+    <section class="view" id="view-damage" role="tabpanel" aria-labelledby="tab-damage" hidden>
+      <div class="board" id="boardScreen"></div>
+      <div class="plate" id="ventPlate"></div>
+    </section>
+    <!-- Provisional: its only image is a small promotional thumbnail. -->
+    <section class="view" id="view-walls" role="tabpanel" aria-labelledby="tab-walls" hidden>
+      <div class="monitor" id="wallMonitor"><div class="glass" id="wallScreen"></div></div>
+    </section>
+
+    <div class="console">
+      <p class="readout" id="say" role="status" aria-live="polite"></p>
+      <p class="card" id="card"></p>
+      <p class="keys" id="keys-radar">
+        <button type="button" id="prev">← Contact</button>
+        <button type="button" id="next">Contact →</button>
+        <button type="button" id="ask">Q Ask for the word</button>
+        <button type="button" id="ours">F Friend</button>
+        <button type="button" id="foe">H Hostile</button>
+        <button type="button" id="mode">V Flat view</button>
+        <button type="button" id="alert" aria-pressed="false">A Sound the alert</button>
+      </p>
+      <p class="keys" id="keys-jump" hidden>
+        <button type="button" id="key">K Put the key in</button>
+        <button type="button" id="jump">J Jump</button>
+        <button type="button" id="sight">S Take a sight</button>
+        <button type="button" id="confirm">Enter Confirm the position</button>
+      </p>
+      <p class="keys" id="keys-damage" hidden>
+        <button type="button" id="aft">← Section</button>
+        <button type="button" id="fore">Section →</button>
+        <button type="button" id="clear">C Clear the crew</button>
+        <button type="button" id="vent" aria-pressed="false">K Turn the venting key</button>
+      </p>
+      <p class="keys" id="keys-walls" hidden>
+        <button type="button" id="link" aria-pressed="false">L Link the computers</button>
+      </p>
+    </div>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<h1>RUSTLE — tribute to the motion tracker and the terminals of Alien: Isolation</h1>
+<p class="subtitle">A green cone in the dark, a desk that asks for four figures, and a board with less power than one needs</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Alien: Isolation</td></tr>
+      <tr><th>Year</th><td>2014</td></tr>
+      <tr><th>Studio</th><td>Creative Assembly; published by SEGA</td></tr>
+      <tr><th>System</th><td>The hand-held motion tracker, the green terminals and the yellow rewiring console of a space station.</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions and colours are measured on frames (A-), and so are the start sequences; the deck, the rules and the reach of the tracker are ours.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#c0f8c0" title="cone and arcs (A-)"></span><span class="swatch" style="background:#6df874" title="figures (A-)"></span><span class="swatch" style="background:#f2653c" title="lights of the case (A-)"></span><span class="swatch" style="background:#07230a" title="desk, glass (A-)"></span><span class="swatch" style="background:#14bf5e" title="desk, bars (A-)"></span><span class="swatch" style="background:#b6c4aa" title="desk, letters (A-)"></span><span class="swatch" style="background:#54544e" title="board, glass (A-)"></span><span class="swatch" style="background:#e3e78e" title="board, lines (A-)"></span></span>
+        #c0f8c0, #6df874, #f2653c, #07230a, #14bf5e, #b6c4aa, #54544e, #e3e78e, sampled on the corrected frames (A-).</td></tr>
+      <tr><th>Typography</th><td>The game’s typefaces are not named in any source. The tribute draws its own, two weights on a grid of nine rows, after the thin square strokes with cut corners of the frames.</td></tr>
+      <tr><th>Behavior</th><td>The visitor crosses a dark deck with the tracker in hand, reads two desks, finds a code, moves power to the lift and goes up. Everything works by keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>alien-isolation-terminals/</code> · <a href="../alien-isolation-terminals/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Alien: Isolation the player hides from something that hunts by itself. The tracker is the only warning: a small green tube in a black case, held in the left hand. It opens a cone ahead and draws a blurred dot for whatever moves. The station runs on old computers. Green terminals keep letters, voice notes and door controls. A yellow console on a grey screen shares out a power that is never enough. The team’s idea was to stay inside the technology that the film of 1979 imagined.</p>
+  <h3>How the interactive version works</h3>
+  <p>Everybody has left the store deck of the Myrtle depot except the visitor. The lift has no power, and something moves between the crates. It is never shown: it is a dot on the tracker, and the lamps go down where it stands. The first desk has half of a code and says where to find the other half. The code opens the switch room. The board there has nine units and all of them are in use, so something has to be turned off to feed the lift and the lobby door. Each thing turned off changes the walk back.</p>
+  <p>It hears and does not see. Standing still with the tracker down lets it go past. If it finds the visitor, the light goes out, and the visit goes on from the last desk used; it hears a little less each time, so that everybody can finish. A <em>rustle</em> is the small dry noise of something that moves in the dark. The hooks <code>window.RUSTLE.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames from the store page of the game, the manual of the Mac and Linux version, the E3 trailer and three recordings of play that their author uploaded to archive.org. The number is the second.</p>
+  <ul class="frames">
+    <li>Manual: the tracker from near, one contact ahead, 0.59.</li>
+    <li>Manual: the same device in the hand, with the parts of the screen numbered.</li>
+    <li>Store page: the tracker without contacts, a long figure, the goal at the upper right.</li>
+    <li>Store page, Safe Haven: the tracker with a contact, 0.39.</li>
+    <li>Episode 8, 361: the tracker just raised, only its lights.</li>
+    <li>Episode 8, 386: a contact ahead and the lower quarter of the ring lit, 0.47.</li>
+    <li>Episode 1, 346.5 to 348.2: a terminal starts, with its mark, its bar and the grid of blocks.</li>
+    <li>Episode 1, 360, 407.5 and 875: a letter open; the drawer alone; two drawers with a name.</li>
+    <li>Episode 8, 1500.5 to 1522: another mark; refused rows; a voice note playing.</li>
+    <li>Episode 24, 495 to 583: the keypad; a locked drawer; an action.</li>
+    <li>Episode 8, 199 to 211: the rewiring console, from the first flash to the last line.</li>
+    <li>E3 trailer, 17.5 to 24 and 85: company marks and title through a worn tape.</li>
+    <li>Store page, Last Survivor: a television without signal, green.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame, with its source · <span class="lbl lb">B</span> official material or the makers’ words · <span class="lbl lc">C</span> provisional · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Tracker: green glass in a black case, eight orange lights on each side, a red and a white one</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>FER_tracker, E8 386 s</td></tr>
+<tr><td>Cone of 41 degrees to each side, double outer arc, three inner spokes, three dashed arcs</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on FER_tracker</td></tr>
+<tr><td>A blurred dot for what moves ahead; a lit quarter of a ring for what moves beside or behind</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E8 386 s; the manual says the same (B)</td></tr>
+<tr><td>What keeps still does not show; the figure goes down as it comes near; the device can be heard</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>manual</td></tr>
+<tr><td>Bar on the edge of the glass that points to the goal</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>seen above, left, right and below; meaning from the manual (B)</td></tr>
+<tr><td>On raising it, only the lights and the bar show for about 0.25 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E8 361 s</td></tr>
+<tr><td>Two boxes and three labels show only with a contact; without one, the figure is longer</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>true in the frames downloaded; the meaning is not known</td></tr>
+<tr><td>Desk start: mark and bar about 2.25 s, a grid of blocks 0.25 s, then the menu</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E1 346 to 348.5 s, E8 1500 s</td></tr>
+<tr><td>Desk: title bar, four drawers, titles, message, order strip</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E1 360 s; the order of the drawers changes from desk to desk</td></tr>
+<tr><td>Refused rows, sealed drawer, keypad of ten keys, voice notes with a counter</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E8 1516 and 1522 s; E24 510 and 521 s</td></tr>
+<tr><td>Board: yellow on grey, two by two systems with their cost, 0 left and 9/13 at the start</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E8 204 s</td></tr>
+<tr><td>Board start: flash, mark behind bands, flash, empty menu</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E8 199 to 203.5 s</td></tr>
+<tr><td>Opening marks: noise, ghosts, a band across, strips that come together</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>E3 trailer, 17.5 to 24 s; this is a trailer, not the start of the game</td></tr>
+<tr><td>The tape look was made with real tapes, a small television and magnets</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>Jon McKellan, in GamesRadar and PC Gamer</td></tr>
+<tr><td>Reach of the tracker, unit of the figure, pace of the dot</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>not measured in any source; ours</td></tr>
+<tr><td>What each system of the board does here, and the budget of 9 shared by two places</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>in the frames, what is left and what is used always add up to 9</td></tr>
+<tr><td>Name, depot, people, letters, codes, marks, plan of the deck, typefaces</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the game’s sound is not measured</td></tr>
+<tr><td>Emergency station where one saves</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: it has no screen</td></tr>
+<tr><td>Access tuner, map and door panel</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: small devices outside the three main screens</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Pace of the dot and of the ticks: the dossier could not measure it. Here it goes faster as the thing comes near.</li>
+<li>Meaning of the boxes 1 and 2 and of the three labels of the tracker: not known. Ours say ahead, beside and behind.</li>
+<li>Sound: no source could be measured, so all of it is ours.</li>
+<li>The left end of the title bar and the first drawer: covered in every recording by the camera of the player.</li>
+<li>The plan on the right of the board: the frame shows only its left part. The tribute draws the plan of its own deck in the same lines.</li>
+<li>The glass of the terminals is curved in the game and flat here.</li>
+<li>The dark deck: drawn by the page at low resolution. It is a place for the tracker, not a copy of a room.</li>
+<li>Not built: the emergency station, which has no screen; the access tuner; the map.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/alien-isolation-terminals.md</code></li>
+<li>Manual of the Mac and Linux version, Feral Interactive: <a href="https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/">index</a>, <a href="https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/motion_tracker.jpg">tracker</a>, <a href="https://www.feralinteractive.com/en/manuals/alienisolation/latest/steam/game_screen.png">game screen</a></li>
+<li>Steam: <a href="https://store.steampowered.com/app/214490/">store page</a>, <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/ss_90419f0e549d54138abfeb3c7b78e4b5427afdb0.1920x1080.jpg">tracker</a>, <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282514/ss_5a5c3e8b2c8e7a1c1209c310ab95a020eb590cd4.1920x1080.jpg">tracker in Safe Haven</a>, <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282510/ss_5913f447083525de6e928b21d9102cf51fce7508.1920x1080.jpg">television in Last Survivor</a>, <a href="https://video.akamai.steamstatic.com/store_trailers/214490/21896/55e5a17d6114f3213c209e1dc68271b27edb4417/1750481001/hls_264_master.m3u8">E3 trailer</a></li>
+<li>Recordings of play by Notlad, archive.org: <a href="https://archive.org/details/alien-isolation-ep-1-co-captin-approves">episode 1</a>, <a href="https://archive.org/details/alien-isolation-ep-8-hes-right-above-me">episode 8</a>, <a href="https://archive.org/details/alien-isolation-ep-24-a-server-farm-friend">episode 24</a></li>
+<li>GamesRadar, <a href="https://www.gamesradar.com/why-detail-king-alien-isolation/">Why detail is king in Alien: Isolation</a></li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/the-making-of-horror-masterpiece-alien-isolation-it-was-a-giddy-exhausting-intense-time/">The making of Alien: Isolation</a></li>
+<li>TechRadar, <a href="https://www.techradar.com/news/gaming/the-technology-of-fear-how-alien-isolation-will-scare-you-back-to-the-1970s-1267946">The technology of fear</a></li>
+<li>Documentation post: <a href="alien-isolation-terminals.md">alien-isolation-terminals.md</a></li>
+  </ul>
+</section>

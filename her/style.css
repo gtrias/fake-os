@@ -1,4 +1,4 @@
-/* ONA — palette and chrome. The tribute's own warm palette (dossier
+/* WAVE — palette and chrome. The tribute's own warm palette (dossier
    recommendation): provisional, not the values measured on the clip's
    frames (I). The screen shows no text (A-): Quicksand is only
    for the chrome and for the simulated voice subtitles. */
@@ -12,7 +12,6 @@
   --icon-red: #b8432a;
   --ink: #4a382c;
   --muted: #8a7663;
-  --line: rgba(74, 56, 44, 0.28);
   --sans: "Quicksand", "Trebuchet MS", sans-serif; /* (I) provisional substitute */
 }
 * { box-sizing: border-box; }
@@ -27,39 +26,8 @@ body {
   line-height: 1.5;
 }
 
-/* ---- chrome (not system UI) ---- */
-.views {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.55rem 1rem;
-  background: var(--cream);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.85rem;
-}
-.views .back { color: var(--icon-red); text-decoration: none; }
-.views .sys { font-weight: 600; }
-.tabs { display: flex; gap: 0.4rem; margin-left: auto; }
-.tabs button,
-.replay {
-  font: inherit;
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.22rem 0.8rem;
-  cursor: pointer;
-}
-.tabs button[aria-selected="true"] {
-  background: var(--panel);
-  border-color: var(--panel);
-  color: var(--trace);
-}
-kbd { font: inherit; opacity: 0.55; }
-.sound { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); }
-
 /* ---- stage and screen ---- */
-.stage { flex: 1; display: grid; min-height: 0; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
 .view {
   display: flex;
   flex-direction: column;
@@ -72,6 +40,7 @@ kbd { font: inherit; opacity: 0.55; }
 .screen {
   position: relative;
   width: min(92vw, 1080px);
+  max-width: 100%;
   height: min(76vh, 680px);
   background: var(--cream);
   border-radius: 6px;

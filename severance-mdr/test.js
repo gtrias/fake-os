@@ -46,12 +46,13 @@ function boot({ width = 1280, reduced = false } = {}) {
   Object.assign(win, { innerWidth: width, devicePixelRatio: 1,
     matchMedia: () => ({ matches: reduced, addEventListener() {} }) });
   const sandbox = {
-    window: win, Math, Map, Set, Promise, console,
+    window: win,
     document: { body, getElementById: get, createElement: (t) => new El(t) },
     requestAnimationFrame: (fn) => frames.push(fn),
   };
-  vm.runInNewContext(source, sandbox, { filename: "app.js" });
-  const G = win.GARBELL, S = G.state;
+  /* in a vm context every use of a global, Math for one, is far slower */
+  vm.compileFunction(source, Object.keys(sandbox), { filename: "app.js" })(...Object.values(sandbox));
+  const G = win.SIEVE, S = G.state;
   const page = {
     G, S, get, body, frames,
     key: (key, extra = {}) => win.fire("keydown", { key, target: body, ...extra }),
@@ -79,17 +80,17 @@ function boot({ width = 1280, reduced = false } = {}) {
 {
   const p = boot();
   assert.strictEqual(p.S.view, "index");
-  assert.ok(p.text().includes("Siurana"), "the open card shows its file name");
+  assert.ok(p.text().includes("Settle"), "the open card shows its file name");
   p.key("ArrowDown");
   p.key("ArrowDown");                       /* ignored while a card falls */
   p.run(500);
-  assert.strictEqual(p.G.FILES[p.S.file], "Tavertet");
-  assert.match(p.live(), /Tavertet/);
+  assert.strictEqual(p.G.FILES[p.S.file], "Tintern");
+  assert.match(p.live(), /Tintern/);
   p.key("ArrowUp"); p.run(500);
   p.get("screen").fire("wheel", { deltaY: -100, timeStamp: 1000 }); p.run(500);
-  assert.strictEqual(p.G.FILES[p.S.file], "Rupit", "the wheel turns the cards");
+  assert.strictEqual(p.G.FILES[p.S.file], "Rydal", "the wheel turns the cards");
   p.drag(800, 700, 800, 400); p.run(500);
-  assert.strictEqual(p.G.FILES[p.S.file], "Prades", "an upward drag turns back");
+  assert.strictEqual(p.G.FILES[p.S.file], "Penrith", "an upward drag turns back");
   p.S.file = p.G.FILES.length - 1;
   p.key("ArrowDown"); p.run(500);
   assert.strictEqual(p.S.file, 0, "the index is a wheel: it wraps");
@@ -101,11 +102,11 @@ function boot({ width = 1280, reduced = false } = {}) {
   p.key("Enter");
   assert.strictEqual(p.S.view, "refine");
   let t = p.text();
-  assert.ok(t.includes("Siurana") && t.includes("0% Complete"), "header of the open file");
+  assert.ok(t.includes("Settle") && t.includes("0% Complete"), "header of the open file");
   for (const n of ["01", "02", "03", "04", "05"]) assert.ok(t.includes(n), "box " + n);
   assert.ok(t.some((s) => /^0x[0-9A-F]{6}\s:\s0x[0-9A-F]{6}$/.test(s)), "two hexadecimal values");
 
-  assert.match(p.live(), /File Siurana open\. 0% complete\./);
+  assert.match(p.live(), /File Settle open\. 0% complete\./);
   assert.strictEqual(/Group found/.test(p.live()), p.S.groups.some((g) => g.hot), "a group under the first cursor is announced");
 
   /* Enter away from any group does nothing */
@@ -239,7 +240,7 @@ function boot({ width = 1280, reduced = false } = {}) {
   const p = boot({ reduced: true });
   assert.strictEqual(p.frames.length, 0, "no animation loop");
   p.key("ArrowDown");
-  assert.strictEqual(p.G.FILES[p.S.file], "Tavertet");
+  assert.strictEqual(p.G.FILES[p.S.file], "Tintern");
   p.key("Enter");
   for (let i = 0; i < 15; i++) { p.key("n"); p.key("Enter"); }
   assert.strictEqual(p.S.view, "done");

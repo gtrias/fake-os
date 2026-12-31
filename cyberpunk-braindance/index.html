@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAZE — a recall editor and a lock · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT game UI. -->
+  <nav class="site-bar" aria-label="HAZE screens">
+    <a href="../">← collection</a>
+    <strong>HAZE</strong>
+    <a href="../docs/cyberpunk-braindance.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="group" aria-label="Screens">
+        <button type="button" id="tab-editor" aria-pressed="true">Recall editor <kbd>F1</kbd></button>
+        <button type="button" id="tab-lock" aria-pressed="false">Lock <kbd>F2</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <!-- Positions are pixels of the 1920x1080 frames: --x --y --w --h. Under 860 px
+       of width the same pieces stack (style.css). -->
+  <main class="frame" id="frame">
+    <h1 class="sr-only">HAZE, a recall editor and a lock</h1>
+
+    <!-- ============ S1. The recording editor ============ -->
+    <section class="stage editor" id="editor" data-layer="visual" aria-label="Recall editor">
+      <div class="scene">
+        <canvas id="view" width="800" height="450" role="img" aria-label="The recording: a bakery at night. Drag to look around."></canvas>
+        <div class="shade" aria-hidden="true"></div>
+        <svg class="aim" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45"/><circle r="27"/><path d="M-27 0A27 27 0 0 0 27 0Z"/><circle r="1.5" class="pin"/><circle r="36" class="ring" id="ring" pathLength="100"/></svg>
+        <div id="marks"></div>
+        <p class="said" id="said"></p>
+        <p class="over" id="over" hidden><span aria-hidden="true">■</span> END OF MEMORY</p>
+      </div>
+
+      <header class="tl at" style="--x:28;--y:20">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12ZM6 12h12M8.5 9h7M8.5 15h7"/></svg>
+        <p class="sys">RECALL EDITOR</p>
+        <p class="lay"><span>LAYER:</span> <b id="layer">VISUAL</b></p>
+        <div class="fine" aria-hidden="true"><p>● 04 11 &nbsp; OVEN 2 &nbsp; 82.1 &nbsp; FLOUR 1.27</p><i></i><i></i></div>
+      </header>
+
+      <div class="time at" id="time" style="--x:447;--y:40;--w:1048;--h:160" role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0"><svg id="track" aria-hidden="true"></svg></div>
+
+      <div class="tr at" style="--x:1528;--y:20">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M8 9h3M13 9h3M8 13h8M8 16h8"/></svg>
+        <p class="job">THE MISSING STARTER</p>
+        <p class="goal" id="goal">Play the recording.</p>
+        <p class="extra" id="extra" hidden>Open the message on the phone. [Optional]</p>
+      </div>
+
+      <div class="pane at" id="data" style="--x:1377;--y:404;--w:426;--h:294" hidden>
+        <div class="heads"><button type="button" id="tab-data" aria-pressed="true">DATA</button><button type="button" id="tab-clues" aria-pressed="false">CLUES <kbd>Z</kbd></button></div>
+        <div id="sheet">
+          <p class="small">SCAN RESULTS</p><p class="name" id="d-name"></p>
+          <p class="small">WHAT IT SAYS</p><p class="note" id="d-note"></p>
+          <p class="foot"><span id="d-layer"></span> <b id="d-kind"></b></p>
+        </div>
+        <ul id="clues" hidden></ul>
+      </div>
+
+      <figure class="cam at" id="cam" style="--x:37;--y:277;--w:750;--h:461" hidden>
+        <figcaption>STREET 04 <button type="button" id="cam-close" aria-label="Close the street camera">×</button></figcaption>
+        <svg id="street" viewBox="0 0 750 426" role="img" aria-label="Street camera: a dry street at night, with a van parked under a lamp"></svg>
+        <p class="load" id="cam-load">LOADING <span id="cam-n">0%</span><i id="cam-bar"></i></p>
+      </figure>
+
+      <div class="help" id="help" hidden>
+        <div class="tip at" style="--x:87;--y:208;--w:446;--h:205">
+          <p>THE LAYER YOU ARE ON</p>
+          <ul><li data-l="visual"><i></i>Visual: what was seen</li><li data-l="thermal"><i></i>Thermal: what was warm</li><li data-l="audio"><i></i>Audio: what was heard</li></ul>
+        </div>
+        <div class="tip far at" style="--x:1243;--y:208;--w:580;--h:490">
+          <p>A hatched section means there is something to scan at that time, in that layer. Where two sections cross, the track is solid.</p>
+          <svg id="sample" viewBox="0 0 448 120" aria-hidden="true"></svg>
+          <p>Hold the marker, or hold F. Drag or use the arrows to look around, and W A S D to walk. A scanned clue leaves the track.</p>
+        </div>
+      </div>
+
+      <p class="guide" id="guide" role="status"></p>
+
+      <div class="keys at" style="--x:1574;--y:726" role="group" aria-label="Controls">
+        <button type="button" data-do="help"><kbd>H</kbd><span id="help-word">Help</span></button>
+        <button type="button" id="hold-scan" data-hold="scan"><kbd>F</kbd>[Hold] Scan</button>
+        <button type="button" data-do="play"><kbd class="space"></kbd>Play/Pause</button>
+        <button type="button" id="hold-ff" data-hold="ff"><kbd>E</kbd>[Hold] Fast Forward</button>
+        <button type="button" id="hold-rew" data-hold="rew"><kbd>Q</kbd>[Hold] Rewind</button>
+        <button type="button" id="hold-restart" data-hold="restart"><kbd>R</kbd>[Hold] Restart</button>
+        <button type="button" id="playback" data-do="playback" aria-pressed="false"><kbd>V</kbd>Playback Mode</button>
+        <button type="button" data-do="layer"><kbd>L</kbd>Switch Layer</button>
+        <p aria-hidden="true">FEED 04:11:26</p>
+      </div>
+    </section>
+
+    <!-- ============ S2. The code matrix ============ -->
+    <section class="stage lock" id="lock" aria-label="Lock" hidden>
+      <svg class="lines" id="lines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div class="band" aria-hidden="true"></div>
+      <p class="maker at" style="--x:39;--y:46">ORLA LOCKS</p>
+
+      <div class="clock at" style="--x:205;--y:189;--w:574;--h:62"><p>TIME BEFORE LOCKOUT</p><b id="left">30.00</b><i><i id="left-bar"></i></i></div>
+      <div class="buffer at" style="--x:820;--y:133"><p>BUFFER</p><ol id="buffer"></ol></div>
+
+      <div class="table at" id="table" style="--x:206;--y:291;--w:570">
+        <p class="cap"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M0 0H11L0 11ZM14 0H25V11ZM0 14L11 25H0ZM25 14V25H14Z"/></svg>CODE TABLE</p>
+        <div class="grid" id="grid" role="group" aria-label="Code table, five by five"></div>
+      </div>
+
+      <div class="wanted at" style="--x:820;--y:289;--w:925">
+        <p class="cap"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M1 1H25V9H1ZM1 13H11V25H1ZM15 13H25V25H15Z"/></svg>SEQUENCES THAT OPEN IT</p>
+        <ul id="wanted"></ul>
+      </div>
+
+      <div class="result at" id="result" style="--x:174;--y:292;--w:634;--h:487" hidden>
+        <div class="fill" id="fill"></div>
+        <div class="log" id="log"></div>
+        <p class="verdict" id="verdict" role="status"></p>
+        <button type="button" id="leave">LEAVE THE LOCK</button>
+      </div>
+
+      <div class="tip lockhelp at" id="lockhelp" style="--x:1160;--y:600;--w:540;--h:300" hidden>
+        <p>Pick the first code from the top row. The next one comes from the column of the last pick, then from its row, and so on.</p>
+        <p>Codes go to the buffer in order. A sequence opens when it appears there in one piece. The clock starts with the first pick.</p>
+      </div>
+
+      <div class="keys at" style="--x:1163;--y:994" role="group" aria-label="Controls">
+        <span><kbd>↔</kbd><kbd>↕</kbd>MOVE</span>
+        <button type="button" data-do="pick"><kbd>↵</kbd><kbd>F</kbd>SELECT CODE</button>
+        <button type="button" data-do="help"><kbd>H</kbd>HELP</button>
+        <button type="button" data-do="close"><kbd>C</kbd><kbd class="esc">ESC</kbd>CLOSE</button>
+      </div>
+      <div class="level at" style="--x:420;--y:990" role="group" aria-label="Kind of lock">
+        <button type="button" id="level0" data-level="0" aria-pressed="true">ONE SEQUENCE</button><button type="button" id="level1" data-level="1" aria-pressed="false">THREE SEQUENCES</button>
+      </div>
+      <div class="hand" id="hand" aria-hidden="true"></div>
+    </section>
+    <div class="veil" id="veil" aria-hidden="true"></div>
+  </main>
+
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

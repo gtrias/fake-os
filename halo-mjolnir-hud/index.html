@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPROUT — a shield that grows back · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation, buttons and status line are fake-os chrome, not game UI. -->
+  <nav class="site-bar" aria-label="SPROUT screens">
+    <a href="../">← collection</a>
+    <strong>SPROUT</strong>
+    <a href="../docs/halo-mjolnir-hud.html">sheet</a>
+    <div class="site-bar-tools">
+      <span>
+        <button type="button" id="tab-field" data-do="field" aria-pressed="true">Salt works <kbd>F1</kbd></button>
+        <button type="button" id="tab-wake" data-do="wake" aria-pressed="false">Waking <kbd>F2</kbd></button>
+        <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">SPROUT</h1>
+    <div class="stage" id="stage">
+      <canvas id="scene" width="1280" height="720" role="img" aria-label="The view from inside the suit"></canvas>
+      <div class="glass" aria-hidden="true">
+        <svg id="gun" viewBox="1040 580 880 500"></svg>
+        <div id="flash"></div>
+        <svg id="ammo" viewBox="44 24 250 100"></svg>
+        <svg id="vitals" viewBox="1608 24 250 64"></svg>
+        <svg id="tracker" viewBox="64 860 178 178"></svg>
+        <svg id="reticle" viewBox="900 480 120 120"></svg>
+        <svg id="way" viewBox="-22 -22 44 44" style="display: none"><path d="M-12 -11L18 0L-12 11L-6 0Z"/></svg>
+        <div id="notes"></div>
+        <div id="prompt"></div>
+      </div>
+      <div id="dark" aria-hidden="true"></div>
+    </div>
+
+    <p class="status" id="status" role="status"></p>
+
+    <div class="deck" id="deck-field" role="group" aria-label="Salt works">
+      <div class="pad">
+        <button type="button" data-hold="turnLeft" aria-label="Turn left">↶ <kbd>←</kbd></button>
+        <button type="button" data-hold="ahead" aria-label="Walk ahead">▲ <kbd>W</kbd></button>
+        <button type="button" data-hold="turnRight" aria-label="Turn right">↷ <kbd>→</kbd></button>
+        <button type="button" data-hold="stepLeft" aria-label="Step left">◀ <kbd>A</kbd></button>
+        <button type="button" data-hold="back" aria-label="Walk back">▼ <kbd>S</kbd></button>
+        <button type="button" data-hold="stepRight" aria-label="Step right">▶ <kbd>D</kbd></button>
+      </div>
+      <div class="acts">
+        <button type="button" class="go" data-hold="fire">Fire <kbd>Space</kbd></button>
+        <button type="button" data-do="reload">Refill <kbd>R</kbd></button>
+        <button type="button" data-do="jar">Throw jar <kbd>G</kbd></button>
+        <button type="button" data-do="swap">Change tool <kbd>Q</kbd></button>
+        <button type="button" data-do="hit">Take a hit <kbd>H</kbd></button>
+        <button type="button" data-do="restart">Start over <kbd>X</kbd></button>
+      </div>
+    </div>
+
+    <div class="deck" id="deck-wake" role="group" aria-label="Waking" hidden>
+      <div class="pad">
+        <button type="button" data-hold="turnLeft" aria-label="Look left">◀ <kbd>←</kbd></button>
+        <button type="button" data-hold="lookUp" aria-label="Look up">▲ <kbd>↑</kbd></button>
+        <button type="button" data-hold="turnRight" aria-label="Look right">▶ <kbd>→</kbd></button>
+        <button type="button" data-hold="ahead">Walk <kbd>W</kbd></button>
+        <button type="button" data-hold="lookDown" aria-label="Look down">▼ <kbd>↓</kbd></button>
+        <button type="button" data-hold="back">Back <kbd>S</kbd></button>
+      </div>
+      <div class="acts">
+        <button type="button" class="go" id="next" data-do="next" aria-disabled="true">Continue <kbd>Enter</kbd></button>
+        <button type="button" id="invert" data-do="invert" aria-pressed="false">Reverse up and down <kbd>Y</kbd></button>
+        <button type="button" data-do="restart">Wake again <kbd>X</kbd></button>
+      </div>
+    </div>
+
+    <details>
+      <summary>How it works</summary>
+      <p>You are a warden of the salt works, inside a SPROUT suit. Some of the walking rakes have gone astray and throw hot sparks. Drag across the picture to turn; tap a point to turn to it and fire a short burst.</p>
+      <p>The bar at the upper right is the shield. It empties from the left. When it is gone its outline blinks red, and the next sparks take the lamps below it, which are your health. Stay out of trouble for four and a half seconds and the shield grows back; the lamps do not. Crates bring rivets, jars, mending, and a double charge for the shield.</p>
+      <p>The disc at the lower left shows who moves within 15 metres: yellow for wardens, red for strays. Whoever stands still is not there.</p>
+    </details>
+  </main>
+  <script src="suit.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

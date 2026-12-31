@@ -1,0 +1,103 @@
+<h1>CARAPACE — tribute to the suit display of Half-Life</h1>
+<p class="subtitle">Amber figures laid over the scene, without a frame, that light up when they change</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Half-Life</td></tr>
+      <tr><th>Year</th><td>1998</td></tr>
+      <tr><th>Studio</th><td>Valve</td></tr>
+      <tr><th>System</th><td>The display of the protective suit that the player finds and puts on (A-). Who designed it is not known.</td></tr>
+      <tr><th>Status</th><td>Provisional: places and colours are measured on images (A-); thresholds and times come from the code that Valve publishes (B); works, tools, texts and voice are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#ffa000" title="display (B)"></span><span class="swatch" style="background:#643f00" title="display at rest, added to the scene (B)"></span><span class="swatch" style="background:#fa0000" title="low health (B)"></span><span class="swatch" style="background:#ff1010" title="lamp, low battery (B)"></span><span class="swatch" style="background:#00a000" title="ammunition bar in the columns (B)"></span><span class="swatch" style="background:#d88030" title="new letter in the texts (A-)"></span></span>
+        #ffa000, at rest #643f00, #fa0000, #ff1010, #00a000 (B); #d88030 (A-). The display is added to the scene, so it looks yellower on a light wall.</td></tr>
+      <tr><th>Typography</th><td>Figures of the game are small pictures, not a typeface. The tribute draws its own. The letter of the texts is not identified; a similar one of the system is used.</td></tr>
+      <tr><th>Behavior</th><td>A short walk after an accident in a geothermal works. The visitor finds the suit, breaks planks, plugs steam leaks, earths live water, crosses above gas, lowers a bridge and leaves by the hoist, by keyboard, mouse or touch. Health, energy and tools have to last. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>half-life-hev/</code> · <a href="../half-life-hev/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Half-Life, the display belongs to a suit. Until the player finds it there is nothing on the picture; then everything appears at once, and the suit begins to speak. Three groups of amber figures lie over the scene, with no panel behind them: health with a cross, the energy of the suit with a figure that fills from the feet up, and ammunition. Each one lights up when it changes and goes dim again in five seconds. Red is kept for danger.</p>
+  <h3>How the interactive version works</h3>
+  <p>CARAPACE is a field suit in the Deepwell Geothermal Works, a place of our own. The display uses the intensities, thresholds and times of the published code, and is added to the picture as light. The keys 1 to 5 open the columns of tools; the same key goes down a column, and a click takes the tool. The line under the picture, which says what to do next, and the buttons are help added by us. The hooks <code>window.CARAPACE.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Store images of <a href="https://store.steampowered.com/app/70/">Half-Life</a> and frames of <a href="https://archive.org/details/hl1part1">a recording uploaded by its author</a>, with the second.</p>
+  <ul class="frames">
+    <li>Store: the whole display, 94 of health, 54 of energy, 4 and 75 of ammunition, and the red mark of a blow from the front.</li>
+    <li>Store: 88 and 16, with a hand tool and no ammunition; the same red mark.</li>
+    <li>Store: 78 and 35, 41 and 176; the lamp in red.</li>
+    <li>Store: 99 of health, magazine and reserve at zero.</li>
+    <li>Recording, 3 s: the title, grey, in the middle of a black picture.</li>
+    <li>6 s: the name of the place, written letter by letter; the new letters are orange.</li>
+    <li>14.5 s: the first name of the credits, at the lower left.</li>
+    <li>504.5 s: the suit on its stand, and no display.</li>
+    <li>504.75 s: the whole display, with 100 and 0.</li>
+    <li>508 s: the lamp lit, with its beam.</li>
+    <li>514 s: energy 15, and the picture of the thing just taken at the right.</li>
+    <li>1617.75, 1745.5 and 1751.25 s: the five columns, with the fifth, the first and the third open.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame · <span class="lbl lb">B</span> material published by the studio · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Places and sizes of health, energy, ammunition and lamp; no panel behind them</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store images, 1024 x 768; they agree with the formulas of the code</td></tr>
+<tr><td>Amber #ffa000 added to the scene, at 100 of 255 at rest</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>the store image with 99 of health adds the same amount</td></tr>
+<tr><td>Up to 228 when health or energy change, 200 for ammunition; back to 100 in 5 s</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>published client code</td></tr>
+<tr><td>Red from 25 of health down, at full strength from 15; lamp red under a fifth of battery</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>code; the red lamp is also in a store image, red health is not</td></tr>
+<tr><td>Five columns: cells of 20 px every 25, wide open one, corners, green bar</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 1617.75, 1745.5 and 1751.25 s</td></tr>
+<tr><td>The same key goes down the column; a click takes the tool; it never closes by itself</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>published client code</td></tr>
+<tr><td>Red wedge for a blow from the front</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>two store images; 0.3 s at most (B); own drawing</td></tr>
+<tr><td>The wedges of the other three sides</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>places from the code; no frame shows them, so they are the front one, turned</td></tr>
+<tr><td>Signs of what hurts: place, blink of 1.57 s, two seconds at least</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>published client code; the drawings are ours</td></tr>
+<tr><td>Things taken appear at the right and fade in 5 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 514 s; times from the code (B)</td></tr>
+<tr><td>The display appears at once with the suit; the first cell goes from 0 to 15</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 504.5–504.75 and 512–514 s</td></tr>
+<tr><td>Voice: queue of four, 3.5 s between sentences, no repeating</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>published server code</td></tr>
+<tr><td>Energy takes 80 % of a blow, at half price; falls hurt above 580 units a second</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>published server code</td></tr>
+<tr><td>Texts of the ride: title, place letter by letter, one name every 3 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 0.5–20 s; own texts and names</td></tr>
+<tr><td>Letter of the texts</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>similar, not identified</td></tr>
+<tr><td>Name CARAPACE, works, crew, tools, suit, figures, cross, silhouette, lamp, signs, words of the voice</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Words of the voice written on the picture; line of help; warnings on entering a place</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>added by us; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis and the voice of the browser, off by default; not in the game</td></tr>
+<tr><td>Secondary ammunition, radiation counter, the other nine signs, enemies</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+<tr><td>Display of Half-Life 2 (2004): pale yellow, with panels and labels</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built; mentioned for contrast</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Marks of a blow from the right, the left and behind: no permitted frame shows them. Place and time come from the code, the shape from the front one.</li>
+<li>Signs of heat, current and gas: no permitted frame shows any. Their size is a guess.</li>
+<li>Health in red: colour and thresholds come from the code only.</li>
+<li>Place of the energy group: the images have it at a fifth of the width, the code of today a little further left. The images are followed.</li>
+<li>Voice: the length of the welcome is not measured, and its words are not copied. Here it says two sentences of our own.</li>
+<li>Strength of steam, current and gas, the time of a refill and the walking speed: chosen for this walk.</li>
+<li>Narrow screens: no frame shows one.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/half-life-hev.md</code></li>
+<li>Images: Steam, <a href="https://store.steampowered.com/app/70/">Half-Life</a>, <a href="https://store.steampowered.com/app/280/">Half-Life: Source</a></li>
+<li>Recording: archive.org, <a href="https://archive.org/details/hl1part1">Half-Life Gameplay – Part 1 – No Commentary</a>, uploaded by its author</li>
+<li>Code: <a href="https://github.com/ValveSoftware/halflife">ValveSoftware/halflife</a>, folders <code>cl_dll</code> and <code>dlls</code>; read for numbers, not used</li>
+<li>For contrast: Steam, <a href="https://store.steampowered.com/app/220/">Half-Life 2</a></li>
+<li>Documentation post: <a href="half-life-hev.md">half-life-hev.md</a></li>
+  </ul>
+</section>

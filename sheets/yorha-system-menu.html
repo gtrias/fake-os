@@ -1,0 +1,99 @@
+<h1>TWILL — tribute to the system menu of NieR:Automata</h1>
+<p class="subtitle">A pale menu with a fine weave, a column of chips with little room, and a machine that mends nets</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>NieR:Automata</td></tr>
+      <tr><th>Year</th><td>2017</td></tr>
+      <tr><th>Studio</th><td>PlatinumGames; published by Square Enix (B)</td></tr>
+      <tr><th>System</th><td>The system menu, its plug-in chips, the start-up check, the display and the hacking game. The interface is by Hisayoshi Kijima, who also designed the machines of the game (B).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours and the times of the menu are measured on frames (A-, B). The sound was not studied, and what no frame shows is a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#e9e4bd" title="ground (A-)"></span><span class="swatch" style="background:#fcf9cc" title="panels (A-)"></span><span class="swatch" style="background:#524e43" title="headers (A-)"></span><span class="swatch" style="background:#c8c0a0" title="tabs (A-)"></span><span class="swatch" style="background:#c86048" title="accent (B)"></span><span class="swatch" style="background:#280048" title="dots (A-)"></span><span class="swatch" style="background:#c07038" title="warm dots (B)"></span></span>
+        #e9e4bd, #fcf9cc, #524e43, #c8c0a0, #c86048, #280048, #c07038, sampled on the frames (A-, B).</td></tr>
+      <tr><th>Typography</th><td>A light, even sans serif with much space between letters. No source names it. The tribute uses Zen Kaku Gothic New.</td></tr>
+      <tr><th>Behavior</th><td>The visitor looks after Tack, a machine that mends the hail net of an orchard. It reads the archive, chooses which chips fit in the column, undoes three knots of growing difficulty and closes five holes of the net. By keyboard, mouse and touch, with an easy mode. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>yorha-system-menu/</code> · <a href="../yorha-system-menu/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In NieR:Automata the player is an android, and the menu is the inside of its head. Seven tabs lead to maps, objects, weapons and records. The skills are chips, and they share one column of storage. Even the bars and the small map on the display are chips, so they can be taken out. The director asked for a warm beige, and Kijima softened a black and white prototype until it had one (B). The weave and the dark corners imitate a curved monitor (B).</p>
+  <h3>How the interactive version works</h3>
+  <p>TWILL is named after a strong cloth with slanted lines, the kind that is worth mending. After the start-up check, the menu opens on the map, and “Do the next thing” always leads to the next step. Tack was hit by lightning while it held a pole, and three knots took its sight, its voice and its memory. Each knot is a short game seen from above: go round, avoid the dots, stitch the middle. A mended part comes back as a chip, and it only works in the column. There is not room for everything, so something else must leave, and the next knot feels it. With the three parts in place, Tack can close the net before the hail. The operating chip can be taken out too. The menu warns first, and the visit ends quietly; one key puts the chip back. The hooks <code>window.TWILL.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Stills and 60 fps clips from <a href="https://interfaceingame.com/games/nierautomata/">Interface In Game</a> (<code>iig</code>), images by the interface designer on the <a href="https://www.platinumgames.com/official-blog/article/9624">PlatinumGames blog</a> (<code>pg</code>), and single frames of a recording by <a href="https://archive.org/details/PS4_Longplay_NieR_Automata_EU">World of Longplays</a> (<code>wl</code>, part and second).</p>
+  <ul class="frames">
+    <li>iig items, map, intel and settings: four sections of the menu, with seven tabs in three of them.</li>
+    <li>iig “Using an item”, 0.90 to 2.35 s: the menu opens. At 2.90 to 4.45 s two tabs change, and at 10.50 to 10.75 s it closes.</li>
+    <li>iig “Weapons”: three columns, and a small window beside a row.</li>
+    <li>iig skills-chips, pg color_plugin and wl part 3, 3240: the column of chips, its colours and its locked end.</li>
+    <li>iig loading and wl part 3, 4140: the start-up check, complete and half written.</li>
+    <li>wl part 3, 4102 and 4121: the transport screen and a question with two answers.</li>
+    <li>pg color_HUD, wl part 3, 8700, iig dialoge, items-obtained and level-up: the display, a conversation and signs.</li>
+    <li>iig “Boss intro”, 0.4 to 2.1 s: the warning band opens, folds into a line and goes up.</li>
+    <li>pg color_hacking_concept and wl part 4, 2630 to 2667: three hacking games and the sign at the end.</li>
+    <li>wl part 4, 1164 to 1196: the dark board where sight and voice are recovered.</li>
+    <li>pg UI_exit, UI_koware_menu and UI_koware_HUD, and iig hud-damaged: the closing cut, and the broken menu and displays.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame of the game · <span class="lbl lb">B</span> material or words of the studio · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Menu: ground, weave of 7 px, seven tabs, two bands, big title with an echo, three panels, help bar</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>positions measured at 1920 × 1080; own names, icons, pointer and pattern of the bands</td></tr>
+<tr><td>Opening in 1.4 s: red and cyan with lines, triangles of 240 × 120 px, bands, tabs, panels; closing in 0.25 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>measured on the clip at 60 fps, ±0.05 s</td></tr>
+<tr><td>Titles and rows that settle letter by letter; the chosen row fills from the left</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>about 0.05 s a letter for titles and 0.13 s for the row</td></tr>
+<tr><td>Column of chips with five colours, the chosen chip wider than the rest, a locked end</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the colours follow the studio’s own legend (B); own chips and sizes</td></tr>
+<tr><td>Plugging in and taking out: how the column moves, what a chip that does not fit looks like</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>not seen in motion</td></tr>
+<tr><td>Start-up: 18 lines, one each 0.9 s, about 17 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>±1 s; own lines and mark; skipping is the tribute’s</td></tr>
+<tr><td>Display, conversation and warning band</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places measured; own scene, map and texts</td></tr>
+<tr><td>Knot: pale board in perspective, dark spirals, orange dots, blocks, beams, clock beside the player, sign at the end</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>board and colours from the recording; own core, shapes and rules</td></tr>
+<tr><td>Orange dots can be stopped</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>only the other colour suggests it</td></tr>
+<tr><td>Dark board with three marks and a circle of light</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>used here as the start of the first knot</td></tr>
+<tr><td>Menu that comes apart in red and cyan, with letters out of place and a help text that repeats</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>here it follows a lost knot; in the game it comes with the self-destruction</td></tr>
+<tr><td>Taking the operating chip out ends the game</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>told by guides; no permitted frame, so the warning, the texts and the dark screen are the tribute’s</td></tr>
+<tr><td>Name TWILL, Tack, Nell, the orchard, the net and all texts</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; the sound of the game was not studied</td></tr>
+<tr><td>Transport screen, crossed shortcut menu, title screen, board where the voice is recovered</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>seen in frames, not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>The tab of duties: in the clip it is on screen for a moment and its list is not filled yet. The tribute gives it the layout of the objects.</li>
+<li>What happens when a hacking game is lost: no frame shows it. The sign and the torn menu that follow are the tribute’s.</li>
+<li>The end without the operating chip: there is no permitted frame, only videos that we did not watch.</li>
+<li>The terminals of the base in orbit: no frame shows one from close, so there is none.</li>
+<li>The companion’s way of speaking with a label and a colon comes only from third parties, so the tribute does not use it.</li>
+<li>Colours: the computer version is yellower than the console recording. The menu follows the first and the knots the second.</li>
+<li>The camera of a knot stays still, except on a narrow screen. In the game it follows the player.</li>
+<li>The lettering: nobody at the studio names it, and the tribute’s is a little narrower and thinner.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/yorha-system-menu.md</code></li>
+<li>On the design: Hisayoshi Kijima, <a href="https://www.platinumgames.com/official-blog/article/9624">“NieR:Automata UI design”</a>, PlatinumGames blog, 2017</li>
+<li>Frames <code>iig</code>: <a href="https://interfaceingame.com/games/nierautomata/">Interface In Game, NieR:Automata</a>, with its clips <a href="https://interfaceingame.com/screenshots/nierautomata-using-an-item/">“Using an item”</a> and <a href="https://interfaceingame.com/screenshots/nierautomata-boss-intro/">“Boss intro”</a></li>
+<li>Frames <code>wl</code>: World of Longplays, <a href="https://archive.org/details/PS4_Longplay_NieR_Automata_EU">“PS4 Longplay - NieR Automata (EU)”</a>, Internet Archive</li>
+<li>Date and studio: <a href="https://store.steampowered.com/app/524220/">Steam, NieR:Automata</a></li>
+<li>Lettering: <a href="https://github.com/googlefonts/zen-kakugothic">Zen Kaku Gothic New</a>, SIL Open Font License 1.1</li>
+<li>Documentation post: <a href="yorha-system-menu.md">yorha-system-menu.md</a></li>
+  </ul>
+</section>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RECKONING · tribute · fiction-os</title>
+  <meta name="description" content="Be the navigator of a small post boat: choose a planet where it really is on a date, compare three courses, pass a rock with one burn and land six parcels.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16'/%3E%3Cellipse cx='8' cy='8' rx='7' ry='4' fill='none' stroke='%233c857c'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23fcfc04'/%3E%3Ccircle cx='13' cy='5.2' r='1.5' fill='%23c838b4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <nav class="site-bar" aria-label="RECKONING screens">
+    <a href="../">← collection</a>
+    <strong>RECKONING</strong>
+    <a href="../docs/starship-troopers-nav.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-plot" data-go="plot" aria-controls="plot" aria-selected="true">Plot <kbd>F1</kbd></button>
+        <button type="button" role="tab" id="tab-weigh" data-go="weigh" aria-controls="weigh" aria-selected="false">Courses <kbd>F2</kbd></button>
+        <button type="button" role="tab" id="tab-rock" data-go="rock" aria-controls="rock" aria-selected="false">Rock <kbd>F3</kbd></button>
+        <button type="button" role="tab" id="tab-land" data-go="land" aria-controls="land" aria-selected="false">Landing <kbd>F4</kbd></button>
+        <button type="button" role="tab" id="tab-news" data-go="news" aria-controls="news" aria-selected="false">News <kbd>F5</kbd></button>
+        <button type="button" role="tab" id="tab-school" data-go="school" aria-controls="school" aria-selected="false">School <kbd>F6</kbd></button>
+      </span>
+      <button type="button" id="look" aria-pressed="false" title="The same screens as the monitor filmed on the set">On the set</button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main id="stage" tabindex="-1" aria-label="Bridge of the Sparrow">
+    <div class="tube" id="tube">
+
+      <!-- S1: the plot -->
+      <section class="scr plot" id="plot" role="tabpanel" aria-labelledby="tab-plot">
+        <div class="tabs" role="group" aria-label="Screens of the boat"></div>
+        <div class="panel" id="plot-panel">
+          <canvas id="plot-sky" role="img" aria-label="The orbits of the planets around the Sun"></canvas>
+          <h1 class="head" id="plot-head">CHOOSE A PLANET TO CARRY POST TO</h1>
+          <ul class="facts" id="plot-facts" aria-label="The course in figures"></ul>
+          <p class="where" id="plot-where"></p>
+          <p class="sign" id="plot-sign" hidden>COURSE DRAWN</p>
+          <div class="preset" id="preset"><p>PORT OF CALL</p><canvas id="preset-pic" width="68" height="68" aria-hidden="true"></canvas></div>
+        </div>
+        <div class="keys five" role="group" aria-label="Plot">
+          <div class="pair warm"><button type="button" class="key" id="k-plot" data-do="plot">PLOT</button><button type="button" class="key" data-do="sweep">SWEEP</button></div>
+          <div class="pair cold"><button type="button" class="key" data-do="prev">BEFORE</button><button type="button" class="key" data-do="next">NEXT</button></div>
+          <div class="pair half"><button type="button" class="key" data-do="day-">DAY -</button><button type="button" class="key" data-do="day+">DAY +</button></div>
+          <div class="pair warm"><button type="button" class="key" data-do="month-">MONTH -</button><button type="button" class="key" data-do="month+">MONTH +</button></div>
+          <div class="pair flip"><button type="button" class="key" data-do="today">TODAY</button><button type="button" class="key" id="k-names" data-do="names" aria-pressed="false">NAMES</button></div>
+        </div>
+      </section>
+
+      <!-- S2: weighing three courses, and the drive -->
+      <section class="scr weigh" id="weigh" role="tabpanel" aria-labelledby="tab-weigh" hidden>
+        <div class="sub find" id="find">
+          <div class="tabs" role="group" aria-label="Screens of the boat"></div>
+          <div class="panel" id="find-panel">
+            <canvas id="find-sky" aria-hidden="true"></canvas>
+            <h1 class="plate">FINDING COURSES</h1>
+            <p class="spot here" id="spot-here"></p>
+            <p class="spot there" id="spot-there"></p>
+          </div>
+          <div class="keys five" role="group" aria-label="Finding courses">
+            <div class="pair warm"><button type="button" class="key" id="k-skip" data-do="skip">SKIP</button><button type="button" class="key" data-do="back">BACK</button></div>
+            <div class="pair cold" aria-hidden="true"><span class="key">HERE</span><span class="key">THERE</span></div><div class="pair half" aria-hidden="true"><span class="key">DAYS</span><span class="key">TANK</span></div><div class="pair warm" aria-hidden="true"><span class="key">SHADE</span><span class="key">QUIET</span></div><div class="pair flip" aria-hidden="true"><span class="key">STOPS</span><span class="key">BURNS</span></div>
+          </div>
+        </div>
+        <div class="sub scales" id="scales" hidden>
+          <h1 class="title">COURSES WEIGHED</h1>
+          <div class="bars" id="bars"></div>
+          <div class="asked"><p class="a1" id="ask-port"></p><p class="a2" id="ask-cargo"></p><p class="a3" id="ask-days"></p><p class="a3" id="ask-fuel"></p><canvas id="grid-small" width="120" height="120" aria-hidden="true"></canvas></div>
+          <h2 class="plate2">DAY BY DAY</h2>
+          <div class="matrix" id="matrix" aria-hidden="true"></div>
+          <div class="row4" role="group" aria-label="Courses">
+            <button type="button" class="key" data-pick="A" aria-pressed="false"></button><button type="button" class="key" data-pick="B" aria-pressed="false"></button><button type="button" class="key" data-pick="C" aria-pressed="false"></button><button type="button" class="key" data-do="back">BACK</button><button type="button" class="key" id="k-take" data-do="take">TAKE IT</button>
+          </div>
+          <div class="best" id="best" role="group" aria-label="Best on average" hidden>
+            <p class="b1" id="best-name"></p><p class="b2">BEST AVERAGE</p>
+            <p class="b3" id="best-mark"></p><p class="b4">FOUR BARS, ONE MEAN</p><p class="b5">IT DOES NOT KNOW<br>WHAT THE PORT ASKS</p>
+            <canvas id="grid-big" width="240" height="240" aria-hidden="true"></canvas>
+            <button type="button" class="key" id="k-close" data-do="close">SEE THE BARS</button>
+          </div>
+        </div>
+        <div class="sub drive" id="drive" hidden>
+          <div class="tabs" role="group" aria-label="Screens of the boat"></div>
+          <div class="charge"><i id="charge"></i><b></b></div>
+          <div class="well"><canvas id="well" role="img" aria-label="Rings that sink into the drive"></canvas></div>
+          <ul class="dials" id="dials"></ul>
+          <canvas class="gauge" id="gauge" width="80" height="80" aria-hidden="true"></canvas>
+          <button type="button" class="key" id="k-go" data-do="go">ENGAGE</button>
+          <h1 class="big" id="drive-head">WINDING THE DRIVE</h1>
+          <p class="strip" id="strip" aria-hidden="true"></p>
+        </div>
+      </section>
+
+      <!-- S3: the rock on the line -->
+      <section class="scr rock" id="rock" role="tabpanel" aria-labelledby="tab-rock" hidden>
+        <div class="tabs" role="group" aria-label="Screens of the boat"></div>
+        <div class="data"><ol id="rock-nums" aria-hidden="true"></ol><ul id="rock-labels"></ul></div>
+        <h1 class="alarm"><span id="alarm">ROCK ON THE LINE</span></h1>
+        <div class="keys two" role="group" aria-label="Turn the boat">
+          <div class="pair red"><button type="button" class="key" data-do="left1">LEFT 1°</button><button type="button" class="key" data-do="right1">RIGHT 1°</button></div>
+          <div class="pair cold"><button type="button" class="key" data-do="left">LEFT .2</button><button type="button" class="key" data-do="right">RIGHT .2</button></div>
+          <div class="pair red"><button type="button" class="key" data-do="centre">AHEAD</button><button type="button" class="key" data-do="flip">FLIP</button></div>
+          <div class="pair cold"><button type="button" class="key" id="k-clock" data-do="clock" aria-pressed="false">STOP CLK</button><button type="button" class="key" data-do="again">AGAIN</button></div>
+          <div class="pair red"><button type="button" class="key" id="k-grid" data-do="grid" aria-pressed="true">GRID</button><button type="button" class="key" id="k-waves" data-do="waves" aria-pressed="true">WAVES</button></div>
+          <div class="pair cold"><button type="button" class="key" id="k-room" data-do="room" aria-pressed="true">ROOM</button><button type="button" class="key" id="k-trail" data-do="trail" aria-pressed="false">TRAIL</button></div>
+          <div class="pair red"><button type="button" class="key" data-do="help">LESSON</button><button type="button" class="key" data-do="hint">HINT</button></div>
+          <div class="pair cold"><button type="button" class="key" data-do="to-plot">PLOT</button><button type="button" class="key" data-do="to-news">NEWS</button></div>
+        </div>
+        <ul class="levels" id="levels"></ul>
+        <p class="ready"><span>TURN</span> <b id="turn">0.0°</b></p>
+        <div class="pair cold wait"><span class="key" id="state-a">BOW</span><span class="key" id="state-b">DRIVE</span></div>
+        <div class="pair red fire"><button type="button" class="key" id="k-burn" data-do="burn">BURN</button><button type="button" class="key" id="k-on" data-do="on" disabled>GO ON</button></div>
+        <div class="olive" role="img" aria-label="Time left"><i id="olive"></i></div>
+        <div class="scope" id="scope-box"><canvas id="scope" role="img" aria-label="The bow of the boat, the rock and where it will pass"></canvas></div>
+        <p class="close" id="close"></p>
+        <p class="tail" id="tail" aria-hidden="true"></p>
+      </section>
+
+      <!-- S4: the ground, and the parcels -->
+      <section class="scr land" id="land" role="tabpanel" aria-labelledby="tab-land" hidden>
+        <div class="sub site" id="site">
+          <h1 class="title">GROUND TO LAND ON</h1>
+          <div class="frame">
+            <canvas id="relief" role="img" aria-label="Hills drawn in green dots"></canvas>
+            <div class="notes"><p class="n1" id="site-name"></p><p class="n2" id="site-a"></p><p class="n1 n3" id="site-b"></p><p class="n4" id="site-c"></p></div>
+            <p class="flat"><span>LEVEL GROUND</span> <b id="flat"></b></p>
+          </div>
+          <div class="row5" role="group" aria-label="Move over the ground">
+            <span id="site-parcels" class="count"></span>
+            <button type="button" class="key" data-do="west">LEFT</button><button type="button" class="key" data-do="north">FAR</button><button type="button" class="key" data-do="south">NEAR</button><button type="button" class="key" data-do="east">RIGHT</button><button type="button" class="key" id="k-land" data-do="land">LAND HERE</button>
+          </div>
+        </div>
+        <div class="sub fall" id="fall" hidden>
+          <ul class="boxes" id="boxes"></ul>
+          <div class="panel"><canvas id="drop" role="img" aria-label="Six parcels sink towards the planet"></canvas></div>
+          <h1 class="stat" id="stat">PARCELS ARE SINKING</h1>
+          <div class="keys drops" role="group" aria-label="Parcels">
+            <button type="button" class="key warm" data-do="again-drop">AGAIN</button><button type="button" class="key warm" id="k-lines" data-do="lines" aria-pressed="true">LINES</button><button type="button" class="key" id="k-turn" data-do="spin" aria-pressed="true">TURN</button><button type="button" class="key" id="k-tags" data-do="tags" aria-pressed="true">NAMES</button><button type="button" class="key warm" id="k-news" data-do="to-news">NEWS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5: the news -->
+      <section class="scr news" id="news" role="tabpanel" aria-labelledby="tab-news" hidden>
+        <canvas id="chart" aria-hidden="true"></canvas>
+        <p class="we">WE ARE<br>HERE</p>
+        <h1 class="place" id="news-place"></h1>
+        <div class="photo"><canvas id="news-pic" width="130" height="69" aria-hidden="true"></canvas></div>
+        <div class="story"><p id="news-text"></p><p id="news-after"></p>
+          <ul id="stamps" aria-label="Ports served"></ul>
+          <button type="button" id="k-more" data-do="more">Another voyage</button></div>
+      </section>
+
+      <!-- S6: the school desk -->
+      <section class="scr school" id="school" role="tabpanel" aria-labelledby="tab-school" hidden>
+        <header><svg viewBox="0 0 48 28" aria-hidden="true"><use href="#bird"/></svg><h1>SPARROW SCHOOL OF PILOTS</h1><svg viewBox="0 0 48 28" aria-hidden="true"><use href="#bird"/></svg></header>
+        <nav class="rail" aria-label="Desk">
+          <button type="button" data-do="desk-home" aria-label="First page"><svg viewBox="0 0 24 20"><path d="M3 10 12 3l9 7M6 9v8h12V9M10 17v-5h4v5"/></svg></button>
+          <button type="button" data-do="desk-wipe" aria-label="Wipe the ink"><svg viewBox="0 0 24 20"><path d="M4 13 12 5l7 6-6 6H8zM9 8l7 6"/></svg></button>
+          <button type="button" data-do="desk-ink" aria-label="Another ink"><svg viewBox="0 0 24 20"><path d="M12 3c4 5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z"/></svg></button>
+          <div class="pages" role="group" aria-label="Pages"><button type="button" data-page="0" aria-pressed="true">1</button><button type="button" data-page="1" aria-pressed="false">2</button><button type="button" data-page="2" aria-pressed="false">3</button><button type="button" data-page="3" aria-pressed="false">4</button></div>
+        </nav>
+        <article id="lesson" tabindex="-1"><h2 id="lesson-head"></h2><p id="lesson-text"></p><canvas id="ink" aria-hidden="true"></canvas></article>
+        <div class="notices"><p class="w1">MUDDY BOOTS WALK <small>SUNDAY, IF THE LAKE IS STILL THERE</small></p><p class="w2">SOUP NIGHT <small>BRING A SPOON AND A STORY</small></p><p class="w3">LOST: ONE COMPASS <small>IT WILL NOT FIND ITSELF</small></p></div>
+        <div class="subjects" id="lessons" role="group" aria-label="Lessons"><h2>LESSONS</h2></div>
+        <p class="sash" aria-hidden="true">DRAW ON THE DESK<br>WITH THE PEN</p>
+        <footer><button type="button" id="k-desk" data-do="desk-next">Next page</button><button type="button" data-do="to-plot">To the bridge</button><p id="desk-where"></p></footer>
+      </section>
+    </div>
+
+    <div class="desk"><p id="say" role="status"></p><p id="hint"></p></div>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bird" viewBox="0 0 48 28"><path d="M4 16c6-2 8-9 17-10 7-1 12 3 14 6l9 1-8 4c-3 6-9 9-16 8l-3 3-1-4c-4-1-8-4-12-8z" fill="#c88a3a"/><path d="M17 12c6 0 10 3 12 9-6 2-12-1-12-9z" fill="#6a4018"/><circle cx="33" cy="11" r="1.6" fill="#060302"/><path d="M21 6c4-3 9-2 12 1l-5 2z" fill="#6a4018"/></symbol></svg>
+  <script src="sky.js"></script>
+  <script src="voyage.js"></script>
+  <script src="paint.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

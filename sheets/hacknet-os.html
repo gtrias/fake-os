@@ -1,0 +1,103 @@
+<h1>BURROW — tribute to the hacker desktop of Hacknet</h1>
+<p class="subtitle">Four panels, programs that fill the memory, and a red clock that asks you to leave</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Hacknet</td></tr>
+      <tr><th>Year</th><td>2015</td></tr>
+      <tr><th>Created by</th><td>Team Fractal Alligator (Matt Trobbiani); published by Fellow Traveller</td></tr>
+      <tr><th>System</th><td>The desktop from which the player breaks into other computers: memory, display, network map and terminal (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: layout, proportions, colours, memory and times are measured on official stills and on a recording (A-). The pace of the trace, the lettering and the messages are not shown. Names, machines, people, programs, figures and texts are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#ab5524" title="top bar (A-)"></span><span class="swatch" style="background:#00b0f0" title="highlight (A-)"></span><span class="swatch" style="background:#0a0e11" title="panels (A-)"></span><span class="swatch" style="background:#ddecf1" title="terminal text (A-)"></span><span class="swatch" style="background:#85fb73" title="own machine (A-)"></span><span class="swatch" style="background:#5a1819" title="closed port (A-)"></span><span class="swatch" style="background:#355530" title="open port (A-)"></span><span class="swatch" style="background:#e60002" title="trace (A-)"></span></span>
+        #ab5524, #00b0f0, #0a0e11, #ddecf1, #85fb73, #5a1819, #355530, #e60002, sampled on the stills (A-). Five more themes, each sampled on its own still.</td></tr>
+      <tr><th>Typography</th><td>A small monospace and a block lettering, neither identified. The tribute uses the monospace of your system at the width and line height of the stills, and draws its own block figures.</td></tr>
+      <tr><th>Behavior</th><td>The visitor types commands, or presses the machines, ports, files and buttons, which run the same commands. The guide on a first machine teaches it. Works by keyboard, mouse and touch, from 360 px wide. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>hacknet-os/</code> · <a href="../hacknet-os/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In Hacknet the whole game is one desktop. A thin bar at the top says where you are. The left column is the memory: each program opens a block there, with its own moving picture, and folds when it ends. The middle shows the machine you are connected to, with a small map of the network below. The right column is a terminal. You look at the ports of a machine, open them one by one with programs, get in, do your work, clean the log and leave. Some machines trace you, and a large red number counts down.</p>
+  <h3>How the interactive version works</h3>
+  <p>BURROW has seven machines and four jobs about a stolen jar of sourdough. A practice bench teaches the commands. A freight company has a firewall and a clock. A vault has a proxy and a clock: it falls to shells left on the machines that are already yours. If the clock reaches zero the desktop turns red, and you have to get a new address from the provider before a white line reaches the bottom. <code>help</code> lists every command. <code>theme</code> changes the colours, and in three themes also the places of the panels. The hooks <code>window.BURROW.*</code> are for tests and captures.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Official stills from <a href="https://store.steampowered.com/app/365450/">Steam</a> and <a href="https://hacknet-os.com/">hacknet-os.com</a>, the official trailer on Steam, and a <a href="https://archive.org/details/hacknetsequencer">player’s own recording</a> on archive.org. Seconds are those of each file.</p>
+  <ul class="frames">
+    <li>Still: the desktop with the orange bar, connected as administrator, notes and a finished last program in the memory.</li>
+    <li>Still: the files of a machine, the tutorial and the last program at work.</li>
+    <li>Still: four ports, three open and one closed, proxy and firewall beaten, five passes over the firewall in the terminal, trace at 30.51.</li>
+    <li>Still: the grid of numbers, the database program at its end, three shells, five closed ports, trace at 95.87.</li>
+    <li>Still: the red emergency, with the provider’s screen and a white line across the desktop.</li>
+    <li>Stills: five more themes. Three of them move the panels.</li>
+    <li>Still: a message board inside the display. Not built.</li>
+    <li>Trailer, 1 to 9 s: text on black, then the panels appear.</li>
+    <li>Trailer, 13 to 15 s: a first connection, two buttons lit and three grey; four closed ports.</li>
+    <li>Recording, 41 to 115 s: every program at work, two moments without memory, and the last program from start to end.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in a frame or measured on a recording · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Thin bar, memory, display, network and terminal, with small labels</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>places measured on a 1920 px still</td></tr>
+<tr><td>Files, ports and logs are views inside the display</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>stills; “Copy” and “Delete” beside each file are ours</td></tr>
+<tr><td>761 MB in all, and the memory of each program</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the height of a block in px is its memory in MB; the totals on eleven frames agree</td></tr>
+<tr><td>Times of the programs: 8, 6, 11, 14, 11 and 24 s, and 6 s for the last</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, read by the dossier; several ran at once. The 6 s for port 21 are of the program of the later expansion</td></tr>
+<tr><td>Pictures in the memory: grid, wave, falling text, points that join, bars, red lines, words and wire</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>the kind and the order of each; own figures and texts</td></tr>
+<tr><td>Firewall: letters turn to zeros and one capital stays in each row</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>read on a still, where the capitals, from top to bottom, are the answer typed below</td></tr>
+<tr><td>A proxy stops the port programs until it falls; a firewall stops only the last one</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, and a still where ports open before the firewall is answered</td></tr>
+<tr><td>Proxy: 30 seconds times a factor</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>official guide to extensions</td></tr>
+<tr><td>Each shell adds the same strength against the proxy</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the guide gives the time, not the effect of several shells</td></tr>
+<tr><td>Six themes; three of them move the panels</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>a still for each; own names and backgrounds</td></tr>
+<tr><td>Trace: large red number, two decimals</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>place, size and colour; own figures</td></tr>
+<tr><td>Trace: starts at the first hostile move, stops when you leave</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>player forums</td></tr>
+<tr><td>Trace: real seconds, 120 and 140 s</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no permitted source shows it counting</td></tr>
+<tr><td>Red emergency, box at the lower left, provider’s screen</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>still; own words</td></tr>
+<tr><td>The white line goes down evenly and leaves red above it</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>recording, 41 to 109 s; that it is the time left is an inference (I)</td></tr>
+<tr><td>Messages: list and text</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>only the envelope is seen in the frames</td></tr>
+<tr><td>Name BURROW, machines, people, programs, words, machine icon, wire keyhole, key</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sound</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+<tr><td>Message board, chat, web pages, clock, file decoding, program that stops the trace</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Pace of the trace: only still numbers are available. Here it counts real seconds.</li>
+<li>Memory: read on the frames, not taken from the game. The figure for port 21 belongs to the program of the later expansion.</li>
+<li>Lettering: not identified. The widths and line heights are measured; the letters are those of your system.</li>
+<li>Messages: no permitted image shows them, so the list and the page are ours.</li>
+<li>Firewall: the time of a pass, and that one wrong letter costs nothing but time.</li>
+<li>Emergency: it lasts 100 seconds here. On the recording the line would need about 170 seconds to cross the screen.</li>
+<li>Start: the trailer is edited, so the length of a real start is not known. Here it takes about three seconds and any key passes it.</li>
+<li>Network: the meaning of the white dot. We take it as “connected, and yours”.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/hacknet-os.md</code></li>
+<li>Stills and trailer: <a href="https://store.steampowered.com/app/365450/">Hacknet on Steam</a></li>
+<li>Stills: <a href="https://hacknet-os.com/">hacknet-os.com</a></li>
+<li>Recording: <a href="https://archive.org/details/hacknetsequencer">“hacknetsequencer”, by the player Psykotropik</a>, archive.org, 2025</li>
+<li>Proxy, firewall, themes and places of the panels: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=914587661">Hacknet Extensions Guide [Official]</a></li>
+<li>Trace and proxy, as players tell it: <a href="https://steamcommunity.com/app/365450/discussions/0/530649887203170214">Steam forum</a></li>
+<li>On the game: <a href="https://en.wikipedia.org/wiki/Hacknet">Wikipedia, Hacknet</a></li>
+<li>Documentation post: <a href="hacknet-os.md">hacknet-os.md</a></li>
+  </ul>
+</section>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLK — a ship, a ring of signs and a pod to catch · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="YOLK screens">
+    <a href="../">← collection</a>
+    <strong>YOLK</strong>
+    <a href="../docs/martian-hermes.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-ship" role="tab" aria-selected="true" aria-controls="stage">Ship <kbd>1</kbd></button>
+        <button type="button" id="tab-receiver" role="tab" aria-selected="false" aria-controls="stage">Receiver <kbd>2</kbd></button>
+        <button type="button" id="tab-diary" role="tab" aria-selected="false" aria-controls="stage">Diary <kbd>3</kbd></button>
+        <button type="button" id="tab-habitat" role="tab" aria-selected="false" aria-controls="stage">Habitat <kbd>4</kbd></button>
+        <button type="button" id="tab-rover" role="tab" aria-selected="false" aria-controls="stage">Rover <kbd>5</kbd></button>
+        <button type="button" id="tab-base" role="tab" aria-selected="false" aria-controls="stage">Base <kbd>6</kbd></button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">YOLK: bring Jana home</h1>
+    <!-- What to do now: fake-os chrome, NOT film UI. -->
+    <section class="task" aria-label="What to do">
+      <ol>
+        <li id="step-0"><button type="button" data-go="receiver">1. Spell GO</button></li>
+        <li id="step-1"><button type="button" data-go="approach">2. Steer to the pod</button></li>
+        <li id="step-2"><button type="button" data-go="approach">3. Close the clamps</button></li>
+      </ol>
+      <p id="task" role="status"></p>
+      <button type="button" id="next"></button>
+    </section>
+
+    <div id="stage" class="stage" role="tabpanel" aria-label="Screen">
+      <div id="svg"></div>
+      <canvas id="photo" hidden role="img" aria-label="Pictures from the camera on the ground"></canvas>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT film UI. The panels of the screens work too. -->
+    <section class="deck" aria-label="Controls">
+      <div data-deck="ship">
+        <div class="group" role="group" aria-label="Screen of the ship"><button type="button" data-do="screen:scheme">Scheme</button><button type="button" data-do="screen:approach">Approach</button><button type="button" data-do="screen:flight">Flight</button></div>
+        <div class="group" role="group" aria-label="Steer the ship" data-for="scheme approach"><button type="button" data-do="burn:left" aria-label="Steer left">◂ <kbd>←</kbd></button><button type="button" data-do="burn:up" aria-label="Steer up">▴ <kbd>↑</kbd></button><button type="button" data-do="burn:down" aria-label="Steer down">▾ <kbd>↓</kbd></button><button type="button" data-do="burn:right" aria-label="Steer right">▸ <kbd>→</kbd></button></div>
+        <div class="group" role="group" aria-label="Clamps" data-for="scheme approach"><button type="button" data-do="clamp:L" aria-pressed="false">Clamp L <kbd>L</kbd></button><button type="button" data-do="clamp:R" aria-pressed="false">Clamp R <kbd>R</kbd></button></div>
+        <div class="group" role="group" aria-label="Course" data-for="flight"><button type="button" data-do="turn:-1">Turn left <kbd>←</kbd></button><button type="button" data-do="turn:1">Turn right <kbd>→</kbd></button></div>
+        <p data-for="flight" id="flight-note" class="note"></p>
+      </div>
+      <div data-deck="receiver" hidden>
+        <form id="spell" autocomplete="off"><label for="word">Spell a word to her</label><div class="line"><input id="word" type="text" maxlength="8" placeholder="GO" autocapitalize="characters" spellcheck="false" enterkeyhint="send"><button type="submit">Send</button></div></form>
+        <svg id="ring" viewBox="-130 -130 260 260" role="group" aria-label="Ring of signs seen from above"></svg>
+        <div class="group" role="group" aria-label="Camera by hand"><button type="button" data-do="aim:-1" aria-label="Turn the camera left">◂ <kbd>←</kbd></button><button type="button" data-do="aim:1" aria-label="Turn the camera right">▸ <kbd>→</kbd></button><button type="button" data-do="shoot">Take picture <kbd>Enter</kbd></button><button type="button" data-do="board">See the board <kbd>B</kbd></button></div>
+        <p class="note" id="code"></p>
+        <div class="group" role="group" aria-label="View"><button type="button" data-do="photos" aria-pressed="false">Pictures only <kbd>P</kbd></button></div>
+      </div>
+      <div data-deck="diary" hidden>
+        <div class="group" role="group" aria-label="Camera"><button type="button" data-do="cam:0">Bunks</button><button type="button" data-do="cam:1">Garden</button><button type="button" data-do="cam:2">Dashcam</button></div>
+        <form id="entry" autocomplete="off"><label for="say">Say something for the log</label><div class="line"><input id="say" type="text" maxlength="120" placeholder="Nobody has watered the beans today." enterkeyhint="done"><button type="submit">Keep entry</button></div></form>
+        <ol id="entries" class="entries" aria-label="Entries kept"></ol>
+      </div>
+      <div data-deck="habitat" hidden>
+        <div class="group" role="group" aria-label="Page"><button type="button" data-do="page:weather">Weather</button><button type="button" data-do="page:soil">Soil</button></div>
+        <label class="range" data-for="weather">Hours ahead <kbd>← →</kbd> <input type="range" id="hour" min="0" max="24" step="2" value="0"><output id="hour-out"></output></label>
+        <div class="group" role="group" aria-label="Layer of the core" data-for="soil"><button type="button" data-do="band:0">Top crust</button><button type="button" data-do="band:1">Clay and salt</button><button type="button" data-do="band:2">Frost line</button></div>
+        <p class="note" data-for="weather">Press the map to read the wind at a place.</p>
+      </div>
+      <div data-deck="rover" hidden>
+        <div class="group" role="group" aria-label="Drive to"><button type="button" data-do="goal:0">P01</button><button type="button" data-do="goal:1">P02</button><button type="button" data-do="goal:2">P03</button><button type="button" data-do="goal:3">FAR 2</button><button type="button" data-do="cruise" aria-pressed="false">Cruise <kbd>C</kbd></button></div>
+        <div class="group" role="group" aria-label="Gear"><button type="button" data-do="gear:0">P</button><button type="button" data-do="gear:1">N</button><button type="button" data-do="gear:2">L</button><button type="button" data-do="gear:3">H</button></div>
+        <div class="group" role="group" aria-label="Airlock and cameras"><button type="button" data-do="pump" aria-pressed="false">Pressurize <kbd>A</kbd></button><button type="button" data-do="nexteye">Next camera <kbd>V</kbd></button></div>
+      </div>
+      <div data-deck="base" hidden>
+        <label class="range">Time of the pick-up <kbd>← →</kbd> <input type="range" id="when" min="0" max="100" step="1" value="30"><output id="when-out"></output></label>
+        <p class="note">Press a panel to see it large. Esc goes back.</p>
+        <div class="group"><button type="button" data-do="unzoom" id="unzoom" hidden>Whole wall <kbd>Esc</kbd></button></div>
+      </div>
+    </section>
+    <p class="end"><button type="button" id="again" hidden>Start over</button></p>
+  </main>
+  <script src="core.js"></script>
+  <script src="draw.js"></script>
+  <script src="ship.js"></script>
+  <script src="field.js"></script>
+  <script src="ground.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

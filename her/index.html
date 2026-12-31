@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONA — a Her (2013) tribute · fake-os</title>
-<!-- Tribute, not copy: the system carries its own name (ONA), own palette
+<title>WAVE — a Her (2013) tribute · fiction-os</title>
+<!-- Tribute, not copy: the system carries its own name (WAVE), own palette
      and a redrawn trace; the wavy trace and the «OS1» mark are
      identifying elements of the film and are not
      reproduced (recommendation of the Researcher dossier).
@@ -18,22 +18,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
 </head>
 <body class="view-v1">
   <!-- Navigation: fake-os chrome, NOT system UI. The
        F1-F3 tabs, replay and sound toggle are chrome; the screen does not
        respond to any input (A-: the interaction is by voice). -->
-  <nav class="views" aria-label="ONA views">
-    <a class="back" href="../">← collection</a>
-    <span class="sys">ONA — a Her (2013) tribute</span>
-    <span class="tabs" role="tablist" aria-label="Views">
-      <button type="button" id="tab-v1" role="tab" aria-selected="true">setup <kbd>F1</kbd></button>
-      <button type="button" id="tab-v2" role="tab" aria-selected="false">rest <kbd>F2</kbd></button>
-      <button type="button" id="tab-v3" role="tab" aria-selected="false">voice <kbd>F3</kbd></button>
-    </span>
-    <button type="button" class="replay" id="replay" hidden>replay voice</button>
-    <label class="sound"><input type="checkbox" id="soundToggle" checked> chime (provisional)</label>
+  <nav class="site-bar" aria-label="WAVE views">
+    <a href="../">← collection</a>
+    <strong>WAVE</strong>
+    <a href="../docs/her.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Views">
+        <button type="button" id="tab-v1" role="tab" aria-selected="true">setup <kbd>F1</kbd></button>
+        <button type="button" id="tab-v2" role="tab" aria-selected="false">rest <kbd>F2</kbd></button>
+        <button type="button" id="tab-v3" role="tab" aria-selected="false">voice <kbd>F3</kbd></button>
+      </span>
+      <button type="button" id="replay" hidden>replay voice</button>
+      <label><input type="checkbox" id="soundToggle" checked> chime (provisional)</label>
+    </div>
   </nav>
 
   <main class="stage">

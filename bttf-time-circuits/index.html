@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOMECOMING — tribute to the time circuits of Back to the Future (1985) · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT film UI. -->
+  <nav class="site-bar" aria-label="fiction-os">
+    <a href="../">← collection</a>
+    <strong>HOMECOMING</strong>
+    <a href="../docs/bttf-time-circuits.html">sheet</a>
+  </nav>
+
+  <main class="car">
+    <h1 class="sr-only">HOMECOMING date panel</h1>
+
+    <!-- S1: three boxes, one row each. app.js draws the rows. -->
+    <section class="stack" id="stack" aria-label="Date rows">
+      <div class="box"><svg id="rowNext" role="img" viewBox="0 0 1662 363"></svg></div>
+      <div class="box"><svg id="rowNow" role="img" viewBox="0 0 1662 363"></svg></div>
+      <div class="box"><svg id="rowLeft" role="img" viewBox="0 0 1662 363"></svg></div>
+    </section>
+
+    <!-- S2: the separate speed box, on the dashboard. -->
+    <section class="dash" aria-label="Speed box">
+      <canvas id="glass" aria-hidden="true"></canvas>
+      <svg id="speedBox" role="img" viewBox="0 0 1080 560"></svg>
+    </section>
+
+    <!-- Keypad: four lights, ten keys and the key under the fourth light. -->
+    <section class="pad" id="pad" aria-label="Keypad">
+      <i class="light red"></i><i class="light amber"></i><i class="light green"></i>
+      <i class="light white" id="enterLight"></i>
+      <div class="plate" aria-hidden="true"></div>
+      <button type="button" class="key" data-do="1" style="--c:0;--r:0">1</button>
+      <button type="button" class="key" data-do="2" style="--c:1;--r:0">2</button>
+      <button type="button" class="key" data-do="3" style="--c:2;--r:0">3</button>
+      <button type="button" class="key" data-do="4" style="--c:0;--r:1">4</button>
+      <button type="button" class="key" data-do="5" style="--c:1;--r:1">5</button>
+      <button type="button" class="key" data-do="6" style="--c:2;--r:1">6</button>
+      <button type="button" class="key" data-do="7" style="--c:0;--r:2">7</button>
+      <button type="button" class="key" data-do="8" style="--c:1;--r:2">8</button>
+      <button type="button" class="key" data-do="9" style="--c:2;--r:2">9</button>
+      <button type="button" class="key" data-do="0" style="--c:1;--r:3">0</button>
+      <button type="button" class="key enter" data-do="enter" aria-label="Set the date"></button>
+    </section>
+
+    <!-- Controls: fake-os chrome, NOT film UI. -->
+    <section class="deck" id="deck" aria-label="Controls">
+      <p class="typed"><span class="typed-label">Typed</span> <output id="typed"></output></p>
+      <div class="keys edit">
+        <button type="button" data-do="enter">Set date <kbd>Enter</kbd></button>
+        <button type="button" data-do="undo">Undo <kbd>⌫</kbd></button>
+        <button type="button" data-do="clear">Clear <kbd>Esc</kbd></button>
+      </div>
+      <div class="keys drive">
+        <button type="button" id="go" class="go" data-do="go" aria-pressed="false">Accelerate <kbd>↑</kbd></button>
+        <button type="button" data-do="brake">Brake <kbd>↓</kbd></button>
+        <button type="button" id="power" data-do="power" aria-pressed="true">Power <kbd>P</kbd></button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

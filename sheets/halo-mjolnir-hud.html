@@ -1,0 +1,105 @@
+<h1>SPROUT — homage to the combat display</h1>
+<p class="subtitle">A shield that grows back, rounds you can count, and a tracker that sees 15 metres</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>Halo: Combat Evolved</td></tr>
+      <tr><th>Year</th><td>2001 (C, Wikipedia)</td></tr>
+      <tr><th>Made by</th><td>Bungie; published by Microsoft. Who designed the display is not known.</td></tr>
+      <tr><th>System</th><td>The display the player sees in combat (A-), and its calibration when the hero wakes up (A-).</td></tr>
+      <tr><th>Status</th><td>Provisional: places, proportions, colours and the main times are measured on frames (A-). Name, suit, place, tools, icons and texts are a homage.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#0a86f8" title="plates (A-)"></span><span class="swatch" style="background:#e0ecfc" title="figures (A-)"></span><span class="swatch" style="background:#e8402a" title="nothing left (A-)"></span><span class="swatch" style="background:#fcff60" title="friends on the tracker (A-)"></span><span class="swatch" style="background:#78d858" title="outer layer of the shield (A-)"></span><span class="swatch" style="background:#f2e24a" title="health, half (A-)"></span></span>
+        #0a86f8, #e0ecfc, #e8402a and #fcff60 come from images of the 2020 PC version, which are clean; #78d858 and #f2e24a from recordings of the original console, which are analogue and washed out (A-).</td></tr>
+      <tr><th>Typography</th><td>Narrow leaned figures and a small bold sans, not identified. The tribute draws its own figures.</td></tr>
+      <tr><th>Behavior</th><td>The visitor walks a salt works, fires, refills, throws jars and takes hits. The shield falls, warns and grows back; the magazine empties round by round; the tracker shows who moves. A second screen wakes the suit piece by piece. By keyboard and pointer; sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>halo-mjolnir-hud/</code> · <a href="../halo-mjolnir-hud/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked below.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>Halo: Combat Evolved puts four small blue blocks in the corners of the screen and a ring in the middle. At the upper right, a bar for the shield and eight lamps for the health. At the upper left, the reserve, the grenades and every round left in the weapon. At the lower left, a disc that shows who moves nearby. There is no helmet frame around the picture.</p>
+  <p>The shield comes back after a pause, and the health does not. That one rule decides when to fight and when to hide, and the display makes it visible.</p>
+  <h3>How the interactive version works</h3>
+  <p>You are a warden of a salt works at dusk, and some of its walking rakes have gone astray. They throw hot sparks. Each one takes a third of the shield. At zero the outline blinks red, and the next spark takes a lamp. After four and a half seconds without a hit the shield grows back in four, from right to left.</p>
+  <p>The riveter holds 60 rounds in three rows. They go out from the end of the lowest row, and below eleven the spent places pulse red. The tracker reaches 15 metres. It shows only who moves, so a stray that stands still is not there.</p>
+  <p>The second screen follows the order of the game: the lamps of health light one by one, then a test of looking and walking, then the shield, one spark that takes all of it, and its return. The tool and the tracker come later, outside. The hooks <code>window.SPROUT.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Images of the 2020 PC version from its <a href="https://store.steampowered.com/app/1064221/">store page</a>, and two recordings of the original console on <a href="https://archive.org/details/halo-combat-evolved-xbox-pal-gameplay-full-game-longplay">archive.org</a>: D, “Full Demostration”, and L, “Full Game Longplay”. Seconds are inside each file.</p>
+  <ul class="frames">
+    <li>Store image, valley at night: the whole display, 600 in reserve, a full magazine of 60, an empty tracker. Main reference. <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1064221/ss_237c21c0824571f17ea6e286bfed88e83b0d1ac0.1920x1080.jpg">Source</a>.</li>
+    <li>Store image, beach by day: the tracker with yellow marks, one red, and a soft ring. <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1064221/ss_5b9465f7aa2cb4de67f724ef2bff98407f545a7c.1920x1080.jpg">Source</a>.</li>
+    <li>Store image, classic graphics: a reserve of 000 on a red plate. <a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1064221/ss_dcb1d72fa552c8a9e681beea3501d4ad9c0805fa.1920x1080.jpg">Source</a>.</li>
+    <li>D, 260 s: half a shield, the empty part grey, at the left.</li>
+    <li>D, 286 s: no grenades of one kind, its plate red.</li>
+    <li>D, 290 s: a pistol with 4 of 12 rounds, the spent ones red.</li>
+    <li>D, 930 s: 6 of 60 rounds, the spent ones red; a green shield.</li>
+    <li>D, 1070 s: rounds going out from the end of the second row.</li>
+    <li>D, 1080, 1340 and 1440 s: the extra layers of the shield, green, then red, then blue.</li>
+    <li>D, 1345 and 1410 s: the tracker of the original console, a disc with a cone and a bright core.</li>
+    <li>L, 309 to 315 s: the health lights lamp by lamp, from the right, red, yellow and blue.</li>
+    <li>L, 407 to 415 s: the shield appears and fills.</li>
+    <li>L, 418 to 431 s: the test takes the whole shield, and it returns.</li>
+    <li>L, 700 s: the first weapon, still without a tracker.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A-</span> seen in a frame · <span class="lbl lc">C</span> third parties · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> the tribute’s own, or not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Four blocks and a ring, their places and sizes; no visor frame</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store images, 1920 x 1080</td></tr>
+<tr><td>Shield empties from the left and fills from the right</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>D 260; L 407–426</td></tr>
+<tr><td>4.5 s of wait, 4 s to fill, red outline blinking every 0.45 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>L 405–431, frame by frame</td></tr>
+<tr><td>Eight lamps of health: red up to 2, yellow up to 5, then blue</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>L 309–314, frame by frame</td></tr>
+<tr><td>60 rounds in three rows, 12.5 a second, from the end of the lowest row</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store images; D 1069–1072</td></tr>
+<tr><td>Spent rounds pulse red from 10 left; refill in about 2.8 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>D 924–932 and 1072–1076</td></tr>
+<tr><td>Red plate at zero, for reserve and grenades</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store image; D 286</td></tr>
+<tr><td>Tracker of 15 m, friends yellow, enemies red, marks that fade in about 1.4 s</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store images; D 1339–1341</td></tr>
+<tr><td>The big figure is on the weapon, not on the glass</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>store images; here a dial of our own on the tool</td></tr>
+<tr><td>Order of waking: health, look and walk, shield, test; weapon and tracker later</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>L 309–431 and 700; D 1339</td></tr>
+<tr><td>Who stands still is not on the tracker; health does not grow back</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>known behaviour of the series, according to the dossier</td></tr>
+<tr><td>A soft ring that travels across the tracker, and its speed</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>two still images disagree on where it is</td></tr>
+<tr><td>A third of the shield per hit; what switches the tracker on</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>no frame or source gives it</td></tr>
+<tr><td>Name SPROUT, suit, wardens, strays, salt works, pump room, tools, icons, outline of the bar, texts</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Waking: the arrow at the edge and the direction in the status line, when the lit lamp is out of the picture</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>help added by us; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+<tr><td>Zoom, split screen, menus, the figure on the pedestal, the thin bar under the health</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Two drawings in one: places follow the 2020 PC version, which is sharp; behaviour, the pale outline and the cone of the tracker follow the original console, seen only in analogue recordings.</li>
+<li>Reds and the middle layer of the shield: the recordings fade them, so the tone is chosen.</li>
+<li>Tracker: how often it refreshes and how its ring moves cannot be read from two stills.</li>
+<li>Second tool: its twelve places and its warning at four are seen; its rate and its refill are the tribute’s.</li>
+<li>Waking: the order is the game’s; the dark lasts 3 seconds instead of 33, and the look test has four lamps of our own.</li>
+<li>Strength of the hits, crates, and the behaviour of the strays: own rules.</li>
+<li>Lettering: not identified.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/halo-mjolnir-hud.md</code></li>
+<li>Images: <a href="https://store.steampowered.com/app/1064221/">Steam, Halo: Combat Evolved Anniversary</a></li>
+<li>Recordings: <a href="https://archive.org/details/halo-combat-evolved-xbox-pal-gameplay-full-game-longplay">archive.org, Halo Combat Evolved Xbox PAL Gameplay</a></li>
+<li>On a later display of the series: <a href="https://david-candland.squarespace.com/halohud">David Candland’s specification</a></li>
+<li>On the range and the layers: <a href="https://www.halopedia.org/Heads-up_display">Halopedia, Heads-up display</a>, <a href="https://www.halopedia.org/Overshield">Overshield</a></li>
+<li>Documentation post: <a href="halo-mjolnir-hud.md">halo-mjolnir-hud.md</a></li>
+  </ul>
+</section>

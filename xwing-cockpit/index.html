@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LONGSPUR · fiction-os</title>
+<meta name="description" content="A small cockpit in few colours, with two round radars. Lead a slow old tug round five marks: she sees nothing but your lamp.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="LONGSPUR controls">
+  <a href="../">← collection</a>
+  <strong>LONGSPUR</strong>
+  <a href="../docs/xwing-cockpit.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="again">Start again</button>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main id="stage" tabindex="0" aria-label="Cockpit of LONGSPUR 7. Enter does the next useful thing, the arrows steer.">
+  <div class="keys" id="left">
+    <button type="button" id="go">Cast off</button>
+    <div role="group" aria-label="Throttle"><p>Throttle</p>
+      <button type="button" data-do="slower">Slower <kbd>S</kbd></button><button type="button" data-do="faster">Faster <kbd>W</kbd></button></div>
+    <div role="group" aria-label="Share the energy"><p>Energy to</p>
+      <button type="button" data-do="T">Thrust <kbd>T</kbd></button><button type="button" data-do="L">Lamp <kbd>L</kbd></button><button type="button" data-do="G">Guard <kbd>G</kbd></button></div>
+    <div role="group" aria-label="Steer" class="steer"><p>Steer</p>
+      <button type="button" data-hold="0,1" aria-label="Nose up">▲</button><button type="button" data-hold="-1,0" aria-label="Left">◄</button><button type="button" data-hold="0,-1" aria-label="Nose down">▼</button><button type="button" data-hold="1,0" aria-label="Right">►</button></div>
+  </div>
+  <div id="view">
+    <canvas id="screen" width="640" height="480" role="img" aria-label="Cockpit. Above, two round radars, front and rear, and the window with a sight. Below, the middle screen, the guard, the energy, the throttle and the clock. A message line under it."></canvas>
+    <canvas id="close" width="360" height="118" aria-hidden="true"></canvas>
+    <p id="say" aria-live="polite"></p>
+  </div>
+  <div class="keys" id="right">
+    <div role="group" aria-label="Turn the guard"><p>Guard at the</p>
+      <button type="button" data-do="F" aria-pressed="false">Front <kbd>F</kbd></button><button type="button" data-do="E" aria-pressed="true">Both <kbd>E</kbd></button><button type="button" data-do="R" aria-pressed="false">Rear <kbd>R</kbd></button></div>
+    <div role="group" aria-label="Choose"><p>Choose</p>
+      <button type="button" data-do="behind">Who is behind? <kbd>Q</kbd></button><button type="button" data-do="next">Next one <kbd>N</kbd></button></div>
+    <div role="group" aria-label="More"><p>More</p>
+      <button type="button" data-do="flare">Flare <kbd>Space</kbd></button><button type="button" data-do="page" aria-pressed="false">Tally <kbd>V</kbd></button><button type="button" data-do="pause" aria-pressed="false">Pause <kbd>P</kbd></button></div>
+  </div>
+</main>
+<noscript><p>This tribute needs JavaScript: the cockpit is drawn by the browser.</p></noscript>
+<script src="paint.js"></script>
+<script src="shapes.js"></script>
+<script src="flight.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

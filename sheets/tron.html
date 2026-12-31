@@ -1,0 +1,79 @@
+<h1>TRON — ENCOM OS</h1>
+<p class="subtitle">The systems of the ENCOM corporation</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>ENCOM OS</td></tr>
+      <tr><th>Subtitle</th><td>The systems of the ENCOM corporation</td></tr>
+      <tr><th>Movie / series</th><td>Tron: Legacy (2010)</td></tr>
+      <tr><th>Year</th><td>2010</td></tr>
+      <tr><th>Director</th><td>Joseph Kosinski</td></tr>
+      <tr><th>Status</th><td><span class="badge verified">Verified</span> — the gray-blue line range #7090b0–#a0c0d0 and the yellow accents come from the dossier (A-) with 11 frames from the HK clip; the typography and S4 are provisional (I/C) and that is documented.</td></tr>
+      <tr><th>Palette</th><td><span class="swatches"><span class="swatch" style="background:#7090b0" title="gray-blue lines — dossier sample (A-)"></span><span class="swatch" style="background:#a0c0d0" title="light blue lines — dossier sample (A-)"></span><span class="swatch" style="background:#0a1626" title="dark blue background"></span><span class="swatch" style="background:#f2c624" title="yellow accents — dossier sample (A-)"></span></span> <span class="note">sample of the main colors (hover to see the label)</span></td></tr>
+      <tr><th>Typography</th><td>Geometric sans in caps for the panels and monospace for the terminals — web substitutes Rajdhani/Michroma/Share Tech Mono (empty in the dossier, I).</td></tr>
+      <tr><th>Behavior</th><td>Four separable views. Only the keyboard responds (terminals S2 and S4); the mouse is decorative. Countdown mm:ss:cc, spinning globe, eshell (S2) and Unix (S4) terminals with real commands and top/iostat panels. The screen texts are specific to the tribute; the indicators, the cities strip and the initial 04:00:00 count are tribute-specific/provisional.</td></tr>
+      <tr><th>Folder</th><td><code>tron/</code> · <a href="../tron/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>ENCOM OS is the operating system of the ENCOM corporation in Tron: Legacy (2010). The tribute documents four interfaces: S1 the 3:1 wall of the boardroom with yellow bar indicators, spinning line globe, video window, blue stock chart and big mm:ss:cc countdown. S2 the light table with drawn keyboard and fingerprint reader, with interactive emacs eshell terminal (<code>ps -ef</code> filtered with <code>grep</code>, <code>kill</code>). S3 the OS12 tablet with blue and yellow blocks and big percentages, and the mobile with yellow upload bar. S4 the provisional Unix session of Flynn&#x27;s hidden office («SolarOS 4.0.1») with real commands (<code>ps</code>, <code>grep</code>, <code>kill</code>, <code>top</code>, <code>iostat</code>) and dusty touchscreen.</p>
+  <h3>How the interactive version works</h3>
+  <p>The wall (S1) is generated with bar indicators, line globe, stock chart and mm:ss:cc countdown. The light table (S2) has drawn keyboard and fingerprint reader with interactive eshell terminal. The Unix session (S4) uses real commands with top/iostat panels. The states are skipped with the <code>window.TRON.*</code> hooks (from fake-os, not from the movie).</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Frames extracted with ffmpeg from the dossier clips («Clips viewed» table); the annotations indicate the clip and the timestamp when we know them.</p>
+  <ul class="frames">
+    <li>Clip HK 1:30 (A-): the wall in use — indicators, globe, video, stock chart and countdown.</li>
+    <li>Clip HK 2:52 (A-): the mobile with the yellow upload bar.</li>
+    <li>Clip HK 3:18 (A-): the light table with thumbnails and panels.</li>
+    <li>Clip HK 3:46 (A-): the OS12 tablet (the dossier said 3:44; the clip places it at 3:46).</li>
+    <li>Clip HK 3:56 (A-): the eshell terminal of the light table.</li>
+    <li>Clip HK 4:22 (A-): the wall with the count at zero.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without timestamp · <span class="lbl lb">B</span> production material or third-party credit · <span class="lbl lc">C</span> recreation or third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>Wall composition, mm:ss:cc format, indicators and globe</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HK frames from the dossier</td></tr>
+<tr><td>Line range #7090b0–#a0c0d0 and yellow/green accents</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dossier samples</td></tr>
+<tr><td>Light table with drawn keyboard and fingerprint reader</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HK frames 3:18</td></tr>
+<tr><td>OS12 tablet with blue/yellow blocks and percentages</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HK 3:46</td></tr>
+<tr><td>Mobile with yellow upload bar</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>HK 2:52</td></tr>
+<tr><td>Unix session of the hidden office (SolarOS 4.0.1)</td><td class="lbl-cell"><span class="lbl lc">C</span></td><td>no frames in the dossier; source C, provisional</td></tr>
+<tr><td>Names and values of the indicators, text of the cities strip, initial count 04:00:00</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>tribute-specific/provisional (empty in the dossier except the mm:ss:cc format and the composition, A-)</td></tr>
+<tr><td>Typography</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>chosen web substitutes; dossier empty</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>S4 has no frames: the second clip of the dossier (AR, arcade) does not reach the hidden office; the view is provisional (source C) and has no comparison.</li>
+<li>Typography: empty in the dossier; Rajdhani/Michroma/Share Tech Mono are web substitutes (I).</li>
+<li>Names and values of the indicators, text of the cities strip and initial value of the countdown (04:00:00) are tribute-specific/provisional.</li>
+<li>Not built: the console to access Rinzler&#x27;s systems (does not exist in the movie; Rinzler is a program inside the Grid), the real-time boardroom projection and the system sound.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/tron-legacy-2010.md</code></li>
+<li>Clips: HK <a href="https://www.youtube.com/watch?v=Qeh3E67brBs">Qeh3E67brBs</a> (Weyland, 268 s, 720p) and AR <a href="https://www.youtube.com/watch?v=45J_4J-hLm0">45J_4J-hLm0</a> (arcade; does not reach the hidden office)</li>
+<li>Credits: GMUNK, Sargeant, Lewandowski and Nimoy at Digital Domain</li>
+<li>Documentation post (English): <a href="tron.md">tron.md</a></li>
+  </ul>
+</section>

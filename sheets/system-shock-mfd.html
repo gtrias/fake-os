@@ -1,0 +1,101 @@
+<h1>KEELSON — tribute to the cockpit display of System Shock</h1>
+<p class="subtitle">A metal frame, three displays below, and somebody who keeps the garden dark</p>
+
+<section>
+  <h2>Sheet</h2>
+  <table class="fitxa">
+    <tbody>
+      <tr><th>Title</th><td>System Shock</td></tr>
+      <tr><th>Year</th><td>1994</td></tr>
+      <tr><th>Created by</th><td>Looking Glass Technologies, published by Origin Systems. The display is mainly the work of Marc LeBlanc (C).</td></tr>
+      <tr><th>System</th><td>The display in play: a window in a metal frame, a body monitor, two bars, ten hardware icons and three multi-function displays (B, A-)</td></tr>
+      <tr><th>Status</th><td>Provisional: places and colours are measured (B, A-); movement in the net, some timings and what a few controls do are not.</td></tr>
+      <tr><th>Palette</th><td>
+        <span class="swatches"><span class="swatch" style="background:#eb232b" title="headings, chevrons (A-)"></span><span class="swatch" style="background:#ff7f00" title="chevrons, SIDE + - FULL (A-)"></span><span class="swatch" style="background:#5fa72b" title="text (A-)"></span><span class="swatch" style="background:#e3df00" title="what is chosen (A-)"></span><span class="swatch" style="background:#07078f" title="bars (A-)"></span><span class="swatch" style="background:#0f2313" title="grid of the displays (A-)"></span><span class="swatch" style="background:#3b3b5b" title="metal (A-)"></span></span>
+        #eb232b, #ff7f00, #5fa72b, #e3df00, #07078f, #0f2313, #3b3b5b, exact values of the 1994 picture (A-).</td></tr>
+      <tr><th>Typography</th><td>Wide pixel letters, not identified. The tribute draws its own.</td></tr>
+      <tr><th>Behavior</th><td>The visitor walks through six rooms of an orbital garden, reads messages, sets a current bus on a display, crawls through a hatch, dives into a wire net against a clock and raises three blinds. By keyboard, mouse and touch. Sound is off by default.</td></tr>
+      <tr><th>Folder</th><td><code>system-shock-mfd/</code> · <a href="../system-shock-mfd/">interactive version</a></td></tr>
+      <tr><th>Reference frames</th><td>Not published on this site. The sources are linked at the end of this sheet.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What it is and what it shows</h2>
+  <p>In System Shock the player sees through an implant. The world is a window in the middle of a metal frame, and the frame is full of instruments: a scope with the lines of the body, a figure that stands or crouches, two bars of chevrons, hardware at both sides, and three displays below. Each of the side displays has five buttons and shows a weapon, an item, a map, a target or data. The middle one keeps the inventory and the messages. The enemy, an artificial intelligence, sometimes puts her face on a display.</p>
+  <h3>How the interactive version works</h3>
+  <p>The place is the tribute’s own: Linden Glass, an orbital garden. GLOAM, which looks after its shade, has closed the blinds. The line above the screen always says what comes next. The first message opens with <kbd>Enter</kbd>. The displays are where the work is done: the tiles of the current bus and the three blinds are on the left one. A visit takes about five minutes, and it has an end.</p>
+  <p>Everything is drawn by code, in one picture of 320 × 200, with the letters twice as fine. In a narrow window the same picture is cut in pieces and each is shown larger. The hooks <code>window.KEELSON.*</code> are for tests and captures, not game interface.</p>
+</section>
+
+<section>
+  <h2>What the reference frames show</h2>
+  <p class="note">Two pictures of the 1994 version from Wikipedia (<code>dos</code>), four screenshots of the Enhanced Edition of 2015 from its Steam page (<code>ee</code>) and frames of two of its trailers (<code>tg</code>, gameplay; <code>tl</code>, launch). The Enhanced Edition stretches the 4:3 display to 16:9, so the proportions come from <code>dos</code> and from the published source.</p>
+  <ul class="frames">
+    <li><code>dos_s1</code>: the whole display, with one weapon, three patches and a small map. S1, S2, S3.</li>
+    <li><code>dos_s6</code>: cyberspace, dotted wires on black, one bar, a list of programs. S6.</li>
+    <li><code>ee_984ce5</code>: every hardware icon in place, the four columns of the inventory full. S1, S3.</li>
+    <li><code>ee_00484d</code>: a message over the three displays: portrait, text with [MORE], picture of a place. S4.</li>
+    <li><code>ee_11975b</code>: the list of logs, one bright and one dark. S4.</li>
+    <li><code>ee_74438b</code>: the full screen mode, with the instruments over the view. S7.</li>
+    <li><code>tg</code> 81.8 s and 82.6 s: the green face of the intelligence on the left display. S5.</li>
+    <li><code>tg</code> 90 s and 117 s: weapons drawn in orange; the scope running. S1, S2.</li>
+    <li><code>tl</code> 47.6 s: thin broken red lines over a darker view after a hit. S8.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Real vs invented</h2>
+  <p class="note">Labels: <span class="lbl la">A</span> seen in screenshot with timestamp · <span class="lbl la">A-</span> seen in frame without game time · <span class="lbl lb">B</span> production material: manual, published source · <span class="lbl lc">C</span> press and third-party material · <span class="lbl li">I</span> inference · <span class="lbl ln">—</span> not applicable / not built.</p>
+  <table class="labels">
+    <thead><tr><th>Element</th><th>Label</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td>S1: places of the scope, bars, window, displays and their buttons</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>coordinates of the source code, in 320 × 200; they agree with dos_s1</td></tr>
+<tr><td>S1: steps in the corners of the window, places of the two green boxes, the icons and the tabs</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>traced on dos_s1, brought back to its 320 × 200 pixels</td></tr>
+<tr><td>S1: colours; eight red, eight orange and seven green chevrons</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dos_s1, ee_984ce5</td></tr>
+<tr><td>S1: heartbeat of 1.73 s at rest and 0.32 s when tired; six tones behind each line</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; one sweep of the red line in 2.8 s, measured by the dossier on the trailer</td></tr>
+<tr><td>S2: five functions for each side display; <code>SIDE + - FULL</code>; the full map stops the time</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>manual; look in dos_s1 and ee_11975b</td></tr>
+<tr><td>S3: columns with red headings, green text, the chosen one in yellow; four pages</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dos_s1, ee_984ce5; names of the pages in the manual (B)</td></tr>
+<tr><td>S4: a message over the three displays, [MORE], bright and dark entries</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>ee_00484d, ee_11975b; bright for new is inference (I)</td></tr>
+<tr><td>S4: the intelligence cuts in after a message</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code</td></tr>
+<tr><td>S5: a still green face fills a display, with a sound that repeats until the display changes</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; look in tg</td></tr>
+<tr><td>S6: dotted wires, one bar, list of programs, white message</td><td class="lbl-cell"><span class="lbl la">A-</span></td><td>dos_s6</td></tr>
+<tr><td>S6: a time limit, never under 90 s, shorter after a failure</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; 2:30 is its hardest setting</td></tr>
+<tr><td>S7: the frame goes, the displays come back one by one</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; look in ee_74438b</td></tr>
+<tr><td>S8: static after a hit, denser with the damage, at least a tenth</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; look in tl 47.6 s (A-)</td></tr>
+<tr><td>S8: a fall in 32 steps with a flat heart line</td><td class="lbl-cell"><span class="lbl lb">B</span></td><td>source code; no clear frame, so its look is ours</td></tr>
+<tr><td>S8: the black recovery screen with five lines</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>not built: no permitted frame shows it</td></tr>
+<tr><td>What the two orange balls mean; the figure turns red when hurt</td><td class="lbl-cell"><span class="lbl li">I</span></td><td>the frames show places and colours, not the reason</td></tr>
+<tr><td>Name KEELSON, Linden Glass, GLOAM and her face, people, messages, tools, icons, letters, metal, rooms, panels</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>the tribute’s own; not in the game</td></tr>
+<tr><td>Sounds</td><td class="lbl-cell"><span class="lbl ln">—</span></td><td>own synthesis, off by default; not in the game</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>What is provisional and why</h2>
+  <ul class="prov">
+<li>Movement in the net: only one still of the 1994 version is available. The bent tunnel, the latches, the thorns and the speed are the tribute’s. In the game one flies freely.</li>
+<li>Clock of the net: the look <code>T - m:ss</code> comes from the dossier’s notes on thumbnails of the Enhanced Edition (C).</li>
+<li>How a display is redrawn when its function changes: here at once. The trailers cut to black at that moment.</li>
+<li>Speeds of the purple and blue lines of the scope: 5.6 s is ours; 4.6 s is the dossier’s measurement.</li>
+<li>Four hardware sockets stay empty: rear view, night eye, skates and spring are not built.</li>
+<li>The face of the intelligence is only known from the Enhanced Edition. No permitted frame shows it in the 1994 version.</li>
+<li>The letters are twice as fine as the picture. The CD version has a mode of 640 × 400 (B), and in the frames the text is finer than the view (A-).</li>
+<li>Not used: anything from YouTube, archive.org or tcrf.net.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources and references</h2>
+  <ul>
+<li>Dossier: <code>memory/research/system-shock-mfd.md</code></li>
+<li>Pictures <code>dos</code>: Wikipedia, <a href="https://en.wikipedia.org/wiki/File:SHOCK001.GIF">SHOCK001.GIF</a> and <a href="https://en.wikipedia.org/wiki/File:Ss_cyberspace.GIF">Ss_cyberspace.GIF</a></li>
+<li>Screenshots <code>ee</code> and trailers <code>tg</code>, <code>tl</code>: Steam, <a href="https://store.steampowered.com/app/410710/">System Shock: Enhanced Edition</a></li>
+<li>Source code of the Macintosh version, published by Nightdive Studios: <a href="https://github.com/NightDive-Studio/shockmac">NightDive-Studio/shockmac</a></li>
+<li>Reference card of the CD-ROM: <a href="https://mocagh.org/origin/u7complete-systemshock-systemshock-manual.pdf">mocagh.org</a></li>
+<li>On the game: <a href="https://en.wikipedia.org/wiki/System_Shock">Wikipedia, System Shock</a>; <a href="https://www.filfre.net/2021/03/system-shock/">The Digital Antiquarian, System Shock</a></li>
+<li>Documentation post: <a href="system-shock-mfd.md">system-shock-mfd.md</a></li>
+  </ul>
+</section>

@@ -1,0 +1,42 @@
+/* CARETAKER. The colours of the picture are in hud.js and engine.js; this is the page around it. */
+@font-face { font-family: Caretaker; src: url(caretaker.woff) format("woff"); font-display: block; }
+@font-face { font-family: Caretaker; font-weight: 700; src: url(caretaker-bold.woff) format("woff"); font-display: block; }
+:root { --cream: #f8f8e0; --grey: #a8a8b0; --line: rgba(248, 248, 224, .42); --red: #f01800; --red-text: #ff5a40; --back: #000; }
+* { box-sizing: border-box; }
+html { background: var(--back); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--back); color: var(--cream); font: 400 17px/1.35 Caretaker, ui-monospace, monospace; letter-spacing: .02em; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#screen { position: relative; flex: none; overflow: hidden; width: min(100%, (100vh - 45px - 176px) * 1920 / 876); width: min(100%, (100dvh - 45px - 176px) * 1920 / 876); min-width: min(100%, 700px); aspect-ratio: 1920 / 876; background: #000; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; outline: none; }
+#screen:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--cream); pointer-events: none; }
+#glass, #lines { position: absolute; inset: 0; width: 100%; height: 100%; } #lines { pointer-events: none; }
+#boot { position: absolute; inset: 0; z-index: 1; background: #000; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--grey); text-align: center; padding: 20px; }
+#boot b { font-size: 34px; letter-spacing: .3em; margin-right: -.3em; color: var(--cream); }
+#boot i { width: 220px; height: 3px; background: linear-gradient(var(--cream) 0 0) 0 0 / var(--part, 4%) 100% no-repeat #333; }
+#boot[hidden] { display: none; }
+
+#desk { width: min(100%, 1240px); padding: 12px 20px 18px; display: grid; gap: 10px; }
+.top { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 32px; min-height: 48px; }
+p { margin: 0; }
+#goal b { font-weight: 700; } #goal span { color: var(--grey); }
+#words { min-height: 1.35em; } #words b { color: var(--grey); font-weight: 400; margin-right: .6em; }
+#controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.set { display: inline-flex; flex-wrap: wrap; gap: 4px; } [hidden] { display: none !important; }
+main button { font: 700 16px/1 Caretaker, ui-monospace, monospace; letter-spacing: .03em; color: var(--cream); background: #000; border: 2px solid var(--line); border-radius: 0; min-height: 38px; min-width: 40px; padding: 8px 11px; cursor: pointer; touch-action: manipulation; }
+main button:hover { border-color: var(--cream); }
+main button:focus-visible, summary:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+main button:is([aria-pressed="true"], .main) { background: var(--cream); color: #14142c; border-color: var(--cream); }
+main button[aria-disabled="true"] { color: #8c8c90; border-color: #55555a; }
+main button.lit { background: var(--red); border-color: var(--red); color: #fff; }
+main button.done { color: #8c8c90; text-decoration: line-through; }
+main .main { min-width: 210px; text-align: left; }
+kbd { font: inherit; font-weight: 400; opacity: .72; margin-left: .3em; }
+#keys-help { color: var(--grey); font-size: 15px; }
+#chapters { font-size: 15px; color: var(--grey); } #chapters p { margin: 6px 0; } #chapters span { display: flex; flex-wrap: wrap; gap: 6px; } summary { cursor: pointer; width: fit-content; }
+noscript p { padding: 24px; } noscript a { color: var(--cream); }
+
+@media (max-width: 700px) {
+  #screen { width: 100%; min-width: 0; aspect-ratio: 360 / 330; }
+  #desk { padding: 10px 12px 20px; } .top { grid-template-columns: 1fr; min-height: 104px; align-content: start; } #controls { gap: 8px 12px; } main button { min-height: 44px; min-width: 44px; } main .main { flex: 1 1 100%; } #hooks { flex: 1 1 100%; flex-wrap: nowrap; } #hooks button { flex: 1; min-width: 0; padding: 8px 0; } #keys-help { display: none; } main button kbd { display: none; }
+}

@@ -1,4 +1,4 @@
-/* TRIA — tribute to the MAGI screens of Neon Genesis Evangelion (1995).
+/* TRIAD — tribute to the MAGI screens of Neon Genesis Evangelion (1995).
    Colours sampled from the frames of refs/eva-magi/ (dossier tag A-).
    Values marked (I) are working values. */
 
@@ -32,19 +32,7 @@ body {
 }
 [hidden] { display: none !important; }
 
-/* ---- fake-os chrome: navigation and console ---- */
-.views {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem .75rem;
-  padding: .5rem .9rem;
-  background: #101113;
-  border-bottom: 1px solid #2a2623;
-}
-.back { color: #8fcf9f; text-decoration: none; }
-.sys { color: #a59d96; }
-.tabs { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; }
+/* ---- fake-os chrome: console ---- */
 button, input {
   font: inherit;
   color: #e6ded7;
@@ -56,7 +44,7 @@ button, input {
 }
 button { cursor: pointer; }
 button:hover { border-color: var(--orange); }
-button[aria-selected="true"], button[aria-pressed="true"], button[aria-current="true"] {
+button[aria-pressed="true"], button[aria-current="true"] {
   color: #ffc68a;
   border-color: var(--orange);
   background: #2a1a0e;
@@ -170,9 +158,6 @@ svg text { user-select: none; }
 .pale-ink { fill: var(--pale); }
 
 @media (max-width: 640px) {
-  .views { padding: .4rem .6rem; }
-  .sys { order: 3; width: 100%; font-size: 12px; }
-  .tabs { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); }
   .console { padding: .5rem .6rem 1rem; }
   .screen { width: 100vw; }
   button { min-height: 2.5rem; }

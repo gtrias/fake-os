@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNOWDRIFT — the desk of the Long Night Board · fiction-os</title>
+<!-- No webfonts and no network requests: the lettering is drawn in shapes.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar and console: fake-os chrome, not from the film. -->
+  <nav class="site-bar" aria-label="SNOWDRIFT screens">
+    <a href="../">← collection</a>
+    <strong>SNOWDRIFT</strong>
+    <a href="../docs/goldeneye-severnaya.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+      <span role="tablist" aria-label="Screens">
+        <button type="button" role="tab" id="tab-desk" aria-controls="view-desk">F1 Orbit desk</button>
+        <button type="button" role="tab" id="tab-room" aria-controls="view-room">F2 Control room</button>
+        <button type="button" role="tab" id="tab-visor" aria-controls="view-visor">F3 Visor</button>
+      </span>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view" id="view-desk" role="tabpanel" aria-labelledby="tab-desk">
+      <div class="screen" id="deskScreen"></div>
+      <div class="console">
+        <p class="readout" id="deskSay" role="status" aria-live="polite"></p>
+        <p class="keys" id="keys-lock">
+          <label>Password <input id="word" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <button type="button" id="submit">Enter Try it</button>
+          <button type="button" id="clue">↓ Another clue</button>
+        </p>
+        <p class="keys" id="keys-granted">
+          <button type="button" id="go">Enter Go to the table</button>
+        </p>
+        <p class="keys" id="keys-table">
+          <label><span id="cellName">Row 1 LONG</span> <input id="cell" type="text" inputmode="numeric" maxlength="11" autocomplete="off"></label>
+          <button type="button" id="cellBack">← Cell</button>
+          <button type="button" id="cellNext">→ Cell</button>
+          <button type="button" id="rowUp">↑ Row</button>
+          <button type="button" id="rowDown">↓ Row</button>
+          <button type="button" id="harbour">L Harbour from the list</button>
+          <button type="button" id="action">Enter Plot orbit</button>
+        </p>
+        <p class="keys" id="keys-uplink">
+          <button type="button" id="trimLeft">← Dish</button>
+          <button type="button" id="trimRight">→ Dish</button>
+          <button type="button" id="trimUp">↑ Dish</button>
+          <button type="button" id="trimDown">↓ Dish</button>
+          <button type="button" id="transmit">Enter Send</button>
+          <button type="button" id="toTable">Esc Table</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+      <div class="screen" id="roomScreen"></div>
+      <div class="console">
+        <p class="readout" id="roomSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="mirror">Enter Open the mirror</button>
+          <button type="button" id="look0">0 Whole room</button>
+          <button type="button" id="look1">1 Wall</button>
+          <button type="button" id="look2">2 Map</button>
+          <button type="button" id="look3">3 Position</button>
+          <button type="button" id="look4">4 Lamp</button>
+          <button type="button" id="look5">5 Dish</button>
+          <button type="button" id="again">R Start again</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="view" id="view-visor" role="tabpanel" aria-labelledby="tab-visor" hidden>
+      <div class="screen" id="visorScreen"></div>
+      <div class="console">
+        <p class="readout" id="visorSay" role="status" aria-live="polite"></p>
+        <p class="keys">
+          <button type="button" id="aimLeft">← Aim</button>
+          <button type="button" id="aimRight">→ Aim</button>
+          <button type="button" id="aimUp">↑ Aim</button>
+          <button type="button" id="aimDown">↓ Aim</button>
+          <button type="button" id="zoomOut">− Zoom out</button>
+          <button type="button" id="zoomIn">+ Zoom in</button>
+          <button type="button" id="print">P Print</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

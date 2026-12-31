@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINE — five evenings on an old messenger · fiction-os</title>
+<!-- No network requests: the only file besides the scripts is our own lettering. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar is fake-os chrome, not from the game. -->
+  <nav class="site-bar" aria-label="TWINE">
+    <a href="../">← collection</a>
+    <strong>TWINE</strong>
+    <a href="../docs/emily-is-away-im.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="auto" aria-pressed="false">Write for me</button>
+      <button type="button" id="sound" aria-pressed="false">Sound</button>
+    </div>
+  </nav>
+
+  <!-- Own pictures: p- is Berta's, i- is for the visitor (20 × 20 dots), s- are the signs of the windows. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" shape-rendering="crispEdges">
+    <symbol id="p-kite" viewBox="0 0 20 20"><path fill="#8fd0f0" d="M0 0h20v20h-20z"/><path fill="#fff" d="M1 3h6v2h-6zM3 2h3v1h-3zM12 15h7v2h-7z"/><path fill="#fff" d="M12 1l6 6-8 7-3-8z"/><path fill="#e0503c" d="M12 1l-5 5 5.500 1zM12.500 7L18 7l-8 7z"/><path fill="none" stroke="#123" d="M10 14l-2 2 1 1-3 3"/></symbol>
+    <symbol id="p-rain" viewBox="0 0 20 20"><path fill="#33405a" d="M0 0h20v20h-20z"/><path fill="#8a9ab8" d="M4 3h12v4h-12zM6 2h6v1h-6zM3 5h14v2h-14z"/><path fill="#6cc6e8" d="M4 9h1v3h-1zM8 10h1v3h-1zM12 9h1v3h-1zM16 10h1v3h-1zM6 14h1v3h-1zM10 15h1v3h-1zM14 14h1v3h-1z"/></symbol>
+    <symbol id="p-wheel" viewBox="0 0 20 20"><path fill="#f4e8c8" d="M0 0h20v20h-20z"/><circle cx="10" cy="10" r="7.500" fill="none" stroke="#222" stroke-width="2"/><path stroke="#777" d="M10 3v14M3 10h14M5 5l10 10M15 5L5 15"/><path fill="#c02848" d="M9 9h2v2h-2zM9 1h2v2h-2z"/></symbol>
+    <symbol id="p-sail" viewBox="0 0 20 20"><path fill="#1f5f78" d="M0 0h20v14h-20z"/><path fill="#143c50" d="M0 14h20v6h-20z"/><path fill="#fff" d="M9 2v11H2z"/><path fill="#f0a050" d="M11 4l6 9h-6z"/><path fill="#6a3820" d="M3 14h14v2h-14zM5 16h10v1h-10z"/></symbol>
+    <symbol id="p-tins" viewBox="0 0 20 20"><path fill="#241c48" d="M0 0h20v20h-20z"/><path fill="#fff" d="M3 2h1v1h-1zM9 4h1v1h-1zM16 1h1v1h-1zM13 6h1v1h-1z"/><path fill="#111" d="M1 9h7v9h-7z"/><path fill="#30b0a0" d="M2 10h5v7h-5z"/><path fill="#1c7c78" d="M2 12h5v1h-5zM2 14h5v1h-5z"/><path fill="#e8f0f0" d="M2 10h5v1h-5z"/><path fill="#111" d="M12 9h7v9h-7z"/><path fill="#e0503c" d="M13 10h5v7h-5z"/><path fill="#a03028" d="M13 12h5v1h-5zM13 14h5v1h-5z"/><path fill="#e8f0f0" d="M13 10h5v1h-5z"/><path fill="#fff" d="M8 15h1v1h-1zM9 16h2v1h-2zM11 15h1v1h-1z"/></symbol>
+    <symbol id="i-tins" viewBox="0 0 20 20"><path fill="#e8f4f0" d="M0 0h20v20h-20z"/><path fill="#111" d="M1 3h7v9h-7z"/><path fill="#30b0a0" d="M2 4h5v7h-5z"/><path fill="#1c7c78" d="M2 6h5v1h-5zM2 8h5v1h-5z"/><path fill="#e8f0f0" d="M2 4h5v1h-5z"/><path fill="#111" d="M12 8h7v9h-7z"/><path fill="#e0503c" d="M13 9h5v7h-5z"/><path fill="#a03028" d="M13 11h5v1h-5zM13 13h5v1h-5z"/><path fill="#e8f0f0" d="M13 9h5v1h-5z"/><path fill="#345" d="M8 9h1v2h-1zM9 11h1v2h-1zM10 13h2v1h-2z"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 20 20"><path fill="#0c5c80" d="M0 0h20v20h-20z"/><path fill="#f08848" d="M2 10l5-4h5l3 3 4-3v8l-4-3-3 3H7z"/><path fill="#fff" d="M5 8h2v2h-2z"/><path fill="#111" d="M5 9h1v1h-1z"/><path fill="#8fd8f0" d="M3 3h1v1h-1zM5 2h1v1h-1zM4 16h1v1h-1z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 20 20"><path fill="#181840" d="M0 0h20v20h-20z"/><path fill="#d8d8f8" d="M12 3a7 7 0 1 0 5 11A8 8 0 0 1 12 3z"/><path fill="#fff" d="M15 5h1v1h-1zM3 3h1v1h-1zM17 9h1v1h-1z"/></symbol>
+    <symbol id="i-cactus" viewBox="0 0 20 20"><path fill="#f0b088" d="M0 0h20v20h-20z"/><path fill="#1f7a48" d="M8 3h4v12h-4zM4 6h2v5h-2zM4 9h5v2h-5zM14 4h2v5h-2zM11 7h5v2h-5z"/><path fill="#a84830" d="M6 15h8v4h-8z"/><path fill="#d06848" d="M5 14h10v2h-10z"/><path fill="#e8408c" d="M9 2h2v1h-2z"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 20 20"><path fill="#e0503c" d="M0 0h20v20h-20z"/><path fill="#181818" d="M2 4h16v12h-16z"/><path fill="#f4f0e0" d="M4 5h12v3h-12zM5 9h10v4h-10z"/><path fill="#181818" d="M6 10h2v2h-2zM12 10h2v2h-2z"/><path fill="#777" d="M6 14h8v1h-8z"/></symbol>
+    <symbol id="i-snail" viewBox="0 0 20 20"><path fill="#b8dc78" d="M0 0h20v20h-20z"/><path fill="#7a4a28" d="M2 14h15v3h-15zM14 8h3v6h-3zM14 6h1v2h-1zM16 6h1v2h-1z"/><circle cx="8" cy="10" r="5.500" fill="#d88838"/><circle cx="8" cy="10" r="3" fill="none" stroke="#7a4a28" stroke-width="1.500"/></symbol>
+    <symbol id="i-house" viewBox="0 0 20 20"><path fill="#58a0d8" d="M0 0h20v20h-20z"/><path fill="#b83828" d="M10 2l9 8H1z"/><path fill="#fff4dc" d="M3 10h14v9h-14z"/><path fill="#284868" d="M5 12h3v3h-3zM12 12h3v3h-3z"/><path fill="#7a4a28" d="M9 14h2v5h-2z"/></symbol>
+    <symbol id="i-brolly" viewBox="0 0 20 20"><path fill="#d4dce4" d="M0 0h20v20h-20z"/><path fill="#7038a0" d="M1 11a9 9 0 0 1 18 0z"/><path fill="#9860c8" d="M6 11a5 9 0 0 1 8 0z"/><path fill="#222" d="M9 10h1v7h-1zM6 17h4v1h-4zM6 15h1v2h-1z"/></symbol>
+    <symbol id="i-light" viewBox="0 0 20 20"><path fill="#204868" d="M0 0h20v20h-20z"/><path fill="#fff" d="M8 6h4v12h-4z"/><path fill="#d03838" d="M8 8h4v2h-4zM8 12h4v2h-4zM8 16h4v2h-4zM7 2h6v2h-6z"/><path fill="#ffe890" d="M8 4h4v2h-4zM13 4h6v1h-6zM1 4h6v1h-6z"/><path fill="#101c28" d="M4 18h12v2h-12z"/></symbol>
+    <symbol id="i-toast" viewBox="0 0 20 20"><path fill="#58c0b0" d="M0 0h20v20h-20z"/><path fill="#8a5020" d="M3 3h14v7h-14zM4 9h12v9h-12z"/><path fill="#f0c880" d="M4 4h12v5h-12zM5 8h10v9h-10z"/><path fill="#402010" d="M7 8h1v2h-1zM12 8h1v2h-1zM8 12h4v1h-4z"/></symbol>
+    <symbol id="i-knot" viewBox="0 0 20 20"><path fill="#f8f8f0" d="M0 0h20v20h-20z"/><path fill="none" stroke="#2050c8" stroke-width="2" d="M0 14h6c8 0 8-9 3-9s-4 9 4 9h7"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 20 20"><path fill="#f4d8a8" d="M0 0h20v20h-20z"/><circle cx="14" cy="6" r="3" fill="#e0503c"/><path fill="#1c7ca8" d="M0 20V12c4-7 9-6 10-1-3-1-4 1-2 3s8 1 12-2v8z"/></symbol>
+    <symbol id="s-can" viewBox="0 0 9 6"><path fill="#111" d="M0 0h9v6h-9z"/><path fill="#38d0c0" d="M1 1h7v4h-7z"/><path fill="#e8fffa" d="M1 1h7v1h-7z"/><path fill="#111" d="M2 3h5v1h-5z"/></symbol>
+    <symbol id="s-gone" viewBox="0 0 9 6"><path fill="#646464" d="M0 0h9v6h-9z"/><path fill="#cccccc" d="M1 1h7v4h-7z"/><path fill="#646464" d="M2 3h5v1h-5z"/></symbol>
+    <symbol id="s-back" viewBox="0 0 8 8"><path fill="#3c1c70" d="M1 0h6v8h-6zM0 1h8v6h-8z"/><path fill="#b890f8" d="M2 1h3v6h-3zM1 2h3v4h-3zM3 5h4v1h-4z"/></symbol>
+    <symbol id="s-chat" viewBox="0 0 12 10"><path fill="#111" d="M5 0h2v1h2v2h1v2H9v1H8v1H7v1H5V7H4V6H3V5H2V3h1V1h2z"/><path fill="#38d0c0" d="M5 1h1v3h-1zM4 2h1v2h-1zM3 3h1v1h-1z"/><path fill="#fff" d="M6 1h1v3h-1zM7 2h1v2h-1zM8 3h1v1h-1z"/><path fill="#e0503c" d="M5 4h1v3h-1zM4 4h1v2h-1z"/><path fill="#f8a8a0" d="M6 4h1v3h-1zM7 4h1v1h-1z"/><path fill="#111" d="M3 8h2v1h-2zM1 9h2v1h-2z"/></symbol>
+    <symbol id="s-x" viewBox="0 0 8 8"><path fill="#fff" d="M0 0h8v8H0z"/><path fill="#e04a15" d="M1 1h6v6H1z"/><path fill="#e86336" d="M1 1h6v2H1z"/><path fill="#fff" d="M2 2h1v1h-1zM5 2h1v1h-1zM3 3h2v2h-2zM2 5h1v1h-1zM5 5h1v1h-1z"/></symbol>
+    <symbol id="s-min" viewBox="0 0 8 8"><path fill="#fff" d="M0 0h8v8H0z"/><path fill="#2e6fff" d="M1 1h6v6h-6z"/><path fill="#5487fa" d="M1 1h6v1h-6zM1 1h1v6h-1z"/><path fill="#fff" d="M2 5h4v1h-4z"/></symbol>
+    <symbol id="s-ink" viewBox="0 0 6 5"><path fill="#0000e0" d="M2 0h2v2h-2zM1 2h1v3h-1zM4 2h1v3h-1zM2 3h2v1h-2zM0 4h1v1h-1zM5 4h1v1h-1z"/></symbol>
+    <symbol id="s-paper" viewBox="0 0 8 5"><path fill="#0000e0" d="M0 0h8v5h-8z"/><path fill="#ece8d4" d="M3 0h2v1h-2zM2 1h1v2h-1zM5 1h1v2h-1zM3 2h2v1h-2zM1 3h1v2h-1zM6 3h1v2h-1z"/></symbol>
+    <symbol id="s-card" viewBox="0 0 16 10"><path fill="#111" d="M0 0h16v10h-16z"/><path fill="#fff" d="M1 1h14v8h-14z"/><path fill="#8fd0f0" d="M2 2h4v6h-4z"/><path fill="#e0503c" d="M3 3h2v2h-2z"/><path fill="#345" d="M3 5h1v1h-1zM4 6h1v1h-1z"/><path fill="#666" d="M7 2h7v1h-7z"/><path fill="#a8a4a0" d="M7 4h7v1h-7zM7 6h4v1h-4z"/></symbol>
+    <symbol id="s-send" viewBox="0 0 16 10"><path fill="#111" d="M5 1h11v8h-11z"/><path fill="#fc9800" d="M6 2h9v6h-9z"/><path fill="#111" d="M6 3h1v1h-1zM7 4h1v1h-1zM8 5h1v1h-1zM9 6h3v1h-3zM12 5h1v1h-1zM13 4h1v1h-1zM14 3h1v1h-1z"/><path fill="#111" d="M2 2h2v1h-2zM0 4h3v1h-3zM2 6h2v1h-2z"/></symbol>
+    <symbol id="s-unsent" viewBox="0 0 16 10"><path fill="#b8b5ae" d="M5 1h11v8h-11z"/><path fill="#dcd9d0" d="M6 2h9v6h-9z"/><path fill="#b8b5ae" d="M6 3h1v1h-1zM7 4h1v1h-1zM8 5h1v1h-1zM9 6h3v1h-3zM12 5h1v1h-1zM13 4h1v1h-1zM14 3h1v1h-1z"/><path fill="#c4c1b6" d="M2 2h2v1h-2zM0 4h3v1h-3zM2 6h2v1h-2z"/></symbol>
+    <symbol id="s-go" viewBox="0 0 16 10"><path fill="#111" d="M2 0h12v10h-12z"/><path fill="#19ff09" d="M3 1h10v8h-10z"/><path fill="#111" d="M4 3h1v1h-1zM5 4h1v1h-1zM6 5h1v1h-1zM7 6h2v1h-2zM9 5h1v1h-1zM10 4h1v1h-1zM11 3h1v1h-1z"/></symbol>
+    <symbol id="s-nogo" viewBox="0 0 16 10"><path fill="#b8b5ae" d="M2 0h12v10h-12z"/><path fill="#dcd9d0" d="M3 1h10v8h-10z"/><path fill="#b8b5ae" d="M4 3h1v1h-1zM5 4h1v1h-1zM6 5h1v1h-1zM7 6h2v1h-2zM9 5h1v1h-1zM10 4h1v1h-1zM11 3h1v1h-1z"/></symbol>
+    <symbol id="logo" viewBox="0 0 56 26"><path fill="#060c30" d="M4 5h12v1h-12zM3 6h14v18h-14zM4 24h12v1h-12z"/><path fill="#38d0c0" d="M4 6h12v18h-12z"/><path fill="#dfe8ee" d="M4 6h12v3h-12z"/><path fill="#8494a4" d="M5 7h10v1h-10z"/><path fill="#1c8c88" d="M4 12h12v1h-12zM4 16h12v1h-12zM4 20h12v1h-12zM14 9h2v15h-2z"/><path fill="#fff" d="M5 10h1v12h-1z"/><path fill="#060c30" d="M39 1h12v1h-12zM38 2h14v18h-14zM39 20h12v1h-12z"/><path fill="#e8604a" d="M39 2h12v18h-12z"/><path fill="#dfe8ee" d="M39 2h12v3h-12z"/><path fill="#8494a4" d="M40 3h10v1h-10z"/><path fill="#a83830" d="M39 8h12v1h-12zM39 12h12v1h-12zM39 16h12v1h-12zM49 5h2v15h-2z"/><path fill="#fff" d="M40 6h1v12h-1z"/><path fill="#fff" d="M17 14h1v2h-1zM18 16h1v2h-1zM19 18h1v1h-1zM20 19h1v1h-1zM21 20h1v1h-1zM22 21h2v1h-2zM24 22h2v1h-2zM26 23h2v1h-2zM28 23h2v1h-2zM30 22h2v1h-2zM32 21h1v1h-1zM33 20h1v1h-1zM34 19h1v1h-1zM35 18h1v2h-1zM36 16h1v2h-1z"/></symbol>
+  </svg>
+
+  <main id="stage" data-sky="blue">
+    <h1 class="sr-only">TWINE, a messenger of 2001</h1>
+
+    <!-- The desktop: a village by the sea, out of focus. -->
+    <svg id="wall" viewBox="0 0 256 134" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-sky" x2="0" y2="1"><stop class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+        <linearGradient id="g-sea" x2="0" y2="1"><stop class="sea1"/><stop offset="1" class="sea2"/></linearGradient>
+        <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <g filter="url(#soft)">
+        <path fill="url(#g-sky)" d="M-9-9h274v92H-9z"/>
+        <g class="cloud"><ellipse cx="14" cy="8" rx="20" ry="5"/><ellipse cx="34" cy="50" rx="15" ry="4"/><ellipse cx="70" cy="28" rx="16" ry="3.500"/><ellipse cx="190" cy="20" rx="20" ry="4"/><ellipse cx="236" cy="12" rx="22" ry="6"/><ellipse cx="246" cy="44" rx="16" ry="6"/><ellipse cx="180" cy="55" rx="14" ry="4"/><ellipse cx="226" cy="49" rx="14" ry="3"/></g>
+        <path fill="url(#g-sea)" d="M-9 78h274v66H-9z"/>
+        <path class="far" d="M150 78l14-5 20 1 14-4 22 3 45-2v7z"/>
+        <path class="glint" d="M60 86h50v1H60zM100 92h70v1h-70zM40 98h40v1H40zM150 104h50v1h-50z"/>
+        <path class="wall1" d="M-9 74h13V64h12v8h12v-6h10v12h9v52H-9z"/>
+        <path class="roof" d="M-9 74l6-6h10l4 6zM2 65l5-6h9l4 6zM15 73l4-5h10l3 5zM27 67l3-5h7l5 5zM36 79l3-5h7l4 5z"/>
+        <path class="lamp" d="M8 70h3v4H8zM20 78h3v4h-3zM32 72h3v4h-3zM0 82h3v5H0zM40 84h3v4h-3z"/>
+        <path class="sand" d="M-9 112q60-14 130 2t144-8v40H-9z"/>
+        <path class="pier" d="M206 92h60v4h-60zM210 96h2v18h-2zM226 96h2v16h-2zM242 96h2v16h-2z"/>
+        <path fill="#f4f4f0" d="M236 58h8l2 34h-12z"/><path fill="#d04838" d="M235.500 66h9l.5 7h-10zM235 80h10.500l.5 7h-11.500zM235 53h10v5h-10z"/>
+      </g>
+    </svg>
+
+    <section class="win" id="w-sign" aria-labelledby="t-sign" hidden>
+      <header><svg class="ico"><use href="#s-can"/></svg><h2 id="t-sign">Your Line</h2><button type="button" class="min" aria-label="Put the window away"><svg><use href="#s-min"/></svg></button><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <form id="sign" class="body" autocomplete="off">
+        <div class="brand"><svg><use href="#logo"/></svg><b>Twine</b></div>
+        <label for="nick">Nickname</label><input id="nick" maxlength="14" spellcheck="false" autocapitalize="off"><button type="button" class="link" id="any-nick">Surprise me</button>
+        <label for="name">Your Name</label><input id="name" maxlength="10" spellcheck="false"><button type="button" class="link" id="any-name">Surprise me</button>
+        <button id="enter" class="tool" aria-label="Pick up the line" disabled><svg><use href="#s-nogo"/></svg></button>
+      </form>
+    </section>
+
+    <section class="win" id="w-icons" aria-labelledby="t-icons" hidden>
+      <header><svg class="ico"><use href="#s-can"/></svg><h2 id="t-icons">Pick a Picture</h2><button type="button" class="min" aria-label="Put the window away"><svg><use href="#s-min"/></svg></button><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <div class="body"><p class="tab" id="year">2001</p><div id="grid" role="group" aria-labelledby="t-icons"></div><div class="row"><button type="button" class="pill" id="icon-ok">OK</button><button type="button" class="pill" id="icon-apply">Apply</button></div></div>
+    </section>
+
+    <section class="win" id="w-list" aria-labelledby="t-list" hidden>
+      <header><svg class="ico"><use href="#s-can"/></svg><h2 id="t-list">The Line</h2><button type="button" class="min" aria-label="Put the window away"><svg><use href="#s-min"/></svg></button><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <div class="body"><div class="brand"><svg><use href="#logo"/></svg></div><ul class="sunk" id="people" tabindex="-1"></ul></div>
+    </section>
+
+    <section class="win" id="w-chat" aria-labelledby="t-chat" hidden>
+      <header><svg class="ico"><use href="#s-chat"/></svg><h2 id="t-chat">tinkite - Open Line</h2><button type="button" class="min" aria-label="Put the window away"><svg><use href="#s-min"/></svg></button><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <div class="body">
+        <svg id="her-pic" class="pic" role="img" aria-label="Berta’s picture"><use href="#p-kite"/></svg>
+        <div id="logbox"><ol class="sunk" id="log" role="log" aria-label="Conversation" tabindex="0"></ol><i id="thumb" aria-hidden="true"></i></div>
+        <p id="typing"></p>
+        <div id="inks"><button type="button" id="ink" aria-label="Colour of my letters" aria-expanded="false"><svg><use href="#s-ink"/></svg></button><button type="button" id="paper" aria-label="Colour behind my letters" aria-expanded="false"><svg><use href="#s-paper"/></svg></button></div>
+        <button type="button" id="my-pic" class="pic" aria-label="Change my picture"><svg><use href="#i-tins"/></svg></button>
+        <div class="sunk" id="reply" role="group" aria-label="My answer" tabindex="0"></div>
+        <div id="palette" role="group" aria-label="Colours" hidden></div>
+        <button type="button" class="tool" id="profile" aria-label="Berta’s card"><svg><use href="#s-card"/></svg></button>
+        <p id="note" role="status"></p>
+        <button type="button" class="tool" id="send" aria-label="Send" disabled><svg><use href="#s-unsent"/></svg></button>
+      </div>
+    </section>
+
+    <section class="win" id="w-card" aria-labelledby="t-card" hidden>
+      <header><svg class="ico"><use href="#s-can"/></svg><h2 id="t-card">Friend Card</h2><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <div class="body"><h3 id="card-nick"></h3><p id="card-state"></p><hr><p class="lead">In Their Words:</p><div class="sunk" id="words"></div></div>
+    </section>
+
+    <section class="win" id="w-end" aria-labelledby="t-end" hidden>
+      <header><svg class="ico"><use href="#s-chat"/></svg><h2 id="t-end">The Line Is Closed</h2><button type="button" class="min" aria-label="Put the window away"><svg><use href="#s-min"/></svg></button><button type="button" class="x" aria-label="Close the window"><svg><use href="#s-x"/></svg></button></header>
+      <div class="body"><h3 id="end-name" tabindex="-1"></h3><div class="sunk" id="end-text" tabindex="0"></div><p id="end-count"></p><div class="row"><button type="button" class="pill" id="again-last">Last evening again</button><button type="button" class="pill" id="again-all">From 2001</button></div></div>
+    </section>
+
+    <div id="date" role="dialog" aria-label="The evening" hidden><svg><use href="#logo"/></svg><p id="date-day"></p><p id="date-hour"></p><button type="button" class="pill" id="date-go">Go on</button></div>
+
+    <footer id="bar"><div id="tasks" role="group" aria-label="Open windows"></div><time id="clock">10:41 PM</time></footer>
+  </main>
+
+  <script src="story.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

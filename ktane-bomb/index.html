@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIXBAY — a training charge · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar and the list of keys are fiction-os chrome, not part of the case. -->
+  <nav class="site-bar" aria-label="SIXBAY">
+    <a href="../">← collection</a>
+    <strong>SIXBAY</strong>
+    <a href="../docs/ktane-bomb.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-lesson" role="tab" aria-selected="true" aria-controls="lesson">Lesson</button>
+        <button type="button" id="tab-setup" role="tab" aria-selected="false" aria-controls="setup">Set-up</button>
+      </span>
+      <button type="button" id="help" aria-pressed="false" aria-controls="keys">Keys <kbd>H</kbd></button>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>N</kbd></button>
+    </div>
+  </nav>
+
+  <main id="stage">
+    <div id="lesson">
+      <section id="hold" aria-label="The charge">
+        <canvas id="room" aria-hidden="true"></canvas>
+        <canvas id="room-red" aria-hidden="true"></canvas>
+        <div id="view">
+          <canvas id="case" role="img" aria-label="A steel case with six bays: a clock and five modules"></canvas>
+          <!-- app.js puts a real button over every bay, key and side. -->
+          <div id="hands"></div>
+          <canvas id="paper" aria-hidden="true"></canvas>
+          <section id="report" aria-label="Report" hidden></section>
+        </div>
+        <div id="strip">
+          <p id="said" role="status"></p>
+          <div id="acts"></div>
+        </div>
+      </section>
+      <section id="binder" aria-label="Field Reference Binder">
+        <div id="slip" role="group" aria-label="What the case says"></div>
+        <div id="tabs" role="tablist" aria-label="Pages"></div>
+        <article id="page"></article>
+      </section>
+    </div>
+
+    <section id="setup" aria-label="Set-up case" hidden></section>
+
+    <section id="keys" aria-label="Keys" hidden>
+      <h2>Keys</h2>
+      <dl>
+        <dt><kbd>Tab</kbd> <kbd>Enter</kbd></dt><dd>next control, use it</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>from bay to bay, and past the edge to a side of the case; in a bay, from key to key</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>in a bay, change what has the frame</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>in TUMBLER and TAPE, turn the dial, move the tape</dd>
+        <dt><kbd>L</kbd></dt><dd>look at the side that the page asks for, and back</dd>
+        <dt><kbd>Esc</kbd></dt><dd>step back</dd>
+        <dt><kbd>B</kbd></dt><dd>to the binder and back</dd>
+        <dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>turn its pages</dd>
+      </dl>
+      <p>Pointer: click a bay to come closer, drag the case to turn it. The dial and the tape can be dragged too.</p>
+      <button type="button" id="close-keys">Close</button>
+    </section>
+  </main>
+
+  <script src="lettering.js"></script>
+  <script src="rules.js"></script>
+  <script src="shapes.js"></script>
+  <script src="scene.js"></script>
+  <script src="room.js"></script>
+  <script src="binder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

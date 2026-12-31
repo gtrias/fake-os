@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WATCHTOWER — light table of the tower · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- fake-os chrome: navigation, message line and buttons are not film UI -->
+  <nav class="site-bar" aria-label="WATCHTOWER screens">
+    <a href="../">← collection</a>
+    <strong>WATCHTOWER</strong>
+    <a href="../docs/oblivion-tower-desk.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Screens">
+        <button type="button" id="tab-table" role="tab" aria-controls="view-table">F1 · Table</button>
+        <button type="button" id="tab-ship" role="tab" aria-controls="view-ship">F2 · Ship</button>
+        <button type="button" id="tab-drone" role="tab" aria-controls="view-drone">F3 · Drone</button>
+      </span>
+      <button type="button" id="sound" data-do="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </nav>
+
+  <main>
+    <p class="say" id="say" role="status" aria-live="polite"></p>
+
+    <section id="view-table" role="tabpanel" aria-labelledby="tab-table">
+      <div class="table" id="table" data-power="off">
+        <svg id="leftSvg" class="side" viewBox="0 0 246 720" role="group" aria-label="Link, mission, legend and channels"></svg>
+        <svg id="mapSvg" class="map" viewBox="246 0 906 720" role="group" aria-label="Map of the coast, with drones, the ship and the closed zone"></svg>
+        <svg id="rightSvg" class="side" viewBox="1152 0 128 720" role="group" aria-label="Cameras and deck"></svg>
+        <button type="button" class="glass" id="glass" data-do="power"><span>Touch the glass</span></button>
+      </div>
+      <div class="console">
+        <p class="keys">
+          <button type="button" id="power" data-do="power">Switch the table on</button>
+          <button type="button" data-do="attend">Go to the fallen drone</button>
+          <button type="button" data-do="enter">Pick up / let go</button>
+          <button type="button" data-do="fall">Let a drone fall now</button>
+        </p>
+        <p class="keys pad" aria-label="Move over the grid">
+          <button type="button" data-do="left" aria-label="Left">←</button><button type="button" data-do="up" aria-label="Up">↑</button><button type="button" data-do="down" aria-label="Down">↓</button><button type="button" data-do="right" aria-label="Right">→</button>
+        </p>
+        <p class="keys">
+          <button type="button" data-do="feed:map">Main map</button>
+          <button type="button" data-do="feed:sky">Sky cam</button>
+          <button type="button" data-do="feed:ship">Ship cam</button>
+          <button type="button" data-do="turnLeft">Deck left</button>
+          <button type="button" data-do="turnRight">Deck right</button>
+          <button type="button" data-do="shore">Shore channel</button>
+          <button type="button" data-do="pilot">Pilot channel</button>
+          <button type="button" data-do="link">Shore link</button>
+        </p>
+        <p class="hint">Hold the red drone until a ring appears, then drag it to the ship. By keyboard: <kbd>Enter</kbd> switches on, <kbd>A</kbd> goes to the fallen drone, <kbd>Enter</kbd> picks up, arrows carry, <kbd>Enter</kbd> lets go, <kbd>Esc</kbd> cancels. <kbd>D</kbd> drops a drone, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> cameras, <kbd>L</kbd> <kbd>R</kbd> deck, <kbd>S</kbd> <kbd>P</kbd> <kbd>K</kbd> channels, <kbd>O</kbd> power, <kbd>M</kbd> sound.</p>
+      </div>
+    </section>
+
+    <section id="view-ship" role="tabpanel" aria-labelledby="tab-ship" hidden>
+      <div class="screen wide"><svg id="shipSvg" viewBox="0 0 1280 720" role="img" aria-label="Display on the glass of the ship"></svg></div>
+      <div class="console">
+        <p class="facts" id="shipFacts"></p>
+        <p class="keys">
+          <button type="button" data-do="port" aria-label="Steer left">←</button><button type="button" data-do="climb" aria-label="Climb">↑</button><button type="button" data-do="dive" aria-label="Dive">↓</button><button type="button" data-do="starboard" aria-label="Steer right">→</button>
+          <button type="button" id="follow" data-do="follow" aria-pressed="false">Follow the mark</button>
+          <button type="button" id="home" data-do="home" aria-pressed="false">Emergency return</button>
+          <button type="button" id="wake" data-do="wake" disabled>Wake the drone</button>
+        </p>
+        <p class="hint">Arrows or dragging steer. <kbd>F</kbd> follows the mark, <kbd>H</kbd> returns to the station, <kbd>Enter</kbd> wakes the drone once you are over it. In the red border of the map, the glass warns you.</p>
+      </div>
+    </section>
+
+    <section id="view-drone" role="tabpanel" aria-labelledby="tab-drone" hidden>
+      <div class="screen film"><svg id="droneSvg" viewBox="0 0 1280 536" role="img" aria-label="What the drone sees: a pilot and a goat, in orange heat"></svg></div>
+      <div class="console">
+        <p class="keys">
+          <button type="button" data-do="eyeLeft" aria-label="Look left">←</button><button type="button" data-do="eyeUp" aria-label="Look up">↑</button><button type="button" data-do="eyeDown" aria-label="Look down">↓</button><button type="button" data-do="eyeRight" aria-label="Look right">→</button>
+          <button type="button" data-do="analyze">Analyze</button>
+          <button type="button" data-do="table">Back to the table</button>
+        </p>
+        <p class="hint">The ring follows the pointer or the arrows. Press, or <kbd>Enter</kbd>, to analyze what is inside it. <kbd>T</kbd> goes back to the table.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shapes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

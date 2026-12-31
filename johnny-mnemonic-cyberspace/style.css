@@ -1,0 +1,43 @@
+/* COBWEB. The picture is drawn in city.js and rooms.js; here is the page around it. */
+:root { --back: #07080d; --line: #2b3044; --text: #d6dbe6; --dim: #9aa3b8; --violet: #a7a4ff; }
+* { box-sizing: border-box; }
+html { background: var(--back); color: var(--text); color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* The frames are 996 x 550. A wider window shows more city at the sides. */
+.stage { position: relative; width: 100%; height: min(calc(100vh - 172px), 55.3vw); height: min(calc(100dvh - 172px), 55.3vw); min-height: 340px; overflow: hidden; background: #0a0c14; isolation: isolate; }
+.stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#glass { touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+#glass.gloved { cursor: none; }
+/* The net has no frame, so its focus shows on the line below. */
+#glass:focus { outline: none; }
+main:has(#glass:focus-visible) .status { box-shadow: inset 4px 0 var(--violet); }
+#wait { position: absolute; inset: auto 0 24px; margin: 0; padding: 0 16px; text-align: center; color: var(--dim); pointer-events: none; }
+
+.desk { display: flex; align-items: center; gap: 16px; }
+.status { flex: 1; min-height: 1.45em; margin: 0; padding: 10px 16px; font-size: 16px; }
+#box { flex: none; width: 150px; height: 42px; margin-right: 16px; border: 1px solid #26262a; border-radius: 3px; background: #0a0a0b; }
+.deck { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; padding: 0 16px 12px; }
+main button { min-height: 40px; padding: 6px 14px; font: inherit; color: var(--text); background: #12141f; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; touch-action: manipulation; }
+main button:hover { border-color: var(--dim); }
+main button:active { background: var(--violet); border-color: var(--violet); color: #0b0b1c; }
+main .go { border-color: var(--violet); }
+main button:focus-visible, summary:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+main kbd { margin-left: 4px; font: 12px/1 ui-monospace, "Liberation Mono", Consolas, monospace; color: var(--dim); }
+main button:active kbd { color: inherit; }
+details { padding: 0 16px 18px; color: var(--dim); }
+summary { width: fit-content; min-height: 28px; cursor: pointer; color: var(--text); }
+details p { max-width: 72ch; margin: 8px 0; }
+details kbd { margin: 0; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .stage { height: 58vh; height: 58svh; min-height: 380px; max-height: 125vw; }
+  .desk { flex-wrap: wrap; gap: 0; }
+  .status { flex-basis: 200px; min-height: 5.6em; padding: 8px 12px; font-size: 15px; }
+  #box { width: 120px; height: 34px; margin-right: 12px; }
+  .deck { padding: 0 12px 12px; min-height: 48px; }
+  .deck button { flex: 1 1 30%; min-height: 48px; padding: 6px 8px; }
+  .deck kbd { display: none; }
+}

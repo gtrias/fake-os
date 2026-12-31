@@ -1,19 +1,20 @@
 "use strict";
-/* CUSTOS — measured data. Every number says where it comes from: frames in
+/* TURNKEY — measured data. Every number says where it comes from: frames in
    refs/tron-mcp/ (sources in docs/tron-mcp.md), the dossier, or (I), a
    working value of the tribute.
      blu10  bluscreens_10   the desk from above, 1100 px
      blu21  bluscreens_21   voice insert with the flow chart, 1100 px
      fg24   filmgrab_24     voice insert with the newspaper, 1280 px
      lp3    laughingplace_3 the desk from the visitor's side, 1087 px
-     fs12, fs26, fs28       filmsite.org, 160 px
-   Coordinates are those of a 1920x864 stage. Homographies are row-major 3x3
+     fs26, fs28             filmsite.org, 160 px
+     hh, jy                 clips of the company terminal, 852 and 1920 px   Coordinates are those of a 1920x864 stage. Homographies are row-major 3x3
    matrices, plane -> stage. */
 (function (root) {
 
   /* ---- 5x7 dot face, one hex pair per row, bit 4 on the left. The letters
      of the text blocks of blu21 and fg24 were checked against it; J, K, Q,
-     X, Z, digits and most signs are not in them (I). ---- */
+     X, Z, digits and most signs are not in them (I). The terminal uses the same face: every letter
+     but K and X, 0 1 2 3 6 7 8 and . , : were laid over clips hh and jy and fit. ---- */
   const DOTS = {
     A: "040A11111F1111", B: "1E11111E11111E", C: "0E11101010110E", D: "1E11111111111E",
     E: "1F10101E10101F", F: "1F10101E101010", G: "0E11101311110E", H: "1111111F111111",
@@ -148,22 +149,39 @@
   const PAPER = [[106, 241], [956, 227], [953, 687], [0, 674]]; /* fg24 */
   const PHOTO = [40, 236, 760, 392];                            /* left 45 %, dossier; box (I) */
 
-  /* ---- company terminal: NO permitted frame. Label at 20 % and answers at
-     31 % of the width, first line at 27 % of the height: dossier. Letters
-     0.61 times as wide as the line is high: home terminal, fs12. The case
-     and the place of the plate (I) ---- */
-  const TERMINAL = { x: 384, y: 228, cell: 23.5, line: 38.5, indent: 9, dot: [3.92, 4.81], plate: [1560, 684, 190, 54] };
+  /* ---- company terminal, clip hh (852 px wide, 30 fps): the whole picture
+     of the clip, 1.84:1, 1 px there is 2.25 here. Its text stands on a grid
+     of 40 columns, 6 x 8 dots each, seen from the left and a little bent by
+     the tube. `x` and `y` turn a dot (u across, v down, in hundreds) into the
+     stage: 1, u, v, u2, uv, v2. Fitted on three shots at once, on
+     fourteen pieces of text; the shots lie up to 7 px of the clip apart.
+     Rows and columns are those of the clip. ---- */
+  const TERMINAL = {
+    frame: [0, 0, 1920, 1043], near: [420, 80, 880, 720], /* near: narrow screens (I) */
+    x: [458.66, 344.5, 12.9, 23.56, -19.34, -1.3], y: [117.66, 43.15, 471.73, -6.56, 10.04, 1.07],
+    cell: 6, line: 8, indent: 9,
+    reply: 2, withdrawn: { row: 1, col: 10, end: 9, cursor: 14 }, takeover: 1, /* first rows; the last one from clip jy */
+    /* ms. letter: average of five typed lines in both clips, 156 to 187. After Enter the clip
+       cuts away, so `sent` is (I). home: cursor alone; next: from the first
+       line to the rest; rest: until the cursor is back; dark: clip jy */
+    pace: { letter: 170, sent: 450, home: 470, next: 650, rest: 270, dark: 1040, read: 2400 },
+    /* post, lower frame, housing under it, plate: px of the clip */
+    post: [[22, 10], [26, 10], [49, 368], [51, 430], [45, 430], [37, 300]],
+    band: [[46, 368], [852, 459], [852, 475], [362, 475], [85, 435], [48, 430]],
+    lip: [[47, 369], [100, 374], [430, 412], [750, 449], [852, 460]],
+    base: [[80, 436], [362, 475], [44, 475]], plate: [753, 328, 78, 26, 0.083],
+  };
 
   /* ---- laser screen, fs28 enlarged 9.2 times: 1 px there is 9 here ---- */
   const LASER = {
     rows: [157, 240, 307.5, 375, 442.5, 510, 578, 645.5, 713], /* cap tops, pitch 67.5 */
     big: 56, small: 41, leftHead: 536, left: 472, rightHead: 1378, right: 1444,
-    big1: 296, big2: 382, /* TARGET / LOCK ON: large, right column (dossier); height (I) */
+    big1: 296, big2: 382, /* TARGET / LOCK ON: right column; heights agree with clip jy within 10 */
     ring: "M618 190Q780 175 962 175Q1144 175 1306 190Q1326 193 1329 214Q1345 330 1345 454Q1345 578 1330 700Q1327 721 1306 724" +
       "Q1144 742 962 742Q780 742 618 724Q597 721 594 700Q579 578 579 454Q579 330 595 214Q598 193 618 190Z",
     window: [579, 175, 766, 567],
   };
 
-  root.CUSTOS_SHAPES = { DOTS, SEG, segCell, CAM, CLOSE, GLASS, RIM, KEY, KEYBOARD, DOOR, GLASS_TEXT, PANEL, ON_DESK,
+  root.TURNKEY_SHAPES = { DOTS, SEG, segCell, CAM, CLOSE, GLASS, RIM, KEY, KEYBOARD, DOOR, GLASS_TEXT, PANEL, ON_DESK,
     FLOW, SQUARES, PAPER, PHOTO, TERMINAL, LASER };
 })(typeof window === "undefined" ? globalThis : window);

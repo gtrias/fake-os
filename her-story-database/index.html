@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LISTEN — a tape index that answers with five clips · fiction-os</title>
+<!-- No webfonts and no network requests: everything that looks filmed is drawn by scenes.js. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar is fake-os chrome, not from the game. -->
+  <nav class="site-bar" aria-label="LISTEN">
+    <a href="../">← collection</a>
+    <strong>LISTEN</strong>
+    <a href="../docs/her-story-database.html">sheet</a>
+    <div class="site-bar-tools">
+      <button type="button" id="glare" aria-pressed="true">Glare on</button>
+      <button type="button" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </nav>
+
+  <!-- Own icons, on a grid of 32 × 32. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <clipPath id="tube" clipPathUnits="objectBoundingBox"><path d="M.034.006Q.5-.005.966.006Q.992.008.994.043Q1.005.5.994.957Q.992.992.966.994Q.5 1.005.034.994Q.008.992.006.957Q-.005.5.006.043Q.008.008.034.006Z"/></clipPath>
+    <symbol id="i-door" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#111" d="M7 3h17v28H7z"/><path fill="#c8a058" d="M9 5h13v24H9z"/><path fill="#111" d="M9 5l9 4v22l-9-2z"/><path fill="#f0f0f0" d="M10 7l7 3v18l-7-1z"/><path fill="#8898e0" d="M10 7l3 1v19l-3 0z"/><path fill="#111" d="M15 18h1v3h-1z"/><path fill="#f8e020" d="M12 0h7v2h-7z"/><path fill="#111" d="M4 30h24v1H4z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#222" d="M5 4h23v28H5z"/><path fill="#fff" d="M4 3h22v27H4z"/><path fill="#888" d="M6 1h1v4H6zM10 1h1v4h-1zM14 1h1v4h-1zM18 1h1v4h-1zM22 1h1v4h-1z"/><path fill="#d03030" d="M8 3h1v27H8z"/><path fill="#90b8d8" d="M4 9h22v1H4zM4 13h22v1H4zM4 17h22v1H4zM4 21h22v1H4zM4 25h22v1H4z"/><path fill="#333" d="M11 7h11v1H11zM11 11h9v1h-9zM11 15h12v1H11z"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#111" d="M5 9h22l-3 22H8z"/><path fill="#c0c4c4" d="M7 11h18l-2 18H9z"/><path fill="#70767a" d="M10 12h2l1 16h-2zM15 12h2v16h-2zM20 12h2l-1 16h-2z"/><path fill="#111" d="M3 6h26v4H3z"/><path fill="#e0e4e4" d="M4 7h24v2H4z"/><path fill="#f4f0d8" d="M9 1l9 2-1 4H8z"/><path fill="#111" d="M20 2h5v1h-5zM19 3h1v3h-1zM25 3h1v3h-1z"/></symbol>
+    <symbol id="i-reel" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#111" d="M2 5h28v23H2z"/><path fill="#e8dcb0" d="M4 7h24v19H4z"/><path fill="#4a5ab8" d="M6 9h20v6H6z"/><path fill="#fff" d="M8 11h14v2H8z"/><path fill="#111" d="M7 17h7v7H7zM18 17h7v7h-7z"/><path fill="#f0f0f0" d="M9 19h3v3H9zM20 19h3v3h-3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#111" d="M3 3h26v26H3z"/><path fill="#a02020" d="M5 5h6v6H5zM13 5h6v6h-6zM13 13h6v6h-6zM21 13h6v6h-6zM21 21h6v6h-6z"/><path fill="#30c830" d="M21 5h6v6h-6zM5 13h6v6H5zM5 21h6v6H5z"/><path fill="#e8d820" d="M13 21h6v6h-6z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="17.5" cy="17.5" r="14" opacity=".5"/><circle cx="16" cy="16" r="14" fill="#1a6a40" stroke="#062a18" stroke-width="1.5"/><circle cx="16" cy="16" r="10.5" fill="#fffbe8"/><path stroke="#222" stroke-width="2" fill="none" d="M16 8v8l6 4"/><path stroke="#888" stroke-width="1.4" d="M16 6.5v2M16 23.500v2M6.5 16h2M23.5 16h2"/></symbol>
+    <symbol id="i-report" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#111" d="M5 3h22v28H5z"/><path fill="#a87838" d="M6 4h20v26H6z"/><path fill="#fff" d="M8 7h16v21H8z"/><path fill="#c0c0c0" d="M12 2h8v5h-8z"/><path fill="#333" d="M14 11h8v1h-8zM14 16h8v1h-8zM14 21h6v1h-6z"/><path fill="#c02020" d="M10 10h2v3h-2zM10 15h2v3h-2zM10 20h2v3h-2z"/></symbol>
+    <symbol id="i-coats" viewBox="0 0 32 32"><g stroke="#111" stroke-width="1.5"><circle cx="9" cy="16" r="7.5" fill="#e02818"/><path d="M23 8.500a7.5 7.5 0 0 1 0 15z" fill="#5818b8"/><path d="M23 8.500a7.5 7.5 0 0 0 0 15z" fill="#e02818"/></g></symbol>
+    <symbol id="i-tools" viewBox="0 0 32 32"><g stroke="#fff" stroke-width="5" fill="none"><path d="M7 27L23 9"/><path d="M27 27L15 15"/></g><path fill="#fff" d="M3 6l7-5 8 9-6 6z"/><path fill="none" stroke="#fff" stroke-width="4" d="M20 4a6 6 0 1 0 9 6"/></symbol>
+    <symbol id="i-past" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#222" stroke="#fff" stroke-width="3"/><path fill="none" stroke="#fff" stroke-width="3" d="M16 7v10l7 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="3.8" d="M2.5 2.500l15 15M17.5 2.500l-15 15"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#f4bc10"/><path d="M1.5 16Q16 1 30.5 16Q16 31 1.5 16Z" fill="#fff" stroke="#111" stroke-width="2.5"/><circle cx="16" cy="16" r="6.5" fill="#111"/><circle cx="16" cy="16" r="2.5" fill="#f4bc10"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 64 64"><path fill="#fff" d="M17 14h30Q46 27 35 32Q46 37 47 50H17Q18 37 29 32Q18 27 17 14Z" opacity=".85"/><path fill="#40c0b0" d="M22 20h20Q38 29 32 31Q26 29 22 20ZM19 50Q22 40 32 38Q42 40 45 50Z"/><path fill="#c84818" d="M12 6h40v8H12zM12 50h40v8H12z"/><path fill="#f08838" d="M12 6h40v3H12zM12 50h40v3H12z"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 100 100"><path id="ring" fill="none" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/><text font-family="'Times New Roman','Liberation Serif',Times,serif" font-weight="700" font-size="13.5" fill="#fff" textLength="250"><textPath href="#ring">HARBOUR LIGHTS • INQUIRY OFFICE •</textPath></text><path fill="#fff" d="M43 34h14l5 34H38zM45 24h10v8H45zM42 24l8-7 8 7zM22 21l19 6-19 8zM78 21l-19 6 19 8zM27 70q6-5 12 0t12 0 12 0 11 0v5H27z"/></symbol>
+  </svg>
+
+  <main>
+    <h1 class="sr-only">LISTEN, a tape index of 1994</h1>
+    <div id="screen">
+      <canvas id="wall" width="467" height="350" aria-hidden="true"></canvas>
+
+      <ul id="icons" aria-label="Desk">
+        <li style="--x:8.9rem;--y:9.4rem"><button type="button" data-open="off"><svg><use href="#i-door"/></svg><span>Log off</span></button></li>
+        <li style="--x:8.9rem;--y:25.2rem"><button type="button" data-text="manual"><svg><use href="#i-note"/></svg><span>Readme.txt</span></button></li>
+        <li style="--x:8.9rem;--y:40.3rem"><button type="button" data-text="first"><svg><use href="#i-note"/></svg><span>Read me first.txt</span></button></li>
+        <li style="--x:8.9rem;--y:55.5rem"><button type="button" data-open="bin"><svg><use href="#i-bin"/></svg><span>Bin</span></button></li>
+        <li style="--x:85.2rem;--y:12rem"><button type="button" data-open="check"><svg><use href="#i-check"/></svg><span>Tape check</span></button></li>
+        <li style="--x:85.2rem;--y:27.7rem"><button type="button" data-open="clock"><svg><use href="#i-clock"/></svg><span>Clock</span></button></li>
+        <li style="--x:85.2rem;--y:43rem"><button type="button" data-open="report"><svg><use href="#i-report"/></svg><span>Report</span></button></li>
+      </ul>
+
+      <section class="win violet" id="w-main" aria-labelledby="t-main">
+        <header><h2 id="t-main"><svg><use href="#i-reel"/></svg>Listen - [SANDRAKE BELL (copy)]</h2><button type="button" class="x" data-open="off" aria-label="Log off"><svg><use href="#i-x"/></svg></button></header>
+        <p class="hello">Logged on as <b>GUEST_2</b>.</p>
+        <p class="how">Type words that were said on the tapes.</p>
+        <svg class="badge" aria-hidden="true"><use href="#i-badge"/></svg>
+        <p class="logo" aria-hidden="true">Listen<br>Tape Index</p>
+        <form id="search">
+          <label for="query">Find word(s):</label>
+          <input id="query" type="text" value="BELL" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+          <button type="submit">Search</button>
+          <button type="button" class="pic" data-open="past" aria-label="Past searches" title="Past searches"><svg><use href="#i-past"/></svg></button>
+          <button type="button" class="pic" data-open="set" aria-label="Settings" title="Settings"><svg><use href="#i-tools"/></svg></button>
+        </form>
+        <div class="strip" id="found" role="group" aria-label="Clips found"></div>
+        <p class="count" id="count" role="status">No search yet.</p>
+        <p class="shelf">Clips kept in this session:</p>
+        <div class="strip" id="session" role="group" aria-label="Clips kept in this session"></div>
+        <p class="foot" aria-hidden="true"><i>Seven reels on this disk</i><i>Guest copy</i></p>
+      </section>
+
+      <section class="win violet" id="w-clip" aria-labelledby="t-clip" hidden>
+        <header><h2 id="t-clip"></h2><button type="button" class="x" aria-label="Close the clip"><svg><use href="#i-x"/></svg></button></header>
+        <button type="button" class="still" id="still" aria-label="Play the clip"><canvas id="still-pic" width="440" height="330"></canvas><i></i></button>
+        <p class="long" id="long"></p>
+        <label class="tags" for="tags">Your tags:</label>
+        <textarea id="tags" maxlength="120" placeholder="none yet" spellcheck="false"></textarea>
+        <button type="button" id="keep">Add to Session</button>
+        <button type="button" id="play"><i></i>Play</button>
+      </section>
+
+      <section class="win grey" id="w-check" aria-labelledby="t-check" hidden>
+        <header><h2 id="t-check"><svg><use href="#i-check"/></svg>Tape Checker</h2><button type="button" class="x" aria-label="Close Tape Checker"><svg><use href="#i-x"/></svg></button></header>
+        <div class="well"><canvas id="grid" width="504" height="488" role="img" aria-label="Blocks of tape"></canvas><p id="grid-say"></p><p>(1) reel was not copied</p><button type="button" id="refresh">Refresh</button></div>
+      </section>
+
+      <section class="win page" id="w-text" aria-labelledby="t-text" hidden>
+        <header><h2 id="t-text"></h2><button type="button" class="x" aria-label="Close the note"><svg><use href="#i-x"/></svg></button></header>
+        <pre id="text" tabindex="0" aria-labelledby="t-text"></pre>
+      </section>
+
+      <section class="win grey" id="w-bin" aria-labelledby="t-bin" hidden>
+        <header><h2 id="t-bin"><svg><use href="#i-bin"/></svg>Bin</h2><button type="button" class="x" aria-label="Close the bin"><svg><use href="#i-x"/></svg></button></header>
+        <div class="well"><button type="button" data-text="memo"><svg><use href="#i-note"/></svg><span>memo_draft.txt</span></button><button type="button" data-open="game"><svg><use href="#i-coats"/></svg><span>Turncoats</span></button></div>
+      </section>
+
+      <section class="win grey" id="w-game" aria-labelledby="t-game" hidden>
+        <header><h2 id="t-game"><svg><use href="#i-coats"/></svg>TURNCOATS</h2><button type="button" class="x" aria-label="Close Turncoats"><svg><use href="#i-x"/></svg></button></header>
+        <div class="well"><div id="board" role="group" aria-label="Board of eight by eight. The arrow keys move, Enter plays."></div><p class="score"><span id="red"></span><span id="turn" role="status"></span><span id="violet"></span></p><button type="button" id="over" hidden></button></div>
+      </section>
+
+      <section class="win violet" id="w-clock" aria-labelledby="t-clock" hidden>
+        <header><h2 id="t-clock"><svg><use href="#i-past"/></svg>Clock</h2><button type="button" class="x" aria-label="Close the clock"><svg><use href="#i-x"/></svg></button></header>
+        <canvas id="dial" width="460" height="460" role="img" aria-label="A clock with the island at dusk"></canvas>
+      </section>
+
+      <section class="win violet" id="w-past" aria-labelledby="t-past" hidden>
+        <header><h2 id="t-past"><svg><use href="#i-past"/></svg>Past searches</h2><button type="button" class="x" aria-label="Close past searches"><svg><use href="#i-x"/></svg></button></header>
+        <div id="past"></div>
+      </section>
+
+      <section class="win violet" id="w-set" aria-labelledby="t-set" hidden>
+        <header><h2 id="t-set"><svg><use href="#i-tools"/></svg>Settings</h2><button type="button" class="x" aria-label="Close settings"><svg><use href="#i-x"/></svg></button></header>
+        <label><input type="checkbox" id="subs" checked>Subtitles on clips</label>
+        <label><input type="checkbox" id="filter">Glare filter</label>
+        <button type="button" id="wipe">Empty the session</button>
+      </section>
+
+      <section class="win violet" id="w-report" aria-labelledby="t-report" hidden>
+        <header><h2 id="t-report"><svg><use href="#i-report"/></svg>Report</h2><button type="button" class="x" aria-label="Close the report"><svg><use href="#i-x"/></svg></button></header>
+        <form id="report"><div id="asks"></div><button type="submit">Check the report</button><p id="verdict" role="status"></p><div id="ending"></div></form>
+      </section>
+
+      <section class="win violet" id="w-off" aria-labelledby="t-off" hidden>
+        <header><h2 id="t-off"><svg><use href="#i-door"/></svg>Log off</h2><button type="button" class="x" aria-label="Stay logged on"><svg><use href="#i-x"/></svg></button></header>
+        <p>Log off and start again? Clips seen, tags, session and report are cleared.</p>
+        <button type="button" id="again">Start again</button><button type="button" id="stay">Stay</button>
+      </section>
+
+      <div id="wait" hidden><div><span><svg><use href="#i-glass"/></svg></span><p>Listening to the tapes...</p><progress id="wait-bar" max="100" value="0" aria-label="Search"></progress></div></div>
+
+      <div id="player" role="dialog" aria-label="Clip" tabindex="-1" hidden>
+        <canvas id="film" width="640" height="480" aria-hidden="true"></canvas>
+        <button type="button" id="pause" aria-label="Pause"><i></i></button>
+        <div id="deck"><input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Place in the clip"><button type="button" id="eject" aria-label="Back to the desk"><svg><use href="#i-x"/></svg></button></div>
+        <p id="sub" aria-live="polite"></p>
+      </div>
+
+      <div id="glass" aria-hidden="true"><i class="shade"></i><i class="haze"></i><i class="lamp left"></i><i class="lamp right"></i></div>
+    </div>
+  </main>
+
+  <script src="clips.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

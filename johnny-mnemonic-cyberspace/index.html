@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBWEB — follow a fax through the net · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- The bar, the line under the picture and the buttons are fiction-os chrome, not the net. -->
+  <nav class="site-bar" aria-label="COBWEB screens">
+    <a href="../">← collection</a>
+    <strong>COBWEB</strong>
+    <a href="../docs/johnny-mnemonic-cyberspace.html">sheet</a>
+    <div class="site-bar-tools">
+      <span role="tablist" aria-label="Places">
+        <button type="button" id="tab-fly" data-to="fly" role="tab" aria-selected="true">City</button>
+        <button type="button" id="tab-map" data-to="map" role="tab" aria-selected="false">Map</button>
+        <button type="button" id="tab-lock" data-to="lock" role="tab" aria-selected="false">Hotel</button>
+        <button type="button" id="tab-road" data-to="road" role="tab" aria-selected="false">Copy house</button>
+        <button type="button" id="tab-device" data-to="device" role="tab" aria-selected="false">Upload</button>
+      </span>
+      <button type="button" id="sound" aria-pressed="false">Sound <kbd>M</kbd></button>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">COBWEB</h1>
+    <div class="stage" id="stage">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <canvas id="glass" tabindex="0" role="img" aria-label="The net, seen from inside, with two black gloves. The line below says what to do."></canvas>
+      <p id="wait">Weaving the city…</p>
+    </div>
+    <div class="desk">
+      <p class="status" id="status" role="status"></p>
+      <canvas id="box" width="300" height="84" role="img" aria-label="Red counter of the box" hidden></canvas>
+    </div>
+    <p class="sr-only" id="live" role="log"></p>
+    <div class="deck" id="deck" role="group" aria-label="Gestures">
+      <button type="button" class="go"></button>
+      <button type="button"></button>
+      <button type="button"></button>
+      <button type="button"></button>
+      <button type="button"></button>
+    </div>
+    <details>
+      <summary>How it works</summary>
+      <p>Nuna sent a fax to Bru from a hotel. It left, and it never arrived. You go into the net with two gloves, find the place where it is kept, and bring it back. The line under the picture always says what to do next.</p>
+      <p>Everything is a gesture. Press the picture to point ahead and fly; press again to raise your hands and stop. Drag to look around. Take a thing and drag to pull it apart, or tap it. Sweep a page to throw it away.</p>
+      <p>With the keys: <kbd>Enter</kbd> makes the next gesture, the arrows turn, move or throw, the numbers work on the pad, <kbd>T</kbd> turns a block of the lock and <kbd>N</kbd> takes the next one. The buttons do the same.</p>
+      <p>The tabs above go straight to a place, if you only want to see it.</p>
+    </details>
+  </main>
+  <script src="shapes.js"></script>
+  <script src="rules.js"></script>
+  <script src="city.js"></script>
+  <script src="rooms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

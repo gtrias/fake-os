@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GALENA — tribute to the radio of a 1998 stealth game · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: fake-os chrome, NOT game UI. -->
+  <nav class="site-bar" aria-label="fiction-os">
+    <a href="../">← collection</a>
+    <strong>GALENA</strong>
+    <a href="../docs/mgs-codec.html">sheet</a>
+  </nav>
+
+  <main>
+    <h1 class="sr-only">GALENA radio</h1>
+    <div class="tube">
+      <canvas id="screen" role="img" aria-label="Green radio screen: a dial with signal bars, two portraits during a call, and the talk as plain text below. The buttons and the text under the picture say the same."></canvas>
+    </div>
+
+    <!-- Controls: fake-os chrome, NOT game UI. They follow the pad of the game. -->
+    <div class="deck">
+      <p class="status" id="status" role="status"></p>
+      <p class="sr-only" id="spoken" aria-live="polite"></p>
+      <div class="pad" role="group" aria-label="Direction pad">
+        <button type="button" id="left" aria-label="Left: tune down">◀</button>
+        <button type="button" id="right" aria-label="Right: tune up">▶</button>
+        <button type="button" id="up" aria-label="Up: transmit">▲ <span>PTT</span></button>
+        <button type="button" id="down" aria-label="Down: open the memory">▼ <span>Memory</span></button>
+      </div>
+      <div class="pad">
+        <button type="button" id="ok" class="main">Transmit</button>
+        <button type="button" id="select">Select</button>
+        <button type="button" id="sound" aria-pressed="false">Ring off</button>
+      </div>
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> tune · <kbd>↑</kbd> transmit · <kbd>↓</kbd> memory · <kbd>Enter</kbd> call, next · <kbd>S</kbd> Select: answer, open, exit</p>
+    </div>
+  </main>
+
+  <script src="portraits.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

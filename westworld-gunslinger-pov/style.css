@@ -1,0 +1,90 @@
+/* EMBER — homage to the machine vision of a 1973 film.
+   The picture has the shape of the film frame, 2.4 to 1, and nothing is written on it, as in the stills (A-).
+   What is under it belongs to the tribute: a desk like the one of the control room, with its greys, its blue
+   edge and its lit keys (colours sampled on the still, A-; the layout is ours). */
+:root { --plate: #8f9089; --plate-low: #74766f; --blue: #155666; --cyan: #35c0b4; --slate: #33363a; --cap: #d9c7a4; --lit: #f2b45c; --ink: #16130f; --paper: #ece4d2; --red: #c5301c; }
+* { box-sizing: border-box; }
+html { background: #0b0908; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #0b0908; color: var(--ink); font: 400 17px/1.35 "Franklin Gothic Book", "Libre Franklin", "Helvetica Neue", Arial, sans-serif; }
+[hidden] { display: none !important; }
+h2, p, dl, dd, ol { margin: 0; padding: 0; }
+#stage { --board: 214px; position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; }
+#stage button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+#stage :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+#stage kbd { font: inherit; opacity: .62; }
+
+#eyes, #desk { width: min(100%, max(300px, 100vh - 45px - var(--board)) * 2.4); width: min(100%, max(300px, 100dvh - 45px - var(--board)) * 2.4); }
+#eye { display: block; width: 100%; aspect-ratio: 2.4; background: #210302; cursor: crosshair; touch-action: pan-y; }
+#blind { padding: 24px; color: var(--paper); background: #210302; }
+/* Which column of the picture the thing in front is in: a lamp on the frame, never on the picture. */
+#rule { position: relative; overflow: clip; height: 8px; background: var(--blue); }
+#mark { position: absolute; top: 0; left: 0; width: 100%; height: 8px; pointer-events: none; }
+#mark::after { content: ""; position: absolute; left: -14px; width: 28px; height: 8px; border-radius: 0 0 5px 5px; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+#mark.off { display: none; }
+
+#board { flex: 1; width: 100%; padding: 14px 20px 16px; background: linear-gradient(var(--plate), var(--plate-low)); }
+#board > * { width: 100%; max-width: 1480px; margin: 0 auto; }
+.tell { display: grid; grid-template-columns: 1fr auto; column-gap: 28px; }
+#say { grid-row: 1 / 3; min-height: 2.7em; max-width: 78ch; font-size: 19px; text-wrap: pretty; }
+#gate { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+#ahead { text-align: right; min-height: 1.35em; }
+#clock { font-variant-numeric: tabular-nums; }
+#lamps { display: flex; gap: 6px; }
+#lamps i { width: 13px; height: 13px; border-radius: 50%; background: #2c3434; border: 2px solid #1b1f1f; }
+#lamps i.on { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.set { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 22px; margin-top: 12px !important; padding: 12px 14px; background: var(--slate); border-radius: 4px; color: var(--paper); box-shadow: 0 0 0 3px #a8a69c, inset 0 2px 8px #0008; }
+.group { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; gap: 6px; }
+.group > span { grid-column: 1 / -1; grid-row: 1; font-size: 14px; }
+.group > button { grid-row: 2; }
+.set button { min-height: 46px; padding: 6px 14px; border: 0; border-radius: 3px; background: var(--cap); color: var(--ink) !important; box-shadow: inset 0 -4px 0 #0003, 0 2px 0 #000; }
+.set button:hover { background: #ecdcbc; }
+.set button:active { box-shadow: inset 0 2px 0 #0004; transform: translateY(1px); }
+.set button[aria-pressed="true"] { background: var(--lit); box-shadow: inset 0 -4px 0 #0002, 0 2px 0 #000, 0 0 16px #f2b45c88; }
+.set .big { min-width: 12.5em; min-height: 58px; background: var(--red); color: #fff !important; font-size: 19px; }
+.set .big:hover { background: #d63c26; }
+.set .big[aria-disabled="true"] { background: #6d4a42; cursor: default; }
+.walk button { min-width: 48px; font-size: 20px; line-height: 1; }
+
+#desk { aspect-ratio: 2.4; overflow: hidden; background: #44372e; position: relative; }
+#room { position: absolute; left: 0; top: 0; width: 1920px; height: 800px; transform-origin: 0 0; transition: transform .9s cubic-bezier(.3, 0, .2, 1); }
+#room svg { display: block; width: 1920px; height: 800px; }
+#room canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; border-radius: 10px; background: #1b1a18; }
+.reel { animation: turn 11s linear infinite; }
+.blink { animation: blink 7s steps(1) infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes blink { 40% { opacity: .15; } 55% { opacity: 1; } 80% { opacity: .15; } }
+
+.sheet { position: absolute; z-index: 5; inset: 20px 0 auto; margin: 0 auto; width: min(100% - 24px, 760px); padding: 22px 26px 24px; background: var(--paper); color: var(--ink); border-top: 8px solid var(--blue); border-radius: 3px; box-shadow: 0 16px 60px #000c; }
+.sheet h2 { font-size: 26px; font-weight: 600; margin-bottom: 8px; }
+.sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 6px 0 12px; }
+.sheet button { margin-top: 16px; min-height: 48px; padding: 6px 20px; border: 0; border-radius: 3px; background: var(--red); color: #fff !important; }
+#book-rows { list-style: none; columns: 2; column-gap: 32px; margin-top: 12px; }
+#book-rows li { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 5px 0; border-bottom: 1px solid #16130f2e; }
+#book-rows li > :first-child { flex: 1; }
+#book-rows li.not { color: #16130fa6; }
+
+@media (max-width: 900px) {
+  #stage { --board: 300px; }
+  .set { gap: 12px 16px; }
+}
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  /* A narrow picture shows fewer columns, not smaller blocks. */
+  #eyes, #desk { width: 100%; }
+  #eye, #desk { aspect-ratio: 1.25; }
+  #board { padding: 10px 12px 16px; }
+  .tell { grid-template-columns: 1fr; row-gap: 6px; }
+  #say { grid-row: auto; font-size: 17px; min-height: 5.4em; }
+  #ahead { text-align: left; }
+  #gate { order: -1; }
+  .set { flex-direction: column; align-items: stretch; padding: 10px; }
+  .set .big { min-width: 0; }
+  .group { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+  .group > button { grid-row: auto; padding: 6px 4px; }
+  .group.two { grid-template-columns: 1fr 1fr; }
+  .group.six { grid-template-columns: 1fr 1fr; }
+  .group > button > kbd { display: none; }
+  .sheet { padding: 16px 16px 20px; }
+  #book-rows { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .reel, .blink { animation: none; } #room { transition: none; } }
