@@ -169,7 +169,7 @@ b, i, mark { font-weight: 400; font-style: normal; }
 /* ---- text in the curved monitor ---- */
 #text { background: radial-gradient(ellipse at 45% 30%, #0a1a0c, #020602 70%); display: grid; place-items: center; }
 .tube { position: relative; width: min(96%, calc(1390 * var(--u))); height: 92%; }
-.tube > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .tube path { fill: rgba(0, 0, 0, .5); stroke: #9cb8ac; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px #2c7048); }
+.tube > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .tube path { fill: rgba(0, 0, 0, .5); stroke: #9cb8ac; stroke-width: 3; vector-effect: non-scaling-stroke; }
 #page { position: absolute; inset: 5% 5% 5% 5.5%; overflow: auto; color: #38f830; font-size: max(13px, calc(25 * var(--u))); line-height: 1.32; text-shadow: 0 0 .35em #0c8020; }
 #page > div { white-space: pre-wrap; min-height: 1.32em; } #page .row { display: flex; justify-content: space-between; gap: 1em; max-width: 46em; } #page .bad { color: #ff3030; text-shadow: 0 0 .35em #901010; } #page .warn { color: #f0e020; text-shadow: none; } #page .cold { color: #70e0e8; text-shadow: none; } #page .off { opacity: .75; }
 #page button { color: #bfffc0; border: 1px solid #28a030; padding: .35em .8em; margin: .4em .6em 0 0; min-height: 40px; } #page button:hover { background: #0c4014; }

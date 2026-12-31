@@ -19,11 +19,10 @@ const Scope = (() => {
     }
     g.putImageData(img, 0, 0); return c;
   });
-  /* A sprite, blurred once when it is made. Without ctx.filter it is made small and grows soft. */
+  /* A sprite, blurred once when it is made. */
   const blurred = (key, w, h, px, scale, draw) => once(key, () => {
     const s = px > 14 ? .25 : px > 5 ? .5 : 1, k = s * scale, a = canvas(w * k, h * k), g = a.getContext("2d");
-    if ("filter" in g) { const b = canvas(w * k, h * k), q = b.getContext("2d"); q.scale(k, k); draw(q); g.filter = `blur(${px * k}px)`; g.drawImage(b, 0, 0); return a; }
-    const f = 1 / (1 + px / 3), b = canvas(w * k * f, h * k * f), q = b.getContext("2d"); q.scale(k * f, k * f); draw(q); g.drawImage(b, 0, 0, a.width, a.height); return a;
+    const b = canvas(w * k, h * k), q = b.getContext("2d"); q.scale(k, k); draw(q); g.filter = `blur(${px * k}px)`; g.drawImage(b, 0, 0); return a;
   });
   const disc = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, TAU); };
   /* Everything outside a soft round edge goes. */

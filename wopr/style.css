@@ -238,7 +238,9 @@ body {
   background: #101820;
   border: 1px solid #232c33;
 }
-.counter svg { height: 60%; }
+.counter > svg { height: 60%; }
+/* Without a width, Safari takes the svg for 150 px high and the counters leave the screen. In portrait they are wider than their column anyway. */
+@media (orientation: landscape) { .counter > svg { width: 100%; } }
 .counter .seg-on { fill: var(--s3-seg); filter: drop-shadow(0 0 3px var(--s3-seg)); }
 .counter .seg-off { fill: #241505; }
 
