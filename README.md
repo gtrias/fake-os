@@ -51,6 +51,8 @@ kind, work, franchise, year, medium, description, source, quote,
 optional `year_source`). `catalog/verified.json` records the entries
 whose quote and work title were confirmed against their source.
 
+Only invented systems belong in the catalog: a real product or program shown in a work is no entry; an invented system on real hardware is.
+
 The browsable page is `catalog/index.html` (published at `/catalog/`),
 with every entry in the HTML. It is generated: never edit the page or
 `catalog/data.json` by hand.

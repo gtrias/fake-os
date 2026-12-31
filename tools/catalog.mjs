@@ -46,7 +46,7 @@ export function renderCatalog(entries, systems) {
   const strict = entries.filter((e) => e.kind === "os").length;
 
   const main = `<main id="main" tabindex="-1" data-list="catalog">
-<div class="wrap chead"><h1>${lettering("catalog")}</h1><div><p class="prose">${count(entries.length)} references to computer systems in fiction, each with a quote from its source: ${and(tally("kind").map(([k, n]) => `${count(n)} ${KINDS[k]}`))}.</p>
+<div class="wrap chead"><h1>${lettering("catalog")}</h1><div><p class="prose">${count(entries.length)} references to invented computer systems in fiction, each with a quote from its source: ${and(tally("kind").map(([k, n]) => `${count(n)} ${KINDS[k]}`))}.</p>
 <p class="prose muted">Most are computers and AIs; only ${strict} are operating systems in the strict sense. The largest franchise is ${esc(franchise)}, with ${franchiseSize} references.</p></div></div>
 ${tools({
     label: "Search names, works, summaries and quotes", noun: "references",
@@ -68,6 +68,6 @@ ${entries.map((e) => entry(e, of(e))).join("\n")}
   return page({
     root: "../", current: "Catalog", script: "list.js", main,
     title: "Reference catalog · fiction-os",
-    description: `${count(entries.length)} references to computer systems in fiction, each with a quote from its source.`,
+    description: `${count(entries.length)} references to invented computer systems in fiction, each with a quote from its source.`,
   });
 }
