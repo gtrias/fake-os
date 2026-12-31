@@ -38,18 +38,21 @@ async function check([url, items]) {
   }
 }
 
-// These hosts ask for "Crawl-delay: 1" in robots.txt: one request at a time, with a pause.
-const SLOW = new Set(["www.halopedia.org", "www.destinypedia.com", "cyberacme.wiki"]);
-const queue = [...bySource].filter(([url]) => !SLOW.has(new URL(url).host));
-const slow = [...bySource].filter(([url]) => SLOW.has(new URL(url).host));
+// Crawl-delay of the hosts that ask for one in robots.txt, in seconds: one request at a time, with a pause.
+const DELAY = new Map([
+  ["www.halopedia.org", 1], ["www.destinypedia.com", 1], ["cyberacme.wiki", 1],
+  ["gmunk.com", 2], ["jorgeonline.me", 2], ["www.pushing-pixels.org", 10],
+]);
+const queue = [...bySource].filter(([url]) => !DELAY.has(new URL(url).host));
+const slow = [...bySource].filter(([url]) => DELAY.has(new URL(url).host));
 await Promise.all([
   ...Array.from({ length: 4 }, async () => {
     while (queue.length) await check(queue.shift());
   }),
-  ...[...SLOW].map(async (host) => {
+  ...[...DELAY].map(async ([host, seconds]) => {
     for (const item of slow.filter(([url]) => new URL(url).host === host)) {
       await check(item);
-      await new Promise((r) => setTimeout(r, 1500));
+      await new Promise((r) => setTimeout(r, seconds * 1000 + 500));
     }
   }),
 ]);

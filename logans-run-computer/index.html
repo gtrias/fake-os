@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOMEWARDEN — the computer of Merrow · fiction-os</title>
+<meta name="description" content="A black glass hall and a computer that keeps a city. A key has come in from outside. Help it find out what the key opens, or say no.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="DOMEWARDEN screens">
+  <a href="../">← collection</a>
+  <strong>DOMEWARDEN</strong>
+  <a href="../docs/logans-run-computer.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-hall" role="tab" aria-selected="true" aria-controls="stage">Glasshall <kbd>F1</kbd></button>
+      <button type="button" id="tab-link" role="tab" aria-selected="false" aria-controls="stage">Linkline <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+
+<main>
+  <!-- The picture. Units: 1920 x 802, the useful part of the film frames. -->
+  <canvas id="stage" role="img" aria-label=""></canvas>
+  <section id="desk" aria-label="What to do">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="who"></p>
+      <p id="say" aria-live="polite"></p>
+      <p id="note" aria-live="polite"></p>
+    </div>
+    <div id="hands">
+      <div id="acts" role="group" aria-label="Your answer"></div>
+      <div id="tools"><button type="button" id="hint">Hint <kbd>H</kbd></button></div>
+    </div>
+  </section>
+</main>
+<noscript><p style="padding:16px">The hall is drawn by a script, and scripts are off.</p></noscript>
+
+<script src="rules.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
