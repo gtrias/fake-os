@@ -458,6 +458,10 @@ Each system has a documentation post with the following structure:
 
 - [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
 
+### Dead Space (2008)
+
+- [WICK](dead-space-rig.md): Homage to the suit and its projected inventory, with its own name, suit, station, people, things, letters and texts: a tube of light that is all the warmth left, a pack that is full, and a boiler that lacks three parts
+
 ## Methodology
 
 All tributes follow the same methodology:

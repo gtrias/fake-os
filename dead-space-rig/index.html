@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WICK — a suit that shows its own pack · fiction-os</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="img/wearer.webp">
+<link rel="stylesheet" href="letters.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+  <!-- Navigation bar: site chrome, not part of the suit. -->
+  <nav class="site-bar" aria-label="fiction-os">
+    <a href="../">← collection</a>
+    <strong>WICK</strong>
+    <a href="../docs/dead-space-rig.html">sheet</a>
+    <div class="site-bar-tools"><button type="button" id="sound" aria-pressed="false">Sound</button></div>
+  </nav>
+
+  <!-- Everything is placed in the units of the measured picture: 1568 × 882, 10 units = 1rem. -->
+  <main id="stage" data-room="0">
+    <h1 class="vh">WICK, the suit of a pipe fitter at Low Tarn</h1>
+    <div class="room" aria-hidden="true"><img id="room" src="img/lock.webp" alt=""><img id="fan" src="img/blades.webp" alt="" hidden></div>
+    <div class="world">
+      <div class="wearer" role="img" id="wearer" aria-label="">
+        <img src="img/wearer.webp" alt="">
+        <svg viewBox="-20 10 620 900" aria-hidden="true"><g id="tube"></g><path id="ringback"/><path id="ring"/></svg>
+      </div>
+
+      <!-- In the room: the call, the task plate, the thing in front of the wearer and what can be done with it. -->
+      <section class="link" id="link" aria-label="Call from the shift desk" hidden>
+        <p class="link-tab">WICKLINE</p><img id="face" src="img/caller0.webp" alt="Teodor Achebe, shift desk, with a knitted cap, round glasses and a headset"><p class="link-foot" aria-hidden="true">LINE <i></i><i></i><i></i></p>
+      </section>
+      <p class="flag" id="flag" aria-hidden="true" hidden></p>
+      <section class="card" id="card" aria-label="In front of you">
+        <div class="card-head"><span class="badge" id="card-icon"></span><p id="card-name"></p></div>
+        <div class="card-body"><div class="carried" id="carried"></div><div class="model" id="model"></div></div>
+        <p class="full" id="full" hidden>Pack full</p>
+        <button type="button" class="act" id="act"><kbd>↵</kbd><span></span></button>
+        <button type="button" class="act skip" id="skip"><kbd>Esc</kbd><span>Hang up</span></button>
+      </section>
+      <div class="foot" id="foot">
+        <p class="say" id="say" role="status"></p>
+        <p class="goal" id="goal"></p>
+        <div class="ways">
+          <button type="button" id="left"><kbd>←</kbd><span></span></button>
+          <button type="button" id="right"><span></span><kbd>→</kbd></button>
+          <button type="button" id="pack"><kbd>I</kbd><span>Pack</span></button>
+          <button type="button" id="map"><kbd>M</kbd><span>Map</span></button>
+        </div>
+      </div>
+
+      <div class="sweep" id="sweep" aria-hidden="true"></div>
+      <svg class="hex" id="hex" viewBox="0 0 920 760" aria-hidden="true" hidden></svg>
+      <section class="panel" id="panel" aria-label="Suit display" hidden></section>
+      <section class="shop" id="shop" aria-label="Supply window" hidden></section>
+    </div>
+  </main>
+
+  <script src="rules.js"></script>
+  <script src="plan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
