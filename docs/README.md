@@ -458,6 +458,10 @@ Each system has a documentation post with the following structure:
 
 - [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
 
+### Gattaca (1997)
+
+- [STRANDLINE](gattaca-gate.md): Homage to the card, finger gate, analyser and hand reader that sort people by their genes, with its own name, institute, people, faces, seals and texts: one working day on the samples of somebody else, and a machine that is sure of the wrong person.
+
 ## Methodology
 
 All tributes follow the same methodology:
