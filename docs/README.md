@@ -462,6 +462,18 @@ Each system has a documentation post with the following structure:
 
 - [TURNKEY](tron-mcp.md): Homage to the company computer of the film, with its own name, company, people, pictures and texts: a glass desk to talk to, a terminal that can shut you out, and a laser with an empty chair.
 
+### Gattaca (1997)
+
+- [STRANDLINE](gattaca-gate.md): Homage to the card, finger gate, analyser and hand reader that sort people by their genes, with its own name, institute, people, faces, seals and texts: one working day on the samples of somebody else, and a machine that is sure of the wrong person.
+
+### Predator (1987)
+
+- [WARMER](predator-thermal.md): Homage to the thermal vision and the wrist device of the film, with its own name, forest, people, signs and texts: a guest who sees only warmth, a count that goes out mark by mark, and four friends who play hide-and-seek, one of them covered in mud.
+
+### Logan's Run (1976)
+
+- [DOMEWARDEN](logans-run-computer.md): Homage to the computer of the domed city, with its own name, sign, drawings, neighbours and texts: a black glass hall, four boards whose rings have slipped, a computer that must correct itself, and a key for a door it had down as a wall.
+
 ## Methodology
 
 All tributes follow the same methodology:

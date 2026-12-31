@@ -1,0 +1,77 @@
+/* WARMER. The picture is a canvas; here are the controls round it.
+   A- measured on a frame; I own choice. */
+:root {
+  --night: #0a0808;      /* A- black of the forest picture */
+  --bronze: #442813;     /* A- metal of the wrist */
+  --bronze-dark: #1c1007;/* I */
+  --rim: #7d4d25;        /* I */
+  --glass: #0b0a0d;      /* A- a dark window */
+  --lit: #f0131b;        /* A- #e50003, a little lighter for small signs */
+  --unlit: #3a1512;      /* I */
+  --bar: #560508;        /* A- #520407 */
+  --line: #94c0e2;       /* A- */
+  --text: #f3e6d6;       /* I */
+  --soft: #cfb79d;       /* I */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100dvh; background: var(--night); color: var(--text); font: 400 17px/1.45 "Avenir Next", "Segoe UI", "Noto Sans", system-ui, sans-serif; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#stage { position: relative; flex: 1 1 auto; min-height: 260px; overflow: hidden; background: #000; }
+#stage canvas, #mark, #lines, #glass { position: absolute; inset: 0; width: 100%; height: 100%; }
+#eyes { touch-action: pan-y; cursor: grab; }
+#eyes.held { cursor: grabbing; }
+[hidden] { display: none !important; }
+#mark, #lines { pointer-events: none; }
+#mark .bar { fill: var(--bar); }
+#mark .line { fill: var(--line); }
+#mark .flash { fill: #dcfcff; }
+/* the lines of the monitor, seen in the close shot of a face: 162 in the height of the picture */
+#lines { background: repeating-linear-gradient(#0000 0 1px, #00000038 1px calc(var(--pitch) - 1px), #0000 calc(var(--pitch) - 1px) var(--pitch)); }
+#glass { pointer-events: none; }
+#glass button { position: absolute; pointer-events: auto; background: none; border: 0; border-radius: 45% 45% 10% 10% / 26% 26% 6% 6%; cursor: pointer; padding: 0; color: transparent; font-size: 0; }
+#glass button:hover { background: #ff7a3012; }
+
+#desk { flex: none; display: grid; grid-template: "words keys" auto "friends how" auto / minmax(0, 1fr) auto; gap: 12px 28px; align-items: center; padding: 14px 20px 16px; background: linear-gradient(#1c1007, #100905); border-top: 1px solid var(--bronze); }
+#words { grid-area: words; min-height: 78px; }
+h1 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; }
+#note { margin: 4px 0 0; max-width: 74ch; text-wrap: pretty; }
+#keys { grid-area: keys; display: flex; gap: 8px; }
+#how { grid-area: how; margin: 0; font-size: 14px; color: var(--soft); text-align: right; max-width: 44ch; }
+#desk button { min-height: 46px; padding: 6px 14px; font: inherit; color: var(--text); background: var(--bronze); border: 1px solid var(--rim); border-radius: 8px; cursor: pointer; touch-action: manipulation; }
+#desk button:hover:not(:disabled) { background: #573419; }
+#desk button:disabled { color: #a08a74; background: var(--bronze-dark); border-color: var(--bronze); cursor: default; }
+#desk #do { min-width: 200px; background: #b32a10; border-color: #e0592f; color: #fff; font-weight: 600; }
+#desk #do:hover { background: #c8361a; }
+#desk .turn { min-width: 50px; font-size: 20px; }
+kbd { font: inherit; font-size: 13px; color: var(--soft); }
+:is(#desk, #glass) button:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+#how .touch { display: none; }
+#friends { grid-area: friends; display: flex; gap: 10px; }
+#friends button { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 6px; text-align: left; line-height: 1.2; }
+#friends svg { flex: none; width: 27px; height: 52px; background: var(--glass); border-radius: 13px 13px 4px 4px; border: 1px solid var(--rim); }
+#friends svg path { stroke: var(--unlit); fill: none; stroke-width: 15; }
+#friends svg path.dot { stroke: none; fill: var(--unlit); }
+#friends svg path.lit { stroke: var(--lit); }
+#friends svg path.dot.lit { stroke: none; fill: var(--lit); }
+#friends small { display: block; font-size: 13px; color: var(--soft); }
+#friends .here { border-color: var(--line); }
+noscript p { margin: 0; padding: 20px; }
+
+@media (max-width: 1080px) { #desk { grid-template: "words" auto "keys" auto "friends" auto "how" auto / minmax(0, 1fr); gap: 10px; } #how { text-align: left; max-width: none; } #words { min-height: 0; } }
+@media (max-width: 700px) {
+  body { height: auto; }
+  #stage { flex: none; height: min(100vw, 52vh); min-height: 240px; }
+  #desk { padding: 12px; flex: 1; align-content: start; }
+  #words { min-height: 148px; }
+  h1 { font-size: 20px; }
+  #note { font-size: 16px; }
+  #keys { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  #desk #do { grid-column: 1 / -1; min-height: 52px; }
+  #friends { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  #friends button { flex-direction: column; padding: 6px 2px; gap: 4px; text-align: center; font-size: 15px; }
+  #keys kbd, #how .keys { display: none; }
+  #how .touch { display: inline; }
+}
+@media (max-height: 640px) and (min-width: 701px) { #how { display: none; } #desk { padding: 8px 16px; gap: 8px 20px; } #words { min-height: 60px; } }

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARMER — hide-and-seek for eyes that see only warmth · fiction-os</title>
+<meta name="description" content="A guest from far away sees warmth and nothing else. Count on the box at your wrist, then find four friends in a blue forest. One of them is covered in mud.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="WARMER screens">
+  <a href="../">← collection</a>
+  <strong>WARMER</strong>
+  <a href="../docs/predator-thermal.html">sheet</a>
+  <div class="site-bar-tools">
+    <span role="tablist" aria-label="Screens">
+      <button type="button" id="tab-eyes" role="tab" aria-controls="stage" aria-selected="false">Eyes <kbd>F1</kbd></button>
+      <button type="button" id="tab-wrist" role="tab" aria-controls="stage" aria-selected="true">Wrist <kbd>F2</kbd></button>
+    </span>
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="What you see">
+    <canvas id="eyes" role="img" aria-label="The forest, seen by its warmth"></canvas>
+    <div id="lines" hidden></div>
+    <svg id="mark" viewBox="-1 -.5 2 1" aria-hidden="true"></svg>
+    <canvas id="wrist" role="img" aria-label="The counting box on your wrist"></canvas>
+    <div id="glass"></div>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="words"><h1 id="goal"></h1><p id="note" role="status"></p></div>
+    <div id="keys">
+      <button type="button" id="do"></button>
+      <button type="button" id="turn-left" class="turn" aria-label="Turn left">←</button>
+      <button type="button" id="turn-right" class="turn" aria-label="Turn right">→</button>
+      <button type="button" id="closer">Closer <kbd>C</kbd></button>
+    </div>
+    <div id="friends" role="group" aria-label="The windows on your wrist, one for each friend"></div>
+    <p id="how">Turn: <span class="keys"><kbd>←</kbd> <kbd>→</kbd>, </span>drag, or press a place in the picture. Ask a window<span class="keys">: <kbd>1</kbd>–<kbd>4</kbd></span><span class="touch">: press it</span>.</p>
+  </section>
+</main>
+<noscript><p>WARMER needs JavaScript: the forest and the friends are drawn by a script.</p></noscript>
+<script src="people.js"></script>
+<script src="forest.js"></script>
+<script src="eye.js"></script>
+<script src="wrist.js"></script>
+<script src="round.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
