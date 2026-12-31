@@ -18,6 +18,7 @@ body { margin: 0; min-height: 100vh; background: #0b1013; color: var(--ink); fon
 
 /* ---- fake-os chrome: controls ---- */
 button, select { font: inherit; color: var(--ink); background: #14202a; border: 1px solid var(--line); border-radius: 4px; padding: .3rem .7rem; min-height: 2.25rem; }
+select { color-scheme: dark; } /* Safari paints a light control under our light text without it */
 button { cursor: pointer; }
 button:hover:not(:disabled) { border-color: var(--cyan); }
 button:disabled { opacity: .45; cursor: default; }

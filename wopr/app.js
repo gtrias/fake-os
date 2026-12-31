@@ -518,11 +518,15 @@ function buildCounters() {
     chip.className = "chip";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 76 34");
+    const digits = document.createElementNS(NS, "svg"); // cuts the glow at the edge of the digits, however wide the outer one is
+    digits.setAttribute("width", 76);
+    digits.setAttribute("height", 34);
+    svg.appendChild(digits);
     let x = 0;
     for (const d of value) {
       const g = segDigit(d);
       g.setAttribute("transform", `translate(${x},0)`);
-      svg.appendChild(g);
+      digits.appendChild(g);
       x += 20;
     }
     c.appendChild(chip);

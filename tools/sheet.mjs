@@ -105,7 +105,7 @@ ${groups.n.length ? `<section class="ev ung" data-grade="n"><h3>Not built, or th
   const [about, ...rest] = sheet.sections;
   if (!about) throw new Error("missing the section that says what the system is");
   const sections = [
-    ["about", about.title, `<figure><img class="shot" src="../thumbs/${system.slug}-full.webp" width="1280" height="768" alt="${esc(system.thumbnail.alt)}"><figcaption>Capture of the tribute.</figcaption></figure>\n${about.body}`],
+    ["about", about.title, `<figure><img class="shot" src="../thumbs/${system.slug}-full.webp" width="1280" height="768" decoding="sync" alt="${esc(system.thumbnail.alt)}"><figcaption>Capture of the tribute.</figcaption></figure>\n${about.body}`],
     ["evidence", "Real vs invented", evidence],
     ...rest.map((s) => [lower(plain(s.title)), s.title, s.body]),
     ["details", "Details", `<dl class="defs">${details.map((f) => fact(f.name, f.value)).join("\n")}</dl>`],

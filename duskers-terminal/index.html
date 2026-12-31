@@ -66,7 +66,7 @@
     <!-- S5: text in the curved monitor -->
     <section id="text" aria-label="Terminal">
       <div class="tube">
-        <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"><path d="M18 14Q500 -2 982 14Q1004 310 982 606Q500 622 18 606Q-4 310 18 14Z"/></svg>
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true"><filter id="tube-glow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1080" height="700" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#2c7048"/></filter><path filter="url(#tube-glow)" d="M18 14Q500 -2 982 14Q1004 310 982 606Q500 622 18 606Q-4 310 18 14Z"/></svg>
         <div id="page" role="log" aria-live="polite"></div>
         <div id="docking" hidden><b>Docking</b><i></i></div>
       </div>

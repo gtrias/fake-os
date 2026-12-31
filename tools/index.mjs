@@ -39,7 +39,7 @@ export function renderIndex(systems, references) {
 <h1>${lettering("fiction-os")}</h1>
 <p class="prose">Computers from films, series and games, rebuilt so you can use them in the browser. Launch one, or open its sheet to read what comes from a source and what is a guess.</p>
 <p class="tally"><span><b>${count(systems.length)}</b> systems</span><a href="catalog/">${count(references)} references in the catalog</a></p></div>
-<figure class="start"><a href="${start.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${start.slug}-full.webp" width="1280" height="768" alt=""></a><figcaption><span><b>${esc(start.system)}</b>${esc(start.work)}, ${esc(start.years)}. <a href="docs/${start.sheet}.html">Read its sheet</a></span><a class="cta" href="${start.slug}/"><i class="tri" aria-hidden="true"></i>Launch<span class="vh"> ${esc(start.system)}</span></a></figcaption></figure></div>
+<figure class="start"><a href="${start.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${start.slug}-full.webp" width="1280" height="768" alt="" decoding="sync"></a><figcaption><span><b>${esc(start.system)}</b>${esc(start.work)}, ${esc(start.years)}. <a href="docs/${start.sheet}.html">Read its sheet</a></span><a class="cta" href="${start.slug}/"><i class="tri" aria-hidden="true"></i>Launch<span class="vh"> ${esc(start.system)}</span></a></figcaption></figure></div>
 ${tools({ label: "Search by system, work, author or year", sorts: SORTS, layout: true, noun: "systems" })}
 <div class="wrap cols">${facets(groups, items, `<div class="note">${CRITERION}</div>`)}
 <div class="list"><table class="t" role="table"><caption class="vh">Systems</caption>

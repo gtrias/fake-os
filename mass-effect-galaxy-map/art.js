@@ -76,9 +76,12 @@
     c.restore();
   }
 
-  /* Bruna, lit by the lamps of the bridge on one side and by the consoles on the other. */
-  function pilot(c, w, h, blink = 0, talk = 0) {
-    const k = Math.max(h / 720, w / 1280), tall = w < h; c.fillStyle = "#04060c"; c.fillRect(0, 0, w, h); c.save(); c.translate(w / 2, tall ? h * .42 : h / 2); const z = tall ? Math.max(w / 620, h / 1100) : k; c.scale(z, z); c.translate(-640, -360);
+  /* Bruna, lit by the lamps of the bridge on one side and by the consoles on the other. All that does not move is drawn once for each size. */
+  let still = null;
+  const seat = (c, w, h) => { const tall = w < h, z = tall ? Math.max(w / 620, h / 1100) : Math.max(h / 720, w / 1280); c.translate(w / 2, tall ? h * .42 : h / 2); c.scale(z, z); c.translate(-640, -360); };
+  const head = (c) => { c.translate(660, 420); c.scale(1.06, .95); c.translate(-660, -420); };
+  function sitter(c, w, h) {
+    c.fillStyle = "#04060c"; c.fillRect(0, 0, w, h); c.save(); seat(c, w, h);
     fill(c, shade(c, 0, 0, 1280, 0, "#04060e", "#0e1830", "#101c36", "#060810"), [[-600, -500], [1900, -500], [1900, 1300], [-600, 1300]]);
     c.lineWidth = 3; for (let i = -4; i < 15; i++) { c.strokeStyle = "#060a16"; c.beginPath(); c.moveTo(i * 122, -400); c.quadraticCurveTo(i * 122 + 46, 300, i * 122 - 20, 1100); c.stroke(); c.strokeStyle = "#1e2e50"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(i * 122 + 4, -400); c.quadraticCurveTo(i * 122 + 50, 300, i * 122 - 16, 1100); c.stroke(); c.lineWidth = 3; }
     path(c, [[-600, 330], [640, 292], [1900, 244]]); c.stroke();
@@ -90,15 +93,20 @@
     c.strokeStyle = "#5870a8"; c.lineWidth = 3; path(c, [[372, 610], [420, 556], [540, 506]]); c.stroke(); c.strokeStyle = "#a85030"; path(c, [[934, 606], [890, 550], [784, 508]]); c.stroke(); c.strokeStyle = "#0a0d18"; c.lineWidth = 5; path(c, [[470, 720], [500, 560], [548, 510]]); c.stroke(); path(c, [[838, 720], [812, 560], [770, 510]]); c.stroke();
     fill(c, shade(c, 590, 0, 730, 0, "#8c88b4", "#4c3c50", "#2a2030", "#8c4c38"), [[600, 398], [716, 398], [724, 492], [660, 534], [592, 492]]); fill(c, "#0006", [[600, 420], [716, 420], [710, 452], [662, 478], [606, 452]]);
     fill(c, shade(c, 560, 0, 760, 0, "#4c5c8c", "#1c2440", "#161a2c", "#6c3c30"), [[570, 520], [586, 462], [600, 476], [660, 536], [718, 476], [732, 462], [748, 520], [700, 566], [660, 578], [618, 566]]);
-    /* head */
-    c.save(); c.translate(660, 420); c.scale(1.06, .95); c.translate(-660, -420);
+    c.save(); head(c);
     const skin = shade(c, 556, 0, 762, 0, "#d0c4f0", "#b494b4", "#84607a", "#543a50", "#a86450");
     c.beginPath(); c.moveTo(564, 216); c.bezierCurveTo(560, 140, 600, 96, 660, 96); c.bezierCurveTo(722, 96, 760, 140, 755, 218); c.bezierCurveTo(754, 280, 744, 326, 722, 366); c.bezierCurveTo(706, 398, 684, 420, 660, 422); c.bezierCurveTo(634, 420, 612, 398, 597, 366); c.bezierCurveTo(576, 326, 566, 280, 564, 216); c.closePath(); c.fillStyle = skin; c.fill();
     c.save(); c.clip(); c.filter = "blur(9px)";
     fill(c, "#2c1c3c70", [[668, 96], [780, 96], [780, 430], [668, 430], [676, 380], [668, 330], [690, 300], [672, 226]]); fill(c, "#f4ecff70", [[566, 200], [604, 176], [624, 238], [614, 288], [584, 300]]); fill(c, "#e8d8ff50", [[606, 130], [654, 122], [656, 176], [608, 182]]);
     fill(c, "#3c244890", [[588, 226], [644, 220], [646, 256], [592, 258]]); fill(c, "#2c183890", [[676, 220], [738, 226], [734, 258], [676, 256]]); fill(c, "#40244488", [[590, 322], [622, 352], [634, 414], [600, 400]]); fill(c, "#ff906858", [[738, 190], [766, 190], [752, 340], [722, 372]]); c.restore();
-    /* nose, mouth, eyes, brows: few lines, soft */
-    c.save(); c.lineCap = "round"; c.filter = "blur(1.5px)"; fill(c, "#38203c70", [[664, 236], [682, 306], [674, 322], [656, 322], [662, 300]]); fill(c, "#f0e4ff40", [[650, 240], [656, 240], [659, 302], [651, 308]]); c.strokeStyle = "#2c1630c0"; c.lineWidth = 3; c.beginPath(); c.moveTo(640, 318); c.quadraticCurveTo(658, 328, 678, 317); c.stroke();
+    c.lineCap = "round"; c.filter = "blur(1.5px)"; fill(c, "#38203c70", [[664, 236], [682, 306], [674, 322], [656, 322], [662, 300]]); fill(c, "#f0e4ff40", [[650, 240], [656, 240], [659, 302], [651, 308]]); c.strokeStyle = "#2c1630c0"; c.lineWidth = 3; c.beginPath(); c.moveTo(640, 318); c.quadraticCurveTo(658, 328, 678, 317); c.stroke();
+    c.restore(); c.restore();
+  }
+  function pilot(c, w, h, blink = 0, talk = 0) {
+    if (still?.width !== w || still.height !== h) { still = document.createElement("canvas"); still.width = w; still.height = h; sitter(still.getContext("2d"), w, h); }
+    c.drawImage(still, 0, 0); c.save(); seat(c, w, h); c.save(); head(c);
+    /* mouth, eyes, brows: few lines, soft */
+    c.save(); c.filter = "blur(1.5px)";
     const open = 2 + talk * 7; fill(c, "#7c3c50", [[627, 357], [646, 350], [659, 353], [673, 350], [693, 356], [676, 360], [659, 361], [643, 360]]); fill(c, "#1c0a18", [[629, 357], [659, 359], [692, 356], [676, 358 + open], [659, 360 + open], [643, 358 + open]]); fill(c, "#a05868", [[633, 359 + open], [659, 362 + open], [688, 358 + open], [674, 371 + open], [659, 373 + open], [644, 371 + open]]); c.restore();
     for (const [x, s] of [[617, 1], [705, -1]]) {
       c.save(); c.translate(x, 243); c.scale(s, 1); const lid = blink ? .12 : 1;

@@ -38,6 +38,9 @@ resolve the sources and run the script again.
   lists, the sheets and the links still work.
 - `site/bar.css` — the bar at the top of every tribute; see "Adding a new
   system".
+- `site/canvas-filter.js` — blur for `ctx.filter` in Safari, whose canvas has
+  none. A tribute that sets `ctx.filter` loads it before its own scripts:
+  `<script src="../site/canvas-filter.js"></script>`.
 - `site/tokens.css` — an exact copy of `dist/tokens.css` of genar-brand.
   To update it, copy the file again. `site/tokens.local.css` has the two
   values that genar-brand does not have yet.
@@ -589,6 +592,18 @@ Run every command from the root of the repo.
    - If `test.js` looks for protected names in the page, leave the address of
      the sheet out of that text: it can hold the title of the work.
    - Check it with `node tools/bar.test.mjs <slug>` (needs Chrome).
+
+   Safari differs from Chrome in four things that the tributes use:
+
+   - The canvas has no `ctx.filter`: load `site/canvas-filter.js` before your
+     scripts. It is slow for many shapes in every frame; blur them once and keep
+     the picture.
+   - `filter: drop-shadow()` and the other CSS filter functions do nothing on an
+     element inside an `<svg>`. If the picture needs it, use an SVG `<filter>`.
+   - A `<select>` on a dark page needs `color-scheme: dark`.
+   - An `<svg>` with only a height in percent can come out too large: give it a
+     width too.
+
 2. Write the sheet. Start from a copy:
    `cp sheets/br2049-lapd.html sheets/<slug>.html`. The file has no `<html>`,
    `<head>`, navigation or footer; the script adds them. Keep these parts:

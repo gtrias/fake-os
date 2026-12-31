@@ -30,7 +30,7 @@
   }
 
   /* ---- pieces ---- */
-  const picture = (name, alt = "") => `<img src="${A.image(name)}" alt="${alt}" draggable="false">`;
+  const picture = (name, alt = "") => `<img decoding="sync" src="${A.image(name)}" alt="${alt}" draggable="false">`;
   const portrait = (who) => picture(who in A.PEOPLE ? who : "unknown");
   const nameOf = (who) => (who === "observer" ? "Observer 7" : PEOPLE[who].name);
   const flag = `<i class="flag">${icon("star")}</i>`, dot = `<span class="sr-only">, new</span>`;
