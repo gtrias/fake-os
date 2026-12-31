@@ -462,6 +462,10 @@ Each system has a documentation post with the following structure:
 
 - [STRANDLINE](gattaca-gate.md): Homage to the card, finger gate, analyser and hand reader that sort people by their genes, with its own name, institute, people, faces, seals and texts: one working day on the samples of somebody else, and a machine that is sure of the wrong person.
 
+### Predator (1987)
+
+- [WARMER](predator-thermal.md): Homage to the thermal vision and the wrist device of the film, with its own name, forest, people, signs and texts: a guest who sees only warmth, a count that goes out mark by mark, and four friends who play hide-and-seek, one of them covered in mud.
+
 ## Methodology
 
 All tributes follow the same methodology:
