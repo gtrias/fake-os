@@ -458,6 +458,10 @@ Each system has a documentation post with the following structure:
 
 - [HINDSIGHT](journeyman-biochip.md): Homage to the visor of the time agent and its chips, as in the remake *Pegasus Prime*, with its own name, Office, rooms, people, song and texts: three evenings of the past, one small thing to put back in each, and nobody must see it.
 
+### Logan's Run (1976)
+
+- [DOMEWARDEN](logans-run-computer.md): Homage to the computer of the domed city, with its own name, sign, drawings, neighbours and texts: a black glass hall, four boards whose rings have slipped, a computer that must correct itself, and a key for a door it had down as a wall.
+
 ## Methodology
 
 All tributes follow the same methodology:
