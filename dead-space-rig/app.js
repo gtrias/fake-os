@@ -38,7 +38,7 @@
     tab0: '<path d="M16 6h9v8h-9ZM5 12h9v8H5ZM27 12h9v8h-9ZM16 16h9v8h-9ZM5 22h9v8H5ZM27 22h9v8h-9ZM16 26h9v8h-9Z"/>', tab1: '<path class="stroke" d="M4 8h32v24H4ZM10 20h10M15 15v10M26 14h5"/>', tab2: '<path d="M5 7h14v21H5ZM21 7h14v21H21ZM5 31h30v3H5Z"/>', tab3: '<path d="M5 6h30v4H5ZM5 13h30v4H5ZM5 20h30v4H5ZM5 27h30v4H5ZM8 33h6v2H8ZM17 33h6v2h-6ZM26 33h6v2h-6Z"/>',
     cart: '<path class="stroke" d="M6 18h28l-3 15H9ZM13 8l8-4 5 9-9 4Z"/>', safe: '<path d="M8 18h24v17H8Z"/><path class="stroke" d="M13 18v-6a7 7 0 0 1 14 0v6"/><circle class="hole" cx="20" cy="26" r="3"/>',
   };
-  const mark = (n) => ICON[n] || "", badge = (n) => `<svg class="ic ic-${n}" viewBox="0 0 40 40" aria-hidden="true">${mark(n)}</svg>`, pic = (n, c = "") => `<img src="img/${n}.webp" alt="" class="${c}">`;
+  const mark = (n) => ICON[n] || "", badge = (n) => `<svg class="ic ic-${n}" viewBox="0 0 40 40" aria-hidden="true">${mark(n)}</svg>`, pic = (n, c = "") => `<img decoding="sync" src="img/${n}.webp" alt="" class="${c}">`;
   const cap = (s) => s.toUpperCase();
   /* A place of the grid: its sides lock into the next one, the middle column has a step on top. l, r: -1 out, 1 in, 0 straight. */
   function cell(l, r, step) { const w = 80, h = 84, L = l * 8, Q = r * 8, t = step ? `L20 0 28-9H52L60 0` : "", b = step ? `L60 ${h} 52 ${h - 9}H28L20 ${h}` : ""; return `<svg class="shape" viewBox="-9 -11 98 106" aria-hidden="true"><path d="M0 0${t}H${w}V28L${w - Q} 37V67L${w} 76V${h}${b}H0V76L${L} 67V37L0 28Z"/></svg>`; }
