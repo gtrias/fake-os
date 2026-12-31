@@ -1,0 +1,61 @@
+/* STRANDLINE. The colours of the screens and machines are in card.js and scenes.js, sampled on the frames; these are for the page around them.
+   Font: subsets of TeX Gyre Pagella, renamed (fonts-LICENSE.txt). */
+@font-face { font-family: "Strand"; src: url("strand.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Strand"; font-weight: 700; src: url("strand-bold.woff2") format("woff2"); font-display: block; }
+:root { --night: #0c0f1a; --panel: #12172a; --line: #333c60; --text: #e2e5f6; --dim: #a5abca; --lilac: #b4b6f4; --yes: #8df07a; --no: #ff9a86; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--night); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: var(--text); font: 400 17px/1.45 "Strand", "Palatino Linotype", Palatino, serif; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+#stage { position: relative; flex: 1 1 0; min-height: 300px; overflow: hidden; background: #020204; }
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#world.moving { will-change: transform; }
+.layer, #world canvas, .hit { position: absolute; display: block; }
+.layer { overflow: visible; pointer-events: none; }
+.moving > .layer { will-change: transform, opacity; }
+.hit.on { cursor: pointer; }
+
+#desk { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 40px; align-items: center; padding: 18px 28px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+h1 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 700; }
+#note { margin: 0; max-width: 68ch; min-height: 2.9em; color: var(--text); }
+#keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 14px; max-width: 620px; }
+#desk button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 4px; background: #1b2240; color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; }
+#desk button:hover { border-color: var(--lilac); }
+#desk button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#desk #do { min-width: 260px; min-height: 52px; background: var(--lilac); border-color: var(--lilac); color: #10143a; font-weight: 700; font-size: 19px; }
+#desk #do:hover { background: #cfd0ff; }
+#desk #do[aria-disabled="true"] { background: #2a3158; border-color: #2a3158; color: var(--dim); cursor: default; }
+#samples { display: flex; }
+#samples button { border-radius: 0; }
+#samples button:first-child { border-radius: 4px 0 0 4px; }
+#samples button:last-child { border-radius: 0 4px 4px 0; border-left: 0; }
+#samples button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #10143a; }
+#samples.off button { cursor: default; border-color: var(--line); }
+#samples.off button[aria-pressed="false"] { color: var(--dim); }
+#samples.off button[aria-pressed="true"] { background: #4a5280; color: var(--text); }
+kbd { font: inherit; font-size: 13px; margin-left: 4px; }
+#names { display: flex; flex-wrap: wrap; gap: 4px 34px; margin: 0; }
+#names div { display: flex; gap: 10px; }
+dt { color: var(--dim); }
+dd { margin: 0; font-weight: 700; }
+#says[data-is="yes"] { color: var(--yes); }
+#says[data-is="no"] { color: var(--no); }
+#day { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; margin: 0; padding: 0; list-style: none; color: var(--dim); font-size: 16px; }
+#day .past { text-decoration: line-through; text-decoration-thickness: 1px; }
+#day [aria-current] { color: var(--text); font-weight: 700; }
+
+@media (max-width: 860px) {
+  #stage { flex: none; height: min(100vw, 62vh); }
+  #desk { flex: 1; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding: 14px 14px 20px; }
+  h1 { font-size: 21px; }
+  #note { min-height: 5.8em; }
+  #keys { justify-content: flex-start; max-width: none; }
+  #desk #do { width: 100%; }
+  #samples { width: 100%; } #samples button { flex: 1; } #other { width: 100%; }
+  kbd { display: none; }
+  #names { flex-direction: column; } #day { justify-content: flex-start; gap: 4px 16px; }
+}
+@media (max-height: 560px) and (min-width: 861px) { #stage { min-height: 240px; } #desk { padding: 10px 20px; } }

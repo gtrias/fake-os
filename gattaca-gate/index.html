@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRANDLINE — a day on borrowed samples · fiction-os</title>
+<meta name="description" content="The doors at Corrin Reach taste blood and never look at a face. Pass a finger gate, an analyser and an inspector with samples that are not yours, and see who the machine says you are.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../site/bar.css">
+</head>
+<body>
+<nav class="site-bar" aria-label="STRANDLINE">
+  <a href="../">← collection</a>
+  <strong>STRANDLINE</strong>
+  <a href="../docs/gattaca-gate.html">sheet</a>
+  <div class="site-bar-tools">
+    <button type="button" id="sound" aria-pressed="false">Sound</button>
+  </div>
+</nav>
+<main>
+  <section id="stage" aria-label="What is in front of you">
+    <div id="world"></div>
+    <p id="reading" class="unseen"></p>
+  </section>
+  <section id="desk" aria-label="Controls">
+    <div id="words">
+      <h1 id="goal"></h1>
+      <p id="note" role="status"></p>
+    </div>
+    <div id="keys">
+      <button type="button" id="do"></button>
+      <div id="samples" role="group" aria-label="Whose sample to use">
+        <button type="button" id="lent" aria-pressed="true">Tobias’s <kbd>1</kbd></button>
+        <button type="button" id="own" aria-pressed="false">Your own <kbd>2</kbd></button>
+      </div>
+      <button type="button" id="other" hidden></button>
+    </div>
+    <dl id="names">
+      <div><dt>You are</dt><dd>Wren Adair, orbits</dd></div>
+      <div><dt>The registry says</dt><dd id="says"></dd></div>
+    </dl>
+    <ol id="day" aria-label="The day"></ol>
+  </section>
+</main>
+<noscript><p>STRANDLINE needs JavaScript: the screens are drawn by a script.</p></noscript>
+<script src="rules.js"></script>
+<script src="scenes.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
