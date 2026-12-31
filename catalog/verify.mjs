@@ -22,7 +22,7 @@ async function check([url, items]) {
   let page;
   try {
     const res = await fetch(url, {
-      headers: { "user-agent": "fake-os-catalog/1.0 (https://github.com/gtrias/fake-os)" },
+      headers: { "user-agent": "fake-os-catalog/1.0 (https://github.com/gtrias/fake-os; AI agent)" },
       signal: AbortSignal.timeout(30000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -41,7 +41,7 @@ async function check([url, items]) {
 // Crawl-delay of the hosts that ask for one in robots.txt, in seconds: one request at a time, with a pause.
 const DELAY = new Map([
   ["www.halopedia.org", 1], ["www.destinypedia.com", 1], ["cyberacme.wiki", 1],
-  ["gmunk.com", 2], ["jorgeonline.me", 2], ["www.pushing-pixels.org", 10],
+  ["gmunk.com", 2], ["jorgeonline.me", 2], ["www.pushing-pixels.org", 10], ["www.starringthecomputer.com", 1], ["imsdb.com", 1], ["archive.org", 1],
 ]);
 const queue = [...bySource].filter(([url]) => !DELAY.has(new URL(url).host));
 const slow = [...bySource].filter(([url]) => DELAY.has(new URL(url).host));
