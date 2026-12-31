@@ -169,7 +169,7 @@ await withChrome(async ({ send, run, open, problems }) => {
     await open("/catalog/?medium=film&kind=ai&decade=1980&sort=name-desc&q=skynet");
     ok(String(await names()) === "Skynet" && await run(`document.querySelector("#sort").value`) === "name-desc", `${cat}an old address with filters works`, await names());
     await open("/catalog/?tribute=yes");
-    ok(await run(`[...document.querySelectorAll("#items li")].every((l) => l.querySelector(".trib"))`) && (await names()).length === systems.filter((s) => s.catalog).length, `${cat}entries with a tribute link to it`);
+    ok(await run(`[...document.querySelectorAll("#items li")].every((l) => l.querySelector(".trib"))`) && (await value(".count")).startsWith(`${systems.filter((s) => s.catalog).length} of `), `${cat}entries with a tribute link to it`);
     await open("/catalog/");
     ok((await names()).length === 40, `${cat}40 entries a page`);
     await click('.pages [rel="next"]');
